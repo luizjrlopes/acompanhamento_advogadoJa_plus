@@ -1,0 +1,1 @@
+export function nav(modules,current,container){container.replaceChildren();for(const m of modules){let a=document.createElement('a');a.textContent=m.title;a.href='#'+m.id;if(m.id===current){a.className='active';a.setAttribute('aria-current','page')}container.append(a)}}

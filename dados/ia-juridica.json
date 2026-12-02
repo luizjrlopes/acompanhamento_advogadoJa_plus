@@ -1,0 +1,786 @@
+{
+  "schemaVersion": 1,
+  "title": "AdvogadoJá Plus — IA Jurídica",
+  "subtitle": "Estudo de viabilidade, metodologia de pesquisa e preparação do orçamento",
+  "version": "0.2",
+  "date": "2026-12-02",
+  "status": "Em discussão · hipóteses a validar",
+  "models": [
+    {
+      "name": "GPT-6 Luna",
+      "input": 0.1,
+      "output": 0.5
+    },
+    {
+      "name": "DeepSeek Flash — fora do pico",
+      "input": 0.15,
+      "output": 0.6
+    },
+    {
+      "name": "DeepSeek Flash — pico",
+      "input": 0.3,
+      "output": 1.2
+    },
+    {
+      "name": "Gemini 3.1 Flash-Lite",
+      "input": 0.25,
+      "output": 1.5
+    },
+    {
+      "name": "GPT-6.1 Terra",
+      "input": 1,
+      "output": 5
+    },
+    {
+      "name": "Claude Haiku 4.5",
+      "input": 1,
+      "output": 5
+    },
+    {
+      "name": "GPT-6.2 Sol",
+      "input": 2,
+      "output": 10
+    },
+    {
+      "name": "GPT-6.2 Astra for Law",
+      "input": 8,
+      "output": 40
+    }
+  ],
+  "simulation": {
+    "users": 500,
+    "queries": 100,
+    "inputTokens": 6000,
+    "outputTokens": 2000,
+    "exchange": 5.5,
+    "model": "Gemini 3.1 Flash-Lite",
+    "subscription": 49.9,
+    "budget": 5
+  },
+  "sections": [
+    {
+      "id": "contexto",
+      "title": "Contexto e objetivo",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "O documento de sugestões de planos solicita: “Orçar I.A – Advogados (Agentes de busca de jurisprudências)”. O escopo deste estudo é exclusivamente esse orçamento, precedido pela definição de como a pesquisa jurídica funcionará."
+        },
+        {
+          "type": "paragraph",
+          "text": "A proposta é um assistente de pesquisa e estratégia jurídica que funcione como consultor auxiliar do advogado, com inteligência artificial e custo operacional controlado. A responsabilidade de elaborar bons prompts deve ser da aplicação, não do usuário."
+        },
+        {
+          "type": "note",
+          "text": "Decisão inicial do projeto: buscar jurisprudências em fontes públicas. Priorizar a melhor relação custo/qualidade e evitar consumo desnecessário de tokens. Não há orçamento final aprovado."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Premissa",
+            "Definição inicial"
+          ],
+          "rows": [
+            [
+              "Público-alvo",
+              "Advogados"
+            ],
+            [
+              "Fontes",
+              "Públicas, preferencialmente oficiais"
+            ],
+            [
+              "Base privada paga",
+              "Não utilizar inicialmente"
+            ],
+            [
+              "IA",
+              "Arquitetura compatível com múltiplos fornecedores"
+            ],
+            [
+              "Interface",
+              "Conversacional e pesquisa orientada"
+            ],
+            [
+              "Tokens",
+              "Controle no backend"
+            ],
+            [
+              "Respostas",
+              "Fundamentadas em fontes verificáveis"
+            ],
+            [
+              "Prioridade",
+              "Custo, qualidade e previsibilidade"
+            ],
+            [
+              "Modelo comercial",
+              "Sustentável e previsível"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "modalidades",
+      "title": "Modalidades de pesquisa",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Modalidade",
+            "Funcionamento",
+            "Complexidade"
+          ],
+          "rows": [
+            [
+              "A — Tradicional",
+              "Palavras-chave, tribunal, período, área e filtros.",
+              "Baixa"
+            ],
+            [
+              "B — Semântica",
+              "O advogado descreve uma situação; a IA interpreta o contexto e recupera decisões relacionadas.",
+              "Intermediária"
+            ],
+            [
+              "C — Por documento",
+              "Petição, contrato ou documento processual: identifica questões jurídicas e pesquisa jurisprudências pertinentes.",
+              "Alta"
+            ],
+            [
+              "D — Agente autônomo",
+              "Múltiplas pesquisas, reformulação de consultas, decisões favoráveis e desfavoráveis e relatório fundamentado.",
+              "Muito alta"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Proposta: combinar pesquisa tradicional e semântica na primeira versão, evoluindo para documentos e agentes autônomos após validação."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Origem de dados",
+            "Situação"
+          ],
+          "rows": [
+            [
+              "A — Fontes oficiais dos tribunais",
+              "Escolhida para a primeira versão"
+            ],
+            [
+              "B — APIs de fornecedores jurídicos",
+              "Alternativa futura"
+            ],
+            [
+              "C — Base própria de jurisprudências",
+              "Possível evolução, inclusive com dados públicos"
+            ],
+            [
+              "D — Arquitetura híbrida",
+              "Possível evolução"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "experiencia",
+      "title": "Experiência e orientação da consulta",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A consulta livre permite descrever o problema naturalmente. A consulta orientada coleta parâmetros já estruturados, evitando pagar uma IA para descobrir informações fornecidas pelo usuário."
+        },
+        {
+          "type": "consultation"
+        },
+        {
+          "type": "paragraph",
+          "text": "Exemplo: “Meu cliente possui uma dívida contratual. Gostaria de saber quais teses jurídicas poderia utilizar.” O sistema pode perguntar qual parte o advogado representa (credor ou devedor) e qual o objetivo (cobrança, defesa ou revisão contratual)."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Encontrar mais decisões",
+            "Identificar riscos",
+            "Comparar entendimentos",
+            "Gerar fundamentação",
+            "Consultar legislação",
+            "Resumir jurisprudências"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Essas ações contextuais são funções predefinidas no backend e reutilizam contexto processado. O produto não deve se limitar a um formulário: deve permitir diálogo natural, perguntas objetivas e continuidade da pesquisa."
+        }
+      ]
+    },
+    {
+      "id": "arquitetura",
+      "title": "Arquitetura e fluxo de processamento",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A inteligência do produto deve estar também na arquitetura. Tudo o que pode ser resolvido por programação convencional não precisa ser resolvido pelo LLM. Evitar agentes que conversam entre si indefinidamente."
+        },
+        {
+          "type": "flow",
+          "items": [
+            [
+              "Consulta do advogado",
+              "Texto livre, formulário ou documento"
+            ],
+            [
+              "1. Pré-processamento — Node.js",
+              "Validação, filtros, anonimização e normalização; sem tokens de LLM"
+            ],
+            [
+              "2. Cache",
+              "Reutilização de pesquisas exatas e decisões públicas; sem LLM quando possível"
+            ],
+            [
+              "3. IA econômica",
+              "Interpretação da intenção e termos de busca"
+            ],
+            [
+              "4. Motor de pesquisa jurídica",
+              "Consulta fontes públicas, elimina duplicidades e classifica documentos"
+            ],
+            [
+              "5. IA de análise jurídica",
+              "Análise somente dos trechos relevantes recuperados"
+            ],
+            [
+              "6. Validação e armazenamento",
+              "Confere referências, relevância e autenticidade; armazena dados públicos reutilizáveis"
+            ],
+            [
+              "Resposta jurídica fundamentada",
+              "Decisões, fundamentos, referências e links oficiais"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Na visão de agentes: interpretação jurídica → pesquisa em tribunais, bases jurídicas e APIs externas → análise e validação → relatório de jurisprudências. Separar o fornecedor de IA do mecanismo de pesquisa."
+        }
+      ]
+    },
+    {
+      "id": "fornecedores",
+      "title": "Fornecedores e preços de IA",
+      "blocks": [
+        {
+          "type": "note",
+          "text": "Valores transcritos da resposta anterior de 02/12/2026, sem nova verificação nesta compilação. Modelos, nomenclaturas, tarifas e disponibilidade devem ser reconfirmados nas páginas oficiais antes de contratar. Não representam uma cotação vinculante."
+        },
+        {
+          "type": "paragraph",
+          "text": "Preços em dólares por 1 milhão de tokens, processamento padrão, entrada sem cache."
+        },
+        {
+          "type": "models"
+        },
+        {
+          "type": "paragraph",
+          "text": "OpenAI, Google e DeepSeek são candidatos iniciais para a comparação econômica. O melhor modelo depende de testes de qualidade, privacidade e custo por resposta válida."
+        },
+        {
+          "type": "links",
+          "items": [
+            [
+              "OpenAI — preços",
+              "https://developers.openai.com/api/docs/pricing"
+            ],
+            [
+              "Google — preços",
+              "https://ai.google.dev/gemini-api/docs/pricing"
+            ],
+            [
+              "DeepSeek — preços",
+              "https://api-docs.deepseek.com/quick_start/pricing/"
+            ],
+            [
+              "Anthropic — preços",
+              "https://platform.claude.com/docs/en/about-claude/pricing"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "simulador",
+      "title": "Simulador de custos de tokens",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Ajuste número de advogados ativos, consultas por mês, volume de tokens, fornecedor e câmbio. Compare o custo por pesquisa, por advogado e por mês."
+        },
+        {
+          "type": "simulator"
+        },
+        {
+          "type": "note",
+          "text": "Simulação exclusivamente de tokens. Não inclui chamadas de pesquisa, embeddings, raciocínio não contabilizado na saída informada, cache, impostos, infraestrutura ou manutenção. O câmbio de R$ 5,50 é hipotético e editável."
+        }
+      ]
+    },
+    {
+      "id": "fontes",
+      "title": "Fontes públicas e custo de pesquisa",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Fonte pública não significa mecanismo de acesso gratuito. É necessário avaliar cobertura, formato, limites de acesso, termos de uso, viabilidade técnica e jurídica."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Serviço de busca",
+            "Custo por 1.000 chamadas (referência anterior)"
+          ],
+          "rows": [
+            [
+              "OpenAI Web Search",
+              "US$ 10 + tokens"
+            ],
+            [
+              "Google Search Grounding",
+              "US$ 14 após franquia"
+            ],
+            [
+              "DeepSeek Search API",
+              "US$ 0,75"
+            ],
+            [
+              "DeepSeek Fetch API",
+              "US$ 0,75"
+            ],
+            [
+              "Consulta direta a fonte pública gratuita",
+              "Sem tarifa de API quando permitido"
+            ],
+            [
+              "Base local própria",
+              "Custo de infraestrutura"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Tarifas de pesquisa também são referências transcritas e não reconfirmadas. Verificar se os produtos existem, a unidade de cobrança e eventuais franquias."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Fonte",
+            "Finalidade"
+          ],
+          "rows": [
+            [
+              "Dados Abertos do STJ",
+              "Acórdãos e jurisprudências; conjuntos de dados estruturados, inclusive JSON"
+            ],
+            [
+              "STF",
+              "Jurisprudência constitucional"
+            ],
+            [
+              "TST",
+              "Jurisprudência trabalhista"
+            ],
+            [
+              "DataJud — CNJ",
+              "Metadados processuais; não substitui inteiro teor de decisões"
+            ],
+            [
+              "Planalto",
+              "Legislação federal"
+            ],
+            [
+              "Tribunais estaduais",
+              "Jurisprudência regional"
+            ],
+            [
+              "Tribunais federais",
+              "Jurisprudência federal"
+            ]
+          ]
+        },
+        {
+          "type": "links",
+          "items": [
+            [
+              "Dados Abertos do STJ",
+              "https://dadosabertos.web.stj.jus.br/"
+            ],
+            [
+              "STF",
+              "https://portal.stf.jus.br/"
+            ],
+            [
+              "TST",
+              "https://www.tst.jus.br/"
+            ],
+            [
+              "DataJud — CNJ",
+              "https://www.cnj.jus.br/sistemas/datajud/api-publica/"
+            ],
+            [
+              "Planalto",
+              "https://www.planalto.gov.br/ccivil_03/"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Proposta inicial: começar pelo STJ e avaliar posteriormente a disponibilidade e condições de acesso automatizado dos demais tribunais."
+        }
+      ]
+    },
+    {
+      "id": "economia",
+      "title": "Métodos de economia de tokens",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Método",
+            "Aplicação"
+          ],
+          "rows": [
+            [
+              "Prompt estruturado",
+              "Transformar perguntas livres em parâmetros objetivos"
+            ],
+            [
+              "Model Routing",
+              "Selecionar a IA conforme a complexidade"
+            ],
+            [
+              "Cache de resultados",
+              "Evitar pesquisas idênticas"
+            ],
+            [
+              "Cache semântico",
+              "Reconhecer consultas semelhantes, respeitando diferenças jurídicas"
+            ],
+            [
+              "Prompt Caching",
+              "Reduzir custo de instruções recorrentes"
+            ],
+            [
+              "RAG",
+              "Enviar somente documentos e trechos relevantes"
+            ],
+            [
+              "BM25",
+              "Classificar por palavras-chave sem LLM"
+            ],
+            [
+              "Embeddings",
+              "Identificar similaridade semântica"
+            ],
+            [
+              "Context Compression",
+              "Reduzir contexto sem perder informações relevantes"
+            ],
+            [
+              "Structured Output",
+              "Respostas intermediárias em JSON compacto"
+            ],
+            [
+              "Lazy Loading",
+              "Analisar documentos adicionais somente quando necessário"
+            ],
+            [
+              "Token Budget",
+              "Definir limites por operação"
+            ],
+            [
+              "Memory Summary",
+              "Evitar reenviar todo o histórico"
+            ],
+            [
+              "Early Exit",
+              "Encerrar quando houver evidências suficientes"
+            ],
+            [
+              "Batch Processing",
+              "Processar bases públicas em lote com tarifas reduzidas quando disponíveis"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Proteger sigilo profissional: evitar compartilhar dados privados em cache entre usuários. Validar políticas de tratamento de dados e LGPD."
+        }
+      ]
+    },
+    {
+      "id": "camadas",
+      "title": "Roteamento de IA em camadas",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Camada",
+            "Função",
+            "Modelos candidatos / uso"
+          ],
+          "rows": [
+            [
+              "0 — Programação convencional",
+              "Filtros, cache, busca, validação, histórico e regras",
+              "Sem LLM"
+            ],
+            [
+              "1 — IA ultraeconômica",
+              "Interpretação, classificação e organização",
+              "GPT-6 Luna, DeepSeek Flash ou Gemini Flash-Lite (a validar)"
+            ],
+            [
+              "2 — IA intermediária",
+              "Análise, comparação e resposta fundamentada",
+              "Selecionar por benchmark"
+            ],
+            [
+              "3 — IA avançada",
+              "Casos complexos, divergências e aprofundamento",
+              "Escalonamento seletivo"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "A escolha do modelo deve ser automática no backend. A frequência de uso esperada diminui conforme o custo aumenta, mas não há percentuais medidos."
+        }
+      ]
+    },
+    {
+      "id": "benchmark",
+      "title": "Benchmark e escolha do fornecedor",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Desenvolver uma prova de conceito com 100 questões jurídicas previamente selecionadas, mesmas pesquisas e respostas revisadas por advogados."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Critério",
+            "Peso proposto"
+          ],
+          "rows": [
+            [
+              "Precisão jurídica",
+              "25%"
+            ],
+            [
+              "Fidelidade às fontes",
+              "25%"
+            ],
+            [
+              "Custo operacional",
+              "20%"
+            ],
+            [
+              "Capacidade de interpretação",
+              "10%"
+            ],
+            [
+              "Qualidade da fundamentação",
+              "10%"
+            ],
+            [
+              "Velocidade",
+              "5%"
+            ],
+            [
+              "Consumo de tokens",
+              "5%"
+            ],
+            [
+              "Total",
+              "100%"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Critérios eliminatórios: referências inventadas, falhas graves de interpretação jurídica ou tratamento de dados incompatível com LGPD e sigilo profissional."
+        },
+        {
+          "type": "note",
+          "text": "Indicador principal: custo por resposta jurídica válida, e não somente custo por milhão de tokens. Não há resultados de benchmark disponíveis."
+        }
+      ]
+    },
+    {
+      "id": "financeiro",
+      "title": "Controle financeiro e orçamento",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "O documento sugere Plano Ouro/Executivo de R$ 49,90 com outros benefícios (um advogado, chat, SAC, seguro de vida/acidente e telemedicina) e Plano Ouro/Sociedade ou Grupos S.A. a partir de R$ 139,90. O documento pede orçamento de IA separadamente; sua inclusão na assinatura não está confirmada."
+        },
+        {
+          "type": "budget"
+        },
+        {
+          "type": "paragraph",
+          "text": "A hipótese de R$ 5,00 por assinante é uma referência para discussão, não uma decisão comercial. Não conhecemos os demais custos. A carteira interna deve registrar tokens de entrada, saída, raciocínio, chamadas externas, custo em reais e saldo. O usuário poderá visualizar créditos em vez de tokens."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Categoria",
+            "Composição"
+          ],
+          "rows": [
+            [
+              "Desenvolvimento",
+              "Construção e integração ao AdvogadoJá Plus"
+            ],
+            [
+              "Operação mensal",
+              "Infraestrutura, manutenção, licenciamento e armazenamento"
+            ],
+            [
+              "Consumo variável",
+              "Tokens, APIs e pesquisas realizadas pelos advogados"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Simular cenários com 100, 500, 1.000 e 10.000 advogados. Considerar assinatura, créditos ou cobrança por pesquisa."
+        }
+      ]
+    },
+    {
+      "id": "plano",
+      "title": "Plano de investigação e próximos passos",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Frente",
+            "O que pesquisar"
+          ],
+          "rows": [
+            [
+              "01 — Fornecedores de IA",
+              "Modelos, preços, qualidade, privacidade e disponibilidade"
+            ],
+            [
+              "02 — Fontes jurídicas públicas",
+              "APIs, formatos, cobertura, restrições e automatização"
+            ],
+            [
+              "03 — Economia de tokens",
+              "Cache, RAG, indexação, banco vetorial e roteamento"
+            ],
+            [
+              "04 — Experiência do advogado",
+              "Chat, perguntas orientadas, ações rápidas e contexto"
+            ],
+            [
+              "05 — Benchmark",
+              "Comparação prática de fornecedores"
+            ],
+            [
+              "06 — Viabilidade financeira",
+              "Custo por consulta, advogado e escala; servidores e armazenamento"
+            ],
+            [
+              "07 — Orçamento final",
+              "Desenvolvimento, infraestrutura, manutenção e consumo"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Também investigar concorrentes e ferramentas jurídicas que já oferecem IA, fornecedores de APIs jurídicas, coleta própria, segurança, LGPD, sigilo e confiabilidade, e modelo comercial."
+        },
+        {
+          "type": "note",
+          "text": "Proposta: criar primeiro um laboratório de pesquisa de IA jurídica independente da aplicação principal. Permitir trocar modelos, alterar prompts, testar métodos de busca e medir custos reais. Só depois fechar orçamento e construir o consultor jurídico."
+        },
+        {
+          "type": "paragraph",
+          "text": "Pendências: confirmar preços e disponibilidade, validar acesso automatizado aos tribunais, medir qualidade e consumo reais, estimar infraestrutura e manutenção e aprovar limites comerciais."
+        }
+      ]
+    }
+  ],
+  "budgetLab": {
+    "users": 100,
+    "days": 22,
+    "daily": 5,
+    "inputTokens": 6000,
+    "outputTokens": 2000,
+    "exchange": 5.5,
+    "searchMode": "direct",
+    "searches": 1,
+    "fixed": 0,
+    "reserve": 20,
+    "providers": [
+      {
+        "id": "openai",
+        "name": "OpenAI",
+        "model": "GPT-6 Luna (referência)",
+        "input": 0.1,
+        "output": 0.5,
+        "searchPrice": 10,
+        "free": 0,
+        "peakInput": 0.1,
+        "peakOutput": 0.5,
+        "peakPercent": 0,
+        "description": "Motor próprio: o backend recupera decisões públicas e entrega trechos à IA. Busca integrada: acrescenta tarifa por chamada; o conteúdo recuperado também pode elevar os tokens."
+      },
+      {
+        "id": "anthropic",
+        "name": "Anthropic",
+        "model": "Claude Haiku 5.5 (referência)",
+        "input": 0.1,
+        "output": 0.5,
+        "searchPrice": 10,
+        "free": 0,
+        "peakInput": 0.1,
+        "peakOutput": 0.5,
+        "peakPercent": 0,
+        "description": "Simula o uso de um único fornecedor com recuperação própria ou busca integrada. Comparar a qualidade da fundamentação e verificar as condições de privacidade."
+      },
+      {
+        "id": "deepseek",
+        "name": "DeepSeek",
+        "model": "Flash (referência)",
+        "input": 0.15,
+        "output": 0.6,
+        "searchPrice": 0,
+        "free": 0,
+        "peakInput": 0.3,
+        "peakOutput": 1.2,
+        "peakPercent": 50,
+        "description": "Hipótese anterior de busca interna sem tarifa separada, não confirmada nesta versão. A tarifa média de tokens é ponderada pelo percentual de uso no pico; chamadas externas diretas podem ter cobrança própria."
+      },
+      {
+        "id": "google",
+        "name": "Google",
+        "model": "Gemini 3.1 Flash-Lite (referência)",
+        "input": 0.25,
+        "output": 1.5,
+        "searchPrice": 14,
+        "free": 5000,
+        "peakInput": 0.25,
+        "peakOutput": 1.5,
+        "peakPercent": 0,
+        "description": "Simula franquia mensal de buscas e cobrança do excedente. A unidade faturável e a franquia dependem do produto e precisam ser confirmadas."
+      }
+    ]
+  }
+}
