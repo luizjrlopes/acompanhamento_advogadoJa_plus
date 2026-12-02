@@ -1,6 +1,6 @@
 # AdvogadoJá Plus — Portal de Engenharia e Acompanhamento
 
-Portal estático independente da aplicação comercial. Versão 0.1. Laboratório de IA jurídica preservado da versão 0.2.
+Portal estático independente da aplicação comercial. Versão 0.2. Laboratório de IA jurídica preservado da versão 0.2.
 
 ## Executar localmente
 
@@ -8,10 +8,10 @@ Na pasta que contém `index.html`, execute `python -m http.server 8000` (ou `pyt
 
 ## Publicar no GitHub Pages
 
-1. Crie um repositório público, por exemplo `advogadoja-plus-lab`.
-2. Extraia o ZIP e envie **o conteúdo** da pasta `advogadoja-plus-lab`, inclusive `.nojekyll`, à raiz da branch `main`.
+1. Crie um repositório público, por exemplo `acompanhamento_advogadoJa_plus`.
+2. Extraia o ZIP e envie **o conteúdo** da pasta `acompanhamento_advogadoJa_plus`, inclusive `.nojekyll`, à raiz da branch `main`.
 3. Em Settings → Pages → Build and deployment, selecione Deploy from a branch, `main` e `/(root)`; salve.
-4. Acesse o endereço que o GitHub informar, normalmente `https://USUARIO.github.io/advogadoja-plus-lab/`.
+4. Acesse o endereço que o GitHub informar, normalmente `https://luizjrlopes.github.io/acompanhamento_advogadoJa_plus/`.
 
 Não há deploy realizado neste pacote. Caminhos relativos permitem publicação sob o nome do repositório.
 
@@ -19,9 +19,8 @@ Não há deploy realizado neste pacote. Caminhos relativos permitem publicação
 
 - Visão geral: indicadores derivados dos JSONs.
 - Cronograma: tabela, calendário, Gantt, status, percentuais, edição, adição e exclusão de atividades. Datas e progresso comercial inicial não homologados.
-- Laboratórios: IA jurídica implementada como simulador; outros três módulos apenas propostos.
-- Orçamentos: acesso ao simulador de IA, com sub-abas por fornecedor e comparação.
-- Documentação e entregas: registros iniciais dos artefatos, sem aceite formal do cliente.
+- Tarefas e pesquisas: mesma fonte de dados do cronograma (`dados/cronograma.json`); AJ-005 contém o estudo e os simuladores. Outras pesquisas propostas aparecem somente no modo interno.
+- Entregas: registros de artefatos sem aceite formal; estudo vinculado à tarefa AJ-005.
 
 ## Atualizar dados
 
@@ -33,4 +32,9 @@ Os arquivos publicados ficam em `dados/`. Na interface, exporte o JSON do módul
 
 ## Limites e segurança
 
-Não há backend, autenticação, colaboração multiusuário ou gravação direta no GitHub. Dados publicados são públicos; nunca inclua segredos, dados privados ou documentos jurídicos sigilosos. O laboratório não chama APIs reais: tarifas e hipóteses foram preservadas do estudo e precisam ser verificadas antes de contratação. Nenhuma data real de entrega foi definida. O portal é destinado a planejamento/demonstração, não ao SaaS comercial.
+Não há backend, autenticação real, colaboração multiusuário ou gravação direta no GitHub. Dados publicados são públicos; nunca inclua segredos, dados privados ou documentos jurídicos sigilosos. O laboratório não chama APIs reais: tarifas e hipóteses foram preservadas do estudo e precisam ser verificadas antes de contratação. Nenhuma data real de entrega foi definida. O portal é destinado a planejamento/demonstração, não ao SaaS comercial.
+
+
+## Visibilidade por senha (demonstração)
+
+Edite `js/access-config.js`. A senha inicial de demonstração é `AJPlusDemo2026`. Troque-a antes de apresentar; nunca use uma senha pessoal. A senha e todas as regras podem ser lidas por qualquer pessoa. `publico` exibe sem senha, `senha` exibe a entrada bloqueada, `oculto` oculta a entrada até desbloquear. As regras de pai são herdadas pelos filhos. Regras de tarefas usam o formato `tarefas/AJ-005`; artefatos usam `tarefas/AJ-005/estudo` e `tarefas/AJ-005/orcamento`. O visitante pode imprimir o conteúdo exibido e simular valores em áreas públicas; a edição estrutural, importação/exportação e restauração ficam disponíveis no modo interno. Sessão interna dura enquanto a sessão da aba for mantida; use Sair do modo interno para bloquear novamente. Ajustes de visibilidade são publicados por commit. Não há login seguro: todos os arquivos, inclusive JSON, permanecem acessíveis diretamente no repositório público e no Pages. Não publique informações confidenciais. Se liberar somente o estudo, os capítulos de preços, simulador, fontes e orçamento ficam fora da interface até desbloqueio; se liberar somente o orçamento, o estudo não é renderizado. As regras dos dois artefatos são fixadas no código; novos artefatos que apontem a páginas HTML próprias precisam implementar a mesma verificação visual. A exportação completa do laboratório em modo interno preserva as 12 seções originais.
