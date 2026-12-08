@@ -26,3 +26,7 @@ Jornadas de estudo e laboratórios são gerados do mesmo `estudo.json`. Para acr
 
 ## Catálogo expandido
 A estrutura inclui 29 jornadas com caminhos de Cliente, Advogado e integração. O João original e suas ações permanecem. As novas prévias são contratos declarativos obtidos dos cenários M1 a 390 px; use Avançar etapa nos laboratórios guiados. Não são execução real do Front, nem homologação. A edição de campos fica em memória por ocorrência; as operações entre páginas não estão implementadas nos caminhos guiados. A cobertura do catálogo está em study.coverage.
+
+## Questionário de decisões
+
+O questionário autocontido está disponível em [questionario/index.html](questionario/index.html). Ele usa dados separados em `questionario/questionario.json`, estilos em `questionario/style.css` e lógica de interface em `questionario/app.js`. Abra pelo mesmo Live Server do M10 para permitir a leitura do JSON. As respostas ficam no armazenamento local do navegador; use Backup JSON para exportar/importar respostas entre sessões ou Exportar decisões para Codex para gerar o resumo Markdown. O questionário é auxiliar de coleta: respostas não alteram `estudo.json` nem aprovam decisões automaticamente. A base importada declara como origem o Estúdio 1.0.4; antes de usar as perguntas para definir pendências atuais, reconcilie-as com o `estudo.json` vigente (incluindo C01-D13), pois perguntas anteriores podem repetir decisões já aprovadas.
