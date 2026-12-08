@@ -23246,7 +23246,7 @@
       "mocks": []
     }
   },
-  "studyVersion": "1.0.1",
+  "studyVersion": "1.0.4",
   "study": {
     "title": "Estúdio de Jornadas · AdvogadoJá Plus",
     "source": {
@@ -23286,6 +23286,11 @@
         "id": "contactPreferences",
         "source": "Rascunho / client_preferences",
         "description": "Canais e horário opcionais; default pendente"
+      },
+      {
+        "id": "emailVerified",
+        "source": "Identidade / camada confiável de autenticação; Firebase Auth no Flutter",
+        "description": "Booleano: falso após cadastro por e-mail, verdadeiro após confirmação válida. Não é estado de interface nem autorização baseada apenas no cliente. Ver C01-D10."
       }
     ],
     "journeys": [
@@ -23298,19 +23303,21 @@
         "initial": {
           "registered": false,
           "authenticated": false,
-          "onboardingComplete": false
+          "onboardingComplete": false,
+          "emailVerified": false
         },
         "exit": {
           "registered": true,
           "authenticated": true,
           "accountType": "cliente",
-          "onboardingComplete": true
+          "onboardingComplete": true,
+          "emailVerified": true
         },
         "paths": [
           {
             "id": "principal",
             "title": "Cadastro + localização automática",
-            "description": "Permissão concedida e município identificado",
+            "description": "Permissão concedida e município identificado A confirmação externa de e-mail é representada por uma ponte simulada ao avançar de Cadastro concluído para o Login (C01-D10), sem envio real.",
             "status": "proposed",
             "steps": [
               {
@@ -23322,7 +23329,8 @@
                   "accountType": null,
                   "registered": false,
                   "authenticated": false,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": false
                 },
                 "lab": {
                   "autoMs": 2000
@@ -23337,7 +23345,8 @@
                   "accountType": null,
                   "registered": false,
                   "authenticated": false,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": false
                 },
                 "lab": {
                   "advance": "n12"
@@ -23352,7 +23361,8 @@
                   "accountType": null,
                   "registered": false,
                   "authenticated": false,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": false
                 },
                 "lab": {
                   "advance": "n26"
@@ -23367,7 +23377,8 @@
                   "accountType": null,
                   "registered": false,
                   "authenticated": false,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": false
                 },
                 "lab": {
                   "advance": "n33",
@@ -23391,7 +23402,8 @@
                   "accountType": "cliente",
                   "registered": false,
                   "authenticated": false,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": false
                 },
                 "lab": {
                   "advance": "data_continue",
@@ -23424,7 +23436,8 @@
                   "accountType": "cliente",
                   "registered": false,
                   "authenticated": false,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": false
                 },
                 "lab": {
                   "advance": "n33",
@@ -23451,7 +23464,8 @@
                   "accountType": "cliente",
                   "registered": false,
                   "authenticated": false,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": false
                 },
                 "lab": {
                   "advance": "n65",
@@ -23473,15 +23487,19 @@
                 "id": "principal-08",
                 "pageRef": "registration_complete",
                 "stateRef": 0,
-                "title": "Cadastro concluído",
+                "title": "Cadastro concluído — confirmação de e-mail (ponte simulada)",
                 "context": {
                   "accountType": "cliente",
                   "registered": true,
                   "authenticated": false,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": false
                 },
                 "lab": {
-                  "advance": "n15"
+                  "advance": "n15",
+                  "set": {
+                    "emailVerified": true
+                  }
                 }
               },
               {
@@ -23493,7 +23511,8 @@
                   "accountType": "cliente",
                   "registered": true,
                   "authenticated": false,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": true
                 },
                 "lab": {
                   "advance": "n20",
@@ -23501,12 +23520,17 @@
                     {
                       "field": "email",
                       "equalsField": "authEmail",
-                      "message": "E-mail diferente do cadastro simulado."
+                      "message": "E-mail ou senha incorretos."
                     },
                     {
                       "field": "password",
                       "equalsField": "authPassword",
-                      "message": "Senha diferente do cadastro simulado."
+                      "message": "E-mail ou senha incorretos."
+                    },
+                    {
+                      "field": "emailVerified",
+                      "equals": true,
+                      "message": "Confirme seu e-mail para acessar sua conta."
                     }
                   ],
                   "validateFields": true
@@ -23521,7 +23545,8 @@
                   "accountType": "cliente",
                   "registered": true,
                   "authenticated": true,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": true
                 },
                 "lab": {
                   "advance": "permitir_localizacao_e_continuar_s0_1_0_2_0_0",
@@ -23541,7 +23566,8 @@
                   "accountType": "cliente",
                   "registered": true,
                   "authenticated": true,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": true
                 },
                 "lab": {
                   "advance": "confirm_auto",
@@ -23557,7 +23583,8 @@
                   "accountType": "cliente",
                   "registered": true,
                   "authenticated": true,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": true
                 },
                 "lab": {
                   "advance": "salvar_preferencias_s0_1_0_1_3_0"
@@ -23572,7 +23599,8 @@
                   "accountType": "cliente",
                   "registered": true,
                   "authenticated": true,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": true
                 },
                 "lab": {
                   "advance": "ir_para_a_home_do_cliente_s0_1_0_5"
@@ -23587,7 +23615,8 @@
                   "accountType": "cliente",
                   "registered": true,
                   "authenticated": true,
-                  "onboardingComplete": true
+                  "onboardingComplete": true,
+                  "emailVerified": true
                 },
                 "lab": {
                   "end": true
@@ -23598,7 +23627,7 @@
           {
             "id": "manual",
             "title": "Localização manual",
-            "description": "UF e município escolhidos",
+            "description": "UF e município escolhidos A confirmação externa de e-mail é representada por uma ponte simulada ao avançar de Cadastro concluído para o Login (C01-D10), sem envio real.",
             "status": "proposed",
             "steps": [
               {
@@ -23610,7 +23639,8 @@
                   "accountType": null,
                   "registered": false,
                   "authenticated": false,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": false
                 },
                 "lab": {
                   "autoMs": 2000
@@ -23625,7 +23655,8 @@
                   "accountType": null,
                   "registered": false,
                   "authenticated": false,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": false
                 },
                 "lab": {
                   "advance": "n12"
@@ -23640,7 +23671,8 @@
                   "accountType": null,
                   "registered": false,
                   "authenticated": false,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": false
                 },
                 "lab": {
                   "advance": "n26"
@@ -23655,7 +23687,8 @@
                   "accountType": null,
                   "registered": false,
                   "authenticated": false,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": false
                 },
                 "lab": {
                   "advance": "n33",
@@ -23679,7 +23712,8 @@
                   "accountType": "cliente",
                   "registered": false,
                   "authenticated": false,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": false
                 },
                 "lab": {
                   "advance": "data_continue",
@@ -23712,7 +23746,8 @@
                   "accountType": "cliente",
                   "registered": false,
                   "authenticated": false,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": false
                 },
                 "lab": {
                   "advance": "n33",
@@ -23739,7 +23774,8 @@
                   "accountType": "cliente",
                   "registered": false,
                   "authenticated": false,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": false
                 },
                 "lab": {
                   "advance": "n65",
@@ -23761,15 +23797,19 @@
                 "id": "manual-08",
                 "pageRef": "registration_complete",
                 "stateRef": 0,
-                "title": "Cadastro concluído",
+                "title": "Cadastro concluído — confirmação de e-mail (ponte simulada)",
                 "context": {
                   "accountType": "cliente",
                   "registered": true,
                   "authenticated": false,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": false
                 },
                 "lab": {
-                  "advance": "n15"
+                  "advance": "n15",
+                  "set": {
+                    "emailVerified": true
+                  }
                 }
               },
               {
@@ -23781,7 +23821,8 @@
                   "accountType": "cliente",
                   "registered": true,
                   "authenticated": false,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": true
                 },
                 "lab": {
                   "advance": "n20",
@@ -23789,12 +23830,17 @@
                     {
                       "field": "email",
                       "equalsField": "authEmail",
-                      "message": "E-mail diferente do cadastro simulado."
+                      "message": "E-mail ou senha incorretos."
                     },
                     {
                       "field": "password",
                       "equalsField": "authPassword",
-                      "message": "Senha diferente do cadastro simulado."
+                      "message": "E-mail ou senha incorretos."
+                    },
+                    {
+                      "field": "emailVerified",
+                      "equals": true,
+                      "message": "Confirme seu e-mail para acessar sua conta."
                     }
                   ],
                   "validateFields": true
@@ -23809,7 +23855,8 @@
                   "accountType": "cliente",
                   "registered": true,
                   "authenticated": true,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": true
                 },
                 "lab": {
                   "advance": "informar_cidade_manualmente_s0_1_0_2_0_1"
@@ -23824,7 +23871,8 @@
                   "accountType": "cliente",
                   "registered": true,
                   "authenticated": true,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": true
                 },
                 "lab": {
                   "advance": "confirm_manual",
@@ -23851,7 +23899,8 @@
                   "accountType": "cliente",
                   "registered": true,
                   "authenticated": true,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": true
                 },
                 "lab": {
                   "advance": "confirm_auto",
@@ -23867,7 +23916,8 @@
                   "accountType": "cliente",
                   "registered": true,
                   "authenticated": true,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": true
                 },
                 "lab": {
                   "advance": "salvar_preferencias_s0_1_0_1_3_0"
@@ -23882,7 +23932,8 @@
                   "accountType": "cliente",
                   "registered": true,
                   "authenticated": true,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": true
                 },
                 "lab": {
                   "advance": "ir_para_a_home_do_cliente_s0_1_0_5"
@@ -23897,7 +23948,8 @@
                   "accountType": "cliente",
                   "registered": true,
                   "authenticated": true,
-                  "onboardingComplete": true
+                  "onboardingComplete": true,
+                  "emailVerified": true
                 },
                 "lab": {
                   "end": true
@@ -23908,7 +23960,7 @@
           {
             "id": "negada",
             "title": "Permissão negada / caminho manual",
-            "description": "Alternativa manual após falha",
+            "description": "Alternativa manual após falha A confirmação externa de e-mail é representada por uma ponte simulada ao avançar de Cadastro concluído para o Login (C01-D10), sem envio real.",
             "status": "proposed",
             "steps": [
               {
@@ -23920,7 +23972,8 @@
                   "accountType": null,
                   "registered": false,
                   "authenticated": false,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": false
                 },
                 "lab": {
                   "autoMs": 2000
@@ -23935,7 +23988,8 @@
                   "accountType": null,
                   "registered": false,
                   "authenticated": false,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": false
                 },
                 "lab": {
                   "advance": "n12"
@@ -23950,7 +24004,8 @@
                   "accountType": null,
                   "registered": false,
                   "authenticated": false,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": false
                 },
                 "lab": {
                   "advance": "n26"
@@ -23965,7 +24020,8 @@
                   "accountType": null,
                   "registered": false,
                   "authenticated": false,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": false
                 },
                 "lab": {
                   "advance": "n33",
@@ -23989,7 +24045,8 @@
                   "accountType": "cliente",
                   "registered": false,
                   "authenticated": false,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": false
                 },
                 "lab": {
                   "advance": "data_continue",
@@ -24022,7 +24079,8 @@
                   "accountType": "cliente",
                   "registered": false,
                   "authenticated": false,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": false
                 },
                 "lab": {
                   "advance": "n33",
@@ -24049,7 +24107,8 @@
                   "accountType": "cliente",
                   "registered": false,
                   "authenticated": false,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": false
                 },
                 "lab": {
                   "advance": "n65",
@@ -24071,15 +24130,19 @@
                 "id": "negada-08",
                 "pageRef": "registration_complete",
                 "stateRef": 0,
-                "title": "Cadastro concluído",
+                "title": "Cadastro concluído — confirmação de e-mail (ponte simulada)",
                 "context": {
                   "accountType": "cliente",
                   "registered": true,
                   "authenticated": false,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": false
                 },
                 "lab": {
-                  "advance": "n15"
+                  "advance": "n15",
+                  "set": {
+                    "emailVerified": true
+                  }
                 }
               },
               {
@@ -24091,7 +24154,8 @@
                   "accountType": "cliente",
                   "registered": true,
                   "authenticated": false,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": true
                 },
                 "lab": {
                   "advance": "n20",
@@ -24099,12 +24163,17 @@
                     {
                       "field": "email",
                       "equalsField": "authEmail",
-                      "message": "E-mail diferente do cadastro simulado."
+                      "message": "E-mail ou senha incorretos."
                     },
                     {
                       "field": "password",
                       "equalsField": "authPassword",
-                      "message": "Senha diferente do cadastro simulado."
+                      "message": "E-mail ou senha incorretos."
+                    },
+                    {
+                      "field": "emailVerified",
+                      "equals": true,
+                      "message": "Confirme seu e-mail para acessar sua conta."
                     }
                   ],
                   "validateFields": true
@@ -24119,7 +24188,8 @@
                   "accountType": "cliente",
                   "registered": true,
                   "authenticated": true,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": true
                 },
                 "lab": {
                   "advance": "permitir_localizacao_e_continuar_s0_1_0_2_0_0",
@@ -24139,7 +24209,8 @@
                   "accountType": "cliente",
                   "registered": true,
                   "authenticated": true,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": true
                 },
                 "lab": {
                   "advance": "manual_fallback",
@@ -24155,7 +24226,8 @@
                   "accountType": "cliente",
                   "registered": true,
                   "authenticated": true,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": true
                 },
                 "lab": {
                   "advance": "confirm_manual",
@@ -24182,7 +24254,8 @@
                   "accountType": "cliente",
                   "registered": true,
                   "authenticated": true,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": true
                 },
                 "lab": {
                   "advance": "confirm_auto",
@@ -24198,7 +24271,8 @@
                   "accountType": "cliente",
                   "registered": true,
                   "authenticated": true,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": true
                 },
                 "lab": {
                   "advance": "salvar_preferencias_s0_1_0_1_3_0"
@@ -24213,7 +24287,8 @@
                   "accountType": "cliente",
                   "registered": true,
                   "authenticated": true,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": true
                 },
                 "lab": {
                   "advance": "ir_para_a_home_do_cliente_s0_1_0_5"
@@ -24228,7 +24303,8 @@
                   "accountType": "cliente",
                   "registered": true,
                   "authenticated": true,
-                  "onboardingComplete": true
+                  "onboardingComplete": true,
+                  "emailVerified": true
                 },
                 "lab": {
                   "end": true
@@ -24239,7 +24315,7 @@
           {
             "id": "alterar",
             "title": "Alterar cidade detectada",
-            "description": "Corrigir município antes de confirmar",
+            "description": "Corrigir município antes de confirmar A confirmação externa de e-mail é representada por uma ponte simulada ao avançar de Cadastro concluído para o Login (C01-D10), sem envio real.",
             "status": "proposed",
             "steps": [
               {
@@ -24251,7 +24327,8 @@
                   "accountType": null,
                   "registered": false,
                   "authenticated": false,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": false
                 },
                 "lab": {
                   "autoMs": 2000
@@ -24266,7 +24343,8 @@
                   "accountType": null,
                   "registered": false,
                   "authenticated": false,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": false
                 },
                 "lab": {
                   "advance": "n12"
@@ -24281,7 +24359,8 @@
                   "accountType": null,
                   "registered": false,
                   "authenticated": false,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": false
                 },
                 "lab": {
                   "advance": "n26"
@@ -24296,7 +24375,8 @@
                   "accountType": null,
                   "registered": false,
                   "authenticated": false,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": false
                 },
                 "lab": {
                   "advance": "n33",
@@ -24320,7 +24400,8 @@
                   "accountType": "cliente",
                   "registered": false,
                   "authenticated": false,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": false
                 },
                 "lab": {
                   "advance": "data_continue",
@@ -24353,7 +24434,8 @@
                   "accountType": "cliente",
                   "registered": false,
                   "authenticated": false,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": false
                 },
                 "lab": {
                   "advance": "n33",
@@ -24380,7 +24462,8 @@
                   "accountType": "cliente",
                   "registered": false,
                   "authenticated": false,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": false
                 },
                 "lab": {
                   "advance": "n65",
@@ -24402,15 +24485,19 @@
                 "id": "alterar-08",
                 "pageRef": "registration_complete",
                 "stateRef": 0,
-                "title": "Cadastro concluído",
+                "title": "Cadastro concluído — confirmação de e-mail (ponte simulada)",
                 "context": {
                   "accountType": "cliente",
                   "registered": true,
                   "authenticated": false,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": false
                 },
                 "lab": {
-                  "advance": "n15"
+                  "advance": "n15",
+                  "set": {
+                    "emailVerified": true
+                  }
                 }
               },
               {
@@ -24422,7 +24509,8 @@
                   "accountType": "cliente",
                   "registered": true,
                   "authenticated": false,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": true
                 },
                 "lab": {
                   "advance": "n20",
@@ -24430,12 +24518,17 @@
                     {
                       "field": "email",
                       "equalsField": "authEmail",
-                      "message": "E-mail diferente do cadastro simulado."
+                      "message": "E-mail ou senha incorretos."
                     },
                     {
                       "field": "password",
                       "equalsField": "authPassword",
-                      "message": "Senha diferente do cadastro simulado."
+                      "message": "E-mail ou senha incorretos."
+                    },
+                    {
+                      "field": "emailVerified",
+                      "equals": true,
+                      "message": "Confirme seu e-mail para acessar sua conta."
                     }
                   ],
                   "validateFields": true
@@ -24450,7 +24543,8 @@
                   "accountType": "cliente",
                   "registered": true,
                   "authenticated": true,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": true
                 },
                 "lab": {
                   "advance": "permitir_localizacao_e_continuar_s0_1_0_2_0_0",
@@ -24470,7 +24564,8 @@
                   "accountType": "cliente",
                   "registered": true,
                   "authenticated": true,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": true
                 },
                 "lab": {
                   "advance": "change_city",
@@ -24486,7 +24581,8 @@
                   "accountType": "cliente",
                   "registered": true,
                   "authenticated": true,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": true
                 },
                 "lab": {
                   "advance": "confirm_manual",
@@ -24513,7 +24609,8 @@
                   "accountType": "cliente",
                   "registered": true,
                   "authenticated": true,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": true
                 },
                 "lab": {
                   "advance": "confirm_auto",
@@ -24529,7 +24626,8 @@
                   "accountType": "cliente",
                   "registered": true,
                   "authenticated": true,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": true
                 },
                 "lab": {
                   "advance": "salvar_preferencias_s0_1_0_1_3_0"
@@ -24544,7 +24642,8 @@
                   "accountType": "cliente",
                   "registered": true,
                   "authenticated": true,
-                  "onboardingComplete": false
+                  "onboardingComplete": false,
+                  "emailVerified": true
                 },
                 "lab": {
                   "advance": "ir_para_a_home_do_cliente_s0_1_0_5"
@@ -24559,7 +24658,8 @@
                   "accountType": "cliente",
                   "registered": true,
                   "authenticated": true,
-                  "onboardingComplete": true
+                  "onboardingComplete": true,
+                  "emailVerified": true
                 },
                 "lab": {
                   "end": true
@@ -24706,7 +24806,8 @@
             "authPassword": "Demo-AJ-123!",
             "recoveryEmail": "joao@example.test",
             "newPassword": "",
-            "newPasswordConfirmation": ""
+            "newPasswordConfirmation": "",
+            "emailVerified": false
           },
           "note": "Dados inteiramente fictícios; CPF, telefone e CEP não são válidos para produção. Cidades disponíveis são apenas uma amostra para simulação. Nenhum serviço, GPS, API ou banco real é acionado."
         },
@@ -24816,12 +24917,12 @@
       },
       "login": {
         "current": "E-mail e senha; autentica, identifica perfil e vai à Home. Guard verifica onboardingComplete. Google e Apple desabilitados.",
-        "rule": "Backend informa perfil e conclusão; onboarding pendente segue para o fluxo correspondente. Dados intermediários só no navegador. Retomar rascunho local na mesma sessão/navegador: ponto a confirmar.",
-        "vars": "accountType, onboardingComplete, sessão",
+        "rule": "Backend informa perfil e conclusão; onboarding pendente segue para o fluxo correspondente. Dados intermediários só no navegador. Retomar rascunho local na mesma sessão/navegador: ponto a confirmar. Exigir e-mail confirmado antes de liberar primeiro acesso (C01-D10). Validações e estados de erro/carregamento e disponibilidade de reenvio definidos em C01-D11. Login social adiado: preservar Google e Apple visíveis e desabilitados, sem ações (C01-D12).",
+        "vars": "accountType, onboardingComplete, sessão, emailVerified",
         "next": "Onboarding / Home / Criar conta / recuperação",
         "status": "Em revisão",
-        "heading": "Login — PARCIALMENTE DEFINIDA (C01-D01, D02)",
-        "notes": "- ID `login` | `/entrar`.\n- Atual: e-mail, senha, Entrar, Esqueci minha senha, Criar uma conta, Google e Apple (desabilitados no Front de referência).\n- Decidido: autenticação comum; a resposta do backend identifica tipo de usuário e conclusão do onboarding. Nenhuma escolha manual de perfil no login.\n- Cliente com onboarding concluído → `/cliente/home`; Cliente com onboarding pendente → fluxo de onboarding; Advogado → Home/guard do seu perfil. Credenciais inválidas não iniciam sessão.\n- Criar conta → `/cadastro/tipo-conta`; recuperação → `/esqueceu-senha`. Google e Apple continuam pendências P14-001 e P14-002; não apresentar como integrações homologadas.\n- Recuperação de senha definida em C01-D09; particularidade Firebase em C01-P06. Ainda revisar regras de erro, validação e comportamento de primeiro acesso social. Não criar novos campos ou telas sem necessidade demonstrada.\n- A recuperação é compartilhada por todos os perfis e não exige sessão; ver bloco auth.",
+        "heading": "Login — PARCIALMENTE DEFINIDA (C01-D01, D02, D09, D10, D11, D12)",
+        "notes": "- ID `login` | `/entrar`.\n- Atual: e-mail, senha, Entrar, Esqueci minha senha, Criar uma conta, Google e Apple (desabilitados no Front de referência).\n- Decidido: autenticação comum; a resposta do backend identifica tipo de usuário e conclusão do onboarding. Nenhuma escolha manual de perfil no login.\n- Cliente com onboarding concluído → `/cliente/home`; Cliente com onboarding pendente → fluxo de onboarding; Advogado → Home/guard do seu perfil. Credenciais inválidas não iniciam sessão.\n- Criar conta → `/cadastro/tipo-conta`; recuperação → `/esqueceu-senha`. Google e Apple permanecem visíveis e desabilitados por decisão C01-D12; implementação futura nas pendências P14-001 e P14-002.\n- Recuperação de senha definida em C01-D09; particularidade Firebase em C01-P06. Validações e mensagens definidas em C01-D11; primeiro acesso social será revisado na fase futura, conforme C01-D12. Não criar novos campos ou telas sem necessidade demonstrada.\n- A recuperação é compartilhada por todos os perfis e não exige sessão; ver bloco auth.\n- C01-D10: mesmo com credenciais válidas, e-mail não confirmado bloqueia o acesso; ação de reenvio e mensagem de bloqueio aprovadas em C01-D11; detalhes operacionais do reenvio ainda em revisão. Google/Apple adiados, sem alteração do visual.\n- C01-D11: consultar bloco auth e decisão vinculada para mensagens, estados e critérios de aceite.\n- C01-D12: consultar roteiro técnico no registro de decisão; não há ação, navegação ou chamada externa nos botões sociais.",
         "route": "/entrar",
         "title": "Login",
         "visualSource": "Projeto 13 / contrato_aplicacao.json",
@@ -24829,19 +24930,19 @@
         "transitions": [
           {
             "action": "Entrar",
-            "condition": "Cliente com onboarding pendente",
+            "condition": "Credenciais válidas e e-mail confirmado no cadastro por e-mail; Cliente com onboarding pendente",
             "target": "client_onboarding_location",
             "status": "approved"
           },
           {
             "action": "Entrar",
-            "condition": "Cliente com onboarding concluído",
+            "condition": "Credenciais válidas e e-mail confirmado no cadastro por e-mail; Cliente com onboarding concluído",
             "target": "client_home",
             "status": "approved"
           },
           {
             "action": "Entrar",
-            "condition": "Advogado",
+            "condition": "Credenciais válidas e e-mail confirmado no cadastro por e-mail; Advogado",
             "target": "/advogado/home",
             "status": "approved"
           },
@@ -24849,7 +24950,7 @@
             "action": "Entrar",
             "condition": "Credenciais inválidas",
             "target": "login",
-            "status": "review"
+            "status": "approved"
           },
           {
             "action": "Criar uma conta",
@@ -24865,9 +24966,21 @@
           },
           {
             "action": "Google / Apple",
-            "condition": "Integração pendente",
+            "condition": "Botões visíveis e desabilitados nesta versão; nenhuma ação ou integração (C01-D12).",
             "target": null,
-            "status": "pending"
+            "status": "approved"
+          },
+          {
+            "action": "Entrar",
+            "condition": "Credenciais válidas; e-mail ainda não confirmado",
+            "target": "login",
+            "status": "approved"
+          },
+          {
+            "action": "Reenviar confirmação",
+            "condition": "Credenciais corretas, e-mail não confirmado; detalhes de reenvio pendentes",
+            "target": "login",
+            "status": "approved"
           }
         ],
         "sourceRefs": [
@@ -25029,11 +25142,11 @@
       "registration_review": {
         "current": "Resume conta, contato, endereço, documentos legais e acesso. Criar conta envia cadastro comum.",
         "rule": "Confirmar que apenas dados do cadastro comum são gravados neste momento; onboardingComplete inicia falso.",
-        "vars": "Rascunho comum → conta persistida",
+        "vars": "Rascunho comum → conta persistida; emailVerified inicialmente falso",
         "next": "Cadastro concluído",
         "status": "A revisar",
         "heading": "Revisão do cadastro — EM REVISÃO",
-        "notes": "- ID `registration_review` | `/cadastro/revisao`.\n- Atual: resumo e edição dos blocos; senha não exibida; Criar conta envia cadastro comum.\n- Regra de integração: criar conta antes de autenticar; separar dados do cadastro comum dos dados do onboarding. Iniciar o onboarding como não concluído. Não considerar o aceite legal ou cadastro concluído sem sucesso da operação.\n- Próxima rota: `/cadastro/concluido`.",
+        "notes": "- ID `registration_review` | `/cadastro/revisao`.\n- Atual: resumo e edição dos blocos; senha não exibida; Criar conta envia cadastro comum.\n- Regra de integração: criar conta antes de autenticar; separar dados do cadastro comum dos dados do onboarding. Iniciar o onboarding como não concluído. Não considerar o aceite legal ou cadastro concluído sem sucesso da operação.\n- Próxima rota: `/cadastro/concluido`.\n- C01-D10: conta criada por e-mail ainda não verificada; confirmação obrigatória antes do primeiro acesso.",
         "route": "/cadastro/revisao",
         "title": "Revisão do cadastro",
         "visualSource": "Projeto 13 / contrato_aplicacao.json",
@@ -25072,12 +25185,12 @@
       },
       "registration_complete": {
         "current": "Confirma criação da conta; Ir para o acesso retorna ao Login.",
-        "rule": "Manter retorno ao Login no caminho de cadastro.",
-        "vars": "Conta criada",
-        "next": "Login",
+        "rule": "Manter retorno ao Login no caminho de cadastro. Confirmar e-mail antes do primeiro acesso (C01-D10).",
+        "vars": "Conta criada; emailVerified",
+        "next": "Confirmação externa de e-mail → Login; acesso bloqueado enquanto não confirmado.",
         "status": "Caminho definido · tela em revisão",
         "heading": "Cadastro concluído — CAMINHO ACORDADO, TELA EM REVISÃO",
-        "notes": "- ID `registration_complete` | `/cadastro/concluido`.\n- Atual: botão **Ir para o acesso** → `/entrar`.\n- Decidido para o roteiro C01-B: retornar ao Login e autenticar antes de iniciar onboarding. Não substituir por login automático sem decisão.\n- Conteúdo e aspecto da tela não receberam aprovação integral.",
+        "notes": "- ID `registration_complete` | `/cadastro/concluido`.\n- Atual: botão **Ir para o acesso** → `/entrar`.\n- Decidido para o roteiro C01-B: retornar ao Login e autenticar antes de iniciar onboarding. Não substituir por login automático sem decisão.\n- Conteúdo e aspecto da tela não receberam aprovação integral.\n- C01-D10: orientar a confirmação por e-mail antes do Login; texto visual e reenvio a detalhar. Na simulação positiva o avanço representa também a confirmação externa fictícia.",
         "route": "/cadastro/concluido",
         "title": "Cadastro concluído",
         "visualSource": "Projeto 13 / contrato_aplicacao.json",
@@ -25088,6 +25201,12 @@
             "condition": "",
             "target": "login",
             "status": "review"
+          },
+          {
+            "action": "Abrir link de confirmação (evento externo)",
+            "condition": "Verificação válida da identidade/e-mail",
+            "target": "login",
+            "status": "approved"
           }
         ],
         "sourceRefs": [
@@ -25577,8 +25696,8 @@
       },
       {
         "id": "C01-P05",
-        "title": "Fechar validações do Login e cadastro comum, fluxo social e documentos legais.",
-        "text": "Recuperação por e-mail aprovada em C01-D09; a particularidade do prazo Firebase está em C01-P06. Permanecem validações de login, cadastro comum, login social e documentos legais; não presumir aprovação.",
+        "title": "Fechar cadastro comum, detalhes do reenvio de confirmação e documentos legais.",
+        "text": "Recuperação aprovada em C01-D09; validade Firebase em C01-P06. Confirmação obrigatória em C01-D10; validações e mensagens do Login e disponibilidade do reenvio em C01-D11. Login social adiado com botões desabilitados em C01-D12; fluxo futuro permanece nas pendências P14-001/P14-002, fora do escopo inicial. Permanecem prazo/frequência e mensagens de retorno do reenvio, tratamento de link de confirmação, campos e regras de cadastro comum e documentos legais. Não presumir aprovação.",
         "status": "pending"
       },
       {
@@ -25592,6 +25711,24 @@
         "title": "Recuperação Firebase: validade nativa versus prazo de 60 minutos",
         "status": "pending",
         "text": "A prioridade explícita é evitar cobrança e Cloud Functions. A API nativa não expõe configuração documentada de validade de 60 minutos. Recomenda-se aceitar o prazo nativo do Firebase para esta plataforma, preservando 60 minutos no Node/Mongo; a exceção ainda não foi aprovada. Não criar Function, mecanismo de autenticação paralelo no banco, serviço pago ou ativar Blaze automaticamente para impor paridade de prazo. Validar cotas e comportamento nativo na implementação. Se houver incompatibilidade de produto, voltar à decisão antes de introduzir infraestrutura."
+      },
+      {
+        "id": "C01-D10",
+        "title": "Confirmação obrigatória do e-mail antes do primeiro acesso",
+        "status": "approved",
+        "text": "## Regra aprovada — confirmação antes do primeiro acesso\nA conta é criada pelo cadastro comum, mas seu e-mail deve ser confirmado antes de liberar o primeiro acesso à aplicação, inclusive onboarding e Home. Conta criada não equivale a conta verificada. Após confirmar o e-mail pelo link recebido, João retorna ao Login e utiliza suas credenciais, sem login automático. A checagem de confirmação integra a autenticação comum; não acrescentar escolha de perfil. A regra vale para o cadastro por e-mail; o tratamento de identidades Google/Apple permanece em C01-P05. Não alterar o fluxo de recuperação C01-D09 nem decidir a exceção de validade do Firebase C01-P06.\n\n## Proposta técnica para consolidação (não homologada)\nPreservar `registration_complete` e `login`, header/título oficiais. Informar na conclusão que é necessário confirmar o e-mail. Propor reenvio com proteção contra abuso, mensagens sem expor existência de contas, tratamento de link inválido/expirado e falha de envio; texto, prazo, tela/estado de confirmação e mecanismo de reenvio ainda não definidos. Não permitir acesso protegido somente porque o cadastro retornou sucesso. Verificação deve ser vinculada à identidade e ao e-mail atual, com autoridade na camada confiável. Não criar sessão de produto para conta não verificada.\n\n## Paralelo das três estruturas\n**HTML/JS:** usar o contrato visual existente e estado fictício `emailVerified`. Os quatro cenários positivos simulam o evento externo de confirmação ao avançar da conclusão ao Login; a passagem é uma ponte declarativa, não comprovação de envio ou abertura de link real. O Login simulado exige o estado verdadeiro. Cenários de reenvio e falha ficam para definição e homologação; motor preservado.\n\n**Next.js / Node.js / MongoDB:** aproveitar infraestrutura de e-mail do C01-D09 (Nodemailer/SMTP Gmail, sujeita a cotas). Propor verificador aleatório de uso único, armazenado como hash e associado à identidade/e-mail, validade conferida na consulta ao banco, confirmação atômica e estado de e-mail verificado na camada de autenticação. Separar finalidade dos tokens de recuperação e de confirmação. API nega sessão protegida antes da verificação; sem cron, fila, Function ou serviço pago adicional. Não fixar prazo de verificação sem decisão. Rotas/payloads e persistência física serão consolidados posteriormente.\n\n**Flutter / Firebase:** priorizar `firebase_auth`, `sendEmailVerification()`, `emailVerified`, atualização do usuário (`reload`) e do ID token quando necessário. Usar confirmação nativa por link, com manipulação visual a definir, sem Cloud Functions nem duplicação de tokens ou status no Firestore. O Firebase Auth pode autenticar tecnicamente uma conta ainda não verificada: bloquear o acesso de produto e aplicar regras de segurança/autorizações confiáveis que exijam o claim `email_verified` nas operações protegidas; não confiar apenas na interface. Tratar reenvio e limites nativos. Sem ativar Blaze ou contratar serviços sem aprovação. Integração e paridade visual serão testadas na fase de implementação.\n\n## Matriz de impacto preliminar\nM01 ATUALIZAR estados e transições de cadastro concluído e Login; eventual destino do link a definir. M02 PRESERVAR header/título e padrões oficiais. M04 COMPLEMENTAR estado lógico de verificação do e-mail da identidade (ex.: `emailVerified` booleano inicialmente falso, metadados necessários de confirmação a avaliar); `users.email` existe e não há campo explícito de verificação no modelo atual; Firebase Auth é fonte do estado em sua plataforma. M10 ATUALIZAR blocos auth/signup, metadados e caminhos positivos por esta decisão. Front ATUALIZAR futuramente `aplicacoes/front/src/app/hooks/useScreen.ts`, rotas `/cadastro/concluido` e `/entrar` e serviços/guards afetados; Mock ATUALIZAR futuramente `aplicacoes/mock/runtime.mjs` e operações de autenticação/cadastro relacionadas, simulando verificação por conta. M05–M07/M09 COMPLEMENTAR rastreabilidade pelo ID C01-D10. M03 e M08 PRESERVAR. Não presumir novas rotas ou schema físico aprovados.\n\n## Critérios de aceite futuros\nCadastro cria conta não verificada; login com credenciais corretas mas e-mail não confirmado não libera área protegida; após confirmação válida, Login normal direciona ao onboarding ou Home conforme estado; links inválidos, expirados e reutilizados não concedem acesso; recuperação de senha continua independente; validar reenvio, cotas, regras de autorização e paridade visual. Sem serviço pago novo. Estado: definido, não consolidado, implementado ou homologado."
+      },
+      {
+        "id": "C01-D11",
+        "title": "Login — validações, mensagens e estados de autenticação",
+        "status": "approved",
+        "text": "## Definição funcional aprovada\nPreservar o formulário existente. E-mail vazio: “Informe seu e-mail.” E-mail inválido: “Informe um e-mail válido.” Senha vazia: “Informe sua senha.” E-mail ou senha incorretos (inclusive conta inexistente): “E-mail ou senha incorretos.” Credenciais corretas com e-mail não confirmado: “Confirme seu e-mail para acessar sua conta.” Disponibilizar ação de reenvio de confirmação nessa situação. Falha de conexão: “Não foi possível conectar. Tente novamente.” Autenticação em andamento: exibir carregamento e impedir cliques repetidos. Não revelar separadamente a inexistência da conta. Preservar C01-D01, D09 e D10. Reenvio: disponibilidade aprovada; prazo, frequência, texto de retorno e tratamento de link de confirmação ainda em revisão. Login social e cadastro comum continuam em C01-P05.\n\n## Paralelo técnico — propostas para consolidação\n**HTML/JS:** preservar contrato e executor. Nos quatro retornos positivos ao Login, utilizar mensagem genérica nos checks de credenciais e mensagem aprovada de e-mail não confirmado; não modificar os avanços do Login inicial, que conduzem ao cadastro. Validações de formato, loading, falha de rede e ação de reenvio não são comprovadas pelo executor sequencial; registrar para futura homologação, sem alterar motor.\n\n**Next.js / Node.js / MongoDB:** validação de presença/formato no Front e API; não aplicar política de criação de senha ao Login. A API autentica antes de informar estado de confirmação; resposta genérica para conta inexistente/senha errada, sem divergência reveladora. Reenvio vinculado a prova de credenciais válidas, sem liberar sessão de produto; reaproveitar infraestrutura Nodemailer/SMTP e regras de proteção contra abuso. Mapear falhas de transporte e estado de carregamento no Front, sem novas dependências pagas. Contratos de erro e detalhes do reenvio serão consolidados posteriormente.\n\n**Flutter / Firebase:** usar validação local de presença/formato, `firebase_auth` e `signInWithEmailAndPassword`; mapear erros de credencial, inclusive conta inexistente, à mensagem genérica, e falhas de rede à mensagem aprovada. Após autenticação técnica válida, verificar `emailVerified`; bloquear área protegida e disponibilizar reenvio nativo `sendEmailVerification()` sem Cloud Functions, sem Firestore redundante e sem acesso de produto até confirmação, conforme C01-D10. Manter proteção por regras confiáveis e atualizar estado/token quando necessário. Respeitar cotas e limites nativos, não ativar Blaze. Loading no estado local da interface. Não fixar limites de reenvio neste registro.\n\n## Curadoria e impactos\nM01 COMPLEMENTAR estados de erro/carregamento e reenvio de login; M02 PRESERVAR componentes compartilhados (avaliar variantes existentes antes de criar novas); M04 PRESERVAR modelagem atual nesta decisão, sem persistir estados efêmeros de formulário; ver C01-D10 para verificação. M10 ATUALIZAR metadados, bloco auth e mensagens dos checks existentes. Front/Mock ATUALIZAR posteriormente autenticação, tratamento de erros, estados e reenvio; M05–M07/M09 COMPLEMENTAR rastreabilidade e testes; M03/M08 PRESERVAR. Não criar tela, rota ou serviço pago por antecipação.\n\n## Critérios de aceite futuros\nVerificar cada mensagem aprovada, credenciais incorretas sem enumeração de conta, bloqueio de conta não verificada, reenvio sem acesso protegido, falha de conexão com nova tentativa, loading e bloqueio de cliques repetidos; preservar encaminhamento por perfil e onboarding. Validar nas três estruturas conforme suas capacidades. Estado definido, não consolidado, implementado ou homologado."
+      },
+      {
+        "id": "C01-D12",
+        "title": "Login social — adiado, botões visíveis e desabilitados",
+        "status": "approved",
+        "text": "## Decisão aprovada\nVersão inicial somente e-mail e senha. Preservar os dois botões Google e Apple, separador, textos e layout; ambos desabilitados, sem clique, autenticação ou chamada externa. Não remover os elementos nem contratar serviços. Implementação futura permanece pendente (P14-001/P14-002); roteiro abaixo é proposta técnica, não implementação autorizada.\n\n# Guia de implementação futura — Login Google e Apple\n\n**AdvogadoJá Plus · C01-D12 · P14-001 / P14-002**\n\nEstado: adiamento definido; implementação futura proposta, não autorizada nem homologada. A versão inicial utiliza exclusivamente e-mail e senha. Os botões Google e Apple e o separador continuam visíveis no Login, desabilitados e sem ações. Este roteiro é o detalhamento técnico da decisão C01-D12, não uma autorização de ativação. Revalidar SDKs, preços e regras das lojas quando a implementação for autorizada.\n\n## 1. Regras comuns e pré-requisitos\n\n1. Preservar a identidade visual, o header, a faixa de título e a composição do Login. Respeitar os requisitos de marca e acessibilidade de cada provedor ao ativar os botões; eventuais diferenças visuais exigem curadoria.\n2. Definir previamente o comportamento do primeiro acesso social, o vínculo com conta existente, a verificação do e-mail do provedor, os campos obrigatórios faltantes e a recuperação de acesso de contas sem senha. Não decidir essas questões silenciosamente. O perfil e o onboarding continuam sendo determinados pelo contexto da conta, nunca escolhidos no Login de uma conta existente.\n3. Usar a identidade estável do provedor (issuer + subject, ou UID do Firebase com vínculo nativo), não apenas e-mail. Evitar contas duplicadas. Para vincular uma conta existente, exigir prova confiável de posse das identidades conforme política aprovada; não mesclar automaticamente só por coincidência de e-mail. Considerar o comportamento automático de vínculo do Firebase com provedores confiáveis antes de escolher a política.\n4. Não usar a autenticação social para contornar confirmação de e-mail, cadastro comum, termos ou autorização do perfil. Tratar o e-mail privado da Apple (relay) e atributos ausentes; não presumir que nome/e-mail sejam sempre retornados.\n5. Usar HTTPS, validar credenciais na camada confiável e manter chaves privadas fora do cliente e do repositório. Separar ambientes de teste e produção. Não habilitar serviços pagos, Blaze ou adesão à Apple sem autorização.\n\n## 2. HTML / CSS / JavaScript — Estúdio e laboratório\n\n1. Preservar `pages.login`, nós `n22` (Google) e `n23` (Apple), `properties.disabled: true`, e o separador existente. O motor já interpreta a propriedade como botão nativo desabilitado e não conecta handlers de clique a esses nós.\n2. Somente após aprovação do fluxo social, declarar cenários de sucesso, cancelamento, falha, primeiro acesso, vínculo e retorno por referências de tela, estados e eventos fictícios. Não usar SDK real, credenciais, redirecionamentos externos ou banco remoto no laboratório.\n3. Avaliar se o executor sequencial suporta os novos cenários; registrar eventual extensão necessária separadamente, sem código executável dentro do JSON. Homologar navegação e paridade visual.\n\n## 3. Next.js / Node.js / MongoDB — Google\n\n1. No Google Cloud Console, configurar a tela de consentimento e o cliente OAuth para Web; cadastrar origens HTTPS autorizadas e redirecionamentos exatos conforme o modo escolhido. Usar apenas escopos de identidade necessários. Configurar usuários de teste e requisitos de publicação.\n2. No Next.js, integrar Google Identity Services (`https://accounts.google.com/gsi/client`), inicializar com o Client ID público e renderizar o botão oficial ou solução compatível com a marca. Tratar cancelamento e carregamento. Não usar o antigo Google Sign-In JS como padrão novo.\n3. Enviar a credencial ID token à API Node por HTTPS, com proteção CSRF/nonce conforme o fluxo. Proposta: instalar `google-auth-library` e utilizar `OAuth2Client.verifyIdToken({idToken, audience: GOOGLE_CLIENT_ID})`; verificar assinatura, emissor, audiência, validade e nonce quando aplicável. Não confiar em e-mail/nome enviados isoladamente pelo Front.\n4. Resolver a identidade por `sub` e emissor, aplicar as políticas aprovadas de vínculo, verificação e cadastro. Em MongoDB, avaliar uma relação de identidades externas com índice único por provedor/emissor e subject; criar somente na consolidação do M04. Não armazenar tokens de acesso se não houver necessidade.\n5. Reaproveitar a emissão de sessão, guards e roteamento por perfil/onboarding existentes; erros genéricos e proteção contra abuso. Testar antes de habilitar o botão.\n\n## 4. Next.js / Node.js / MongoDB — Apple\n\n1. Confirmar autorização de custo e pré-requisitos Apple Developer Program. Criar/associar App ID principal com Sign in with Apple, Services ID para Web, domínios e URLs de retorno. Gerar chave privada e guardar Team ID, Key ID, Services ID e chave exclusivamente em configuração segura do servidor (identificadores públicos conforme necessidade).\n2. Integrar Sign in with Apple JS no Next.js ou fluxo oficial de autorização; gerar `state` e `nonce` seguros, correlacionados à tentativa. Usar callback HTTPS compatível com a resposta Apple (`form_post` quando aplicável), com validação de state.\n3. Na API Node, trocar authorization code pelo endpoint de token da Apple usando client secret JWT assinado ES256 no servidor, conforme documentação vigente. Validar ID token usando chaves públicas oficiais, assinatura, issuer, audience, expiração e nonce; biblioteca JWT/JWKS como `jose` é candidata, não dependência instalada agora. Não logar tokens ou chaves.\n4. Identificar pelo subject Apple; tratar retorno inicial de nome, e-mail oculto/relay, conflitos e vínculo conforme política aprovada. Registrar remetentes do relay se forem necessários e tratar revogação/remoção de conta conforme requisitos aplicáveis.\n5. Reutilizar sessão, guards e regras de produto. Validar callback, expiração, replay, cancelamento e erros; habilitar apenas após aprovação e testes.\n\n## 5. Flutter / Firebase — Google\n\n1. Configurar projeto Firebase existente e apps Android/iOS/Web conforme alvos, com FlutterFire CLI/configuração gerada, identificadores corretos e arquivos de configuração oficiais. Confirmar que Spark atende ao caso; não habilitar faturamento.\n2. Habilitar Google em Authentication > Sign-in method somente na fase autorizada; cadastrar SHA-1/SHA-256 dos certificados Android pertinentes, incluindo assinatura de distribuição, e configurações OAuth/URL schemes no iOS quando necessárias.\n3. Integrar `firebase_auth` e `google_sign_in` nas versões compatíveis do projeto. Nas plataformas nativas, obter credencial Google e entregar ao Firebase com `GoogleAuthProvider.credential` e `signInWithCredential`; no Flutter Web, utilizar `GoogleAuthProvider` com popup ou redirect conforme SDK e ambiente. Usar a documentação da versão efetivamente instalada.\n4. Para vínculo explícito, usar mecanismos nativos de linking (`linkWithCredential` ou equivalentes suportados), com autenticação prévia e tratamento de conflito; verificar comportamentos automáticos do Auth. Usar UID como identidade de autenticação e reaproveitar perfil existente. Firestore apenas para dados de domínio necessários, nunca para duplicar senhas ou tokens do Auth.\n5. Aplicar regras de segurança confiáveis para dados protegidos, verificação de e-mail e autorização conforme decisões consolidadas; não confiar em flags locais. Testar estados e só então habilitar o botão.\n\n## 6. Flutter / Firebase — Apple\n\n1. Após autorização, configurar Apple Developer (App ID, capability Sign in with Apple no iOS/Xcode, Services ID/domínios/retorno e chave quando exigidos pelo alvo). Configurar provedor Apple no Firebase Auth; seguir o callback indicado pelo console para Web/Android. Não embutir chave privada no Flutter.\n2. Usar `firebase_auth` com `AppleAuthProvider` e `signInWithProvider` em plataformas nativas compatíveis, ou popup/redirect no Web, conforme documentação vigente. Se o SDK/alvo exigir fluxo nativo separado, avaliar `sign_in_with_apple` com nonce aleatório, hash e credencial Apple entregue ao Auth; não criar Cloud Function por padrão.\n3. Resolver UID e vínculo via mecanismos do Firebase Auth. Tratar relay, dados retornados só na primeira autorização, cancelamento, revogação e conflitos. Aplicar regras de cadastro, verificação e autorização de produto; não persistir tokens/senhas no Firestore.\n4. Testar em dispositivo e ambientes de distribuição pertinentes; conferir requisitos atuais da App Store, inclusive autenticação equivalente quando aplicável, e habilitar apenas com aceite.\n\n## 7. Custos, impactos e critérios de aceite\n\n- HTML: custo externo zero na simulação. Node: reaproveitar API e banco; bibliotecas candidatas gratuitas, infraestrutura sujeita a custos. Firebase: priorizar Auth nativo no Spark, sem Cloud Functions, sem duplicações no Firestore; confirmar cotas e condições antes de ativar. Apple Developer Program atualmente indica US$ 99/ano (ou valor local; possíveis isenções elegíveis). Nenhum custo ou contratação foi autorizado.\n- M01/M02: preservar catálogo e componentes atuais, documentar estado desabilitado; variantes de marca somente se necessárias. M04: preservar modelagem atual, analisar identidade/vínculo futuro. M10: decisão e roteiro. M05–M07/M09: acompanhar pendências P14-001/P14-002 e testes futuros. Front/Mock: preservados agora; atualização seletiva posterior. M03/M08: preservar.\n- Agora: botões e separador visíveis, botões sem clique ou foco de ativação, sem chamada externa, e-mail/senha e recuperação intactos. Futuro: testar sucesso, cancelamento, credencial inválida, replay, conta existente, e-mail privado, cadastro incompleto, autorização, erros de rede, regressão e custo. Só habilitar o provedor que estiver autorizado e homologado.\n\n## 8. Referências oficiais para a implementação\n\n- Google Identity Services — validação de token: https://developers.google.com/identity/gsi/web/guides/verify-google-id-token\n- Google — boas práticas: https://developers.google.com/identity/siwg/best-practices\n- Apple — configuração Web: https://developer.apple.com/help/account/capabilities/configure-sign-in-with-apple-for-the-web/\n- Apple — configuração do ambiente: https://developer.apple.com/documentation/signinwithapple/configuring-your-environment-for-sign-in-with-apple\n- Apple — programa e custos: https://developer.apple.com/help/account/membership/program-enrollment/\n- Firebase Flutter — identidade federada: https://firebase.google.com/docs/auth/flutter/federated-auth\n- Firebase Flutter — vínculo de contas: https://firebase.google.com/docs/auth/flutter/account-linking\n- Firebase Flutter — configuração: https://firebase.google.com/docs/auth/flutter/start\n"
       }
     ],
     "authority": {
@@ -25633,7 +25770,7 @@
       {
         "id": "auth",
         "title": "Inicialização e autenticação",
-        "scope": "Abertura, sessão, autenticação e recuperação de senha. Login social e demais validações permanecem em revisão.",
+        "scope": "Abertura, sessão, autenticação, recuperação e validações de Login. Login social adiado (botões visíveis e desabilitados); detalhes operacionais de confirmação permanecem em revisão.",
         "pageRefs": [
           "splash",
           "welcome",
@@ -25648,9 +25785,12 @@
           "C01-P04",
           "C01-P05",
           "C01-D09",
-          "C01-P06"
+          "C01-P06",
+          "C01-D10",
+          "C01-D11",
+          "C01-D12"
         ],
-        "definition": "A regra de entrada é compartilhada pelas telas. Ver decisões vinculadas; não presumir que a proposta já está no Front.\n\n## Diretriz transversal de implementação\nUma definição funcional e visual, três estruturas: HTML/JS declarativo, Next.js/Node.js/MongoDB e Flutter/Firebase. Reutilizar os recursos nativos e existentes; priorizar plano gratuito e evitar Cloud Functions, serviços pagos, operações e armazenamento redundantes. Registrar por decisão bibliotecas, limites, alternativas de baixo custo, impacto lógico dos dados e lacunas de paridade. Não introduzir serviço faturável ou mudar plano sem aprovação. A recuperação de senha exemplifica esta diretriz em C01-D09/C01-P06."
+        "definition": "A regra de entrada é compartilhada pelas telas. Ver decisões vinculadas; não presumir que a proposta já está no Front.\n\n## Diretriz transversal de implementação\nUma definição funcional e visual, três estruturas: HTML/JS declarativo, Next.js/Node.js/MongoDB e Flutter/Firebase. Reutilizar os recursos nativos e existentes; priorizar plano gratuito e evitar Cloud Functions, serviços pagos, operações e armazenamento redundantes. Registrar por decisão bibliotecas, limites, alternativas de baixo custo, impacto lógico dos dados e lacunas de paridade. Não introduzir serviço faturável ou mudar plano sem aprovação. A recuperação de senha exemplifica esta diretriz em C01-D09/C01-P06.\n\nA confirmação do e-mail antes do primeiro acesso é obrigatória (C01-D10); detalhes técnicos e estados visuais ainda em revisão.\n\nValidações, mensagens, carregamento e disponibilidade de reenvio no Login aprovados (C01-D11). Detalhes operacionais de reenvio continuam em C01-P05. Login social adiado conforme C01-D12; manter os botões visíveis e desabilitados, com roteiro de implementação futura para as três estruturas."
       },
       {
         "id": "signup",
@@ -25665,9 +25805,10 @@
         ],
         "decisionRefs": [
           "C01-D03",
-          "C01-P05"
+          "C01-P05",
+          "C01-D10"
         ],
-        "definition": "Bloco ainda em revisão. Preservar a sequência de cadastro e retorno ao Login como proposta de jornada; validar campos e regras no Front."
+        "definition": "Bloco ainda em revisão. Preservar a sequência de cadastro e retorno ao Login como proposta de jornada; validar campos e regras no Front.\n\nA confirmação do e-mail antes do primeiro acesso é obrigatória (C01-D10); detalhes técnicos e estados visuais ainda em revisão."
       },
       {
         "id": "onboarding",
@@ -25842,7 +25983,7 @@
           }
         }
       },
-      "note": "Execução sequencial declarativa. Ações de laboratório são propostas de simulação, não comprovação de implementação nem aprovação de regra. Cada caminho usa as mesmas páginas; a sequência determina o próximo destino."
+      "note": "Execução sequencial declarativa. Ações de laboratório são propostas de simulação, não comprovação de implementação nem aprovação de regra. Cada caminho usa as mesmas páginas; a sequência determina o próximo destino. C01-D10: o avanço de Cadastro concluído representa a confirmação fictícia externa nos quatro caminhos positivos; não verifica links reais. Casos negativos de confirmação aguardam definição de estados e reenvio. C01-D11: checks existentes nos retornos ao Login usam mensagens aprovadas; reenvio, rede, formato e carregamento não homologados neste executor."
     }
   }
 }
