@@ -5,7 +5,7 @@ fs.rmSync(target,{recursive:true,force:true});
 // Mantém o modo dev/standalone anterior quando não há basePath de publicação.
 if(!process.env.NEXT_PUBLIC_AJ_FRONT_BASE){
  fs.mkdirSync(target,{recursive:true});
- for(const name of ['index.html','estilo.css','motor.js','configuracao.js','jornadas.js','dados',...Array.from({length:9},(_,i)=>'modulo_'+(i+1))])fs.cpSync(path.join(root,name),path.join(target,name),{recursive:true});
+ for(const name of ['index.html','estilo.css','motor.js','configuracao.js','jornadas.js','dados',...Array.from({length:10},(_,i)=>'modulo_'+(i+1))])fs.cpSync(path.join(root,name),path.join(target,name),{recursive:true});
  fs.writeFileSync(path.join(target,'configuracao.js'),"window.AJ_CENTRAL_CONFIG={front:'/app/',mock:'aplicacoes/mock/index.html'};\n");
  const dest=path.join(target,'aplicacoes');fs.mkdirSync(dest,{recursive:true});fs.copyFileSync(path.join(root,'aplicacoes/estilo.css'),path.join(dest,'estilo.css'));
  fs.cpSync(path.join(root,'aplicacoes/mock'),path.join(dest,'mock'),{recursive:true,filter:src=>!/(?:teste[^/]*\.mjs|\.md)$/.test(src)});
