@@ -1,0 +1,1 @@
+import styled from 'styled-components';export const HomeShell=styled.main`min-height:100dvh;display:grid;place-content:center;text-align:center;gap:12px;padding:24px;background:${p=>p.theme.page};color:${p=>p.theme.primary};`;

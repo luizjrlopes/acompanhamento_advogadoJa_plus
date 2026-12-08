@@ -1,0 +1,1918 @@
+{
+  "schema": "advogadoja",
+  "schemaVersion": "2.0.0-visual-draft",
+  "layouts": {
+    "base": {
+      "identity": {
+        "id": "base",
+        "type": "layout",
+        "name": "Layout Base"
+      },
+      "structure": {
+        "elements": {
+          "id": "base",
+          "type": "column",
+          "styleRefs": [
+            "base"
+          ],
+          "children": [
+            {
+              "id": "header_region",
+              "type": "column",
+              "styleRefs": [
+                "top"
+              ],
+              "children": [
+                {
+                  "id": "header_slot",
+                  "type": "slot",
+                  "properties": {
+                    "name": "header"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "title_region",
+              "type": "column",
+              "styleRefs": [
+                "top"
+              ],
+              "children": [
+                {
+                  "id": "title_slot",
+                  "type": "slot",
+                  "properties": {
+                    "name": "title"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "main_region",
+              "type": "column",
+              "styleRefs": [
+                "main",
+                "main_full_bleed_conditional"
+              ],
+              "children": [
+                {
+                  "id": "main_slot",
+                  "type": "slot",
+                  "properties": {
+                    "name": "main"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "footer_region",
+              "type": "column",
+              "styleRefs": [
+                "top"
+              ],
+              "children": [
+                {
+                  "id": "footer_slot",
+                  "type": "slot",
+                  "properties": {
+                    "name": "footer"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "overlay_region",
+              "type": "stack",
+              "styleRefs": [
+                "overlay"
+              ],
+              "children": [
+                {
+                  "id": "overlay_slot",
+                  "type": "slot",
+                  "properties": {
+                    "name": "overlay"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "styles": {
+          "tokens": {},
+          "rules": {
+            "base": {
+              "width": "100%",
+              "height": "100%",
+              "minWidth": 0,
+              "minHeight": 0,
+              "position": "relative",
+              "backgroundColor": "#eef2f6"
+            },
+            "top": {
+              "width": "100%",
+              "minWidth": 0,
+              "flexShrink": 0
+            },
+            "main": {
+              "width": "100%",
+              "minWidth": 0,
+              "minHeight": 0,
+              "flexGrow": 1,
+              "flexBasis": "0%",
+              "overflowY": "auto",
+              "paddingTop": 20,
+              "paddingRight": 18,
+              "paddingBottom": 24,
+              "paddingLeft": 18,
+              "overflowX": "hidden",
+              "marginTop": 0,
+              "marginRight": 0,
+              "marginBottom": 0,
+              "marginLeft": 0
+            },
+            "overlay": {
+              "position": "absolute",
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0,
+              "zIndex": 100
+            },
+            "main_full_bleed_conditional": {
+              "variants": [
+                {
+                  "when": {
+                    "ref": "layout.fullBleed"
+                  },
+                  "style": {
+                    "paddingTop": 0,
+                    "paddingRight": 0,
+                    "paddingBottom": 0,
+                    "paddingLeft": 0
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "pages": {},
+  "components": {
+    "header": {
+      "identity": {
+        "id": "header",
+        "type": "component",
+        "name": "Cabeçalho compartilhado"
+      },
+      "classification": {
+        "namespace": [
+          "components",
+          "header"
+        ]
+      },
+      "properties": [
+        {
+          "id": "subtitle",
+          "type": "string",
+          "required": false
+        },
+        {
+          "id": "showMenu",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "id": "showNotifications",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "id": "menuNodeRef",
+          "type": "string",
+          "required": false
+        },
+        {
+          "id": "notificationsNodeRef",
+          "type": "string",
+          "required": false
+        },
+        {
+          "id": "notificationIcon",
+          "type": "string",
+          "required": false
+        },
+        {
+          "id": "notificationCount",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "structure": {
+        "elements": {
+          "id": "header_root",
+          "type": "row",
+          "styleRefs": [
+            "bar"
+          ],
+          "properties": {
+            "role": "banner"
+          },
+          "children": [
+            {
+              "id": "menu_button",
+              "type": "button",
+              "styleRefs": [
+                "icon_button"
+              ],
+              "properties": {
+                "accessibleName": "Abrir menu",
+                "nodeRef": {
+                  "ref": "props.menuNodeRef"
+                }
+              },
+              "children": [
+                {
+                  "id": "line_0",
+                  "type": "container",
+                  "styleRefs": [
+                    "line"
+                  ]
+                },
+                {
+                  "id": "line_1",
+                  "type": "container",
+                  "styleRefs": [
+                    "line"
+                  ]
+                },
+                {
+                  "id": "line_2",
+                  "type": "container",
+                  "styleRefs": [
+                    "line"
+                  ]
+                }
+              ],
+              "visibleWhen": {
+                "ref": "props.showMenu"
+              }
+            },
+            {
+              "id": "header_brand",
+              "componentRef": "brand",
+              "properties": {
+                "subtitle": {
+                  "ref": "props.subtitle"
+                }
+              }
+            },
+            {
+              "id": "header_space",
+              "type": "container",
+              "styleRefs": [
+                "space"
+              ]
+            },
+            {
+              "id": "notifications_button",
+              "type": "button",
+              "styleRefs": [
+                "icon_button"
+              ],
+              "properties": {
+                "accessibleName": "Notificações",
+                "nodeRef": {
+                  "ref": "props.notificationsNodeRef"
+                }
+              },
+              "children": [
+                {
+                  "id": "bell",
+                  "type": "image",
+                  "styleRefs": [
+                    "bell"
+                  ],
+                  "properties": {
+                    "source": {
+                      "ref": "props.notificationIcon"
+                    },
+                    "alt": ""
+                  }
+                },
+                {
+                  "id": "badge",
+                  "type": "text",
+                  "styleRefs": [
+                    "badge"
+                  ],
+                  "text": {
+                    "ref": "props.notificationCount"
+                  },
+                  "visibleWhen": {
+                    "ref": "props.notificationCount"
+                  }
+                }
+              ],
+              "visibleWhen": {
+                "ref": "props.showNotifications"
+              }
+            }
+          ]
+        },
+        "styles": {
+          "tokens": {},
+          "rules": {
+            "bar": {
+              "width": "100%",
+              "minHeight": 64,
+              "paddingTop": 10,
+              "paddingBottom": 10,
+              "paddingLeft": 18,
+              "paddingRight": 18,
+              "alignItems": "center",
+              "gap": 10,
+              "backgroundColor": "#10233f",
+              "color": "#ffffff",
+              "flexShrink": 0
+            },
+            "space": {
+              "flexGrow": 1,
+              "minWidth": 0
+            },
+            "icon_button": {
+              "direction": "column",
+              "alignItems": "center",
+              "justifyContent": "center",
+              "gap": 4,
+              "width": 40,
+              "height": 40,
+              "flexShrink": 0,
+              "position": "relative",
+              "borderRadius": 10,
+              "backgroundColor": "#ffffff14",
+              "color": "#ffffff"
+            },
+            "line": {
+              "width": 18,
+              "height": 2,
+              "backgroundColor": "#ffffff",
+              "borderRadius": 2
+            },
+            "bell": {
+              "width": 22,
+              "height": 22,
+              "objectFit": "contain"
+            },
+            "badge": {
+              "position": "absolute",
+              "top": 1,
+              "right": 1,
+              "fontSize": 10,
+              "fontWeight": 800,
+              "color": "#10233f",
+              "backgroundColor": "#d9b65b",
+              "borderRadius": 10,
+              "minWidth": 15,
+              "textAlign": "center"
+            }
+          }
+        }
+      },
+      "states": [
+        {
+          "id": 0,
+          "name": "Padrão",
+          "conditions": []
+        }
+      ],
+      "interactions": [],
+      "data": {
+        "values": {},
+        "local": {},
+        "fields": [],
+        "sources": [],
+        "operations": []
+      },
+      "mocks": []
+    },
+    "brand": {
+      "identity": {
+        "id": "brand",
+        "type": "component",
+        "name": "Marca AdvogadoJá"
+      },
+      "classification": {
+        "namespace": [
+          "components",
+          "brand"
+        ]
+      },
+      "properties": [
+        {
+          "id": "subtitle",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "structure": {
+        "elements": {
+          "id": "brand_root",
+          "type": "row",
+          "styleRefs": [
+            "brand"
+          ],
+          "children": [
+            {
+              "id": "brand_logo",
+              "type": "image",
+              "styleRefs": [
+                "logo"
+              ],
+              "properties": {
+                "source": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUiPg0KICA8dGl0bGUgaWQ9InRpdGxlIj5Tw61tYm9sbyBBZHZvZ2Fkb0rDoTwvdGl0bGU+DQogIDxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+DQogICAgPHBhdGggZD0iTTUwIDdDMzQuOCA3IDIzIDE4LjcgMjMgMzQuMmMwIDE3IDI3IDQ2LjggMjcgNDYuOHMyNy0yOS44IDI3LTQ2LjhDNzcgMTguNyA2NS4yIDcgNTAgN1oiLz4NCiAgICA8Y2lyY2xlIGN4PSI1MCIgY3k9IjM0IiByPSI5LjMiLz4NCiAgICA8cGF0aCBkPSJNMjggNjAuNUMxNS4xIDY0LjEgOCA3MC4yIDggNzcuMiA4IDg4LjYgMjYuOCA5NyA1MCA5N3M0Mi04LjQgNDItMTkuOGMwLTctNy4xLTEzLjEtMjAtMTYuNyIvPg0KICAgIDxwYXRoIGQ9Ik0zNS41IDY4LjJDMjcgNzAuNCAyMiA3NCAyMiA3OGMwIDYgMTIuNSAxMC41IDI4IDEwLjVTNzggODQgNzggNzhjMC00LTUtNy42LTEzLjUtOS44Ii8+DQogIDwvZz4NCjwvc3ZnPg0K",
+                "alt": "AdvogadoJá Plus"
+              }
+            },
+            {
+              "id": "brand_labels",
+              "type": "column",
+              "styleRefs": [
+                "labels"
+              ],
+              "children": [
+                {
+                  "id": "brand_name",
+                  "type": "row",
+                  "styleRefs": [
+                    "name"
+                  ],
+                  "children": [
+                    {
+                      "id": "name",
+                      "type": "text",
+                      "styleRefs": [
+                        "word"
+                      ],
+                      "text": "AdvogadoJá"
+                    },
+                    {
+                      "id": "plus",
+                      "type": "text",
+                      "styleRefs": [
+                        "plus"
+                      ],
+                      "text": "Plus"
+                    }
+                  ]
+                },
+                {
+                  "id": "subtitle",
+                  "type": "text",
+                  "styleRefs": [
+                    "subtitle"
+                  ],
+                  "text": {
+                    "ref": "props.subtitle"
+                  },
+                  "visibleWhen": {
+                    "ref": "props.subtitle"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "styles": {
+          "tokens": {},
+          "rules": {
+            "brand": {
+              "gap": 9,
+              "alignItems": "center",
+              "minWidth": 0
+            },
+            "logo": {
+              "width": 28,
+              "height": 28,
+              "flexShrink": 0,
+              "objectFit": "contain"
+            },
+            "labels": {
+              "minWidth": 0,
+              "justifyContent": "center"
+            },
+            "name": {
+              "alignItems": "center",
+              "gap": 2,
+              "flexWrap": "wrap"
+            },
+            "word": {
+              "fontSize": 16,
+              "fontWeight": 800,
+              "color": "#ffffff"
+            },
+            "plus": {
+              "fontSize": 10,
+              "fontWeight": 800,
+              "color": "#d9b65b",
+              "transform": {
+                "matrix": [0.961262, -0.275637, 0.275637, 0.961262, 0, -4]
+              }
+            },
+            "subtitle": {
+              "fontSize": 10,
+              "color": "#dbe3ee",
+              "fontWeight": 600
+            }
+          }
+        }
+      },
+      "states": [
+        {
+          "id": 0,
+          "name": "Padrão",
+          "conditions": []
+        }
+      ],
+      "interactions": [],
+      "data": {
+        "values": {},
+        "local": {},
+        "fields": [],
+        "sources": [],
+        "operations": []
+      },
+      "mocks": []
+    },
+    "title_header": {
+      "identity": {
+        "id": "title_header",
+        "type": "component",
+        "name": "Barra de título"
+      },
+      "classification": {
+        "namespace": [
+          "components",
+          "title_header"
+        ]
+      },
+      "properties": [
+        {
+          "id": "title",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "structure": {
+        "elements": {
+          "id": "title_header_root",
+          "type": "row",
+          "styleRefs": [
+            "bar"
+          ],
+          "children": [
+            {
+              "id": "title_header_text",
+              "type": "text",
+              "text": {
+                "ref": "props.title"
+              },
+              "styleRefs": [
+                "label"
+              ]
+            }
+          ]
+        },
+        "styles": {
+          "tokens": {},
+          "rules": {
+            "bar": {
+              "width": "100%",
+              "minHeight": 40,
+              "paddingTop": 9,
+              "paddingBottom": 9,
+              "paddingLeft": 18,
+              "paddingRight": 18,
+              "alignItems": "center",
+              "flexShrink": 0,
+              "backgroundColor": "#ffffff",
+              "borderBottomWidth": 1,
+              "borderBottomStyle": "solid",
+              "borderBottomColor": "#dbe3ee"
+            },
+            "label": {
+              "fontSize": 13,
+              "fontWeight": 700,
+              "color": "#10233f",
+              "lineHeight": 19,
+              "overflowWrap": "anywhere"
+            }
+          }
+        }
+      },
+      "states": [
+        {
+          "id": 0,
+          "name": "Padrão",
+          "conditions": []
+        }
+      ],
+      "interactions": [],
+      "data": {
+        "values": {},
+        "local": {},
+        "fields": [],
+        "sources": [],
+        "operations": []
+      },
+      "mocks": []
+    },
+    "menu_drawer": {
+      "identity": {
+        "id": "menu_drawer",
+        "type": "component",
+        "name": "Menu lateral"
+      },
+      "classification": {
+        "namespace": [
+          "components",
+          "menu_drawer"
+        ]
+      },
+      "properties": [
+        {
+          "id": "closeNodeRef",
+          "type": "string",
+          "required": true
+        },
+        {
+          "id": "logout",
+          "type": "object",
+          "required": true
+        },
+        {
+          "id": "version",
+          "type": "string",
+          "required": true
+        },
+        {
+          "id": "emergency",
+          "type": "object",
+          "required": false
+        }
+      ],
+      "structure": {
+        "elements": {
+          "id": "menu_root",
+          "type": "row",
+          "styleRefs": [
+            "root"
+          ],
+          "children": [
+            {
+              "id": "backdrop",
+              "type": "button",
+              "styleRefs": [
+                "backdrop"
+              ],
+              "properties": {
+                "accessibleName": "Fechar menu",
+                "nodeRef": {
+                  "ref": "props.closeNodeRef"
+                }
+              }
+            },
+            {
+              "id": "panel",
+              "type": "column",
+              "styleRefs": [
+                "panel"
+              ],
+              "children": [
+                {
+                  "id": "account",
+                  "type": "row",
+                  "styleRefs": [
+                    "account"
+                  ],
+                  "children": [
+                    {
+                      "id": "initials",
+                      "type": "text",
+                      "styleRefs": [
+                        "initials"
+                      ],
+                      "text": {
+                        "ref": "context.initials"
+                      }
+                    },
+                    {
+                      "id": "account_text",
+                      "type": "column",
+                      "styleRefs": [
+                        "account_text"
+                      ],
+                      "children": [
+                        {
+                          "id": "name",
+                          "type": "text",
+                          "styleRefs": [
+                            "name"
+                          ],
+                          "text": {
+                            "ref": "context.accountName"
+                          }
+                        },
+                        {
+                          "id": "role",
+                          "type": "text",
+                          "styleRefs": [
+                            "role"
+                          ],
+                          "text": {
+                            "ref": "context.accountRole"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "availability",
+                  "type": "button",
+                  "styleRefs": [
+                    "availability"
+                  ],
+                  "properties": {
+                    "nodeRef": "menu_availability",
+                    "pressed": {
+                      "ref": "context.online"
+                    }
+                  },
+                  "children": [
+                    {
+                      "id": "status_dot",
+                      "type": "container",
+                      "styleRefs": [
+                        "dot"
+                      ],
+                      "children": []
+                    },
+                    {
+                      "id": "availability_text",
+                      "type": "column",
+                      "styleRefs": [
+                        "availability_text"
+                      ],
+                      "children": [
+                        {
+                          "id": "status",
+                          "type": "text",
+                          "styleRefs": [
+                            "status"
+                          ],
+                          "text": {
+                            "ref": "context.availabilityLabel"
+                          }
+                        },
+                        {
+                          "id": "status_description",
+                          "type": "text",
+                          "styleRefs": [
+                            "description"
+                          ],
+                          "text": {
+                            "ref": "context.availabilityDescription"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "switch",
+                      "type": "row",
+                      "styleRefs": [
+                        "switch"
+                      ],
+                      "children": [
+                        {
+                          "id": "knob",
+                          "type": "container",
+                          "styleRefs": [
+                            "knob"
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "visibleWhen": {
+                    "all": [
+                      {
+                        "ref": "context.profile",
+                        "in": [
+                          "lawyer"
+                        ]
+                      },
+                      {
+                        "ref": "context.oab",
+                        "in": [
+                          "valid"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "navigation",
+                  "type": "scroll",
+                  "styleRefs": [
+                    "navigation"
+                  ],
+                  "properties": {
+                    "role": "navigation"
+                  },
+                  "children": [
+                    {
+                      "id": "clientItems",
+                      "type": "column",
+                      "visibleWhen": {
+                        "ref": "context.profile",
+                        "in": [
+                          "client"
+                        ]
+                      },
+                      "children": [
+                        {
+                          "id": "clientItems_entry",
+                          "type": "column",
+                          "children": [
+                            {
+                              "id": "clientItems_group_label",
+                              "type": "text",
+                              "styleRefs": [
+                                "group"
+                              ],
+                              "text": {
+                                "ref": "item.label"
+                              },
+                              "visibleWhen": {
+                                "ref": "item.group"
+                              }
+                            },
+                            {
+                              "id": "clientItems_item_button",
+                              "type": "button",
+                              "styleRefs": [
+                                "item"
+                              ],
+                              "properties": {
+                                "nodeRef": {
+                                  "ref": "item.nodeRef"
+                                },
+                                "pressed": {
+                                  "eq": [
+                                    {
+                                      "ref": "item.pageRef"
+                                    },
+                                    {
+                                      "ref": "context.pageRef"
+                                    }
+                                  ]
+                                },
+                                "disabled": {
+                                  "ref": "item.disabled"
+                                }
+                              },
+                              "children": [
+                                {
+                                  "id": "clientItems_item_icon",
+                                  "type": "image",
+                                  "styleRefs": [
+                                    "item_icon"
+                                  ],
+                                  "properties": {
+                                    "source": {
+                                      "ref": "item.icon"
+                                    },
+                                    "alt": ""
+                                  }
+                                },
+                                {
+                                  "id": "clientItems_item_label",
+                                  "type": "text",
+                                  "styleRefs": [
+                                    "item_label"
+                                  ],
+                                  "text": {
+                                    "ref": "item.label"
+                                  }
+                                }
+                              ],
+                              "visibleWhen": {
+                                "ref": "item.isButton"
+                              }
+                            }
+                          ],
+                          "repeat": {
+                            "source": {
+                              "ref": "componentData.clientItems"
+                            },
+                            "as": "item"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "lawyerItems",
+                      "type": "column",
+                      "visibleWhen": {
+                        "all": [
+                          {
+                            "ref": "context.profile",
+                            "in": [
+                              "lawyer"
+                            ]
+                          },
+                          {
+                            "ref": "context.oab",
+                            "in": [
+                              "valid"
+                            ]
+                          }
+                        ]
+                      },
+                      "children": [
+                        {
+                          "id": "lawyerItems_entry",
+                          "type": "column",
+                          "children": [
+                            {
+                              "id": "lawyerItems_group_label",
+                              "type": "text",
+                              "styleRefs": [
+                                "group"
+                              ],
+                              "text": {
+                                "ref": "item.label"
+                              },
+                              "visibleWhen": {
+                                "ref": "item.group"
+                              }
+                            },
+                            {
+                              "id": "lawyerItems_item_button",
+                              "type": "button",
+                              "styleRefs": [
+                                "item"
+                              ],
+                              "properties": {
+                                "nodeRef": {
+                                  "ref": "item.nodeRef"
+                                },
+                                "pressed": {
+                                  "eq": [
+                                    {
+                                      "ref": "item.pageRef"
+                                    },
+                                    {
+                                      "ref": "context.pageRef"
+                                    }
+                                  ]
+                                },
+                                "disabled": {
+                                  "ref": "item.disabled"
+                                }
+                              },
+                              "children": [
+                                {
+                                  "id": "lawyerItems_item_icon",
+                                  "type": "image",
+                                  "styleRefs": [
+                                    "item_icon"
+                                  ],
+                                  "properties": {
+                                    "source": {
+                                      "ref": "item.icon"
+                                    },
+                                    "alt": ""
+                                  }
+                                },
+                                {
+                                  "id": "lawyerItems_item_label",
+                                  "type": "text",
+                                  "styleRefs": [
+                                    "item_label"
+                                  ],
+                                  "text": {
+                                    "ref": "item.label"
+                                  }
+                                }
+                              ],
+                              "visibleWhen": {
+                                "ref": "item.isButton"
+                              }
+                            }
+                          ],
+                          "repeat": {
+                            "source": {
+                              "ref": "componentData.lawyerItems"
+                            },
+                            "as": "item"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "restrictedItems",
+                      "type": "column",
+                      "visibleWhen": {
+                        "all": [
+                          {
+                            "ref": "context.profile",
+                            "in": [
+                              "lawyer"
+                            ]
+                          },
+                          {
+                            "ref": "context.oab",
+                            "in": [
+                              "pending"
+                            ]
+                          }
+                        ]
+                      },
+                      "children": [
+                        {
+                          "id": "restrictedItems_entry",
+                          "type": "column",
+                          "children": [
+                            {
+                              "id": "restrictedItems_group_label",
+                              "type": "text",
+                              "styleRefs": [
+                                "group"
+                              ],
+                              "text": {
+                                "ref": "item.label"
+                              },
+                              "visibleWhen": {
+                                "ref": "item.group"
+                              }
+                            },
+                            {
+                              "id": "restrictedItems_item_button",
+                              "type": "button",
+                              "styleRefs": [
+                                "item"
+                              ],
+                              "properties": {
+                                "nodeRef": {
+                                  "ref": "item.nodeRef"
+                                },
+                                "pressed": {
+                                  "eq": [
+                                    {
+                                      "ref": "item.pageRef"
+                                    },
+                                    {
+                                      "ref": "context.pageRef"
+                                    }
+                                  ]
+                                },
+                                "disabled": {
+                                  "ref": "item.disabled"
+                                }
+                              },
+                              "children": [
+                                {
+                                  "id": "restrictedItems_item_icon",
+                                  "type": "image",
+                                  "styleRefs": [
+                                    "item_icon"
+                                  ],
+                                  "properties": {
+                                    "source": {
+                                      "ref": "item.icon"
+                                    },
+                                    "alt": ""
+                                  }
+                                },
+                                {
+                                  "id": "restrictedItems_item_label",
+                                  "type": "text",
+                                  "styleRefs": [
+                                    "item_label"
+                                  ],
+                                  "text": {
+                                    "ref": "item.label"
+                                  }
+                                }
+                              ],
+                              "visibleWhen": {
+                                "ref": "item.isButton"
+                              }
+                            }
+                          ],
+                          "repeat": {
+                            "source": {
+                              "ref": "componentData.restrictedItems"
+                            },
+                            "as": "item"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "studentItems",
+                      "type": "column",
+                      "visibleWhen": {
+                        "ref": "context.studentPlan",
+                        "in": [
+                          "active"
+                        ]
+                      },
+                      "children": [
+                        {
+                          "id": "studentItems_entry",
+                          "type": "column",
+                          "children": [
+                            {
+                              "id": "studentItems_group_label",
+                              "type": "text",
+                              "styleRefs": [
+                                "group"
+                              ],
+                              "text": {
+                                "ref": "item.label"
+                              },
+                              "visibleWhen": {
+                                "ref": "item.group"
+                              }
+                            },
+                            {
+                              "id": "studentItems_item_button",
+                              "type": "button",
+                              "styleRefs": [
+                                "item"
+                              ],
+                              "properties": {
+                                "nodeRef": {
+                                  "ref": "item.nodeRef"
+                                },
+                                "pressed": {
+                                  "eq": [
+                                    {
+                                      "ref": "item.pageRef"
+                                    },
+                                    {
+                                      "ref": "context.pageRef"
+                                    }
+                                  ]
+                                },
+                                "disabled": {
+                                  "ref": "item.disabled"
+                                }
+                              },
+                              "children": [
+                                {
+                                  "id": "studentItems_item_icon",
+                                  "type": "image",
+                                  "styleRefs": [
+                                    "item_icon"
+                                  ],
+                                  "properties": {
+                                    "source": {
+                                      "ref": "item.icon"
+                                    },
+                                    "alt": ""
+                                  }
+                                },
+                                {
+                                  "id": "studentItems_item_label",
+                                  "type": "text",
+                                  "styleRefs": [
+                                    "item_label"
+                                  ],
+                                  "text": {
+                                    "ref": "item.label"
+                                  }
+                                }
+                              ],
+                              "visibleWhen": {
+                                "ref": "item.isButton"
+                              }
+                            }
+                          ],
+                          "repeat": {
+                            "source": {
+                              "ref": "componentData.studentItems"
+                            },
+                            "as": "item"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "officeItems",
+                      "type": "column",
+                      "visibleWhen": {
+                        "all": [
+                          {
+                            "ref": "context.profile",
+                            "in": [
+                              "lawyer"
+                            ]
+                          },
+                          {
+                            "ref": "context.officeLink",
+                            "in": [
+                              "active"
+                            ]
+                          }
+                        ]
+                      },
+                      "children": [
+                        {
+                          "id": "officeItems_entry",
+                          "type": "column",
+                          "children": [
+                            {
+                              "id": "officeItems_group_label",
+                              "type": "text",
+                              "styleRefs": [
+                                "group"
+                              ],
+                              "text": {
+                                "ref": "item.label"
+                              },
+                              "visibleWhen": {
+                                "ref": "item.group"
+                              }
+                            },
+                            {
+                              "id": "officeItems_item_button",
+                              "type": "button",
+                              "styleRefs": [
+                                "item"
+                              ],
+                              "properties": {
+                                "nodeRef": {
+                                  "ref": "item.nodeRef"
+                                },
+                                "pressed": {
+                                  "eq": [
+                                    {
+                                      "ref": "item.pageRef"
+                                    },
+                                    {
+                                      "ref": "context.pageRef"
+                                    }
+                                  ]
+                                },
+                                "disabled": {
+                                  "ref": "item.disabled"
+                                }
+                              },
+                              "children": [
+                                {
+                                  "id": "officeItems_item_icon",
+                                  "type": "image",
+                                  "styleRefs": [
+                                    "item_icon"
+                                  ],
+                                  "properties": {
+                                    "source": {
+                                      "ref": "item.icon"
+                                    },
+                                    "alt": ""
+                                  }
+                                },
+                                {
+                                  "id": "officeItems_item_label",
+                                  "type": "text",
+                                  "styleRefs": [
+                                    "item_label"
+                                  ],
+                                  "text": {
+                                    "ref": "item.label"
+                                  }
+                                }
+                              ],
+                              "visibleWhen": {
+                                "ref": "item.isButton"
+                              }
+                            }
+                          ],
+                          "repeat": {
+                            "source": {
+                              "ref": "componentData.officeItems"
+                            },
+                            "as": "item"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "footer",
+                  "type": "column",
+                  "styleRefs": [
+                    "footer"
+                  ],
+                  "children": [
+                    {
+                      "id": "footer_row",
+                      "type": "row",
+                      "styleRefs": [
+                        "footer_row"
+                      ],
+                      "children": [
+                        {
+                          "id": "logout",
+                          "type": "button",
+                          "styleRefs": [
+                            "logout"
+                          ],
+                          "properties": {
+                            "nodeRef": {
+                              "ref": "props.logout.nodeRef"
+                            }
+                          },
+                          "text": {
+                            "ref": "props.logout.label"
+                          }
+                        },
+                        {
+                          "id": "version",
+                          "type": "text",
+                          "styleRefs": [
+                            "version"
+                          ],
+                          "text": {
+                            "ref": "props.version"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "emergency",
+                      "type": "button",
+                      "styleRefs": [
+                        "emergency"
+                      ],
+                      "properties": {
+                        "nodeRef": {
+                          "ref": "props.emergency.nodeRef"
+                        }
+                      },
+                      "text": {
+                        "ref": "props.emergency.label"
+                      },
+                      "visibleWhen": {
+                        "ref": "props.emergency"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "styles": {
+          "tokens": {},
+          "rules": {
+            "root": {
+              "width": "100%",
+              "height": "100%",
+              "position": "relative",
+              "justifyContent": "start"
+            },
+            "backdrop": {
+              "position": "absolute",
+              "top": 0,
+              "left": 0,
+              "right": 0,
+              "bottom": 0,
+              "backgroundColor": "#07101e99"
+            },
+            "panel": {
+              "width": 300,
+              "maxWidth": "88%",
+              "height": "100%",
+              "backgroundColor": "#394675",
+              "position": "relative",
+              "zIndex": 1,
+              "minHeight": 0,
+              "flexShrink": 0,
+              "shadow": [
+                {
+                  "offsetX": 8,
+                  "offsetY": 0,
+                  "blur": 24,
+                  "spread": 0,
+                  "color": "#10233f30"
+                }
+              ],
+              "color": "#ffffff"
+            },
+            "account": {
+              "gap": 12,
+              "alignItems": "center",
+              "backgroundColor": "#394675",
+              "color": "#ffffff",
+              "flexShrink": 0,
+              "paddingTop": 26,
+              "paddingBottom": 17,
+              "paddingLeft": 18,
+              "paddingRight": 18
+            },
+            "initials": {
+              "width": 52,
+              "height": 52,
+              "borderRadius": "50%",
+              "backgroundColor": "#dbeafe",
+              "color": "#1e3a8a",
+              "fontWeight": 800,
+              "fontSize": 18,
+              "layout": "grid",
+              "alignItems": "center",
+              "justifyItems": "center",
+              "flexShrink": 0
+            },
+            "account_text": {
+              "minWidth": 0,
+              "gap": 4
+            },
+            "name": {
+              "fontSize": 15,
+              "fontWeight": 800
+            },
+            "role": {
+              "fontSize": 10,
+              "fontWeight": 700,
+              "color": "#bfd4f4"
+            },
+            "availability": {
+              "direction": "row",
+              "alignItems": "center",
+              "gap": 10,
+              "padding": 12,
+              "marginTop": 12,
+              "marginLeft": 12,
+              "marginRight": 12,
+              "borderRadius": 10,
+              "backgroundColor": "#f1f5f9",
+              "color": "#10233f",
+              "textAlign": "left"
+            },
+            "dot": {
+              "width": 9,
+              "height": 9,
+              "borderRadius": 9,
+              "backgroundColor": "#64748b",
+              "variants": [
+                {
+                  "when": {
+                    "ref": "context.online"
+                  },
+                  "style": {
+                    "backgroundColor": "#22c55e"
+                  }
+                }
+              ]
+            },
+            "availability_text": {
+              "flexGrow": 1,
+              "minWidth": 0
+            },
+            "status": {
+              "fontSize": 13,
+              "fontWeight": 800
+            },
+            "description": {
+              "fontSize": 10,
+              "color": "#61738a"
+            },
+            "switch": {
+              "width": 34,
+              "height": 20,
+              "borderRadius": 10,
+              "backgroundColor": "#94a3b8",
+              "padding": 3,
+              "alignItems": "center",
+              "variants": [
+                {
+                  "when": {
+                    "ref": "context.online"
+                  },
+                  "style": {
+                    "backgroundColor": "#22c55e",
+                    "justifyContent": "end"
+                  }
+                }
+              ]
+            },
+            "knob": {
+              "width": 14,
+              "height": 14,
+              "backgroundColor": "#ffffff",
+              "borderRadius": 14
+            },
+            "navigation": {
+              "flexGrow": 1,
+              "minHeight": 0,
+              "overflowY": "auto",
+              "paddingTop": 12,
+              "paddingBottom": 12,
+              "paddingLeft": 12,
+              "paddingRight": 12
+            },
+            "group": {
+              "fontSize": 10,
+              "fontWeight": 800,
+              "color": "#b8c8e8",
+              "textTransform": "uppercase",
+              "paddingTop": 12,
+              "paddingBottom": 7,
+              "paddingLeft": 8
+            },
+            "item": {
+              "width": "100%",
+              "minHeight": 48,
+              "direction": "row",
+              "gap": 13,
+              "alignItems": "center",
+              "paddingTop": 10,
+              "paddingBottom": 10,
+              "paddingLeft": 10,
+              "paddingRight": 10,
+              "borderRadius": 9,
+              "color": "#ffffff",
+              "textAlign": "left",
+              "variants": [
+                {
+                  "when": {
+                    "eq": [
+                      {
+                        "ref": "item.pageRef"
+                      },
+                      {
+                        "ref": "context.pageRef"
+                      }
+                    ]
+                  },
+                  "style": {
+                    "backgroundColor": "#ffffff1c",
+                    "fontWeight": 800
+                  }
+                }
+              ]
+            },
+            "item_icon": {
+              "width": 20,
+              "height": 20,
+              "objectFit": "contain",
+              "flexShrink": 0
+            },
+            "item_label": {
+              "fontSize": 13,
+              "fontWeight": 600,
+              "overflowWrap": "anywhere"
+            },
+            "footer": {
+              "padding": 12,
+              "gap": 10,
+              "flexShrink": 0,
+              "borderTopWidth": 1,
+              "borderTopStyle": "solid",
+              "borderTopColor": "#ffffff20",
+              "backgroundColor": "#00000019"
+            },
+            "footer_row": {
+              "alignItems": "center",
+              "justifyContent": "spaceBetween",
+              "gap": 8
+            },
+            "logout": {
+              "fontWeight": 800,
+              "fontSize": 13,
+              "color": "#ffffff",
+              "padding": 8
+            },
+            "version": {
+              "fontSize": 10,
+              "color": "#afc2df"
+            },
+            "emergency": {
+              "width": "100%",
+              "minHeight": 38,
+              "fontSize": 13,
+              "fontWeight": 800,
+              "color": "#ffffff",
+              "backgroundColor": "#ffffff19",
+              "borderRadius": 30
+            }
+          }
+        }
+      },
+      "states": [
+        {
+          "id": 0,
+          "name": "Padrão",
+          "conditions": []
+        }
+      ],
+      "interactions": [],
+      "data": {
+        "values": {
+          "clientItems": [
+            {
+              "label": "Área Cliente",
+              "group": true,
+              "isButton": false
+            },
+            {
+              "label": "Início",
+              "group": false,
+              "isButton": true,
+              "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNvbG9yPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIHN0cm9rZT0icmdiKDE4OCwgMjA0LCAyMzYpIiBmaWxsPSJub25lIj48cGF0aCBkPSJNMyAxMS41IDEyIDRsOSA3LjVNNSAxMHYxMGgxNFYxME05IDIwdi02aDZ2NiIvPjwvc3ZnPg==",
+              "nodeRef": "menu_to_client_home",
+              "disabled": false,
+              "pageRef": "client_home"
+            },
+            {
+              "label": "Minhas solicitações",
+              "group": false,
+              "isButton": true,
+              "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNvbG9yPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIHN0cm9rZT0icmdiKDE4OCwgMjA0LCAyMzYpIiBmaWxsPSJub25lIj48cGF0aCBkPSJNNyAzaDEwdjRIN3pNNSA1SDN2MTZoMThWNWgtNE03IDEyaDEwTTcgMTZoNiIvPjwvc3ZnPg==",
+              "nodeRef": "menu_to_client_requests",
+              "disabled": false,
+              "pageRef": "client_requests"
+            },
+            {
+              "label": "Contatos liberados",
+              "group": false,
+              "isButton": true,
+              "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNvbG9yPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIHN0cm9rZT0icmdiKDE4OCwgMjA0LCAyMzYpIiBmaWxsPSJub25lIj48cGF0aCBkPSJNNCA0aDE2djE2SDR6TTcgMTJsMyAzIDctNyIvPjwvc3ZnPg==",
+              "nodeRef": "menu_to_client_contacts",
+              "disabled": false,
+              "pageRef": "client_contacts"
+            },
+            {
+              "label": "Meu perfil",
+              "group": false,
+              "isButton": true,
+              "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNvbG9yPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIHN0cm9rZT0icmdiKDE4OCwgMjA0LCAyMzYpIiBmaWxsPSJub25lIj48cGF0aCBkPSJNMjAgMjF2LTJhNCA0IDAgMCAwLTQtNEg4YTQgNCAwIDAgMC00IDR2Mk0xMiAxMWE0IDQgMCAxIDAgMC04IDQgNCAwIDAgMCAwIDgiLz48L3N2Zz4=",
+              "nodeRef": "menu_to_client_profile",
+              "disabled": false,
+              "pageRef": "client_profile"
+            },
+            {
+              "label": "Planos",
+              "group": false,
+              "isButton": true,
+              "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNvbG9yPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIHN0cm9rZT0icmdiKDE4OCwgMjA0LCAyMzYpIiBmaWxsPSJub25lIj48cGF0aCBkPSJNMyA1aDE4djE0SDN6TTMgMTBoMThNNyAxNWg0Ii8+PC9zdmc+",
+              "nodeRef": "menu_to_student_subscription",
+              "disabled": false,
+              "pageRef": "plans"
+            },
+            {
+              "label": "Configurações",
+              "group": false,
+              "isButton": true,
+              "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNvbG9yPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIHN0cm9rZT0icmdiKDE4OCwgMjA0LCAyMzYpIiBmaWxsPSJub25lIj48cGF0aCBkPSJNMTIgM3YzTTEyIDE4djNNMyAxMmgzTTE4IDEyaDNNNS42IDUuNmwyLjEgMi4xTTE2LjMgMTYuM2wyLjEgMi4xTTE4LjQgNS42bC0yLjEgMi4xTTcuNyAxNi4zbC0yLjEgMi4xTTEyIDhhNCA0IDAgMSAwIDAgOCA0IDQgMCAwIDAgMC04Ii8+PC9zdmc+",
+              "nodeRef": "menu_to_client_settings",
+              "disabled": false,
+              "pageRef": "client_settings"
+            }
+          ],
+          "lawyerItems": [
+            {
+              "label": "Área profissional",
+              "group": true,
+              "isButton": false
+            },
+            {
+              "label": "Início",
+              "group": false,
+              "isButton": true,
+              "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNvbG9yPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIHN0cm9rZT0icmdiKDE4OCwgMjA0LCAyMzYpIiBmaWxsPSJub25lIj48cGF0aCBkPSJNMyAxMS41IDEyIDRsOSA3LjVNNSAxMHYxMGgxNFYxME05IDIwdi02aDZ2NiIvPjwvc3ZnPg==",
+              "nodeRef": "menu_to_lawyer_home",
+              "disabled": false,
+              "pageRef": "lawyer_home"
+            },
+            {
+              "label": "Atendimentos",
+              "group": false,
+              "isButton": true,
+              "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNvbG9yPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIHN0cm9rZT0icmdiKDE4OCwgMjA0LCAyMzYpIiBmaWxsPSJub25lIj48cGF0aCBkPSJNNyAzaDEwdjRIN3pNNSA1SDN2MTZoMThWNWgtNE03IDEyaDEwTTcgMTZoNiIvPjwvc3ZnPg==",
+              "nodeRef": "menu_to_lawyer_atendimentos",
+              "disabled": false,
+              "pageRef": "lawyer_atendimentos"
+            },
+            {
+              "label": "Meu perfil",
+              "group": false,
+              "isButton": true,
+              "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNvbG9yPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIHN0cm9rZT0icmdiKDE4OCwgMjA0LCAyMzYpIiBmaWxsPSJub25lIj48cGF0aCBkPSJNMjAgMjF2LTJhNCA0IDAgMCAwLTQtNEg4YTQgNCAwIDAgMC00IDR2Mk0xMiAxMWE0IDQgMCAxIDAgMC04IDQgNCAwIDAgMCAwIDgiLz48L3N2Zz4=",
+              "nodeRef": "menu_to_lawyer_meu_perfil",
+              "disabled": false,
+              "pageRef": "lawyer_meu_perfil"
+            },
+            {
+              "label": "Disponibilidade",
+              "group": false,
+              "isButton": true,
+              "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNvbG9yPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIHN0cm9rZT0icmdiKDE4OCwgMjA0LCAyMzYpIiBmaWxsPSJub25lIj48cGF0aCBkPSJNMyA1aDE4djE2SDN6TTMgMTBoMThNOCAzdjRNMTYgM3Y0Ii8+PC9zdmc+",
+              "nodeRef": "menu_to_lawyer_disponibilidade",
+              "disabled": false,
+              "pageRef": "lawyer_disponibilidade"
+            },
+            {
+              "label": "Planos",
+              "group": false,
+              "isButton": true,
+              "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNvbG9yPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIHN0cm9rZT0icmdiKDE4OCwgMjA0LCAyMzYpIiBmaWxsPSJub25lIj48cGF0aCBkPSJNMyA1aDE4djE0SDN6TTMgMTBoMThNNyAxNWg0Ii8+PC9zdmc+",
+              "nodeRef": "menu_to_lawyer_assinatura",
+              "disabled": false,
+              "pageRef": "plans"
+            },
+            {
+              "label": "Configurações",
+              "group": false,
+              "isButton": true,
+              "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNvbG9yPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIHN0cm9rZT0icmdiKDE4OCwgMjA0LCAyMzYpIiBmaWxsPSJub25lIj48cGF0aCBkPSJNMTIgM3YzTTEyIDE4djNNMyAxMmgzTTE4IDEyaDNNNS42IDUuNmwyLjEgMi4xTTE2LjMgMTYuM2wyLjEgMi4xTTE4LjQgNS42bC0yLjEgMi4xTTcuNyAxNi4zbC0yLjEgMi4xTTEyIDhhNCA0IDAgMSAwIDAgOCA0IDQgMCAwIDAgMC04Ii8+PC9zdmc+",
+              "nodeRef": "menu_to_lawyer_configuracoes",
+              "disabled": false,
+              "pageRef": "lawyer_configuracoes"
+            }
+          ],
+          "restrictedItems": [
+            {
+              "label": "Área profissional",
+              "group": true,
+              "isButton": false
+            },
+            {
+              "label": "Início",
+              "group": false,
+              "isButton": true,
+              "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNvbG9yPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIHN0cm9rZT0icmdiKDE4OCwgMjA0LCAyMzYpIiBmaWxsPSJub25lIj48cGF0aCBkPSJNMyAxMS41IDEyIDRsOSA3LjVNNSAxMHYxMGgxNFYxME05IDIwdi02aDZ2NiIvPjwvc3ZnPg==",
+              "nodeRef": "menu_to_lawyer_home",
+              "disabled": false,
+              "pageRef": "lawyer_home"
+            },
+            {
+              "label": "Validar OAB",
+              "group": false,
+              "isButton": true,
+              "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNvbG9yPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIHN0cm9rZT0icmdiKDE4OCwgMjA0LCAyMzYpIiBmaWxsPSJub25lIj48cGF0aCBkPSJNNCA0aDE2djE2SDR6TTcgMTJsMyAzIDctNyIvPjwvc3ZnPg==",
+              "nodeRef": "menu_to_lawyer_validacao_da_oab",
+              "disabled": false,
+              "pageRef": "lawyer_validacao_da_oab"
+            },
+            {
+              "label": "Meu perfil",
+              "group": false,
+              "isButton": true,
+              "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNvbG9yPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIHN0cm9rZT0icmdiKDE4OCwgMjA0LCAyMzYpIiBmaWxsPSJub25lIj48cGF0aCBkPSJNMjAgMjF2LTJhNCA0IDAgMCAwLTQtNEg4YTQgNCAwIDAgMC00IDR2Mk0xMiAxMWE0IDQgMCAxIDAgMC04IDQgNCAwIDAgMCAwIDgiLz48L3N2Zz4=",
+              "nodeRef": "menu_to_lawyer_meu_perfil",
+              "disabled": false,
+              "pageRef": "lawyer_meu_perfil"
+            },
+            {
+              "label": "Disponibilidade",
+              "group": false,
+              "isButton": true,
+              "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNvbG9yPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIHN0cm9rZT0icmdiKDE4OCwgMjA0LCAyMzYpIiBmaWxsPSJub25lIj48cGF0aCBkPSJNMyA1aDE4djE2SDN6TTMgMTBoMThNOCAzdjRNMTYgM3Y0Ii8+PC9zdmc+",
+              "nodeRef": "menu_to_lawyer_disponibilidade",
+              "disabled": false,
+              "pageRef": "lawyer_disponibilidade"
+            },
+            {
+              "label": "Planos",
+              "group": false,
+              "isButton": true,
+              "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNvbG9yPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIHN0cm9rZT0icmdiKDE4OCwgMjA0LCAyMzYpIiBmaWxsPSJub25lIj48cGF0aCBkPSJNMyA1aDE4djE0SDN6TTMgMTBoMThNNyAxNWg0Ii8+PC9zdmc+",
+              "nodeRef": "menu_to_lawyer_assinatura",
+              "disabled": false,
+              "pageRef": "plans"
+            },
+            {
+              "label": "Configurações",
+              "group": false,
+              "isButton": true,
+              "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNvbG9yPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIHN0cm9rZT0icmdiKDE4OCwgMjA0LCAyMzYpIiBmaWxsPSJub25lIj48cGF0aCBkPSJNMTIgM3YzTTEyIDE4djNNMyAxMmgzTTE4IDEyaDNNNS42IDUuNmwyLjEgMi4xTTE2LjMgMTYuM2wyLjEgMi4xTTE4LjQgNS42bC0yLjEgMi4xTTcuNyAxNi4zbC0yLjEgMi4xTTEyIDhhNCA0IDAgMSAwIDAgOCA0IDQgMCAwIDAgMC04Ii8+PC9zdmc+",
+              "nodeRef": "menu_to_lawyer_configuracoes",
+              "disabled": false,
+              "pageRef": "lawyer_configuracoes"
+            }
+          ],
+          "studentItems": [
+            {
+              "label": "Área Estudante",
+              "group": true,
+              "isButton": false
+            },
+            {
+              "label": "Início Estudante",
+              "group": false,
+              "isButton": true,
+              "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNvbG9yPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIHN0cm9rZT0icmdiKDE4OCwgMjA0LCAyMzYpIiBmaWxsPSJub25lIj48cGF0aCBkPSJNMiAxMGwxMC02IDEwIDYtMTAgNi0xMC02ek02IDEzdjVsNiAzIDYtM3YtNSIvPjwvc3ZnPg==",
+              "nodeRef": "menu_to_student_home",
+              "disabled": false,
+              "pageRef": "student_home"
+            },
+            {
+              "label": "Catálogo de cursos",
+              "group": false,
+              "isButton": true,
+              "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNvbG9yPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIHN0cm9rZT0icmdiKDE4OCwgMjA0LCAyMzYpIiBmaWxsPSJub25lIj48cGF0aCBkPSJNMyA1aDdsMiAyIDItMmg3djE1aC03bC0yIDItMi0ySDN6TTEyIDd2MTUiLz48L3N2Zz4=",
+              "nodeRef": "menu_to_student_catalog",
+              "disabled": false,
+              "pageRef": "student_catalog"
+            },
+            {
+              "label": "Meus cursos",
+              "group": false,
+              "isButton": true,
+              "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNvbG9yPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIHN0cm9rZT0icmdiKDE4OCwgMjA0LCAyMzYpIiBmaWxsPSJub25lIj48cGF0aCBkPSJNMyA1aDdsMiAyIDItMmg3djE1aC03bC0yIDItMi0ySDN6TTEyIDd2MTUiLz48L3N2Zz4=",
+              "nodeRef": "menu_to_student_courses",
+              "disabled": false,
+              "pageRef": "student_courses"
+            },
+            {
+              "label": "Dados acadêmicos",
+              "group": false,
+              "isButton": true,
+              "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNvbG9yPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIHN0cm9rZT0icmdiKDE4OCwgMjA0LCAyMzYpIiBmaWxsPSJub25lIj48cGF0aCBkPSJNNCA0aDE2djE2SDR6TTcgMTJsMyAzIDctNyIvPjwvc3ZnPg==",
+              "nodeRef": "menu_to_student_academic",
+              "disabled": false,
+              "pageRef": "student_academic"
+            }
+          ],
+          "officeItems": [
+            {
+              "label": "Área Escritório",
+              "group": true,
+              "isButton": false
+            },
+            {
+              "label": "Início Escritório",
+              "group": false,
+              "isButton": true,
+              "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNvbG9yPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIHN0cm9rZT0icmdiKDE4OCwgMjA0LCAyMzYpIiBmaWxsPSJub25lIj48cGF0aCBkPSJNMyA3aDE4djEzSDN6TTggN1Y1aDh2Mk0zIDEyaDE4Ii8+PC9zdmc+",
+              "nodeRef": "menu_to_office_home",
+              "disabled": false,
+              "pageRef": "office_home"
+            },
+            {
+              "label": "Equipe jurídica",
+              "group": false,
+              "isButton": true,
+              "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNvbG9yPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIHN0cm9rZT0icmdiKDE4OCwgMjA0LCAyMzYpIiBmaWxsPSJub25lIj48cGF0aCBkPSJNMTIgMTJhNCA0IDAgMSAwIDAtOCA0IDQgMCAwIDAgMCA4TTUgMjJ2LTNhNSA1IDAgMCAxIDUtNWg0YTUgNSAwIDAgMSA1IDV2M00yIDhoM00xOSA4aDMiLz48L3N2Zz4=",
+              "nodeRef": "menu_to_office_equipe_juridica",
+              "disabled": false,
+              "pageRef": "office_equipe_juridica"
+            },
+            {
+              "label": "Convites",
+              "group": false,
+              "isButton": true,
+              "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNvbG9yPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIHN0cm9rZT0icmdiKDE4OCwgMjA0LCAyMzYpIiBmaWxsPSJub25lIj48cGF0aCBkPSJNMyA1aDE4djE0SDN6TTMgNWw5IDggOS04Ii8+PC9zdmc+",
+              "nodeRef": "menu_to_office_invites",
+              "disabled": false,
+              "pageRef": "office_invites"
+            },
+            {
+              "label": "Distribuição interna",
+              "group": false,
+              "isButton": true,
+              "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNvbG9yPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIHN0cm9rZT0icmdiKDE4OCwgMjA0LCAyMzYpIiBmaWxsPSJub25lIj48cGF0aCBkPSJNMyA3aDE4TTE3IDNsNCA0LTQgNE0yMSAxN0gzTTcgMTNsLTQgNCA0IDQiLz48L3N2Zz4=",
+              "nodeRef": "menu_to_office_distribuicao_interna",
+              "disabled": false,
+              "pageRef": "office_distribuicao_interna"
+            },
+            {
+              "label": "Dados do escritório",
+              "group": false,
+              "isButton": true,
+              "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNvbG9yPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIHN0cm9rZT0icmdiKDE4OCwgMjA0LCAyMzYpIiBmaWxsPSJub25lIj48cGF0aCBkPSJNMTIgM3YzTTEyIDE4djNNMyAxMmgzTTE4IDEyaDNNNS42IDUuNmwyLjEgMi4xTTE2LjMgMTYuM2wyLjEgMi4xTTE4LjQgNS42bC0yLjEgMi4xTTcuNyAxNi4zbC0yLjEgMi4xTTEyIDhhNCA0IDAgMSAwIDAgOCA0IDQgMCAwIDAgMC04Ii8+PC9zdmc+",
+              "nodeRef": "menu_to_office_data",
+              "disabled": false,
+              "pageRef": "office_data"
+            }
+          ]
+        },
+        "local": {},
+        "fields": [],
+        "sources": [],
+        "operations": []
+      },
+      "mocks": []
+    }
+  }
+}

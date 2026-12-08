@@ -1,1 +1,0 @@
-export function download(x,name){let url=URL.createObjectURL(new Blob([JSON.stringify(x,null,2)],{type:'application/json'}));let a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}

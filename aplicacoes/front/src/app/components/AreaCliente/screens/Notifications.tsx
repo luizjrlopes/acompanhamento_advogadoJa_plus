@@ -1,0 +1,8 @@
+'use client';
+import {useState} from 'react';
+import {useRouter} from 'next/navigation';
+import {useClientArea} from '../ClientAreaProvider';
+import {Main,Card} from '../ui';
+import {routes} from '@/app/utils/routes';
+import type {Notification} from '@/app/lib/area-cliente/types';
+export function Notifications(){const {area,act,busy,report}=useClientArea(),router=useRouter(),[unread,setUnread]=useState(false);const rows=(area?.notifications||[]).filter(n=>!unread||!n.read);async function open(n:Notification){const result=await act('open_notification',{notificationId:n.id});if(!result)return;if(n.target==='client_settings')router.push(routes.client_settings);else if(n.target==='client_request_detail'&&result.area.requests.some(r=>r.id===n.requestId))router.push(routes.client_request_detail+'?request='+encodeURIComponent(n.requestId||''));else report('Destino não disponível.');}return <Main><h2>Notificações</h2><div className="ajc-wrap"><button className="ajc-chip" aria-pressed={!unread} onClick={()=>setUnread(false)}>Todas</button><button className="ajc-chip" aria-pressed={unread} onClick={()=>setUnread(true)}>Não lidas</button></div>{rows.map(n=><section key={n.id} className={'ajc-card'+(!n.read?' ajc-unread':'')}><h3>{n.title}</h3><p>{n.description}</p><small>{n.type} · {n.date}</small><div className="ajc-wrap"><button className="ajc-btn" disabled={busy} onClick={()=>void open(n)}>Abrir</button>{!n.read&&<button className="ajc-btn" disabled={busy} onClick={()=>void act('mark_read',{notificationId:n.id})}>Marcar como lida</button>}</div></section>)}{!rows.length&&<Card>Nenhuma notificação.</Card>}</Main>}

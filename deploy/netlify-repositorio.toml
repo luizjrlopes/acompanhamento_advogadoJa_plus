@@ -1,0 +1,14 @@
+[build]
+  base = "projeto_14/aplicacoes/front"
+  command = "npm run build"
+  publish = "out"
+[build.environment]
+  NODE_VERSION = "22"
+  NEXT_PUBLIC_DEV_LEGAL_PREVIEW = "true"
+  NEXT_PUBLIC_AJ_HOMOLOGATION = "true"
+  NEXT_PUBLIC_LEGAL_VERSION = "development-preview"
+[[redirects]]
+  from = "/"
+  to = "/projeto_14/index.html"
+  status = 302
+  force = true

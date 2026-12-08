@@ -1,0 +1,8099 @@
+{
+  "source": "Front atualizado / catálogo v4",
+  "routes": [
+    {
+      "route": "/cliente/home",
+      "id": "client_home",
+      "title": "Home Cliente",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "localizacao",
+        "menus",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Cliente",
+          "tab": "Início",
+          "name": "Buscar profissional",
+          "a": 0,
+          "t": 0,
+          "v": 0,
+          "s": 0
+        },
+        {
+          "area": "Cliente",
+          "tab": "Início",
+          "name": "Contato já aceito",
+          "a": 0,
+          "t": 0,
+          "v": 1,
+          "s": 0
+        }
+      ],
+      "prev": [],
+      "next": [
+        "/cliente/profissionais/perfil"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "user_profiles",
+        "client_preferences",
+        "professional_profiles",
+        "practice_areas",
+        "professional_areas",
+        "professional_availability",
+        "contact_requests",
+        "subscriptions",
+        "notifications"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/cliente/profissionais/perfil",
+      "id": "professional_profile",
+      "title": "Perfil público do profissional",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "localizacao",
+        "menus",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Cliente",
+          "tab": "Início",
+          "name": "Buscar profissional",
+          "a": 0,
+          "t": 0,
+          "v": 0,
+          "s": 1
+        },
+        {
+          "area": "Cliente",
+          "tab": "Início",
+          "name": "Contato já aceito",
+          "a": 0,
+          "t": 0,
+          "v": 1,
+          "s": 1
+        }
+      ],
+      "prev": [
+        "/cliente/home"
+      ],
+      "next": [
+        "/cliente/inicio/confirme-sua-solicitacao",
+        "/cliente/contato/whatsapp"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        },
+        {
+          "state": 2,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "professional_profiles",
+        "professional_education",
+        "oab_registrations",
+        "practice_areas",
+        "professional_areas",
+        "contact_requests",
+        "request_reviews"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/cliente/inicio/confirme-sua-solicitacao",
+      "id": "contact_confirm",
+      "title": "Confirme sua solicitação",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "localizacao",
+        "menus",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Cliente",
+          "tab": "Início",
+          "name": "Buscar profissional",
+          "a": 0,
+          "t": 0,
+          "v": 0,
+          "s": 2
+        }
+      ],
+      "prev": [
+        "/cliente/profissionais/perfil"
+      ],
+      "next": [
+        "/cliente/solicitacoes/detalhe"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "client_preferences",
+        "professional_availability",
+        "weekly_availability"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/cliente/solicitacoes/detalhe",
+      "id": "client_request_detail",
+      "title": "Detalhe da solicitação",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "localizacao",
+        "atendimentos",
+        "menus",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Cliente",
+          "tab": "Início",
+          "name": "Buscar profissional",
+          "a": 0,
+          "t": 0,
+          "v": 0,
+          "s": 3
+        },
+        {
+          "area": "Cliente",
+          "tab": "Minhas solicitações",
+          "name": "Lista e detalhe",
+          "a": 0,
+          "t": 1,
+          "v": 0,
+          "s": 1
+        },
+        {
+          "area": "Cliente",
+          "tab": "Minhas solicitações",
+          "name": "Cancelar solicitação",
+          "a": 0,
+          "t": 1,
+          "v": 1,
+          "s": 1
+        },
+        {
+          "area": "Cliente",
+          "tab": "Minhas solicitações",
+          "name": "Cancelar solicitação",
+          "a": 0,
+          "t": 1,
+          "v": 1,
+          "s": 3
+        },
+        {
+          "area": "Cliente",
+          "tab": "Minhas solicitações",
+          "name": "Encerrar e avaliar",
+          "a": 0,
+          "t": 1,
+          "v": 2,
+          "s": 1
+        },
+        {
+          "area": "Cliente",
+          "tab": "Minhas solicitações",
+          "name": "Encerrar e avaliar",
+          "a": 0,
+          "t": 1,
+          "v": 2,
+          "s": 3
+        },
+        {
+          "area": "Cliente",
+          "tab": "Minhas solicitações",
+          "name": "Encerrar e avaliar",
+          "a": 0,
+          "t": 1,
+          "v": 2,
+          "s": 5
+        },
+        {
+          "area": "Cliente",
+          "tab": "Minhas solicitações",
+          "name": "Recusada",
+          "a": 0,
+          "t": 1,
+          "v": 3,
+          "s": 0
+        },
+        {
+          "area": "Cliente",
+          "tab": "Contatos liberados",
+          "name": "WhatsApp",
+          "a": 0,
+          "t": 2,
+          "v": 0,
+          "s": 1
+        },
+        {
+          "area": "Cliente",
+          "tab": "Contatos liberados",
+          "name": "Ligação",
+          "a": 0,
+          "t": 2,
+          "v": 1,
+          "s": 1
+        }
+      ],
+      "prev": [
+        "/cliente/inicio/confirme-sua-solicitacao",
+        "/cliente/solicitacoes",
+        "/cliente/solicitacoes/confirmar-cancelamento",
+        "/cliente/solicitacoes/encerrar",
+        "/cliente/avaliacao",
+        "/cliente/contatos"
+      ],
+      "next": [
+        "/cliente/solicitacoes/confirmar-cancelamento",
+        "/cliente/solicitacoes/encerrar",
+        "/cliente/avaliacao",
+        "/cliente/contato/whatsapp",
+        "/cliente/contatos-liberados/confirmar-contato"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        },
+        {
+          "state": 3,
+          "context": {}
+        },
+        {
+          "state": 1,
+          "context": {}
+        },
+        {
+          "state": 4,
+          "context": {}
+        },
+        {
+          "state": 5,
+          "context": {}
+        },
+        {
+          "state": 2,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "contact_requests",
+        "request_reviews"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/cliente/contato/whatsapp",
+      "id": "external_contact_notice",
+      "title": "Aviso antes do WhatsApp",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "localizacao",
+        "atendimentos",
+        "menus",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Cliente",
+          "tab": "Início",
+          "name": "Contato já aceito",
+          "a": 0,
+          "t": 0,
+          "v": 1,
+          "s": 2
+        },
+        {
+          "area": "Cliente",
+          "tab": "Contatos liberados",
+          "name": "WhatsApp",
+          "a": 0,
+          "t": 2,
+          "v": 0,
+          "s": 2
+        }
+      ],
+      "prev": [
+        "/cliente/profissionais/perfil",
+        "/cliente/solicitacoes/detalhe"
+      ],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "contact_requests"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/cliente/inicio/nenhum-profissional-encontrado",
+      "id": "map_empty",
+      "title": "Nenhum profissional encontrado",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "localizacao",
+        "menus",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Cliente",
+          "tab": "Início",
+          "name": "Nenhum resultado",
+          "a": 0,
+          "t": 0,
+          "v": 2,
+          "s": 0
+        }
+      ],
+      "prev": [],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "client_preferences",
+        "professional_availability",
+        "weekly_availability"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/cliente/solicitacoes",
+      "id": "client_requests",
+      "title": "Minhas solicitações",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "atendimentos",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Cliente",
+          "tab": "Minhas solicitações",
+          "name": "Lista e detalhe",
+          "a": 0,
+          "t": 1,
+          "v": 0,
+          "s": 0
+        },
+        {
+          "area": "Cliente",
+          "tab": "Minhas solicitações",
+          "name": "Cancelar solicitação",
+          "a": 0,
+          "t": 1,
+          "v": 1,
+          "s": 0
+        },
+        {
+          "area": "Cliente",
+          "tab": "Minhas solicitações",
+          "name": "Encerrar e avaliar",
+          "a": 0,
+          "t": 1,
+          "v": 2,
+          "s": 0
+        },
+        {
+          "area": "Cliente",
+          "tab": "Minhas solicitações",
+          "name": "Lista vazia",
+          "a": 0,
+          "t": 1,
+          "v": 4,
+          "s": 0
+        }
+      ],
+      "prev": [],
+      "next": [
+        "/cliente/solicitacoes/detalhe"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        },
+        {
+          "state": 2,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "contact_requests"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/cliente/solicitacoes/confirmar-cancelamento",
+      "id": "cancel_confirm",
+      "title": "Confirmar cancelamento",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "atendimentos",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Cliente",
+          "tab": "Minhas solicitações",
+          "name": "Cancelar solicitação",
+          "a": 0,
+          "t": 1,
+          "v": 1,
+          "s": 2
+        }
+      ],
+      "prev": [
+        "/cliente/solicitacoes/detalhe"
+      ],
+      "next": [
+        "/cliente/solicitacoes/detalhe"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "contact_requests",
+        "request_reviews"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/cliente/solicitacoes/encerrar",
+      "id": "request_close",
+      "title": "Encerrar solicitação",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "atendimentos",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Cliente",
+          "tab": "Minhas solicitações",
+          "name": "Encerrar e avaliar",
+          "a": 0,
+          "t": 1,
+          "v": 2,
+          "s": 2
+        }
+      ],
+      "prev": [
+        "/cliente/solicitacoes/detalhe"
+      ],
+      "next": [
+        "/cliente/solicitacoes/detalhe"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "contact_requests"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/cliente/avaliacao",
+      "id": "experience_review",
+      "title": "Avaliar experiência",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "atendimentos",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Cliente",
+          "tab": "Minhas solicitações",
+          "name": "Encerrar e avaliar",
+          "a": 0,
+          "t": 1,
+          "v": 2,
+          "s": 4
+        }
+      ],
+      "prev": [
+        "/cliente/solicitacoes/detalhe"
+      ],
+      "next": [
+        "/cliente/solicitacoes/detalhe"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "request_reviews"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/cliente/contatos",
+      "id": "client_contacts",
+      "title": "Contatos liberados",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "atendimentos",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Cliente",
+          "tab": "Contatos liberados",
+          "name": "WhatsApp",
+          "a": 0,
+          "t": 2,
+          "v": 0,
+          "s": 0
+        },
+        {
+          "area": "Cliente",
+          "tab": "Contatos liberados",
+          "name": "Ligação",
+          "a": 0,
+          "t": 2,
+          "v": 1,
+          "s": 0
+        },
+        {
+          "area": "Cliente",
+          "tab": "Contatos liberados",
+          "name": "Sem contatos",
+          "a": 0,
+          "t": 2,
+          "v": 2,
+          "s": 0
+        }
+      ],
+      "prev": [],
+      "next": [
+        "/cliente/solicitacoes/detalhe"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        },
+        {
+          "state": 2,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "contact_requests"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/cliente/contatos-liberados/confirmar-contato",
+      "id": "call_confirm",
+      "title": "Confirmar contato",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "atendimentos",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Cliente",
+          "tab": "Contatos liberados",
+          "name": "Ligação",
+          "a": 0,
+          "t": 2,
+          "v": 1,
+          "s": 2
+        }
+      ],
+      "prev": [
+        "/cliente/solicitacoes/detalhe"
+      ],
+      "next": [
+        "/cliente/contatos-liberados/retorno-ao-advogadoja"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "contact_requests",
+        "request_reviews"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/cliente/contatos-liberados/retorno-ao-advogadoja",
+      "id": "external_return",
+      "title": "Retorno ao AdvogadoJá",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "atendimentos",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Cliente",
+          "tab": "Contatos liberados",
+          "name": "Ligação",
+          "a": 0,
+          "t": 2,
+          "v": 1,
+          "s": 3
+        }
+      ],
+      "prev": [
+        "/cliente/contatos-liberados/confirmar-contato"
+      ],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "contact_requests",
+        "request_reviews"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/cliente/perfil",
+      "id": "client_profile",
+      "title": "Meu perfil",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "perfil",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Cliente",
+          "tab": "Meu perfil",
+          "name": "Editar perfil",
+          "a": 0,
+          "t": 3,
+          "v": 0,
+          "s": 0
+        },
+        {
+          "area": "Cliente",
+          "tab": "Meu perfil",
+          "name": "Excluir conta",
+          "a": 0,
+          "t": 3,
+          "v": 1,
+          "s": 0
+        }
+      ],
+      "prev": [],
+      "next": [
+        "/cliente/perfil/dados-pessoais",
+        "/cliente/perfil/confirmar-exclusao"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "users",
+        "user_addresses"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/cliente/perfil/dados-pessoais",
+      "id": "profile_edit",
+      "title": "Dados pessoais",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "perfil",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Cliente",
+          "tab": "Meu perfil",
+          "name": "Editar perfil",
+          "a": 0,
+          "t": 3,
+          "v": 0,
+          "s": 1
+        }
+      ],
+      "prev": [
+        "/cliente/perfil"
+      ],
+      "next": [
+        "/cliente/perfil/alteracoes-salvas"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "oab_registrations",
+        "professional_profiles",
+        "users"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/cliente/perfil/alteracoes-salvas",
+      "id": "profile_saved",
+      "title": "Alterações salvas",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "perfil",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Cliente",
+          "tab": "Meu perfil",
+          "name": "Editar perfil",
+          "a": 0,
+          "t": 3,
+          "v": 0,
+          "s": 2
+        }
+      ],
+      "prev": [
+        "/cliente/perfil/dados-pessoais"
+      ],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "oab_registrations",
+        "professional_profiles",
+        "users"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/cliente/perfil/confirmar-exclusao",
+      "id": "delete_confirm",
+      "title": "Confirmar exclusão",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "perfil",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Cliente",
+          "tab": "Meu perfil",
+          "name": "Excluir conta",
+          "a": 0,
+          "t": 3,
+          "v": 1,
+          "s": 1
+        }
+      ],
+      "prev": [
+        "/cliente/perfil"
+      ],
+      "next": [
+        "/cliente/perfil/solicitacao-registrada"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "oab_registrations",
+        "professional_profiles",
+        "users"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/cliente/perfil/solicitacao-registrada",
+      "id": "delete_done",
+      "title": "Solicitação registrada",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "perfil",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Cliente",
+          "tab": "Meu perfil",
+          "name": "Excluir conta",
+          "a": 0,
+          "t": 3,
+          "v": 1,
+          "s": 2
+        }
+      ],
+      "prev": [
+        "/cliente/perfil/confirmar-exclusao"
+      ],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "oab_registrations",
+        "professional_profiles",
+        "users"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/cliente/planos",
+      "id": "plans",
+      "title": "Planos e benefícios",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "planos",
+        "menus",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Cliente",
+          "tab": "Planos",
+          "name": "Ofertas e assinaturas",
+          "a": 0,
+          "t": 4,
+          "v": 0,
+          "s": 0
+        },
+        {
+          "area": "Cliente",
+          "tab": "Planos",
+          "name": "Contratar plano",
+          "a": 0,
+          "t": 4,
+          "v": 1,
+          "s": 0
+        },
+        {
+          "area": "Cliente",
+          "tab": "Planos",
+          "name": "Contratar plano",
+          "a": 0,
+          "t": 4,
+          "v": 1,
+          "s": 1
+        },
+        {
+          "area": "Cliente",
+          "tab": "Planos",
+          "name": "Contratar plano",
+          "a": 0,
+          "t": 4,
+          "v": 1,
+          "s": 2
+        },
+        {
+          "area": "Cliente",
+          "tab": "Planos",
+          "name": "Assinatura ativa e cancelamento",
+          "a": 0,
+          "t": 4,
+          "v": 2,
+          "s": 0
+        },
+        {
+          "area": "Cliente",
+          "tab": "Planos",
+          "name": "Assinatura ativa e cancelamento",
+          "a": 0,
+          "t": 4,
+          "v": 2,
+          "s": 1
+        },
+        {
+          "area": "Cliente",
+          "tab": "Planos",
+          "name": "Plano Estudante",
+          "a": 0,
+          "t": 4,
+          "v": 3,
+          "s": 0
+        },
+        {
+          "area": "Cliente",
+          "tab": "Planos",
+          "name": "Plano Estudante",
+          "a": 0,
+          "t": 4,
+          "v": 3,
+          "s": 2
+        }
+      ],
+      "prev": [
+        "/cliente/estudante/assinatura/checkout-do-plano-estudante"
+      ],
+      "next": [
+        "/cliente/estudante/assinatura/checkout-do-plano-estudante",
+        "/cliente/estudante/assinatura/minha-assinatura"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        },
+        {
+          "state": 0,
+          "context": {},
+          "phase": "checkout",
+          "planId": "cliente_essencial",
+          "stateName": "Confirmação da contratação"
+        },
+        {
+          "state": 0,
+          "context": {},
+          "phase": "payment",
+          "planId": "cliente_essencial",
+          "stateName": "Pagamento pendente"
+        },
+        {
+          "state": 0,
+          "context": {},
+          "phase": "active",
+          "planId": "cliente_essencial",
+          "stateName": "Assinatura ativa"
+        },
+        {
+          "state": 0,
+          "context": {},
+          "phase": "cancelled",
+          "planId": "cliente_essencial",
+          "stateName": "Assinatura cancelada"
+        },
+        {
+          "state": 0,
+          "context": {},
+          "phase": "payment",
+          "planId": "estudante"
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "plan_catalog",
+        "plan_features",
+        "subscriptions",
+        "subscription_events",
+        "student_academic_records"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/cliente/estudante/assinatura/checkout-do-plano-estudante",
+      "id": "student_checkout",
+      "title": "Checkout do Plano Estudante",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "planos",
+        "estudante",
+        "menus",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Cliente",
+          "tab": "Planos",
+          "name": "Plano Estudante",
+          "a": 0,
+          "t": 4,
+          "v": 3,
+          "s": 1
+        },
+        {
+          "area": "Cliente",
+          "tab": "Área Estudante",
+          "name": "Acesso restrito",
+          "a": 0,
+          "t": 6,
+          "v": 4,
+          "s": 2
+        }
+      ],
+      "prev": [
+        "/cliente/planos",
+        "/cliente/estudante/assinatura/planos-estudante"
+      ],
+      "next": [
+        "/cliente/planos"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {},
+          "phase": "checkout",
+          "planId": "estudante"
+        },
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "subscriptions"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/cliente/estudante/assinatura/minha-assinatura",
+      "id": "student_subscription",
+      "title": "Minha assinatura",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "planos",
+        "estudante",
+        "menus",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Cliente",
+          "tab": "Planos",
+          "name": "Plano Estudante",
+          "a": 0,
+          "t": 4,
+          "v": 3,
+          "s": 3
+        },
+        {
+          "area": "Cliente",
+          "tab": "Área Estudante",
+          "name": "Assinatura e histórico",
+          "a": 0,
+          "t": 6,
+          "v": 3,
+          "s": 1
+        }
+      ],
+      "prev": [
+        "/cliente/planos",
+        "/cliente/estudante/home"
+      ],
+      "next": [
+        "/cliente/estudante/dados/dados-academicos",
+        "/cliente/estudante/assinatura/historico-do-plano-estudante"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {},
+          "phase": "academic",
+          "planId": "estudante"
+        },
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "subscriptions"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/cliente/estudante/dados/dados-academicos",
+      "id": "student_academic",
+      "title": "Dados acadêmicos",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "planos",
+        "estudante",
+        "menus",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Cliente",
+          "tab": "Planos",
+          "name": "Plano Estudante",
+          "a": 0,
+          "t": 4,
+          "v": 3,
+          "s": 4
+        },
+        {
+          "area": "Cliente",
+          "tab": "Área Estudante",
+          "name": "Dados acadêmicos",
+          "a": 0,
+          "t": 6,
+          "v": 2,
+          "s": 1
+        }
+      ],
+      "prev": [
+        "/cliente/estudante/assinatura/minha-assinatura",
+        "/cliente/estudante/home"
+      ],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "student_academic_records"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/cliente/configuracoes",
+      "id": "client_settings",
+      "title": "Configurações",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "config",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Cliente",
+          "tab": "Configurações",
+          "name": "Preferências",
+          "a": 0,
+          "t": 5,
+          "v": 0,
+          "s": 0
+        },
+        {
+          "area": "Cliente",
+          "tab": "Configurações",
+          "name": "Termos de uso",
+          "a": 0,
+          "t": 5,
+          "v": 1,
+          "s": 0
+        },
+        {
+          "area": "Cliente",
+          "tab": "Configurações",
+          "name": "Política de privacidade",
+          "a": 0,
+          "t": 5,
+          "v": 2,
+          "s": 0
+        },
+        {
+          "area": "Cliente",
+          "tab": "Configurações",
+          "name": "Central de suporte",
+          "a": 0,
+          "t": 5,
+          "v": 3,
+          "s": 0
+        }
+      ],
+      "prev": [],
+      "next": [
+        "/cliente/configuracoes/legal/documento",
+        "/cliente/configuracoes/suporte"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "client_preferences",
+        "user_consents"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/cliente/configuracoes/legal/documento",
+      "id": "legal_document",
+      "title": "Documento legal",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "config",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Cliente",
+          "tab": "Configurações",
+          "name": "Termos de uso",
+          "a": 0,
+          "t": 5,
+          "v": 1,
+          "s": 1
+        },
+        {
+          "area": "Cliente",
+          "tab": "Configurações",
+          "name": "Política de privacidade",
+          "a": 0,
+          "t": 5,
+          "v": 2,
+          "s": 1
+        }
+      ],
+      "prev": [
+        "/cliente/configuracoes"
+      ],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "legal_documents"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/cliente/configuracoes/suporte",
+      "id": "client_support",
+      "title": "Suporte",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "config",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Cliente",
+          "tab": "Configurações",
+          "name": "Central de suporte",
+          "a": 0,
+          "t": 5,
+          "v": 3,
+          "s": 1
+        },
+        {
+          "area": "Cliente",
+          "tab": "Configurações",
+          "name": "Meus chamados",
+          "a": 0,
+          "t": 5,
+          "v": 4,
+          "s": 0
+        },
+        {
+          "area": "Cliente",
+          "tab": "Configurações",
+          "name": "Central de ajuda",
+          "a": 0,
+          "t": 5,
+          "v": 5,
+          "s": 0
+        }
+      ],
+      "prev": [
+        "/cliente/configuracoes"
+      ],
+      "next": [
+        "/cliente/configuracoes/suporte/contato",
+        "/cliente/configuracoes/suporte/chamados",
+        "/cliente/configuracoes/suporte/ajuda"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "support_tickets"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/cliente/configuracoes/suporte/contato",
+      "id": "support_contact",
+      "title": "Falar com o suporte",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "config",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Cliente",
+          "tab": "Configurações",
+          "name": "Central de suporte",
+          "a": 0,
+          "t": 5,
+          "v": 3,
+          "s": 2
+        }
+      ],
+      "prev": [
+        "/cliente/configuracoes/suporte"
+      ],
+      "next": [
+        "/cliente/configuracoes/suporte/chamados"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "support_tickets"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/cliente/configuracoes/suporte/chamados",
+      "id": "support_tickets",
+      "title": "Meus chamados",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "config",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Cliente",
+          "tab": "Configurações",
+          "name": "Central de suporte",
+          "a": 0,
+          "t": 5,
+          "v": 3,
+          "s": 3
+        },
+        {
+          "area": "Cliente",
+          "tab": "Configurações",
+          "name": "Meus chamados",
+          "a": 0,
+          "t": 5,
+          "v": 4,
+          "s": 1
+        }
+      ],
+      "prev": [
+        "/cliente/configuracoes/suporte/contato",
+        "/cliente/configuracoes/suporte"
+      ],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "support_tickets"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/cliente/configuracoes/suporte/ajuda",
+      "id": "support_help",
+      "title": "Central de ajuda",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "config",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Cliente",
+          "tab": "Configurações",
+          "name": "Central de ajuda",
+          "a": 0,
+          "t": 5,
+          "v": 5,
+          "s": 1
+        }
+      ],
+      "prev": [
+        "/cliente/configuracoes/suporte"
+      ],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "support_tickets"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/cliente/estudante/home",
+      "id": "student_home",
+      "title": "Home Estudante",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "estudante",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Cliente",
+          "tab": "Área Estudante",
+          "name": "Início e catálogo",
+          "a": 0,
+          "t": 6,
+          "v": 0,
+          "s": 0
+        },
+        {
+          "area": "Cliente",
+          "tab": "Área Estudante",
+          "name": "Meus cursos",
+          "a": 0,
+          "t": 6,
+          "v": 1,
+          "s": 0
+        },
+        {
+          "area": "Cliente",
+          "tab": "Área Estudante",
+          "name": "Dados acadêmicos",
+          "a": 0,
+          "t": 6,
+          "v": 2,
+          "s": 0
+        },
+        {
+          "area": "Cliente",
+          "tab": "Área Estudante",
+          "name": "Assinatura e histórico",
+          "a": 0,
+          "t": 6,
+          "v": 3,
+          "s": 0
+        }
+      ],
+      "prev": [],
+      "next": [
+        "/cliente/estudante/cursos/catalogo-de-cursos",
+        "/cliente/estudante/cursos/meus-cursos",
+        "/cliente/estudante/dados/dados-academicos",
+        "/cliente/estudante/assinatura/minha-assinatura"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "subscriptions",
+        "student_academic_records",
+        "courses",
+        "course_access"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/cliente/estudante/cursos/catalogo-de-cursos",
+      "id": "student_catalog",
+      "title": "Catálogo de cursos",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "estudante",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Cliente",
+          "tab": "Área Estudante",
+          "name": "Início e catálogo",
+          "a": 0,
+          "t": 6,
+          "v": 0,
+          "s": 1
+        }
+      ],
+      "prev": [
+        "/cliente/estudante/home"
+      ],
+      "next": [
+        "/cliente/estudante/cursos/modulos-do-curso"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "courses"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/cliente/estudante/cursos/modulos-do-curso",
+      "id": "student_course",
+      "title": "Módulos do curso",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "estudante",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Cliente",
+          "tab": "Área Estudante",
+          "name": "Início e catálogo",
+          "a": 0,
+          "t": 6,
+          "v": 0,
+          "s": 2
+        },
+        {
+          "area": "Cliente",
+          "tab": "Área Estudante",
+          "name": "Meus cursos",
+          "a": 0,
+          "t": 6,
+          "v": 1,
+          "s": 2
+        }
+      ],
+      "prev": [
+        "/cliente/estudante/cursos/catalogo-de-cursos",
+        "/cliente/estudante/cursos/meus-cursos"
+      ],
+      "next": [
+        "/cliente/estudante/cursos/acessar-na-the-members"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "courses",
+        "course_modules",
+        "course_access"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/cliente/estudante/cursos/acessar-na-the-members",
+      "id": "course_external",
+      "title": "Acessar na The Members",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "estudante",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Cliente",
+          "tab": "Área Estudante",
+          "name": "Início e catálogo",
+          "a": 0,
+          "t": 6,
+          "v": 0,
+          "s": 3
+        }
+      ],
+      "prev": [
+        "/cliente/estudante/cursos/modulos-do-curso"
+      ],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "course_access",
+        "courses",
+        "student_academic_records",
+        "subscriptions"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/cliente/estudante/cursos/meus-cursos",
+      "id": "student_courses",
+      "title": "Meus cursos",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "estudante",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Cliente",
+          "tab": "Área Estudante",
+          "name": "Meus cursos",
+          "a": 0,
+          "t": 6,
+          "v": 1,
+          "s": 1
+        }
+      ],
+      "prev": [
+        "/cliente/estudante/home"
+      ],
+      "next": [
+        "/cliente/estudante/cursos/modulos-do-curso"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "course_access"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/cliente/estudante/assinatura/historico-do-plano-estudante",
+      "id": "student_history",
+      "title": "Histórico do Plano Estudante",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "estudante",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Cliente",
+          "tab": "Área Estudante",
+          "name": "Assinatura e histórico",
+          "a": 0,
+          "t": 6,
+          "v": 3,
+          "s": 2
+        }
+      ],
+      "prev": [
+        "/cliente/estudante/assinatura/minha-assinatura"
+      ],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "subscription_events"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/cliente/estudante/inicio/aviso-de-acesso-restrito",
+      "id": "student_access",
+      "title": "Aviso de acesso restrito",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "estudante",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Cliente",
+          "tab": "Área Estudante",
+          "name": "Acesso restrito",
+          "a": 0,
+          "t": 6,
+          "v": 4,
+          "s": 0
+        }
+      ],
+      "prev": [],
+      "next": [
+        "/cliente/estudante/assinatura/planos-estudante"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "course_access"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/cliente/estudante/assinatura/planos-estudante",
+      "id": "student_plan",
+      "title": "Planos Estudante",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "estudante",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Cliente",
+          "tab": "Área Estudante",
+          "name": "Acesso restrito",
+          "a": 0,
+          "t": 6,
+          "v": 4,
+          "s": 1
+        }
+      ],
+      "prev": [
+        "/cliente/estudante/inicio/aviso-de-acesso-restrito"
+      ],
+      "next": [
+        "/cliente/estudante/assinatura/checkout-do-plano-estudante"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "plan_catalog"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/cliente/notificacoes",
+      "id": "notifications",
+      "title": "Notificações",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "config",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Cliente",
+          "tab": "Notificações",
+          "name": "Notificações recebidas",
+          "a": 0,
+          "t": 7,
+          "v": 0,
+          "s": 0
+        },
+        {
+          "area": "Cliente",
+          "tab": "Notificações",
+          "name": "Sem notificações",
+          "a": 0,
+          "t": 7,
+          "v": 1,
+          "s": 0
+        }
+      ],
+      "prev": [],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        },
+        {
+          "state": 1,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "notifications"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/cliente/conta/confirmar-saida",
+      "id": "exit_confirm",
+      "title": "Encerrar sessão",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "auth",
+        "menus",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Cliente",
+          "tab": "Sair",
+          "name": "Encerrar sessão",
+          "a": 0,
+          "t": 8,
+          "v": 0,
+          "s": 0
+        }
+      ],
+      "prev": [],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "user_profiles",
+        "users"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/cliente/configuracoes/preferencias-salvas",
+      "id": "settings_saved",
+      "title": "Preferências salvas",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "config",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Cliente",
+          "tab": "Telas de acesso direto",
+          "name": "Preferências salvas",
+          "a": 0,
+          "t": 9,
+          "v": 0,
+          "s": 0
+        }
+      ],
+      "prev": [],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "notifications",
+        "support_tickets",
+        "user_consents"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/cliente/suporte/protocolo-sup-1042",
+      "id": "ticket_detail",
+      "title": "Protocolo SUP-1042",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "config",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Cliente",
+          "tab": "Telas de acesso direto",
+          "name": "Protocolo SUP-1042",
+          "a": 0,
+          "t": 9,
+          "v": 1,
+          "s": 0
+        }
+      ],
+      "prev": [],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "notifications",
+        "support_tickets",
+        "user_consents"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/cliente/suporte/chamado-enviado",
+      "id": "ticket_sent",
+      "title": "Chamado enviado",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "config",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Cliente",
+          "tab": "Telas de acesso direto",
+          "name": "Chamado enviado",
+          "a": 0,
+          "t": 9,
+          "v": 2,
+          "s": 0
+        }
+      ],
+      "prev": [],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "notifications",
+        "support_tickets",
+        "user_consents"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/cliente/estudante/assinatura/contratacao-concluida",
+      "id": "student_complete",
+      "title": "Contratação concluída",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "estudante",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Cliente",
+          "tab": "Telas de acesso direto",
+          "name": "Contratação concluída",
+          "a": 0,
+          "t": 9,
+          "v": 3,
+          "s": 0
+        }
+      ],
+      "prev": [],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "subscriptions"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/home",
+      "id": "lawyer_home",
+      "title": "Home Advogado",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "atendimentos",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Início",
+          "name": "Online",
+          "a": 1,
+          "t": 0,
+          "v": 0,
+          "s": 0
+        },
+        {
+          "area": "Advogado",
+          "tab": "Início",
+          "name": "Offline",
+          "a": 1,
+          "t": 0,
+          "v": 1,
+          "s": 0
+        },
+        {
+          "area": "Advogado",
+          "tab": "Início",
+          "name": "OAB pendente",
+          "a": 1,
+          "t": 0,
+          "v": 2,
+          "s": 0
+        }
+      ],
+      "prev": [],
+      "next": [
+        "/advogado/atendimentos/atendimentos",
+        "/advogado/validacao-oab/validacao-da-oab"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        },
+        {
+          "state": 0,
+          "context": {
+            "online": false
+          }
+        },
+        {
+          "state": 0,
+          "context": {
+            "oab": "pending"
+          }
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "user_profiles",
+        "professional_profiles",
+        "oab_registrations",
+        "professional_availability",
+        "subscriptions",
+        "notifications"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/atendimentos/atendimentos",
+      "id": "lawyer_atendimentos",
+      "title": "Atendimentos",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "atendimentos",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Início",
+          "name": "Online",
+          "a": 1,
+          "t": 0,
+          "v": 0,
+          "s": 1
+        },
+        {
+          "area": "Advogado",
+          "tab": "Atendimentos",
+          "name": "Aceitar solicitação",
+          "a": 1,
+          "t": 1,
+          "v": 0,
+          "s": 0
+        },
+        {
+          "area": "Advogado",
+          "tab": "Atendimentos",
+          "name": "Recusar solicitação",
+          "a": 1,
+          "t": 1,
+          "v": 1,
+          "s": 0
+        },
+        {
+          "area": "Advogado",
+          "tab": "Atendimentos",
+          "name": "Aceitas",
+          "a": 1,
+          "t": 1,
+          "v": 3,
+          "s": 0
+        },
+        {
+          "area": "Advogado",
+          "tab": "Atendimentos",
+          "name": "Recusadas",
+          "a": 1,
+          "t": 1,
+          "v": 4,
+          "s": 0
+        }
+      ],
+      "prev": [
+        "/advogado/home"
+      ],
+      "next": [
+        "/advogado/atendimentos/solicitacoes-recebidas",
+        "/advogado/atendimentos/aceitas",
+        "/advogado/atendimentos/recusadas"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "contact_requests"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/validacao-oab/validacao-da-oab",
+      "id": "lawyer_validacao_da_oab",
+      "title": "Validação da OAB",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "atendimentos",
+        "perfil",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Início",
+          "name": "OAB pendente",
+          "a": 1,
+          "t": 0,
+          "v": 2,
+          "s": 1
+        },
+        {
+          "area": "Advogado",
+          "tab": "Validar OAB",
+          "name": "Enviar documentação",
+          "a": 1,
+          "t": 2,
+          "v": 0,
+          "s": 0
+        },
+        {
+          "area": "Advogado",
+          "tab": "Validar OAB",
+          "name": "Corrigir documentação",
+          "a": 1,
+          "t": 2,
+          "v": 1,
+          "s": 1
+        }
+      ],
+      "prev": [
+        "/advogado/home",
+        "/advogado/validacao-oab/correcao-necessaria"
+      ],
+      "next": [
+        "/advogado/validacao-oab/em-analise"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "oab_registrations"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/inicio/sem-solicitacoes",
+      "id": "home_empty",
+      "title": "Nenhuma nova solicitação",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "atendimentos",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Início",
+          "name": "Nenhuma solicitação",
+          "a": 1,
+          "t": 0,
+          "v": 3,
+          "s": 0
+        }
+      ],
+      "prev": [],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "contact_requests",
+        "request_reviews"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/advogado/atendimentos/solicitacoes-recebidas",
+      "id": "lawyer_solicitacoes_recebidas",
+      "title": "Solicitações recebidas",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "atendimentos",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Atendimentos",
+          "name": "Aceitar solicitação",
+          "a": 1,
+          "t": 1,
+          "v": 0,
+          "s": 1
+        },
+        {
+          "area": "Advogado",
+          "tab": "Atendimentos",
+          "name": "Recusar solicitação",
+          "a": 1,
+          "t": 1,
+          "v": 1,
+          "s": 1
+        }
+      ],
+      "prev": [
+        "/advogado/atendimentos/atendimentos"
+      ],
+      "next": [
+        "/advogado/atendimentos/analise-da-solicitacao"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "contact_requests"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/atendimentos/analise-da-solicitacao",
+      "id": "lawyer_analise_da_solicitacao",
+      "title": "Análise da solicitação",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "atendimentos",
+        "config",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Atendimentos",
+          "name": "Aceitar solicitação",
+          "a": 1,
+          "t": 1,
+          "v": 0,
+          "s": 2
+        },
+        {
+          "area": "Advogado",
+          "tab": "Atendimentos",
+          "name": "Recusar solicitação",
+          "a": 1,
+          "t": 1,
+          "v": 1,
+          "s": 2
+        },
+        {
+          "area": "Advogado",
+          "tab": "Atendimentos",
+          "name": "Encerrar atendimento",
+          "a": 1,
+          "t": 1,
+          "v": 2,
+          "s": 1
+        },
+        {
+          "area": "Advogado",
+          "tab": "Notificações",
+          "name": "Notificações recebidas",
+          "a": 1,
+          "t": 10,
+          "v": 0,
+          "s": 1
+        }
+      ],
+      "prev": [
+        "/advogado/atendimentos/solicitacoes-recebidas",
+        "/advogado/atendimentos/aceitas",
+        "/advogado/conta/notificacoes"
+      ],
+      "next": [
+        "/advogado/atendimentos/aceitar-contato",
+        "/advogado/atendimentos/recusar-solicitacao",
+        "/advogado/atendimentos/confirmar-encerramento"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        },
+        {
+          "state": 0,
+          "context": {},
+          "stateName": "Atendimento aceito"
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "contact_requests"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/atendimentos/aceitar-contato",
+      "id": "lawyer_aceitar_contato",
+      "title": "Aceitar contato",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "atendimentos",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Atendimentos",
+          "name": "Aceitar solicitação",
+          "a": 1,
+          "t": 1,
+          "v": 0,
+          "s": 3
+        }
+      ],
+      "prev": [
+        "/advogado/atendimentos/analise-da-solicitacao"
+      ],
+      "next": [
+        "/advogado/atendimentos/contato-aceito"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "contact_requests"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/atendimentos/contato-aceito",
+      "id": "accepted",
+      "title": "Contato aceito",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "atendimentos",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Atendimentos",
+          "name": "Aceitar solicitação",
+          "a": 1,
+          "t": 1,
+          "v": 0,
+          "s": 4
+        }
+      ],
+      "prev": [
+        "/advogado/atendimentos/aceitar-contato"
+      ],
+      "next": [
+        "/advogado/atendimentos/contato-liberado"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "contact_requests",
+        "request_reviews"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/advogado/atendimentos/contato-liberado",
+      "id": "lawyer_contato_liberado",
+      "title": "Contato liberado",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "atendimentos",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Atendimentos",
+          "name": "Aceitar solicitação",
+          "a": 1,
+          "t": 1,
+          "v": 0,
+          "s": 5
+        }
+      ],
+      "prev": [
+        "/advogado/atendimentos/contato-aceito"
+      ],
+      "next": [
+        "/advogado/atendimentos/continuar-atendimento-fora-do-aplicativo"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "contact_requests"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/atendimentos/continuar-atendimento-fora-do-aplicativo",
+      "id": "contact_external",
+      "title": "Continuar atendimento fora do aplicativo",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "atendimentos",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Atendimentos",
+          "name": "Aceitar solicitação",
+          "a": 1,
+          "t": 1,
+          "v": 0,
+          "s": 6
+        }
+      ],
+      "prev": [
+        "/advogado/atendimentos/contato-liberado"
+      ],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "contact_requests",
+        "request_reviews"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/advogado/atendimentos/recusar-solicitacao",
+      "id": "lawyer_recusar_solicitacao",
+      "title": "Recusar solicitação",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "atendimentos",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Atendimentos",
+          "name": "Recusar solicitação",
+          "a": 1,
+          "t": 1,
+          "v": 1,
+          "s": 3
+        }
+      ],
+      "prev": [
+        "/advogado/atendimentos/analise-da-solicitacao"
+      ],
+      "next": [
+        "/advogado/atendimentos/recusa-registrada"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "contact_requests"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/atendimentos/recusa-registrada",
+      "id": "refused",
+      "title": "Recusa registrada",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "atendimentos",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Atendimentos",
+          "name": "Recusar solicitação",
+          "a": 1,
+          "t": 1,
+          "v": 1,
+          "s": 4
+        }
+      ],
+      "prev": [
+        "/advogado/atendimentos/recusar-solicitacao"
+      ],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "contact_requests",
+        "request_reviews"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/advogado/atendimentos/aceitas",
+      "id": "requests_accepted",
+      "title": "Aceitas",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "atendimentos",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Atendimentos",
+          "name": "Encerrar atendimento",
+          "a": 1,
+          "t": 1,
+          "v": 2,
+          "s": 0
+        },
+        {
+          "area": "Advogado",
+          "tab": "Atendimentos",
+          "name": "Aceitas",
+          "a": 1,
+          "t": 1,
+          "v": 3,
+          "s": 1
+        }
+      ],
+      "prev": [
+        "/advogado/atendimentos/atendimentos"
+      ],
+      "next": [
+        "/advogado/atendimentos/analise-da-solicitacao"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "contact_requests",
+        "request_reviews"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/advogado/atendimentos/confirmar-encerramento",
+      "id": "close_lawyer",
+      "title": "Confirmar encerramento",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "atendimentos",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Atendimentos",
+          "name": "Encerrar atendimento",
+          "a": 1,
+          "t": 1,
+          "v": 2,
+          "s": 2
+        }
+      ],
+      "prev": [
+        "/advogado/atendimentos/analise-da-solicitacao"
+      ],
+      "next": [
+        "/advogado/atendimentos/encerrado"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "contact_requests",
+        "request_reviews"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/advogado/atendimentos/encerrado",
+      "id": "closed_lawyer",
+      "title": "Encerrado",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "atendimentos",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Atendimentos",
+          "name": "Encerrar atendimento",
+          "a": 1,
+          "t": 1,
+          "v": 2,
+          "s": 3
+        }
+      ],
+      "prev": [
+        "/advogado/atendimentos/confirmar-encerramento"
+      ],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "contact_requests",
+        "request_reviews"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/advogado/atendimentos/recusadas",
+      "id": "requests_refused",
+      "title": "Recusadas",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "atendimentos",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Atendimentos",
+          "name": "Recusadas",
+          "a": 1,
+          "t": 1,
+          "v": 4,
+          "s": 1
+        }
+      ],
+      "prev": [
+        "/advogado/atendimentos/atendimentos"
+      ],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "contact_requests",
+        "request_reviews"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/advogado/atendimentos/nenhum-atendimento",
+      "id": "no_attend",
+      "title": "Nenhum atendimento",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "atendimentos",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Atendimentos",
+          "name": "Lista vazia",
+          "a": 1,
+          "t": 1,
+          "v": 5,
+          "s": 0
+        }
+      ],
+      "prev": [],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "contact_requests",
+        "request_reviews"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/advogado/validacao-oab/em-analise",
+      "id": "oab_review",
+      "title": "Em análise",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "perfil",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Validar OAB",
+          "name": "Enviar documentação",
+          "a": 1,
+          "t": 2,
+          "v": 0,
+          "s": 1
+        },
+        {
+          "area": "Advogado",
+          "tab": "Validar OAB",
+          "name": "Corrigir documentação",
+          "a": 1,
+          "t": 2,
+          "v": 1,
+          "s": 2
+        }
+      ],
+      "prev": [
+        "/advogado/validacao-oab/validacao-da-oab"
+      ],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "oab_registrations",
+        "professional_profiles",
+        "users"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/advogado/validacao-oab/correcao-necessaria",
+      "id": "oab_fix",
+      "title": "Correção necessária",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "perfil",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Validar OAB",
+          "name": "Corrigir documentação",
+          "a": 1,
+          "t": 2,
+          "v": 1,
+          "s": 0
+        }
+      ],
+      "prev": [],
+      "next": [
+        "/advogado/validacao-oab/validacao-da-oab"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "oab_registrations",
+        "professional_profiles",
+        "users"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/advogado/validacao-oab/oab-validada",
+      "id": "oab_ok",
+      "title": "OAB validada",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "perfil",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Validar OAB",
+          "name": "OAB validada",
+          "a": 1,
+          "t": 2,
+          "v": 2,
+          "s": 0
+        }
+      ],
+      "prev": [],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "oab_registrations",
+        "professional_profiles",
+        "users"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/advogado/perfil/meu-perfil",
+      "id": "lawyer_meu_perfil",
+      "title": "Meu perfil",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "perfil",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Meu perfil",
+          "name": "Dados acadêmicos",
+          "a": 1,
+          "t": 3,
+          "v": 0,
+          "s": 0
+        },
+        {
+          "area": "Advogado",
+          "tab": "Meu perfil",
+          "name": "Dados profissionais",
+          "a": 1,
+          "t": 3,
+          "v": 1,
+          "s": 0
+        }
+      ],
+      "prev": [],
+      "next": [
+        "/advogado/perfil/academico",
+        "/advogado/perfil/profissional"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "users",
+        "user_addresses"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/perfil/academico",
+      "id": "academic_edit",
+      "title": "Acadêmico",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "perfil",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Meu perfil",
+          "name": "Dados acadêmicos",
+          "a": 1,
+          "t": 3,
+          "v": 0,
+          "s": 1
+        }
+      ],
+      "prev": [
+        "/advogado/perfil/meu-perfil"
+      ],
+      "next": [
+        "/advogado/perfil/alteracoes-salvas"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "oab_registrations",
+        "professional_profiles",
+        "users"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/advogado/perfil/alteracoes-salvas",
+      "id": "profile_ok",
+      "title": "Alterações salvas",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "perfil",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Meu perfil",
+          "name": "Dados acadêmicos",
+          "a": 1,
+          "t": 3,
+          "v": 0,
+          "s": 2
+        },
+        {
+          "area": "Advogado",
+          "tab": "Meu perfil",
+          "name": "Dados profissionais",
+          "a": 1,
+          "t": 3,
+          "v": 1,
+          "s": 2
+        }
+      ],
+      "prev": [
+        "/advogado/perfil/academico",
+        "/advogado/perfil/profissional"
+      ],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "oab_registrations",
+        "professional_profiles",
+        "users"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/advogado/perfil/profissional",
+      "id": "professional_edit",
+      "title": "Profissional",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "perfil",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Meu perfil",
+          "name": "Dados profissionais",
+          "a": 1,
+          "t": 3,
+          "v": 1,
+          "s": 1
+        }
+      ],
+      "prev": [
+        "/advogado/perfil/meu-perfil"
+      ],
+      "next": [
+        "/advogado/perfil/alteracoes-salvas"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "oab_registrations",
+        "professional_profiles",
+        "users"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/advogado/disponibilidade/disponibilidade",
+      "id": "lawyer_disponibilidade",
+      "title": "Disponibilidade",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "localizacao",
+        "menus",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Disponibilidade",
+          "name": "Agenda semanal",
+          "a": 1,
+          "t": 4,
+          "v": 0,
+          "s": 0
+        },
+        {
+          "area": "Advogado",
+          "tab": "Disponibilidade",
+          "name": "Preferências",
+          "a": 1,
+          "t": 4,
+          "v": 1,
+          "s": 0
+        },
+        {
+          "area": "Advogado",
+          "tab": "Disponibilidade",
+          "name": "Atendimento presencial",
+          "a": 1,
+          "t": 4,
+          "v": 2,
+          "s": 0
+        }
+      ],
+      "prev": [],
+      "next": [
+        "/advogado/disponibilidade/agenda-semanal",
+        "/advogado/disponibilidade/preferencias-de-atendimento",
+        "/advogado/disponibilidade/atendimento-presencial"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "professional_availability"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/disponibilidade/agenda-semanal",
+      "id": "lawyer_agenda_semanal",
+      "title": "Agenda semanal",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "localizacao",
+        "menus",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Disponibilidade",
+          "name": "Agenda semanal",
+          "a": 1,
+          "t": 4,
+          "v": 0,
+          "s": 1
+        },
+        {
+          "area": "Advogado",
+          "tab": "Disponibilidade",
+          "name": "Agenda semanal",
+          "a": 1,
+          "t": 4,
+          "v": 0,
+          "s": 2
+        }
+      ],
+      "prev": [
+        "/advogado/disponibilidade/disponibilidade"
+      ],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        },
+        {
+          "state": 1,
+          "context": {},
+          "stateName": "Horário cadastrado"
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "weekly_availability",
+        "availability_exceptions"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/disponibilidade/preferencias-de-atendimento",
+      "id": "lawyer_preferencias_de_atendimento",
+      "title": "Preferências de atendimento",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "localizacao",
+        "menus",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Disponibilidade",
+          "name": "Preferências",
+          "a": 1,
+          "t": 4,
+          "v": 1,
+          "s": 1
+        }
+      ],
+      "prev": [
+        "/advogado/disponibilidade/disponibilidade"
+      ],
+      "next": [
+        "/advogado/disponibilidade/preferencias-salvas"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "practice_areas",
+        "professional_areas",
+        "professional_availability"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/disponibilidade/preferencias-salvas",
+      "id": "availability_ok",
+      "title": "Preferências salvas",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "localizacao",
+        "menus",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Disponibilidade",
+          "name": "Preferências",
+          "a": 1,
+          "t": 4,
+          "v": 1,
+          "s": 2
+        },
+        {
+          "area": "Advogado",
+          "tab": "Disponibilidade",
+          "name": "Atendimento presencial",
+          "a": 1,
+          "t": 4,
+          "v": 2,
+          "s": 2
+        }
+      ],
+      "prev": [
+        "/advogado/disponibilidade/preferencias-de-atendimento",
+        "/advogado/disponibilidade/atendimento-presencial"
+      ],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "client_preferences",
+        "professional_availability",
+        "weekly_availability"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/advogado/disponibilidade/atendimento-presencial",
+      "id": "radius",
+      "title": "Atendimento presencial",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "localizacao",
+        "menus",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Disponibilidade",
+          "name": "Atendimento presencial",
+          "a": 1,
+          "t": 4,
+          "v": 2,
+          "s": 1
+        }
+      ],
+      "prev": [
+        "/advogado/disponibilidade/disponibilidade"
+      ],
+      "next": [
+        "/advogado/disponibilidade/preferencias-salvas"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "client_preferences",
+        "professional_availability",
+        "weekly_availability"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/advogado/planos",
+      "id": "plans",
+      "title": "Planos e benefícios",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "planos",
+        "menus",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Planos",
+          "name": "Ofertas e assinaturas",
+          "a": 1,
+          "t": 5,
+          "v": 0,
+          "s": 0
+        },
+        {
+          "area": "Advogado",
+          "tab": "Planos",
+          "name": "Contratar plano",
+          "a": 1,
+          "t": 5,
+          "v": 1,
+          "s": 0
+        },
+        {
+          "area": "Advogado",
+          "tab": "Planos",
+          "name": "Plano Estudante",
+          "a": 1,
+          "t": 5,
+          "v": 3,
+          "s": 0
+        },
+        {
+          "area": "Advogado",
+          "tab": "Planos",
+          "name": "Contratar acesso à IA",
+          "a": 1,
+          "t": 5,
+          "v": 5,
+          "s": 0
+        }
+      ],
+      "prev": [],
+      "next": [
+        "/advogado/assinatura/pagamento",
+        "/advogado/estudante/assinatura/checkout-do-plano-estudante"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "plan_catalog",
+        "plan_features",
+        "subscriptions",
+        "subscription_events",
+        "student_academic_records"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/assinatura/pagamento",
+      "id": "lawyer_pagamento",
+      "title": "Pagamento",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "planos",
+        "menus",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Planos",
+          "name": "Contratar plano",
+          "a": 1,
+          "t": 5,
+          "v": 1,
+          "s": 1
+        },
+        {
+          "area": "Advogado",
+          "tab": "Planos",
+          "name": "Contratar plano",
+          "a": 1,
+          "t": 5,
+          "v": 1,
+          "s": 2
+        },
+        {
+          "area": "Advogado",
+          "tab": "Planos",
+          "name": "Plano Estudante",
+          "a": 1,
+          "t": 5,
+          "v": 3,
+          "s": 2
+        },
+        {
+          "area": "Advogado",
+          "tab": "Planos",
+          "name": "Contratar acesso à IA",
+          "a": 1,
+          "t": 5,
+          "v": 5,
+          "s": 1
+        },
+        {
+          "area": "Advogado",
+          "tab": "Planos",
+          "name": "Contratar acesso à IA",
+          "a": 1,
+          "t": 5,
+          "v": 5,
+          "s": 2
+        }
+      ],
+      "prev": [
+        "/advogado/planos",
+        "/advogado/estudante/assinatura/checkout-do-plano-estudante"
+      ],
+      "next": [
+        "/advogado/estudante/assinatura/minha-assinatura",
+        "/advogado/assinatura/assinatura"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {},
+          "phase": "checkout",
+          "planId": "advogado_essencial",
+          "stateName": "Confirmação da contratação"
+        },
+        {
+          "state": 0,
+          "context": {},
+          "phase": "payment",
+          "planId": "advogado_essencial",
+          "stateName": "Pagamento pendente"
+        },
+        {
+          "state": 0,
+          "context": {},
+          "phase": "payment",
+          "planId": "estudante"
+        },
+        {
+          "state": 0,
+          "context": {},
+          "phase": "checkout",
+          "planId": "jurisprudencia"
+        },
+        {
+          "state": 0,
+          "context": {},
+          "phase": "payment",
+          "planId": "jurisprudencia"
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "subscriptions",
+        "subscription_events"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/assinatura/assinatura",
+      "id": "lawyer_assinatura",
+      "title": "Assinatura",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "planos",
+        "menus",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Planos",
+          "name": "Assinatura ativa e cancelamento",
+          "a": 1,
+          "t": 5,
+          "v": 2,
+          "s": 0
+        },
+        {
+          "area": "Advogado",
+          "tab": "Planos",
+          "name": "Assinatura ativa e cancelamento",
+          "a": 1,
+          "t": 5,
+          "v": 2,
+          "s": 1
+        },
+        {
+          "area": "Advogado",
+          "tab": "Planos",
+          "name": "Histórico de assinatura",
+          "a": 1,
+          "t": 5,
+          "v": 4,
+          "s": 0
+        },
+        {
+          "area": "Advogado",
+          "tab": "Planos",
+          "name": "Contratar acesso à IA",
+          "a": 1,
+          "t": 5,
+          "v": 5,
+          "s": 3
+        }
+      ],
+      "prev": [
+        "/advogado/assinatura/pagamento"
+      ],
+      "next": [
+        "/advogado/assinatura/historico-de-assinatura"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {},
+          "phase": "active",
+          "planId": "advogado_essencial",
+          "stateName": "Assinatura ativa"
+        },
+        {
+          "state": 0,
+          "context": {},
+          "phase": "cancelled",
+          "planId": "advogado_essencial",
+          "stateName": "Assinatura cancelada"
+        },
+        {
+          "state": 0,
+          "context": {},
+          "phase": "active",
+          "planId": "advogado_essencial"
+        },
+        {
+          "state": 0,
+          "context": {},
+          "phase": "active",
+          "planId": "jurisprudencia"
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "subscriptions"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/estudante/assinatura/checkout-do-plano-estudante",
+      "id": "student_checkout",
+      "title": "Checkout do Plano Estudante",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "planos",
+        "estudante",
+        "menus",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Planos",
+          "name": "Plano Estudante",
+          "a": 1,
+          "t": 5,
+          "v": 3,
+          "s": 1
+        },
+        {
+          "area": "Advogado",
+          "tab": "Área Estudante",
+          "name": "Acesso restrito",
+          "a": 1,
+          "t": 8,
+          "v": 4,
+          "s": 2
+        }
+      ],
+      "prev": [
+        "/advogado/planos",
+        "/advogado/estudante/assinatura/planos-estudante"
+      ],
+      "next": [
+        "/advogado/assinatura/pagamento"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {},
+          "phase": "checkout",
+          "planId": "estudante"
+        },
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "subscriptions"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/estudante/assinatura/minha-assinatura",
+      "id": "student_subscription",
+      "title": "Minha assinatura",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "planos",
+        "estudante",
+        "menus",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Planos",
+          "name": "Plano Estudante",
+          "a": 1,
+          "t": 5,
+          "v": 3,
+          "s": 3
+        },
+        {
+          "area": "Advogado",
+          "tab": "Área Estudante",
+          "name": "Assinatura e histórico",
+          "a": 1,
+          "t": 8,
+          "v": 3,
+          "s": 1
+        }
+      ],
+      "prev": [
+        "/advogado/assinatura/pagamento",
+        "/advogado/estudante/home"
+      ],
+      "next": [
+        "/advogado/estudante/dados/dados-academicos",
+        "/advogado/estudante/assinatura/historico-do-plano-estudante"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {},
+          "phase": "academic",
+          "planId": "estudante"
+        },
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "subscriptions"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/estudante/dados/dados-academicos",
+      "id": "student_academic",
+      "title": "Dados acadêmicos",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "planos",
+        "estudante",
+        "menus",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Planos",
+          "name": "Plano Estudante",
+          "a": 1,
+          "t": 5,
+          "v": 3,
+          "s": 4
+        },
+        {
+          "area": "Advogado",
+          "tab": "Área Estudante",
+          "name": "Dados acadêmicos",
+          "a": 1,
+          "t": 8,
+          "v": 2,
+          "s": 1
+        }
+      ],
+      "prev": [
+        "/advogado/estudante/assinatura/minha-assinatura",
+        "/advogado/estudante/home"
+      ],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "student_academic_records"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/assinatura/historico-de-assinatura",
+      "id": "lawyer_historico_de_assinatura",
+      "title": "Histórico de assinatura",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "planos",
+        "menus",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Planos",
+          "name": "Histórico de assinatura",
+          "a": 1,
+          "t": 5,
+          "v": 4,
+          "s": 1
+        }
+      ],
+      "prev": [
+        "/advogado/assinatura/assinatura"
+      ],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {},
+          "phase": "history",
+          "planId": "advogado_essencial"
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "subscription_events"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/configuracoes/configuracoes",
+      "id": "lawyer_configuracoes",
+      "title": "Configurações",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "config",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Configurações",
+          "name": "Consentimentos",
+          "a": 1,
+          "t": 6,
+          "v": 0,
+          "s": 0
+        },
+        {
+          "area": "Advogado",
+          "tab": "Configurações",
+          "name": "Termos de uso",
+          "a": 1,
+          "t": 6,
+          "v": 1,
+          "s": 0
+        },
+        {
+          "area": "Advogado",
+          "tab": "Configurações",
+          "name": "Política de privacidade",
+          "a": 1,
+          "t": 6,
+          "v": 2,
+          "s": 0
+        },
+        {
+          "area": "Advogado",
+          "tab": "Configurações",
+          "name": "Suporte",
+          "a": 1,
+          "t": 6,
+          "v": 3,
+          "s": 0
+        },
+        {
+          "area": "Advogado",
+          "tab": "Configurações",
+          "name": "Vínculo com escritório",
+          "a": 1,
+          "t": 6,
+          "v": 5,
+          "s": 0
+        }
+      ],
+      "prev": [],
+      "next": [
+        "/advogado/configuracoes/consentimentos",
+        "/advogado/configuracoes/termos-e-privacidade",
+        "/advogado/configuracoes/central-de-suporte",
+        "/advogado/escritorio/vinculo/vinculo-com-escritorio"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/configuracoes/consentimentos",
+      "id": "lawyer_consentimentos",
+      "title": "Consentimentos",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "config",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Configurações",
+          "name": "Consentimentos",
+          "a": 1,
+          "t": 6,
+          "v": 0,
+          "s": 1
+        }
+      ],
+      "prev": [
+        "/advogado/configuracoes/configuracoes"
+      ],
+      "next": [
+        "/advogado/configuracoes/preferencias-salvas"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "user_consents"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/configuracoes/preferencias-salvas",
+      "id": "consents_saved",
+      "title": "Preferências salvas",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "config",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Configurações",
+          "name": "Consentimentos",
+          "a": 1,
+          "t": 6,
+          "v": 0,
+          "s": 2
+        }
+      ],
+      "prev": [
+        "/advogado/configuracoes/consentimentos"
+      ],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "notifications",
+        "support_tickets",
+        "user_consents"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/advogado/configuracoes/termos-e-privacidade",
+      "id": "lawyer_termos_e_privacidade",
+      "title": "Termos e privacidade",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "config",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Configurações",
+          "name": "Termos de uso",
+          "a": 1,
+          "t": 6,
+          "v": 1,
+          "s": 1
+        },
+        {
+          "area": "Advogado",
+          "tab": "Configurações",
+          "name": "Política de privacidade",
+          "a": 1,
+          "t": 6,
+          "v": 2,
+          "s": 1
+        }
+      ],
+      "prev": [
+        "/advogado/configuracoes/configuracoes"
+      ],
+      "next": [
+        "/advogado/conta/documento-legal"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "legal_documents",
+        "user_consents"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/conta/documento-legal",
+      "id": "legal_document",
+      "title": "Documento legal",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "config",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Configurações",
+          "name": "Termos de uso",
+          "a": 1,
+          "t": 6,
+          "v": 1,
+          "s": 2
+        },
+        {
+          "area": "Advogado",
+          "tab": "Configurações",
+          "name": "Política de privacidade",
+          "a": 1,
+          "t": 6,
+          "v": 2,
+          "s": 2
+        }
+      ],
+      "prev": [
+        "/advogado/configuracoes/termos-e-privacidade"
+      ],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "legal_documents"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/configuracoes/central-de-suporte",
+      "id": "law_support",
+      "title": "Central de suporte",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "config",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Configurações",
+          "name": "Suporte",
+          "a": 1,
+          "t": 6,
+          "v": 3,
+          "s": 1
+        },
+        {
+          "area": "Advogado",
+          "tab": "Configurações",
+          "name": "Meus chamados",
+          "a": 1,
+          "t": 6,
+          "v": 4,
+          "s": 0
+        }
+      ],
+      "prev": [
+        "/advogado/configuracoes/configuracoes"
+      ],
+      "next": [
+        "/advogado/suporte/central-de-ajuda",
+        "/advogado/suporte/meus-chamados"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "notifications",
+        "support_tickets",
+        "user_consents"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/advogado/suporte/central-de-ajuda",
+      "id": "support_help",
+      "title": "Central de ajuda",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "config",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Configurações",
+          "name": "Suporte",
+          "a": 1,
+          "t": 6,
+          "v": 3,
+          "s": 2
+        }
+      ],
+      "prev": [
+        "/advogado/configuracoes/central-de-suporte"
+      ],
+      "next": [
+        "/advogado/suporte/falar-com-o-suporte"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "support_tickets"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/suporte/falar-com-o-suporte",
+      "id": "support_contact",
+      "title": "Falar com o suporte",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "config",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Configurações",
+          "name": "Suporte",
+          "a": 1,
+          "t": 6,
+          "v": 3,
+          "s": 3
+        }
+      ],
+      "prev": [
+        "/advogado/suporte/central-de-ajuda"
+      ],
+      "next": [
+        "/advogado/suporte/chamado-enviado"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "support_tickets"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/suporte/chamado-enviado",
+      "id": "ticket_sent",
+      "title": "Chamado enviado",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "config",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Configurações",
+          "name": "Suporte",
+          "a": 1,
+          "t": 6,
+          "v": 3,
+          "s": 4
+        }
+      ],
+      "prev": [
+        "/advogado/suporte/falar-com-o-suporte"
+      ],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "notifications",
+        "support_tickets",
+        "user_consents"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/suporte/meus-chamados",
+      "id": "support_tickets",
+      "title": "Meus chamados",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "config",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Configurações",
+          "name": "Meus chamados",
+          "a": 1,
+          "t": 6,
+          "v": 4,
+          "s": 1
+        }
+      ],
+      "prev": [
+        "/advogado/configuracoes/central-de-suporte"
+      ],
+      "next": [
+        "/advogado/suporte/protocolo-sup-1042"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "support_tickets"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/suporte/protocolo-sup-1042",
+      "id": "ticket_detail",
+      "title": "Protocolo SUP-1042",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "config",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Configurações",
+          "name": "Meus chamados",
+          "a": 1,
+          "t": 6,
+          "v": 4,
+          "s": 2
+        }
+      ],
+      "prev": [
+        "/advogado/suporte/meus-chamados"
+      ],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "notifications",
+        "support_tickets",
+        "user_consents"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/escritorio/vinculo/vinculo-com-escritorio",
+      "id": "office_link",
+      "title": "Vínculo com escritório",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "config",
+        "escritorio",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Configurações",
+          "name": "Vínculo com escritório",
+          "a": 1,
+          "t": 6,
+          "v": 5,
+          "s": 1
+        },
+        {
+          "area": "Advogado",
+          "tab": "Escritório",
+          "name": "Criar escritório",
+          "a": 1,
+          "t": 7,
+          "v": 0,
+          "s": 0
+        },
+        {
+          "area": "Advogado",
+          "tab": "Escritório",
+          "name": "Aceitar convite",
+          "a": 1,
+          "t": 7,
+          "v": 1,
+          "s": 0
+        },
+        {
+          "area": "Advogado",
+          "tab": "Escritório",
+          "name": "Recusar convite",
+          "a": 1,
+          "t": 7,
+          "v": 2,
+          "s": 0
+        }
+      ],
+      "prev": [
+        "/advogado/configuracoes/configuracoes"
+      ],
+      "next": [
+        "/advogado/escritorio/vinculo/criar-escritorio",
+        "/advogado/escritorio/home",
+        "/advogado/escritorio/vinculo/convite-recusado"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "office_members"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/escritorio/vinculo/criar-escritorio",
+      "id": "office_create",
+      "title": "Dados do escritório (opcional)",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "escritorio",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Escritório",
+          "name": "Criar escritório",
+          "a": 1,
+          "t": 7,
+          "v": 0,
+          "s": 1
+        }
+      ],
+      "prev": [
+        "/advogado/escritorio/vinculo/vinculo-com-escritorio"
+      ],
+      "next": [
+        "/advogado/escritorio/vinculo/escritorio-criado"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "offices",
+        "office_members"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/escritorio/vinculo/escritorio-criado",
+      "id": "office_created",
+      "title": "Escritório criado",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "escritorio",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Escritório",
+          "name": "Criar escritório",
+          "a": 1,
+          "t": 7,
+          "v": 0,
+          "s": 2
+        }
+      ],
+      "prev": [
+        "/advogado/escritorio/vinculo/criar-escritorio"
+      ],
+      "next": [
+        "/advogado/escritorio/home"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "office_invites",
+        "office_members",
+        "office_request_assignments",
+        "offices"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/advogado/escritorio/home",
+      "id": "office_home",
+      "title": "Escritório",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "escritorio",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Escritório",
+          "name": "Criar escritório",
+          "a": 1,
+          "t": 7,
+          "v": 0,
+          "s": 3
+        },
+        {
+          "area": "Advogado",
+          "tab": "Escritório",
+          "name": "Aceitar convite",
+          "a": 1,
+          "t": 7,
+          "v": 1,
+          "s": 1
+        },
+        {
+          "area": "Advogado",
+          "tab": "Escritório",
+          "name": "Equipe jurídica",
+          "a": 1,
+          "t": 7,
+          "v": 3,
+          "s": 0
+        },
+        {
+          "area": "Advogado",
+          "tab": "Escritório",
+          "name": "Dados do integrante",
+          "a": 1,
+          "t": 7,
+          "v": 4,
+          "s": 0
+        },
+        {
+          "area": "Advogado",
+          "tab": "Escritório",
+          "name": "Convites",
+          "a": 1,
+          "t": 7,
+          "v": 5,
+          "s": 0
+        },
+        {
+          "area": "Advogado",
+          "tab": "Escritório",
+          "name": "Distribuição interna",
+          "a": 1,
+          "t": 7,
+          "v": 6,
+          "s": 0
+        },
+        {
+          "area": "Advogado",
+          "tab": "Escritório",
+          "name": "Editar escritório",
+          "a": 1,
+          "t": 7,
+          "v": 7,
+          "s": 0
+        }
+      ],
+      "prev": [
+        "/advogado/escritorio/vinculo/escritorio-criado",
+        "/advogado/escritorio/vinculo/vinculo-com-escritorio"
+      ],
+      "next": [
+        "/advogado/escritorio/equipe/equipe-juridica",
+        "/advogado/escritorio/convites/convites",
+        "/advogado/escritorio/distribuicao/distribuicao-interna",
+        "/advogado/escritorio/dados/dados-do-escritorio"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "offices",
+        "office_members"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/escritorio/vinculo/convite-recusado",
+      "id": "office_rejected",
+      "title": "Convite recusado",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "escritorio",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Escritório",
+          "name": "Recusar convite",
+          "a": 1,
+          "t": 7,
+          "v": 2,
+          "s": 1
+        }
+      ],
+      "prev": [
+        "/advogado/escritorio/vinculo/vinculo-com-escritorio"
+      ],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "office_invites",
+        "office_members",
+        "office_request_assignments",
+        "offices"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/advogado/escritorio/equipe/equipe-juridica",
+      "id": "office_equipe_juridica",
+      "title": "Equipe jurídica",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "escritorio",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Escritório",
+          "name": "Equipe jurídica",
+          "a": 1,
+          "t": 7,
+          "v": 3,
+          "s": 1
+        },
+        {
+          "area": "Advogado",
+          "tab": "Escritório",
+          "name": "Dados do integrante",
+          "a": 1,
+          "t": 7,
+          "v": 4,
+          "s": 1
+        }
+      ],
+      "prev": [
+        "/advogado/escritorio/home"
+      ],
+      "next": [
+        "/advogado/escritorio/equipe/adicionar-advogado",
+        "/advogado/escritorio/equipe/dados-do-integrante"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "office_members"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/escritorio/equipe/adicionar-advogado",
+      "id": "office_adicionar_advogado",
+      "title": "Adicionar advogado",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "escritorio",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Escritório",
+          "name": "Equipe jurídica",
+          "a": 1,
+          "t": 7,
+          "v": 3,
+          "s": 2
+        }
+      ],
+      "prev": [
+        "/advogado/escritorio/equipe/equipe-juridica"
+      ],
+      "next": [
+        "/advogado/escritorio/convites/convite-enviado"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "office_invites"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/escritorio/convites/convite-enviado",
+      "id": "office_invited",
+      "title": "Convite enviado",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "escritorio",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Escritório",
+          "name": "Equipe jurídica",
+          "a": 1,
+          "t": 7,
+          "v": 3,
+          "s": 3
+        }
+      ],
+      "prev": [
+        "/advogado/escritorio/equipe/adicionar-advogado"
+      ],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "office_invites",
+        "office_members",
+        "office_request_assignments",
+        "offices"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/advogado/escritorio/equipe/dados-do-integrante",
+      "id": "office_member",
+      "title": "Dados do integrante",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "escritorio",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Escritório",
+          "name": "Dados do integrante",
+          "a": 1,
+          "t": 7,
+          "v": 4,
+          "s": 2
+        }
+      ],
+      "prev": [
+        "/advogado/escritorio/equipe/equipe-juridica"
+      ],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "office_invites",
+        "office_members",
+        "office_request_assignments",
+        "offices"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/advogado/escritorio/convites/convites",
+      "id": "office_invites",
+      "title": "Convites",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "escritorio",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Escritório",
+          "name": "Convites",
+          "a": 1,
+          "t": 7,
+          "v": 5,
+          "s": 1
+        }
+      ],
+      "prev": [
+        "/advogado/escritorio/home"
+      ],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "office_invites"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/escritorio/distribuicao/distribuicao-interna",
+      "id": "office_distribuicao_interna",
+      "title": "Distribuição interna",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "escritorio",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Escritório",
+          "name": "Distribuição interna",
+          "a": 1,
+          "t": 7,
+          "v": 6,
+          "s": 1
+        }
+      ],
+      "prev": [
+        "/advogado/escritorio/home"
+      ],
+      "next": [
+        "/advogado/escritorio/distribuicao/regra-salva"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "office_distribution_rules",
+        "office_request_assignments"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/escritorio/distribuicao/regra-salva",
+      "id": "distribution_saved",
+      "title": "Regra salva",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "escritorio",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Escritório",
+          "name": "Distribuição interna",
+          "a": 1,
+          "t": 7,
+          "v": 6,
+          "s": 2
+        }
+      ],
+      "prev": [
+        "/advogado/escritorio/distribuicao/distribuicao-interna"
+      ],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "office_invites",
+        "office_members",
+        "office_request_assignments",
+        "offices"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/advogado/escritorio/dados/dados-do-escritorio",
+      "id": "office_data",
+      "title": "Dados do escritório",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "escritorio",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Escritório",
+          "name": "Editar escritório",
+          "a": 1,
+          "t": 7,
+          "v": 7,
+          "s": 1
+        }
+      ],
+      "prev": [
+        "/advogado/escritorio/home"
+      ],
+      "next": [
+        "/advogado/escritorio/dados/editar-dados"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "offices"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/escritorio/dados/editar-dados",
+      "id": "office_edit",
+      "title": "Editar dados",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "escritorio",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Escritório",
+          "name": "Editar escritório",
+          "a": 1,
+          "t": 7,
+          "v": 7,
+          "s": 2
+        }
+      ],
+      "prev": [
+        "/advogado/escritorio/dados/dados-do-escritorio"
+      ],
+      "next": [
+        "/advogado/escritorio/dados/dados-salvos"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "office_invites",
+        "office_members",
+        "office_request_assignments",
+        "offices"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/advogado/escritorio/dados/dados-salvos",
+      "id": "office_saved",
+      "title": "Dados salvos",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "escritorio",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Escritório",
+          "name": "Editar escritório",
+          "a": 1,
+          "t": 7,
+          "v": 7,
+          "s": 3
+        }
+      ],
+      "prev": [
+        "/advogado/escritorio/dados/editar-dados"
+      ],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "office_invites",
+        "office_members",
+        "office_request_assignments",
+        "offices"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/advogado/estudante/home",
+      "id": "student_home",
+      "title": "Home Estudante",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "estudante",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Área Estudante",
+          "name": "Início e catálogo",
+          "a": 1,
+          "t": 8,
+          "v": 0,
+          "s": 0
+        },
+        {
+          "area": "Advogado",
+          "tab": "Área Estudante",
+          "name": "Meus cursos",
+          "a": 1,
+          "t": 8,
+          "v": 1,
+          "s": 0
+        },
+        {
+          "area": "Advogado",
+          "tab": "Área Estudante",
+          "name": "Dados acadêmicos",
+          "a": 1,
+          "t": 8,
+          "v": 2,
+          "s": 0
+        },
+        {
+          "area": "Advogado",
+          "tab": "Área Estudante",
+          "name": "Assinatura e histórico",
+          "a": 1,
+          "t": 8,
+          "v": 3,
+          "s": 0
+        }
+      ],
+      "prev": [],
+      "next": [
+        "/advogado/estudante/cursos/catalogo-de-cursos",
+        "/advogado/estudante/cursos/meus-cursos",
+        "/advogado/estudante/dados/dados-academicos",
+        "/advogado/estudante/assinatura/minha-assinatura"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "subscriptions",
+        "student_academic_records",
+        "courses",
+        "course_access"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/estudante/cursos/catalogo-de-cursos",
+      "id": "student_catalog",
+      "title": "Catálogo de cursos",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "estudante",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Área Estudante",
+          "name": "Início e catálogo",
+          "a": 1,
+          "t": 8,
+          "v": 0,
+          "s": 1
+        }
+      ],
+      "prev": [
+        "/advogado/estudante/home"
+      ],
+      "next": [
+        "/advogado/estudante/cursos/modulos-do-curso"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "courses"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/estudante/cursos/modulos-do-curso",
+      "id": "student_course",
+      "title": "Módulos do curso",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "estudante",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Área Estudante",
+          "name": "Início e catálogo",
+          "a": 1,
+          "t": 8,
+          "v": 0,
+          "s": 2
+        },
+        {
+          "area": "Advogado",
+          "tab": "Área Estudante",
+          "name": "Meus cursos",
+          "a": 1,
+          "t": 8,
+          "v": 1,
+          "s": 2
+        }
+      ],
+      "prev": [
+        "/advogado/estudante/cursos/catalogo-de-cursos",
+        "/advogado/estudante/cursos/meus-cursos"
+      ],
+      "next": [
+        "/advogado/estudante/cursos/acessar-na-the-members"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "courses",
+        "course_modules",
+        "course_access"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/estudante/cursos/acessar-na-the-members",
+      "id": "course_external",
+      "title": "Acessar na The Members",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "estudante",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Área Estudante",
+          "name": "Início e catálogo",
+          "a": 1,
+          "t": 8,
+          "v": 0,
+          "s": 3
+        }
+      ],
+      "prev": [
+        "/advogado/estudante/cursos/modulos-do-curso"
+      ],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "course_access",
+        "courses",
+        "student_academic_records",
+        "subscriptions"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/estudante/cursos/meus-cursos",
+      "id": "student_courses",
+      "title": "Meus cursos",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "estudante",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Área Estudante",
+          "name": "Meus cursos",
+          "a": 1,
+          "t": 8,
+          "v": 1,
+          "s": 1
+        }
+      ],
+      "prev": [
+        "/advogado/estudante/home"
+      ],
+      "next": [
+        "/advogado/estudante/cursos/modulos-do-curso"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "course_access"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/estudante/assinatura/historico-do-plano-estudante",
+      "id": "student_history",
+      "title": "Histórico do Plano Estudante",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "estudante",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Área Estudante",
+          "name": "Assinatura e histórico",
+          "a": 1,
+          "t": 8,
+          "v": 3,
+          "s": 2
+        }
+      ],
+      "prev": [
+        "/advogado/estudante/assinatura/minha-assinatura"
+      ],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "subscription_events"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/estudante/inicio/aviso-de-acesso-restrito",
+      "id": "student_access",
+      "title": "Aviso de acesso restrito",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "estudante",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Área Estudante",
+          "name": "Acesso restrito",
+          "a": 1,
+          "t": 8,
+          "v": 4,
+          "s": 0
+        }
+      ],
+      "prev": [],
+      "next": [
+        "/advogado/estudante/assinatura/planos-estudante"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "course_access"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/estudante/assinatura/planos-estudante",
+      "id": "student_plan",
+      "title": "Planos Estudante",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "estudante",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Área Estudante",
+          "name": "Acesso restrito",
+          "a": 1,
+          "t": 8,
+          "v": 4,
+          "s": 1
+        }
+      ],
+      "prev": [
+        "/advogado/estudante/inicio/aviso-de-acesso-restrito"
+      ],
+      "next": [
+        "/advogado/estudante/assinatura/checkout-do-plano-estudante"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "plan_catalog"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/ia-juridica",
+      "id": "ia_home",
+      "title": "O que você quer descobrir?",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "ia",
+        "menus",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "IA Jurídica",
+          "name": "Pesquisar e ler julgado",
+          "a": 1,
+          "t": 9,
+          "v": 0,
+          "s": 0
+        },
+        {
+          "area": "Advogado",
+          "tab": "IA Jurídica",
+          "name": "Sem resultados",
+          "a": 1,
+          "t": 9,
+          "v": 1,
+          "s": 0
+        },
+        {
+          "area": "Advogado",
+          "tab": "IA Jurídica",
+          "name": "Histórico",
+          "a": 1,
+          "t": 9,
+          "v": 2,
+          "s": 0
+        },
+        {
+          "area": "Advogado",
+          "tab": "IA Jurídica",
+          "name": "Julgados salvos",
+          "a": 1,
+          "t": 9,
+          "v": 3,
+          "s": 0
+        },
+        {
+          "area": "Advogado",
+          "tab": "IA Jurídica",
+          "name": "Créditos",
+          "a": 1,
+          "t": 9,
+          "v": 4,
+          "s": 0
+        }
+      ],
+      "prev": [],
+      "next": [
+        "/advogado/ia-juridica/pesquisa/resultados",
+        "/advogado/ia-juridica/pesquisa/sem-resultados",
+        "/advogado/ia-juridica/biblioteca/historico",
+        "/advogado/ia-juridica/biblioteca/julgados-salvos",
+        "/advogado/ia-juridica/consumo/meus-creditos"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "plan_features",
+        "subscriptions"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/advogado/ia-juridica/pesquisa/resultados",
+      "id": "ia_results",
+      "title": "Resultados da pesquisa",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "ia",
+        "menus",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "IA Jurídica",
+          "name": "Pesquisar e ler julgado",
+          "a": 1,
+          "t": 9,
+          "v": 0,
+          "s": 1
+        },
+        {
+          "area": "Advogado",
+          "tab": "IA Jurídica",
+          "name": "Histórico",
+          "a": 1,
+          "t": 9,
+          "v": 2,
+          "s": 2
+        }
+      ],
+      "prev": [
+        "/advogado/ia-juridica",
+        "/advogado/ia-juridica/biblioteca/historico"
+      ],
+      "next": [
+        "/advogado/ia-juridica/julgado/eresp-1493162"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "plan_features",
+        "subscriptions"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/advogado/ia-juridica/julgado/eresp-1493162",
+      "id": "ia_read_1",
+      "title": "EREsp 1.493.162/DF",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "ia",
+        "menus",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "IA Jurídica",
+          "name": "Pesquisar e ler julgado",
+          "a": 1,
+          "t": 9,
+          "v": 0,
+          "s": 2
+        },
+        {
+          "area": "Advogado",
+          "tab": "IA Jurídica",
+          "name": "Julgados salvos",
+          "a": 1,
+          "t": 9,
+          "v": 3,
+          "s": 2
+        }
+      ],
+      "prev": [
+        "/advogado/ia-juridica/pesquisa/resultados",
+        "/advogado/ia-juridica/biblioteca/julgados-salvos"
+      ],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "plan_features",
+        "subscriptions"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/advogado/ia-juridica/pesquisa/sem-resultados",
+      "id": "ia_empty",
+      "title": "Nenhum resultado na base",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "ia",
+        "menus",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "IA Jurídica",
+          "name": "Sem resultados",
+          "a": 1,
+          "t": 9,
+          "v": 1,
+          "s": 1
+        }
+      ],
+      "prev": [
+        "/advogado/ia-juridica"
+      ],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "plan_features",
+        "subscriptions"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/advogado/ia-juridica/biblioteca/historico",
+      "id": "ia_history",
+      "title": "Histórico de pesquisas",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "ia",
+        "menus",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "IA Jurídica",
+          "name": "Histórico",
+          "a": 1,
+          "t": 9,
+          "v": 2,
+          "s": 1
+        }
+      ],
+      "prev": [
+        "/advogado/ia-juridica"
+      ],
+      "next": [
+        "/advogado/ia-juridica/pesquisa/resultados"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "plan_features",
+        "subscriptions"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/advogado/ia-juridica/biblioteca/julgados-salvos",
+      "id": "ia_saved",
+      "title": "Julgados salvos",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "ia",
+        "menus",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "IA Jurídica",
+          "name": "Julgados salvos",
+          "a": 1,
+          "t": 9,
+          "v": 3,
+          "s": 1
+        }
+      ],
+      "prev": [
+        "/advogado/ia-juridica"
+      ],
+      "next": [
+        "/advogado/ia-juridica/julgado/eresp-1493162"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "plan_features",
+        "subscriptions"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/advogado/ia-juridica/consumo/meus-creditos",
+      "id": "ia_credits",
+      "title": "Meus créditos",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "ia",
+        "menus",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "IA Jurídica",
+          "name": "Créditos",
+          "a": 1,
+          "t": 9,
+          "v": 4,
+          "s": 1
+        }
+      ],
+      "prev": [
+        "/advogado/ia-juridica"
+      ],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "plan_features",
+        "subscriptions"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/advogado/ia-juridica/consumo/limite-atingido",
+      "id": "ia_limit",
+      "title": "Limite atingido",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "ia",
+        "menus",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "IA Jurídica",
+          "name": "Limite atingido",
+          "a": 1,
+          "t": 9,
+          "v": 5,
+          "s": 0
+        }
+      ],
+      "prev": [],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "plan_features",
+        "subscriptions"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/advogado/conta/notificacoes",
+      "id": "notifications",
+      "title": "Notificações",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "config",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Notificações",
+          "name": "Notificações recebidas",
+          "a": 1,
+          "t": 10,
+          "v": 0,
+          "s": 0
+        },
+        {
+          "area": "Advogado",
+          "tab": "Notificações",
+          "name": "Sem notificações",
+          "a": 1,
+          "t": 10,
+          "v": 1,
+          "s": 0
+        }
+      ],
+      "prev": [],
+      "next": [
+        "/advogado/atendimentos/analise-da-solicitacao"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        },
+        {
+          "state": 1,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "notifications"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/conta/confirmar-saida",
+      "id": "exit_confirm",
+      "title": "Encerrar sessão",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "auth",
+        "menus",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Sair",
+          "name": "Encerrar sessão",
+          "a": 1,
+          "t": 11,
+          "v": 0,
+          "s": 0
+        }
+      ],
+      "prev": [],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "user_profiles",
+        "users"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/atendimentos/em-andamento",
+      "id": "ongoing",
+      "title": "Em andamento",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "atendimentos",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Telas de acesso direto",
+          "name": "Em andamento",
+          "a": 1,
+          "t": 12,
+          "v": 0,
+          "s": 0
+        }
+      ],
+      "prev": [],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "contact_requests",
+        "request_reviews"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/advogado/escritorio/distribuicao/visao-da-distribuicao",
+      "id": "office_overview_distribution",
+      "title": "Visão da distribuição",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "escritorio",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Telas de acesso direto",
+          "name": "Visão da distribuição",
+          "a": 1,
+          "t": 12,
+          "v": 1,
+          "s": 0
+        }
+      ],
+      "prev": [],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "office_distribution_rules",
+        "office_request_assignments"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/escritorio/equipe/visao-da-equipe",
+      "id": "office_overview_team",
+      "title": "Visão da equipe",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "escritorio",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Telas de acesso direto",
+          "name": "Visão da equipe",
+          "a": 1,
+          "t": 12,
+          "v": 2,
+          "s": 0
+        }
+      ],
+      "prev": [],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "office_members"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/escritorio/equipe/integrantes",
+      "id": "office_team_full",
+      "title": "Integrantes",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "escritorio",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Telas de acesso direto",
+          "name": "Integrantes",
+          "a": 1,
+          "t": 12,
+          "v": 3,
+          "s": 0
+        }
+      ],
+      "prev": [],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "office_invites",
+        "office_members",
+        "office_request_assignments",
+        "offices"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/advogado/escritorio/vinculo/convite-de-escritorio",
+      "id": "office_invitation",
+      "title": "Convite de escritório",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "escritorio",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Telas de acesso direto",
+          "name": "Convite de escritório",
+          "a": 1,
+          "t": 12,
+          "v": 4,
+          "s": 0
+        }
+      ],
+      "prev": [],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "office_invites"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/estudante/assinatura/contratacao-concluida",
+      "id": "student_complete",
+      "title": "Contratação concluída",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "estudante",
+        "menus"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Telas de acesso direto",
+          "name": "Contratação concluída",
+          "a": 1,
+          "t": 12,
+          "v": 5,
+          "s": 0
+        }
+      ],
+      "prev": [],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "subscriptions"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/ia-juridica/julgado/tema-1113",
+      "id": "ia_read_2",
+      "title": "REsp 1.937.821/SP · Tema 1113",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "ia",
+        "menus",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Telas de acesso direto",
+          "name": "REsp 1.937.821/SP · Tema 1113",
+          "a": 1,
+          "t": 12,
+          "v": 6,
+          "s": 0
+        }
+      ],
+      "prev": [],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "plan_features",
+        "subscriptions"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/cliente/onboarding/localizacao",
+      "id": "client_onboarding_location",
+      "title": "Localização",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "onboarding",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Onboarding",
+          "tab": "Cliente",
+          "name": "Localização selecionada",
+          "a": 2,
+          "t": 0,
+          "v": 0,
+          "s": 0
+        },
+        {
+          "area": "Onboarding",
+          "tab": "Cliente",
+          "name": "Cidade manual",
+          "a": 2,
+          "t": 0,
+          "v": 1,
+          "s": 0
+        },
+        {
+          "area": "Onboarding",
+          "tab": "Cliente",
+          "name": "Continuar sem localização",
+          "a": 2,
+          "t": 0,
+          "v": 2,
+          "s": 0
+        }
+      ],
+      "prev": [],
+      "next": [
+        "/cliente/onboarding/confirme-sua-localizacao",
+        "/cliente/onboarding/informe-sua-localizacao",
+        "/cliente/onboarding/localizacao-indisponivel"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "client_preferences"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/cliente/onboarding/confirme-sua-localizacao",
+      "id": "client_location_confirm",
+      "title": "Confirme sua localização",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "onboarding",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Onboarding",
+          "tab": "Cliente",
+          "name": "Localização selecionada",
+          "a": 2,
+          "t": 0,
+          "v": 0,
+          "s": 1
+        },
+        {
+          "area": "Onboarding",
+          "tab": "Cliente",
+          "name": "Cidade manual",
+          "a": 2,
+          "t": 0,
+          "v": 1,
+          "s": 2
+        }
+      ],
+      "prev": [
+        "/cliente/onboarding/localizacao",
+        "/cliente/onboarding/informe-sua-localizacao"
+      ],
+      "next": [
+        "/cliente/onboarding/preferencias-de-contato-opcional"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "user_profiles",
+        "users"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/cliente/onboarding/preferencias-de-contato-opcional",
+      "id": "client_contact_preferences",
+      "title": "Preferências de contato (opcional)",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "onboarding",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Onboarding",
+          "tab": "Cliente",
+          "name": "Localização selecionada",
+          "a": 2,
+          "t": 0,
+          "v": 0,
+          "s": 2
+        },
+        {
+          "area": "Onboarding",
+          "tab": "Cliente",
+          "name": "Cidade manual",
+          "a": 2,
+          "t": 0,
+          "v": 1,
+          "s": 3
+        },
+        {
+          "area": "Onboarding",
+          "tab": "Cliente",
+          "name": "Continuar sem localização",
+          "a": 2,
+          "t": 0,
+          "v": 2,
+          "s": 2
+        }
+      ],
+      "prev": [
+        "/cliente/onboarding/confirme-sua-localizacao",
+        "/cliente/onboarding/localizacao-indisponivel"
+      ],
+      "next": [
+        "/cliente/onboarding/onboarding-concluido"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "client_preferences"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/cliente/onboarding/onboarding-concluido",
+      "id": "client_onboarding_complete",
+      "title": "Onboarding concluído",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "onboarding",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Onboarding",
+          "tab": "Cliente",
+          "name": "Localização selecionada",
+          "a": 2,
+          "t": 0,
+          "v": 0,
+          "s": 3
+        },
+        {
+          "area": "Onboarding",
+          "tab": "Cliente",
+          "name": "Cidade manual",
+          "a": 2,
+          "t": 0,
+          "v": 1,
+          "s": 4
+        },
+        {
+          "area": "Onboarding",
+          "tab": "Cliente",
+          "name": "Continuar sem localização",
+          "a": 2,
+          "t": 0,
+          "v": 2,
+          "s": 3
+        }
+      ],
+      "prev": [
+        "/cliente/onboarding/preferencias-de-contato-opcional"
+      ],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "user_profiles"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/cliente/onboarding/informe-sua-localizacao",
+      "id": "client_location_manual",
+      "title": "Informe sua localização",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "onboarding",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Onboarding",
+          "tab": "Cliente",
+          "name": "Cidade manual",
+          "a": 2,
+          "t": 0,
+          "v": 1,
+          "s": 1
+        }
+      ],
+      "prev": [
+        "/cliente/onboarding/localizacao"
+      ],
+      "next": [
+        "/cliente/onboarding/confirme-sua-localizacao"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "user_profiles",
+        "users"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/cliente/onboarding/localizacao-indisponivel",
+      "id": "client_location_unavailable",
+      "title": "Localização indisponível",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "onboarding",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Onboarding",
+          "tab": "Cliente",
+          "name": "Continuar sem localização",
+          "a": 2,
+          "t": 0,
+          "v": 2,
+          "s": 1
+        }
+      ],
+      "prev": [
+        "/cliente/onboarding/localizacao"
+      ],
+      "next": [
+        "/cliente/onboarding/preferencias-de-contato-opcional"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "user_profiles",
+        "users"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/advogado/onboarding/dados-academicos",
+      "id": "lawyer_academic",
+      "title": "Dados acadêmicos",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "onboarding",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Onboarding",
+          "tab": "Advogado",
+          "name": "Cadastro profissional",
+          "a": 2,
+          "t": 1,
+          "v": 0,
+          "s": 0
+        },
+        {
+          "area": "Onboarding",
+          "tab": "Advogado",
+          "name": "Criar escritório",
+          "a": 2,
+          "t": 1,
+          "v": 1,
+          "s": 0
+        }
+      ],
+      "prev": [],
+      "next": [
+        "/advogado/onboarding/dados-profissionais"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "professional_education"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/onboarding/dados-profissionais",
+      "id": "lawyer_professional",
+      "title": "Dados profissionais",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "onboarding",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Onboarding",
+          "tab": "Advogado",
+          "name": "Cadastro profissional",
+          "a": 2,
+          "t": 1,
+          "v": 0,
+          "s": 1
+        },
+        {
+          "area": "Onboarding",
+          "tab": "Advogado",
+          "name": "Criar escritório",
+          "a": 2,
+          "t": 1,
+          "v": 1,
+          "s": 1
+        }
+      ],
+      "prev": [
+        "/advogado/onboarding/dados-academicos"
+      ],
+      "next": [
+        "/advogado/onboarding/dados-da-oab"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "professional_profiles"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/onboarding/dados-da-oab",
+      "id": "lawyer_oab",
+      "title": "Dados da OAB",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "onboarding",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Onboarding",
+          "tab": "Advogado",
+          "name": "Cadastro profissional",
+          "a": 2,
+          "t": 1,
+          "v": 0,
+          "s": 2
+        },
+        {
+          "area": "Onboarding",
+          "tab": "Advogado",
+          "name": "Criar escritório",
+          "a": 2,
+          "t": 1,
+          "v": 1,
+          "s": 2
+        }
+      ],
+      "prev": [
+        "/advogado/onboarding/dados-profissionais"
+      ],
+      "next": [
+        "/advogado/onboarding/areas-de-atuacao"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "oab_registrations"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/onboarding/areas-de-atuacao",
+      "id": "lawyer_areas",
+      "title": "Áreas de atuação",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "onboarding",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Onboarding",
+          "tab": "Advogado",
+          "name": "Cadastro profissional",
+          "a": 2,
+          "t": 1,
+          "v": 0,
+          "s": 3
+        },
+        {
+          "area": "Onboarding",
+          "tab": "Advogado",
+          "name": "Criar escritório",
+          "a": 2,
+          "t": 1,
+          "v": 1,
+          "s": 3
+        }
+      ],
+      "prev": [
+        "/advogado/onboarding/dados-da-oab"
+      ],
+      "next": [
+        "/advogado/onboarding/perfil-profissional"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "practice_areas",
+        "professional_areas"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/onboarding/perfil-profissional",
+      "id": "lawyer_public",
+      "title": "Perfil profissional",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "onboarding",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Onboarding",
+          "tab": "Advogado",
+          "name": "Cadastro profissional",
+          "a": 2,
+          "t": 1,
+          "v": 0,
+          "s": 4
+        },
+        {
+          "area": "Onboarding",
+          "tab": "Advogado",
+          "name": "Criar escritório",
+          "a": 2,
+          "t": 1,
+          "v": 1,
+          "s": 4
+        }
+      ],
+      "prev": [
+        "/advogado/onboarding/areas-de-atuacao"
+      ],
+      "next": [
+        "/advogado/onboarding/disponibilidade-inicial"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "professional_profiles"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/onboarding/disponibilidade-inicial",
+      "id": "lawyer_availability",
+      "title": "Disponibilidade inicial",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "onboarding",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Onboarding",
+          "tab": "Advogado",
+          "name": "Cadastro profissional",
+          "a": 2,
+          "t": 1,
+          "v": 0,
+          "s": 5
+        },
+        {
+          "area": "Onboarding",
+          "tab": "Advogado",
+          "name": "Criar escritório",
+          "a": 2,
+          "t": 1,
+          "v": 1,
+          "s": 5
+        }
+      ],
+      "prev": [
+        "/advogado/onboarding/perfil-profissional"
+      ],
+      "next": [
+        "/advogado/onboarding/escolha-de-escritorio-opcional"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "professional_availability"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/onboarding/escolha-de-escritorio-opcional",
+      "id": "office_intent",
+      "title": "Escolha de escritório (opcional)",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "onboarding",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Onboarding",
+          "tab": "Advogado",
+          "name": "Cadastro profissional",
+          "a": 2,
+          "t": 1,
+          "v": 0,
+          "s": 6
+        },
+        {
+          "area": "Onboarding",
+          "tab": "Advogado",
+          "name": "Criar escritório",
+          "a": 2,
+          "t": 1,
+          "v": 1,
+          "s": 6
+        }
+      ],
+      "prev": [
+        "/advogado/onboarding/disponibilidade-inicial"
+      ],
+      "next": [
+        "/advogado/onboarding/revisao-profissional",
+        "/advogado/onboarding/criar-escritorio"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "office_members"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/onboarding/revisao-profissional",
+      "id": "lawyer_review",
+      "title": "Revisão profissional",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "onboarding",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Onboarding",
+          "tab": "Advogado",
+          "name": "Cadastro profissional",
+          "a": 2,
+          "t": 1,
+          "v": 0,
+          "s": 7
+        },
+        {
+          "area": "Onboarding",
+          "tab": "Advogado",
+          "name": "Criar escritório",
+          "a": 2,
+          "t": 1,
+          "v": 1,
+          "s": 8
+        }
+      ],
+      "prev": [
+        "/advogado/onboarding/escolha-de-escritorio-opcional",
+        "/advogado/onboarding/criar-escritorio"
+      ],
+      "next": [
+        "/advogado/onboarding/cadastro-profissional-concluido"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "user_profiles",
+        "professional_profiles",
+        "professional_education",
+        "oab_registrations"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/advogado/onboarding/cadastro-profissional-concluido",
+      "id": "lawyer_onboarding_complete",
+      "title": "Cadastro profissional concluído",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "onboarding",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Onboarding",
+          "tab": "Advogado",
+          "name": "Cadastro profissional",
+          "a": 2,
+          "t": 1,
+          "v": 0,
+          "s": 8
+        },
+        {
+          "area": "Onboarding",
+          "tab": "Advogado",
+          "name": "Criar escritório",
+          "a": 2,
+          "t": 1,
+          "v": 1,
+          "s": 9
+        }
+      ],
+      "prev": [
+        "/advogado/onboarding/revisao-profissional"
+      ],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "user_profiles",
+        "users"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/advogado/onboarding/criar-escritorio",
+      "id": "office_create_onboarding",
+      "title": "Dados do escritório (opcional)",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "onboarding",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Onboarding",
+          "tab": "Advogado",
+          "name": "Criar escritório",
+          "a": 2,
+          "t": 1,
+          "v": 1,
+          "s": 7
+        }
+      ],
+      "prev": [
+        "/advogado/onboarding/escolha-de-escritorio-opcional"
+      ],
+      "next": [
+        "/advogado/onboarding/revisao-profissional"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": false,
+      "bankExisting": false,
+      "tables": [
+        "user_profiles",
+        "users"
+      ],
+      "candidate": true
+    },
+    {
+      "route": "/app",
+      "id": "splash",
+      "title": "Abertura",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "auth",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Autenticação",
+          "tab": "Acesso",
+          "name": "Abertura e login",
+          "a": 3,
+          "t": 0,
+          "v": 0,
+          "s": 0
+        }
+      ],
+      "prev": [],
+      "next": [
+        "/boas-vindas"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [],
+      "candidate": false
+    },
+    {
+      "route": "/boas-vindas",
+      "id": "welcome",
+      "title": "Boas-vindas",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "auth",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Autenticação",
+          "tab": "Acesso",
+          "name": "Abertura e login",
+          "a": 3,
+          "t": 0,
+          "v": 0,
+          "s": 1
+        }
+      ],
+      "prev": [
+        "/app"
+      ],
+      "next": [
+        "/entrar"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [],
+      "candidate": false
+    },
+    {
+      "route": "/entrar",
+      "id": "login",
+      "title": "Login",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "auth",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Autenticação",
+          "tab": "Acesso",
+          "name": "Abertura e login",
+          "a": 3,
+          "t": 0,
+          "v": 0,
+          "s": 2
+        },
+        {
+          "area": "Autenticação",
+          "tab": "Acesso",
+          "name": "Recuperar senha",
+          "a": 3,
+          "t": 0,
+          "v": 1,
+          "s": 0
+        }
+      ],
+      "prev": [
+        "/boas-vindas"
+      ],
+      "next": [
+        "/esqueceu-senha"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "users"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/esqueceu-senha",
+      "id": "password_recovery",
+      "title": "Recuperação de senha",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "auth",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Autenticação",
+          "tab": "Acesso",
+          "name": "Recuperar senha",
+          "a": 3,
+          "t": 0,
+          "v": 1,
+          "s": 1
+        }
+      ],
+      "prev": [
+        "/entrar"
+      ],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "users"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/redefinir-senha",
+      "id": "password_reset",
+      "title": "Redefinição de senha",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "auth",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Autenticação",
+          "tab": "Acesso",
+          "name": "Redefinir senha",
+          "a": 3,
+          "t": 0,
+          "v": 2,
+          "s": 0
+        }
+      ],
+      "prev": [],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "users"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/cadastro/tipo-conta",
+      "id": "account_type",
+      "title": "Criar conta",
+      "profiles": [
+        "cliente",
+        "advogado"
+      ],
+      "blocks": [
+        "onboarding",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Autenticação",
+          "tab": "Cadastro Cliente",
+          "name": "Criar conta",
+          "a": 3,
+          "t": 1,
+          "v": 0,
+          "s": 0
+        },
+        {
+          "area": "Autenticação",
+          "tab": "Cadastro Advogado",
+          "name": "Criar conta",
+          "a": 3,
+          "t": 2,
+          "v": 0,
+          "s": 0
+        }
+      ],
+      "prev": [],
+      "next": [
+        "/cadastro/dados-pessoais/identificacao"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "users",
+        "user_profiles"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/cadastro/dados-pessoais/identificacao",
+      "id": "identification",
+      "title": "Dados pessoais",
+      "profiles": [
+        "cliente",
+        "advogado"
+      ],
+      "blocks": [
+        "onboarding",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Autenticação",
+          "tab": "Cadastro Cliente",
+          "name": "Criar conta",
+          "a": 3,
+          "t": 1,
+          "v": 0,
+          "s": 1
+        },
+        {
+          "area": "Autenticação",
+          "tab": "Cadastro Advogado",
+          "name": "Criar conta",
+          "a": 3,
+          "t": 2,
+          "v": 0,
+          "s": 1
+        }
+      ],
+      "prev": [
+        "/cadastro/tipo-conta"
+      ],
+      "next": [
+        "/cadastro/termos-privacidade"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "users",
+        "user_addresses"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/cadastro/termos-privacidade",
+      "id": "consents",
+      "title": "Termos e privacidade",
+      "profiles": [
+        "cliente",
+        "advogado"
+      ],
+      "blocks": [
+        "onboarding",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Autenticação",
+          "tab": "Cadastro Cliente",
+          "name": "Criar conta",
+          "a": 3,
+          "t": 1,
+          "v": 0,
+          "s": 2
+        },
+        {
+          "area": "Autenticação",
+          "tab": "Cadastro Cliente",
+          "name": "Termos de uso",
+          "a": 3,
+          "t": 1,
+          "v": 1,
+          "s": 0
+        },
+        {
+          "area": "Autenticação",
+          "tab": "Cadastro Cliente",
+          "name": "Política de privacidade",
+          "a": 3,
+          "t": 1,
+          "v": 2,
+          "s": 0
+        },
+        {
+          "area": "Autenticação",
+          "tab": "Cadastro Advogado",
+          "name": "Criar conta",
+          "a": 3,
+          "t": 2,
+          "v": 0,
+          "s": 2
+        }
+      ],
+      "prev": [
+        "/cadastro/dados-pessoais/identificacao"
+      ],
+      "next": [
+        "/cadastro/revisao",
+        "/cadastro/documento-legal"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "legal_documents",
+        "user_consents"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/cadastro/revisao",
+      "id": "registration_review",
+      "title": "Revisão do cadastro",
+      "profiles": [
+        "cliente",
+        "advogado"
+      ],
+      "blocks": [
+        "onboarding",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Autenticação",
+          "tab": "Cadastro Cliente",
+          "name": "Criar conta",
+          "a": 3,
+          "t": 1,
+          "v": 0,
+          "s": 3
+        },
+        {
+          "area": "Autenticação",
+          "tab": "Cadastro Advogado",
+          "name": "Criar conta",
+          "a": 3,
+          "t": 2,
+          "v": 0,
+          "s": 3
+        }
+      ],
+      "prev": [
+        "/cadastro/termos-privacidade"
+      ],
+      "next": [
+        "/cadastro/concluido"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "users",
+        "user_addresses",
+        "user_profiles",
+        "legal_documents",
+        "user_consents"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/cadastro/concluido",
+      "id": "registration_complete",
+      "title": "Cadastro concluído",
+      "profiles": [
+        "cliente",
+        "advogado"
+      ],
+      "blocks": [
+        "onboarding",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Autenticação",
+          "tab": "Cadastro Cliente",
+          "name": "Criar conta",
+          "a": 3,
+          "t": 1,
+          "v": 0,
+          "s": 4
+        },
+        {
+          "area": "Autenticação",
+          "tab": "Cadastro Advogado",
+          "name": "Criar conta",
+          "a": 3,
+          "t": 2,
+          "v": 0,
+          "s": 4
+        }
+      ],
+      "prev": [
+        "/cadastro/revisao"
+      ],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "users",
+        "user_profiles"
+      ],
+      "candidate": false
+    },
+    {
+      "route": "/cadastro/documento-legal",
+      "id": "registration_legal_document",
+      "title": "Leitura de documentos legais",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "onboarding",
+        "integracoes"
+      ],
+      "journeys": [
+        {
+          "area": "Autenticação",
+          "tab": "Cadastro Cliente",
+          "name": "Termos de uso",
+          "a": 3,
+          "t": 1,
+          "v": 1,
+          "s": 1
+        },
+        {
+          "area": "Autenticação",
+          "tab": "Cadastro Cliente",
+          "name": "Política de privacidade",
+          "a": 3,
+          "t": 1,
+          "v": 2,
+          "s": 1
+        }
+      ],
+      "prev": [
+        "/cadastro/termos-privacidade"
+      ],
+      "next": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
+      "mapExisting": true,
+      "bankExisting": true,
+      "tables": [
+        "legal_documents"
+      ],
+      "candidate": false
+    }
+  ],
+  "blocks": [
+    {
+      "id": "auth",
+      "name": "Autenticação e sessão"
+    },
+    {
+      "id": "onboarding",
+      "name": "Cadastro e onboarding"
+    },
+    {
+      "id": "perfil",
+      "name": "Perfis, OAB e permissões"
+    },
+    {
+      "id": "planos",
+      "name": "Planos, benefícios e assinaturas"
+    },
+    {
+      "id": "menus",
+      "name": "Headers, menus e contextos"
+    },
+    {
+      "id": "localizacao",
+      "name": "Localização e disponibilidade"
+    },
+    {
+      "id": "atendimentos",
+      "name": "Solicitações e atendimentos"
+    },
+    {
+      "id": "escritorio",
+      "name": "Escritório"
+    },
+    {
+      "id": "estudante",
+      "name": "Estudante"
+    },
+    {
+      "id": "ia",
+      "name": "IA Jurídica"
+    },
+    {
+      "id": "config",
+      "name": "Configurações e notificações"
+    },
+    {
+      "id": "integracoes",
+      "name": "Integrações, segurança e homologação"
+    }
+  ],
+  "variables": [
+    {
+      "id": "accountType",
+      "source": "usuarios.accountType",
+      "values": [
+        "cliente",
+        "advogado",
+        "admin"
+      ],
+      "writer": "Cadastro / sessão",
+      "reads": "Login, destino inicial e contexto",
+      "blocks": [
+        "auth",
+        "onboarding",
+        "menus"
+      ],
+      "tables": [
+        "users",
+        "user_profiles"
+      ]
+    },
+    {
+      "id": "onboardingComplete",
+      "source": "usuarios.onboardingComplete",
+      "values": [
+        false,
+        true
+      ],
+      "writer": "POST /api/contexto/onboarding",
+      "reads": "Conclusão do onboarding",
+      "blocks": [
+        "onboarding",
+        "auth"
+      ],
+      "tables": [
+        "user_profiles"
+      ]
+    },
+    {
+      "id": "oab.status",
+      "source": "oab_registrations.status",
+      "values": [
+        "pending",
+        "approved",
+        "declined",
+        "needs_review"
+      ],
+      "writer": "Validação no painel Mock",
+      "reads": "approved: menu Atendimentos e controle online/offline; demais estados: Validar OAB. Atendimentos e alteração de disponibilidade exigem approved.",
+      "blocks": [
+        "perfil",
+        "menus",
+        "atendimentos",
+        "localizacao"
+      ],
+      "tables": [
+        "oab_registrations"
+      ]
+    },
+    {
+      "id": "online",
+      "source": "usuarios.demoOnline / map_professionals.available",
+      "values": [
+        false,
+        true
+      ],
+      "writer": "POST /api/advogado/disponibilidade",
+      "reads": "Home advogado, disponibilidade, busca cliente",
+      "blocks": [
+        "localizacao",
+        "atendimentos",
+        "menus"
+      ],
+      "tables": [
+        "professional_availability"
+      ]
+    },
+    {
+      "id": "entitlements",
+      "source": "subscriptions + plan_catalog.features",
+      "values": [
+        "benefícios da assinatura vigente"
+      ],
+      "writer": "Checkout / decisão de pagamento / cancelamento",
+      "reads": "Área Estudante: estudante.cursos; IA Jurídica (advogado): jurisprudencia. Benefícios derivados somente de assinatura vigente.",
+      "blocks": [
+        "planos",
+        "menus",
+        "estudante",
+        "ia"
+      ],
+      "tables": [
+        "subscriptions",
+        "plan_catalog",
+        "plan_features"
+      ]
+    },
+    {
+      "id": "office.members",
+      "source": "offices.members",
+      "values": [
+        "sem vínculo",
+        "integrante"
+      ],
+      "writer": "Criação de escritório / aceite de convite",
+      "reads": "Escritório no menu se advogado e lista de vínculos não vazia; convite pendente não habilita.",
+      "blocks": [
+        "escritorio",
+        "menus"
+      ],
+      "tables": [
+        "offices",
+        "office_members",
+        "office_invites"
+      ]
+    },
+    {
+      "id": "request.status",
+      "source": "solicitacoes.status",
+      "values": [
+        "pending",
+        "accepted",
+        "declined",
+        "closed",
+        "cancelled"
+      ],
+      "writer": "Solicitação / decisão / encerramento / cancelamento",
+      "reads": "Home, listas, contatos liberados, avaliação",
+      "blocks": [
+        "atendimentos"
+      ],
+      "tables": [
+        "contact_requests",
+        "request_reviews"
+      ]
+    },
+    {
+      "id": "location.permission",
+      "source": "user_locations.permission",
+      "values": [
+        "granted",
+        "denied",
+        "unavailable"
+      ],
+      "writer": "Localização automática ou manual",
+      "reads": "Mapa e filtros",
+      "blocks": [
+        "onboarding",
+        "localizacao"
+      ],
+      "tables": [
+        "client_preferences"
+      ]
+    },
+    {
+      "id": "subscription.status",
+      "source": "subscriptions.status / validUntil",
+      "values": [
+        "active",
+        "pending_validation",
+        "expired",
+        "cancelled",
+        "refunded"
+      ],
+      "writer": "Pagamento, validação acadêmica, expiração ou cancelamento",
+      "reads": "Benefícios derivados; assinatura vigente exige active e validUntil futuro",
+      "blocks": [
+        "planos",
+        "menus",
+        "estudante",
+        "ia"
+      ],
+      "tables": [
+        "subscriptions",
+        "subscription_events"
+      ]
+    },
+    {
+      "id": "payment.status",
+      "source": "payments.status",
+      "values": [
+        "pending",
+        "approved",
+        "declined",
+        "refunded"
+      ],
+      "writer": "Checkout e decisão de pagamento no Mock",
+      "reads": "Assinatura, checkout e histórico",
+      "blocks": [
+        "planos",
+        "estudante"
+      ],
+      "tables": [
+        "subscriptions",
+        "subscription_events"
+      ]
+    },
+    {
+      "id": "academic.status",
+      "source": "student_academic_records.status",
+      "values": [
+        "pending",
+        "approved",
+        "declined",
+        "needs_review"
+      ],
+      "writer": "Envio acadêmico e decisão de validação",
+      "reads": "Ativação do plano estudante pendente de validação",
+      "blocks": [
+        "estudante",
+        "planos",
+        "menus"
+      ],
+      "tables": [
+        "student_academic_records",
+        "subscriptions"
+      ]
+    },
+    {
+      "id": "officeInvite.status",
+      "source": "office_invites.status",
+      "values": [
+        "pending",
+        "accepted",
+        "declined"
+      ],
+      "writer": "Convite / decisão do destinatário",
+      "reads": "Aceite adiciona ao escritório; convite pendente não cria vínculo",
+      "blocks": [
+        "escritorio",
+        "menus"
+      ],
+      "tables": [
+        "office_invites",
+        "office_members"
+      ]
+    },
+    {
+      "id": "notification.read",
+      "source": "notifications.read",
+      "values": [
+        false,
+        true
+      ],
+      "writer": "Leitura de notificação",
+      "reads": "Lista e contador de notificações",
+      "blocks": [
+        "config",
+        "menus"
+      ],
+      "tables": [
+        "notifications"
+      ]
+    }
+  ],
+  "paths": {
+    "map": "dados/modulo_3/mapa_master.json",
+    "bank": "dados/modulo_4/banco_master.json",
+    "schedule": "dados/modulo_5/cronograma.json",
+    "tasks": "dados/modulo_6/tarefas_pesquisas.json",
+    "deliveries": "dados/modulo_7/entregas.json",
+    "plans": "dados/aplicacoes/plan_catalog.json",
+    "ledger": "dados/modulo_9/decisoes.json"
+  },
+  "sourceSha256": "9cce088a9f815ee67c6c730021efeb5aae2cccaba2f7236e5d4c44cd41a8a0f8"
+}

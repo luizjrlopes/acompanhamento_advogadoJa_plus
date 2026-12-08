@@ -1,0 +1,6939 @@
+{
+  "schema": "advogadoja.database",
+  "versao": 4,
+  "projeto": "AdvogadoJá Plus · Projeto 14",
+  "tipo": "sql",
+  "status": "proposal",
+  "origem": {
+    "contrato": "dados/modulo_1/contrato_aplicacao.json",
+    "schemaVersion": "2.0.0-visual-draft",
+    "observacao": "Proposta inferida das telas atuais, não homologada. Sem valores de mocks, sem operações de banco aprovadas."
+  },
+  "dominios": [
+    {
+      "id": "core",
+      "nome": "Conta e identidade",
+      "cor": "#3979af",
+      "descricao": "Domínio proposto a partir das telas do Projeto 14."
+    },
+    {
+      "id": "legal",
+      "nome": "Termos e consentimentos",
+      "cor": "#a67b35",
+      "descricao": "Domínio proposto a partir das telas do Projeto 14."
+    },
+    {
+      "id": "professional",
+      "nome": "Profissional e disponibilidade",
+      "cor": "#4d7f75",
+      "descricao": "Domínio proposto a partir das telas do Projeto 14."
+    },
+    {
+      "id": "requests",
+      "nome": "Solicitações e avaliações",
+      "cor": "#8058a4",
+      "descricao": "Domínio proposto a partir das telas do Projeto 14."
+    },
+    {
+      "id": "office",
+      "nome": "Escritório",
+      "cor": "#576d9d",
+      "descricao": "Domínio proposto a partir das telas do Projeto 14."
+    },
+    {
+      "id": "plans",
+      "nome": "Planos e assinaturas",
+      "cor": "#9e733a",
+      "descricao": "Domínio proposto a partir das telas do Projeto 14."
+    },
+    {
+      "id": "education",
+      "nome": "Educação",
+      "cor": "#2c8a85",
+      "descricao": "Domínio proposto a partir das telas do Projeto 14."
+    },
+    {
+      "id": "service",
+      "nome": "Notificações e suporte",
+      "cor": "#8b6472",
+      "descricao": "Domínio proposto a partir das telas do Projeto 14."
+    }
+  ],
+  "tabelas": [
+    {
+      "id": "users",
+      "nome": "users",
+      "dominio": "core",
+      "descricao": "Proposta · Identidade comum e dados de contato; credenciais fora do modelo.",
+      "campos": [
+        {
+          "nome": "id",
+          "tipo": "uuid",
+          "pk": true,
+          "obrigatorio": true,
+          "unico": false,
+          "indice": false,
+          "padrao": "gen_random_uuid()",
+          "descricao": "Identificador técnico proposto."
+        },
+        {
+          "nome": "name",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "last_name",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "username",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "cpf",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "birth_date",
+          "tipo": "date",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "gender",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "photo_ref",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "email",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "phone",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "account_status",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        }
+      ],
+      "constraints": [],
+      "status": "analysis"
+    },
+    {
+      "id": "user_profiles",
+      "nome": "user_profiles",
+      "dominio": "core",
+      "descricao": "Proposta · Perfil de Cliente ou Advogado e conclusão do onboarding.",
+      "campos": [
+        {
+          "nome": "id",
+          "tipo": "uuid",
+          "pk": true,
+          "obrigatorio": true,
+          "unico": false,
+          "indice": false,
+          "padrao": "gen_random_uuid()",
+          "descricao": "Identificador técnico proposto."
+        },
+        {
+          "nome": "user_id",
+          "tipo": "uuid",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": true,
+          "padrao": "",
+          "descricao": "Referência proposta; cardinalidade e obrigatoriedade a validar."
+        },
+        {
+          "nome": "profile_type",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "onboarding_status",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "profile_status",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        }
+      ],
+      "constraints": [],
+      "status": "analysis"
+    },
+    {
+      "id": "user_addresses",
+      "nome": "user_addresses",
+      "dominio": "core",
+      "descricao": "Proposta · Endereço residencial, distinto da localização operacional.",
+      "campos": [
+        {
+          "nome": "id",
+          "tipo": "uuid",
+          "pk": true,
+          "obrigatorio": true,
+          "unico": false,
+          "indice": false,
+          "padrao": "gen_random_uuid()",
+          "descricao": "Identificador técnico proposto."
+        },
+        {
+          "nome": "user_id",
+          "tipo": "uuid",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": true,
+          "padrao": "",
+          "descricao": "Referência proposta; cardinalidade e obrigatoriedade a validar."
+        },
+        {
+          "nome": "zip_code",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "street",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "number",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "complement",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "district",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "neighborhood",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "city",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "state",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "country",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        }
+      ],
+      "constraints": [],
+      "status": "analysis"
+    },
+    {
+      "id": "client_preferences",
+      "nome": "client_preferences",
+      "dominio": "core",
+      "descricao": "Proposta · Preferências de contato e localização de busca.",
+      "campos": [
+        {
+          "nome": "id",
+          "tipo": "uuid",
+          "pk": true,
+          "obrigatorio": true,
+          "unico": false,
+          "indice": false,
+          "padrao": "gen_random_uuid()",
+          "descricao": "Identificador técnico proposto."
+        },
+        {
+          "nome": "profile_id",
+          "tipo": "uuid",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": true,
+          "padrao": "",
+          "descricao": "Referência proposta; cardinalidade e obrigatoriedade a validar."
+        },
+        {
+          "nome": "contact_channels",
+          "tipo": "text[]",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "preferred_time",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "city",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "state",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "location_permission",
+          "tipo": "boolean",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        }
+      ],
+      "constraints": [],
+      "status": "analysis"
+    },
+    {
+      "id": "legal_documents",
+      "nome": "legal_documents",
+      "dominio": "legal",
+      "descricao": "Proposta · Documentos legais e versões.",
+      "campos": [
+        {
+          "nome": "id",
+          "tipo": "uuid",
+          "pk": true,
+          "obrigatorio": true,
+          "unico": false,
+          "indice": false,
+          "padrao": "gen_random_uuid()",
+          "descricao": "Identificador técnico proposto."
+        },
+        {
+          "nome": "document_type",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "version",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "content_ref",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "published_at",
+          "tipo": "timestamptz",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        }
+      ],
+      "constraints": [],
+      "status": "analysis"
+    },
+    {
+      "id": "user_consents",
+      "nome": "user_consents",
+      "dominio": "legal",
+      "descricao": "Proposta · Registro de consentimento e aceite; sem política final de retenção.",
+      "campos": [
+        {
+          "nome": "id",
+          "tipo": "uuid",
+          "pk": true,
+          "obrigatorio": true,
+          "unico": false,
+          "indice": false,
+          "padrao": "gen_random_uuid()",
+          "descricao": "Identificador técnico proposto."
+        },
+        {
+          "nome": "user_id",
+          "tipo": "uuid",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": true,
+          "padrao": "",
+          "descricao": "Referência proposta; cardinalidade e obrigatoriedade a validar."
+        },
+        {
+          "nome": "document_id",
+          "tipo": "uuid",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": true,
+          "padrao": "",
+          "descricao": "Referência proposta; cardinalidade e obrigatoriedade a validar."
+        },
+        {
+          "nome": "consent_key",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "granted",
+          "tipo": "boolean",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "recorded_at",
+          "tipo": "timestamptz",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        }
+      ],
+      "constraints": [],
+      "status": "analysis"
+    },
+    {
+      "id": "professional_profiles",
+      "nome": "professional_profiles",
+      "dominio": "professional",
+      "descricao": "Proposta · Apresentação pública/profissional, sem contato privado.",
+      "campos": [
+        {
+          "nome": "id",
+          "tipo": "uuid",
+          "pk": true,
+          "obrigatorio": true,
+          "unico": false,
+          "indice": false,
+          "padrao": "gen_random_uuid()",
+          "descricao": "Identificador técnico proposto."
+        },
+        {
+          "nome": "profile_id",
+          "tipo": "uuid",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": true,
+          "padrao": "",
+          "descricao": "Referência proposta; cardinalidade e obrigatoriedade a validar."
+        },
+        {
+          "nome": "professional_name",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "practice_start_year",
+          "tipo": "integer",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "practice_description",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "experience",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "biography",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "city",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "state",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        }
+      ],
+      "constraints": [],
+      "status": "analysis"
+    },
+    {
+      "id": "professional_education",
+      "nome": "professional_education",
+      "dominio": "professional",
+      "descricao": "Proposta · Formação profissional.",
+      "campos": [
+        {
+          "nome": "id",
+          "tipo": "uuid",
+          "pk": true,
+          "obrigatorio": true,
+          "unico": false,
+          "indice": false,
+          "padrao": "gen_random_uuid()",
+          "descricao": "Identificador técnico proposto."
+        },
+        {
+          "nome": "profile_id",
+          "tipo": "uuid",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": true,
+          "padrao": "",
+          "descricao": "Referência proposta; cardinalidade e obrigatoriedade a validar."
+        },
+        {
+          "nome": "institution",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "institution_city",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "course",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "graduation_year",
+          "tipo": "integer",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "specialization",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        }
+      ],
+      "constraints": [],
+      "status": "analysis"
+    },
+    {
+      "id": "oab_registrations",
+      "nome": "oab_registrations",
+      "dominio": "professional",
+      "descricao": "Proposta · Inscrição OAB e evidência documental; arquivo privado.",
+      "campos": [
+        {
+          "nome": "id",
+          "tipo": "uuid",
+          "pk": true,
+          "obrigatorio": true,
+          "unico": false,
+          "indice": false,
+          "padrao": "gen_random_uuid()",
+          "descricao": "Identificador técnico proposto."
+        },
+        {
+          "nome": "profile_id",
+          "tipo": "uuid",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": true,
+          "padrao": "",
+          "descricao": "Referência proposta; cardinalidade e obrigatoriedade a validar."
+        },
+        {
+          "nome": "number",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "state",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "registration_type",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "document_ref",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "validation_status",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        }
+      ],
+      "constraints": [],
+      "status": "analysis"
+    },
+    {
+      "id": "practice_areas",
+      "nome": "practice_areas",
+      "dominio": "professional",
+      "descricao": "Proposta · Catálogo compartilhado de áreas.",
+      "campos": [
+        {
+          "nome": "id",
+          "tipo": "uuid",
+          "pk": true,
+          "obrigatorio": true,
+          "unico": false,
+          "indice": false,
+          "padrao": "gen_random_uuid()",
+          "descricao": "Identificador técnico proposto."
+        },
+        {
+          "nome": "name",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        }
+      ],
+      "constraints": [],
+      "status": "analysis"
+    },
+    {
+      "id": "professional_areas",
+      "nome": "professional_areas",
+      "dominio": "professional",
+      "descricao": "Proposta · Associação de áreas ao perfil.",
+      "campos": [
+        {
+          "nome": "id",
+          "tipo": "uuid",
+          "pk": true,
+          "obrigatorio": true,
+          "unico": false,
+          "indice": false,
+          "padrao": "gen_random_uuid()",
+          "descricao": "Identificador técnico proposto."
+        },
+        {
+          "nome": "profile_id",
+          "tipo": "uuid",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": true,
+          "padrao": "",
+          "descricao": "Referência proposta; cardinalidade e obrigatoriedade a validar."
+        },
+        {
+          "nome": "area_id",
+          "tipo": "uuid",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": true,
+          "padrao": "",
+          "descricao": "Referência proposta; cardinalidade e obrigatoriedade a validar."
+        }
+      ],
+      "constraints": [],
+      "status": "analysis"
+    },
+    {
+      "id": "professional_availability",
+      "nome": "professional_availability",
+      "dominio": "professional",
+      "descricao": "Proposta · Status online, modalidades, região e tipos de busca.",
+      "campos": [
+        {
+          "nome": "id",
+          "tipo": "uuid",
+          "pk": true,
+          "obrigatorio": true,
+          "unico": false,
+          "indice": false,
+          "padrao": "gen_random_uuid()",
+          "descricao": "Identificador técnico proposto."
+        },
+        {
+          "nome": "profile_id",
+          "tipo": "uuid",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": true,
+          "padrao": "",
+          "descricao": "Referência proposta; cardinalidade e obrigatoriedade a validar."
+        },
+        {
+          "nome": "online",
+          "tipo": "boolean",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "remote",
+          "tipo": "boolean",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "in_person",
+          "tipo": "boolean",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "city",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "state",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "region",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "radius_km",
+          "tipo": "numeric",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "priority_enabled",
+          "tipo": "boolean",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "consultation_enabled",
+          "tipo": "boolean",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        }
+      ],
+      "constraints": [],
+      "status": "analysis"
+    },
+    {
+      "id": "weekly_availability",
+      "nome": "weekly_availability",
+      "dominio": "professional",
+      "descricao": "Proposta · Dias e intervalos habituais.",
+      "campos": [
+        {
+          "nome": "id",
+          "tipo": "uuid",
+          "pk": true,
+          "obrigatorio": true,
+          "unico": false,
+          "indice": false,
+          "padrao": "gen_random_uuid()",
+          "descricao": "Identificador técnico proposto."
+        },
+        {
+          "nome": "profile_id",
+          "tipo": "uuid",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": true,
+          "padrao": "",
+          "descricao": "Referência proposta; cardinalidade e obrigatoriedade a validar."
+        },
+        {
+          "nome": "weekday",
+          "tipo": "smallint",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "enabled",
+          "tipo": "boolean",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "start_time",
+          "tipo": "time",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "end_time",
+          "tipo": "time",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        }
+      ],
+      "constraints": [],
+      "status": "analysis"
+    },
+    {
+      "id": "availability_exceptions",
+      "nome": "availability_exceptions",
+      "dominio": "professional",
+      "descricao": "Proposta · Indisponibilidades pontuais.",
+      "campos": [
+        {
+          "nome": "id",
+          "tipo": "uuid",
+          "pk": true,
+          "obrigatorio": true,
+          "unico": false,
+          "indice": false,
+          "padrao": "gen_random_uuid()",
+          "descricao": "Identificador técnico proposto."
+        },
+        {
+          "nome": "profile_id",
+          "tipo": "uuid",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": true,
+          "padrao": "",
+          "descricao": "Referência proposta; cardinalidade e obrigatoriedade a validar."
+        },
+        {
+          "nome": "date",
+          "tipo": "date",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "period",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "reason",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        }
+      ],
+      "constraints": [],
+      "status": "analysis"
+    },
+    {
+      "id": "contact_requests",
+      "nome": "contact_requests",
+      "dominio": "requests",
+      "descricao": "Proposta · Solicitação Cliente → Advogado; contato liberado decorre do aceite.",
+      "campos": [
+        {
+          "nome": "id",
+          "tipo": "uuid",
+          "pk": true,
+          "obrigatorio": true,
+          "unico": false,
+          "indice": false,
+          "padrao": "gen_random_uuid()",
+          "descricao": "Identificador técnico proposto."
+        },
+        {
+          "nome": "client_profile_id",
+          "tipo": "uuid",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": true,
+          "padrao": "",
+          "descricao": "Referência proposta; cardinalidade e obrigatoriedade a validar."
+        },
+        {
+          "nome": "professional_profile_id",
+          "tipo": "uuid",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": true,
+          "padrao": "",
+          "descricao": "Referência proposta; cardinalidade e obrigatoriedade a validar."
+        },
+        {
+          "nome": "area_id",
+          "tipo": "uuid",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": true,
+          "padrao": "",
+          "descricao": "Referência proposta; cardinalidade e obrigatoriedade a validar."
+        },
+        {
+          "nome": "request_type",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "modality",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "approximate_location",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "status",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "created_at",
+          "tipo": "timestamptz",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "updated_at",
+          "tipo": "timestamptz",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "decline_reason",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "close_reasons",
+          "tipo": "text[]",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "close_note",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        }
+      ],
+      "constraints": [],
+      "status": "analysis"
+    },
+    {
+      "id": "request_reviews",
+      "nome": "request_reviews",
+      "dominio": "requests",
+      "descricao": "Proposta · Avaliação da experiência de solicitação encerrada.",
+      "campos": [
+        {
+          "nome": "id",
+          "tipo": "uuid",
+          "pk": true,
+          "obrigatorio": true,
+          "unico": false,
+          "indice": false,
+          "padrao": "gen_random_uuid()",
+          "descricao": "Identificador técnico proposto."
+        },
+        {
+          "nome": "request_id",
+          "tipo": "uuid",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": true,
+          "padrao": "",
+          "descricao": "Referência proposta; cardinalidade e obrigatoriedade a validar."
+        },
+        {
+          "nome": "overall_rating",
+          "tipo": "smallint",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "clarity_rating",
+          "tipo": "smallint",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "response_time_rating",
+          "tipo": "smallint",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "comment",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "created_at",
+          "tipo": "timestamptz",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        }
+      ],
+      "constraints": [],
+      "status": "analysis"
+    },
+    {
+      "id": "offices",
+      "nome": "offices",
+      "dominio": "office",
+      "descricao": "Proposta · Cadastro de escritório; vínculo e assinatura independentes.",
+      "campos": [
+        {
+          "nome": "id",
+          "tipo": "uuid",
+          "pk": true,
+          "obrigatorio": true,
+          "unico": false,
+          "indice": false,
+          "padrao": "gen_random_uuid()",
+          "descricao": "Identificador técnico proposto."
+        },
+        {
+          "nome": "name",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "cnpj",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "email",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "phone",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "street",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "number",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "zip_code",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "neighborhood",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "district",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "city",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "state",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "status",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        }
+      ],
+      "constraints": [],
+      "status": "analysis"
+    },
+    {
+      "id": "office_members",
+      "nome": "office_members",
+      "dominio": "office",
+      "descricao": "Proposta · Vínculo, situação e papel; permissões ainda a definir.",
+      "campos": [
+        {
+          "nome": "id",
+          "tipo": "uuid",
+          "pk": true,
+          "obrigatorio": true,
+          "unico": false,
+          "indice": false,
+          "padrao": "gen_random_uuid()",
+          "descricao": "Identificador técnico proposto."
+        },
+        {
+          "nome": "office_id",
+          "tipo": "uuid",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": true,
+          "padrao": "",
+          "descricao": "Referência proposta; cardinalidade e obrigatoriedade a validar."
+        },
+        {
+          "nome": "profile_id",
+          "tipo": "uuid",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": true,
+          "padrao": "",
+          "descricao": "Referência proposta; cardinalidade e obrigatoriedade a validar."
+        },
+        {
+          "nome": "role",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "status",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        }
+      ],
+      "constraints": [],
+      "status": "analysis"
+    },
+    {
+      "id": "office_invites",
+      "nome": "office_invites",
+      "dominio": "office",
+      "descricao": "Proposta · Convites e situação.",
+      "campos": [
+        {
+          "nome": "id",
+          "tipo": "uuid",
+          "pk": true,
+          "obrigatorio": true,
+          "unico": false,
+          "indice": false,
+          "padrao": "gen_random_uuid()",
+          "descricao": "Identificador técnico proposto."
+        },
+        {
+          "nome": "office_id",
+          "tipo": "uuid",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": true,
+          "padrao": "",
+          "descricao": "Referência proposta; cardinalidade e obrigatoriedade a validar."
+        },
+        {
+          "nome": "recipient_profile_id",
+          "tipo": "uuid",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": true,
+          "padrao": "",
+          "descricao": "Referência proposta; cardinalidade e obrigatoriedade a validar."
+        },
+        {
+          "nome": "recipient_email",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "status",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "created_at",
+          "tipo": "timestamptz",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        }
+      ],
+      "constraints": [],
+      "status": "analysis"
+    },
+    {
+      "id": "office_distribution_rules",
+      "nome": "office_distribution_rules",
+      "dominio": "office",
+      "descricao": "Proposta · Estratégia interna de distribuição, sem definir algoritmo.",
+      "campos": [
+        {
+          "nome": "id",
+          "tipo": "uuid",
+          "pk": true,
+          "obrigatorio": true,
+          "unico": false,
+          "indice": false,
+          "padrao": "gen_random_uuid()",
+          "descricao": "Identificador técnico proposto."
+        },
+        {
+          "nome": "office_id",
+          "tipo": "uuid",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": true,
+          "padrao": "",
+          "descricao": "Referência proposta; cardinalidade e obrigatoriedade a validar."
+        },
+        {
+          "nome": "strategy",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        }
+      ],
+      "constraints": [],
+      "status": "analysis"
+    },
+    {
+      "id": "office_request_assignments",
+      "nome": "office_request_assignments",
+      "dominio": "office",
+      "descricao": "Proposta · Possível registro de distribuição; política pendente.",
+      "campos": [
+        {
+          "nome": "id",
+          "tipo": "uuid",
+          "pk": true,
+          "obrigatorio": true,
+          "unico": false,
+          "indice": false,
+          "padrao": "gen_random_uuid()",
+          "descricao": "Identificador técnico proposto."
+        },
+        {
+          "nome": "office_id",
+          "tipo": "uuid",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": true,
+          "padrao": "",
+          "descricao": "Referência proposta; cardinalidade e obrigatoriedade a validar."
+        },
+        {
+          "nome": "request_id",
+          "tipo": "uuid",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": true,
+          "padrao": "",
+          "descricao": "Referência proposta; cardinalidade e obrigatoriedade a validar."
+        },
+        {
+          "nome": "member_id",
+          "tipo": "uuid",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": true,
+          "padrao": "",
+          "descricao": "Referência proposta; cardinalidade e obrigatoriedade a validar."
+        },
+        {
+          "nome": "status",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        }
+      ],
+      "constraints": [],
+      "status": "analysis"
+    },
+    {
+      "id": "plan_catalog",
+      "nome": "plan_catalog",
+      "dominio": "plans",
+      "descricao": "Proposta · Catálogo comercial V3; preços e periodicidade não homologados.",
+      "campos": [
+        {
+          "nome": "id",
+          "tipo": "uuid",
+          "pk": true,
+          "obrigatorio": true,
+          "unico": false,
+          "indice": false,
+          "padrao": "gen_random_uuid()",
+          "descricao": "Identificador técnico proposto."
+        },
+        {
+          "nome": "name",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "profile_type",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "category",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "price_amount",
+          "tipo": "numeric",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "price_label",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "periodicity",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "description",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "proposal_status",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        }
+      ],
+      "constraints": [],
+      "status": "analysis"
+    },
+    {
+      "id": "plan_features",
+      "nome": "plan_features",
+      "dominio": "plans",
+      "descricao": "Proposta · Funcionalidades, benefícios e requisitos do catálogo V3.",
+      "campos": [
+        {
+          "nome": "id",
+          "tipo": "uuid",
+          "pk": true,
+          "obrigatorio": true,
+          "unico": false,
+          "indice": false,
+          "padrao": "gen_random_uuid()",
+          "descricao": "Identificador técnico proposto."
+        },
+        {
+          "nome": "plan_id",
+          "tipo": "uuid",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": true,
+          "padrao": "",
+          "descricao": "Referência proposta; cardinalidade e obrigatoriedade a validar."
+        },
+        {
+          "nome": "category",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "description",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        }
+      ],
+      "constraints": [],
+      "status": "analysis"
+    },
+    {
+      "id": "subscriptions",
+      "nome": "subscriptions",
+      "dominio": "plans",
+      "descricao": "Proposta · Assinaturas independentes e acumuláveis; relação com escritório a validar.",
+      "campos": [
+        {
+          "nome": "id",
+          "tipo": "uuid",
+          "pk": true,
+          "obrigatorio": true,
+          "unico": false,
+          "indice": false,
+          "padrao": "gen_random_uuid()",
+          "descricao": "Identificador técnico proposto."
+        },
+        {
+          "nome": "profile_id",
+          "tipo": "uuid",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": true,
+          "padrao": "",
+          "descricao": "Referência proposta; cardinalidade e obrigatoriedade a validar."
+        },
+        {
+          "nome": "plan_id",
+          "tipo": "uuid",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": true,
+          "padrao": "",
+          "descricao": "Referência proposta; cardinalidade e obrigatoriedade a validar."
+        },
+        {
+          "nome": "status",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "started_at",
+          "tipo": "timestamptz",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "expires_at",
+          "tipo": "timestamptz",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "provider_ref",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        }
+      ],
+      "constraints": [],
+      "status": "analysis"
+    },
+    {
+      "id": "subscription_events",
+      "nome": "subscription_events",
+      "dominio": "plans",
+      "descricao": "Proposta · Histórico de mudanças; sem armazenar dados de cartão.",
+      "campos": [
+        {
+          "nome": "id",
+          "tipo": "uuid",
+          "pk": true,
+          "obrigatorio": true,
+          "unico": false,
+          "indice": false,
+          "padrao": "gen_random_uuid()",
+          "descricao": "Identificador técnico proposto."
+        },
+        {
+          "nome": "subscription_id",
+          "tipo": "uuid",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": true,
+          "padrao": "",
+          "descricao": "Referência proposta; cardinalidade e obrigatoriedade a validar."
+        },
+        {
+          "nome": "status",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "recorded_at",
+          "tipo": "timestamptz",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "provider_event_ref",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        }
+      ],
+      "constraints": [],
+      "status": "analysis"
+    },
+    {
+      "id": "student_academic_records",
+      "nome": "student_academic_records",
+      "dominio": "education",
+      "descricao": "Proposta · Vínculo estudantil e comprovante privado; não cria novo perfil.",
+      "campos": [
+        {
+          "nome": "id",
+          "tipo": "uuid",
+          "pk": true,
+          "obrigatorio": true,
+          "unico": false,
+          "indice": false,
+          "padrao": "gen_random_uuid()",
+          "descricao": "Identificador técnico proposto."
+        },
+        {
+          "nome": "profile_id",
+          "tipo": "uuid",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": true,
+          "padrao": "",
+          "descricao": "Referência proposta; cardinalidade e obrigatoriedade a validar."
+        },
+        {
+          "nome": "institution",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "course",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "period",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "document_ref",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "validation_status",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        }
+      ],
+      "constraints": [],
+      "status": "analysis"
+    },
+    {
+      "id": "courses",
+      "nome": "courses",
+      "dominio": "education",
+      "descricao": "Proposta · Catálogo educacional e referência externa; sem hospedar aulas.",
+      "campos": [
+        {
+          "nome": "id",
+          "tipo": "uuid",
+          "pk": true,
+          "obrigatorio": true,
+          "unico": false,
+          "indice": false,
+          "padrao": "gen_random_uuid()",
+          "descricao": "Identificador técnico proposto."
+        },
+        {
+          "nome": "name",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "description",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "external_ref",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        }
+      ],
+      "constraints": [],
+      "status": "analysis"
+    },
+    {
+      "id": "course_modules",
+      "nome": "course_modules",
+      "dominio": "education",
+      "descricao": "Proposta · Módulos visíveis no catálogo.",
+      "campos": [
+        {
+          "nome": "id",
+          "tipo": "uuid",
+          "pk": true,
+          "obrigatorio": true,
+          "unico": false,
+          "indice": false,
+          "padrao": "gen_random_uuid()",
+          "descricao": "Identificador técnico proposto."
+        },
+        {
+          "nome": "course_id",
+          "tipo": "uuid",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": true,
+          "padrao": "",
+          "descricao": "Referência proposta; cardinalidade e obrigatoriedade a validar."
+        },
+        {
+          "nome": "name",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "position",
+          "tipo": "integer",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "external_ref",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        }
+      ],
+      "constraints": [],
+      "status": "analysis"
+    },
+    {
+      "id": "course_access",
+      "nome": "course_access",
+      "dominio": "education",
+      "descricao": "Proposta · Autorização de acesso a conteúdo; não presume matrícula automática.",
+      "campos": [
+        {
+          "nome": "id",
+          "tipo": "uuid",
+          "pk": true,
+          "obrigatorio": true,
+          "unico": false,
+          "indice": false,
+          "padrao": "gen_random_uuid()",
+          "descricao": "Identificador técnico proposto."
+        },
+        {
+          "nome": "profile_id",
+          "tipo": "uuid",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": true,
+          "padrao": "",
+          "descricao": "Referência proposta; cardinalidade e obrigatoriedade a validar."
+        },
+        {
+          "nome": "course_id",
+          "tipo": "uuid",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": true,
+          "padrao": "",
+          "descricao": "Referência proposta; cardinalidade e obrigatoriedade a validar."
+        },
+        {
+          "nome": "status",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        }
+      ],
+      "constraints": [],
+      "status": "analysis"
+    },
+    {
+      "id": "notifications",
+      "nome": "notifications",
+      "dominio": "service",
+      "descricao": "Proposta · Avisos da conta e solicitações.",
+      "campos": [
+        {
+          "nome": "id",
+          "tipo": "uuid",
+          "pk": true,
+          "obrigatorio": true,
+          "unico": false,
+          "indice": false,
+          "padrao": "gen_random_uuid()",
+          "descricao": "Identificador técnico proposto."
+        },
+        {
+          "nome": "profile_id",
+          "tipo": "uuid",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": true,
+          "padrao": "",
+          "descricao": "Referência proposta; cardinalidade e obrigatoriedade a validar."
+        },
+        {
+          "nome": "category",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "title",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "message",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "created_at",
+          "tipo": "timestamptz",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "read_at",
+          "tipo": "timestamptz",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "request_id",
+          "tipo": "uuid",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": true,
+          "padrao": "",
+          "descricao": "Referência proposta; cardinalidade e obrigatoriedade a validar."
+        }
+      ],
+      "constraints": [],
+      "status": "analysis"
+    },
+    {
+      "id": "support_tickets",
+      "nome": "support_tickets",
+      "dominio": "service",
+      "descricao": "Proposta · Chamados e acompanhamento.",
+      "campos": [
+        {
+          "nome": "id",
+          "tipo": "uuid",
+          "pk": true,
+          "obrigatorio": true,
+          "unico": false,
+          "indice": false,
+          "padrao": "gen_random_uuid()",
+          "descricao": "Identificador técnico proposto."
+        },
+        {
+          "nome": "profile_id",
+          "tipo": "uuid",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": true,
+          "padrao": "",
+          "descricao": "Referência proposta; cardinalidade e obrigatoriedade a validar."
+        },
+        {
+          "nome": "subject",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "message",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "status",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "created_at",
+          "tipo": "timestamptz",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        }
+      ],
+      "constraints": [],
+      "status": "analysis"
+    }
+  ],
+  "relacoes": [
+    {
+      "id": "fk_user_profiles_user_id",
+      "origem": "user_profiles",
+      "campoOrigem": "user_id",
+      "destino": "users",
+      "campoDestino": "id",
+      "cardinalidade": "N:1",
+      "exclusao": "NO ACTION",
+      "descricao": "Proposta; política de retenção e cardinalidade a validar."
+    },
+    {
+      "id": "fk_user_addresses_user_id",
+      "origem": "user_addresses",
+      "campoOrigem": "user_id",
+      "destino": "users",
+      "campoDestino": "id",
+      "cardinalidade": "N:1",
+      "exclusao": "NO ACTION",
+      "descricao": "Proposta; política de retenção e cardinalidade a validar."
+    },
+    {
+      "id": "fk_client_preferences_profile_id",
+      "origem": "client_preferences",
+      "campoOrigem": "profile_id",
+      "destino": "user_profiles",
+      "campoDestino": "id",
+      "cardinalidade": "N:1",
+      "exclusao": "NO ACTION",
+      "descricao": "Proposta; política de retenção e cardinalidade a validar."
+    },
+    {
+      "id": "fk_user_consents_user_id",
+      "origem": "user_consents",
+      "campoOrigem": "user_id",
+      "destino": "users",
+      "campoDestino": "id",
+      "cardinalidade": "N:1",
+      "exclusao": "NO ACTION",
+      "descricao": "Proposta; política de retenção e cardinalidade a validar."
+    },
+    {
+      "id": "fk_user_consents_document_id",
+      "origem": "user_consents",
+      "campoOrigem": "document_id",
+      "destino": "legal_documents",
+      "campoDestino": "id",
+      "cardinalidade": "N:1",
+      "exclusao": "NO ACTION",
+      "descricao": "Proposta; política de retenção e cardinalidade a validar."
+    },
+    {
+      "id": "fk_professional_profiles_profile_id",
+      "origem": "professional_profiles",
+      "campoOrigem": "profile_id",
+      "destino": "user_profiles",
+      "campoDestino": "id",
+      "cardinalidade": "N:1",
+      "exclusao": "NO ACTION",
+      "descricao": "Proposta; política de retenção e cardinalidade a validar."
+    },
+    {
+      "id": "fk_professional_education_profile_id",
+      "origem": "professional_education",
+      "campoOrigem": "profile_id",
+      "destino": "user_profiles",
+      "campoDestino": "id",
+      "cardinalidade": "N:1",
+      "exclusao": "NO ACTION",
+      "descricao": "Proposta; política de retenção e cardinalidade a validar."
+    },
+    {
+      "id": "fk_oab_registrations_profile_id",
+      "origem": "oab_registrations",
+      "campoOrigem": "profile_id",
+      "destino": "user_profiles",
+      "campoDestino": "id",
+      "cardinalidade": "N:1",
+      "exclusao": "NO ACTION",
+      "descricao": "Proposta; política de retenção e cardinalidade a validar."
+    },
+    {
+      "id": "fk_professional_areas_profile_id",
+      "origem": "professional_areas",
+      "campoOrigem": "profile_id",
+      "destino": "user_profiles",
+      "campoDestino": "id",
+      "cardinalidade": "N:1",
+      "exclusao": "NO ACTION",
+      "descricao": "Proposta; política de retenção e cardinalidade a validar."
+    },
+    {
+      "id": "fk_professional_areas_area_id",
+      "origem": "professional_areas",
+      "campoOrigem": "area_id",
+      "destino": "practice_areas",
+      "campoDestino": "id",
+      "cardinalidade": "N:1",
+      "exclusao": "NO ACTION",
+      "descricao": "Proposta; política de retenção e cardinalidade a validar."
+    },
+    {
+      "id": "fk_professional_availability_profile_id",
+      "origem": "professional_availability",
+      "campoOrigem": "profile_id",
+      "destino": "user_profiles",
+      "campoDestino": "id",
+      "cardinalidade": "N:1",
+      "exclusao": "NO ACTION",
+      "descricao": "Proposta; política de retenção e cardinalidade a validar."
+    },
+    {
+      "id": "fk_weekly_availability_profile_id",
+      "origem": "weekly_availability",
+      "campoOrigem": "profile_id",
+      "destino": "user_profiles",
+      "campoDestino": "id",
+      "cardinalidade": "N:1",
+      "exclusao": "NO ACTION",
+      "descricao": "Proposta; política de retenção e cardinalidade a validar."
+    },
+    {
+      "id": "fk_availability_exceptions_profile_id",
+      "origem": "availability_exceptions",
+      "campoOrigem": "profile_id",
+      "destino": "user_profiles",
+      "campoDestino": "id",
+      "cardinalidade": "N:1",
+      "exclusao": "NO ACTION",
+      "descricao": "Proposta; política de retenção e cardinalidade a validar."
+    },
+    {
+      "id": "fk_contact_requests_client_profile_id",
+      "origem": "contact_requests",
+      "campoOrigem": "client_profile_id",
+      "destino": "user_profiles",
+      "campoDestino": "id",
+      "cardinalidade": "N:1",
+      "exclusao": "NO ACTION",
+      "descricao": "Proposta; política de retenção e cardinalidade a validar."
+    },
+    {
+      "id": "fk_contact_requests_professional_profile_id",
+      "origem": "contact_requests",
+      "campoOrigem": "professional_profile_id",
+      "destino": "professional_profiles",
+      "campoDestino": "id",
+      "cardinalidade": "N:1",
+      "exclusao": "NO ACTION",
+      "descricao": "Proposta; política de retenção e cardinalidade a validar."
+    },
+    {
+      "id": "fk_contact_requests_area_id",
+      "origem": "contact_requests",
+      "campoOrigem": "area_id",
+      "destino": "practice_areas",
+      "campoDestino": "id",
+      "cardinalidade": "N:1",
+      "exclusao": "NO ACTION",
+      "descricao": "Proposta; política de retenção e cardinalidade a validar."
+    },
+    {
+      "id": "fk_request_reviews_request_id",
+      "origem": "request_reviews",
+      "campoOrigem": "request_id",
+      "destino": "contact_requests",
+      "campoDestino": "id",
+      "cardinalidade": "N:1",
+      "exclusao": "NO ACTION",
+      "descricao": "Proposta; política de retenção e cardinalidade a validar."
+    },
+    {
+      "id": "fk_office_members_office_id",
+      "origem": "office_members",
+      "campoOrigem": "office_id",
+      "destino": "offices",
+      "campoDestino": "id",
+      "cardinalidade": "N:1",
+      "exclusao": "NO ACTION",
+      "descricao": "Proposta; política de retenção e cardinalidade a validar."
+    },
+    {
+      "id": "fk_office_members_profile_id",
+      "origem": "office_members",
+      "campoOrigem": "profile_id",
+      "destino": "user_profiles",
+      "campoDestino": "id",
+      "cardinalidade": "N:1",
+      "exclusao": "NO ACTION",
+      "descricao": "Proposta; política de retenção e cardinalidade a validar."
+    },
+    {
+      "id": "fk_office_invites_office_id",
+      "origem": "office_invites",
+      "campoOrigem": "office_id",
+      "destino": "offices",
+      "campoDestino": "id",
+      "cardinalidade": "N:1",
+      "exclusao": "NO ACTION",
+      "descricao": "Proposta; política de retenção e cardinalidade a validar."
+    },
+    {
+      "id": "fk_office_invites_recipient_profile_id",
+      "origem": "office_invites",
+      "campoOrigem": "recipient_profile_id",
+      "destino": "user_profiles",
+      "campoDestino": "id",
+      "cardinalidade": "N:1",
+      "exclusao": "NO ACTION",
+      "descricao": "Proposta; política de retenção e cardinalidade a validar."
+    },
+    {
+      "id": "fk_office_distribution_rules_office_id",
+      "origem": "office_distribution_rules",
+      "campoOrigem": "office_id",
+      "destino": "offices",
+      "campoDestino": "id",
+      "cardinalidade": "N:1",
+      "exclusao": "NO ACTION",
+      "descricao": "Proposta; política de retenção e cardinalidade a validar."
+    },
+    {
+      "id": "fk_office_request_assignments_office_id",
+      "origem": "office_request_assignments",
+      "campoOrigem": "office_id",
+      "destino": "offices",
+      "campoDestino": "id",
+      "cardinalidade": "N:1",
+      "exclusao": "NO ACTION",
+      "descricao": "Proposta; política de retenção e cardinalidade a validar."
+    },
+    {
+      "id": "fk_office_request_assignments_request_id",
+      "origem": "office_request_assignments",
+      "campoOrigem": "request_id",
+      "destino": "contact_requests",
+      "campoDestino": "id",
+      "cardinalidade": "N:1",
+      "exclusao": "NO ACTION",
+      "descricao": "Proposta; política de retenção e cardinalidade a validar."
+    },
+    {
+      "id": "fk_office_request_assignments_member_id",
+      "origem": "office_request_assignments",
+      "campoOrigem": "member_id",
+      "destino": "office_members",
+      "campoDestino": "id",
+      "cardinalidade": "N:1",
+      "exclusao": "NO ACTION",
+      "descricao": "Proposta; política de retenção e cardinalidade a validar."
+    },
+    {
+      "id": "fk_plan_features_plan_id",
+      "origem": "plan_features",
+      "campoOrigem": "plan_id",
+      "destino": "plan_catalog",
+      "campoDestino": "id",
+      "cardinalidade": "N:1",
+      "exclusao": "NO ACTION",
+      "descricao": "Proposta; política de retenção e cardinalidade a validar."
+    },
+    {
+      "id": "fk_subscriptions_profile_id",
+      "origem": "subscriptions",
+      "campoOrigem": "profile_id",
+      "destino": "user_profiles",
+      "campoDestino": "id",
+      "cardinalidade": "N:1",
+      "exclusao": "NO ACTION",
+      "descricao": "Proposta; política de retenção e cardinalidade a validar."
+    },
+    {
+      "id": "fk_subscriptions_plan_id",
+      "origem": "subscriptions",
+      "campoOrigem": "plan_id",
+      "destino": "plan_catalog",
+      "campoDestino": "id",
+      "cardinalidade": "N:1",
+      "exclusao": "NO ACTION",
+      "descricao": "Proposta; política de retenção e cardinalidade a validar."
+    },
+    {
+      "id": "fk_subscription_events_subscription_id",
+      "origem": "subscription_events",
+      "campoOrigem": "subscription_id",
+      "destino": "subscriptions",
+      "campoDestino": "id",
+      "cardinalidade": "N:1",
+      "exclusao": "NO ACTION",
+      "descricao": "Proposta; política de retenção e cardinalidade a validar."
+    },
+    {
+      "id": "fk_student_academic_records_profile_id",
+      "origem": "student_academic_records",
+      "campoOrigem": "profile_id",
+      "destino": "user_profiles",
+      "campoDestino": "id",
+      "cardinalidade": "N:1",
+      "exclusao": "NO ACTION",
+      "descricao": "Proposta; política de retenção e cardinalidade a validar."
+    },
+    {
+      "id": "fk_course_modules_course_id",
+      "origem": "course_modules",
+      "campoOrigem": "course_id",
+      "destino": "courses",
+      "campoDestino": "id",
+      "cardinalidade": "N:1",
+      "exclusao": "NO ACTION",
+      "descricao": "Proposta; política de retenção e cardinalidade a validar."
+    },
+    {
+      "id": "fk_course_access_profile_id",
+      "origem": "course_access",
+      "campoOrigem": "profile_id",
+      "destino": "user_profiles",
+      "campoDestino": "id",
+      "cardinalidade": "N:1",
+      "exclusao": "NO ACTION",
+      "descricao": "Proposta; política de retenção e cardinalidade a validar."
+    },
+    {
+      "id": "fk_course_access_course_id",
+      "origem": "course_access",
+      "campoOrigem": "course_id",
+      "destino": "courses",
+      "campoDestino": "id",
+      "cardinalidade": "N:1",
+      "exclusao": "NO ACTION",
+      "descricao": "Proposta; política de retenção e cardinalidade a validar."
+    },
+    {
+      "id": "fk_notifications_profile_id",
+      "origem": "notifications",
+      "campoOrigem": "profile_id",
+      "destino": "user_profiles",
+      "campoDestino": "id",
+      "cardinalidade": "N:1",
+      "exclusao": "NO ACTION",
+      "descricao": "Proposta; política de retenção e cardinalidade a validar."
+    },
+    {
+      "id": "fk_notifications_request_id",
+      "origem": "notifications",
+      "campoOrigem": "request_id",
+      "destino": "contact_requests",
+      "campoDestino": "id",
+      "cardinalidade": "N:1",
+      "exclusao": "NO ACTION",
+      "descricao": "Proposta; política de retenção e cardinalidade a validar."
+    },
+    {
+      "id": "fk_support_tickets_profile_id",
+      "origem": "support_tickets",
+      "campoOrigem": "profile_id",
+      "destino": "user_profiles",
+      "campoDestino": "id",
+      "cardinalidade": "N:1",
+      "exclusao": "NO ACTION",
+      "descricao": "Proposta; política de retenção e cardinalidade a validar."
+    }
+  ],
+  "telas": {
+    "login": {
+      "identity": {
+        "id": "login",
+        "type": "page",
+        "name": "Login"
+      },
+      "classification": {
+        "profileRef": "common",
+        "namespace": [
+          "auth",
+          "login"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [
+        {
+          "id": "field_n14",
+          "nodeRef": "n14",
+          "type": "email",
+          "required": true
+        },
+        {
+          "id": "field_n17",
+          "nodeRef": "n17",
+          "type": "password",
+          "required": true
+        }
+      ],
+      "tabelaRefs": [
+        "users"
+      ],
+      "status": "analysis",
+      "observacao": "E-mail e senha transitórios. Autenticação e sessão por serviço do projeto; não persistir senha. Destinos por perfil e políticas de sessão ainda em revisão. Associação conceitual; sem alteração do schema físico."
+    },
+    "password_recovery": {
+      "identity": {
+        "id": "password_recovery",
+        "type": "page",
+        "name": "Recuperação de senha"
+      },
+      "classification": {
+        "profileRef": "common",
+        "namespace": [
+          "auth",
+          "password_recovery"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [
+        {
+          "id": "field_n11",
+          "nodeRef": "n11",
+          "type": "email",
+          "required": true
+        }
+      ],
+      "tabelaRefs": [
+        "users"
+      ],
+      "status": "analysis",
+      "observacao": "E-mail cadastrado; não expor existência de conta; serviço e resposta a formalizar. Associação conceitual; sem alteração do schema físico."
+    },
+    "password_reset": {
+      "identity": {
+        "id": "password_reset",
+        "type": "page",
+        "name": "Redefinição de senha"
+      },
+      "classification": {
+        "profileRef": "common",
+        "namespace": [
+          "auth",
+          "password_reset"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [
+        {
+          "id": "field_n11",
+          "nodeRef": "n11",
+          "type": "password",
+          "required": true
+        },
+        {
+          "id": "field_n14",
+          "nodeRef": "n14",
+          "type": "password",
+          "required": true
+        }
+      ],
+      "tabelaRefs": [
+        "users"
+      ],
+      "status": "analysis",
+      "observacao": "Nova senha e confirmação transitórias; token e regras de validade a formalizar. Associação conceitual; sem alteração do schema físico."
+    },
+    "account_type": {
+      "identity": {
+        "id": "account_type",
+        "type": "page",
+        "name": "Criar conta"
+      },
+      "classification": {
+        "profileRef": "common",
+        "namespace": [
+          "auth",
+          "registration",
+          "account_type"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [
+        {
+          "id": "field_n17",
+          "nodeRef": "n17",
+          "type": "radio",
+          "required": true
+        },
+        {
+          "id": "field_n23",
+          "nodeRef": "n23",
+          "type": "radio",
+          "required": true
+        }
+      ],
+      "tabelaRefs": [
+        "users",
+        "user_profiles"
+      ],
+      "status": "analysis",
+      "observacao": "Seleção exclusiva Cliente ou Advogado. Não cria conta nesta etapa. Associação conceitual; sem alteração do schema físico."
+    },
+    "registration_complete": {
+      "identity": {
+        "id": "registration_complete",
+        "type": "page",
+        "name": "Cadastro concluído"
+      },
+      "classification": {
+        "profileRef": "common",
+        "namespace": [
+          "auth",
+          "registration",
+          "complete"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "users",
+        "user_profiles"
+      ],
+      "status": "analysis",
+      "observacao": "Somente exibir sucesso após confirmação da operação de cadastro; V3 apenas simulação local. Associação conceitual; sem alteração do schema físico."
+    },
+    "consents": {
+      "identity": {
+        "id": "consents",
+        "type": "page",
+        "name": "Termos e privacidade"
+      },
+      "classification": {
+        "profileRef": "common",
+        "namespace": [
+          "auth",
+          "registration",
+          "consents"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [
+        {
+          "id": "field_n26",
+          "nodeRef": "n26",
+          "type": "checkbox",
+          "required": true
+        }
+      ],
+      "tabelaRefs": [
+        "legal_documents",
+        "user_consents"
+      ],
+      "status": "analysis",
+      "observacao": "Aceite associado à versão dos documentos legais; registro de aceite e política de retenção a validar. Referências legal_documents e user_consents. Associação conceitual; sem alteração do schema físico."
+    },
+    "identification": {
+      "identity": {
+        "id": "identification",
+        "type": "page",
+        "name": "Dados pessoais"
+      },
+      "classification": {
+        "profileRef": "common",
+        "namespace": [
+          "auth",
+          "registration",
+          "identification"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [
+        {
+          "id": "field_n15",
+          "nodeRef": "n15",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "field_n18",
+          "nodeRef": "n18",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "field_n21",
+          "nodeRef": "n21",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "field_n24",
+          "nodeRef": "n24",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "field_n27",
+          "nodeRef": "n27",
+          "type": "date",
+          "required": true
+        },
+        {
+          "id": "field_n31",
+          "nodeRef": "n31",
+          "type": "select",
+          "required": true
+        },
+        {
+          "id": "field_n41",
+          "nodeRef": "n41",
+          "type": "file",
+          "required": false
+        },
+        {
+          "id": "contact_field_n15",
+          "nodeRef": "contact_n15",
+          "type": "email",
+          "required": true
+        },
+        {
+          "id": "contact_field_n18",
+          "nodeRef": "contact_n18",
+          "type": "tel",
+          "required": true
+        },
+        {
+          "id": "address_field_n15",
+          "nodeRef": "address_n15",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "address_field_n18",
+          "nodeRef": "address_n18",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "address_field_n22",
+          "nodeRef": "address_n22",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "address_field_n25",
+          "nodeRef": "address_n25",
+          "type": "text",
+          "required": false
+        },
+        {
+          "id": "address_field_n29",
+          "nodeRef": "address_n29",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "address_field_n32",
+          "nodeRef": "address_n32",
+          "type": "text",
+          "required": false
+        },
+        {
+          "id": "address_field_n35",
+          "nodeRef": "address_n35",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "address_field_n40",
+          "nodeRef": "address_n40",
+          "type": "select",
+          "required": true
+        },
+        {
+          "id": "address_field_n71",
+          "nodeRef": "address_n71",
+          "type": "select",
+          "required": false
+        },
+        {
+          "id": "security_field_n15",
+          "nodeRef": "security_n15",
+          "type": "password",
+          "required": true
+        },
+        {
+          "id": "security_field_n18",
+          "nodeRef": "security_n18",
+          "type": "password",
+          "required": true
+        }
+      ],
+      "tabelaRefs": [
+        "users",
+        "user_addresses"
+      ],
+      "status": "analysis",
+      "observacao": "20 campos visuais: identificação (7), contato (2), endereço (9), segurança (2). Preservar obrigatoriedade original; senha e confirmação apenas transitórias, nunca persistir em claro. Referências conceituais users e user_addresses. Não gravar por bloco antes da confirmação final. Associação conceitual; sem alteração do schema físico."
+    },
+    "registration_review": {
+      "identity": {
+        "id": "registration_review",
+        "type": "page",
+        "name": "Revisão do cadastro"
+      },
+      "classification": {
+        "profileRef": "common",
+        "namespace": [
+          "auth",
+          "registration",
+          "review"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "users",
+        "user_addresses",
+        "user_profiles",
+        "legal_documents",
+        "user_consents"
+      ],
+      "status": "analysis",
+      "observacao": "Resumo da seleção de perfil, dados pessoais, contato, endereço e aceite; senha apenas como status de preenchimento. Não criar gravação independente de cada bloco. Associação conceitual; sem alteração do schema físico."
+    },
+    "client_contacts": {
+      "identity": {
+        "id": "client_contacts",
+        "type": "page",
+        "name": "Contatos liberados"
+      },
+      "classification": {
+        "profileRef": "client",
+        "namespace": [
+          "client",
+          "contacts"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "contact_requests"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "experience_review": {
+      "identity": {
+        "id": "experience_review",
+        "type": "page",
+        "name": "Avaliar experiência"
+      },
+      "classification": {
+        "profileRef": "client",
+        "namespace": [
+          "client",
+          "experience_review"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [
+        {
+          "id": "field_v266",
+          "nodeRef": "v266",
+          "type": "radio",
+          "required": true
+        },
+        {
+          "id": "field_v268",
+          "nodeRef": "v268",
+          "type": "radio",
+          "required": false
+        },
+        {
+          "id": "field_v270",
+          "nodeRef": "v270",
+          "type": "radio",
+          "required": false
+        },
+        {
+          "id": "field_v272",
+          "nodeRef": "v272",
+          "type": "radio",
+          "required": false
+        },
+        {
+          "id": "field_v274",
+          "nodeRef": "v274",
+          "type": "radio",
+          "required": false
+        },
+        {
+          "id": "field_v285",
+          "nodeRef": "v285",
+          "type": "radio",
+          "required": true
+        },
+        {
+          "id": "field_v287",
+          "nodeRef": "v287",
+          "type": "radio",
+          "required": false
+        },
+        {
+          "id": "field_v289",
+          "nodeRef": "v289",
+          "type": "radio",
+          "required": false
+        },
+        {
+          "id": "field_v291",
+          "nodeRef": "v291",
+          "type": "radio",
+          "required": false
+        },
+        {
+          "id": "field_v293",
+          "nodeRef": "v293",
+          "type": "radio",
+          "required": false
+        },
+        {
+          "id": "field_v304",
+          "nodeRef": "v304",
+          "type": "radio",
+          "required": true
+        },
+        {
+          "id": "field_v306",
+          "nodeRef": "v306",
+          "type": "radio",
+          "required": false
+        },
+        {
+          "id": "field_v308",
+          "nodeRef": "v308",
+          "type": "radio",
+          "required": false
+        },
+        {
+          "id": "field_v310",
+          "nodeRef": "v310",
+          "type": "radio",
+          "required": false
+        },
+        {
+          "id": "field_v312",
+          "nodeRef": "v312",
+          "type": "radio",
+          "required": false
+        },
+        {
+          "id": "field_v319",
+          "nodeRef": "v319",
+          "type": "multiline",
+          "required": false
+        }
+      ],
+      "tabelaRefs": [
+        "request_reviews"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "external_contact_notice": {
+      "identity": {
+        "id": "external_contact_notice",
+        "type": "page",
+        "name": "Aviso antes do WhatsApp"
+      },
+      "classification": {
+        "profileRef": "client",
+        "namespace": [
+          "client",
+          "external_contact_notice"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "contact_requests"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "client_home": {
+      "identity": {
+        "id": "client_home",
+        "type": "page",
+        "name": "Home Cliente"
+      },
+      "classification": {
+        "profileRef": "client",
+        "namespace": [
+          "client",
+          "home"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [
+        {
+          "id": "field_main_0_0_0_0_1_1_2_0_1_0",
+          "nodeRef": "main_0_0_0_0_1_1_2_0_1_0",
+          "type": "select",
+          "required": false
+        },
+        {
+          "id": "field_main_0_0_0_0_1_1_2_1_1",
+          "nodeRef": "main_0_0_0_0_1_1_2_1_1",
+          "type": "select",
+          "required": false
+        }
+      ],
+      "tabelaRefs": [
+        "user_profiles",
+        "client_preferences",
+        "professional_profiles",
+        "practice_areas",
+        "professional_areas",
+        "professional_availability",
+        "contact_requests",
+        "subscriptions",
+        "notifications"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "client_contact_preferences": {
+      "identity": {
+        "id": "client_contact_preferences",
+        "type": "page",
+        "name": "Preferências de contato (opcional)"
+      },
+      "classification": {
+        "profileRef": "client",
+        "namespace": [
+          "client",
+          "onboarding",
+          "contact_preferences"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [
+        {
+          "id": "field_input_s0_1_0_1_1_0",
+          "nodeRef": "input_s0_1_0_1_1_0",
+          "type": "text",
+          "required": false
+        }
+      ],
+      "tabelaRefs": [
+        "client_preferences"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "client_onboarding_complete": {
+      "identity": {
+        "id": "client_onboarding_complete",
+        "type": "page",
+        "name": "Onboarding concluído"
+      },
+      "classification": {
+        "profileRef": "client",
+        "namespace": [
+          "client",
+          "onboarding",
+          "onboarding_complete"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "user_profiles"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "client_onboarding_location": {
+      "identity": {
+        "id": "client_onboarding_location",
+        "type": "page",
+        "name": "Localização"
+      },
+      "classification": {
+        "profileRef": "client",
+        "namespace": [
+          "client",
+          "onboarding",
+          "onboarding_location"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "client_preferences"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "professional_profile": {
+      "identity": {
+        "id": "professional_profile",
+        "type": "page",
+        "name": "Perfil público do profissional"
+      },
+      "classification": {
+        "profileRef": "client",
+        "namespace": [
+          "client",
+          "professional_profile"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "professional_profiles",
+        "professional_education",
+        "oab_registrations",
+        "practice_areas",
+        "professional_areas",
+        "contact_requests",
+        "request_reviews"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "client_profile": {
+      "identity": {
+        "id": "client_profile",
+        "type": "page",
+        "name": "Meu perfil"
+      },
+      "classification": {
+        "profileRef": "client",
+        "namespace": [
+          "client",
+          "profile"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "users",
+        "user_addresses"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "request_close": {
+      "identity": {
+        "id": "request_close",
+        "type": "page",
+        "name": "Encerrar solicitação"
+      },
+      "classification": {
+        "profileRef": "client",
+        "namespace": [
+          "client",
+          "request_close"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [
+        {
+          "id": "field_v242",
+          "nodeRef": "v242",
+          "type": "multiline",
+          "required": false
+        }
+      ],
+      "tabelaRefs": [
+        "contact_requests"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "client_request_detail": {
+      "identity": {
+        "id": "client_request_detail",
+        "type": "page",
+        "name": "Detalhe da solicitação"
+      },
+      "classification": {
+        "profileRef": "client",
+        "namespace": [
+          "client",
+          "request_detail"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "contact_requests",
+        "request_reviews"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "client_requests": {
+      "identity": {
+        "id": "client_requests",
+        "type": "page",
+        "name": "Minhas solicitações"
+      },
+      "classification": {
+        "profileRef": "client",
+        "namespace": [
+          "client",
+          "requests"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "contact_requests"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "client_settings": {
+      "identity": {
+        "id": "client_settings",
+        "type": "page",
+        "name": "Configurações"
+      },
+      "classification": {
+        "profileRef": "client",
+        "namespace": [
+          "client",
+          "settings"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [
+        {
+          "id": "field_time",
+          "nodeRef": "time",
+          "type": "text",
+          "required": false
+        },
+        {
+          "id": "field_time_state_1",
+          "nodeRef": "time",
+          "type": "text",
+          "required": false
+        }
+      ],
+      "tabelaRefs": [
+        "client_preferences",
+        "user_consents"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "client_support": {
+      "identity": {
+        "id": "client_support",
+        "type": "page",
+        "name": "Suporte"
+      },
+      "classification": {
+        "profileRef": "common",
+        "namespace": [
+          "client",
+          "support"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "support_tickets"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "legal_document": {
+      "identity": {
+        "id": "legal_document",
+        "type": "page",
+        "name": "Documento legal"
+      },
+      "classification": {
+        "profileRef": "common",
+        "namespace": [
+          "common",
+          "legal_document"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "legal_documents"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "notifications": {
+      "identity": {
+        "id": "notifications",
+        "type": "page",
+        "name": "Notificações"
+      },
+      "classification": {
+        "profileRef": "common",
+        "namespace": [
+          "common",
+          "notifications"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "notifications"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "support_contact": {
+      "identity": {
+        "id": "support_contact",
+        "type": "page",
+        "name": "Falar com o suporte"
+      },
+      "classification": {
+        "profileRef": "common",
+        "namespace": [
+          "common",
+          "support_contact"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [
+        {
+          "id": "field_subject",
+          "nodeRef": "subject",
+          "type": "select",
+          "required": true
+        },
+        {
+          "id": "field_message",
+          "nodeRef": "message",
+          "type": "multiline",
+          "required": true
+        },
+        {
+          "id": "field_input_s1_2_0_0_0_0_0_0_2_0_1_state_1",
+          "nodeRef": "input_s1_2_0_0_0_0_0_0_2_0_1",
+          "type": "select",
+          "required": false
+        },
+        {
+          "id": "field_input_s1_2_0_0_0_0_0_0_2_1_1_state_1",
+          "nodeRef": "input_s1_2_0_0_0_0_0_0_2_1_1",
+          "type": "multiline",
+          "required": true
+        }
+      ],
+      "tabelaRefs": [
+        "support_tickets"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "support_help": {
+      "identity": {
+        "id": "support_help",
+        "type": "page",
+        "name": "Central de ajuda"
+      },
+      "classification": {
+        "profileRef": "common",
+        "namespace": [
+          "common",
+          "support_help"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "support_tickets"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "support_tickets": {
+      "identity": {
+        "id": "support_tickets",
+        "type": "page",
+        "name": "Meus chamados"
+      },
+      "classification": {
+        "profileRef": "common",
+        "namespace": [
+          "common",
+          "support_tickets"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "support_tickets"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "student_academic": {
+      "identity": {
+        "id": "student_academic",
+        "type": "page",
+        "name": "Dados acadêmicos"
+      },
+      "classification": {
+        "profileRef": "common",
+        "namespace": [
+          "education",
+          "academic"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [
+        {
+          "id": "field_input_s0_2_0_0_0_0_1_3_1_1",
+          "nodeRef": "input_s0_2_0_0_0_0_1_3_1_1",
+          "type": "text",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_2_0_0_0_0_1_3_2_1",
+          "nodeRef": "input_s0_2_0_0_0_0_1_3_2_1",
+          "type": "text",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_2_0_0_0_0_1_3_3_1",
+          "nodeRef": "input_s0_2_0_0_0_0_1_3_3_1",
+          "type": "text",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_2_0_0_0_0_1_3_4_1",
+          "nodeRef": "input_s0_2_0_0_0_0_1_3_4_1",
+          "type": "file",
+          "required": false
+        }
+      ],
+      "tabelaRefs": [
+        "student_academic_records"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "student_access": {
+      "identity": {
+        "id": "student_access",
+        "type": "page",
+        "name": "Aviso de acesso restrito"
+      },
+      "classification": {
+        "profileRef": "common",
+        "namespace": [
+          "education",
+          "access"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "course_access"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "student_catalog": {
+      "identity": {
+        "id": "student_catalog",
+        "type": "page",
+        "name": "Catálogo de cursos"
+      },
+      "classification": {
+        "profileRef": "common",
+        "namespace": [
+          "education",
+          "catalog"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "courses"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "student_checkout": {
+      "identity": {
+        "id": "student_checkout",
+        "type": "page",
+        "name": "Checkout do Plano Estudante"
+      },
+      "classification": {
+        "profileRef": "common",
+        "namespace": [
+          "education",
+          "checkout"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [
+        {
+          "id": "field_input_s0_2_0_0_0_0_1_0_3_1",
+          "nodeRef": "input_s0_2_0_0_0_0_1_0_3_1",
+          "type": "text",
+          "required": false
+        }
+      ],
+      "tabelaRefs": [
+        "subscriptions"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "student_complete": {
+      "identity": {
+        "id": "student_complete",
+        "type": "page",
+        "name": "Contratação concluída"
+      },
+      "classification": {
+        "profileRef": "common",
+        "namespace": [
+          "education",
+          "complete"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "subscriptions"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "student_course": {
+      "identity": {
+        "id": "student_course",
+        "type": "page",
+        "name": "Módulos do curso"
+      },
+      "classification": {
+        "profileRef": "common",
+        "namespace": [
+          "education",
+          "course"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "courses",
+        "course_modules",
+        "course_access"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "student_courses": {
+      "identity": {
+        "id": "student_courses",
+        "type": "page",
+        "name": "Meus cursos"
+      },
+      "classification": {
+        "profileRef": "common",
+        "namespace": [
+          "education",
+          "courses"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "course_access"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "student_history": {
+      "identity": {
+        "id": "student_history",
+        "type": "page",
+        "name": "Histórico do Plano Estudante"
+      },
+      "classification": {
+        "profileRef": "common",
+        "namespace": [
+          "education",
+          "history"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "subscription_events"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "student_home": {
+      "identity": {
+        "id": "student_home",
+        "type": "page",
+        "name": "Home Estudante"
+      },
+      "classification": {
+        "profileRef": "common",
+        "namespace": [
+          "education",
+          "home"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "subscriptions",
+        "student_academic_records",
+        "courses",
+        "course_access"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "student_plan": {
+      "identity": {
+        "id": "student_plan",
+        "type": "page",
+        "name": "Planos Estudante"
+      },
+      "classification": {
+        "profileRef": "common",
+        "namespace": [
+          "education",
+          "plan"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "plan_catalog"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "student_subscription": {
+      "identity": {
+        "id": "student_subscription",
+        "type": "page",
+        "name": "Minha assinatura"
+      },
+      "classification": {
+        "profileRef": "common",
+        "namespace": [
+          "education",
+          "subscription"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "subscriptions"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "splash": {
+      "identity": {
+        "id": "splash",
+        "type": "page",
+        "name": "Splash"
+      },
+      "classification": {
+        "profileRef": "common",
+        "namespace": [
+          "initialization",
+          "splash"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [],
+      "status": "analysis",
+      "observacao": "Sem entidade própria identificada; navegação/apresentação. Revisar dependências indiretas."
+    },
+    "welcome": {
+      "identity": {
+        "id": "welcome",
+        "type": "page",
+        "name": "Boas-vindas"
+      },
+      "classification": {
+        "profileRef": "common",
+        "namespace": [
+          "initialization",
+          "welcome"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [],
+      "status": "analysis",
+      "observacao": "Sem entidade própria identificada; navegação/apresentação. Revisar dependências indiretas."
+    },
+    "lawyer_aceitar_contato": {
+      "identity": {
+        "id": "lawyer_aceitar_contato",
+        "type": "page",
+        "name": "Aceitar contato"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "lawyer",
+          "aceitar_contato"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "contact_requests"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "lawyer_agenda_semanal": {
+      "identity": {
+        "id": "lawyer_agenda_semanal",
+        "type": "page",
+        "name": "Agenda semanal"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "lawyer",
+          "agenda_semanal"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [
+        {
+          "id": "field_inicio_segunda_feira_s0_2_0_0_0_0_0_0_3_1_0_1_0",
+          "nodeRef": "inicio_segunda_feira_s0_2_0_0_0_0_0_0_3_1_0_1_0",
+          "type": "time",
+          "required": false
+        },
+        {
+          "id": "field_fim_segunda_feira_s0_2_0_0_0_0_0_0_3_1_0_1_2",
+          "nodeRef": "fim_segunda_feira_s0_2_0_0_0_0_0_0_3_1_0_1_2",
+          "type": "time",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_2_0_0_0_0_0_0_3_1_1_1_0",
+          "nodeRef": "input_s0_2_0_0_0_0_0_0_3_1_1_1_0",
+          "type": "time",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_2_0_0_0_0_0_0_3_1_1_1_2",
+          "nodeRef": "input_s0_2_0_0_0_0_0_0_3_1_1_1_2",
+          "type": "time",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_2_0_0_0_0_0_0_3_1_2_1_0",
+          "nodeRef": "input_s0_2_0_0_0_0_0_0_3_1_2_1_0",
+          "type": "time",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_2_0_0_0_0_0_0_3_1_2_1_2",
+          "nodeRef": "input_s0_2_0_0_0_0_0_0_3_1_2_1_2",
+          "type": "time",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_2_0_0_0_0_0_0_3_1_3_1_0",
+          "nodeRef": "input_s0_2_0_0_0_0_0_0_3_1_3_1_0",
+          "type": "time",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_2_0_0_0_0_0_0_3_1_3_1_2",
+          "nodeRef": "input_s0_2_0_0_0_0_0_0_3_1_3_1_2",
+          "type": "time",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_2_0_0_0_0_0_0_3_1_4_1_0",
+          "nodeRef": "input_s0_2_0_0_0_0_0_0_3_1_4_1_0",
+          "type": "time",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_2_0_0_0_0_0_0_3_1_4_1_2",
+          "nodeRef": "input_s0_2_0_0_0_0_0_0_3_1_4_1_2",
+          "type": "time",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_2_0_0_0_0_0_0_3_1_5_1_0",
+          "nodeRef": "input_s0_2_0_0_0_0_0_0_3_1_5_1_0",
+          "type": "time",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_2_0_0_0_0_0_0_3_1_5_1_2",
+          "nodeRef": "input_s0_2_0_0_0_0_0_0_3_1_5_1_2",
+          "type": "time",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_2_0_0_0_0_0_0_3_1_6_1_0",
+          "nodeRef": "input_s0_2_0_0_0_0_0_0_3_1_6_1_0",
+          "type": "time",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_2_0_0_0_0_0_0_3_1_6_1_2",
+          "nodeRef": "input_s0_2_0_0_0_0_0_0_3_1_6_1_2",
+          "type": "time",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_2_0_0_0_0_0_0_4_2_0_1",
+          "nodeRef": "input_s0_2_0_0_0_0_0_0_4_2_0_1",
+          "type": "date",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_2_0_0_0_0_0_0_4_2_1_1",
+          "nodeRef": "input_s0_2_0_0_0_0_0_0_4_2_1_1",
+          "type": "select",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_2_0_0_0_0_0_0_4_2_2_1",
+          "nodeRef": "input_s0_2_0_0_0_0_0_0_4_2_2_1",
+          "type": "text",
+          "required": false
+        }
+      ],
+      "tabelaRefs": [
+        "weekly_availability",
+        "availability_exceptions"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "lawyer_analise_da_solicitacao": {
+      "identity": {
+        "id": "lawyer_analise_da_solicitacao",
+        "type": "page",
+        "name": "Análise da solicitação"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "lawyer",
+          "analise_da_solicitacao"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "contact_requests"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "lawyer_assinatura": {
+      "identity": {
+        "id": "lawyer_assinatura",
+        "type": "page",
+        "name": "Assinatura"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "lawyer",
+          "assinatura"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "subscriptions"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "lawyer_atendimentos": {
+      "identity": {
+        "id": "lawyer_atendimentos",
+        "type": "page",
+        "name": "Atendimentos"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "lawyer",
+          "atendimentos"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "contact_requests"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "lawyer_configuracoes": {
+      "identity": {
+        "id": "lawyer_configuracoes",
+        "type": "page",
+        "name": "Configurações"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "lawyer",
+          "configuracoes"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [],
+      "status": "analysis",
+      "observacao": "Sem entidade própria identificada; navegação/apresentação. Revisar dependências indiretas."
+    },
+    "lawyer_consentimentos": {
+      "identity": {
+        "id": "lawyer_consentimentos",
+        "type": "page",
+        "name": "Consentimentos"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "lawyer",
+          "consentimentos"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [
+        {
+          "id": "field_input_s0_2_0_0_0_0_0_0_2_0_0_0",
+          "nodeRef": "input_s0_2_0_0_0_0_0_0_2_0_0_0",
+          "type": "checkbox",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_2_0_0_0_0_0_0_2_0_1_0",
+          "nodeRef": "input_s0_2_0_0_0_0_0_0_2_0_1_0",
+          "type": "checkbox",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_2_0_0_0_0_0_0_2_0_2_0",
+          "nodeRef": "input_s0_2_0_0_0_0_0_0_2_0_2_0",
+          "type": "checkbox",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_2_0_0_0_0_0_0_2_0_3_0",
+          "nodeRef": "input_s0_2_0_0_0_0_0_0_2_0_3_0",
+          "type": "checkbox",
+          "required": false
+        }
+      ],
+      "tabelaRefs": [
+        "user_consents"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "lawyer_contato_liberado": {
+      "identity": {
+        "id": "lawyer_contato_liberado",
+        "type": "page",
+        "name": "Contato liberado"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "lawyer",
+          "contato_liberado"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "contact_requests"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "lawyer_disponibilidade": {
+      "identity": {
+        "id": "lawyer_disponibilidade",
+        "type": "page",
+        "name": "Disponibilidade"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "lawyer",
+          "disponibilidade"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "professional_availability"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "lawyer_historico_de_assinatura": {
+      "identity": {
+        "id": "lawyer_historico_de_assinatura",
+        "type": "page",
+        "name": "Histórico de assinatura"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "lawyer",
+          "historico_de_assinatura"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "subscription_events"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "lawyer_home": {
+      "identity": {
+        "id": "lawyer_home",
+        "type": "page",
+        "name": "Home Advogado"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "lawyer",
+          "home"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "user_profiles",
+        "professional_profiles",
+        "oab_registrations",
+        "professional_availability",
+        "subscriptions",
+        "notifications"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "lawyer_meu_perfil": {
+      "identity": {
+        "id": "lawyer_meu_perfil",
+        "type": "page",
+        "name": "Meu perfil"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "lawyer",
+          "meu_perfil"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [
+        {
+          "id": "field_name_s0_2_0_0_0_0_0_0_2_0_0_1_0_1",
+          "nodeRef": "name_s0_2_0_0_0_0_0_0_2_0_0_1_0_1",
+          "type": "text",
+          "required": false
+        },
+        {
+          "id": "field_surname_s0_2_0_0_0_0_0_0_2_0_0_1_1_1",
+          "nodeRef": "surname_s0_2_0_0_0_0_0_0_2_0_0_1_1_1",
+          "type": "text",
+          "required": false
+        },
+        {
+          "id": "field_username_s0_2_0_0_0_0_0_0_2_0_0_2_0_1",
+          "nodeRef": "username_s0_2_0_0_0_0_0_0_2_0_0_2_0_1",
+          "type": "text",
+          "required": false
+        },
+        {
+          "id": "field_cpf_s0_2_0_0_0_0_0_0_2_0_0_2_1_1",
+          "nodeRef": "cpf_s0_2_0_0_0_0_0_0_2_0_0_2_1_1",
+          "type": "text",
+          "required": false
+        },
+        {
+          "id": "field_birthday_s0_2_0_0_0_0_0_0_2_0_0_3_0_1",
+          "nodeRef": "birthday_s0_2_0_0_0_0_0_0_2_0_0_3_0_1",
+          "type": "date",
+          "required": false
+        },
+        {
+          "id": "field_gender_s0_2_0_0_0_0_0_0_2_0_0_3_1_1",
+          "nodeRef": "gender_s0_2_0_0_0_0_0_0_2_0_0_3_1_1",
+          "type": "select",
+          "required": false
+        },
+        {
+          "id": "field_email_s0_2_0_0_0_0_0_0_2_0_0_6_0_1",
+          "nodeRef": "email_s0_2_0_0_0_0_0_0_2_0_0_6_0_1",
+          "type": "email",
+          "required": false
+        },
+        {
+          "id": "field_phone_s0_2_0_0_0_0_0_0_2_0_0_6_1_1",
+          "nodeRef": "phone_s0_2_0_0_0_0_0_0_2_0_0_6_1_1",
+          "type": "tel",
+          "required": false
+        },
+        {
+          "id": "field_zipcode_s0_2_0_0_0_0_0_0_2_0_0_9_0_1",
+          "nodeRef": "zipcode_s0_2_0_0_0_0_0_0_2_0_0_9_0_1",
+          "type": "text",
+          "required": false
+        },
+        {
+          "id": "field_address_s0_2_0_0_0_0_0_0_2_0_0_9_1_1",
+          "nodeRef": "address_s0_2_0_0_0_0_0_0_2_0_0_9_1_1",
+          "type": "text",
+          "required": false
+        },
+        {
+          "id": "field_addressnumber_s0_2_0_0_0_0_0_0_2_0_0_10_0_1",
+          "nodeRef": "addressnumber_s0_2_0_0_0_0_0_0_2_0_0_10_0_1",
+          "type": "text",
+          "required": false
+        },
+        {
+          "id": "field_complement_s0_2_0_0_0_0_0_0_2_0_0_10_1_1",
+          "nodeRef": "complement_s0_2_0_0_0_0_0_0_2_0_0_10_1_1",
+          "type": "text",
+          "required": false
+        },
+        {
+          "id": "field_neighborhood_s0_2_0_0_0_0_0_0_2_0_0_10_2_1",
+          "nodeRef": "neighborhood_s0_2_0_0_0_0_0_0_2_0_0_10_2_1",
+          "type": "text",
+          "required": false
+        },
+        {
+          "id": "field_city_s0_2_0_0_0_0_0_0_2_0_0_11_0_1",
+          "nodeRef": "city_s0_2_0_0_0_0_0_0_2_0_0_11_0_1",
+          "type": "text",
+          "required": false
+        },
+        {
+          "id": "field_uf_s0_2_0_0_0_0_0_0_2_0_0_11_1_1",
+          "nodeRef": "uf_s0_2_0_0_0_0_0_0_2_0_0_11_1_1",
+          "type": "select",
+          "required": false
+        }
+      ],
+      "tabelaRefs": [
+        "users",
+        "user_addresses"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "office_adicionar_advogado": {
+      "identity": {
+        "id": "office_adicionar_advogado",
+        "type": "page",
+        "name": "Adicionar advogado"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "lawyer",
+          "office",
+          "adicionar_advogado"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [
+        {
+          "id": "field_input_s0_2_0_0_0_0_0_0_0_1_1",
+          "nodeRef": "input_s0_2_0_0_0_0_0_0_0_1_1",
+          "type": "email",
+          "required": true
+        },
+        {
+          "id": "field_input_s0_2_0_0_0_0_0_0_0_2_1",
+          "nodeRef": "input_s0_2_0_0_0_0_0_0_0_2_1",
+          "type": "text",
+          "required": true
+        }
+      ],
+      "tabelaRefs": [
+        "office_invites"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "office_create": {
+      "identity": {
+        "id": "office_create",
+        "type": "page",
+        "name": "Dados do escritório (opcional)"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "lawyer",
+          "office",
+          "create"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [
+        {
+          "id": "field_input_s0_1_0_1_0_0",
+          "nodeRef": "input_s0_1_0_1_0_0",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "field_input_s0_1_0_1_1_0",
+          "nodeRef": "input_s0_1_0_1_1_0",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "field_input_s0_1_0_1_2_0_0",
+          "nodeRef": "input_s0_1_0_1_2_0_0",
+          "type": "email",
+          "required": true
+        },
+        {
+          "id": "field_input_s0_1_0_1_2_1_0",
+          "nodeRef": "input_s0_1_0_1_2_1_0",
+          "type": "tel",
+          "required": true
+        },
+        {
+          "id": "field_input_s0_1_0_1_3_0",
+          "nodeRef": "input_s0_1_0_1_3_0",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "field_input_s0_1_0_1_4_0_0",
+          "nodeRef": "input_s0_1_0_1_4_0_0",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "field_input_s0_1_0_1_4_1_0",
+          "nodeRef": "input_s0_1_0_1_4_1_0",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "field_input_s0_1_0_1_5_0_0",
+          "nodeRef": "input_s0_1_0_1_5_0_0",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "field_input_s0_1_0_1_5_1_0",
+          "nodeRef": "input_s0_1_0_1_5_1_0",
+          "type": "text",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_1_0_1_6_0_0",
+          "nodeRef": "input_s0_1_0_1_6_0_0",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "field_input_s0_1_0_1_6_1_1",
+          "nodeRef": "input_s0_1_0_1_6_1_1",
+          "type": "select",
+          "required": true
+        },
+        {
+          "id": "field_input_s1_2_0_1_0_0_state_1",
+          "nodeRef": "input_s1_2_0_1_0_0",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "field_input_s1_2_0_1_1_0_state_1",
+          "nodeRef": "input_s1_2_0_1_1_0",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "field_input_s1_2_0_1_2_0_0_state_1",
+          "nodeRef": "input_s1_2_0_1_2_0_0",
+          "type": "email",
+          "required": true
+        },
+        {
+          "id": "field_input_s1_2_0_1_2_1_0_state_1",
+          "nodeRef": "input_s1_2_0_1_2_1_0",
+          "type": "tel",
+          "required": true
+        },
+        {
+          "id": "field_input_s1_2_0_1_3_0_state_1",
+          "nodeRef": "input_s1_2_0_1_3_0",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "field_input_s1_2_0_1_4_0_0_state_1",
+          "nodeRef": "input_s1_2_0_1_4_0_0",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "field_input_s1_2_0_1_4_1_0_state_1",
+          "nodeRef": "input_s1_2_0_1_4_1_0",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "field_input_s1_2_0_1_5_0_0_state_1",
+          "nodeRef": "input_s1_2_0_1_5_0_0",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "field_input_s1_2_0_1_5_1_0_state_1",
+          "nodeRef": "input_s1_2_0_1_5_1_0",
+          "type": "text",
+          "required": false
+        },
+        {
+          "id": "field_input_s1_2_0_1_6_0_0_state_1",
+          "nodeRef": "input_s1_2_0_1_6_0_0",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "field_input_s1_2_0_1_6_1_1_state_1",
+          "nodeRef": "input_s1_2_0_1_6_1_1",
+          "type": "select",
+          "required": true
+        }
+      ],
+      "tabelaRefs": [
+        "offices",
+        "office_members"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "office_data": {
+      "identity": {
+        "id": "office_data",
+        "type": "page",
+        "name": "Dados do escritório"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "lawyer",
+          "office",
+          "data"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "offices"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "office_distribuicao_interna": {
+      "identity": {
+        "id": "office_distribuicao_interna",
+        "type": "page",
+        "name": "Distribuição interna"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "lawyer",
+          "office",
+          "distribuicao_interna"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [
+        {
+          "id": "field_input_s0_2_0_0_0_0_0_0_0_2_1",
+          "nodeRef": "input_s0_2_0_0_0_0_0_0_0_2_1",
+          "type": "select",
+          "required": false
+        }
+      ],
+      "tabelaRefs": [
+        "office_distribution_rules",
+        "office_request_assignments"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "office_equipe_juridica": {
+      "identity": {
+        "id": "office_equipe_juridica",
+        "type": "page",
+        "name": "Equipe jurídica"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "lawyer",
+          "office",
+          "equipe_juridica"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "office_members"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "office_home": {
+      "identity": {
+        "id": "office_home",
+        "type": "page",
+        "name": "Escritório"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "lawyer",
+          "office",
+          "home"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "offices",
+        "office_members"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "office_invitation": {
+      "identity": {
+        "id": "office_invitation",
+        "type": "page",
+        "name": "Convite de escritório"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "lawyer",
+          "office",
+          "invitation"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "office_invites"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "office_invites": {
+      "identity": {
+        "id": "office_invites",
+        "type": "page",
+        "name": "Convites"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "lawyer",
+          "office",
+          "invites"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "office_invites"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "office_link": {
+      "identity": {
+        "id": "office_link",
+        "type": "page",
+        "name": "Vínculo com escritório"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "lawyer",
+          "office",
+          "link"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "office_members"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "office_overview_distribution": {
+      "identity": {
+        "id": "office_overview_distribution",
+        "type": "page",
+        "name": "Visão da distribuição"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "lawyer",
+          "office",
+          "overview_distribution"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "office_distribution_rules",
+        "office_request_assignments"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "office_overview_team": {
+      "identity": {
+        "id": "office_overview_team",
+        "type": "page",
+        "name": "Visão da equipe"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "lawyer",
+          "office",
+          "overview_team"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "office_members"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "lawyer_academic": {
+      "identity": {
+        "id": "lawyer_academic",
+        "type": "page",
+        "name": "Dados acadêmicos"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "lawyer",
+          "onboarding",
+          "academic"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [
+        {
+          "id": "field_input_s0_1_0_2_0_0",
+          "nodeRef": "input_s0_1_0_2_0_0",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "field_input_s0_1_0_2_1_0",
+          "nodeRef": "input_s0_1_0_2_1_0",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "field_input_s0_1_0_2_2_0",
+          "nodeRef": "input_s0_1_0_2_2_0",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "field_input_s0_1_0_2_3_0_0",
+          "nodeRef": "input_s0_1_0_2_3_0_0",
+          "type": "number",
+          "required": true
+        },
+        {
+          "id": "field_input_s0_1_0_2_3_1_0",
+          "nodeRef": "input_s0_1_0_2_3_1_0",
+          "type": "text",
+          "required": false
+        }
+      ],
+      "tabelaRefs": [
+        "professional_education"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "lawyer_areas": {
+      "identity": {
+        "id": "lawyer_areas",
+        "type": "page",
+        "name": "Áreas de atuação"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "lawyer",
+          "onboarding",
+          "areas"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [
+        {
+          "id": "field_input_s0_1_0_2_0_1_0_0",
+          "nodeRef": "input_s0_1_0_2_0_1_0_0",
+          "type": "checkbox",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_1_0_2_0_1_1_0",
+          "nodeRef": "input_s0_1_0_2_0_1_1_0",
+          "type": "checkbox",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_1_0_2_0_1_2_0",
+          "nodeRef": "input_s0_1_0_2_0_1_2_0",
+          "type": "checkbox",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_1_0_2_0_1_3_0",
+          "nodeRef": "input_s0_1_0_2_0_1_3_0",
+          "type": "checkbox",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_1_0_2_0_1_4_0",
+          "nodeRef": "input_s0_1_0_2_0_1_4_0",
+          "type": "checkbox",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_1_0_2_0_1_5_0",
+          "nodeRef": "input_s0_1_0_2_0_1_5_0",
+          "type": "checkbox",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_1_0_2_0_1_6_0",
+          "nodeRef": "input_s0_1_0_2_0_1_6_0",
+          "type": "checkbox",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_1_0_2_0_1_7_0",
+          "nodeRef": "input_s0_1_0_2_0_1_7_0",
+          "type": "checkbox",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_1_0_2_0_1_8_0",
+          "nodeRef": "input_s0_1_0_2_0_1_8_0",
+          "type": "checkbox",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_1_0_2_0_1_9_0",
+          "nodeRef": "input_s0_1_0_2_0_1_9_0",
+          "type": "checkbox",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_1_0_2_0_1_10_0",
+          "nodeRef": "input_s0_1_0_2_0_1_10_0",
+          "type": "checkbox",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_1_0_2_0_1_11_0",
+          "nodeRef": "input_s0_1_0_2_0_1_11_0",
+          "type": "checkbox",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_1_0_2_0_1_12_0",
+          "nodeRef": "input_s0_1_0_2_0_1_12_0",
+          "type": "checkbox",
+          "required": false
+        }
+      ],
+      "tabelaRefs": [
+        "practice_areas",
+        "professional_areas"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "lawyer_availability": {
+      "identity": {
+        "id": "lawyer_availability",
+        "type": "page",
+        "name": "Disponibilidade inicial"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "lawyer",
+          "onboarding",
+          "availability"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [
+        {
+          "id": "field_input_s0_1_0_2_0_1",
+          "nodeRef": "input_s0_1_0_2_0_1",
+          "type": "select",
+          "required": true
+        },
+        {
+          "id": "field_input_s0_1_0_2_1_1",
+          "nodeRef": "input_s0_1_0_2_1_1",
+          "type": "select",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_1_0_2_2_0_1",
+          "nodeRef": "input_s0_1_0_2_2_0_1",
+          "type": "checkbox",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_1_0_2_2_1_1",
+          "nodeRef": "input_s0_1_0_2_2_1_1",
+          "type": "checkbox",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_1_0_2_2_2_1",
+          "nodeRef": "input_s0_1_0_2_2_2_1",
+          "type": "checkbox",
+          "required": false
+        }
+      ],
+      "tabelaRefs": [
+        "professional_availability"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "lawyer_oab": {
+      "identity": {
+        "id": "lawyer_oab",
+        "type": "page",
+        "name": "Dados da OAB"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "lawyer",
+          "onboarding",
+          "oab"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [
+        {
+          "id": "field_input_s0_1_0_2_0_0",
+          "nodeRef": "input_s0_1_0_2_0_0",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "field_input_s0_1_0_2_1_0_1",
+          "nodeRef": "input_s0_1_0_2_1_0_1",
+          "type": "select",
+          "required": true
+        },
+        {
+          "id": "field_input_s0_1_0_2_1_1_1",
+          "nodeRef": "input_s0_1_0_2_1_1_1",
+          "type": "select",
+          "required": true
+        },
+        {
+          "id": "field_input_s0_1_0_2_2_2",
+          "nodeRef": "input_s0_1_0_2_2_2",
+          "type": "file",
+          "required": false
+        }
+      ],
+      "tabelaRefs": [
+        "oab_registrations"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "office_intent": {
+      "identity": {
+        "id": "office_intent",
+        "type": "page",
+        "name": "Escolha de escritório (opcional)"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "lawyer",
+          "onboarding",
+          "office_intent"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [
+        {
+          "id": "field_officeintent_s0_1_0_2_0_1_0",
+          "nodeRef": "officeintent_s0_1_0_2_0_1_0",
+          "type": "radio",
+          "required": true
+        },
+        {
+          "id": "field_officeintent_s0_1_0_2_0_2_0",
+          "nodeRef": "officeintent_s0_1_0_2_0_2_0",
+          "type": "radio",
+          "required": true
+        }
+      ],
+      "tabelaRefs": [
+        "office_members"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "lawyer_professional": {
+      "identity": {
+        "id": "lawyer_professional",
+        "type": "page",
+        "name": "Dados profissionais"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "lawyer",
+          "onboarding",
+          "professional"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [
+        {
+          "id": "field_input_s0_1_0_2_0_0",
+          "nodeRef": "input_s0_1_0_2_0_0",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "field_input_s0_1_0_2_1_0",
+          "nodeRef": "input_s0_1_0_2_1_0",
+          "type": "number",
+          "required": true
+        },
+        {
+          "id": "field_input_s0_1_0_2_2_0",
+          "nodeRef": "input_s0_1_0_2_2_0",
+          "type": "multiline",
+          "required": true
+        },
+        {
+          "id": "field_input_s0_1_0_2_3_0",
+          "nodeRef": "input_s0_1_0_2_3_0",
+          "type": "multiline",
+          "required": true
+        }
+      ],
+      "tabelaRefs": [
+        "professional_profiles"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "lawyer_public": {
+      "identity": {
+        "id": "lawyer_public",
+        "type": "page",
+        "name": "Perfil profissional"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "lawyer",
+          "onboarding",
+          "public"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [
+        {
+          "id": "field_input_s0_1_0_2_0_0",
+          "nodeRef": "input_s0_1_0_2_0_0",
+          "type": "multiline",
+          "required": true
+        },
+        {
+          "id": "field_input_s0_1_0_2_1_0_0",
+          "nodeRef": "input_s0_1_0_2_1_0_0",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "field_input_s0_1_0_2_1_1_1",
+          "nodeRef": "input_s0_1_0_2_1_1_1",
+          "type": "select",
+          "required": true
+        }
+      ],
+      "tabelaRefs": [
+        "professional_profiles"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "lawyer_review": {
+      "identity": {
+        "id": "lawyer_review",
+        "type": "page",
+        "name": "Revisão profissional"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "lawyer",
+          "onboarding",
+          "review"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "user_profiles",
+        "professional_profiles",
+        "professional_education",
+        "oab_registrations"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "lawyer_pagamento": {
+      "identity": {
+        "id": "lawyer_pagamento",
+        "type": "page",
+        "name": "Pagamento"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "lawyer",
+          "pagamento"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "subscriptions",
+        "subscription_events"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "lawyer_planos": {
+      "identity": {
+        "id": "lawyer_planos",
+        "type": "page",
+        "name": "Planos"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "lawyer",
+          "planos"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "plan_catalog"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "lawyer_preferencias_de_atendimento": {
+      "identity": {
+        "id": "lawyer_preferencias_de_atendimento",
+        "type": "page",
+        "name": "Preferências de atendimento"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "lawyer",
+          "preferencias_de_atendimento"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [
+        {
+          "id": "field_input_s0_2_0_0_0_0_0_0_4_1_0_0",
+          "nodeRef": "input_s0_2_0_0_0_0_0_0_4_1_0_0",
+          "type": "checkbox",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_2_0_0_0_0_0_0_4_1_1_0",
+          "nodeRef": "input_s0_2_0_0_0_0_0_0_4_1_1_0",
+          "type": "checkbox",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_2_0_0_0_0_0_0_5_1_0_1",
+          "nodeRef": "input_s0_2_0_0_0_0_0_0_5_1_0_1",
+          "type": "text",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_2_0_0_0_0_0_0_5_1_1_1",
+          "nodeRef": "input_s0_2_0_0_0_0_0_0_5_1_1_1",
+          "type": "select",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_2_0_0_0_0_0_0_5_2_1",
+          "nodeRef": "input_s0_2_0_0_0_0_0_0_5_2_1",
+          "type": "text",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_2_0_0_0_0_0_0_5_3_1_0",
+          "nodeRef": "input_s0_2_0_0_0_0_0_0_5_3_1_0",
+          "type": "number",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_2_0_0_0_0_0_0_6_3_0_0",
+          "nodeRef": "input_s0_2_0_0_0_0_0_0_6_3_0_0",
+          "type": "checkbox",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_2_0_0_0_0_0_0_6_3_1_0",
+          "nodeRef": "input_s0_2_0_0_0_0_0_0_6_3_1_0",
+          "type": "checkbox",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_2_0_0_0_0_0_0_6_3_2_0",
+          "nodeRef": "input_s0_2_0_0_0_0_0_0_6_3_2_0",
+          "type": "checkbox",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_2_0_0_0_0_0_0_6_3_3_0",
+          "nodeRef": "input_s0_2_0_0_0_0_0_0_6_3_3_0",
+          "type": "checkbox",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_2_0_0_0_0_0_0_6_3_4_0",
+          "nodeRef": "input_s0_2_0_0_0_0_0_0_6_3_4_0",
+          "type": "checkbox",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_2_0_0_0_0_0_0_6_3_5_0",
+          "nodeRef": "input_s0_2_0_0_0_0_0_0_6_3_5_0",
+          "type": "checkbox",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_2_0_0_0_0_0_0_6_3_6_0",
+          "nodeRef": "input_s0_2_0_0_0_0_0_0_6_3_6_0",
+          "type": "checkbox",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_2_0_0_0_0_0_0_6_3_7_0",
+          "nodeRef": "input_s0_2_0_0_0_0_0_0_6_3_7_0",
+          "type": "checkbox",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_2_0_0_0_0_0_0_6_3_8_0",
+          "nodeRef": "input_s0_2_0_0_0_0_0_0_6_3_8_0",
+          "type": "checkbox",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_2_0_0_0_0_0_0_6_3_9_0",
+          "nodeRef": "input_s0_2_0_0_0_0_0_0_6_3_9_0",
+          "type": "checkbox",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_2_0_0_0_0_0_0_6_3_10_0",
+          "nodeRef": "input_s0_2_0_0_0_0_0_0_6_3_10_0",
+          "type": "checkbox",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_2_0_0_0_0_0_0_6_3_11_0",
+          "nodeRef": "input_s0_2_0_0_0_0_0_0_6_3_11_0",
+          "type": "checkbox",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_2_0_0_0_0_0_0_6_3_12_0",
+          "nodeRef": "input_s0_2_0_0_0_0_0_0_6_3_12_0",
+          "type": "checkbox",
+          "required": false
+        }
+      ],
+      "tabelaRefs": [
+        "practice_areas",
+        "professional_areas",
+        "professional_availability"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "lawyer_recusar_solicitacao": {
+      "identity": {
+        "id": "lawyer_recusar_solicitacao",
+        "type": "page",
+        "name": "Recusar solicitação"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "lawyer",
+          "recusar_solicitacao"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [
+        {
+          "id": "field_input_s0_2_0_0_0_0_0_0_0_1_1",
+          "nodeRef": "input_s0_2_0_0_0_0_0_0_0_1_1",
+          "type": "select",
+          "required": true
+        }
+      ],
+      "tabelaRefs": [
+        "contact_requests"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "lawyer_solicitacoes_recebidas": {
+      "identity": {
+        "id": "lawyer_solicitacoes_recebidas",
+        "type": "page",
+        "name": "Solicitações recebidas"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "lawyer",
+          "solicitacoes_recebidas"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "contact_requests"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "lawyer_termos_e_privacidade": {
+      "identity": {
+        "id": "lawyer_termos_e_privacidade",
+        "type": "page",
+        "name": "Termos e privacidade"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "lawyer",
+          "termos_e_privacidade"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "legal_documents",
+        "user_consents"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "lawyer_validacao_da_oab": {
+      "identity": {
+        "id": "lawyer_validacao_da_oab",
+        "type": "page",
+        "name": "Validação da OAB"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "lawyer",
+          "validacao_da_oab"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [
+        {
+          "id": "field_input_s0_2_0_0_0_0_0_0_4_1_0_1",
+          "nodeRef": "input_s0_2_0_0_0_0_0_0_4_1_0_1",
+          "type": "text",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_2_0_0_0_0_0_0_4_1_1_1",
+          "nodeRef": "input_s0_2_0_0_0_0_0_0_4_1_1_1",
+          "type": "select",
+          "required": false
+        },
+        {
+          "id": "field_input_s0_2_0_0_0_0_0_0_4_1_2_1",
+          "nodeRef": "input_s0_2_0_0_0_0_0_0_4_1_2_1",
+          "type": "select",
+          "required": false
+        }
+      ],
+      "tabelaRefs": [
+        "oab_registrations"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "plans": {
+      "identity": {
+        "id": "plans",
+        "type": "page",
+        "name": "Planos e benefícios"
+      },
+      "classification": {
+        "profileRef": "common",
+        "namespace": [
+          "common",
+          "plans"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [
+        {
+          "id": "school",
+          "nodeRef": "school",
+          "type": "checkbox",
+          "required": false
+        },
+        {
+          "id": "accept",
+          "nodeRef": "accept",
+          "type": "checkbox",
+          "required": false
+        }
+      ],
+      "tabelaRefs": [
+        "plan_catalog",
+        "plan_features",
+        "subscriptions",
+        "subscription_events",
+        "student_academic_records"
+      ],
+      "status": "analysis",
+      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "registration_legal_document": {
+      "identity": {
+        "id": "registration_legal_document",
+        "type": "page",
+        "name": "Leitura de documentos legais"
+      },
+      "classification": {
+        "profileRef": "common",
+        "namespace": [
+          "auth",
+          "registration",
+          "legal_document"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "legal_documents"
+      ],
+      "status": "analysis",
+      "observacao": "Texto das minutas no contrato; fonte futura legal_documents, publicação e versionamento pendentes. Associação conceitual; sem alteração do schema físico."
+    },
+    "contact_confirm": {
+      "identity": {
+        "id": "contact_confirm",
+        "type": "page",
+        "name": "Confirme sua solicitação"
+      },
+      "classification": {
+        "profileRef": "client",
+        "namespace": [
+          "localizacao",
+          "contact_confirm"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "client_preferences",
+        "professional_availability",
+        "weekly_availability"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "map_empty": {
+      "identity": {
+        "id": "map_empty",
+        "type": "page",
+        "name": "Nenhum profissional encontrado"
+      },
+      "classification": {
+        "profileRef": "client",
+        "namespace": [
+          "localizacao",
+          "map_empty"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "client_preferences",
+        "professional_availability",
+        "weekly_availability"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "cancel_confirm": {
+      "identity": {
+        "id": "cancel_confirm",
+        "type": "page",
+        "name": "Confirmar cancelamento"
+      },
+      "classification": {
+        "profileRef": "client",
+        "namespace": [
+          "atendimentos",
+          "cancel_confirm"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "contact_requests",
+        "request_reviews"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "call_confirm": {
+      "identity": {
+        "id": "call_confirm",
+        "type": "page",
+        "name": "Confirmar contato"
+      },
+      "classification": {
+        "profileRef": "client",
+        "namespace": [
+          "atendimentos",
+          "call_confirm"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "contact_requests",
+        "request_reviews"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "external_return": {
+      "identity": {
+        "id": "external_return",
+        "type": "page",
+        "name": "Retorno ao AdvogadoJá"
+      },
+      "classification": {
+        "profileRef": "client",
+        "namespace": [
+          "atendimentos",
+          "external_return"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "contact_requests",
+        "request_reviews"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "profile_edit": {
+      "identity": {
+        "id": "profile_edit",
+        "type": "page",
+        "name": "Dados pessoais"
+      },
+      "classification": {
+        "profileRef": "client",
+        "namespace": [
+          "perfil",
+          "profile_edit"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "oab_registrations",
+        "professional_profiles",
+        "users"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "profile_saved": {
+      "identity": {
+        "id": "profile_saved",
+        "type": "page",
+        "name": "Alterações salvas"
+      },
+      "classification": {
+        "profileRef": "client",
+        "namespace": [
+          "perfil",
+          "profile_saved"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "oab_registrations",
+        "professional_profiles",
+        "users"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "delete_confirm": {
+      "identity": {
+        "id": "delete_confirm",
+        "type": "page",
+        "name": "Confirmar exclusão"
+      },
+      "classification": {
+        "profileRef": "client",
+        "namespace": [
+          "perfil",
+          "delete_confirm"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "oab_registrations",
+        "professional_profiles",
+        "users"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "delete_done": {
+      "identity": {
+        "id": "delete_done",
+        "type": "page",
+        "name": "Solicitação registrada"
+      },
+      "classification": {
+        "profileRef": "client",
+        "namespace": [
+          "perfil",
+          "delete_done"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "oab_registrations",
+        "professional_profiles",
+        "users"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "course_external": {
+      "identity": {
+        "id": "course_external",
+        "type": "page",
+        "name": "Acessar na The Members"
+      },
+      "classification": {
+        "profileRef": "client",
+        "namespace": [
+          "estudante",
+          "course_external"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "course_access",
+        "courses",
+        "student_academic_records",
+        "subscriptions"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "exit_confirm": {
+      "identity": {
+        "id": "exit_confirm",
+        "type": "page",
+        "name": "Encerrar sessão"
+      },
+      "classification": {
+        "profileRef": "client",
+        "namespace": [
+          "auth",
+          "exit_confirm"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "user_profiles",
+        "users"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "settings_saved": {
+      "identity": {
+        "id": "settings_saved",
+        "type": "page",
+        "name": "Preferências salvas"
+      },
+      "classification": {
+        "profileRef": "client",
+        "namespace": [
+          "config",
+          "settings_saved"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "notifications",
+        "support_tickets",
+        "user_consents"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "ticket_detail": {
+      "identity": {
+        "id": "ticket_detail",
+        "type": "page",
+        "name": "Protocolo SUP-1042"
+      },
+      "classification": {
+        "profileRef": "client",
+        "namespace": [
+          "config",
+          "ticket_detail"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "notifications",
+        "support_tickets",
+        "user_consents"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "ticket_sent": {
+      "identity": {
+        "id": "ticket_sent",
+        "type": "page",
+        "name": "Chamado enviado"
+      },
+      "classification": {
+        "profileRef": "client",
+        "namespace": [
+          "config",
+          "ticket_sent"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "notifications",
+        "support_tickets",
+        "user_consents"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "home_empty": {
+      "identity": {
+        "id": "home_empty",
+        "type": "page",
+        "name": "Nenhuma nova solicitação"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "atendimentos",
+          "home_empty"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "contact_requests",
+        "request_reviews"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "accepted": {
+      "identity": {
+        "id": "accepted",
+        "type": "page",
+        "name": "Contato aceito"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "atendimentos",
+          "accepted"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "contact_requests",
+        "request_reviews"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "contact_external": {
+      "identity": {
+        "id": "contact_external",
+        "type": "page",
+        "name": "Continuar atendimento fora do aplicativo"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "atendimentos",
+          "contact_external"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "contact_requests",
+        "request_reviews"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "refused": {
+      "identity": {
+        "id": "refused",
+        "type": "page",
+        "name": "Recusa registrada"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "atendimentos",
+          "refused"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "contact_requests",
+        "request_reviews"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "requests_accepted": {
+      "identity": {
+        "id": "requests_accepted",
+        "type": "page",
+        "name": "Aceitas"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "atendimentos",
+          "requests_accepted"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "contact_requests",
+        "request_reviews"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "close_lawyer": {
+      "identity": {
+        "id": "close_lawyer",
+        "type": "page",
+        "name": "Confirmar encerramento"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "atendimentos",
+          "close_lawyer"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "contact_requests",
+        "request_reviews"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "closed_lawyer": {
+      "identity": {
+        "id": "closed_lawyer",
+        "type": "page",
+        "name": "Encerrado"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "atendimentos",
+          "closed_lawyer"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "contact_requests",
+        "request_reviews"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "requests_refused": {
+      "identity": {
+        "id": "requests_refused",
+        "type": "page",
+        "name": "Recusadas"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "atendimentos",
+          "requests_refused"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "contact_requests",
+        "request_reviews"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "no_attend": {
+      "identity": {
+        "id": "no_attend",
+        "type": "page",
+        "name": "Nenhum atendimento"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "atendimentos",
+          "no_attend"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "contact_requests",
+        "request_reviews"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "oab_review": {
+      "identity": {
+        "id": "oab_review",
+        "type": "page",
+        "name": "Em análise"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "perfil",
+          "oab_review"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "oab_registrations",
+        "professional_profiles",
+        "users"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "oab_fix": {
+      "identity": {
+        "id": "oab_fix",
+        "type": "page",
+        "name": "Correção necessária"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "perfil",
+          "oab_fix"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "oab_registrations",
+        "professional_profiles",
+        "users"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "oab_ok": {
+      "identity": {
+        "id": "oab_ok",
+        "type": "page",
+        "name": "OAB validada"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "perfil",
+          "oab_ok"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "oab_registrations",
+        "professional_profiles",
+        "users"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "academic_edit": {
+      "identity": {
+        "id": "academic_edit",
+        "type": "page",
+        "name": "Acadêmico"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "perfil",
+          "academic_edit"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "oab_registrations",
+        "professional_profiles",
+        "users"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "profile_ok": {
+      "identity": {
+        "id": "profile_ok",
+        "type": "page",
+        "name": "Alterações salvas"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "perfil",
+          "profile_ok"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "oab_registrations",
+        "professional_profiles",
+        "users"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "professional_edit": {
+      "identity": {
+        "id": "professional_edit",
+        "type": "page",
+        "name": "Profissional"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "perfil",
+          "professional_edit"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "oab_registrations",
+        "professional_profiles",
+        "users"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "availability_ok": {
+      "identity": {
+        "id": "availability_ok",
+        "type": "page",
+        "name": "Preferências salvas"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "localizacao",
+          "availability_ok"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "client_preferences",
+        "professional_availability",
+        "weekly_availability"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "radius": {
+      "identity": {
+        "id": "radius",
+        "type": "page",
+        "name": "Atendimento presencial"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "localizacao",
+          "radius"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "client_preferences",
+        "professional_availability",
+        "weekly_availability"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "consents_saved": {
+      "identity": {
+        "id": "consents_saved",
+        "type": "page",
+        "name": "Preferências salvas"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "config",
+          "consents_saved"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "notifications",
+        "support_tickets",
+        "user_consents"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "law_support": {
+      "identity": {
+        "id": "law_support",
+        "type": "page",
+        "name": "Central de suporte"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "config",
+          "law_support"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "notifications",
+        "support_tickets",
+        "user_consents"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "office_created": {
+      "identity": {
+        "id": "office_created",
+        "type": "page",
+        "name": "Escritório criado"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "escritorio",
+          "office_created"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "office_invites",
+        "office_members",
+        "office_request_assignments",
+        "offices"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "office_rejected": {
+      "identity": {
+        "id": "office_rejected",
+        "type": "page",
+        "name": "Convite recusado"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "escritorio",
+          "office_rejected"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "office_invites",
+        "office_members",
+        "office_request_assignments",
+        "offices"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "office_invited": {
+      "identity": {
+        "id": "office_invited",
+        "type": "page",
+        "name": "Convite enviado"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "escritorio",
+          "office_invited"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "office_invites",
+        "office_members",
+        "office_request_assignments",
+        "offices"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "office_member": {
+      "identity": {
+        "id": "office_member",
+        "type": "page",
+        "name": "Dados do integrante"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "escritorio",
+          "office_member"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "office_invites",
+        "office_members",
+        "office_request_assignments",
+        "offices"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "distribution_saved": {
+      "identity": {
+        "id": "distribution_saved",
+        "type": "page",
+        "name": "Regra salva"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "escritorio",
+          "distribution_saved"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "office_invites",
+        "office_members",
+        "office_request_assignments",
+        "offices"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "office_edit": {
+      "identity": {
+        "id": "office_edit",
+        "type": "page",
+        "name": "Editar dados"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "escritorio",
+          "office_edit"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "office_invites",
+        "office_members",
+        "office_request_assignments",
+        "offices"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "office_saved": {
+      "identity": {
+        "id": "office_saved",
+        "type": "page",
+        "name": "Dados salvos"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "escritorio",
+          "office_saved"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "office_invites",
+        "office_members",
+        "office_request_assignments",
+        "offices"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "ia_home": {
+      "identity": {
+        "id": "ia_home",
+        "type": "page",
+        "name": "O que você quer descobrir?"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "ia",
+          "ia_home"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "plan_features",
+        "subscriptions"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "ia_results": {
+      "identity": {
+        "id": "ia_results",
+        "type": "page",
+        "name": "Resultados da pesquisa"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "ia",
+          "ia_results"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "plan_features",
+        "subscriptions"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "ia_read_1": {
+      "identity": {
+        "id": "ia_read_1",
+        "type": "page",
+        "name": "EREsp 1.493.162/DF"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "ia",
+          "ia_read_1"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "plan_features",
+        "subscriptions"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "ia_empty": {
+      "identity": {
+        "id": "ia_empty",
+        "type": "page",
+        "name": "Nenhum resultado na base"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "ia",
+          "ia_empty"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "plan_features",
+        "subscriptions"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "ia_history": {
+      "identity": {
+        "id": "ia_history",
+        "type": "page",
+        "name": "Histórico de pesquisas"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "ia",
+          "ia_history"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "plan_features",
+        "subscriptions"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "ia_saved": {
+      "identity": {
+        "id": "ia_saved",
+        "type": "page",
+        "name": "Julgados salvos"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "ia",
+          "ia_saved"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "plan_features",
+        "subscriptions"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "ia_credits": {
+      "identity": {
+        "id": "ia_credits",
+        "type": "page",
+        "name": "Meus créditos"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "ia",
+          "ia_credits"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "plan_features",
+        "subscriptions"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "ia_limit": {
+      "identity": {
+        "id": "ia_limit",
+        "type": "page",
+        "name": "Limite atingido"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "ia",
+          "ia_limit"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "plan_features",
+        "subscriptions"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "ongoing": {
+      "identity": {
+        "id": "ongoing",
+        "type": "page",
+        "name": "Em andamento"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "atendimentos",
+          "ongoing"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "contact_requests",
+        "request_reviews"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "office_team_full": {
+      "identity": {
+        "id": "office_team_full",
+        "type": "page",
+        "name": "Integrantes"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "escritorio",
+          "office_team_full"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "office_invites",
+        "office_members",
+        "office_request_assignments",
+        "offices"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "ia_read_2": {
+      "identity": {
+        "id": "ia_read_2",
+        "type": "page",
+        "name": "REsp 1.937.821/SP · Tema 1113"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "ia",
+          "ia_read_2"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "plan_features",
+        "subscriptions"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "client_location_confirm": {
+      "identity": {
+        "id": "client_location_confirm",
+        "type": "page",
+        "name": "Confirme sua localização"
+      },
+      "classification": {
+        "profileRef": "client",
+        "namespace": [
+          "onboarding",
+          "client_location_confirm"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "user_profiles",
+        "users"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "client_location_manual": {
+      "identity": {
+        "id": "client_location_manual",
+        "type": "page",
+        "name": "Informe sua localização"
+      },
+      "classification": {
+        "profileRef": "client",
+        "namespace": [
+          "onboarding",
+          "client_location_manual"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "user_profiles",
+        "users"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "client_location_unavailable": {
+      "identity": {
+        "id": "client_location_unavailable",
+        "type": "page",
+        "name": "Localização indisponível"
+      },
+      "classification": {
+        "profileRef": "client",
+        "namespace": [
+          "onboarding",
+          "client_location_unavailable"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "user_profiles",
+        "users"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "lawyer_onboarding_complete": {
+      "identity": {
+        "id": "lawyer_onboarding_complete",
+        "type": "page",
+        "name": "Cadastro profissional concluído"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "onboarding",
+          "lawyer_onboarding_complete"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "user_profiles",
+        "users"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "office_create_onboarding": {
+      "identity": {
+        "id": "office_create_onboarding",
+        "type": "page",
+        "name": "Dados do escritório (opcional)"
+      },
+      "classification": {
+        "profileRef": "lawyer",
+        "namespace": [
+          "onboarding",
+          "office_create_onboarding"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "user_profiles",
+        "users"
+      ],
+      "status": "analysis",
+      "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    }
+  }
+}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <title>AdvogadoJá Plus | IA Jurídica</title>
+    <link href="estilo.css" rel="stylesheet" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <button aria-label="Menu" class="mobile" id="menu">☰</button>
+        AdvogadoJá<span class="plus">Plus</span
+        ><small>AJ-005 · PESQUISA DE IA JURÍDICA</small>
+      </div>
+      <div class="actions">
+        <button id="import">Importar JSON</button
+        ><button id="export">Exportar JSON</button
+        ><button id="settings">Configurações</button
+        ><button class="gold" id="pdf">Exportar PDF</button>
+      </div>
+    </header>
+    <div class="layout">
+      <aside id="sidebar">
+        <h4>DOCUMENTO DE PESQUISA</h4>
+        <nav id="nav"></nav>
+        <div style="padding: 12px 8px">
+          <button id="add">+ Nova seção</button>
+          <p class="status" id="saveStatus"></p>
+          <button id="reset">Restaurar original</button>
+        </div>
+      </aside>
+      <main>
+        <div class="hero" id="hero"></div>
+        <div class="macro-tabs noprint" id="macroTabs">
+          <button class="active" id="tabStudy">Estudo e metodologia</button
+          ><button id="tabLab">Orçamento e simuladores</button>
+        </div>
+        <div id="content"></div>
+        <div id="lab"></div>
+        <footer>
+          AdvogadoJá Plus · Estudo de viabilidade · Documento de trabalho
+        </footer>
+      </main>
+    </div>
+    <input accept=".json,application/json" hidden="" id="file" type="file" />
+    <dialog id="editor"></dialog>
+    <script defer="" src="motor.js"></script>
+  </body>
+</html>

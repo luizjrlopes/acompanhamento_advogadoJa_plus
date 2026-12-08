@@ -1,0 +1,1634 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AdvogadoJá Plus · Definição dos Headers v1.1</title><style>
+:root{--navy:#10233f;--gold:#d9b65b;--bg:#eef2f6;--line:#dbe3ee;--ink:#17263b;--muted:#64748b}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}body{margin:0;font:15px/1.65 Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg)}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #6496cf;outline-offset:3px}a{color:#245587} .top{background:var(--navy);color:white;padding:17px max(20px,calc((100vw - 1450px)/2));display:flex;align-items:center;gap:10px}.top img{width:28px;height:28px}.top strong{font-size:19px}.top sup{font-size:10px;color:var(--gold);margin-left:2px}.top small{margin-left:auto;color:#dbe3ee}.layout{max-width:1450px;display:grid;grid-template-columns:265px minmax(0,1fr);gap:26px;margin:auto;padding:26px 24px 60px}.side{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;background:white;border:1px solid var(--line);border-radius:12px;padding:16px}.side strong{display:block;margin-bottom:9px;color:var(--navy)}.side a{display:block;text-decoration:none;color:#42546b;font-size:12px;padding:7px 9px;border-radius:6px;line-height:1.35}.side a:hover,.side a.active{background:#eaf0f8;color:var(--navy);font-weight:700}main{min-width:0}.hero,.document-section,.visual{background:white;border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,30px);margin-bottom:22px}.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#88651d;font-weight:800}h1{font-size:clamp(25px,3.4vw,36px);line-height:1.18;letter-spacing:-.7px;margin:10px 0 16px;color:var(--navy)}h2{font-size:23px;color:var(--navy);margin:0 0 16px;line-height:1.3}h3{font-size:18px;color:var(--navy);margin:26px 0 10px}p{margin:10px 0 14px}.muted{color:var(--muted);font-size:13px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0}.stat{border:1px solid var(--line);border-radius:9px;padding:13px;background:#f8fafc}.stat strong{font-size:25px;display:block;color:var(--navy);line-height:1.2}.stat span{font-size:11px;color:var(--muted)}.table-scroll{overflow:auto;border:1px solid var(--line);border-radius:9px;margin:14px 0 20px}table{border-collapse:collapse;width:100%;font-size:13px;line-height:1.5}th,td{text-align:left;padding:11px 12px;vertical-align:top;border-bottom:1px solid #e7edf3}th{background:#f0f4f9;color:#344761;font-size:11px;letter-spacing:.02em}tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:#fafbfd}code{font-size:.89em;font-family:Consolas,monospace;background:#edf2f7;padding:2px 4px;border-radius:4px;overflow-wrap:anywhere}pre{background:#10233f;color:#e4edf8;padding:18px;overflow:auto;border-radius:10px;line-height:1.6;font-size:12px}pre code{background:none;padding:0;overflow-wrap:normal}blockquote{margin:18px 0 0;border-left:3px solid var(--gold);padding:5px 16px;background:#faf8f2;color:#4a515d;font-size:13px}ul{padding-left:22px}li{margin:6px 0}.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}.sample{min-width:0;border:1px solid var(--line);border-radius:10px;padding:14px;background:#f8fafc}.sample h3{margin:0 0 3px;font-size:15px}.sample p{font-size:12px;color:var(--muted);margin:5px 0 12px}.frame{width:100%;max-width:100%;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg)}.canon-header{min-height:64px;width:100%;padding:10px 18px;display:flex;align-items:center;gap:10px;background:#10233f;color:white;flex-shrink:0}.canon-brand{display:flex;align-items:center;gap:9px;min-width:0}.canon-brand img{width:28px;height:28px;flex:none;object-fit:contain}.brand-labels{min-width:0;display:flex;flex-direction:column;justify-content:center}.brand-name{display:flex;flex-wrap:wrap;align-items:center;gap:2px;font-size:16px;line-height:1.3;font-weight:800}.brand-name small{font-size:10px;color:#d9b65b;font-weight:800}.profile{color:#dbe3ee;font-size:10px;font-weight:600}.canon-space{flex:1;min-width:0}.canon-button{width:40px;height:40px;border:0;flex:none;background:#ffffff14;border-radius:10px;display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;position:relative;color:white}.canon-button i{display:block;width:18px;height:2px;border-radius:2px;background:white}.canon-button img{width:22px;height:22px;object-fit:contain}.count{position:absolute;right:1px;top:1px;border-radius:10px;min-width:15px;line-height:15px;text-align:center;color:#10233f;background:#d9b65b;font-size:10px;font-weight:800}.canon-title{min-height:40px;background:white;border-bottom:1px solid #dbe3ee;padding:9px 18px;display:flex;align-items:center;color:#10233f;font-size:13px;font-weight:700;line-height:19px;overflow-wrap:anywhere}.main-slot{padding:14px;color:#64748b;text-align:center;font-size:11px;min-height:55px;display:grid;place-items:center}.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:18px}.filters label{font-size:12px;font-weight:650;display:flex;flex-direction:column;gap:5px}.filters input,.filters select{max-width:100%;padding:9px 10px;border-radius:7px;border:1px solid #cbd5e1;background:white;color:var(--ink);min-width:90px}.filters label:first-child{flex:1 1 220px}.small{border:1px solid #cbd5e1;background:white;color:#10233f;padding:8px 11px;border-radius:7px;font-size:12px;font-weight:700;white-space:nowrap}.small:hover{background:#edf2f7}.primary{background:var(--navy);color:white;border-color:var(--navy)}.primary:hover{background:#294260}.demo-stage{background:#edf2f7;border-radius:10px;padding:16px;overflow:auto;display:flex;justify-content:center;margin-top:15px}.demo-stage .frame{width:390px;max-width:none;flex-shrink:0}.demo-stage{justify-content:safe center}.demo-controls{display:flex;gap:10px;flex-wrap:wrap}.demo-controls label{flex:1 1 145px}.actions{display:flex;gap:8px;flex-wrap:wrap}#inventory{min-width:820px}#inventory td:nth-child(3){max-width:280px;overflow-wrap:anywhere}#inventory td:first-child{min-width:140px}#inventory tr[hidden]{display:none}dialog{border:1px solid var(--line);border-radius:15px;padding:22px;max-width:min(94vw,570px);width:100%;color:var(--ink)}dialog::backdrop{background:#10233f99}dialog h2{font-size:19px}dialog .frame{margin:16px 0}.modal-head{display:flex;justify-content:space-between;gap:8px;align-items:start}.modal-head h2{margin:0}.mobile-nav{display:none}footer{color:var(--muted);font-size:12px;padding:8px 0}.meta-table table{font-size:12px}@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr);padding:16px 12px 32px;gap:12px}.side{position:static;max-height:none}.side nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.top small{display:none}}@media(max-width:680px){.gallery{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.side nav{grid-template-columns:1fr}.side{padding:12px}.hero,.document-section,.visual{padding:16px}th,td{padding:9px}.sample{padding:9px}.demo-stage{padding:8px}.canon-header{gap:10px}.top{padding:14px 16px}}@media print{.side,.actions,.filters,.preview-row,.demo-controls,dialog{display:none!important}.layout{display:block;padding:0}.hero,.document-section,.visual{border:0;padding:12px;break-inside:auto}.sample{break-inside:avoid}.top,.canon-header,.count{print-color-adjust:exact;-webkit-print-color-adjust:exact}.table-scroll{overflow:visible}#inventory{min-width:0}#inventory td:nth-child(3){max-width:180px}pre{white-space:pre-wrap}body{background:white}}
+</style></head><body><header class="top"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUiPg0KICA8dGl0bGUgaWQ9InRpdGxlIj5Tw61tYm9sbyBBZHZvZ2Fkb0rDoTwvdGl0bGU+DQogIDxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+DQogICAgPHBhdGggZD0iTTUwIDdDMzQuOCA3IDIzIDE4LjcgMjMgMzQuMmMwIDE3IDI3IDQ2LjggMjcgNDYuOHMyNy0yOS44IDI3LTQ2LjhDNzcgMTguNyA2NS4yIDcgNTAgN1oiLz4NCiAgICA8Y2lyY2xlIGN4PSI1MCIgY3k9IjM0IiByPSI5LjMiLz4NCiAgICA8cGF0aCBkPSJNMjggNjAuNUMxNS4xIDY0LjEgOCA3MC4yIDggNzcuMiA4IDg4LjYgMjYuOCA5NyA1MCA5N3M0Mi04LjQgNDItMTkuOGMwLTctNy4xLTEzLjEtMjAtMTYuNyIvPg0KICAgIDxwYXRoIGQ9Ik0zNS41IDY4LjJDMjcgNzAuNCAyMiA3NCAyMiA3OGMwIDYgMTIuNSAxMC41IDI4IDEwLjVTNzggODQgNzggNzhjMC00LTUtNy42LTEzLjUtOS44Ii8+DQogIDwvZz4NCjwvc3ZnPg0K" alt=""><strong>AdvogadoJá<sup>Plus</sup></strong><small>Documentação de produto · Projeto 13</small></header><div class="layout"><aside class="side"><strong>AJ-HEADER-001 · v1.1</strong><nav aria-label="Sumário"><a href="#visuais">Prévias dos headers</a><a href="#simulador">Simulador de composição</a><a href="#sec-1">1. Objetivo e escopo</a><a href="#sec-2">2. Estrutura hierárquica e regiões</a><a href="#sec-3">3. Especificação visual</a><a href="#sec-4">4. Tipos de header e matriz de visibilidade</a><a href="#sec-5">5. Inicialização e AUTH</a><a href="#sec-6">6. Onboarding e exceção Escritório</a><a href="#sec-7">7. Homes e Pós-Home</a><a href="#sec-8">8. Notificações e variações de estado</a><a href="#sec-9">9. Identificadores, propriedades e contratos</a><a href="#sec-10">10. Dados de contexto, composição e transições</a><a href="#sec-11">11. Interações, acessibilidade e responsividade</a><a href="#sec-12">12. Arquitetura e limites do contrato</a><a href="#sec-13">13. Critérios de aceite visual e funcional</a><a href="#sec-14">14. Inventário completo e rastreabilidade</a></nav></aside><main><section class="hero"><div class="eyebrow">Definição funcional e visual · versão 1.0</div><h1>AdvogadoJá Plus — Definição dos headers e barras de título</h1><p class="muted">Edição visual autocontida do documento Markdown. Referência: telas, jornadas e componentes canônicos do Projeto 13, com revisão da definição de Login.</p><div class="stats"><div class="stat"><strong>80</strong><span>Páginas catalogadas</span></div><div class="stat"><strong>287</strong><span>Estados visuais</span></div><div class="stat"><strong>14</strong><span>Seções documentais</span></div><div class="stat"><strong>40</strong><span>Critérios de aceite</span></div></div><div class="actions"><button class="small primary" id="download">Exportar Markdown original</button><button class="small" id="print">Imprimir documento</button></div><div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Identificação</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Documento</td>
+<td>AJ-HEADER-001</td>
+</tr>
+<tr>
+<td>Versão</td>
+<td>1.1</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>06/12/2026</td>
+</tr>
+<tr>
+<td>Status funcional e visual</td>
+<td>Definido</td>
+</tr>
+<tr>
+<td>Abrangência</td>
+<td>Inicialização, AUTH, Onboarding, Home e Pós-Home</td>
+</tr>
+<tr>
+<td>Componentes</td>
+<td><code>header</code>, <code>brand</code>, <code>title_header</code></td>
+</tr>
+<tr>
+<td>Layout</td>
+<td><code>base</code></td>
+</tr>
+<tr>
+<td>Fonte</td>
+<td>Projeto 13 — telas, jornadas e componentes canônicos; definição de Login confirmada pelo responsável do produto</td>
+</tr>
+<tr>
+<td>Destino</td>
+<td><code>docs/AdvogadoJa_Headers_Definicao_v1.1.md</code></td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p>Especificação consolidada a partir do material de telas e jornadas do Projeto 13, com a definição de Login confirmada pelo responsável do produto na revisão 1.1. O Front atual não integra o escopo nem serve como fonte de comparação. Os códigos H0–H3 são identificadores documentais para facilitar a leitura; os IDs canônicos permanecem inalterados. O status definido refere-se à composição visual e às regras registradas no contrato, não à homologação de rotas, serviços ou permissões não descritos nele.</p>
+</blockquote></section><section class="visual" id="visuais"><div class="eyebrow">Referência visual</div><h2>Tipos de cabeçalho</h2><p class="muted">Prévias com as medidas e os assets originais do contrato. Os controles são apenas representações visuais, não navegação real. O Main é representado por uma região neutra.</p><div class="gallery" id="gallery"></div></section><section class="visual" id="simulador"><div class="eyebrow">Inspeção visual</div><h2>Simulador de composição</h2><p class="muted">Ajuste o tipo, o perfil, o título e o badge de exemplo. Esta ferramenta ilustra as propriedades do contrato; não acrescenta novos estados canônicos. A largura pode exceder a tela: deslize horizontalmente para inspecionar.</p><div class="filters demo-controls"><label>Tipo<select id="demoType"><option>H0</option><option>H1</option><option>H2</option><option selected>H3</option></select></label><label>Perfil<select id="demoProfile"><option>Cliente</option><option selected>Advogado</option></select></label><label>Título<input id="demoTitle" value="Início" placeholder="Vazio = sem título"></label><label>Badge<select id="demoBadge"><option value="">Sem badge</option><option selected>2</option><option>3</option></select></label><label>Largura do viewport<select id="demoWidth"><option>320</option><option>360</option><option selected>390</option><option>540</option><option>720</option><option>1024</option></select></label></div><div class="demo-stage" id="demo"></div></section><section class="document-section" id="sec-1"><h2>1. Objetivo e escopo</h2><p>O aplicativo reutiliza uma única definição de cabeçalho (<code>header</code>) e uma única definição de marca (<code>brand</code>). A barra de título (<code>title_header</code>) é um componente separado. Cada tela fornece as propriedades adequadas à etapa de sua jornada, sem duplicar a árvore visual dos componentes. A identificação do perfil não é o título da página. A Home não é substituída ao entrar em uma área adicional.</p><p>A especificação abrange as telas de abertura, autenticação, cadastro, onboarding Cliente e Advogado, Homes e telas Pós-Home, incluindo Estudante, Escritório e telas comuns. A classificação de jornadas é a organização de apresentação de <code>jornadas.js</code>, não uma definição de novas rotas. Não se documentam aqui os conteúdos particulares do Main, a lógica de autenticação ou os itens do menu em detalhe.</p></section><section class="document-section" id="sec-2"><h2>2. Estrutura hierárquica e regiões</h2><pre><code class="language-text">Layout Base (base)
+├── header_region [slot header]
+│   └── header
+│       ├── menu_button [condicional]
+│       ├── header_brand → brand
+│       │   ├── brand_logo
+│       │   └── brand_labels
+│       │       ├── brand_name: AdvogadoJá + Plus
+│       │       └── subtitle [condicional]
+│       ├── header_space
+│       └── notifications_button [condicional]
+│           ├── bell
+│           └── badge [condicional]
+├── title_region [slot title]
+│   └── title_header → título da página
+├── main_region [slot main]
+├── footer_region [slot footer]
+└── overlay_region [slot overlay]
+    └── menu_drawer [quando a página o utiliza e abre]
+</code></pre><div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Região</th>
+<th>Definição canônica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base</td>
+<td>Largura e altura 100%; mínimos zero; posição relativa; fundo <code>#eef2f6</code></td>
+</tr>
+<tr>
+<td>Header, título e footer</td>
+<td>Largura 100%; mínimo horizontal zero; <code>flexShrink: 0</code>; regiões vazias ocultas</td>
+</tr>
+<tr>
+<td>Main</td>
+<td>Área flexível, <code>flexGrow: 1</code>, <code>flexBasis: 0%</code>, mínimos zero, rolagem vertical, horizontal oculta; padding 20/18/24/18 px (topo/direita/base/esquerda)</td>
+</tr>
+<tr>
+<td>Main full bleed</td>
+<td>Padding zero quando <code>layout.fullBleed</code> for verdadeiro</td>
+</tr>
+<tr>
+<td>Overlay</td>
+<td>Posição absoluta, quatro lados zero, <code>zIndex: 100</code>; não desloca o Main</td>
+</tr>
+</tbody>
+</table></div><p>O cabeçalho e a barra de título não rolam junto com o Main no Layout Base. Não são dois headers concorrentes: a marca/contexto pertence à primeira faixa e o nome da tela à segunda. Uma região ausente não reserva altura.</p></section><section class="document-section" id="sec-3"><h2>3. Especificação visual</h2><p>Todos os valores abaixo são extraídos de <code>structure.styles.rules</code> dos componentes canônicos. As dimensões são regras do contrato, não medidas deduzidas de uma captura.</p><h3>3.1. Cabeçalho compartilhado (<code>header</code>)</h3><div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Propriedade</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Barra</td>
+<td>Largura / altura mínima</td>
+<td>100% / 64 px</td>
+</tr>
+<tr>
+<td>Barra</td>
+<td>Fundo / texto</td>
+<td><code>#10233f</code> / <code>#ffffff</code></td>
+</tr>
+<tr>
+<td>Barra</td>
+<td>Padding vertical / horizontal</td>
+<td>10 px / 18 px</td>
+</tr>
+<tr>
+<td>Barra</td>
+<td>Alinhamento / gap</td>
+<td>Centro / 10 px</td>
+</tr>
+<tr>
+<td>Barra</td>
+<td>Encolhimento</td>
+<td><code>flexShrink: 0</code></td>
+</tr>
+<tr>
+<td>Espaço flexível</td>
+<td>Crescimento / mínimo</td>
+<td>1 / 0</td>
+</tr>
+<tr>
+<td>Botões menu e sino</td>
+<td>Dimensões</td>
+<td>40 × 40 px</td>
+</tr>
+<tr>
+<td>Botões</td>
+<td>Fundo / texto</td>
+<td><code>#ffffff14</code> / <code>#ffffff</code></td>
+</tr>
+<tr>
+<td>Botões</td>
+<td>Raio / gap interno</td>
+<td>10 px / 4 px</td>
+</tr>
+<tr>
+<td>Botões</td>
+<td>Composição</td>
+<td>Coluna, centralizada; posição relativa; não encolhe</td>
+</tr>
+<tr>
+<td>Hambúrguer</td>
+<td>Três linhas</td>
+<td>18 × 2 px cada; brancas; raio 2 px</td>
+</tr>
+<tr>
+<td>Sino</td>
+<td>Dimensões / ajuste</td>
+<td>22 × 22 px / contain</td>
+</tr>
+<tr>
+<td>Badge</td>
+<td>Posição</td>
+<td>Absoluta, topo 1 px e direita 1 px</td>
+</tr>
+<tr>
+<td>Badge</td>
+<td>Fundo / texto</td>
+<td><code>#d9b65b</code> / <code>#10233f</code></td>
+</tr>
+<tr>
+<td>Badge</td>
+<td>Tipografia</td>
+<td>10 px, peso 800, centrada</td>
+</tr>
+<tr>
+<td>Badge</td>
+<td>Largura mínima / raio</td>
+<td>15 px / 10 px</td>
+</tr>
+</tbody>
+</table></div><h3>3.2. Marca (<code>brand</code>)</h3><div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Definição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Grupo</td>
+<td>Linha, gap 9 px, alinhamento central, mínimo horizontal zero</td>
+</tr>
+<tr>
+<td>Símbolo</td>
+<td>SVG original incorporado no contrato; 28 × 28 px; contain; não encolhe; alt AdvogadoJá Plus</td>
+</tr>
+<tr>
+<td>Nome</td>
+<td>AdvogadoJá, branco, 16 px, peso 800</td>
+</tr>
+<tr>
+<td>Sufixo</td>
+<td>Plus, dourado <code>#d9b65b</code>, 10 px, peso 800</td>
+</tr>
+<tr>
+<td>Linha do nome</td>
+<td>Gap 2 px, alinhamento central, permite quebra (<code>flexWrap: wrap</code>)</td>
+</tr>
+<tr>
+<td>Coluna de textos</td>
+<td>Mínimo zero, justificação central</td>
+</tr>
+<tr>
+<td>Subtítulo</td>
+<td>10 px, peso 600, <code>#dbe3ee</code>; só aparece se recebido</td>
+</tr>
+</tbody>
+</table></div><p>O símbolo é o asset da definição <code>brand</code>, não um ícone genérico de balança. Não há avatar, OAB, plano, saldo ou identificação de escritório nesta barra. A fonte familiar não é fixada nas regras desses três componentes; não se introduz uma família nova nesta especificação.</p><h3>3.3. Barra de título (<code>title_header</code>)</h3><div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Definição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fundo</td>
+<td>Branco <code>#ffffff</code></td>
+</tr>
+<tr>
+<td>Largura / altura mínima</td>
+<td>100% / 40 px</td>
+</tr>
+<tr>
+<td>Padding</td>
+<td>9 px vertical; 18 px horizontal</td>
+</tr>
+<tr>
+<td>Alinhamento</td>
+<td>Centro no eixo transversal; texto no início</td>
+</tr>
+<tr>
+<td>Divisor inferior</td>
+<td>1 px sólido <code>#dbe3ee</code></td>
+</tr>
+<tr>
+<td>Texto</td>
+<td>13 px, peso 700, <code>#10233f</code>, line-height 19 px</td>
+</tr>
+<tr>
+<td>Quebra</td>
+<td><code>overflowWrap: anywhere</code></td>
+</tr>
+<tr>
+<td>Encolhimento</td>
+<td><code>flexShrink: 0</code></td>
+</tr>
+</tbody>
+</table></div><p>A barra recebe apenas <code>title</code>. Não contém automaticamente botão Voltar, sino, breadcrumbs, etapa de progresso ou menu. Controles particulares pertencem à estrutura da tela que os define.</p></section><section class="document-section" id="sec-4"><h2>4. Tipos de header e matriz de visibilidade</h2><div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Código</th>
+<th>Contexto</th>
+<th>Marca</th>
+<th>Subtítulo</th>
+<th>Menu</th>
+<th>Sino</th>
+<th>Badge</th>
+<th>Barra de título</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H0</td>
+<td>Splash e Boas-vindas</td>
+<td>Não via <code>header</code></td>
+<td>Não</td>
+<td>Não</td>
+<td>Não</td>
+<td>Não</td>
+<td>Não</td>
+</tr>
+<tr>
+<td>H1</td>
+<td>AUTH: autenticação e cadastro</td>
+<td>Sim</td>
+<td>Oculto</td>
+<td>Não</td>
+<td>Não</td>
+<td>Não</td>
+<td>Sim</td>
+</tr>
+<tr>
+<td>H2-C</td>
+<td>Onboarding Cliente</td>
+<td>Sim</td>
+<td>Cliente</td>
+<td>Não</td>
+<td>Não</td>
+<td>Não</td>
+<td>Sim</td>
+</tr>
+<tr>
+<td>H2-A</td>
+<td>Onboarding Advogado</td>
+<td>Sim</td>
+<td>Advogado</td>
+<td>Não</td>
+<td>Não</td>
+<td>Não</td>
+<td>Sim</td>
+</tr>
+<tr>
+<td>H3-C</td>
+<td>Home/Pós-Home Cliente</td>
+<td>Sim</td>
+<td>Cliente</td>
+<td>Sim</td>
+<td>Sim</td>
+<td>Condicional</td>
+<td>Sim</td>
+</tr>
+<tr>
+<td>H3-A</td>
+<td>Home/Pós-Home Advogado</td>
+<td>Sim</td>
+<td>Advogado</td>
+<td>Sim</td>
+<td>Sim</td>
+<td>Condicional</td>
+<td>Sim</td>
+</tr>
+</tbody>
+</table></div><p>H2-C/H2-A são variantes de H2; H3-C/H3-A são variantes de H3. H0 é ausência do componente compartilhado, não uma quarta árvore de cabeçalho. Estudante e Escritório usam H3 do perfil original; não criam um perfil novo no header. A barra de título pode identificar a área acessada independentemente do subtítulo.</p><pre><code class="language-text">H1 — autenticação (ex.: recuperação)
+┌──────────────────────────────────────┐
+│ [símbolo] AdvogadoJá Plus             │ azul-marinho
+├──────────────────────────────────────┤
+│ Recuperação de senha                 │ branco
+└──────────────────────────────────────┘
+H2 — onboarding
+┌──────────────────────────────────────┐
+│ [símbolo] AdvogadoJá Plus             │
+│           Cliente                     │
+├──────────────────────────────────────┤
+│ Localização                          │
+└──────────────────────────────────────┘
+H3 — área autenticada
+┌──────────────────────────────────────┐
+│ [☰] [símbolo] AdvogadoJá Plus   [sino]│
+│                Advogado           2  │
+├──────────────────────────────────────┤
+│ Início                               │
+└──────────────────────────────────────┘
+</code></pre><p>Os esquemas representam hierarquia, não escala. As medidas normativas estão na seção 3.</p></section><section class="document-section" id="sec-5"><h2>5. Inicialização e AUTH</h2><ul>
+<li>Splash (<code>splash</code>) e Boas-vindas (<code>welcome</code>) não instanciam <code>header</code> nem <code>title_header</code>; preservam a composição própria de abertura. Isso não significa ausência de marca no conteúdo próprio.</li>
+<li>Login (<code>login</code>) usa H1 com a barra branca compartilhada (<code>title_header</code>) e título literal <code>Login</code>, sem identificação de perfil, menu ou notificações.</li>
+<li>Recuperação de senha, Redefinição de senha e Criar conta usam H1 e seus títulos.</li>
+<li>Cadastro, dados pessoais, termos, revisão, leitura de documentos legais e conclusão do cadastro continuam com H1, sem identificação de perfil, hambúrguer ou sino.</li>
+<li>Em <code>registration_legal_document</code>, o título alterna entre <code>Termos de Uso</code> e <code>Política de Privacidade</code>, preservando a capitalização do contrato.</li>
+</ul><p>A seleção do tipo de conta não implica a habilitação automática do menu ou sino durante o cadastro. A composição segue a instância da tela e seu estado.</p></section><section class="document-section" id="sec-6"><h2>6. Onboarding e exceção Escritório</h2><h3>Cliente</h3><p><code>client_onboarding_location</code>, <code>client_contact_preferences</code> e <code>client_onboarding_complete</code> usam marca com subtítulo literal Cliente, menu e notificações desabilitados. A barra de título apresenta respectivamente Localização, Preferências de contato (opcional) e Onboarding concluído.</p><h3>Advogado</h3><p>Dados da OAB, Dados profissionais, Dados acadêmicos, Áreas de atuação, Perfil profissional, Disponibilidade inicial, Revisão profissional e Escolha de escritório (opcional) usam marca com subtítulo literal Advogado, sem menu nem sino, com título específico.</p><h3>Criação de escritório (<code>office_create</code>)</h3><div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Estado canônico</th>
+<th style="text-align:right">Estrutura</th>
+<th>Header</th>
+<th>Título</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 — Cadastro inicial · Inicial</td>
+<td style="text-align:right">0</td>
+<td>H2-A</td>
+<td>Dados do escritório (opcional)</td>
+</tr>
+<tr>
+<td>1 — Área profissional · Criar escritório</td>
+<td style="text-align:right">1</td>
+<td>H3-A, sino sem badge</td>
+<td>Criar escritório</td>
+</tr>
+</tbody>
+</table></div><p>A mesma entidade possui duas estruturas de acordo com o estado. Não determinar sua composição apenas pela classificação da jornada: <code>jornadas.js</code> a apresenta no onboarding de Advogado e Escritório, mas o estado 1 tem header interno. Esta é a exceção explícita do catálogo.</p></section><section class="document-section" id="sec-7"><h2>7. Homes e Pós-Home</h2><div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Home</th>
+<th>ID</th>
+<th>Subtítulo</th>
+<th>Barra de título</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cliente</td>
+<td><code>client_home</code></td>
+<td>Cliente</td>
+<td>Início</td>
+</tr>
+<tr>
+<td>Advogado</td>
+<td><code>lawyer_home</code></td>
+<td>Advogado</td>
+<td>Início</td>
+</tr>
+<tr>
+<td>Estudante</td>
+<td><code>student_home</code></td>
+<td>Perfil de origem (Cliente ou Advogado)</td>
+<td>Home Estudante</td>
+</tr>
+<tr>
+<td>Escritório</td>
+<td><code>office_home</code></td>
+<td>Advogado</td>
+<td>Escritório</td>
+</tr>
+</tbody>
+</table></div><p>O header interno recebe <code>subtitle: {"ref":"context.profileLabel"}</code>. OAB validada ou pendente, Online/Offline, plano Estudante e vínculo com Escritório afetam o contexto e o menu, não a existência do cabeçalho interno. O hambúrguer e o sino permanecem presentes nos estados internos. O indicador de notificações é controlado separadamente.</p><p>As páginas Pós-Home de solicitações, contatos, perfil, atendimentos, agenda, configurações, planos, cursos, dados de escritório, suporte, documentos legais internos e notificações mantêm o mesmo H3. O título específico vem da página/estado, não do perfil. O acesso à oferta de planos e o aviso de acesso restrito de Estudante também possuem H3 no contrato; a presença de header não comprova permissão de uso de um módulo.</p><p>A área IA Jurídica está fora deste inventário de telas do contrato: não há instância de header IA específica entre as 80 páginas examinadas. Não se cria uma quarta composição por inferência. As regras do menu da IA não são alteradas neste documento.</p></section><section class="document-section" id="sec-8"><h2>8. Notificações e variações de estado</h2><ul>
+<li><code>showNotifications</code> controla a presença do botão inteiro, com o nome acessível Notificações.</li>
+<li><code>notificationIcon</code> fornece o SVG do sino; o ícone é decorativo dentro do botão identificado.</li>
+<li><code>notificationCount</code> controla o badge por <code>visibleWhen</code> na árvore. Valor vazio oculta o badge, sem ocultar o sino.</li>
+<li>Os exemplos do contrato incluem <code>"2"</code>, <code>"3"</code>, <code>""</code> e o número <code>2</code> na página Planos e benefícios. O tipo declarado é string; os valores representam exemplos visuais, não uma quantidade permanente de notificações. A diferença numérica está registrada para rastreabilidade.</li>
+<li>O contrato não descreve regra de limite máximo, <code>99+</code>, sincronização, leitura, atualização em tempo real ou tratamento de strings como <code>"0"</code>. Não se estabelece comportamento não descrito pela fonte.</li>
+</ul><div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Entidade</th>
+<th>Estados</th>
+<th>Composição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lawyer_home</code></td>
+<td>0, 1, 2</td>
+<td>Header com badge 2</td>
+</tr>
+<tr>
+<td><code>lawyer_home</code></td>
+<td>3 — Sem notificações não lidas</td>
+<td>Header sem badge</td>
+</tr>
+<tr>
+<td><code>office_home</code></td>
+<td>0, 1, 2, 3</td>
+<td>Header com badge 2</td>
+</tr>
+<tr>
+<td><code>office_home</code></td>
+<td>8 — Escritório · apresentação alternativa</td>
+<td>Header sem badge</td>
+</tr>
+<tr>
+<td><code>notifications</code></td>
+<td>0</td>
+<td>Header com badge 2</td>
+</tr>
+<tr>
+<td><code>notifications</code></td>
+<td>1 e 2</td>
+<td>Header sem badge</td>
+</tr>
+</tbody>
+</table></div><p>Em <code>lawyer_home</code> e <code>office_home</code>, duas instâncias são condicionadas por <code>state.id</code>; apenas uma aparece em cada estado. Não são cabeçalhos simultâneos. O inventário adiante também registra as diferenças em páginas comuns de suporte e documentos legais.</p></section><section class="document-section" id="sec-9"><h2>9. Identificadores, propriedades e contratos</h2><div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Propriedade</th>
+<th>Tipo declarado</th>
+<th>Obrigatória</th>
+<th>Papel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>header</td>
+<td>subtitle</td>
+<td>string</td>
+<td>Não</td>
+<td>Perfil opcional; encaminhado a brand</td>
+</tr>
+<tr>
+<td>header</td>
+<td>showMenu</td>
+<td>boolean</td>
+<td>Não</td>
+<td>Visibilidade do botão de menu</td>
+</tr>
+<tr>
+<td>header</td>
+<td>showNotifications</td>
+<td>boolean</td>
+<td>Não</td>
+<td>Visibilidade do botão de notificações</td>
+</tr>
+<tr>
+<td>header</td>
+<td>menuNodeRef</td>
+<td>string</td>
+<td>Não</td>
+<td>Referência do nó de ação do menu</td>
+</tr>
+<tr>
+<td>header</td>
+<td>notificationsNodeRef</td>
+<td>string</td>
+<td>Não</td>
+<td>Referência do nó de ação de notificações</td>
+</tr>
+<tr>
+<td>header</td>
+<td>notificationIcon</td>
+<td>string</td>
+<td>Não</td>
+<td>Fonte do ícone</td>
+</tr>
+<tr>
+<td>header</td>
+<td>notificationCount</td>
+<td>string</td>
+<td>Não</td>
+<td>Texto e visibilidade do badge</td>
+</tr>
+<tr>
+<td>brand</td>
+<td>subtitle</td>
+<td>string</td>
+<td>Não</td>
+<td>Texto de contexto</td>
+</tr>
+<tr>
+<td>title_header</td>
+<td>title</td>
+<td>string</td>
+<td>Sim</td>
+<td>Texto da barra de título</td>
+</tr>
+</tbody>
+</table></div><p><code>layoutRegion</code> pertence à configuração da instância, não à lista de propriedades funcionais do componente. O estado próprio dos três componentes é <code>0 — Padrão</code>, sem interações próprias; as páginas vinculam ações por <code>nodeRef</code>.</p><h3>Exemplo de instanciação de header interno</h3><pre><code class="language-json">{
+  "id": "shared_header_header",
+  "componentRef": "header",
+  "properties": {
+    "layoutRegion": "header",
+    "subtitle": {"ref": "context.profileLabel"},
+    "showMenu": true,
+    "showNotifications": true,
+    "menuNodeRef": "header_0",
+    "notificationsNodeRef": "header_2",
+    "notificationCount": "2"
+  }
+}
+</code></pre><p>Recorte de <code>client_home</code>, omitindo apenas a longa propriedade <code>notificationIcon</code> para leitura; o SVG original permanece obrigatório para reproduzir a aparência da instância. As referências de ação são locais à página e não devem ser copiadas automaticamente para outra tela.</p><pre><code class="language-json">{
+  "id": "shared_title_0",
+  "componentRef": "title_header",
+  "properties": {"title": "Início", "layoutRegion": "title"}
+}
+</code></pre></section><section class="document-section" id="sec-10"><h2>10. Dados de contexto, composição e transições</h2><p>O estúdio define os contextos <code>client</code> e <code>lawyer</code>, com <code>profileLabel</code> respectivamente Cliente e Advogado. <code>studentPlan</code>, <code>officeLink</code>, <code>oab</code>, <code>online</code>, <code>availabilityLabel</code> e <code>availabilityDescription</code> são dados do contexto visual. A identidade de perfil permanece quando o usuário navega pelas áreas adicionais. O rótulo do header não deve ser substituído por Estudante ou Escritório nesses contextos.</p><div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Transição visual</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Abertura → AUTH</td>
+<td>H0 para H1 conforme página</td>
+</tr>
+<tr>
+<td>Login → recuperação</td>
+<td>H1 permanece; o título muda de Login para Recuperação de senha</td>
+</tr>
+<tr>
+<td>Cadastro → onboarding</td>
+<td>H1 para H2 com perfil correspondente</td>
+</tr>
+<tr>
+<td>Onboarding → Home</td>
+<td>H2 para H3 com menu e sino</td>
+</tr>
+<tr>
+<td>Home → Pós-Home</td>
+<td>H3 permanece; título acompanha a página</td>
+</tr>
+<tr>
+<td>Home → Estudante/Escritório</td>
+<td>H3 mantém perfil de origem</td>
+</tr>
+<tr>
+<td>Alteração de notificações</td>
+<td>Alteração do badge; estrutura do header preservada</td>
+</tr>
+<tr>
+<td>Alteração de OAB, plano, vínculo ou disponibilidade</td>
+<td>Menu contextual; sem troca de tipo de header interno</td>
+</tr>
+</tbody>
+</table></div><p>A tabela descreve a composição visual entre etapas, não confirma uma transição navegacional ou rota de produção. Os estados e estruturas de cada entidade continuam sendo a autoridade para seleção da instância.</p></section><section class="document-section" id="sec-11"><h2>11. Interações, acessibilidade e responsividade</h2><h3>11.1 Menu e notificações</h3><p>O nó <code>menu_button</code> tem <code>accessibleName: Abrir menu</code>. A página que utiliza <code>menu_drawer</code> mantém <code>local.menuOpen</code>, inicialmente falso nos exemplos de Home; a ação de abertura define verdadeiro e a ação de fechamento define falso. O menu é overlay e seu conteúdo respeita o contexto do perfil. O header não altera o Main nem recria os itens do menu.</p><p>O botão de notificações tem <code>accessibleName: Notificações</code>; <code>notificationsNodeRef</code> identifica a origem de interação. A página canônica <code>notifications</code> existe e possui título Notificações. A presença do botão e sua referência não equivalem a uma saída de navegação confirmada: por exemplo, as listas <code>routes</code> e <code>exits</code> em <code>client_home</code> e <code>lawyer_home</code> estão vazias. Não inventar URL, destino confirmado ou ação de marcar como lida onde a jornada não os define.</p><h3>11.2 Acessibilidade</h3><p>Preservar <code>role: banner</code> de <code>header_root</code>, nomes acessíveis dos botões, alt da marca e alt vazio do sino. Não renderizar botões condicionais ausentes como controles vazios. A barra de título permite quebra textual; não recortar títulos longos para impor altura fixa. As verificações de foco e legibilidade em diferentes tamanhos são critérios de revisão visual, não certificação de acessibilidade.</p><h3>11.3 Viewports do estúdio</h3><div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Dimensões</th>
+<th>Rótulo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>390 × 740</td>
+<td>Celular — referência</td>
+</tr>
+<tr>
+<td>360 × 720</td>
+<td>Celular</td>
+</tr>
+<tr>
+<td>320 × 640</td>
+<td>Celular compacto</td>
+</tr>
+<tr>
+<td>540 × 900</td>
+<td>Tablet</td>
+</tr>
+<tr>
+<td>720 × 960</td>
+<td>Amplo</td>
+</tr>
+<tr>
+<td>1024 × 800</td>
+<td>Desktop</td>
+</tr>
+</tbody>
+</table></div><p>Manter largura relativa, alturas mínimas, botões sem encolhimento, marca com possibilidade de quebra e título com quebra de palavras. Não assumir altura fixa de 64 ou 40 px. Verificar o espaço disponível e a ausência de sobreposição em cada viewport. O contrato não especifica um segundo header desktop nem regras específicas de safe area.</p></section><section class="document-section" id="sec-12"><h2>12. Arquitetura e limites do contrato</h2><p>O contrato de telas usa <code>schemaVersion: 2.0.0-visual-draft</code>. O documento funcional está definido para o desenho existente; o nome técnico do schema não é alterado. As definições de <code>header</code>, <code>brand</code> e <code>title_header</code> em <code>dados/modulo_1/contrato_aplicacao.json</code> e <code>dados/modulo_2/componentes.json</code> são idênticas. O componente de cabeçalho depende transitivamente de brand. As telas fornecem dados e vínculos locais, e o Layout Base resolve regiões. Não criar um componente duplicado por página ou jornada.</p><p>A visibilidade de componentes não constitui autorização de backend. O contexto de prévia é local, e as condições de exibição não são autenticação nem comprovação de assinatura. Serviços de sessão, notificação e autorização não são definidos pelos headers. Este documento não atribui regras de produção não descritas nas fontes.</p></section><section class="document-section" id="sec-13"><h2>13. Critérios de aceite visual e funcional</h2><p>Os cenários abaixo são verificações da definição, não testes de implementação já executados.</p><div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Cenário</th>
+<th>Resultado esperado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H-01</td>
+<td>Splash</td>
+<td>Sem header compartilhado nem barra de título</td>
+</tr>
+<tr>
+<td>H-02</td>
+<td>Boas-vindas</td>
+<td>Sem header compartilhado nem barra de título</td>
+</tr>
+<tr>
+<td>H-03</td>
+<td>Login</td>
+<td>Marca sem subtítulo, menu ou sino; barra branca com título Login</td>
+</tr>
+<tr>
+<td>H-04</td>
+<td>Recuperação de senha</td>
+<td>H1 com título correto</td>
+</tr>
+<tr>
+<td>H-05</td>
+<td>Redefinição de senha</td>
+<td>H1 com título correto</td>
+</tr>
+<tr>
+<td>H-06</td>
+<td>Criar conta</td>
+<td>H1, sem perfil no header</td>
+</tr>
+<tr>
+<td>H-07</td>
+<td>Cadastro concluído</td>
+<td>H1, sem menu e sino</td>
+</tr>
+<tr>
+<td>H-08</td>
+<td>Leitura legal no cadastro</td>
+<td>H1; títulos variam conforme documento</td>
+</tr>
+<tr>
+<td>H-09</td>
+<td>Onboarding Cliente</td>
+<td>H2-C, sem menu e sino</td>
+</tr>
+<tr>
+<td>H-10</td>
+<td>Onboarding Advogado</td>
+<td>H2-A, sem menu e sino</td>
+</tr>
+<tr>
+<td>H-11</td>
+<td>office_create estado 0</td>
+<td>H2-A e Dados do escritório (opcional)</td>
+</tr>
+<tr>
+<td>H-12</td>
+<td>office_create estado 1</td>
+<td>H3-A e Criar escritório, sino sem badge</td>
+</tr>
+<tr>
+<td>H-13</td>
+<td>Home Cliente</td>
+<td>H3-C, título Início</td>
+</tr>
+<tr>
+<td>H-14</td>
+<td>Home Advogado</td>
+<td>H3-A, título Início</td>
+</tr>
+<tr>
+<td>H-15</td>
+<td>OAB pendente na Home</td>
+<td>H3-A preservado</td>
+</tr>
+<tr>
+<td>H-16</td>
+<td>Advogado Offline</td>
+<td>H3-A preservado</td>
+</tr>
+<tr>
+<td>H-17</td>
+<td>Home Advogado estado 3</td>
+<td>Sino presente sem badge</td>
+</tr>
+<tr>
+<td>H-18</td>
+<td>Home Escritório estados 0–3</td>
+<td>Somente um H3-A com badge 2</td>
+</tr>
+<tr>
+<td>H-19</td>
+<td>Home Escritório estado 8</td>
+<td>Somente um H3-A sem badge</td>
+</tr>
+<tr>
+<td>H-20</td>
+<td>Home Estudante como Cliente</td>
+<td>Subtítulo Cliente</td>
+</tr>
+<tr>
+<td>H-21</td>
+<td>Home Estudante como Advogado</td>
+<td>Subtítulo Advogado</td>
+</tr>
+<tr>
+<td>H-22</td>
+<td>Escritório</td>
+<td>Subtítulo Advogado, título Escritório</td>
+</tr>
+<tr>
+<td>H-23</td>
+<td>Planos e benefícios</td>
+<td>H3, título Planos e benefícios</td>
+</tr>
+<tr>
+<td>H-24</td>
+<td>Notificações com registros</td>
+<td>H3 com badge do estado</td>
+</tr>
+<tr>
+<td>H-25</td>
+<td>Notificações sem registros</td>
+<td>H3 sem badge e sino presente</td>
+</tr>
+<tr>
+<td>H-26</td>
+<td>Documento legal interno</td>
+<td>H3 com título do documento correto</td>
+</tr>
+<tr>
+<td>H-27</td>
+<td>Suporte comum</td>
+<td>Subtítulo corresponde ao contexto</td>
+</tr>
+<tr>
+<td>H-28</td>
+<td>Menu aberto</td>
+<td>local.menuOpen verdadeiro; overlay sem deslocar Main</td>
+</tr>
+<tr>
+<td>H-29</td>
+<td>Menu fechado</td>
+<td>local.menuOpen falso</td>
+</tr>
+<tr>
+<td>H-30</td>
+<td>Região de título vazia</td>
+<td>Nenhuma faixa branca reservada</td>
+</tr>
+<tr>
+<td>H-31</td>
+<td>Rolagem do Main</td>
+<td>Header e título ficam na região superior</td>
+</tr>
+<tr>
+<td>H-32</td>
+<td>Marca</td>
+<td>SVG, cores, tamanhos e pesos conforme contrato</td>
+</tr>
+<tr>
+<td>H-33</td>
+<td>Menu e sino</td>
+<td>Botões 40 × 40, ícones e cores conforme contrato</td>
+</tr>
+<tr>
+<td>H-34</td>
+<td>Badge</td>
+<td>Posição, cor, raio e tipografia conforme contrato</td>
+</tr>
+<tr>
+<td>H-35</td>
+<td>Título longo</td>
+<td>Quebra sem corte imposto por altura fixa</td>
+</tr>
+<tr>
+<td>H-36</td>
+<td>Viewport 320 × 640</td>
+<td>Sem sobreposição; verificar quebra da marca e título</td>
+</tr>
+<tr>
+<td>H-37</td>
+<td>Viewports 360 e 390</td>
+<td>Verificar espaçamento e legibilidade</td>
+</tr>
+<tr>
+<td>H-38</td>
+<td>Viewports 540, 720 e 1024</td>
+<td>Mesmo padrão, largura relativa</td>
+</tr>
+<tr>
+<td>H-39</td>
+<td>Acessibilidade</td>
+<td>Banner, nomes e alts preservados</td>
+</tr>
+<tr>
+<td>H-40</td>
+<td>Reutilização</td>
+<td>Uma definição por componente, instâncias por página/estado</td>
+</tr>
+</tbody>
+</table></div></section><section class="document-section" id="sec-14"><h2>14. Inventário completo e rastreabilidade</h2><h3>14.1 Inventário por página e estado</h3><p>O quadro a seguir foi extraído programaticamente das estruturas referenciadas pelos estados do contrato de telas, com a barra de título Login atualizada conforme a definição da revisão 1.1. H2 representa onboarding e H3 representa header interno; os subtítulos são especificados nas seções anteriores. O badge “—” indica ausência. Cada linha agrega estados com a mesma configuração de header, título e badge. O nome da página e o título da barra podem divergir legitimamente. Não são URLs.</p><p><strong>Total:</strong> 80 páginas únicas e 287 estados; H0: 2 estados; H1: 10; H2: 12; H3: 263. A contagem considera o contrato desta versão do ZIP, não números de versões anteriores registrados nos documentos históricos.</p><div class="filters"><label>Pesquisar tela ou título<input id="search" type="search" placeholder="Ex.: office_create, Login…"></label><label>Tipo<select id="type"><option value="">Todos</option><option>H0</option><option>H1</option><option>H2</option><option>H3</option></select></label><label>Badge<select id="badgeFilter"><option value="">Todos</option><option value="yes">Com badge</option><option value="none">Sem badge</option></select></label><button class="small" id="reset">Limpar</button></div><p class="muted" id="rowcount" aria-live="polite"></p><div class="table-scroll" tabindex="0"><table id="inventory">
+<thead>
+<tr>
+<th>ID da página</th>
+<th>Nome</th>
+<th>Estados (IDs)</th>
+<th>Tipo</th>
+<th>Título da barra</th>
+<th>Badge</th>
+<th>Prévia</th></tr>
+</thead>
+<tbody>
+<tr data-badge="none" data-kind="H1">
+<td><code>login</code></td>
+<td>Login</td>
+<td>0</td>
+<td>H1</td>
+<td>Login</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="0" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H1">
+<td><code>password_recovery</code></td>
+<td>Recuperação de senha</td>
+<td>0</td>
+<td>H1</td>
+<td>Recuperação de senha</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="1" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H1">
+<td><code>password_reset</code></td>
+<td>Redefinição de senha</td>
+<td>0</td>
+<td>H1</td>
+<td>Redefinição de senha</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="2" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H1">
+<td><code>account_type</code></td>
+<td>Criar conta</td>
+<td>0</td>
+<td>H1</td>
+<td>Criar conta</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="3" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H1">
+<td><code>registration_complete</code></td>
+<td>Cadastro concluído</td>
+<td>0</td>
+<td>H1</td>
+<td>Cadastro concluído</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="4" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H1">
+<td><code>consents</code></td>
+<td>Termos e privacidade</td>
+<td>0</td>
+<td>H1</td>
+<td>Termos e privacidade</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="5" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H1">
+<td><code>identification</code></td>
+<td>Dados pessoais</td>
+<td>0</td>
+<td>H1</td>
+<td>Dados pessoais</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="6" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H1">
+<td><code>registration_review</code></td>
+<td>Revisão do cadastro</td>
+<td>0</td>
+<td>H1</td>
+<td>Revisão do cadastro</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="7" type="button">Visualizar</button></td></tr>
+<tr data-badge="yes" data-kind="H3">
+<td><code>client_contacts</code></td>
+<td>Contatos liberados</td>
+<td>0, 1, 2, 3</td>
+<td>H3</td>
+<td>Contatos liberados</td>
+<td>2</td>
+<td><button class="small preview-row" data-row="8" type="button">Visualizar</button></td></tr>
+<tr data-badge="yes" data-kind="H3">
+<td><code>experience_review</code></td>
+<td>Avaliar experiência</td>
+<td>0</td>
+<td>H3</td>
+<td>Avaliar atendimento</td>
+<td>2</td>
+<td><button class="small preview-row" data-row="9" type="button">Visualizar</button></td></tr>
+<tr data-badge="yes" data-kind="H3">
+<td><code>external_contact_notice</code></td>
+<td>Aviso antes do WhatsApp</td>
+<td>0</td>
+<td>H3</td>
+<td>Contato externo</td>
+<td>2</td>
+<td><button class="small preview-row" data-row="10" type="button">Visualizar</button></td></tr>
+<tr data-badge="yes" data-kind="H3">
+<td><code>client_home</code></td>
+<td>Home Cliente</td>
+<td>0, 2, 3, 4, 5</td>
+<td>H3</td>
+<td>Início</td>
+<td>2</td>
+<td><button class="small preview-row" data-row="11" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H2">
+<td><code>client_contact_preferences</code></td>
+<td>Preferências de contato (opcional)</td>
+<td>0</td>
+<td>H2</td>
+<td>Preferências de contato (opcional)</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="12" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H2">
+<td><code>client_onboarding_complete</code></td>
+<td>Onboarding concluído</td>
+<td>0</td>
+<td>H2</td>
+<td>Onboarding concluído</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="13" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H2">
+<td><code>client_onboarding_location</code></td>
+<td>Localização</td>
+<td>0</td>
+<td>H2</td>
+<td>Localização</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="14" type="button">Visualizar</button></td></tr>
+<tr data-badge="yes" data-kind="H3">
+<td><code>professional_profile</code></td>
+<td>Perfil público do profissional</td>
+<td>0, 1, 2, 3, 4, 5, 6</td>
+<td>H3</td>
+<td>Perfil profissional</td>
+<td>2</td>
+<td><button class="small preview-row" data-row="15" type="button">Visualizar</button></td></tr>
+<tr data-badge="yes" data-kind="H3">
+<td><code>client_profile</code></td>
+<td>Meu perfil</td>
+<td>0, 1</td>
+<td>H3</td>
+<td>Meu perfil</td>
+<td>2</td>
+<td><button class="small preview-row" data-row="16" type="button">Visualizar</button></td></tr>
+<tr data-badge="yes" data-kind="H3">
+<td><code>request_close</code></td>
+<td>Encerrar solicitação</td>
+<td>0</td>
+<td>H3</td>
+<td>Motivo do encerramento</td>
+<td>2</td>
+<td><button class="small preview-row" data-row="17" type="button">Visualizar</button></td></tr>
+<tr data-badge="yes" data-kind="H3">
+<td><code>client_request_detail</code></td>
+<td>Detalhe da solicitação</td>
+<td>0, 1, 2, 3, 4, 5, 6</td>
+<td>H3</td>
+<td>Detalhe da solicitação</td>
+<td>2</td>
+<td><button class="small preview-row" data-row="18" type="button">Visualizar</button></td></tr>
+<tr data-badge="yes" data-kind="H3">
+<td><code>client_requests</code></td>
+<td>Minhas solicitações</td>
+<td>0, 1, 2, 3</td>
+<td>H3</td>
+<td>Minhas solicitações</td>
+<td>2</td>
+<td><button class="small preview-row" data-row="19" type="button">Visualizar</button></td></tr>
+<tr data-badge="yes" data-kind="H3">
+<td><code>client_settings</code></td>
+<td>Configurações</td>
+<td>0, 1</td>
+<td>H3</td>
+<td>Configurações</td>
+<td>2</td>
+<td><button class="small preview-row" data-row="20" type="button">Visualizar</button></td></tr>
+<tr data-badge="yes" data-kind="H3">
+<td><code>client_support</code></td>
+<td>Suporte</td>
+<td>0</td>
+<td>H3</td>
+<td>Suporte</td>
+<td>2</td>
+<td><button class="small preview-row" data-row="21" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H3">
+<td><code>client_support</code></td>
+<td>Suporte</td>
+<td>1</td>
+<td>H3</td>
+<td>Suporte</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="22" type="button">Visualizar</button></td></tr>
+<tr data-badge="yes" data-kind="H3">
+<td><code>legal_document</code></td>
+<td>Documento legal</td>
+<td>0</td>
+<td>H3</td>
+<td>Termos de uso</td>
+<td>2</td>
+<td><button class="small preview-row" data-row="23" type="button">Visualizar</button></td></tr>
+<tr data-badge="yes" data-kind="H3">
+<td><code>legal_document</code></td>
+<td>Documento legal</td>
+<td>1</td>
+<td>H3</td>
+<td>Política de privacidade</td>
+<td>2</td>
+<td><button class="small preview-row" data-row="24" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H3">
+<td><code>legal_document</code></td>
+<td>Documento legal</td>
+<td>2</td>
+<td>H3</td>
+<td>Termos de uso</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="25" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H3">
+<td><code>legal_document</code></td>
+<td>Documento legal</td>
+<td>3</td>
+<td>H3</td>
+<td>Política de privacidade</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="26" type="button">Visualizar</button></td></tr>
+<tr data-badge="yes" data-kind="H3">
+<td><code>notifications</code></td>
+<td>Notificações</td>
+<td>0</td>
+<td>H3</td>
+<td>Notificações</td>
+<td>2</td>
+<td><button class="small preview-row" data-row="27" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H3">
+<td><code>notifications</code></td>
+<td>Notificações</td>
+<td>1, 2</td>
+<td>H3</td>
+<td>Notificações</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="28" type="button">Visualizar</button></td></tr>
+<tr data-badge="yes" data-kind="H3">
+<td><code>support_contact</code></td>
+<td>Falar com o suporte</td>
+<td>0</td>
+<td>H3</td>
+<td>Falar com o suporte</td>
+<td>2</td>
+<td><button class="small preview-row" data-row="29" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H3">
+<td><code>support_contact</code></td>
+<td>Falar com o suporte</td>
+<td>1</td>
+<td>H3</td>
+<td>Falar com o suporte</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="30" type="button">Visualizar</button></td></tr>
+<tr data-badge="yes" data-kind="H3">
+<td><code>support_help</code></td>
+<td>Central de ajuda</td>
+<td>0</td>
+<td>H3</td>
+<td>Central de ajuda</td>
+<td>2</td>
+<td><button class="small preview-row" data-row="31" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H3">
+<td><code>support_help</code></td>
+<td>Central de ajuda</td>
+<td>1</td>
+<td>H3</td>
+<td>Central de ajuda</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="32" type="button">Visualizar</button></td></tr>
+<tr data-badge="yes" data-kind="H3">
+<td><code>support_tickets</code></td>
+<td>Meus chamados</td>
+<td>0, 1, 2</td>
+<td>H3</td>
+<td>Meus chamados</td>
+<td>2</td>
+<td><button class="small preview-row" data-row="33" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H3">
+<td><code>support_tickets</code></td>
+<td>Meus chamados</td>
+<td>3</td>
+<td>H3</td>
+<td>Meus chamados</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="34" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H3">
+<td><code>student_academic</code></td>
+<td>Dados acadêmicos</td>
+<td>0, 1, 2, 3</td>
+<td>H3</td>
+<td>Dados acadêmicos</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="35" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H3">
+<td><code>student_access</code></td>
+<td>Aviso de acesso restrito</td>
+<td>0</td>
+<td>H3</td>
+<td>Aviso de acesso restrito</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="36" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H3">
+<td><code>student_catalog</code></td>
+<td>Catálogo de cursos</td>
+<td>0, 1</td>
+<td>H3</td>
+<td>Catálogo de cursos</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="37" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H3">
+<td><code>student_checkout</code></td>
+<td>Checkout do Plano Estudante</td>
+<td>0, 1</td>
+<td>H3</td>
+<td>Checkout do Plano Estudante</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="38" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H3">
+<td><code>student_complete</code></td>
+<td>Contratação concluída</td>
+<td>0</td>
+<td>H3</td>
+<td>Contratação concluída</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="39" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H3">
+<td><code>student_course</code></td>
+<td>Módulos do curso</td>
+<td>0, 1</td>
+<td>H3</td>
+<td>Módulos do curso</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="40" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H3">
+<td><code>student_courses</code></td>
+<td>Meus cursos</td>
+<td>0, 1, 2</td>
+<td>H3</td>
+<td>Meus cursos</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="41" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H3">
+<td><code>student_history</code></td>
+<td>Histórico do Plano Estudante</td>
+<td>0, 1</td>
+<td>H3</td>
+<td>Histórico do Plano Estudante</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="42" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H3">
+<td><code>student_home</code></td>
+<td>Home Estudante</td>
+<td>0, 1, 2, 3</td>
+<td>H3</td>
+<td>Home Estudante</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="43" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H3">
+<td><code>student_plan</code></td>
+<td>Planos Estudante</td>
+<td>0</td>
+<td>H3</td>
+<td>Planos Estudante</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="44" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H3">
+<td><code>student_subscription</code></td>
+<td>Minha assinatura</td>
+<td>0, 1, 2, 3</td>
+<td>H3</td>
+<td>Minha assinatura</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="45" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H0">
+<td><code>splash</code></td>
+<td>Splash</td>
+<td>0</td>
+<td>H0</td>
+<td>—</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="46" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H0">
+<td><code>welcome</code></td>
+<td>Boas-vindas</td>
+<td>0</td>
+<td>H0</td>
+<td>—</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="47" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H3">
+<td><code>lawyer_aceitar_contato</code></td>
+<td>Aceitar contato</td>
+<td>0</td>
+<td>H3</td>
+<td>Aceitar contato</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="48" type="button">Visualizar</button></td></tr>
+<tr data-badge="yes" data-kind="H3">
+<td><code>lawyer_agenda_semanal</code></td>
+<td>Agenda semanal</td>
+<td>0</td>
+<td>H3</td>
+<td>Agenda</td>
+<td>3</td>
+<td><button class="small preview-row" data-row="49" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H3">
+<td><code>lawyer_analise_da_solicitacao</code></td>
+<td>Análise da solicitação</td>
+<td>0</td>
+<td>H3</td>
+<td>Análise da solicitação</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="50" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H3">
+<td><code>lawyer_assinatura</code></td>
+<td>Assinatura</td>
+<td>0</td>
+<td>H3</td>
+<td>Assinatura</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="51" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H3">
+<td><code>lawyer_atendimentos</code></td>
+<td>Atendimentos</td>
+<td>0</td>
+<td>H3</td>
+<td>Atendimentos</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="52" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H3">
+<td><code>lawyer_configuracoes</code></td>
+<td>Configurações</td>
+<td>0</td>
+<td>H3</td>
+<td>Configurações</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="53" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H3">
+<td><code>lawyer_consentimentos</code></td>
+<td>Consentimentos</td>
+<td>0</td>
+<td>H3</td>
+<td>Consentimentos</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="54" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H3">
+<td><code>lawyer_contato_liberado</code></td>
+<td>Contato liberado</td>
+<td>0</td>
+<td>H3</td>
+<td>Contato liberado</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="55" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H3">
+<td><code>lawyer_disponibilidade</code></td>
+<td>Disponibilidade</td>
+<td>0</td>
+<td>H3</td>
+<td>Disponibilidade</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="56" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H3">
+<td><code>lawyer_historico_de_assinatura</code></td>
+<td>Histórico de assinatura</td>
+<td>0</td>
+<td>H3</td>
+<td>Histórico de assinatura</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="57" type="button">Visualizar</button></td></tr>
+<tr data-badge="yes" data-kind="H3">
+<td><code>lawyer_home</code></td>
+<td>Home Advogado</td>
+<td>0, 1, 2</td>
+<td>H3</td>
+<td>Início</td>
+<td>2</td>
+<td><button class="small preview-row" data-row="58" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H3">
+<td><code>lawyer_home</code></td>
+<td>Home Advogado</td>
+<td>3</td>
+<td>H3</td>
+<td>Início</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="59" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H3">
+<td><code>lawyer_meu_perfil</code></td>
+<td>Meu perfil</td>
+<td>0</td>
+<td>H3</td>
+<td>Meu perfil</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="60" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H3">
+<td><code>office_adicionar_advogado</code></td>
+<td>Adicionar advogado</td>
+<td>0</td>
+<td>H3</td>
+<td>Adicionar advogado</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="61" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H2">
+<td><code>office_create</code></td>
+<td>Dados do escritório (opcional)</td>
+<td>0</td>
+<td>H2</td>
+<td>Dados do escritório (opcional)</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="62" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H3">
+<td><code>office_create</code></td>
+<td>Dados do escritório (opcional)</td>
+<td>1</td>
+<td>H3</td>
+<td>Criar escritório</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="63" type="button">Visualizar</button></td></tr>
+<tr data-badge="yes" data-kind="H3">
+<td><code>office_data</code></td>
+<td>Dados do escritório</td>
+<td>0, 1</td>
+<td>H3</td>
+<td>Dados do escritório</td>
+<td>2</td>
+<td><button class="small preview-row" data-row="64" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H3">
+<td><code>office_distribuicao_interna</code></td>
+<td>Distribuição interna</td>
+<td>0</td>
+<td>H3</td>
+<td>Distribuição interna</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="65" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H3">
+<td><code>office_equipe_juridica</code></td>
+<td>Equipe jurídica</td>
+<td>0</td>
+<td>H3</td>
+<td>Equipe jurídica</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="66" type="button">Visualizar</button></td></tr>
+<tr data-badge="yes" data-kind="H3">
+<td><code>office_home</code></td>
+<td>Escritório</td>
+<td>0, 1, 2, 3</td>
+<td>H3</td>
+<td>Escritório</td>
+<td>2</td>
+<td><button class="small preview-row" data-row="67" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H3">
+<td><code>office_home</code></td>
+<td>Escritório</td>
+<td>8</td>
+<td>H3</td>
+<td>Escritório</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="68" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H3">
+<td><code>office_invitation</code></td>
+<td>Convite de escritório</td>
+<td>0</td>
+<td>H3</td>
+<td>Convite de escritório</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="69" type="button">Visualizar</button></td></tr>
+<tr data-badge="yes" data-kind="H3">
+<td><code>office_invites</code></td>
+<td>Convites</td>
+<td>0, 1</td>
+<td>H3</td>
+<td>Convites</td>
+<td>2</td>
+<td><button class="small preview-row" data-row="70" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H3">
+<td><code>office_link</code></td>
+<td>Vínculo com escritório</td>
+<td>0</td>
+<td>H3</td>
+<td>Vínculo com escritório</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="71" type="button">Visualizar</button></td></tr>
+<tr data-badge="yes" data-kind="H3">
+<td><code>office_overview_distribution</code></td>
+<td>Visão da distribuição</td>
+<td>0, 1</td>
+<td>H3</td>
+<td>Distribuição interna</td>
+<td>2</td>
+<td><button class="small preview-row" data-row="72" type="button">Visualizar</button></td></tr>
+<tr data-badge="yes" data-kind="H3">
+<td><code>office_overview_team</code></td>
+<td>Visão da equipe</td>
+<td>0, 1</td>
+<td>H3</td>
+<td>Equipe jurídica</td>
+<td>2</td>
+<td><button class="small preview-row" data-row="73" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H2">
+<td><code>lawyer_academic</code></td>
+<td>Dados acadêmicos</td>
+<td>0</td>
+<td>H2</td>
+<td>Dados acadêmicos</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="74" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H2">
+<td><code>lawyer_areas</code></td>
+<td>Áreas de atuação</td>
+<td>0</td>
+<td>H2</td>
+<td>Áreas de atuação</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="75" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H2">
+<td><code>lawyer_availability</code></td>
+<td>Disponibilidade inicial</td>
+<td>0</td>
+<td>H2</td>
+<td>Disponibilidade inicial</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="76" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H2">
+<td><code>lawyer_oab</code></td>
+<td>Dados da OAB</td>
+<td>0</td>
+<td>H2</td>
+<td>Dados da OAB</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="77" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H2">
+<td><code>office_intent</code></td>
+<td>Escolha de escritório (opcional)</td>
+<td>0</td>
+<td>H2</td>
+<td>Escolha de escritório (opcional)</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="78" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H2">
+<td><code>lawyer_professional</code></td>
+<td>Dados profissionais</td>
+<td>0</td>
+<td>H2</td>
+<td>Dados profissionais</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="79" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H2">
+<td><code>lawyer_public</code></td>
+<td>Perfil profissional</td>
+<td>0</td>
+<td>H2</td>
+<td>Perfil profissional</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="80" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H2">
+<td><code>lawyer_review</code></td>
+<td>Revisão profissional</td>
+<td>0</td>
+<td>H2</td>
+<td>Revisão profissional</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="81" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H3">
+<td><code>lawyer_pagamento</code></td>
+<td>Pagamento</td>
+<td>0</td>
+<td>H3</td>
+<td>Pagamento</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="82" type="button">Visualizar</button></td></tr>
+<tr data-badge="yes" data-kind="H3">
+<td><code>lawyer_planos</code></td>
+<td>Planos</td>
+<td>0</td>
+<td>H3</td>
+<td>Planos</td>
+<td>3</td>
+<td><button class="small preview-row" data-row="83" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H3">
+<td><code>lawyer_preferencias_de_atendimento</code></td>
+<td>Preferências de atendimento</td>
+<td>0</td>
+<td>H3</td>
+<td>Preferências Atendimento</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="84" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H3">
+<td><code>lawyer_recusar_solicitacao</code></td>
+<td>Recusar solicitação</td>
+<td>0</td>
+<td>H3</td>
+<td>Recusar solicitação</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="85" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H3">
+<td><code>lawyer_solicitacoes_recebidas</code></td>
+<td>Solicitações recebidas</td>
+<td>0</td>
+<td>H3</td>
+<td>Solicitações recebidas</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="86" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H3">
+<td><code>lawyer_termos_e_privacidade</code></td>
+<td>Termos e privacidade</td>
+<td>0</td>
+<td>H3</td>
+<td>Termos e privacidade</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="87" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H3">
+<td><code>lawyer_validacao_da_oab</code></td>
+<td>Validação da OAB</td>
+<td>0</td>
+<td>H3</td>
+<td>Validação da OAB</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="88" type="button">Visualizar</button></td></tr>
+<tr data-badge="yes" data-kind="H3">
+<td><code>plans</code></td>
+<td>Planos e benefícios</td>
+<td>0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144</td>
+<td>H3</td>
+<td>Planos e benefícios</td>
+<td>2</td>
+<td><button class="small preview-row" data-row="89" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H1">
+<td><code>registration_legal_document</code></td>
+<td>Leitura de documentos legais</td>
+<td>0</td>
+<td>H1</td>
+<td>Termos de Uso</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="90" type="button">Visualizar</button></td></tr>
+<tr data-badge="none" data-kind="H1">
+<td><code>registration_legal_document</code></td>
+<td>Leitura de documentos legais</td>
+<td>1</td>
+<td>H1</td>
+<td>Política de Privacidade</td>
+<td>—</td>
+<td><button class="small preview-row" data-row="91" type="button">Visualizar</button></td></tr>
+</tbody>
+</table></div><h3>14.2 Fontes internas do Projeto 13</h3><div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Arquivo</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dados/modulo_1/contrato_aplicacao.json</code></td>
+<td>Estruturas, estados, propriedades, estilos, interações e layout das páginas e componentes</td>
+</tr>
+<tr>
+<td><code>dados/modulo_1/estudio.json</code></td>
+<td>Contextos, viewports e catálogo de prévia</td>
+</tr>
+<tr>
+<td><code>dados/modulo_2/componentes.json</code></td>
+<td>Definições compartilhadas de header, brand e title_header</td>
+</tr>
+<tr>
+<td><code>dados/modulo_2/visoes.json</code></td>
+<td>Instância de demonstração do header interno</td>
+</tr>
+<tr>
+<td><code>jornadas.js</code></td>
+<td>Classificação AUTH, Onboarding, Home e Pós-Home</td>
+</tr>
+<tr>
+<td><code>docs/AdvogadoJa_Modelo_Canonico_Construcao_JSON_Projeto13.md</code></td>
+<td>Regiões, reutilização e composição canônica</td>
+</tr>
+<tr>
+<td><code>docs/Atualizacao_Homes_e_Contextos.md</code></td>
+<td>Preservação do perfil e contextualização de menu/header</td>
+</tr>
+</tbody>
+</table></div><p><strong>Validação documental:</strong> inspeção das três definições compartilhadas, comparação entre os módulos 1 e 2, leitura das estruturas e dos estados de todas as páginas e conferência das exceções. O Front atual não foi utilizado como fonte. Na revisão 1.1, o Login passa a incluir a instância de title_header com título Login por definição expressa do responsável do produto; a estrutura original de login do contrato ainda não contém essa instância. Não houve alteração no ZIP original, nas telas ou jornadas, nem execução dos cenários de aceite em uma aplicação.</p></section><footer>AdvogadoJá Plus · AJ-HEADER-001 · Edição HTML do Markdown v1.1 · Sem dependências externas.</footer></main></div><dialog id="reader"><div class="modal-head"><h2 id="modalTitle"></h2><button id="close" class="small">Fechar</button></div><p class="muted" id="modalInfo"></p><label id="modalProfileLabel">Perfil de origem (prévia contextual) <select id="modalProfile"><option>Cliente</option><option>Advogado</option></select></label><div id="modalPreview"></div><p class="muted">Representação do header e título descritos na linha selecionada. Não é a tela completa nem uma rota.</p></dialog><script>const LOGO="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUiPg0KICA8dGl0bGUgaWQ9InRpdGxlIj5Tw61tYm9sbyBBZHZvZ2Fkb0rDoTwvdGl0bGU+DQogIDxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+DQogICAgPHBhdGggZD0iTTUwIDdDMzQuOCA3IDIzIDE4LjcgMjMgMzQuMmMwIDE3IDI3IDQ2LjggMjcgNDYuOHMyNy0yOS44IDI3LTQ2LjhDNzcgMTguNyA2NS4yIDcgNTAgN1oiLz4NCiAgICA8Y2lyY2xlIGN4PSI1MCIgY3k9IjM0IiByPSI5LjMiLz4NCiAgICA8cGF0aCBkPSJNMjggNjAuNUMxNS4xIDY0LjEgOCA3MC4yIDggNzcuMiA4IDg4LjYgMjYuOCA5NyA1MCA5N3M0Mi04LjQgNDItMTkuOGMwLTctNy4xLTEzLjEtMjAtMTYuNyIvPg0KICAgIDxwYXRoIGQ9Ik0zNS41IDY4LjJDMjcgNzAuNCAyMiA3NCAyMiA3OGMwIDYgMTIuNSAxMC41IDI4IDEwLjVTNzggODQgNzggNzhjMC00LTUtNy42LTEzLjUtOS44Ii8+DQogIDwvZz4NCjwvc3ZnPg0K",BELL="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgY29sb3I9InJnYigyNTUsIDI1NSwgMjU1KSIgc3Ryb2tlPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIGZpbGw9Im5vbmUiPjxwYXRoIGQ9Ik0xOCA4YTYgNiAwIDAgMC0xMiAwYzAgNy0zIDctMyA5aDE4YzAtMi0zLTItMy05TTEwIDIxaDQiLz48L3N2Zz4=",ROWS=[["login", "Login", "0", "H1", "Login", "—"], ["password_recovery", "Recuperação de senha", "0", "H1", "Recuperação de senha", "—"], ["password_reset", "Redefinição de senha", "0", "H1", "Redefinição de senha", "—"], ["account_type", "Criar conta", "0", "H1", "Criar conta", "—"], ["registration_complete", "Cadastro concluído", "0", "H1", "Cadastro concluído", "—"], ["consents", "Termos e privacidade", "0", "H1", "Termos e privacidade", "—"], ["identification", "Dados pessoais", "0", "H1", "Dados pessoais", "—"], ["registration_review", "Revisão do cadastro", "0", "H1", "Revisão do cadastro", "—"], ["client_contacts", "Contatos liberados", "0, 1, 2, 3", "H3", "Contatos liberados", "2"], ["experience_review", "Avaliar experiência", "0", "H3", "Avaliar atendimento", "2"], ["external_contact_notice", "Aviso antes do WhatsApp", "0", "H3", "Contato externo", "2"], ["client_home", "Home Cliente", "0, 2, 3, 4, 5", "H3", "Início", "2"], ["client_contact_preferences", "Preferências de contato (opcional)", "0", "H2", "Preferências de contato (opcional)", "—"], ["client_onboarding_complete", "Onboarding concluído", "0", "H2", "Onboarding concluído", "—"], ["client_onboarding_location", "Localização", "0", "H2", "Localização", "—"], ["professional_profile", "Perfil público do profissional", "0, 1, 2, 3, 4, 5, 6", "H3", "Perfil profissional", "2"], ["client_profile", "Meu perfil", "0, 1", "H3", "Meu perfil", "2"], ["request_close", "Encerrar solicitação", "0", "H3", "Motivo do encerramento", "2"], ["client_request_detail", "Detalhe da solicitação", "0, 1, 2, 3, 4, 5, 6", "H3", "Detalhe da solicitação", "2"], ["client_requests", "Minhas solicitações", "0, 1, 2, 3", "H3", "Minhas solicitações", "2"], ["client_settings", "Configurações", "0, 1", "H3", "Configurações", "2"], ["client_support", "Suporte", "0", "H3", "Suporte", "2"], ["client_support", "Suporte", "1", "H3", "Suporte", "—"], ["legal_document", "Documento legal", "0", "H3", "Termos de uso", "2"], ["legal_document", "Documento legal", "1", "H3", "Política de privacidade", "2"], ["legal_document", "Documento legal", "2", "H3", "Termos de uso", "—"], ["legal_document", "Documento legal", "3", "H3", "Política de privacidade", "—"], ["notifications", "Notificações", "0", "H3", "Notificações", "2"], ["notifications", "Notificações", "1, 2", "H3", "Notificações", "—"], ["support_contact", "Falar com o suporte", "0", "H3", "Falar com o suporte", "2"], ["support_contact", "Falar com o suporte", "1", "H3", "Falar com o suporte", "—"], ["support_help", "Central de ajuda", "0", "H3", "Central de ajuda", "2"], ["support_help", "Central de ajuda", "1", "H3", "Central de ajuda", "—"], ["support_tickets", "Meus chamados", "0, 1, 2", "H3", "Meus chamados", "2"], ["support_tickets", "Meus chamados", "3", "H3", "Meus chamados", "—"], ["student_academic", "Dados acadêmicos", "0, 1, 2, 3", "H3", "Dados acadêmicos", "—"], ["student_access", "Aviso de acesso restrito", "0", "H3", "Aviso de acesso restrito", "—"], ["student_catalog", "Catálogo de cursos", "0, 1", "H3", "Catálogo de cursos", "—"], ["student_checkout", "Checkout do Plano Estudante", "0, 1", "H3", "Checkout do Plano Estudante", "—"], ["student_complete", "Contratação concluída", "0", "H3", "Contratação concluída", "—"], ["student_course", "Módulos do curso", "0, 1", "H3", "Módulos do curso", "—"], ["student_courses", "Meus cursos", "0, 1, 2", "H3", "Meus cursos", "—"], ["student_history", "Histórico do Plano Estudante", "0, 1", "H3", "Histórico do Plano Estudante", "—"], ["student_home", "Home Estudante", "0, 1, 2, 3", "H3", "Home Estudante", "—"], ["student_plan", "Planos Estudante", "0", "H3", "Planos Estudante", "—"], ["student_subscription", "Minha assinatura", "0, 1, 2, 3", "H3", "Minha assinatura", "—"], ["splash", "Splash", "0", "H0", "—", "—"], ["welcome", "Boas-vindas", "0", "H0", "—", "—"], ["lawyer_aceitar_contato", "Aceitar contato", "0", "H3", "Aceitar contato", "—"], ["lawyer_agenda_semanal", "Agenda semanal", "0", "H3", "Agenda", "3"], ["lawyer_analise_da_solicitacao", "Análise da solicitação", "0", "H3", "Análise da solicitação", "—"], ["lawyer_assinatura", "Assinatura", "0", "H3", "Assinatura", "—"], ["lawyer_atendimentos", "Atendimentos", "0", "H3", "Atendimentos", "—"], ["lawyer_configuracoes", "Configurações", "0", "H3", "Configurações", "—"], ["lawyer_consentimentos", "Consentimentos", "0", "H3", "Consentimentos", "—"], ["lawyer_contato_liberado", "Contato liberado", "0", "H3", "Contato liberado", "—"], ["lawyer_disponibilidade", "Disponibilidade", "0", "H3", "Disponibilidade", "—"], ["lawyer_historico_de_assinatura", "Histórico de assinatura", "0", "H3", "Histórico de assinatura", "—"], ["lawyer_home", "Home Advogado", "0, 1, 2", "H3", "Início", "2"], ["lawyer_home", "Home Advogado", "3", "H3", "Início", "—"], ["lawyer_meu_perfil", "Meu perfil", "0", "H3", "Meu perfil", "—"], ["office_adicionar_advogado", "Adicionar advogado", "0", "H3", "Adicionar advogado", "—"], ["office_create", "Dados do escritório (opcional)", "0", "H2", "Dados do escritório (opcional)", "—"], ["office_create", "Dados do escritório (opcional)", "1", "H3", "Criar escritório", "—"], ["office_data", "Dados do escritório", "0, 1", "H3", "Dados do escritório", "2"], ["office_distribuicao_interna", "Distribuição interna", "0", "H3", "Distribuição interna", "—"], ["office_equipe_juridica", "Equipe jurídica", "0", "H3", "Equipe jurídica", "—"], ["office_home", "Escritório", "0, 1, 2, 3", "H3", "Escritório", "2"], ["office_home", "Escritório", "8", "H3", "Escritório", "—"], ["office_invitation", "Convite de escritório", "0", "H3", "Convite de escritório", "—"], ["office_invites", "Convites", "0, 1", "H3", "Convites", "2"], ["office_link", "Vínculo com escritório", "0", "H3", "Vínculo com escritório", "—"], ["office_overview_distribution", "Visão da distribuição", "0, 1", "H3", "Distribuição interna", "2"], ["office_overview_team", "Visão da equipe", "0, 1", "H3", "Equipe jurídica", "2"], ["lawyer_academic", "Dados acadêmicos", "0", "H2", "Dados acadêmicos", "—"], ["lawyer_areas", "Áreas de atuação", "0", "H2", "Áreas de atuação", "—"], ["lawyer_availability", "Disponibilidade inicial", "0", "H2", "Disponibilidade inicial", "—"], ["lawyer_oab", "Dados da OAB", "0", "H2", "Dados da OAB", "—"], ["office_intent", "Escolha de escritório (opcional)", "0", "H2", "Escolha de escritório (opcional)", "—"], ["lawyer_professional", "Dados profissionais", "0", "H2", "Dados profissionais", "—"], ["lawyer_public", "Perfil profissional", "0", "H2", "Perfil profissional", "—"], ["lawyer_review", "Revisão profissional", "0", "H2", "Revisão profissional", "—"], ["lawyer_pagamento", "Pagamento", "0", "H3", "Pagamento", "—"], ["lawyer_planos", "Planos", "0", "H3", "Planos", "3"], ["lawyer_preferencias_de_atendimento", "Preferências de atendimento", "0", "H3", "Preferências Atendimento", "—"], ["lawyer_recusar_solicitacao", "Recusar solicitação", "0", "H3", "Recusar solicitação", "—"], ["lawyer_solicitacoes_recebidas", "Solicitações recebidas", "0", "H3", "Solicitações recebidas", "—"], ["lawyer_termos_e_privacidade", "Termos e privacidade", "0", "H3", "Termos e privacidade", "—"], ["lawyer_validacao_da_oab", "Validação da OAB", "0", "H3", "Validação da OAB", "—"], ["plans", "Planos e benefícios", "0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144", "H3", "Planos e benefícios", "2"], ["registration_legal_document", "Leitura de documentos legais", "0", "H1", "Termos de Uso", "—"], ["registration_legal_document", "Leitura de documentos legais", "1", "H1", "Política de Privacidade", "—"]],SOURCE="# AdvogadoJá Plus — Definição dos headers e barras de título\n\n| Identificação | Valor |\n|---|---|\n| Documento | AJ-HEADER-001 |\n| Versão | 1.1 |\n| Data | 06/12/2026 |\n| Status funcional e visual | Definido |\n| Abrangência | Inicialização, AUTH, Onboarding, Home e Pós-Home |\n| Componentes | `header`, `brand`, `title_header` |\n| Layout | `base` |\n| Fonte | Projeto 13 — telas, jornadas e componentes canônicos; definição de Login confirmada pelo responsável do produto |\n| Destino | `docs/AdvogadoJa_Headers_Definicao_v1.1.md` |\n\n> Especificação consolidada a partir do material de telas e jornadas do Projeto 13, com a definição de Login confirmada pelo responsável do produto na revisão 1.1. O Front atual não integra o escopo nem serve como fonte de comparação. Os códigos H0–H3 são identificadores documentais para facilitar a leitura; os IDs canônicos permanecem inalterados. O status definido refere-se à composição visual e às regras registradas no contrato, não à homologação de rotas, serviços ou permissões não descritos nele.\n\n## 1. Objetivo e escopo\n\nO aplicativo reutiliza uma única definição de cabeçalho (`header`) e uma única definição de marca (`brand`). A barra de título (`title_header`) é um componente separado. Cada tela fornece as propriedades adequadas à etapa de sua jornada, sem duplicar a árvore visual dos componentes. A identificação do perfil não é o título da página. A Home não é substituída ao entrar em uma área adicional.\n\nA especificação abrange as telas de abertura, autenticação, cadastro, onboarding Cliente e Advogado, Homes e telas Pós-Home, incluindo Estudante, Escritório e telas comuns. A classificação de jornadas é a organização de apresentação de `jornadas.js`, não uma definição de novas rotas. Não se documentam aqui os conteúdos particulares do Main, a lógica de autenticação ou os itens do menu em detalhe.\n\n## 2. Estrutura hierárquica e regiões\n\n```text\nLayout Base (base)\n├── header_region [slot header]\n│   └── header\n│       ├── menu_button [condicional]\n│       ├── header_brand → brand\n│       │   ├── brand_logo\n│       │   └── brand_labels\n│       │       ├── brand_name: AdvogadoJá + Plus\n│       │       └── subtitle [condicional]\n│       ├── header_space\n│       └── notifications_button [condicional]\n│           ├── bell\n│           └── badge [condicional]\n├── title_region [slot title]\n│   └── title_header → título da página\n├── main_region [slot main]\n├── footer_region [slot footer]\n└── overlay_region [slot overlay]\n    └── menu_drawer [quando a página o utiliza e abre]\n```\n\n| Região | Definição canônica |\n|---|---|\n| Base | Largura e altura 100%; mínimos zero; posição relativa; fundo `#eef2f6` |\n| Header, título e footer | Largura 100%; mínimo horizontal zero; `flexShrink: 0`; regiões vazias ocultas |\n| Main | Área flexível, `flexGrow: 1`, `flexBasis: 0%`, mínimos zero, rolagem vertical, horizontal oculta; padding 20/18/24/18 px (topo/direita/base/esquerda) |\n| Main full bleed | Padding zero quando `layout.fullBleed` for verdadeiro |\n| Overlay | Posição absoluta, quatro lados zero, `zIndex: 100`; não desloca o Main |\n\nO cabeçalho e a barra de título não rolam junto com o Main no Layout Base. Não são dois headers concorrentes: a marca/contexto pertence à primeira faixa e o nome da tela à segunda. Uma região ausente não reserva altura.\n\n## 3. Especificação visual\n\nTodos os valores abaixo são extraídos de `structure.styles.rules` dos componentes canônicos. As dimensões são regras do contrato, não medidas deduzidas de uma captura.\n\n### 3.1. Cabeçalho compartilhado (`header`)\n\n| Elemento | Propriedade | Valor |\n|---|---|---|\n| Barra | Largura / altura mínima | 100% / 64 px |\n| Barra | Fundo / texto | `#10233f` / `#ffffff` |\n| Barra | Padding vertical / horizontal | 10 px / 18 px |\n| Barra | Alinhamento / gap | Centro / 10 px |\n| Barra | Encolhimento | `flexShrink: 0` |\n| Espaço flexível | Crescimento / mínimo | 1 / 0 |\n| Botões menu e sino | Dimensões | 40 × 40 px |\n| Botões | Fundo / texto | `#ffffff14` / `#ffffff` |\n| Botões | Raio / gap interno | 10 px / 4 px |\n| Botões | Composição | Coluna, centralizada; posição relativa; não encolhe |\n| Hambúrguer | Três linhas | 18 × 2 px cada; brancas; raio 2 px |\n| Sino | Dimensões / ajuste | 22 × 22 px / contain |\n| Badge | Posição | Absoluta, topo 1 px e direita 1 px |\n| Badge | Fundo / texto | `#d9b65b` / `#10233f` |\n| Badge | Tipografia | 10 px, peso 800, centrada |\n| Badge | Largura mínima / raio | 15 px / 10 px |\n\n### 3.2. Marca (`brand`)\n\n| Elemento | Definição |\n|---|---|\n| Grupo | Linha, gap 9 px, alinhamento central, mínimo horizontal zero |\n| Símbolo | SVG original incorporado no contrato; 28 × 28 px; contain; não encolhe; alt AdvogadoJá Plus |\n| Nome | AdvogadoJá, branco, 16 px, peso 800 |\n| Sufixo | Plus, dourado `#d9b65b`, 10 px, peso 800 |\n| Linha do nome | Gap 2 px, alinhamento central, permite quebra (`flexWrap: wrap`) |\n| Coluna de textos | Mínimo zero, justificação central |\n| Subtítulo | 10 px, peso 600, `#dbe3ee`; só aparece se recebido |\n\nO símbolo é o asset da definição `brand`, não um ícone genérico de balança. Não há avatar, OAB, plano, saldo ou identificação de escritório nesta barra. A fonte familiar não é fixada nas regras desses três componentes; não se introduz uma família nova nesta especificação.\n\n### 3.3. Barra de título (`title_header`)\n\n| Elemento | Definição |\n|---|---|\n| Fundo | Branco `#ffffff` |\n| Largura / altura mínima | 100% / 40 px |\n| Padding | 9 px vertical; 18 px horizontal |\n| Alinhamento | Centro no eixo transversal; texto no início |\n| Divisor inferior | 1 px sólido `#dbe3ee` |\n| Texto | 13 px, peso 700, `#10233f`, line-height 19 px |\n| Quebra | `overflowWrap: anywhere` |\n| Encolhimento | `flexShrink: 0` |\n\nA barra recebe apenas `title`. Não contém automaticamente botão Voltar, sino, breadcrumbs, etapa de progresso ou menu. Controles particulares pertencem à estrutura da tela que os define.\n\n## 4. Tipos de header e matriz de visibilidade\n\n| Código | Contexto | Marca | Subtítulo | Menu | Sino | Badge | Barra de título |\n|---|---|---|---|---|---|---|---|\n| H0 | Splash e Boas-vindas | Não via `header` | Não | Não | Não | Não | Não |\n| H1 | AUTH: autenticação e cadastro | Sim | Oculto | Não | Não | Não | Sim |\n| H2-C | Onboarding Cliente | Sim | Cliente | Não | Não | Não | Sim |\n| H2-A | Onboarding Advogado | Sim | Advogado | Não | Não | Não | Sim |\n| H3-C | Home/Pós-Home Cliente | Sim | Cliente | Sim | Sim | Condicional | Sim |\n| H3-A | Home/Pós-Home Advogado | Sim | Advogado | Sim | Sim | Condicional | Sim |\n\nH2-C/H2-A são variantes de H2; H3-C/H3-A são variantes de H3. H0 é ausência do componente compartilhado, não uma quarta árvore de cabeçalho. Estudante e Escritório usam H3 do perfil original; não criam um perfil novo no header. A barra de título pode identificar a área acessada independentemente do subtítulo.\n\n```text\nH1 — autenticação (ex.: recuperação)\n┌──────────────────────────────────────┐\n│ [símbolo] AdvogadoJá Plus             │ azul-marinho\n├──────────────────────────────────────┤\n│ Recuperação de senha                 │ branco\n└──────────────────────────────────────┘\nH2 — onboarding\n┌──────────────────────────────────────┐\n│ [símbolo] AdvogadoJá Plus             │\n│           Cliente                     │\n├──────────────────────────────────────┤\n│ Localização                          │\n└──────────────────────────────────────┘\nH3 — área autenticada\n┌──────────────────────────────────────┐\n│ [☰] [símbolo] AdvogadoJá Plus   [sino]│\n│                Advogado           2  │\n├──────────────────────────────────────┤\n│ Início                               │\n└──────────────────────────────────────┘\n```\n\nOs esquemas representam hierarquia, não escala. As medidas normativas estão na seção 3.\n\n## 5. Inicialização e AUTH\n\n- Splash (`splash`) e Boas-vindas (`welcome`) não instanciam `header` nem `title_header`; preservam a composição própria de abertura. Isso não significa ausência de marca no conteúdo próprio.\n- Login (`login`) usa H1 com a barra branca compartilhada (`title_header`) e título literal `Login`, sem identificação de perfil, menu ou notificações.\n- Recuperação de senha, Redefinição de senha e Criar conta usam H1 e seus títulos.\n- Cadastro, dados pessoais, termos, revisão, leitura de documentos legais e conclusão do cadastro continuam com H1, sem identificação de perfil, hambúrguer ou sino.\n- Em `registration_legal_document`, o título alterna entre `Termos de Uso` e `Política de Privacidade`, preservando a capitalização do contrato.\n\nA seleção do tipo de conta não implica a habilitação automática do menu ou sino durante o cadastro. A composição segue a instância da tela e seu estado.\n\n## 6. Onboarding e exceção Escritório\n\n### Cliente\n\n`client_onboarding_location`, `client_contact_preferences` e `client_onboarding_complete` usam marca com subtítulo literal Cliente, menu e notificações desabilitados. A barra de título apresenta respectivamente Localização, Preferências de contato (opcional) e Onboarding concluído.\n\n### Advogado\n\nDados da OAB, Dados profissionais, Dados acadêmicos, Áreas de atuação, Perfil profissional, Disponibilidade inicial, Revisão profissional e Escolha de escritório (opcional) usam marca com subtítulo literal Advogado, sem menu nem sino, com título específico.\n\n### Criação de escritório (`office_create`)\n\n| Estado canônico | Estrutura | Header | Título |\n|---|---:|---|---|\n| 0 — Cadastro inicial · Inicial | 0 | H2-A | Dados do escritório (opcional) |\n| 1 — Área profissional · Criar escritório | 1 | H3-A, sino sem badge | Criar escritório |\n\nA mesma entidade possui duas estruturas de acordo com o estado. Não determinar sua composição apenas pela classificação da jornada: `jornadas.js` a apresenta no onboarding de Advogado e Escritório, mas o estado 1 tem header interno. Esta é a exceção explícita do catálogo.\n\n## 7. Homes e Pós-Home\n\n| Home | ID | Subtítulo | Barra de título |\n|---|---|---|---|\n| Cliente | `client_home` | Cliente | Início |\n| Advogado | `lawyer_home` | Advogado | Início |\n| Estudante | `student_home` | Perfil de origem (Cliente ou Advogado) | Home Estudante |\n| Escritório | `office_home` | Advogado | Escritório |\n\nO header interno recebe `subtitle: {\"ref\":\"context.profileLabel\"}`. OAB validada ou pendente, Online/Offline, plano Estudante e vínculo com Escritório afetam o contexto e o menu, não a existência do cabeçalho interno. O hambúrguer e o sino permanecem presentes nos estados internos. O indicador de notificações é controlado separadamente.\n\nAs páginas Pós-Home de solicitações, contatos, perfil, atendimentos, agenda, configurações, planos, cursos, dados de escritório, suporte, documentos legais internos e notificações mantêm o mesmo H3. O título específico vem da página/estado, não do perfil. O acesso à oferta de planos e o aviso de acesso restrito de Estudante também possuem H3 no contrato; a presença de header não comprova permissão de uso de um módulo.\n\nA área IA Jurídica está fora deste inventário de telas do contrato: não há instância de header IA específica entre as 80 páginas examinadas. Não se cria uma quarta composição por inferência. As regras do menu da IA não são alteradas neste documento.\n\n## 8. Notificações e variações de estado\n\n- `showNotifications` controla a presença do botão inteiro, com o nome acessível Notificações.\n- `notificationIcon` fornece o SVG do sino; o ícone é decorativo dentro do botão identificado.\n- `notificationCount` controla o badge por `visibleWhen` na árvore. Valor vazio oculta o badge, sem ocultar o sino.\n- Os exemplos do contrato incluem `\"2\"`, `\"3\"`, `\"\"` e o número `2` na página Planos e benefícios. O tipo declarado é string; os valores representam exemplos visuais, não uma quantidade permanente de notificações. A diferença numérica está registrada para rastreabilidade.\n- O contrato não descreve regra de limite máximo, `99+`, sincronização, leitura, atualização em tempo real ou tratamento de strings como `\"0\"`. Não se estabelece comportamento não descrito pela fonte.\n\n| Entidade | Estados | Composição |\n|---|---|---|\n| `lawyer_home` | 0, 1, 2 | Header com badge 2 |\n| `lawyer_home` | 3 — Sem notificações não lidas | Header sem badge |\n| `office_home` | 0, 1, 2, 3 | Header com badge 2 |\n| `office_home` | 8 — Escritório · apresentação alternativa | Header sem badge |\n| `notifications` | 0 | Header com badge 2 |\n| `notifications` | 1 e 2 | Header sem badge |\n\nEm `lawyer_home` e `office_home`, duas instâncias são condicionadas por `state.id`; apenas uma aparece em cada estado. Não são cabeçalhos simultâneos. O inventário adiante também registra as diferenças em páginas comuns de suporte e documentos legais.\n\n## 9. Identificadores, propriedades e contratos\n\n| Componente | Propriedade | Tipo declarado | Obrigatória | Papel |\n|---|---|---|---|---|\n| header | subtitle | string | Não | Perfil opcional; encaminhado a brand |\n| header | showMenu | boolean | Não | Visibilidade do botão de menu |\n| header | showNotifications | boolean | Não | Visibilidade do botão de notificações |\n| header | menuNodeRef | string | Não | Referência do nó de ação do menu |\n| header | notificationsNodeRef | string | Não | Referência do nó de ação de notificações |\n| header | notificationIcon | string | Não | Fonte do ícone |\n| header | notificationCount | string | Não | Texto e visibilidade do badge |\n| brand | subtitle | string | Não | Texto de contexto |\n| title_header | title | string | Sim | Texto da barra de título |\n\n`layoutRegion` pertence à configuração da instância, não à lista de propriedades funcionais do componente. O estado próprio dos três componentes é `0 — Padrão`, sem interações próprias; as páginas vinculam ações por `nodeRef`.\n\n### Exemplo de instanciação de header interno\n\n```json\n{\n  \"id\": \"shared_header_header\",\n  \"componentRef\": \"header\",\n  \"properties\": {\n    \"layoutRegion\": \"header\",\n    \"subtitle\": {\"ref\": \"context.profileLabel\"},\n    \"showMenu\": true,\n    \"showNotifications\": true,\n    \"menuNodeRef\": \"header_0\",\n    \"notificationsNodeRef\": \"header_2\",\n    \"notificationCount\": \"2\"\n  }\n}\n```\n\nRecorte de `client_home`, omitindo apenas a longa propriedade `notificationIcon` para leitura; o SVG original permanece obrigatório para reproduzir a aparência da instância. As referências de ação são locais à página e não devem ser copiadas automaticamente para outra tela.\n\n```json\n{\n  \"id\": \"shared_title_0\",\n  \"componentRef\": \"title_header\",\n  \"properties\": {\"title\": \"Início\", \"layoutRegion\": \"title\"}\n}\n```\n\n## 10. Dados de contexto, composição e transições\n\nO estúdio define os contextos `client` e `lawyer`, com `profileLabel` respectivamente Cliente e Advogado. `studentPlan`, `officeLink`, `oab`, `online`, `availabilityLabel` e `availabilityDescription` são dados do contexto visual. A identidade de perfil permanece quando o usuário navega pelas áreas adicionais. O rótulo do header não deve ser substituído por Estudante ou Escritório nesses contextos.\n\n| Transição visual | Resultado |\n|---|---|\n| Abertura → AUTH | H0 para H1 conforme página |\n| Login → recuperação | H1 permanece; o título muda de Login para Recuperação de senha |\n| Cadastro → onboarding | H1 para H2 com perfil correspondente |\n| Onboarding → Home | H2 para H3 com menu e sino |\n| Home → Pós-Home | H3 permanece; título acompanha a página |\n| Home → Estudante/Escritório | H3 mantém perfil de origem |\n| Alteração de notificações | Alteração do badge; estrutura do header preservada |\n| Alteração de OAB, plano, vínculo ou disponibilidade | Menu contextual; sem troca de tipo de header interno |\n\nA tabela descreve a composição visual entre etapas, não confirma uma transição navegacional ou rota de produção. Os estados e estruturas de cada entidade continuam sendo a autoridade para seleção da instância.\n\n## 11. Interações, acessibilidade e responsividade\n\n### 11.1 Menu e notificações\n\nO nó `menu_button` tem `accessibleName: Abrir menu`. A página que utiliza `menu_drawer` mantém `local.menuOpen`, inicialmente falso nos exemplos de Home; a ação de abertura define verdadeiro e a ação de fechamento define falso. O menu é overlay e seu conteúdo respeita o contexto do perfil. O header não altera o Main nem recria os itens do menu.\n\nO botão de notificações tem `accessibleName: Notificações`; `notificationsNodeRef` identifica a origem de interação. A página canônica `notifications` existe e possui título Notificações. A presença do botão e sua referência não equivalem a uma saída de navegação confirmada: por exemplo, as listas `routes` e `exits` em `client_home` e `lawyer_home` estão vazias. Não inventar URL, destino confirmado ou ação de marcar como lida onde a jornada não os define.\n\n### 11.2 Acessibilidade\n\nPreservar `role: banner` de `header_root`, nomes acessíveis dos botões, alt da marca e alt vazio do sino. Não renderizar botões condicionais ausentes como controles vazios. A barra de título permite quebra textual; não recortar títulos longos para impor altura fixa. As verificações de foco e legibilidade em diferentes tamanhos são critérios de revisão visual, não certificação de acessibilidade.\n\n### 11.3 Viewports do estúdio\n\n| Dimensões | Rótulo |\n|---|---|\n| 390 × 740 | Celular — referência |\n| 360 × 720 | Celular |\n| 320 × 640 | Celular compacto |\n| 540 × 900 | Tablet |\n| 720 × 960 | Amplo |\n| 1024 × 800 | Desktop |\n\nManter largura relativa, alturas mínimas, botões sem encolhimento, marca com possibilidade de quebra e título com quebra de palavras. Não assumir altura fixa de 64 ou 40 px. Verificar o espaço disponível e a ausência de sobreposição em cada viewport. O contrato não especifica um segundo header desktop nem regras específicas de safe area.\n\n## 12. Arquitetura e limites do contrato\n\nO contrato de telas usa `schemaVersion: 2.0.0-visual-draft`. O documento funcional está definido para o desenho existente; o nome técnico do schema não é alterado. As definições de `header`, `brand` e `title_header` em `dados/modulo_1/contrato_aplicacao.json` e `dados/modulo_2/componentes.json` são idênticas. O componente de cabeçalho depende transitivamente de brand. As telas fornecem dados e vínculos locais, e o Layout Base resolve regiões. Não criar um componente duplicado por página ou jornada.\n\nA visibilidade de componentes não constitui autorização de backend. O contexto de prévia é local, e as condições de exibição não são autenticação nem comprovação de assinatura. Serviços de sessão, notificação e autorização não são definidos pelos headers. Este documento não atribui regras de produção não descritas nas fontes.\n\n## 13. Critérios de aceite visual e funcional\n\nOs cenários abaixo são verificações da definição, não testes de implementação já executados.\n\n| ID | Cenário | Resultado esperado |\n|---|---|---|\n| H-01 | Splash | Sem header compartilhado nem barra de título |\n| H-02 | Boas-vindas | Sem header compartilhado nem barra de título |\n| H-03 | Login | Marca sem subtítulo, menu ou sino; barra branca com título Login |\n| H-04 | Recuperação de senha | H1 com título correto |\n| H-05 | Redefinição de senha | H1 com título correto |\n| H-06 | Criar conta | H1, sem perfil no header |\n| H-07 | Cadastro concluído | H1, sem menu e sino |\n| H-08 | Leitura legal no cadastro | H1; títulos variam conforme documento |\n| H-09 | Onboarding Cliente | H2-C, sem menu e sino |\n| H-10 | Onboarding Advogado | H2-A, sem menu e sino |\n| H-11 | office_create estado 0 | H2-A e Dados do escritório (opcional) |\n| H-12 | office_create estado 1 | H3-A e Criar escritório, sino sem badge |\n| H-13 | Home Cliente | H3-C, título Início |\n| H-14 | Home Advogado | H3-A, título Início |\n| H-15 | OAB pendente na Home | H3-A preservado |\n| H-16 | Advogado Offline | H3-A preservado |\n| H-17 | Home Advogado estado 3 | Sino presente sem badge |\n| H-18 | Home Escritório estados 0–3 | Somente um H3-A com badge 2 |\n| H-19 | Home Escritório estado 8 | Somente um H3-A sem badge |\n| H-20 | Home Estudante como Cliente | Subtítulo Cliente |\n| H-21 | Home Estudante como Advogado | Subtítulo Advogado |\n| H-22 | Escritório | Subtítulo Advogado, título Escritório |\n| H-23 | Planos e benefícios | H3, título Planos e benefícios |\n| H-24 | Notificações com registros | H3 com badge do estado |\n| H-25 | Notificações sem registros | H3 sem badge e sino presente |\n| H-26 | Documento legal interno | H3 com título do documento correto |\n| H-27 | Suporte comum | Subtítulo corresponde ao contexto |\n| H-28 | Menu aberto | local.menuOpen verdadeiro; overlay sem deslocar Main |\n| H-29 | Menu fechado | local.menuOpen falso |\n| H-30 | Região de título vazia | Nenhuma faixa branca reservada |\n| H-31 | Rolagem do Main | Header e título ficam na região superior |\n| H-32 | Marca | SVG, cores, tamanhos e pesos conforme contrato |\n| H-33 | Menu e sino | Botões 40 × 40, ícones e cores conforme contrato |\n| H-34 | Badge | Posição, cor, raio e tipografia conforme contrato |\n| H-35 | Título longo | Quebra sem corte imposto por altura fixa |\n| H-36 | Viewport 320 × 640 | Sem sobreposição; verificar quebra da marca e título |\n| H-37 | Viewports 360 e 390 | Verificar espaçamento e legibilidade |\n| H-38 | Viewports 540, 720 e 1024 | Mesmo padrão, largura relativa |\n| H-39 | Acessibilidade | Banner, nomes e alts preservados |\n| H-40 | Reutilização | Uma definição por componente, instâncias por página/estado |\n\n## 14. Inventário completo e rastreabilidade\n\n### 14.1 Inventário por página e estado\n\nO quadro a seguir foi extraído programaticamente das estruturas referenciadas pelos estados do contrato de telas, com a barra de título Login atualizada conforme a definição da revisão 1.1. H2 representa onboarding e H3 representa header interno; os subtítulos são especificados nas seções anteriores. O badge “—” indica ausência. Cada linha agrega estados com a mesma configuração de header, título e badge. O nome da página e o título da barra podem divergir legitimamente. Não são URLs.\n\n**Total:** 80 páginas únicas e 287 estados; H0: 2 estados; H1: 10; H2: 12; H3: 263. A contagem considera o contrato desta versão do ZIP, não números de versões anteriores registrados nos documentos históricos.\n\n| ID da página | Nome | Estados (IDs) | Tipo | Título da barra | Badge |\n|---|---|---|---|---|---|\n| `login` | Login | 0 | H1 | Login | — |\n| `password_recovery` | Recuperação de senha | 0 | H1 | Recuperação de senha | — |\n| `password_reset` | Redefinição de senha | 0 | H1 | Redefinição de senha | — |\n| `account_type` | Criar conta | 0 | H1 | Criar conta | — |\n| `registration_complete` | Cadastro concluído | 0 | H1 | Cadastro concluído | — |\n| `consents` | Termos e privacidade | 0 | H1 | Termos e privacidade | — |\n| `identification` | Dados pessoais | 0 | H1 | Dados pessoais | — |\n| `registration_review` | Revisão do cadastro | 0 | H1 | Revisão do cadastro | — |\n| `client_contacts` | Contatos liberados | 0, 1, 2, 3 | H3 | Contatos liberados | 2 |\n| `experience_review` | Avaliar experiência | 0 | H3 | Avaliar atendimento | 2 |\n| `external_contact_notice` | Aviso antes do WhatsApp | 0 | H3 | Contato externo | 2 |\n| `client_home` | Home Cliente | 0, 2, 3, 4, 5 | H3 | Início | 2 |\n| `client_contact_preferences` | Preferências de contato (opcional) | 0 | H2 | Preferências de contato (opcional) | — |\n| `client_onboarding_complete` | Onboarding concluído | 0 | H2 | Onboarding concluído | — |\n| `client_onboarding_location` | Localização | 0 | H2 | Localização | — |\n| `professional_profile` | Perfil público do profissional | 0, 1, 2, 3, 4, 5, 6 | H3 | Perfil profissional | 2 |\n| `client_profile` | Meu perfil | 0, 1 | H3 | Meu perfil | 2 |\n| `request_close` | Encerrar solicitação | 0 | H3 | Motivo do encerramento | 2 |\n| `client_request_detail` | Detalhe da solicitação | 0, 1, 2, 3, 4, 5, 6 | H3 | Detalhe da solicitação | 2 |\n| `client_requests` | Minhas solicitações | 0, 1, 2, 3 | H3 | Minhas solicitações | 2 |\n| `client_settings` | Configurações | 0, 1 | H3 | Configurações | 2 |\n| `client_support` | Suporte | 0 | H3 | Suporte | 2 |\n| `client_support` | Suporte | 1 | H3 | Suporte | — |\n| `legal_document` | Documento legal | 0 | H3 | Termos de uso | 2 |\n| `legal_document` | Documento legal | 1 | H3 | Política de privacidade | 2 |\n| `legal_document` | Documento legal | 2 | H3 | Termos de uso | — |\n| `legal_document` | Documento legal | 3 | H3 | Política de privacidade | — |\n| `notifications` | Notificações | 0 | H3 | Notificações | 2 |\n| `notifications` | Notificações | 1, 2 | H3 | Notificações | — |\n| `support_contact` | Falar com o suporte | 0 | H3 | Falar com o suporte | 2 |\n| `support_contact` | Falar com o suporte | 1 | H3 | Falar com o suporte | — |\n| `support_help` | Central de ajuda | 0 | H3 | Central de ajuda | 2 |\n| `support_help` | Central de ajuda | 1 | H3 | Central de ajuda | — |\n| `support_tickets` | Meus chamados | 0, 1, 2 | H3 | Meus chamados | 2 |\n| `support_tickets` | Meus chamados | 3 | H3 | Meus chamados | — |\n| `student_academic` | Dados acadêmicos | 0, 1, 2, 3 | H3 | Dados acadêmicos | — |\n| `student_access` | Aviso de acesso restrito | 0 | H3 | Aviso de acesso restrito | — |\n| `student_catalog` | Catálogo de cursos | 0, 1 | H3 | Catálogo de cursos | — |\n| `student_checkout` | Checkout do Plano Estudante | 0, 1 | H3 | Checkout do Plano Estudante | — |\n| `student_complete` | Contratação concluída | 0 | H3 | Contratação concluída | — |\n| `student_course` | Módulos do curso | 0, 1 | H3 | Módulos do curso | — |\n| `student_courses` | Meus cursos | 0, 1, 2 | H3 | Meus cursos | — |\n| `student_history` | Histórico do Plano Estudante | 0, 1 | H3 | Histórico do Plano Estudante | — |\n| `student_home` | Home Estudante | 0, 1, 2, 3 | H3 | Home Estudante | — |\n| `student_plan` | Planos Estudante | 0 | H3 | Planos Estudante | — |\n| `student_subscription` | Minha assinatura | 0, 1, 2, 3 | H3 | Minha assinatura | — |\n| `splash` | Splash | 0 | H0 | — | — |\n| `welcome` | Boas-vindas | 0 | H0 | — | — |\n| `lawyer_aceitar_contato` | Aceitar contato | 0 | H3 | Aceitar contato | — |\n| `lawyer_agenda_semanal` | Agenda semanal | 0 | H3 | Agenda | 3 |\n| `lawyer_analise_da_solicitacao` | Análise da solicitação | 0 | H3 | Análise da solicitação | — |\n| `lawyer_assinatura` | Assinatura | 0 | H3 | Assinatura | — |\n| `lawyer_atendimentos` | Atendimentos | 0 | H3 | Atendimentos | — |\n| `lawyer_configuracoes` | Configurações | 0 | H3 | Configurações | — |\n| `lawyer_consentimentos` | Consentimentos | 0 | H3 | Consentimentos | — |\n| `lawyer_contato_liberado` | Contato liberado | 0 | H3 | Contato liberado | — |\n| `lawyer_disponibilidade` | Disponibilidade | 0 | H3 | Disponibilidade | — |\n| `lawyer_historico_de_assinatura` | Histórico de assinatura | 0 | H3 | Histórico de assinatura | — |\n| `lawyer_home` | Home Advogado | 0, 1, 2 | H3 | Início | 2 |\n| `lawyer_home` | Home Advogado | 3 | H3 | Início | — |\n| `lawyer_meu_perfil` | Meu perfil | 0 | H3 | Meu perfil | — |\n| `office_adicionar_advogado` | Adicionar advogado | 0 | H3 | Adicionar advogado | — |\n| `office_create` | Dados do escritório (opcional) | 0 | H2 | Dados do escritório (opcional) | — |\n| `office_create` | Dados do escritório (opcional) | 1 | H3 | Criar escritório | — |\n| `office_data` | Dados do escritório | 0, 1 | H3 | Dados do escritório | 2 |\n| `office_distribuicao_interna` | Distribuição interna | 0 | H3 | Distribuição interna | — |\n| `office_equipe_juridica` | Equipe jurídica | 0 | H3 | Equipe jurídica | — |\n| `office_home` | Escritório | 0, 1, 2, 3 | H3 | Escritório | 2 |\n| `office_home` | Escritório | 8 | H3 | Escritório | — |\n| `office_invitation` | Convite de escritório | 0 | H3 | Convite de escritório | — |\n| `office_invites` | Convites | 0, 1 | H3 | Convites | 2 |\n| `office_link` | Vínculo com escritório | 0 | H3 | Vínculo com escritório | — |\n| `office_overview_distribution` | Visão da distribuição | 0, 1 | H3 | Distribuição interna | 2 |\n| `office_overview_team` | Visão da equipe | 0, 1 | H3 | Equipe jurídica | 2 |\n| `lawyer_academic` | Dados acadêmicos | 0 | H2 | Dados acadêmicos | — |\n| `lawyer_areas` | Áreas de atuação | 0 | H2 | Áreas de atuação | — |\n| `lawyer_availability` | Disponibilidade inicial | 0 | H2 | Disponibilidade inicial | — |\n| `lawyer_oab` | Dados da OAB | 0 | H2 | Dados da OAB | — |\n| `office_intent` | Escolha de escritório (opcional) | 0 | H2 | Escolha de escritório (opcional) | — |\n| `lawyer_professional` | Dados profissionais | 0 | H2 | Dados profissionais | — |\n| `lawyer_public` | Perfil profissional | 0 | H2 | Perfil profissional | — |\n| `lawyer_review` | Revisão profissional | 0 | H2 | Revisão profissional | — |\n| `lawyer_pagamento` | Pagamento | 0 | H3 | Pagamento | — |\n| `lawyer_planos` | Planos | 0 | H3 | Planos | 3 |\n| `lawyer_preferencias_de_atendimento` | Preferências de atendimento | 0 | H3 | Preferências Atendimento | — |\n| `lawyer_recusar_solicitacao` | Recusar solicitação | 0 | H3 | Recusar solicitação | — |\n| `lawyer_solicitacoes_recebidas` | Solicitações recebidas | 0 | H3 | Solicitações recebidas | — |\n| `lawyer_termos_e_privacidade` | Termos e privacidade | 0 | H3 | Termos e privacidade | — |\n| `lawyer_validacao_da_oab` | Validação da OAB | 0 | H3 | Validação da OAB | — |\n| `plans` | Planos e benefícios | 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144 | H3 | Planos e benefícios | 2 |\n| `registration_legal_document` | Leitura de documentos legais | 0 | H1 | Termos de Uso | — |\n| `registration_legal_document` | Leitura de documentos legais | 1 | H1 | Política de Privacidade | — |\n\n### 14.2 Fontes internas do Projeto 13\n\n| Arquivo | Uso |\n|---|---|\n| `dados/modulo_1/contrato_aplicacao.json` | Estruturas, estados, propriedades, estilos, interações e layout das páginas e componentes |\n| `dados/modulo_1/estudio.json` | Contextos, viewports e catálogo de prévia |\n| `dados/modulo_2/componentes.json` | Definições compartilhadas de header, brand e title_header |\n| `dados/modulo_2/visoes.json` | Instância de demonstração do header interno |\n| `jornadas.js` | Classificação AUTH, Onboarding, Home e Pós-Home |\n| `docs/AdvogadoJa_Modelo_Canonico_Construcao_JSON_Projeto13.md` | Regiões, reutilização e composição canônica |\n| `docs/Atualizacao_Homes_e_Contextos.md` | Preservação do perfil e contextualização de menu/header |\n\n**Validação documental:** inspeção das três definições compartilhadas, comparação entre os módulos 1 e 2, leitura das estruturas e dos estados de todas as páginas e conferência das exceções. O Front atual não foi utilizado como fonte. Na revisão 1.1, o Login passa a incluir a instância de title_header com título Login por definição expressa do responsável do produto; a estrutura original de login do contrato ainda não contém essa instância. Não houve alteração no ZIP original, nas telas ou jornadas, nem execução dos cenários de aceite em uma aplicação.\n";const $=id=>document.getElementById(id);const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function preview(type,profile,title,badge){let internal=type==='H3',show=type!=='H0';return `<div class="frame">${show?`<div class="canon-header" role="banner">${internal?'<span class="canon-button" aria-label="Abrir menu (prévia)"><i></i><i></i><i></i></span>':''}<div class="canon-brand"><img src="${LOGO}" alt="AdvogadoJá Plus"><div class="brand-labels"><div class="brand-name">AdvogadoJá <small>Plus</small></div>${type==='H2'||internal?`<div class="profile">${esc(profile)}</div>`:''}</div></div><div class="canon-space"></div>${internal?`<span class="canon-button" aria-label="Notificações (prévia)"><img src="${BELL}" alt="">${badge&&badge!=='—'?`<span class="count">${esc(badge)}</span>`:''}</span>`:''}</div>${title&&title!=='—'?`<div class="canon-title">${esc(title)}</div>`:''}`:''}<div class="main-slot">${show?'Região Main · conteúdo da tela':'Composição própria de abertura · sem header compartilhado'}</div></div>`}const samples=[['H0','Splash / Boas-vindas','H0','','',''],['H1 · Login','Barra branca com título Login','H1','','Login',''],['H1 · AUTH','Recuperação de senha','H1','','Recuperação de senha',''],['H2-C','Onboarding Cliente','H2','Cliente','Localização',''],['H2-A','Onboarding Advogado','H2','Advogado','Dados da OAB',''],['H3-C','Home / Pós-Home Cliente','H3','Cliente','Minhas solicitações','2'],['H3-A','Home / Pós-Home Advogado','H3','Advogado','Atendimentos',''],['H3-A · badge','Exemplo da Home Advogado','H3','Advogado','Início','2']];$('gallery').innerHTML=samples.map(([name,desc,...args])=>`<article class="sample"><h3>${esc(name)}</h3><p>${esc(desc)}</p>${preview(...args)}</article>`).join('');function demo(){let t=$('demoType').value,p=$('demoProfile').value,ti=$('demoTitle').value,b=$('demoBadge').value;$('demo').innerHTML=preview(t,p,ti,b);$('demo').firstElementChild.style.width=$('demoWidth').value+'px';$('demoProfile').disabled=t==='H0'||t==='H1';$('demoTitle').disabled=t==='H0';$('demoBadge').disabled=t!=='H3';}document.querySelectorAll('.demo-controls input,.demo-controls select').forEach(el=>el.addEventListener('input',demo));demo();const norm=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();function filter(){let q=norm($('search').value.trim()),type=$('type').value,b=$('badgeFilter').value;let shown=0,states=0,pages=new Set();document.querySelectorAll('#inventory tbody tr').forEach((tr,i)=>{let r=ROWS[i],visible=(!q||norm(r.join(' ')).includes(q))&&(!type||r[3]===type)&&(!b||tr.dataset.badge===b);tr.hidden=!visible;if(visible){shown++;pages.add(r[0]);states+=r[2].split(',').length}});$('rowcount').textContent=`${pages.size} páginas · ${states} estados · ${shown} linhas visíveis`;}['search','type','badgeFilter'].forEach(id=>$(id).addEventListener('input',filter));$('reset').onclick=()=>{['search','type','badgeFilter'].forEach(id=>$(id).value='');filter()};filter();function context(r){if(r[3]==='H2')return r[0].startsWith('client_')?'Cliente':'Advogado';if(r[0].startsWith('lawyer_')||r[0].startsWith('office_'))return 'Advogado';if(r[0].startsWith('client_'))return 'Cliente';return 'Cliente'}let active;function renderModal(){let r=ROWS[active];$('modalPreview').innerHTML=preview(r[3],$('modalProfile').value,r[4],r[5]);}document.querySelectorAll('.preview-row').forEach(btn=>btn.onclick=()=>{active=Number(btn.dataset.row);let r=ROWS[active];$('modalTitle').textContent=r[1];$('modalInfo').textContent=`${r[0]} · ${r[3]} · Estado(s): ${r[2]} · Badge: ${r[5]}`;$('modalProfile').value=context(r);$('modalProfileLabel').hidden=r[3]==='H0'||r[3]==='H1'||r[3]==='H2'||r[0].startsWith('client_')||r[0].startsWith('lawyer_')||r[0].startsWith('office_');renderModal();$('reader').showModal()});$('modalProfile').onchange=renderModal;$('close').onclick=()=>$('reader').close();$('download').onclick=()=>{let u=URL.createObjectURL(new Blob([SOURCE],{type:'text/markdown;charset=utf-8'}));let a=document.createElement('a');a.href=u;a.download='AdvogadoJa_Headers_Definicao_v1.1.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};$('print').onclick=()=>window.print();</script></body></html>

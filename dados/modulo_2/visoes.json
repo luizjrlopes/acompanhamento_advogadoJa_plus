@@ -1,0 +1,79 @@
+{
+  "header": {
+    "id": "shared_header_header",
+    "componentRef": "header",
+    "properties": {
+      "layoutRegion": "header",
+      "subtitle": {
+        "ref": "context.profileLabel"
+      },
+      "showMenu": true,
+      "showNotifications": true,
+      "menuNodeRef": "header_0",
+      "notificationsNodeRef": "header_2",
+      "notificationIcon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgY29sb3I9InJnYigyNTUsIDI1NSwgMjU1KSIgc3Ryb2tlPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIGZpbGw9Im5vbmUiPjxwYXRoIGQ9Ik0xOCA4YTYgNiAwIDAgMC0xMiAwYzAgNy0zIDctMyA5aDE4YzAtMi0zLTItMy05TTEwIDIxaDQiLz48L3N2Zz4=",
+      "notificationCount": "2"
+    }
+  },
+  "menu": {
+    "id": "menu_0",
+    "componentRef": "menu_drawer",
+    "properties": {
+      "layoutRegion": "overlay",
+      "closeNodeRef": "menu_0_0",
+      "logout": {
+        "label": "Sair",
+        "nodeRef": "menu_0_1_2_0_0"
+      },
+      "version": "Versão: 1.0.55",
+      "emergency": {
+        "label": "Disque 190",
+        "nodeRef": "menu_0_1_2_1"
+      }
+    },
+    "visibleWhen": {
+      "all": [
+        {
+          "ref": "state.id",
+          "in": [
+            0,
+            2,
+            3,
+            5
+          ]
+        },
+        {
+          "ref": "local.menuOpen"
+        }
+      ]
+    }
+  },
+  "contexts": {
+    "client": {
+      "studentPlan": "none",
+      "officeLink": "none",
+      "oab": "valid",
+      "online": true,
+      "availabilityLabel": "Online",
+      "availabilityDescription": "Recebendo novas solicitações",
+      "profile": "client",
+      "profileLabel": "Cliente",
+      "initials": "CL",
+      "accountName": "Cliente",
+      "accountRole": "MINHA CONTA"
+    },
+    "lawyer": {
+      "studentPlan": "none",
+      "officeLink": "none",
+      "oab": "valid",
+      "online": true,
+      "availabilityLabel": "Online",
+      "availabilityDescription": "Recebendo novas solicitações",
+      "profile": "lawyer",
+      "profileLabel": "Advogado",
+      "initials": "DP",
+      "accountName": "Dr. Profissional",
+      "accountRole": "ADVOGADO"
+    }
+  }
+}

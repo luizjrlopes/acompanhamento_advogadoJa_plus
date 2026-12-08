@@ -1,1 +1,33 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AdvogadoJá Plus | Portal de Engenharia</title><link rel="stylesheet" href="css/global.css"><link rel="stylesheet" href="css/components.css"><link rel="stylesheet" href="css/print.css"></head><body><header><div class="brand">AdvogadoJá <i>Plus</i><small>PORTAL DE ENGENHARIA</small></div><div class="actions"><button id="access">Acesso interno</button><button id="import">Importar JSON</button><button id="export">Exportar JSON</button><button id="pdf">Exportar PDF</button></div></header><div class="shell"><aside><p class="eyebrow">ACOMPANHAMENTO</p><nav id="nav" aria-label="Módulos"></nav><p id="local-status" class="muted"></p><button id="reset">Restaurar dados publicados</button></aside><main id="main" aria-live="polite"><p>Carregando portal…</p></main></div><footer>AdvogadoJá Plus · Ambiente de planejamento e demonstração</footer><input id="file" type="file" accept=".json,application/json" hidden><dialog id="dialog"></dialog><script src="js/access-config.js"></script><script src="js/access.js"></script><script type="module" src="js/app.js"></script></body></html>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AdvogadoJá Plus · Projeto 14</title><link rel="stylesheet" href="estilo.css"><script defer src="configuracao.js"></script><script defer src="motor.js"></script></head><body>
+<header id="top">
+  <button id="toggle" aria-label="Mostrar ou ocultar menu" aria-controls="sidebar" aria-expanded="true" hidden>☰</button>
+  <a id="home" class="brand" href="#home">AdvogadoJá<sup>Plus</sup><small>PROJETO 14</small></a>
+  <a id="back" hidden></a>
+  <div id="trail" hidden></div>
+</header>
+<main id="landing">
+  <section id="start">
+    <h1>Onde você quer entrar?</h1>
+    <div class="cards">
+      <a href="#applications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>
+        <h2>Aplicações</h2><p>Acesse o Front ou gerencie os dados de demonstração no Mock.</p><span>Ver aplicações →</span></a>
+      <a href="#completion/blocks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
+        <h2>Central de Engenharia</h2><p>Explore as telas, os componentes, o banco de dados e o planejamento do projeto.</p><span>Abrir central →</span></a>
+    </div>
+  </section>
+  <section id="apps" hidden>
+    <h1>Aplicações</h1>
+    <div class="cards">
+      <a href="#applications/front"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 18h4"/></svg>
+        <h2>Front</h2><p>Navegue pelo aplicativo em React e Next.js com uma conta de demonstração.</p><span>Abrir Front →</span></a>
+      <a href="#applications/mock"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/></svg>
+        <h2>Mock</h2><p>Consulte dados fictícios e simule respostas às solicitações do aplicativo.</p><span>Abrir Mock →</span></a>
+    </div>
+    <p class="note">Front e Mock compartilham os dados de teste neste navegador. Use apenas dados fictícios.</p>
+  </section>
+</main>
+<div class="shell" id="workspace" hidden>
+  <aside id="sidebar"><div class="label">Central de Engenharia</div><nav id="nav" aria-label="Módulos"></nav></aside>
+  <main><iframe id="app-front" title="Front — AdvogadoJá Plus" hidden></iframe><iframe id="app-mock" title="Mock — Dashboard" hidden></iframe><iframe id="completion" title="Central de Conclusão" hidden></iframe><iframe id="screens" title="Telas e Jornadas" hidden></iframe><iframe id="components" title="Componentes" hidden></iframe><iframe id="map" title="Mapa de Definições" hidden></iframe><iframe id="database" title="Banco de Dados" hidden></iframe><iframe id="schedule" title="Cronograma" hidden></iframe><iframe id="tasks" title="Tarefas e Pesquisas" hidden></iframe><iframe id="deliveries" title="Entregas" hidden></iframe><iframe id="labs" title="Laboratórios" hidden></iframe></main>
+</div>
+</body></html>

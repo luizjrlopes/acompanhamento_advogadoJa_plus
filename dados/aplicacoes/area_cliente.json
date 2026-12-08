@@ -1,0 +1,67 @@
+[
+  {
+    "id": "000000000000000000000001",
+    "contactPreferences": {
+      "whatsapp": true,
+      "phone": false,
+      "email": false,
+      "bestTime": "18h às 21h"
+    },
+    "consentPreferences": {
+      "notifications": true,
+      "location": false
+    },
+    "tickets": [
+      {
+        "id": "SUP-001",
+        "subject": "Solicitações e contatos",
+        "message": "Gostaria de entender como funciona a liberação de contato.",
+        "status": "Em análise",
+        "date": "Exemplo · 28/11/2026",
+        "reply": "Recebemos sua mensagem. Aguardando análise da equipe."
+      },
+      {
+        "id": "SUP-002",
+        "subject": "Acesso e conta",
+        "message": "Como atualizar meu telefone?",
+        "status": "Respondido",
+        "date": "Exemplo · 27/11/2026",
+        "reply": "Você pode revisar seu telefone em Meu perfil."
+      }
+    ],
+    "notifications": [
+      {
+        "id": "N-01",
+        "title": "Contato liberado",
+        "description": "Sua solicitação AJ-1038 foi aceita.",
+        "type": "Solicitação",
+        "date": "Hoje, 09:10",
+        "read": false,
+        "target": "client_request_detail",
+        "requestId": "AJ-1038"
+      },
+      {
+        "id": "N-02",
+        "title": "Solicitação recusada",
+        "description": "Consulte a atualização de AJ-1032.",
+        "type": "Solicitação",
+        "date": "Ontem, 16:20",
+        "read": false,
+        "target": "client_request_detail",
+        "requestId": "AJ-1032"
+      },
+      {
+        "id": "N-03",
+        "title": "Orientação da plataforma",
+        "description": "Revise suas preferências de contato em Configurações.",
+        "type": "Conta",
+        "date": "Ontem, 10:00",
+        "read": true,
+        "target": "client_settings",
+        "requestId": null
+      }
+    ],
+    "readNotificationIds": [],
+    "accountDeletionRequested": false
+  }
+]

@@ -1,0 +1,2 @@
+import Swal from 'sweetalert2';
+export const showAlert=(text:string)=>Swal.fire({text});export const showSuccess=(text:string)=>Swal.fire({text,icon:'success'});export const showError=(text:string)=>Swal.fire({text,icon:'error'});export const showConfirm=async(text:string)=>(await Swal.fire({text,icon:'question',showCancelButton:true,confirmButtonText:'Confirmar',cancelButtonText:'Cancelar'})).isConfirmed;

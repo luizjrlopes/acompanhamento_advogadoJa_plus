@@ -1,0 +1,627 @@
+{
+  "client": [
+    {
+      "id": "essencial",
+      "name": "Cliente Essencial",
+      "label": "ACESSO BÁSICO · PROPOSTA",
+      "price": "Gratuito",
+      "desc": "Recursos essenciais para utilizar a plataforma.",
+      "features": [
+        "Busca de advogados em mapa e lista",
+        "Geolocalização e filtros de busca",
+        "Consulta ao perfil do advogado",
+        "Solicitação de contato para consultoria",
+        "Criação e acompanhamento de solicitações",
+        "Consulta aos contatos liberados",
+        "WhatsApp e ligação após aceite",
+        "Avaliação de atendimentos",
+        "Notificações",
+        "Suporte básico"
+      ],
+      "benefits": [],
+      "requirements": [
+        "Perfil Cliente"
+      ],
+      "note": "Nome, gratuidade e distribuição funcional são propostas ainda não aprovadas.",
+      "summary": [
+        "Busca de advogados",
+        "Solicitações de consultoria",
+        "Acompanhamento de solicitações",
+        "Contato após aceite",
+        "Suporte básico"
+      ]
+    },
+    {
+      "id": "plus",
+      "name": "Cliente Plus",
+      "label": "PLANO PAGO · PROPOSTA",
+      "price": "Valor a definir",
+      "desc": "Recursos adicionais para o cliente.",
+      "features": [
+        "Busca de advogados em mapa e lista",
+        "Geolocalização e filtros de busca",
+        "Consulta ao perfil do advogado",
+        "Solicitação de contato para consultoria",
+        "Criação e acompanhamento de solicitações",
+        "Consulta aos contatos liberados",
+        "WhatsApp e ligação após aceite",
+        "Avaliação de atendimentos",
+        "Notificações",
+        "Suporte básico",
+        "Solicitação de contato prioritário",
+        "Gerador de documentos básicos — proposta",
+        "Assistente de informações jurídicas com IA — proposta",
+        "Biblioteca de documentos para cidadãos — proposta",
+        "Suporte diferenciado — proposta"
+      ],
+      "benefits": [],
+      "requirements": [
+        "Perfil Cliente"
+      ],
+      "note": "Benefícios adicionais, preço e limites a definir. Contato prioritário não garante prazo de resposta ou atendimento. IA informativa não substitui orientação de advogado.",
+      "summary": [
+        "Funcionalidades do Essencial",
+        "Solicitação de contato prioritário",
+        "Benefícios adicionais a definir",
+        "IA informativa e documentos — proposta"
+      ]
+    },
+    {
+      "id": "estudante",
+      "name": "Plano Estudante",
+      "label": "TRANSVERSAL · REQUISITOS DEFINIDOS",
+      "price": "Valor a definir",
+      "desc": "Aprendizado e formação acadêmica.",
+      "features": [
+        "Dados acadêmicos",
+        "Envio e acompanhamento de documentação escolar",
+        "Catálogo e detalhes dos cursos",
+        "Conteúdos educacionais autorizados",
+        "Meus cursos e meus acessos",
+        "Gestão e histórico da assinatura",
+        "Materiais didáticos",
+        "E-books",
+        "Mapas mentais",
+        "Simulados OAB",
+        "Simulados de concursos",
+        "Banco de questões",
+        "Questões comentadas",
+        "Laboratórios práticos",
+        "Acompanhamento de desempenho",
+        "Ranking acadêmico",
+        "Currículo",
+        "Portal de vagas e estágios"
+      ],
+      "benefits": [
+        "Acesso a cursos gratuitos"
+      ],
+      "requirements": [
+        "Perfil Cliente ou Advogado",
+        "Comprovação de vínculo estudantil, como matrícula",
+        "Não exige OAB para contratação"
+      ],
+      "note": "Não libera automaticamente funções profissionais protegidas. Valor da assinatura e demais limites ainda não definidos. Recursos educacionais ampliados são propostas de integração, não disponibilidade confirmada. Plano independente e acumulável.",
+      "summary": [
+        "Cursos gratuitos",
+        "Área educacional",
+        "Não exige OAB para contratação",
+        "Comprovação estudantil obrigatória",
+        "Materiais, simulados e prática jurídica — proposta"
+      ]
+    },
+    {
+      "id": "extra_docs",
+      "name": "Documentos básicos",
+      "label": "ADICIONAL · PROPOSTA",
+      "price": "Valor a definir",
+      "desc": "Pacotes de documentos para cidadãos",
+      "features": [
+        "Pacotes de documentos para cidadãos"
+      ],
+      "benefits": [],
+      "requirements": [
+        "Perfil Cliente",
+        "Plano compatível — regras a definir"
+      ],
+      "note": "Adicional em estudo. Preço, elegibilidade, limites e disponibilidade a validar.",
+      "summary": [
+        "Pacotes de documentos para cidadãos"
+      ],
+      "extra": true
+    },
+    {
+      "id": "extra_ia",
+      "name": "IA informativa",
+      "label": "ADICIONAL · PROPOSTA",
+      "price": "Valor a definir",
+      "desc": "Créditos de assistência informativa",
+      "features": [
+        "Créditos de assistência informativa"
+      ],
+      "benefits": [],
+      "requirements": [
+        "Perfil Cliente",
+        "Plano compatível — regras a definir"
+      ],
+      "note": "Adicional em estudo. Preço, elegibilidade, limites e disponibilidade a validar.",
+      "summary": [
+        "Créditos de assistência informativa"
+      ],
+      "extra": true
+    },
+    {
+      "id": "extra_cursos",
+      "name": "Cursos especializados",
+      "label": "ADICIONAL · PROPOSTA",
+      "price": "Valor a definir",
+      "desc": "Conteúdos educacionais autorizados",
+      "features": [
+        "Conteúdos educacionais autorizados"
+      ],
+      "benefits": [],
+      "requirements": [
+        "Perfil Cliente",
+        "Plano compatível — regras a definir"
+      ],
+      "note": "Adicional em estudo. Preço, elegibilidade, limites e disponibilidade a validar.",
+      "summary": [
+        "Conteúdos educacionais autorizados"
+      ],
+      "extra": true
+    }
+  ],
+  "lawyer": [
+    {
+      "id": "essencial",
+      "name": "Advogado Essencial",
+      "label": "INDIVIDUAL · NOVA PROPOSTA",
+      "price": "Valor a definir",
+      "desc": "1 advogado · presença profissional",
+      "features": [
+        "Perfil profissional e áreas de atuação",
+        "Formação acadêmica",
+        "Exibição no mapa e nas buscas",
+        "Localização profissional e raio de atendimento",
+        "Disponibilidade e modalidades de atendimento",
+        "Agenda semanal",
+        "Home profissional",
+        "Notificações",
+        "Suporte básico"
+      ],
+      "benefits": [],
+      "requirements": [
+        "Perfil Advogado",
+        "OAB validada para funcionalidades profissionais protegidas"
+      ],
+      "note": "Novo plano proposto. Visibilidade e regras de elegibilidade dependem de validação; não inclui recebimento de demandas.",
+      "summary": [
+        "Perfil profissional",
+        "Mapa e localização",
+        "Agenda e disponibilidade",
+        "Suporte básico"
+      ]
+    },
+    {
+      "id": "ouro",
+      "name": "Ouro / Executivo",
+      "label": "INDIVIDUAL · PROPOSTA DO CONTRATANTE",
+      "price": "R$ 49,90",
+      "desc": "1 advogado · inclui o Advogado Essencial",
+      "features": [
+        "Perfil profissional e áreas de atuação",
+        "Formação acadêmica",
+        "Exibição no mapa e nas buscas",
+        "Localização profissional e raio de atendimento",
+        "Disponibilidade e modalidades de atendimento",
+        "Agenda semanal",
+        "Home profissional",
+        "Notificações",
+        "Suporte básico",
+        "Demandas de clientes",
+        "Chat em tempo real (WhatsApp)",
+        "Suporte SAC",
+        "Localização profissional",
+        "Agenda",
+        "Gestão de solicitações e atendimentos",
+        "Contatos liberados após aceite",
+        "WhatsApp e ligação após aceite",
+        "Avaliações profissionais",
+        "Solicitações prioritárias",
+        "Aceite e recusa de solicitações",
+        "Histórico de atendimentos",
+        "Encerramento de solicitações"
+      ],
+      "benefits": [
+        "Seguro de vida",
+        "Seguro de acidentes pessoais",
+        "Telemedicina",
+        "Suporte — SAC"
+      ],
+      "requirements": [
+        "Perfil Advogado",
+        "OAB validada para funcionalidades profissionais protegidas"
+      ],
+      "note": "Preço informado sem periodicidade definida. A associação das demais funcionalidades do inventário é proposta. WhatsApp externo após aceite; não implica chat interno ou garantia de demandas.",
+      "summary": [
+        "Demandas de clientes",
+        "Chat em tempo real / WhatsApp",
+        "Suporte SAC",
+        "Seguro de vida e acidentes",
+        "Telemedicina",
+        "Gestão de solicitações e atendimentos"
+      ]
+    },
+    {
+      "id": "plus",
+      "name": "Advogado Plus",
+      "label": "COMPOSIÇÃO PROPOSTA",
+      "price": "Valor a definir",
+      "desc": "1 advogado · inclui o Ouro / Executivo",
+      "features": [
+        "Perfil profissional e áreas de atuação",
+        "Formação acadêmica",
+        "Exibição no mapa e nas buscas",
+        "Localização profissional e raio de atendimento",
+        "Disponibilidade e modalidades de atendimento",
+        "Agenda semanal",
+        "Home profissional",
+        "Notificações",
+        "Suporte básico",
+        "Demandas de clientes",
+        "Chat em tempo real (WhatsApp)",
+        "Suporte SAC",
+        "Localização profissional",
+        "Agenda",
+        "Gestão de solicitações e atendimentos",
+        "Contatos liberados após aceite",
+        "WhatsApp e ligação após aceite",
+        "Avaliações profissionais",
+        "Solicitações prioritárias",
+        "Aceite e recusa de solicitações",
+        "Histórico de atendimentos",
+        "Encerramento de solicitações",
+        "Funcionalidades do Ouro / Executivo",
+        "Inteligência artificial para advogados",
+        "Agentes de busca de jurisprudências",
+        "Acesso à plataforma de aperfeiçoamento profissional",
+        "Agentes especializados de IA",
+        "Gerador de contratos",
+        "Gerador de documentos jurídicos",
+        "Biblioteca de modelos jurídicos",
+        "Cursos de aperfeiçoamento profissional",
+        "E-books jurídicos",
+        "Laboratórios de prática jurídica"
+      ],
+      "benefits": [
+        "Seguro de vida",
+        "Seguro de acidentes pessoais",
+        "Telemedicina",
+        "Suporte — SAC"
+      ],
+      "requirements": [
+        "Perfil Advogado",
+        "OAB validada para funcionalidades profissionais protegidas"
+      ],
+      "note": "O nome foi mencionado pelo contratante. A associação de IA, aperfeiçoamento e benefícios do Ouro é proposta, não aprovada. Integrações, créditos e limites ainda sujeitos à validação.",
+      "summary": [
+        "Funcionalidades profissionais",
+        "Inteligência artificial",
+        "Pesquisa de jurisprudências",
+        "Aperfeiçoamento profissional",
+        "Contratos, documentos e biblioteca jurídica"
+      ]
+    },
+    {
+      "id": "sociedade",
+      "name": "Ouro / Sociedade",
+      "label": "COLETIVO · PROPOSTA DO CONTRATANTE",
+      "price": "A partir de R$ 139,90",
+      "desc": "2 ou mais advogados · inclui o Ouro / Executivo",
+      "features": [
+        "Perfil profissional e áreas de atuação",
+        "Formação acadêmica",
+        "Exibição no mapa e nas buscas",
+        "Localização profissional e raio de atendimento",
+        "Disponibilidade e modalidades de atendimento",
+        "Agenda semanal",
+        "Home profissional",
+        "Notificações",
+        "Suporte básico",
+        "Demandas de clientes",
+        "Chat em tempo real (WhatsApp)",
+        "Suporte SAC",
+        "Localização profissional",
+        "Agenda",
+        "Gestão de solicitações e atendimentos",
+        "Contatos liberados após aceite",
+        "WhatsApp e ligação após aceite",
+        "Avaliações profissionais",
+        "Solicitações prioritárias",
+        "Aceite e recusa de solicitações",
+        "Histórico de atendimentos",
+        "Encerramento de solicitações",
+        "Funcionalidades do Ouro / Executivo",
+        "Cadastro e gestão do escritório",
+        "Vinculação de advogados",
+        "Visualização da equipe jurídica",
+        "Convites de novos advogados",
+        "Distribuição interna de solicitações",
+        "Gestão coletiva de atendimentos",
+        "Configuração de permissões da equipe — proposta",
+        "Painel gerencial do escritório — proposta"
+      ],
+      "benefits": [
+        "Seguro de vida",
+        "Seguro de acidentes pessoais",
+        "Telemedicina",
+        "Suporte — SAC"
+      ],
+      "requirements": [
+        "Perfil Advogado",
+        "OAB validada para funcionalidades profissionais protegidas"
+      ],
+      "note": "Valor inicial e benefícios informados. Recursos de Escritório são associação proposta. Quantidade incluída, periodicidade, permissões e cobertura individual a definir.",
+      "summary": [
+        "Benefícios do Ouro / Executivo",
+        "Área Escritório — proposta",
+        "Gestão da equipe — proposta",
+        "Distribuição de solicitações — proposta",
+        "Permissões e painel gerencial — proposta"
+      ]
+    },
+    {
+      "id": "sociedade_plus",
+      "name": "Sociedade Plus",
+      "label": "COLETIVO · NOVA PROPOSTA",
+      "price": "Valor a definir",
+      "desc": "2 ou mais advogados · inclui o Ouro / Sociedade",
+      "features": [
+        "Perfil profissional e áreas de atuação",
+        "Formação acadêmica",
+        "Exibição no mapa e nas buscas",
+        "Localização profissional e raio de atendimento",
+        "Disponibilidade e modalidades de atendimento",
+        "Agenda semanal",
+        "Home profissional",
+        "Notificações",
+        "Suporte básico",
+        "Demandas de clientes",
+        "Chat em tempo real (WhatsApp)",
+        "Suporte SAC",
+        "Localização profissional",
+        "Agenda",
+        "Gestão de solicitações e atendimentos",
+        "Contatos liberados após aceite",
+        "WhatsApp e ligação após aceite",
+        "Avaliações profissionais",
+        "Solicitações prioritárias",
+        "Aceite e recusa de solicitações",
+        "Histórico de atendimentos",
+        "Encerramento de solicitações",
+        "Funcionalidades do Ouro / Executivo",
+        "Cadastro e gestão do escritório",
+        "Vinculação de advogados",
+        "Visualização da equipe jurídica",
+        "Convites de novos advogados",
+        "Distribuição interna de solicitações",
+        "Gestão coletiva de atendimentos",
+        "Configuração de permissões da equipe — proposta",
+        "Painel gerencial do escritório — proposta",
+        "Inteligência artificial para advogados",
+        "Agentes especializados de IA",
+        "Agentes de busca de jurisprudências",
+        "Gerador de contratos",
+        "Gerador de documentos jurídicos",
+        "Biblioteca de modelos jurídicos",
+        "Cursos de aperfeiçoamento profissional",
+        "E-books jurídicos",
+        "Laboratórios de prática jurídica",
+        "Biblioteca compartilhada de documentos",
+        "Modelos personalizados do escritório",
+        "Gestão de créditos de IA",
+        "Relatórios gerenciais",
+        "Aperfeiçoamento profissional da equipe"
+      ],
+      "benefits": [
+        "Seguro de vida",
+        "Seguro de acidentes pessoais",
+        "Telemedicina",
+        "Suporte — SAC"
+      ],
+      "requirements": [
+        "Perfil Advogado",
+        "OAB validada para funcionalidades profissionais protegidas"
+      ],
+      "note": "Nova proposta. Licenças, limites, cobertura individual, custos e integrações a validar.",
+      "summary": [
+        "Funcionalidades do Ouro / Sociedade",
+        "IA e jurisprudências para equipes",
+        "Documentos e biblioteca compartilhada",
+        "Créditos e relatórios gerenciais"
+      ]
+    },
+    {
+      "id": "estudante",
+      "name": "Plano Estudante",
+      "label": "TRANSVERSAL · REQUISITOS DEFINIDOS",
+      "price": "Valor a definir",
+      "desc": "Aprendizado e formação acadêmica.",
+      "features": [
+        "Dados acadêmicos",
+        "Envio e acompanhamento de documentação escolar",
+        "Catálogo e detalhes dos cursos",
+        "Conteúdos educacionais autorizados",
+        "Meus cursos e meus acessos",
+        "Gestão e histórico da assinatura",
+        "Materiais didáticos",
+        "E-books",
+        "Mapas mentais",
+        "Simulados OAB",
+        "Simulados de concursos",
+        "Banco de questões",
+        "Questões comentadas",
+        "Laboratórios práticos",
+        "Acompanhamento de desempenho",
+        "Ranking acadêmico",
+        "Currículo",
+        "Portal de vagas e estágios"
+      ],
+      "benefits": [
+        "Acesso a cursos gratuitos"
+      ],
+      "requirements": [
+        "Perfil Cliente ou Advogado",
+        "Comprovação de vínculo estudantil, como matrícula",
+        "Não exige OAB para contratação"
+      ],
+      "note": "Não libera automaticamente funções profissionais protegidas. Valor da assinatura e demais limites ainda não definidos. Recursos educacionais ampliados são propostas de integração, não disponibilidade confirmada. Plano independente e acumulável. Possível dispensa de matrícula para OAB validada ainda a conciliar; a simulação mantém a regra da V2.",
+      "summary": [
+        "Cursos gratuitos",
+        "Área educacional",
+        "Não exige OAB para contratação",
+        "Comprovação estudantil obrigatória",
+        "Materiais, simulados e prática jurídica — proposta"
+      ]
+    },
+    {
+      "id": "extra_ia",
+      "name": "Créditos de inteligência artificial",
+      "label": "ADICIONAL · PROPOSTA",
+      "price": "Valor a definir",
+      "desc": "Pacotes adicionais de utilização de IA",
+      "features": [
+        "Pacotes adicionais de utilização de IA"
+      ],
+      "benefits": [],
+      "requirements": [
+        "Perfil Advogado",
+        "Plano compatível — regras a definir"
+      ],
+      "note": "Adicional em estudo. Preço, elegibilidade, limites e disponibilidade a validar.",
+      "summary": [
+        "Pacotes adicionais de utilização de IA"
+      ],
+      "extra": true
+    },
+    {
+      "id": "extra_juris",
+      "name": "Pesquisa de jurisprudências",
+      "label": "ADICIONAL · PROPOSTA",
+      "price": "Valor a definir",
+      "desc": "Pacotes adicionais de pesquisas",
+      "features": [
+        "Pacotes adicionais de pesquisas"
+      ],
+      "benefits": [],
+      "requirements": [
+        "Perfil Advogado",
+        "Plano compatível — regras a definir"
+      ],
+      "note": "Adicional em estudo. Preço, elegibilidade, limites e disponibilidade a validar.",
+      "summary": [
+        "Pacotes adicionais de pesquisas"
+      ],
+      "extra": true
+    },
+    {
+      "id": "extra_docs",
+      "name": "Documentos e contratos",
+      "label": "ADICIONAL · PROPOSTA",
+      "price": "Valor a definir",
+      "desc": "Geração adicional de documentos",
+      "features": [
+        "Geração adicional de documentos"
+      ],
+      "benefits": [],
+      "requirements": [
+        "Perfil Advogado",
+        "Plano compatível — regras a definir"
+      ],
+      "note": "Adicional em estudo. Preço, elegibilidade, limites e disponibilidade a validar.",
+      "summary": [
+        "Geração adicional de documentos"
+      ],
+      "extra": true
+    },
+    {
+      "id": "extra_biblioteca",
+      "name": "Biblioteca jurídica premium",
+      "label": "ADICIONAL · PROPOSTA",
+      "price": "Valor a definir",
+      "desc": "Modelos e conteúdos premium",
+      "features": [
+        "Modelos e conteúdos premium"
+      ],
+      "benefits": [],
+      "requirements": [
+        "Perfil Advogado",
+        "Plano compatível — regras a definir"
+      ],
+      "note": "Adicional em estudo. Preço, elegibilidade, limites e disponibilidade a validar.",
+      "summary": [
+        "Modelos e conteúdos premium"
+      ],
+      "extra": true
+    },
+    {
+      "id": "extra_cursos",
+      "name": "Cursos especializados",
+      "label": "ADICIONAL · PROPOSTA",
+      "price": "Valor a definir",
+      "desc": "Formação complementar",
+      "features": [
+        "Formação complementar"
+      ],
+      "benefits": [],
+      "requirements": [
+        "Perfil Advogado",
+        "Plano compatível — regras a definir"
+      ],
+      "note": "Adicional em estudo. Preço, elegibilidade, limites e disponibilidade a validar.",
+      "summary": [
+        "Formação complementar"
+      ],
+      "extra": true
+    },
+    {
+      "id": "extra_licencas",
+      "name": "Advogados adicionais",
+      "label": "ADICIONAL · PROPOSTA",
+      "price": "Valor a definir",
+      "desc": "Expansão de equipe de escritório",
+      "features": [
+        "Expansão de equipe de escritório"
+      ],
+      "benefits": [],
+      "requirements": [
+        "Perfil Advogado",
+        "Plano compatível — regras a definir"
+      ],
+      "note": "Adicional em estudo. Preço, elegibilidade, limites e disponibilidade a validar.",
+      "summary": [
+        "Expansão de equipe de escritório"
+      ],
+      "extra": true
+    },
+    {
+      "id": "extra_seguros",
+      "name": "Benefícios e seguros",
+      "label": "ADICIONAL · PROPOSTA",
+      "price": "Valor a definir",
+      "desc": "Coberturas complementares",
+      "features": [
+        "Coberturas complementares"
+      ],
+      "benefits": [],
+      "requirements": [
+        "Perfil Advogado",
+        "Plano compatível — regras a definir"
+      ],
+      "note": "Adicional em estudo. Preço, elegibilidade, limites e disponibilidade a validar.",
+      "summary": [
+        "Coberturas complementares"
+      ],
+      "extra": true
+    }
+  ]
+}

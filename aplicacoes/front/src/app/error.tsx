@@ -1,0 +1,1 @@
+'use client';export default function ErrorPage({reset}:{error:Error & {digest?:string};reset:()=>void}){return <main role="alert"><h1>Algo deu errado</h1><button onClick={reset}>Tentar novamente</button></main>}

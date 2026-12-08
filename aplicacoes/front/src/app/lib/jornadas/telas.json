@@ -1,0 +1,2553 @@
+{
+  "login": {
+    "title": "Login",
+    "description": "",
+    "fields": [
+      {
+        "name": "email",
+        "label": "E-mail",
+        "type": "email",
+        "required": true,
+        "options": []
+      },
+      {
+        "name": "password",
+        "label": "Senha",
+        "type": "password",
+        "required": true,
+        "options": []
+      }
+    ]
+  },
+  "client_contacts": {
+    "title": "Contatos liberados",
+    "description": "",
+    "fields": []
+  },
+  "experience_review": {
+    "title": "Avaliar experiência",
+    "description": "Sua avaliação ajuda a representar a experiência de atendimento. Ela não avalia o resultado jurídico da causa.",
+    "fields": [
+      {
+        "name": "overall-5",
+        "label": "★",
+        "type": "radio",
+        "required": true,
+        "options": []
+      },
+      {
+        "name": "overall-4",
+        "label": "★",
+        "type": "radio",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "overall-3",
+        "label": "★",
+        "type": "radio",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "overall-2",
+        "label": "★",
+        "type": "radio",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "overall-1",
+        "label": "★",
+        "type": "radio",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "clarity-5",
+        "label": "★",
+        "type": "radio",
+        "required": true,
+        "options": []
+      },
+      {
+        "name": "clarity-4",
+        "label": "★",
+        "type": "radio",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "clarity-3",
+        "label": "★",
+        "type": "radio",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "clarity-2",
+        "label": "★",
+        "type": "radio",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "clarity-1",
+        "label": "★",
+        "type": "radio",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "response-5",
+        "label": "★",
+        "type": "radio",
+        "required": true,
+        "options": []
+      },
+      {
+        "name": "response-4",
+        "label": "★",
+        "type": "radio",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "response-3",
+        "label": "★",
+        "type": "radio",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "response-2",
+        "label": "★",
+        "type": "radio",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "response-1",
+        "label": "★",
+        "type": "radio",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "evaluation-comment",
+        "label": "Conte como foi o atendimento, sem incluir dados pessoais ou informações sensíveis do seu caso.",
+        "type": "multiline",
+        "required": false,
+        "options": []
+      }
+    ]
+  },
+  "external_contact_notice": {
+    "title": "Aviso antes do WhatsApp",
+    "description": "Você será direcionado ao WhatsApp. Honorários, documentos, contrato e condições de atendimento são tratados diretamente entre Cliente e Advogado.",
+    "fields": []
+  },
+  "client_home": {
+    "title": "Home Cliente",
+    "description": "Veja profissionais próximos no raio padrão ou refine o resultado pelos filtros.",
+    "fields": [
+      {
+        "name": "main_0_0_0_0_1_1_2_0_1_0",
+        "label": "Adicionar",
+        "type": "select",
+        "required": false,
+        "options": [
+          {
+            "label": "Todas as áreas",
+            "value": "todas"
+          },
+          {
+            "label": "Criminal",
+            "value": "criminal"
+          },
+          {
+            "label": "Cível",
+            "value": "civel"
+          },
+          {
+            "label": "Trabalhista",
+            "value": "trabalhista"
+          },
+          {
+            "label": "Consumidor",
+            "value": "consumidor"
+          },
+          {
+            "label": "Família",
+            "value": "familia"
+          },
+          {
+            "label": "Previdenciário",
+            "value": "previdenciario"
+          },
+          {
+            "label": "Direito Intelectual",
+            "value": "direito-intelectual"
+          },
+          {
+            "label": "Tributário",
+            "value": "tributario"
+          },
+          {
+            "label": "Trânsito",
+            "value": "transito"
+          },
+          {
+            "label": "Imobiliário",
+            "value": "imobiliario"
+          },
+          {
+            "label": "Bancário",
+            "value": "bancario"
+          },
+          {
+            "label": "Empresarial",
+            "value": "empresarial"
+          },
+          {
+            "label": "Não sei informar",
+            "value": "nao-sei-informar"
+          }
+        ]
+      },
+      {
+        "name": "main_0_0_0_0_1_1_2_1_1",
+        "label": "Raio",
+        "type": "select",
+        "required": false,
+        "options": [
+          {
+            "label": "5 km",
+            "value": "5"
+          },
+          {
+            "label": "10 km",
+            "value": "10"
+          },
+          {
+            "label": "20 km",
+            "value": "20"
+          }
+        ]
+      }
+    ]
+  },
+  "professional_profile": {
+    "title": "Perfil público do profissional",
+    "description": "Perfil informativo com formação, experiência e disponibilidade, sem valores ou garantias.",
+    "fields": []
+  },
+  "client_profile": {
+    "title": "Meu perfil",
+    "description": "",
+    "fields": []
+  },
+  "request_close": {
+    "title": "Encerrar solicitação",
+    "description": "",
+    "fields": [
+      {
+        "name": "v242",
+        "label": "Informação operacional, sem análise jurídica.",
+        "type": "multiline",
+        "required": false,
+        "options": []
+      }
+    ]
+  },
+  "client_request_detail": {
+    "title": "Detalhe da solicitação",
+    "description": "",
+    "fields": []
+  },
+  "client_requests": {
+    "title": "Minhas solicitações",
+    "description": "",
+    "fields": []
+  },
+  "client_settings": {
+    "title": "Configurações",
+    "description": "Os dados de contato só são compartilhados após o profissional aceitar a solicitação.",
+    "fields": [
+      {
+        "name": "time",
+        "label": "Ex.: 18h às 21h",
+        "type": "text",
+        "required": false,
+        "options": []
+      }
+    ]
+  },
+  "client_support": {
+    "title": "Suporte",
+    "description": "Ajuda e contato com a plataforma dentro do contexto da sua conta.",
+    "fields": []
+  },
+  "legal_document": {
+    "title": "Documento legal",
+    "description": "Texto legado de referência · não é documento jurídico vigente.",
+    "fields": []
+  },
+  "notifications": {
+    "title": "Notificações",
+    "description": "Acompanhe os avisos sobre sua conta e suas solicitações.",
+    "fields": []
+  },
+  "support_contact": {
+    "title": "Falar com o suporte",
+    "description": "",
+    "fields": [
+      {
+        "name": "subject",
+        "label": "Assunto",
+        "type": "select",
+        "required": true,
+        "options": [
+          {
+            "label": "Acesso e conta",
+            "value": "Acesso e conta"
+          },
+          {
+            "label": "Busca de profissionais",
+            "value": "Busca de profissionais"
+          },
+          {
+            "label": "Solicitações e contatos",
+            "value": "Solicitações e contatos"
+          },
+          {
+            "label": "Avaliação",
+            "value": "Avaliação"
+          },
+          {
+            "label": "Denúncia de conduta",
+            "value": "Denúncia de conduta"
+          },
+          {
+            "label": "Outro",
+            "value": "Outro"
+          }
+        ]
+      },
+      {
+        "name": "message",
+        "label": "Descreva sua dúvida ou problema.",
+        "type": "multiline",
+        "required": true,
+        "options": []
+      }
+    ]
+  },
+  "support_help": {
+    "title": "Central de ajuda",
+    "description": "Use a Home para buscar profissionais e aplicar os filtros disponíveis.",
+    "fields": []
+  },
+  "support_tickets": {
+    "title": "Meus chamados",
+    "description": "",
+    "fields": []
+  },
+  "student_academic": {
+    "title": "Dados acadêmicos",
+    "description": "A comprovação, campos obrigatórios e ordem da validação em relação ao pagamento ainda precisam ser aprovados.",
+    "fields": [
+      {
+        "name": "input_s0_2_0_0_0_0_1_3_1_1",
+        "label": "Informe a instituição",
+        "type": "text",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "input_s0_2_0_0_0_0_1_3_2_1",
+        "label": "Informe o curso",
+        "type": "text",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "input_s0_2_0_0_0_0_1_3_3_1",
+        "label": "Informe o período",
+        "type": "text",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "input_s0_2_0_0_0_0_1_3_4_1",
+        "label": "Comprovante de vínculo",
+        "type": "file",
+        "required": false,
+        "options": []
+      }
+    ]
+  },
+  "student_access": {
+    "title": "Aviso de acesso restrito",
+    "description": "Você pode conhecer este curso, mas para acessar o conteúdo precisa contratar o Plano Estudante.",
+    "fields": []
+  },
+  "student_catalog": {
+    "title": "Catálogo de cursos",
+    "description": "Conheça os cursos e consulte a lista de módulos, mesmo sem assinatura.",
+    "fields": []
+  },
+  "student_checkout": {
+    "title": "Checkout do Plano Estudante",
+    "description": "Demonstração visual; nenhum pagamento é realizado neste HTML.",
+    "fields": [
+      {
+        "name": "input_s0_2_0_0_0_0_1_0_3_1",
+        "label": "Informações processadas por provedor seguro",
+        "type": "text",
+        "required": false,
+        "options": []
+      }
+    ]
+  },
+  "student_complete": {
+    "title": "Contratação concluída",
+    "description": "✓ Plano Estudante ativado após confirmação do pagamento e atualização das permissões.",
+    "fields": []
+  },
+  "student_course": {
+    "title": "Módulos do curso",
+    "description": "O AdvogadoJá Plus não hospeda as aulas. A liberação depende da autorização do curso.",
+    "fields": []
+  },
+  "student_courses": {
+    "title": "Meus cursos",
+    "description": "",
+    "fields": []
+  },
+  "student_history": {
+    "title": "Histórico do Plano Estudante",
+    "description": "Eventos de contratação, ativação, renovação e cancelamento são exibidos quando existirem.",
+    "fields": []
+  },
+  "student_home": {
+    "title": "Home Estudante",
+    "description": "O conteúdo dos cursos é acessado na plataforma The Members.",
+    "fields": []
+  },
+  "student_plan": {
+    "title": "Planos Estudante",
+    "description": "Preço, periodicidade e termos comerciais: a definir a partir dos dados reais do produto.",
+    "fields": []
+  },
+  "student_subscription": {
+    "title": "Minha assinatura",
+    "description": "Consulte o status e gerencie a assinatura sem sair da sua área principal.",
+    "fields": []
+  },
+  "plans": {
+    "title": "Planos e benefícios",
+    "description": "Protótipo V3 · expansão comercial preliminar · preços sem periodicidade confirmada · propostas sujeitas à aprovação. Nenhuma contratação ou cobrança real é realizada.",
+    "fields": []
+  },
+  "lawyer_aceitar_contato": {
+    "title": "Aceitar contato",
+    "description": "Ao aceitar, o sistema registra a decisão e libera os contatos conforme as regras da solicitação.",
+    "fields": []
+  },
+  "lawyer_agenda_semanal": {
+    "title": "Agenda semanal",
+    "description": "Defina os dias e horários em que você costuma estar disponível para atendimento.",
+    "fields": [
+      {
+        "name": "inicio_segunda_feira_s0_2_0_0_0_0_0_0_3_1_0_1_0",
+        "label": "até",
+        "type": "time",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "fim_segunda_feira_s0_2_0_0_0_0_0_0_3_1_0_1_2",
+        "label": "até",
+        "type": "time",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "input_s0_2_0_0_0_0_0_0_3_1_1_1_0",
+        "label": "até",
+        "type": "time",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "input_s0_2_0_0_0_0_0_0_3_1_1_1_2",
+        "label": "até",
+        "type": "time",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "input_s0_2_0_0_0_0_0_0_3_1_2_1_0",
+        "label": "até",
+        "type": "time",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "input_s0_2_0_0_0_0_0_0_3_1_2_1_2",
+        "label": "até",
+        "type": "time",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "input_s0_2_0_0_0_0_0_0_3_1_3_1_0",
+        "label": "até",
+        "type": "time",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "input_s0_2_0_0_0_0_0_0_3_1_3_1_2",
+        "label": "até",
+        "type": "time",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "input_s0_2_0_0_0_0_0_0_3_1_4_1_0",
+        "label": "até",
+        "type": "time",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "input_s0_2_0_0_0_0_0_0_3_1_4_1_2",
+        "label": "até",
+        "type": "time",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "input_s0_2_0_0_0_0_0_0_3_1_5_1_0",
+        "label": "até",
+        "type": "time",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "input_s0_2_0_0_0_0_0_0_3_1_5_1_2",
+        "label": "até",
+        "type": "time",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "input_s0_2_0_0_0_0_0_0_3_1_6_1_0",
+        "label": "até",
+        "type": "time",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "input_s0_2_0_0_0_0_0_0_3_1_6_1_2",
+        "label": "até",
+        "type": "time",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "agenda-block-date",
+        "label": "Data",
+        "type": "date",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "agenda-block-period",
+        "label": "Período",
+        "type": "select",
+        "required": false,
+        "options": [
+          {
+            "label": "Dia inteiro",
+            "value": "Dia inteiro"
+          },
+          {
+            "label": "Manhã",
+            "value": "Manhã"
+          },
+          {
+            "label": "Tarde",
+            "value": "Tarde"
+          }
+        ]
+      },
+      {
+        "name": "agenda-block-note",
+        "label": "Motivo opcional",
+        "type": "text",
+        "required": false,
+        "options": []
+      }
+    ]
+  },
+  "lawyer_analise_da_solicitacao": {
+    "title": "Análise da solicitação",
+    "description": "A descrição detalhada do caso não é exigida antes do aceite. A conversa profissional ocorre diretamente depois da liberação do contato.",
+    "fields": []
+  },
+  "lawyer_assinatura": {
+    "title": "Assinatura",
+    "description": "",
+    "fields": []
+  },
+  "lawyer_atendimentos": {
+    "title": "Atendimentos",
+    "description": "Acompanhe os contatos que já saíram da caixa de entrada da Home.",
+    "fields": []
+  },
+  "lawyer_configuracoes": {
+    "title": "Configurações",
+    "description": "Preferências operacionais, validação profissional, documentos e suporte.",
+    "fields": []
+  },
+  "lawyer_consentimentos": {
+    "title": "Consentimentos",
+    "description": "Consulte os registros obrigatórios e ajuste autorizações opcionais da conta profissional.",
+    "fields": [
+      {
+        "name": "input_s0_2_0_0_0_0_0_0_2_0_0_0",
+        "label": "input_s0_2_0_0_0_0_0_0_2_0_0_0",
+        "type": "checkbox",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "input_s0_2_0_0_0_0_0_0_2_0_1_0",
+        "label": "input_s0_2_0_0_0_0_0_0_2_0_1_0",
+        "type": "checkbox",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "input_s0_2_0_0_0_0_0_0_2_0_2_0",
+        "label": "input_s0_2_0_0_0_0_0_0_2_0_2_0",
+        "type": "checkbox",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "input_s0_2_0_0_0_0_0_0_2_0_3_0",
+        "label": "input_s0_2_0_0_0_0_0_0_2_0_3_0",
+        "type": "checkbox",
+        "required": false,
+        "options": []
+      }
+    ]
+  },
+  "lawyer_contato_liberado": {
+    "title": "Contato liberado",
+    "description": "O cliente também recebeu seus canais de contato. Honorários, documentos e condições de atendimento são tratados diretamente entre as partes.",
+    "fields": []
+  },
+  "lawyer_disponibilidade": {
+    "title": "Disponibilidade",
+    "description": "O mesmo estado Online/Offline aparece no menu profissional e controla novas solicitações.",
+    "fields": []
+  },
+  "lawyer_historico_de_assinatura": {
+    "title": "Histórico de assinatura",
+    "description": "",
+    "fields": []
+  },
+  "lawyer_home": {
+    "title": "Home Advogado",
+    "description": "Analise os novos pedidos de contato que aguardam sua resposta.",
+    "fields": []
+  },
+  "lawyer_meu_perfil": {
+    "title": "Meu perfil",
+    "description": "Revise e atualize seus dados pessoais, acadêmicos e profissionais.",
+    "fields": [
+      {
+        "name": "name",
+        "label": "Nome",
+        "type": "text",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "surname",
+        "label": "Sobrenome",
+        "type": "text",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "username",
+        "label": "Nome de usuário",
+        "type": "text",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "cpf",
+        "label": "CPF",
+        "type": "text",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "birthday",
+        "label": "Data de nascimento",
+        "type": "date",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "gender",
+        "label": "Gênero",
+        "type": "select",
+        "required": false,
+        "options": [
+          {
+            "label": "Feminino",
+            "value": "Feminino"
+          },
+          {
+            "label": "Masculino",
+            "value": "Masculino"
+          },
+          {
+            "label": "Prefiro não informar",
+            "value": "Prefiro não informar"
+          }
+        ]
+      },
+      {
+        "name": "email",
+        "label": "E-mail",
+        "type": "email",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "phone",
+        "label": "Telefone com DDI",
+        "type": "tel",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "zipCode",
+        "label": "CEP",
+        "type": "text",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "address",
+        "label": "Logradouro",
+        "type": "text",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "addressNumber",
+        "label": "Número",
+        "type": "text",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "complement",
+        "label": "Complemento",
+        "type": "text",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "neighborhood",
+        "label": "Bairro",
+        "type": "text",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "city",
+        "label": "Cidade",
+        "type": "text",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "uf",
+        "label": "UF",
+        "type": "select",
+        "required": false,
+        "options": [
+          {
+            "label": "SP",
+            "value": "SP"
+          },
+          {
+            "label": "SE",
+            "value": "SE"
+          },
+          {
+            "label": "RJ",
+            "value": "RJ"
+          },
+          {
+            "label": "MG",
+            "value": "MG"
+          }
+        ]
+      }
+    ]
+  },
+  "office_adicionar_advogado": {
+    "title": "Adicionar advogado",
+    "description": "",
+    "fields": [
+      {
+        "name": "input_s0_2_0_0_0_0_0_0_0_1_1",
+        "label": "advogado@exemplo.com",
+        "type": "email",
+        "required": true,
+        "options": []
+      },
+      {
+        "name": "input_s0_2_0_0_0_0_0_0_0_2_1",
+        "label": "000123/SP",
+        "type": "text",
+        "required": true,
+        "options": []
+      }
+    ]
+  },
+  "office_create": {
+    "title": "Dados do escritório (opcional)",
+    "description": "Informe os dados do seu escritório. Você será o responsável pelo cadastro.",
+    "fields": [
+      {
+        "name": "office-name",
+        "label": "Nome do escritório",
+        "type": "text",
+        "required": true,
+        "options": []
+      },
+      {
+        "name": "office-cnpj",
+        "label": "CNPJ",
+        "type": "text",
+        "required": true,
+        "options": []
+      },
+      {
+        "name": "office-email",
+        "label": "E-mail",
+        "type": "email",
+        "required": true,
+        "options": []
+      },
+      {
+        "name": "office-phone",
+        "label": "Telefone",
+        "type": "tel",
+        "required": true,
+        "options": []
+      },
+      {
+        "name": "office-address",
+        "label": "Logradouro",
+        "type": "text",
+        "required": true,
+        "options": []
+      },
+      {
+        "name": "office-address-number",
+        "label": "Número",
+        "type": "text",
+        "required": true,
+        "options": []
+      },
+      {
+        "name": "office-zip",
+        "label": "CEP",
+        "type": "text",
+        "required": true,
+        "options": []
+      },
+      {
+        "name": "office-neighborhood",
+        "label": "Bairro",
+        "type": "text",
+        "required": true,
+        "options": []
+      },
+      {
+        "name": "office-district",
+        "label": "Distrito",
+        "type": "text",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "office-city",
+        "label": "Cidade",
+        "type": "text",
+        "required": true,
+        "options": []
+      },
+      {
+        "name": "office-uf",
+        "label": "UF",
+        "type": "select",
+        "required": true,
+        "options": [
+          {
+            "label": "Selecionar",
+            "value": ""
+          },
+          {
+            "label": "AC",
+            "value": "AC"
+          },
+          {
+            "label": "AL",
+            "value": "AL"
+          },
+          {
+            "label": "AP",
+            "value": "AP"
+          },
+          {
+            "label": "AM",
+            "value": "AM"
+          },
+          {
+            "label": "BA",
+            "value": "BA"
+          },
+          {
+            "label": "CE",
+            "value": "CE"
+          },
+          {
+            "label": "DF",
+            "value": "DF"
+          },
+          {
+            "label": "ES",
+            "value": "ES"
+          },
+          {
+            "label": "GO",
+            "value": "GO"
+          },
+          {
+            "label": "MA",
+            "value": "MA"
+          },
+          {
+            "label": "MT",
+            "value": "MT"
+          },
+          {
+            "label": "MS",
+            "value": "MS"
+          },
+          {
+            "label": "MG",
+            "value": "MG"
+          },
+          {
+            "label": "PA",
+            "value": "PA"
+          },
+          {
+            "label": "PB",
+            "value": "PB"
+          },
+          {
+            "label": "PR",
+            "value": "PR"
+          },
+          {
+            "label": "PE",
+            "value": "PE"
+          },
+          {
+            "label": "PI",
+            "value": "PI"
+          },
+          {
+            "label": "RJ",
+            "value": "RJ"
+          },
+          {
+            "label": "RN",
+            "value": "RN"
+          },
+          {
+            "label": "RS",
+            "value": "RS"
+          },
+          {
+            "label": "RO",
+            "value": "RO"
+          },
+          {
+            "label": "RR",
+            "value": "RR"
+          },
+          {
+            "label": "SC",
+            "value": "SC"
+          },
+          {
+            "label": "SP",
+            "value": "SP"
+          },
+          {
+            "label": "SE",
+            "value": "SE"
+          },
+          {
+            "label": "TO",
+            "value": "TO"
+          }
+        ]
+      }
+    ]
+  },
+  "office_data": {
+    "title": "Dados do escritório",
+    "description": "Área de estudo da gestão do escritório. Os dados abaixo são ilustrativos e não representam uma conta real.",
+    "fields": []
+  },
+  "office_distribuicao_interna": {
+    "title": "Distribuição interna",
+    "description": "Esta regra organiza somente o fluxo interno do escritório.",
+    "fields": [
+      {
+        "name": "input_s0_2_0_0_0_0_0_0_0_2_1",
+        "label": "Estratégia",
+        "type": "select",
+        "required": false,
+        "options": [
+          {
+            "label": "Distribuição manual",
+            "value": "Distribuição manual"
+          }
+        ]
+      }
+    ]
+  },
+  "office_equipe_juridica": {
+    "title": "Equipe jurídica",
+    "description": "",
+    "fields": []
+  },
+  "office_home": {
+    "title": "Escritório",
+    "description": "O escritório faz parte da conta do advogado. Você continua profissional individual mesmo sem vínculo com um escritório.",
+    "fields": []
+  },
+  "office_invitation": {
+    "title": "Convite de escritório",
+    "description": "Convite para integrar a equipe jurídica. Consulte as condições antes de aceitar.",
+    "fields": []
+  },
+  "office_invites": {
+    "title": "Convites",
+    "description": "Área de estudo da gestão do escritório. Os dados abaixo são ilustrativos e não representam uma conta real.",
+    "fields": []
+  },
+  "office_link": {
+    "title": "Vínculo com escritório",
+    "description": "O escritório é uma área adicional do advogado, não um novo perfil.",
+    "fields": []
+  },
+  "office_overview_distribution": {
+    "title": "Visão da distribuição",
+    "description": "Área de estudo da gestão do escritório. Os dados abaixo são ilustrativos e não representam uma conta real.",
+    "fields": []
+  },
+  "office_overview_team": {
+    "title": "Visão da equipe",
+    "description": "Área de estudo da gestão do escritório. Os dados abaixo são ilustrativos e não representam uma conta real.",
+    "fields": []
+  },
+  "lawyer_pagamento": {
+    "title": "Pagamento",
+    "description": "O app cria a Checkout Session no backend. O webhook assinado do Stripe é a fonte de verdade do status da assinatura.",
+    "fields": []
+  },
+  "lawyer_preferencias_de_atendimento": {
+    "title": "Preferências de atendimento",
+    "description": "Defina como, onde e em quais áreas você deseja receber solicitações de clientes.",
+    "fields": [
+      {
+        "name": "input_s0_2_0_0_0_0_0_0_4_1_0_0",
+        "label": "input_s0_2_0_0_0_0_0_0_4_1_0_0",
+        "type": "checkbox",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "input_s0_2_0_0_0_0_0_0_4_1_1_0",
+        "label": "input_s0_2_0_0_0_0_0_0_4_1_1_0",
+        "type": "checkbox",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "input_s0_2_0_0_0_0_0_0_5_1_0_1",
+        "label": "Cidade principal",
+        "type": "text",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "input_s0_2_0_0_0_0_0_0_5_1_1_1",
+        "label": "UF",
+        "type": "select",
+        "required": false,
+        "options": [
+          {
+            "label": "AC",
+            "value": "AC"
+          },
+          {
+            "label": "AL",
+            "value": "AL"
+          },
+          {
+            "label": "AP",
+            "value": "AP"
+          },
+          {
+            "label": "AM",
+            "value": "AM"
+          },
+          {
+            "label": "BA",
+            "value": "BA"
+          },
+          {
+            "label": "CE",
+            "value": "CE"
+          },
+          {
+            "label": "DF",
+            "value": "DF"
+          },
+          {
+            "label": "ES",
+            "value": "ES"
+          },
+          {
+            "label": "GO",
+            "value": "GO"
+          },
+          {
+            "label": "MA",
+            "value": "MA"
+          },
+          {
+            "label": "MT",
+            "value": "MT"
+          },
+          {
+            "label": "MS",
+            "value": "MS"
+          },
+          {
+            "label": "MG",
+            "value": "MG"
+          },
+          {
+            "label": "PA",
+            "value": "PA"
+          },
+          {
+            "label": "PB",
+            "value": "PB"
+          },
+          {
+            "label": "PR",
+            "value": "PR"
+          },
+          {
+            "label": "PE",
+            "value": "PE"
+          },
+          {
+            "label": "PI",
+            "value": "PI"
+          },
+          {
+            "label": "RJ",
+            "value": "RJ"
+          },
+          {
+            "label": "RN",
+            "value": "RN"
+          },
+          {
+            "label": "RS",
+            "value": "RS"
+          },
+          {
+            "label": "RO",
+            "value": "RO"
+          },
+          {
+            "label": "RR",
+            "value": "RR"
+          },
+          {
+            "label": "SC",
+            "value": "SC"
+          },
+          {
+            "label": "SP",
+            "value": "SP"
+          },
+          {
+            "label": "SE",
+            "value": "SE"
+          },
+          {
+            "label": "TO",
+            "value": "TO"
+          }
+        ]
+      },
+      {
+        "name": "input_s0_2_0_0_0_0_0_0_5_2_1",
+        "label": "Bairro, zona ou região de referência",
+        "type": "text",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "input_s0_2_0_0_0_0_0_0_5_3_1_0",
+        "label": "km",
+        "type": "number",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "input_s0_2_0_0_0_0_0_0_6_3_0_0",
+        "label": "Criminal",
+        "type": "checkbox",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "input_s0_2_0_0_0_0_0_0_6_3_1_0",
+        "label": "Cível",
+        "type": "checkbox",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "input_s0_2_0_0_0_0_0_0_6_3_2_0",
+        "label": "Trabalhista",
+        "type": "checkbox",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "input_s0_2_0_0_0_0_0_0_6_3_3_0",
+        "label": "Consumidor",
+        "type": "checkbox",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "input_s0_2_0_0_0_0_0_0_6_3_4_0",
+        "label": "Família",
+        "type": "checkbox",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "input_s0_2_0_0_0_0_0_0_6_3_5_0",
+        "label": "Previdenciário",
+        "type": "checkbox",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "input_s0_2_0_0_0_0_0_0_6_3_6_0",
+        "label": "Direito Intelectual",
+        "type": "checkbox",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "input_s0_2_0_0_0_0_0_0_6_3_7_0",
+        "label": "Tributário",
+        "type": "checkbox",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "input_s0_2_0_0_0_0_0_0_6_3_8_0",
+        "label": "Trânsito",
+        "type": "checkbox",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "input_s0_2_0_0_0_0_0_0_6_3_9_0",
+        "label": "Imobiliário",
+        "type": "checkbox",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "input_s0_2_0_0_0_0_0_0_6_3_10_0",
+        "label": "Bancário",
+        "type": "checkbox",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "input_s0_2_0_0_0_0_0_0_6_3_11_0",
+        "label": "Empresarial",
+        "type": "checkbox",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "input_s0_2_0_0_0_0_0_0_6_3_12_0",
+        "label": "Não sei informar",
+        "type": "checkbox",
+        "required": false,
+        "options": []
+      }
+    ]
+  },
+  "lawyer_recusar_solicitacao": {
+    "title": "Recusar solicitação",
+    "description": "",
+    "fields": [
+      {
+        "name": "input_s0_2_0_0_0_0_0_0_0_1_1",
+        "label": "Motivo",
+        "type": "select",
+        "required": true,
+        "options": [
+          {
+            "label": "Selecione uma opção",
+            "value": ""
+          },
+          {
+            "label": "Não atuo nesta matéria",
+            "value": "Não atuo nesta matéria"
+          },
+          {
+            "label": "Indisponibilidade de agenda",
+            "value": "Indisponibilidade de agenda"
+          },
+          {
+            "label": "Conflito de interesse",
+            "value": "Conflito de interesse"
+          },
+          {
+            "label": "Outro motivo",
+            "value": "Outro motivo"
+          }
+        ]
+      }
+    ]
+  },
+  "lawyer_solicitacoes_recebidas": {
+    "title": "Solicitações recebidas",
+    "description": "",
+    "fields": []
+  },
+  "lawyer_termos_e_privacidade": {
+    "title": "Termos e privacidade",
+    "description": "Consulte os documentos e consentimentos associados à sua conta.",
+    "fields": []
+  },
+  "lawyer_validacao_da_oab": {
+    "title": "Validação da OAB",
+    "description": "Tela única para consultar, enviar e atualizar os dados usados na validação profissional.",
+    "fields": [
+      {
+        "name": "input_s0_2_0_0_0_0_0_0_4_1_0_1",
+        "label": "Ex.: 123456",
+        "type": "text",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "input_s0_2_0_0_0_0_0_0_4_1_1_1",
+        "label": "UF da OAB",
+        "type": "select",
+        "required": false,
+        "options": [
+          {
+            "label": "Selecionar",
+            "value": ""
+          },
+          {
+            "label": "AC",
+            "value": "AC"
+          },
+          {
+            "label": "AL",
+            "value": "AL"
+          },
+          {
+            "label": "AP",
+            "value": "AP"
+          },
+          {
+            "label": "AM",
+            "value": "AM"
+          },
+          {
+            "label": "BA",
+            "value": "BA"
+          },
+          {
+            "label": "CE",
+            "value": "CE"
+          },
+          {
+            "label": "DF",
+            "value": "DF"
+          },
+          {
+            "label": "ES",
+            "value": "ES"
+          },
+          {
+            "label": "GO",
+            "value": "GO"
+          },
+          {
+            "label": "MA",
+            "value": "MA"
+          },
+          {
+            "label": "MT",
+            "value": "MT"
+          },
+          {
+            "label": "MS",
+            "value": "MS"
+          },
+          {
+            "label": "MG",
+            "value": "MG"
+          },
+          {
+            "label": "PA",
+            "value": "PA"
+          },
+          {
+            "label": "PB",
+            "value": "PB"
+          },
+          {
+            "label": "PR",
+            "value": "PR"
+          },
+          {
+            "label": "PE",
+            "value": "PE"
+          },
+          {
+            "label": "PI",
+            "value": "PI"
+          },
+          {
+            "label": "RJ",
+            "value": "RJ"
+          },
+          {
+            "label": "RN",
+            "value": "RN"
+          },
+          {
+            "label": "RS",
+            "value": "RS"
+          },
+          {
+            "label": "RO",
+            "value": "RO"
+          },
+          {
+            "label": "RR",
+            "value": "RR"
+          },
+          {
+            "label": "SC",
+            "value": "SC"
+          },
+          {
+            "label": "SP",
+            "value": "SP"
+          },
+          {
+            "label": "SE",
+            "value": "SE"
+          },
+          {
+            "label": "TO",
+            "value": "TO"
+          }
+        ]
+      },
+      {
+        "name": "input_s0_2_0_0_0_0_0_0_4_1_2_1",
+        "label": "Tipo da inscrição",
+        "type": "select",
+        "required": false,
+        "options": [
+          {
+            "label": "Selecionar",
+            "value": ""
+          },
+          {
+            "label": "Principal",
+            "value": "Principal"
+          },
+          {
+            "label": "Suplementar",
+            "value": "Suplementar"
+          },
+          {
+            "label": "Transferida",
+            "value": "Transferida"
+          }
+        ]
+      }
+    ]
+  },
+  "client_onboarding_location": {
+    "title": "Localização",
+    "description": "Usamos a localização para organizar a busca por cidade, raio e modalidade. Você também pode informar a cidade manualmente.",
+    "fields": []
+  },
+  "client_contact_preferences": {
+    "title": "Preferências de contato (opcional)",
+    "description": "Essas preferências orientam o contato depois que um profissional aceitar a solicitação.",
+    "fields": [
+      {
+        "name": "client-best-time",
+        "label": "Melhor horário",
+        "type": "text",
+        "required": false,
+        "options": []
+      }
+    ]
+  },
+  "client_onboarding_complete": {
+    "title": "Onboarding concluído",
+    "description": "Agora você pode encontrar profissionais da advocacia e enviar solicitações de contato.",
+    "fields": []
+  },
+  "lawyer_academic": {
+    "title": "Dados acadêmicos",
+    "description": "Informe sua formação. Estes dados compõem o cadastro profissional.",
+    "fields": [
+      {
+        "name": "pro-education-institution",
+        "label": "Instituição de ensino",
+        "type": "text",
+        "required": true,
+        "options": []
+      },
+      {
+        "name": "pro-education-city",
+        "label": "Cidade da instituição",
+        "type": "text",
+        "required": true,
+        "options": []
+      },
+      {
+        "name": "pro-education-course",
+        "label": "Curso",
+        "type": "text",
+        "required": true,
+        "options": []
+      },
+      {
+        "name": "pro-graduation-year",
+        "label": "Ano de conclusão",
+        "type": "number",
+        "required": true,
+        "options": []
+      },
+      {
+        "name": "pro-specialization",
+        "label": "Especialização (opcional)",
+        "type": "text",
+        "required": false,
+        "options": []
+      }
+    ]
+  },
+  "lawyer_professional": {
+    "title": "Dados profissionais",
+    "description": "Defina como sua atuação será identificada na plataforma.",
+    "fields": [
+      {
+        "name": "pro-professional-name",
+        "label": "Nome profissional",
+        "type": "text",
+        "required": true,
+        "options": []
+      },
+      {
+        "name": "pro-practice-start-year",
+        "label": "Ano de início da atuação",
+        "type": "number",
+        "required": true,
+        "options": []
+      },
+      {
+        "name": "pro-job-description",
+        "label": "Descrição da atuação profissional",
+        "type": "multiline",
+        "required": true,
+        "options": []
+      },
+      {
+        "name": "pro-experience",
+        "label": "Experiência profissional",
+        "type": "multiline",
+        "required": true,
+        "options": []
+      }
+    ]
+  },
+  "lawyer_oab": {
+    "title": "Dados da OAB",
+    "description": "Os dados e a evidência documental poderão passar por validação.",
+    "fields": [
+      {
+        "name": "pro-oab-number",
+        "label": "Número da OAB",
+        "type": "text",
+        "required": true,
+        "options": []
+      },
+      {
+        "name": "pro-oab-uf",
+        "label": "UF da OAB",
+        "type": "select",
+        "required": true,
+        "options": [
+          {
+            "label": "Selecionar",
+            "value": ""
+          },
+          {
+            "label": "AC",
+            "value": "AC"
+          },
+          {
+            "label": "AL",
+            "value": "AL"
+          },
+          {
+            "label": "AP",
+            "value": "AP"
+          },
+          {
+            "label": "AM",
+            "value": "AM"
+          },
+          {
+            "label": "BA",
+            "value": "BA"
+          },
+          {
+            "label": "CE",
+            "value": "CE"
+          },
+          {
+            "label": "DF",
+            "value": "DF"
+          },
+          {
+            "label": "ES",
+            "value": "ES"
+          },
+          {
+            "label": "GO",
+            "value": "GO"
+          },
+          {
+            "label": "MA",
+            "value": "MA"
+          },
+          {
+            "label": "MT",
+            "value": "MT"
+          },
+          {
+            "label": "MS",
+            "value": "MS"
+          },
+          {
+            "label": "MG",
+            "value": "MG"
+          },
+          {
+            "label": "PA",
+            "value": "PA"
+          },
+          {
+            "label": "PB",
+            "value": "PB"
+          },
+          {
+            "label": "PR",
+            "value": "PR"
+          },
+          {
+            "label": "PE",
+            "value": "PE"
+          },
+          {
+            "label": "PI",
+            "value": "PI"
+          },
+          {
+            "label": "RJ",
+            "value": "RJ"
+          },
+          {
+            "label": "RN",
+            "value": "RN"
+          },
+          {
+            "label": "RS",
+            "value": "RS"
+          },
+          {
+            "label": "RO",
+            "value": "RO"
+          },
+          {
+            "label": "RR",
+            "value": "RR"
+          },
+          {
+            "label": "SC",
+            "value": "SC"
+          },
+          {
+            "label": "SP",
+            "value": "SP"
+          },
+          {
+            "label": "SE",
+            "value": "SE"
+          },
+          {
+            "label": "TO",
+            "value": "TO"
+          }
+        ]
+      },
+      {
+        "name": "pro-oab-type",
+        "label": "Tipo de inscrição",
+        "type": "select",
+        "required": true,
+        "options": [
+          {
+            "label": "Selecionar",
+            "value": ""
+          },
+          {
+            "label": "Advogado",
+            "value": "advogado"
+          },
+          {
+            "label": "Estagiário",
+            "value": "estagiario"
+          },
+          {
+            "label": "Suplementar",
+            "value": "suplementar"
+          }
+        ]
+      },
+      {
+        "name": "pro-oab-document",
+        "label": "Escolher arquivo",
+        "type": "file",
+        "required": false,
+        "options": []
+      }
+    ]
+  },
+  "lawyer_areas": {
+    "title": "Áreas de atuação",
+    "description": "",
+    "fields": [
+      {
+        "name": "input_s0_1_0_2_0_1_0_0",
+        "label": "Criminal",
+        "type": "checkbox",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "input_s0_1_0_2_0_1_1_0",
+        "label": "Cível",
+        "type": "checkbox",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "input_s0_1_0_2_0_1_2_0",
+        "label": "Trabalhista",
+        "type": "checkbox",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "input_s0_1_0_2_0_1_3_0",
+        "label": "Consumidor",
+        "type": "checkbox",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "input_s0_1_0_2_0_1_4_0",
+        "label": "Família",
+        "type": "checkbox",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "input_s0_1_0_2_0_1_5_0",
+        "label": "Previdenciário",
+        "type": "checkbox",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "input_s0_1_0_2_0_1_6_0",
+        "label": "Direito Intelectual",
+        "type": "checkbox",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "input_s0_1_0_2_0_1_7_0",
+        "label": "Tributário",
+        "type": "checkbox",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "input_s0_1_0_2_0_1_8_0",
+        "label": "Trânsito",
+        "type": "checkbox",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "input_s0_1_0_2_0_1_9_0",
+        "label": "Imobiliário",
+        "type": "checkbox",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "input_s0_1_0_2_0_1_10_0",
+        "label": "Bancário",
+        "type": "checkbox",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "input_s0_1_0_2_0_1_11_0",
+        "label": "Empresarial",
+        "type": "checkbox",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "input_s0_1_0_2_0_1_12_0",
+        "label": "Não sei informar",
+        "type": "checkbox",
+        "required": false,
+        "options": []
+      }
+    ]
+  },
+  "lawyer_public": {
+    "title": "Perfil profissional",
+    "description": "Defina os dados públicos que ajudam o Cliente a entender sua atuação.",
+    "fields": [
+      {
+        "name": "pro-bio",
+        "label": "Biografia profissional",
+        "type": "multiline",
+        "required": true,
+        "options": []
+      },
+      {
+        "name": "pro-city",
+        "label": "Cidade de atendimento",
+        "type": "text",
+        "required": true,
+        "options": []
+      },
+      {
+        "name": "pro-uf",
+        "label": "UF",
+        "type": "select",
+        "required": true,
+        "options": [
+          {
+            "label": "Selecionar",
+            "value": ""
+          },
+          {
+            "label": "AC",
+            "value": "AC"
+          },
+          {
+            "label": "AL",
+            "value": "AL"
+          },
+          {
+            "label": "AP",
+            "value": "AP"
+          },
+          {
+            "label": "AM",
+            "value": "AM"
+          },
+          {
+            "label": "BA",
+            "value": "BA"
+          },
+          {
+            "label": "CE",
+            "value": "CE"
+          },
+          {
+            "label": "DF",
+            "value": "DF"
+          },
+          {
+            "label": "ES",
+            "value": "ES"
+          },
+          {
+            "label": "GO",
+            "value": "GO"
+          },
+          {
+            "label": "MA",
+            "value": "MA"
+          },
+          {
+            "label": "MT",
+            "value": "MT"
+          },
+          {
+            "label": "MS",
+            "value": "MS"
+          },
+          {
+            "label": "MG",
+            "value": "MG"
+          },
+          {
+            "label": "PA",
+            "value": "PA"
+          },
+          {
+            "label": "PB",
+            "value": "PB"
+          },
+          {
+            "label": "PR",
+            "value": "PR"
+          },
+          {
+            "label": "PE",
+            "value": "PE"
+          },
+          {
+            "label": "PI",
+            "value": "PI"
+          },
+          {
+            "label": "RJ",
+            "value": "RJ"
+          },
+          {
+            "label": "RN",
+            "value": "RN"
+          },
+          {
+            "label": "RS",
+            "value": "RS"
+          },
+          {
+            "label": "RO",
+            "value": "RO"
+          },
+          {
+            "label": "RR",
+            "value": "RR"
+          },
+          {
+            "label": "SC",
+            "value": "SC"
+          },
+          {
+            "label": "SP",
+            "value": "SP"
+          },
+          {
+            "label": "SE",
+            "value": "SE"
+          },
+          {
+            "label": "TO",
+            "value": "TO"
+          }
+        ]
+      }
+    ]
+  },
+  "lawyer_availability": {
+    "title": "Disponibilidade inicial",
+    "description": "Configure como você deseja aparecer para novas solicitações.",
+    "fields": [
+      {
+        "name": "pro-work-mode",
+        "label": "Forma principal de atendimento",
+        "type": "select",
+        "required": true,
+        "options": [
+          {
+            "label": "Selecionar",
+            "value": ""
+          },
+          {
+            "label": "Online",
+            "value": "online"
+          },
+          {
+            "label": "Presencial",
+            "value": "presencial"
+          },
+          {
+            "label": "Híbrido",
+            "value": "hibrido"
+          }
+        ]
+      },
+      {
+        "name": "pro-radius",
+        "label": "Raio para atendimento presencial",
+        "type": "select",
+        "required": false,
+        "options": [
+          {
+            "label": "Selecionar",
+            "value": ""
+          },
+          {
+            "label": "5 km",
+            "value": "5"
+          },
+          {
+            "label": "10 km",
+            "value": "10"
+          },
+          {
+            "label": "20 km",
+            "value": "20"
+          },
+          {
+            "label": "30 km",
+            "value": "30"
+          },
+          {
+            "label": "50 km",
+            "value": "50"
+          },
+          {
+            "label": "100 km",
+            "value": "100"
+          }
+        ]
+      },
+      {
+        "name": "input_s0_1_0_2_2_0_1",
+        "label": "input_s0_1_0_2_2_0_1",
+        "type": "checkbox",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "input_s0_1_0_2_2_1_1",
+        "label": "input_s0_1_0_2_2_1_1",
+        "type": "checkbox",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "input_s0_1_0_2_2_2_1",
+        "label": "input_s0_1_0_2_2_2_1",
+        "type": "checkbox",
+        "required": false,
+        "options": []
+      }
+    ]
+  },
+  "office_intent": {
+    "title": "Escolha de escritório (opcional)",
+    "description": "Escolha se deseja cadastrar seu escritório agora ou continuar como profissional individual.",
+    "fields": [
+      {
+        "name": "officeIntent",
+        "label": "officeIntent",
+        "type": "radio",
+        "required": true,
+        "options": []
+      },
+      {
+        "name": "officeIntent",
+        "label": "officeIntent",
+        "type": "radio",
+        "required": true,
+        "options": []
+      }
+    ]
+  },
+  "lawyer_review": {
+    "title": "Revisão profissional",
+    "description": "Confira seus dados antes de enviar seu perfil para validação.",
+    "fields": []
+  },
+  "client_location_manual": {
+    "title": "Informe sua localização",
+    "description": "Informe sua cidade para encontrar profissionais que atendem na sua região.",
+    "fields": [
+      {
+        "name": "city",
+        "label": "Cidade",
+        "type": "text",
+        "required": true,
+        "options": []
+      },
+      {
+        "name": "uf",
+        "label": "Cidade",
+        "type": "select",
+        "required": true,
+        "options": [
+          {
+            "label": "Selecionar",
+            "value": ""
+          },
+          {
+            "label": "AC",
+            "value": "AC"
+          },
+          {
+            "label": "AL",
+            "value": "AL"
+          },
+          {
+            "label": "AP",
+            "value": "AP"
+          },
+          {
+            "label": "AM",
+            "value": "AM"
+          },
+          {
+            "label": "BA",
+            "value": "BA"
+          },
+          {
+            "label": "CE",
+            "value": "CE"
+          },
+          {
+            "label": "DF",
+            "value": "DF"
+          },
+          {
+            "label": "ES",
+            "value": "ES"
+          },
+          {
+            "label": "GO",
+            "value": "GO"
+          },
+          {
+            "label": "MA",
+            "value": "MA"
+          },
+          {
+            "label": "MT",
+            "value": "MT"
+          },
+          {
+            "label": "MS",
+            "value": "MS"
+          },
+          {
+            "label": "MG",
+            "value": "MG"
+          },
+          {
+            "label": "PA",
+            "value": "PA"
+          },
+          {
+            "label": "PB",
+            "value": "PB"
+          },
+          {
+            "label": "PR",
+            "value": "PR"
+          },
+          {
+            "label": "PE",
+            "value": "PE"
+          },
+          {
+            "label": "PI",
+            "value": "PI"
+          },
+          {
+            "label": "RJ",
+            "value": "RJ"
+          },
+          {
+            "label": "RN",
+            "value": "RN"
+          },
+          {
+            "label": "RS",
+            "value": "RS"
+          },
+          {
+            "label": "RO",
+            "value": "RO"
+          },
+          {
+            "label": "RR",
+            "value": "RR"
+          },
+          {
+            "label": "SC",
+            "value": "SC"
+          },
+          {
+            "label": "SP",
+            "value": "SP"
+          },
+          {
+            "label": "SE",
+            "value": "SE"
+          },
+          {
+            "label": "TO",
+            "value": "TO"
+          }
+        ]
+      }
+    ]
+  },
+  "client_location_confirm": {
+    "title": "Confirme sua localização",
+    "description": "Usaremos sua cidade para apresentar profissionais próximos.",
+    "fields": []
+  },
+  "client_location_unavailable": {
+    "title": "Localização indisponível",
+    "description": "Verifique as permissões de localização do seu dispositivo ou informe sua cidade manualmente.",
+    "fields": []
+  },
+  "lawyer_onboarding_complete": {
+    "title": "Cadastro profissional concluído",
+    "description": "Recebemos seus dados profissionais. Você poderá acompanhar a validação da sua OAB pela plataforma.",
+    "fields": []
+  },
+  "contact_confirm": {
+    "title": "Solicitar contato",
+    "description": "Você está solicitando contato com a Dra. Ana Souza. O profissional receberá a solicitação e poderá aceitar ou recusar.",
+    "fields": []
+  },
+  "cancel_confirm": {
+    "title": "Cancelar solicitação",
+    "description": "A solicitação pendente será cancelada.",
+    "fields": []
+  },
+  "external_return": {
+    "title": "Contato externo",
+    "description": "A abertura do canal externo é simulada. Você pode acompanhar ou encerrar a solicitação quando terminar. ",
+    "fields": []
+  },
+  "call_confirm": {
+    "title": "Ligar para o profissional",
+    "description": "A ligação ocorre fora do aplicativo. Nesta demonstração nenhuma chamada será realizada.",
+    "fields": []
+  },
+  "profile_edit": {
+    "title": "Editar dados",
+    "description": "Atualize os dados da sua conta. Os valores são exemplos locais.",
+    "fields": []
+  },
+  "profile_saved": {
+    "title": "Meu perfil",
+    "description": "Seus dados foram atualizados nesta simulação.",
+    "fields": []
+  },
+  "delete_confirm": {
+    "title": "Excluir conta",
+    "description": "Revise a solicitação de exclusão da conta. A operação não será executada neste HTML.",
+    "fields": []
+  },
+  "delete_done": {
+    "title": "Excluir conta",
+    "description": "Simulação de solicitação de exclusão. Nenhuma conta ou dado real foi removido.",
+    "fields": []
+  },
+  "settings_saved": {
+    "title": "Configurações",
+    "description": "As preferências e autorizações foram atualizadas na simulação.",
+    "fields": []
+  },
+  "ticket_sent": {
+    "title": "Suporte",
+    "description": "Seu chamado foi registrado para acompanhamento.",
+    "fields": []
+  },
+  "ticket_detail": {
+    "title": "Detalhe do chamado",
+    "description": "Acompanhe o atendimento de suporte.",
+    "fields": []
+  },
+  "course_external": {
+    "title": "Acesso ao curso",
+    "description": "O conteúdo autorizado será aberto na plataforma de ensino. Neste HTML não há autenticação nem redirecionamento real.",
+    "fields": []
+  },
+  "map_empty": {
+    "title": "Início",
+    "description": "Não há profissionais no recorte selecionado. Amplie o raio ou limpe os filtros. ",
+    "fields": []
+  },
+  "exit_confirm": {
+    "title": "Sair",
+    "description": "Deseja sair da sua conta? Esta ação é apenas uma simulação.",
+    "fields": []
+  },
+  "accepted": {
+    "title": "Atendimento",
+    "description": "O contato foi liberado. A solicitação passa a constar em Atendimentos.",
+    "fields": []
+  },
+  "refused": {
+    "title": "Solicitação recusada",
+    "description": "A solicitação não ficará disponível para aceite. O cliente poderá acompanhar o estado da solicitação.",
+    "fields": []
+  },
+  "requests_refused": {
+    "title": "Solicitações recebidas",
+    "description": "Direito do Consumidor · Solicitação recusada. Nenhum contato liberado.",
+    "fields": []
+  },
+  "requests_accepted": {
+    "title": "Solicitações recebidas",
+    "description": "Direito do Consumidor · Contato aceito. Consulte os canais disponíveis.",
+    "fields": []
+  },
+  "home_empty": {
+    "title": "Home Advogado",
+    "description": "Novos pedidos compatíveis aparecerão aqui quando estiver disponível.",
+    "fields": []
+  },
+  "contact_external": {
+    "title": "Contato externo",
+    "description": "A comunicação e a contratação profissional ocorrem diretamente entre advogado e cliente. Nenhuma ligação ou mensagem é enviada nesta demonstração.",
+    "fields": []
+  },
+  "ongoing": {
+    "title": "Detalhe do atendimento",
+    "description": "Cliente Exemplo · Direito do Consumidor. Contato liberado após o aceite.",
+    "fields": []
+  },
+  "close_lawyer": {
+    "title": "Encerrar atendimento",
+    "description": "Registre o encerramento do acompanhamento na plataforma.",
+    "fields": []
+  },
+  "closed_lawyer": {
+    "title": "Detalhe do atendimento",
+    "description": "O registro permanece no histórico de atendimentos. Encerrar não representa decisão judicial ou quitação.",
+    "fields": []
+  },
+  "no_attend": {
+    "title": "Atendimentos",
+    "description": "Ainda não há registros nesta etapa.",
+    "fields": []
+  },
+  "oab_review": {
+    "title": "Validação da OAB",
+    "description": "Dados enviados para verificação. O recebimento e o aceite de solicitações permanecem bloqueados até a validação.",
+    "fields": []
+  },
+  "oab_ok": {
+    "title": "Validação da OAB",
+    "description": "Validação concluída no cenário demonstrativo. O menu passa a exibir Atendimentos e o controle Online/Offline.",
+    "fields": []
+  },
+  "oab_fix": {
+    "title": "Validação da OAB",
+    "description": "Revise o número, a UF e a legibilidade do documento para reenviar.",
+    "fields": []
+  },
+  "academic_edit": {
+    "title": "Meu perfil",
+    "description": "Atualize a formação acadêmica.",
+    "fields": []
+  },
+  "professional_edit": {
+    "title": "Meu perfil",
+    "description": "Atualize os dados profissionais e áreas de atuação.",
+    "fields": []
+  },
+  "profile_ok": {
+    "title": "Meu perfil",
+    "description": "Dados atualizados na simulação.",
+    "fields": []
+  },
+  "availability_ok": {
+    "title": "Disponibilidade",
+    "description": "Tipos de atendimento, agenda e região atualizados na demonstração.",
+    "fields": []
+  },
+  "radius": {
+    "title": "Raio de atendimento",
+    "description": "Defina o alcance geográfico para atendimento presencial.",
+    "fields": []
+  },
+  "consents_saved": {
+    "title": "Consentimentos",
+    "description": "As escolhas foram registradas apenas neste cenário.",
+    "fields": []
+  },
+  "law_support": {
+    "title": "Suporte",
+    "description": "Consulte orientações ou acompanhe seus chamados.",
+    "fields": []
+  },
+  "office_created": {
+    "title": "Escritório",
+    "description": "Vínculo ativo na simulação. O acesso ao macroitem Escritório torna-se disponível.",
+    "fields": []
+  },
+  "office_rejected": {
+    "title": "Vínculo com escritório",
+    "description": "Você continua na área profissional individual. O macroitem permanece oculto.",
+    "fields": []
+  },
+  "office_invited": {
+    "title": "Convites",
+    "description": "O integrante só passa a ter vínculo ativo após aceitar. Nenhum e-mail foi enviado.",
+    "fields": []
+  },
+  "office_team_full": {
+    "title": "Equipe jurídica",
+    "description": "Dra. Exemplo · vínculo ativo. Dr. Exemplo · convite pendente. Os papéis internos ainda dependem de autorização.",
+    "fields": []
+  },
+  "office_member": {
+    "title": "Equipe jurídica",
+    "description": "Dra. Exemplo · vínculo ativo. As permissões são ilustrativas.",
+    "fields": []
+  },
+  "distribution_saved": {
+    "title": "Distribuição interna",
+    "description": "A estratégia selecionada foi registrada na demonstração.",
+    "fields": []
+  },
+  "office_edit": {
+    "title": "Dados do escritório",
+    "description": "Atualize os dados organizacionais.",
+    "fields": []
+  },
+  "office_saved": {
+    "title": "Dados do escritório",
+    "description": "Alterações registradas localmente no cenário.",
+    "fields": []
+  },
+  "ia_home": {
+    "title": "IA Jurídica",
+    "description": "Descreva uma dúvida jurídica. Não inclua informações sigilosas. A busca de demonstração utiliza referências pré-carregadas.",
+    "fields": []
+  },
+  "ia_results": {
+    "title": "IA Jurídica",
+    "description": "STJ · ITBI e restituição. A amostra local de 358 acórdãos da Corte Especial não contém ITBI; as duas referências abaixo são exemplos separados, não pesquisa em tempo real.",
+    "fields": []
+  },
+  "ia_read_1": {
+    "title": "Leitura do julgado",
+    "description": "Primeira Seção · 14/10/2020. Resumo de referência: restituição de ITBI após declaração judicial de nulidade da compra e venda. Não é ementa integral.",
+    "fields": []
+  },
+  "ia_read_2": {
+    "title": "Leitura do julgado",
+    "description": "Resumo de referência: base de cálculo do ITBI e valor venal de referência. Possível fundamento para investigar cobrança indevida; não determina devolução automática.",
+    "fields": []
+  },
+  "ia_history": {
+    "title": "IA Jurídica",
+    "description": "Pesquisa de exemplo: STJ jurisprudência ITBI restituição.",
+    "fields": []
+  },
+  "ia_saved": {
+    "title": "IA Jurídica",
+    "description": "Biblioteca de exemplo. Julgado selecionado pode ser reaberto para conferência.",
+    "fields": []
+  },
+  "ia_credits": {
+    "title": "IA Jurídica",
+    "description": "Saldo ilustrativo: 100 de 100 créditos. Nenhum token ou crédito real é consumido.",
+    "fields": []
+  },
+  "ia_limit": {
+    "title": "IA Jurídica",
+    "description": "Novas consultas ficam bloqueadas. Histórico e julgados salvos continuam disponíveis.",
+    "fields": []
+  },
+  "ia_empty": {
+    "title": "IA Jurídica",
+    "description": "A amostra local é limitada. A ausência de resultados não significa que não exista jurisprudência no STJ.",
+    "fields": []
+  }
+}
