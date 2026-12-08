@@ -1,0 +1,879 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Central de decisões · AdvogadoJá Plus · Identidade multiperfil v1.0</title><style>
+:root{--navy:#10233f;--gold:#d9b65b;--bg:#eef2f6;--line:#dbe3ee;--ink:#17263b;--muted:#64748b}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}body{margin:0;font:15px/1.65 Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg)}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #6496cf;outline-offset:3px}a{color:#245587} .top{background:var(--navy);color:white;padding:17px max(20px,calc((100vw - 1450px)/2));display:flex;align-items:center;gap:10px}.top img{width:28px;height:28px}.top strong{font-size:19px}.top sup{font-size:10px;color:var(--gold);margin-left:2px}.top small{margin-left:auto;color:#dbe3ee}.layout{max-width:1450px;display:grid;grid-template-columns:265px minmax(0,1fr);gap:26px;margin:auto;padding:26px 24px 60px}.side{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;background:white;border:1px solid var(--line);border-radius:12px;padding:16px}.side strong{display:block;margin-bottom:9px;color:var(--navy)}.side a{display:block;text-decoration:none;color:#42546b;font-size:12px;padding:7px 9px;border-radius:6px;line-height:1.35}.side a:hover,.side a.active{background:#eaf0f8;color:var(--navy);font-weight:700}main{min-width:0}.hero,.document-section,.visual{background:white;border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,30px);margin-bottom:22px}.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#88651d;font-weight:800}h1{font-size:clamp(25px,3.4vw,36px);line-height:1.18;letter-spacing:-.7px;margin:10px 0 16px;color:var(--navy)}h2{font-size:23px;color:var(--navy);margin:0 0 16px;line-height:1.3}h3{font-size:18px;color:var(--navy);margin:26px 0 10px}p{margin:10px 0 14px}.muted{color:var(--muted);font-size:13px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0}.stat{border:1px solid var(--line);border-radius:9px;padding:13px;background:#f8fafc}.stat strong{font-size:25px;display:block;color:var(--navy);line-height:1.2}.stat span{font-size:11px;color:var(--muted)}.table-scroll{overflow:auto;border:1px solid var(--line);border-radius:9px;margin:14px 0 20px}table{border-collapse:collapse;width:100%;font-size:13px;line-height:1.5}th,td{text-align:left;padding:11px 12px;vertical-align:top;border-bottom:1px solid #e7edf3}th{background:#f0f4f9;color:#344761;font-size:11px;letter-spacing:.02em}tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:#fafbfd}code{font-size:.89em;font-family:Consolas,monospace;background:#edf2f7;padding:2px 4px;border-radius:4px;overflow-wrap:anywhere}pre{background:#10233f;color:#e4edf8;padding:18px;overflow:auto;border-radius:10px;line-height:1.6;font-size:12px}pre code{background:none;padding:0;overflow-wrap:normal}blockquote{margin:18px 0 0;border-left:3px solid var(--gold);padding:5px 16px;background:#faf8f2;color:#4a515d;font-size:13px}ul{padding-left:22px}li{margin:6px 0}.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}.sample{min-width:0;border:1px solid var(--line);border-radius:10px;padding:14px;background:#f8fafc}.sample h3{margin:0 0 3px;font-size:15px}.sample p{font-size:12px;color:var(--muted);margin:5px 0 12px}.frame{width:100%;max-width:100%;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg)}.canon-header{min-height:64px;width:100%;padding:10px 18px;display:flex;align-items:center;gap:10px;background:#10233f;color:white;flex-shrink:0}.canon-brand{display:flex;align-items:center;gap:9px;min-width:0}.canon-brand img{width:28px;height:28px;flex:none;object-fit:contain}.brand-labels{min-width:0;display:flex;flex-direction:column;justify-content:center}.brand-name{display:flex;flex-wrap:wrap;align-items:center;gap:2px;font-size:16px;line-height:1.3;font-weight:800}.brand-name small{font-size:10px;color:#d9b65b;font-weight:800}.profile{color:#dbe3ee;font-size:10px;font-weight:600}.canon-space{flex:1;min-width:0}.canon-button{width:40px;height:40px;border:0;flex:none;background:#ffffff14;border-radius:10px;display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;position:relative;color:white}.canon-button i{display:block;width:18px;height:2px;border-radius:2px;background:white}.canon-button img{width:22px;height:22px;object-fit:contain}.count{position:absolute;right:1px;top:1px;border-radius:10px;min-width:15px;line-height:15px;text-align:center;color:#10233f;background:#d9b65b;font-size:10px;font-weight:800}.canon-title{min-height:40px;background:white;border-bottom:1px solid #dbe3ee;padding:9px 18px;display:flex;align-items:center;color:#10233f;font-size:13px;font-weight:700;line-height:19px;overflow-wrap:anywhere}.main-slot{padding:14px;color:#64748b;text-align:center;font-size:11px;min-height:55px;display:grid;place-items:center}.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:18px}.filters label{font-size:12px;font-weight:650;display:flex;flex-direction:column;gap:5px}.filters input,.filters select{max-width:100%;padding:9px 10px;border-radius:7px;border:1px solid #cbd5e1;background:white;color:var(--ink);min-width:90px}.filters label:first-child{flex:1 1 220px}.small{border:1px solid #cbd5e1;background:white;color:#10233f;padding:8px 11px;border-radius:7px;font-size:12px;font-weight:700;white-space:nowrap}.small:hover{background:#edf2f7}.primary{background:var(--navy);color:white;border-color:var(--navy)}.primary:hover{background:#294260}.demo-stage{background:#edf2f7;border-radius:10px;padding:16px;overflow:auto;display:flex;justify-content:center;margin-top:15px}.demo-stage .frame{width:390px;max-width:none;flex-shrink:0}.demo-stage{justify-content:safe center}.demo-controls{display:flex;gap:10px;flex-wrap:wrap}.demo-controls label{flex:1 1 145px}.actions{display:flex;gap:8px;flex-wrap:wrap}#inventory{min-width:820px}#inventory td:nth-child(3){max-width:280px;overflow-wrap:anywhere}#inventory td:first-child{min-width:140px}#inventory tr[hidden]{display:none}dialog{border:1px solid var(--line);border-radius:15px;padding:22px;max-width:min(94vw,570px);width:100%;color:var(--ink)}dialog::backdrop{background:#10233f99}dialog h2{font-size:19px}dialog .frame{margin:16px 0}.modal-head{display:flex;justify-content:space-between;gap:8px;align-items:start}.modal-head h2{margin:0}.mobile-nav{display:none}footer{color:var(--muted);font-size:12px;padding:8px 0}.meta-table table{font-size:12px}@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr);padding:16px 12px 32px;gap:12px}.side{position:static;max-height:none}.side nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.top small{display:none}}@media(max-width:680px){.gallery{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.side nav{grid-template-columns:1fr}.side{padding:12px}.hero,.document-section,.visual{padding:16px}th,td{padding:9px}.sample{padding:9px}.demo-stage{padding:8px}.canon-header{gap:10px}.top{padding:14px 16px}}@media print{.side,.actions,.filters,.preview-row,.demo-controls,dialog{display:none!important}.layout{display:block;padding:0}.hero,.document-section,.visual{border:0;padding:12px;break-inside:auto}.sample{break-inside:avoid}.top,.canon-header,.count{print-color-adjust:exact;-webkit-print-color-adjust:exact}.table-scroll{overflow:visible}#inventory{min-width:0}#inventory td:nth-child(3){max-width:180px}pre{white-space:pre-wrap}body{background:white}}
+
+.drawer{width:100%;max-width:300px;background:var(--nav);color:white;border-radius:12px;overflow:hidden;box-shadow:0 8px 24px #10233f20;display:flex;flex-direction:column;min-height:470px}
+.identity{padding:26px 18px 17px;display:flex;gap:12px;align-items:center}
+.avatar{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#dbeafe;color:#1e3a8a;font-weight:800;font-size:18px;flex:none}
+.identity strong{display:block;font-size:15px;font-weight:800}
+.identity small{display:block;color:#bfd4f4;font-size:10px;font-weight:700;margin-top:4px}
+.availability{display:flex;align-items:center;gap:10px;margin:12px 12px 0;padding:12px;background:#f1f5f9;border:0;border-radius:10px;color:var(--primary);text-align:left}
+.availability strong{display:block;font-size:13px}
+.availability small{display:block;font-size:10px;color:#61738a}
+.dot{width:9px;height:9px;background:#64748b;border-radius:50%;flex:none}
+.switch{margin-left:auto;width:34px;height:20px;background:#94a3b8;border-radius:10px;padding:3px;display:flex;flex:none}
+.switch:before{content:"";width:14px;height:14px;background:white;border-radius:50%}
+.availability.on .switch{background:#22c55e;justify-content:end}
+.availability.on .dot{background:#22c55e}
+.nav{padding:12px;flex:1}
+.group{padding:12px 8px 7px;font-size:10px;color:#b8c8e8;font-weight:800;text-transform:uppercase}
+.item{width:100%;border:0;background:none;color:white;display:flex;align-items:center;text-align:left;gap:13px;min-height:48px;padding:10px;border-radius:9px;font-size:13px;font-weight:600}
+.item:hover,.item.selected{background:#ffffff1c}
+.item img,.item svg{width:20px;height:20px;flex:none}
+.item .arrow{margin-left:auto;font-size:17px;color:#b8c8e8;transition:transform .15s}
+.macro[aria-expanded=true] .arrow{transform:rotate(90deg)}
+.modules{border-top:1px solid #ffffff25;margin-top:9px;padding-top:9px}
+.subitems{margin:0 0 4px 18px;padding-left:8px;border-left:1px solid #ffffff35}
+.subitems .item{min-height:37px;font-size:12px;padding:7px}
+.subitems .item img{width:17px;height:17px}
+.footer{padding:12px;background:#00000019;border-top:1px solid #ffffff20}
+.footerrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.footerrow button{font-size:13px;font-weight:800;padding:8px;border:0;background:none;color:white}
+.footerrow small{font-size:10px;color:#afc2df}
+.emergency{width:100%;min-height:38px;border:0;border-radius:30px;background:#ffffff19;color:white;font-weight:800;font-size:13px}
+.drawer{max-width:none}
+.drawer,.example{break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+
+
+.drawer{max-width:340px}
+.identity{padding-bottom:16px}
+.nav>.macro{font-size:14px;font-weight:750}
+.nav>.macro+.subitems{margin-left:14px}
+.subitems .subitems{margin-left:15px}
+.subitems .availability{margin:4px 2px 8px;padding:9px;width:calc(100% - 4px)}
+.subitems .availability strong{font-size:12px}
+.section-break{border-top:1px solid #ffffff25;margin:6px 0;padding-top:6px}
+.subitems .item{min-height:38px}
+:root{--nav:#394675;--primary:#10233f;--text:#172033}.document-section{scroll-margin-top:14px}.side a{font-size:13px}.side .subnav{border-top:1px solid var(--line);margin-top:10px;padding-top:8px}.hero .table-scroll{margin-bottom:10px}.hero h1{max-width:850px}.hero .lead{font-size:15px;color:#42546b}.visual-inset{margin:24px 0 10px;padding:18px;border:1px solid var(--line);border-radius:12px;background:#f8fafc}.visual-inset h3{margin:0 0 6px}.visual-inset h4{margin:0 0 8px;color:var(--navy);font-size:14px}.visual-inset .eyebrow{margin-bottom:6px}.header-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;margin:16px 0}.sample .frame{font-family:Inter,"Plus Jakarta Sans","Segoe UI",Arial,sans-serif}.sample .canon-header{line-height:1.3}.sample .canon-title{font-weight:700}.sim-grid{display:grid;grid-template-columns:minmax(230px,1fr) minmax(0,1.35fr);gap:18px;align-items:start;margin-top:14px}.control-panel{background:white;border:1px solid var(--line);border-radius:10px;padding:14px}.control-panel label{display:block;font-size:12px;font-weight:700;margin:11px 0 5px}.control-panel select{width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:7px;color:var(--ink);background:white;font-size:13px}.control-panel .check{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600}.check input{accent-color:#394675;width:16px;height:16px}.control-panel .actions{margin-top:12px}.sim-preview{min-width:0}.sim-preview .frame{max-width:390px;margin:auto}.sim-preview .drawer{max-width:340px;margin:12px auto 0;font:14px/1.5 Inter,"Plus Jakarta Sans","Segoe UI",Arial,sans-serif}.drawer button{font-family:inherit}.drawer .identity small{font-size:10px}.drawer .item{font-size:13px}.drawer .subitems .item{font-size:12px}.drawer .nav{padding:12px}.drawer .nav>.macro{font-size:14px;font-weight:750}.drawer .subitems{margin-left:14px}.drawer .subitems .subitems{margin-left:15px}.drawer .availability{margin:4px 2px 8px;padding:9px;width:calc(100% - 4px)}.drawer .section-break{border-top:1px solid #ffffff25;margin:6px 0;padding-top:6px}.sim-info{margin-top:12px;background:white;border:1px solid var(--line);border-radius:8px;padding:12px;font-size:12px}.sim-info dl{display:grid;grid-template-columns:1fr 1.2fr;gap:6px;margin:0}.sim-info dt{font-weight:700;color:var(--navy)}.sim-info dd{margin:0;overflow-wrap:anywhere}.sim-info p{margin:9px 0 0}.flow-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}.flow{background:white;border:1px solid var(--line);border-radius:10px;padding:14px}.flow ol{margin:8px 0;padding-left:23px;font-size:13px}.flow li{padding:4px 0}.flow strong{color:var(--navy)}.visual-inset .small{white-space:normal}.scenario-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.scenario-actions button{font-size:12px}.selected-preset{background:#10233f;color:white;border-color:#10233f}.pending-note{font-size:12px;color:#785a22}.source-note{font-size:12px;color:var(--muted)}.print-only{display:none}[hidden]{display:none!important}@media(max-width:760px){.sim-grid,.flow-row{grid-template-columns:1fr}.header-gallery{grid-template-columns:1fr}.visual-inset{padding:10px}.sim-preview .drawer{width:100%;max-width:340px}}@media print{.control-panel,.scenario-actions,.interactive-action,.side,.no-print{display:none!important}.sim-grid{display:block}.visual-inset{break-inside:auto}.flow,.sample,.drawer{break-inside:avoid}.drawer{print-color-adjust:exact;-webkit-print-color-adjust:exact}.print-only{display:block}}</style><link rel="stylesheet" href="central.css"></head><body><header class="top"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUiPg0KICA8dGl0bGUgaWQ9InRpdGxlIj5Tw61tYm9sbyBBZHZvZ2Fkb0rDoTwvdGl0bGU+DQogIDxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+DQogICAgPHBhdGggZD0iTTUwIDdDMzQuOCA3IDIzIDE4LjcgMjMgMzQuMmMwIDE3IDI3IDQ2LjggMjcgNDYuOHMyNy0yOS44IDI3LTQ2LjhDNzcgMTguNyA2NS4yIDcgNTAgN1oiLz4NCiAgICA8Y2lyY2xlIGN4PSI1MCIgY3k9IjM0IiByPSI5LjMiLz4NCiAgICA8cGF0aCBkPSJNMjggNjAuNUMxNS4xIDY0LjEgOCA3MC4yIDggNzcuMiA4IDg4LjYgMjYuOCA5NyA1MCA5N3M0Mi04LjQgNDItMTkuOGMwLTctNy4xLTEzLjEtMjAtMTYuNyIvPg0KICAgIDxwYXRoIGQ9Ik0zNS41IDY4LjJDMjcgNzAuNCAyMiA3NCAyMiA3OGMwIDYgMTIuNSAxMC41IDI4IDEwLjVTNzggODQgNzggNzhjMC00LTUtNy42LTEzLjUtOS44Ii8+DQogIDwvZz4NCjwvc3ZnPg0K" alt=""><strong>AdvogadoJá<sup>Plus</sup></strong><small>AJ-MULTIPERFIS-001 · Projeto 14</small></header><div class="layout"><aside class="side"><strong>Conteúdo do documento</strong><nav aria-label="Sumário"><a href="#s1">1. Objetivo</a><a href="#s2">2. Conceitos que não devem ser confundidos</a><a href="#s3">3. Cadastro único e ativação dos perfis</a><a href="#s4">4. Onboardings independentes (Q007.1)</a><a href="#s5">5. Home padrão e contexto corrente</a><a href="#s6">6. Header contextual: uma área por vez</a><a href="#s7">7. Menu lateral unificado</a><a href="#s8">8. Escritório e Estudante</a><a href="#s9">9. Permissões, sessão e isolamento das áreas</a><a href="#s10">10. Cenários para revisão e homologação futura</a><a href="#s11">11. Preservação do design na próxima revisão HTML</a><a href="#s12">12. Registro de decisões e pendências</a><a href="#s13">13. Rastreabilidade e próximos artefatos</a></nav><div class="subnav"><a href="#simulador">Abrir simulador interativo</a><a href="#s12">Decisões e pendências</a><button class="small no-print" id="printDoc">Imprimir documento</button></div></aside><main><div class="hero"><div class="eyebrow">Definição funcional · 08/12/2026 · Versão 1.0</div><h1>AdvogadoJá Plus — Identidade única, múltiplos perfis, onboarding e navegação contextual</h1><p class="lead">Documento original integral, com ampliações visuais para revisão da identidade, dos fluxos e da navegação contextual.</p><div class="stats"><div class="stat"><strong>13</strong><span>seções originais</span></div><div class="stat"><strong>2</strong><span>perfis de negócio</span></div><div class="stat"><strong>1</strong><span>identidade e sessão</span></div><div class="stat"><strong>22</strong><span>cenários de homologação</span></div></div><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Identificação</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Documento</td>
+<td>AJ-MULTIPERFIS-001</td>
+</tr>
+<tr>
+<td>Versão</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>08/12/2026</td>
+</tr>
+<tr>
+<td>Projeto</td>
+<td>AdvogadoJá Plus — revisão funcional do Projeto 14, sobre a base do Projeto 13</td>
+</tr>
+<tr>
+<td>Origem</td>
+<td>Q007, desdobramentos Q007.1 e Q007.2 e discussão posterior de Home, header e permissões</td>
+</tr>
+<tr>
+<td>Status</td>
+<td>Consolidação para revisão: decisões aprovadas, diretrizes discutidas e pendências identificadas separadamente</td>
+</tr>
+<tr>
+<td>Destino sugerido</td>
+<td><code>docs/AdvogadoJa_Plus_Definicao_Identidade_Multiperfis_Onboarding_Navegacao_v1.0.md</code></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Escopo desta entrega:</strong> documento de definição funcional e orientação arquitetural. Não altera os HTMLs, contratos JSON, código, banco de dados ou questionário original. As regras novas devem ser validadas antes de sua incorporação ao contrato canônico e à implementação. Este documento é a referência proposta para a próxima revisão dos menus e headers, sem substituir silenciosamente as definições anteriores.</p>
+</blockquote>
+<p class="muted">Nota desta edição HTML: o texto original foi preservado, inclusive a declaração de escopo histórica na seção 13. As ampliações visuais são demonstrações adicionais, identificadas separadamente. Nenhum documento anterior, contrato ou código é alterado.</p><div class="actions"><a class="small primary" href="#simulador" style="text-decoration:none">Explorar menu e header</a><a class="small" href="#s6" style="text-decoration:none">Ver contextos do header</a></div></div><section class="document-section" id="s1"><h2>1. Objetivo</h2><p>Permitir que uma mesma pessoa utilize o AdvogadoJá Plus como Cliente e Advogado, inclusive com acesso a Escritório e Área Estudante, sem criar contas independentes, repetir os dados pessoais ou realizar um novo login a cada mudança de área.</p>
+<p>A experiência deve preservar as Homes e os fluxos específicos existentes. O menu apresenta os acessos disponíveis para a conta; o header identifica somente a área da tela atual; a Home de entrada é determinada pelo primeiro perfil cadastrado; e as permissões são verificadas separadamente para cada área e operação.</p>
+<p>A evolução é funcional e estrutural, não uma reformulação da identidade visual.</p>
+</section><section class="document-section" id="s2"><h2>2. Conceitos que não devem ser confundidos</h2><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Conceito</th>
+<th>Responsabilidade</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identidade</td>
+<td>Identificar uma pessoa e sua conta de autenticação</td>
+<td>ID da conta, CPF, e-mail e credenciais</td>
+</tr>
+<tr>
+<td>Perfil inicial</td>
+<td>Registrar o primeiro tipo de conta escolhido no cadastro</td>
+<td>Cliente</td>
+</tr>
+<tr>
+<td>Perfis habilitados</td>
+<td>Indicar quais papéis de negócio a identidade possui</td>
+<td>Cliente e Advogado</td>
+</tr>
+<tr>
+<td>Onboarding por perfil</td>
+<td>Controlar o preenchimento e a conclusão das exigências específicas</td>
+<td>Cliente concluído; Advogado em andamento</td>
+</tr>
+<tr>
+<td>Contexto de navegação</td>
+<td>Identificar a área à qual pertence a tela corrente</td>
+<td>Advogado, mesmo tendo iniciado como Cliente</td>
+</tr>
+<tr>
+<td>Plano/benefício</td>
+<td>Conceder acesso conforme direito contratado e vigente</td>
+<td>Plano Estudante ativo</td>
+</tr>
+<tr>
+<td>Vínculo</td>
+<td>Representar a relação efetiva entre advogado e escritório</td>
+<td>Integrante de um escritório</td>
+</tr>
+<tr>
+<td>Permissões</td>
+<td>Determinar se uma operação é autorizada</td>
+<td>Visualizar equipe, editar dados ou distribuir solicitações</td>
+</tr>
+</tbody>
+</table></div>
+<p>O perfil inicial não se transforma no perfil da última tela visitada. O contexto atual não altera a identidade. Um plano não cria um segundo usuário. Um vínculo não concede automaticamente todas as permissões de administração.</p>
+<h3>2.1. Visão conceitual</h3>
+<pre><code class="language-text">Identidade única / autenticação comum
+├── Perfil inicial: Cliente OU Advogado
+├── Perfil Cliente (quando habilitado)
+│   ├── Onboarding Cliente
+│   └── Permissões e dados próprios
+├── Perfil Advogado (quando habilitado)
+│   ├── Onboarding Advogado
+│   ├── Validação da OAB e disponibilidade
+│   ├── Permissões e dados profissionais
+│   └── Escritório (vínculo e permissões próprias)
+├── Área Estudante (direito de acesso por plano)
+├── Benefícios contratados (ex.: IA Jurídica)
+└── Configurações comuns e específicas por perfil
+
+Contexto da tela corrente → subtítulo do header
+Primeiro perfil cadastrado → Home padrão de entrada
+Perfis + direitos + vínculos → composição do menu
+Permissões verificadas → autorização efetiva de cada operação
+</code></pre>
+<p>A árvore descreve relações funcionais, não a estrutura física de coleções do MongoDB nem uma definição de endpoints.</p>
+</section><section class="document-section" id="s3"><h2>3. Cadastro único e ativação dos perfis</h2><h3>3.1. Cadastro inicial</h3>
+<p>A pessoa escolhe o perfil com o qual deseja começar: Cliente ou Advogado. O cadastro comum cria uma única identidade. O perfil inicial deve ser conservado mesmo que outro perfil seja habilitado depois.</p>
+<p>Preservar a confirmação de e-mail antes do primeiro acesso, inclusive onboarding, conforme C01-D10. Após confirmação, o retorno ocorre pelo Login, sem login automático. Preservar também as decisões Q001–Q006 sobre reenvio, expiração, tratamento de links e recuperação de senha. O conteúdo obrigatório dos dados pessoais permanece em discussão na Q008.</p>
+<p>A seleção de perfil não deve ser repetida no Login de uma conta existente. A sessão e o contexto autorizado devem ser obtidos de fonte confiável, conforme C01-D01.</p>
+<h3>3.2. Ativação posterior</h3>
+<p>Uma conta autenticada pode iniciar a habilitação de um segundo perfil por:</p>
+<pre><code class="language-text">Menu → Configurações → Perfis e áreas → Habilitar Cliente/Advogado
+</code></pre>
+<p>Essa ação conduz ao onboarding específico do novo perfil, reutilizando os dados comuns já existentes e solicitando somente os complementos pertinentes. Não criar novo CPF, nova identidade ou nova senha. Não repetir a confirmação de e-mail se o endereço já estiver confirmado e não tiver sido alterado.</p>
+<p>Se o perfil estiver em andamento, a interface deve permitir retornar ao processo. A forma exata de retomada (última etapa ou primeira etapa com dados reaproveitados) continua pendente na Q020/C01-P04. Não presumir persistência intermediária no banco: a decisão anterior de não persistir etapas intermediárias deve ser preservada até revisão explícita.</p>
+<h3>3.3. Tentativa de cadastro novamente</h3>
+<p>O usuário pode desconhecer a opção Perfis e áreas e tentar criar conta novamente, começando pelo outro tipo de perfil. A regra vale nos dois sentidos.</p>
+<ul>
+<li>Identidade já existente: não criar segunda conta com o mesmo CPF ou e-mail.</li>
+<li>Orientar o usuário a entrar na conta existente e habilitar o perfil pretendido em Perfis e áreas.</li>
+<li>Não associar um novo perfil apenas porque alguém informou CPF ou e-mail de uma conta existente. Exigir autenticação válida para confirmar a titularidade e efetivar a ativação.</li>
+<li>Em fluxos públicos, preservar mensagens que evitem a exposição indevida da existência e dos dados da conta; a redação exata e a resolução de divergência entre CPF e e-mail ficam para detalhamento da Q010.</li>
+</ul>
+<p>Exemplo de texto para contexto em que a existência da conta possa ser comunicada com segurança: “Acesse sua conta existente para habilitar novas áreas em Configurações &gt; Perfis e áreas.”</p>
+</section><section class="document-section" id="s4"><h2>4. Onboardings independentes (Q007.1)</h2><p>A conclusão deve ser controlada por perfil, não por uma única flag global que possa bloquear toda a conta durante uma nova habilitação.</p>
+<h3>4.1. Cliente</h3>
+<p>Reutilizar a jornada C01 e suas decisões aprovadas: localização de referência, confirmação da localização, preferências de contato opcionais e conclusão. Preservar os caminhos manual/automático e o tratamento dos estados de localização do contrato.</p>
+<p>A conclusão deve ocorrer mediante sucesso da gravação final, conforme C01-D08. Um cliente já concluído não repete esse onboarding quando habilita Advogado.</p>
+<h3>4.2. Advogado</h3>
+<p>Reutilizar a jornada A01: dados da OAB, dados profissionais e acadêmicos, áreas de atuação, perfil profissional, disponibilidade inicial, escolha de escritório (opcional), revisão e conclusão, respeitando a ordem e as ramificações do contrato existente. Esta enumeração não redefine a sequência canônica de telas.</p>
+<p>Conclusão do onboarding e validação da OAB são estados distintos. A disponibilidade de operações profissionais continua condicionada às regras existentes de validação. Sem OAB validada, manter a composição profissional restrita prevista nos menus anteriores; os detalhes de conclusão e liberação do perfil são objeto da Q051.</p>
+<h3>4.3. Primeiro acesso versus inclusão de outro perfil</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Situação</th>
+<th>Comportamento esperado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Conta nova, onboarding obrigatório inicial incompleto</td>
+<td>Conduzir ao onboarding correspondente; não liberar funcionalidades pós-Home protegidas desse perfil</td>
+</tr>
+<tr>
+<td>Cliente concluído inicia onboarding Advogado</td>
+<td>Cliente continua disponível; apenas acesso ao novo perfil segue suas exigências</td>
+</tr>
+<tr>
+<td>Advogado concluído inicia onboarding Cliente</td>
+<td>Profissional continua disponível conforme suas permissões; apenas acesso ao novo perfil segue suas exigências</td>
+</tr>
+<tr>
+<td>Usuário interrompe onboarding adicional</td>
+<td>Não revogar áreas anteriormente habilitadas; permitir retorno ao processo</td>
+</tr>
+<tr>
+<td>Usuário conclui onboarding adicional</td>
+<td>Incorporar o novo perfil à composição autorizada do menu, sem mudar a identidade nem o perfil inicial</td>
+</tr>
+</tbody>
+</table></div>
+<p>A revisão de C01-D01 deve tornar o guard específico por perfil/área. Uma pendência no onboarding adicional não pode ser interpretada como pendência global da conta. Isso não elimina as verificações comuns de sessão e e-mail confirmado.</p>
+<p><strong>Proposta de navegação a validar:</strong> após concluir uma ativação adicional, abrir a Home do perfil recém-habilitado naquela sessão, mas conservar a Home inicial nos acessos futuros. O caminho de saída do onboarding adicional para uma área já liberada também precisa de definição visual; não adicionar um novo botão ao HTML sem aprovação.</p>
+<div class="visual-inset"><div class="eyebrow">Ampliação visual · jornadas</div><h3>Uma conta, quatro caminhos</h3><p class="muted">Síntese ilustrativa; a ordem canônica de telas continua a do documento.</p><div class="flow-row"><div class="flow"><strong>01 · Começa como Cliente</strong><ol><li>Cadastro comum + confirmação</li><li>Login → onboarding Cliente</li><li>Home Cliente</li><li>Perfis e áreas → onboarding Advogado</li><li>Cliente continua acessível; Home de entrada permanece Cliente</li></ol></div><div class="flow"><strong>02 · Começa como Advogado</strong><ol><li>Cadastro comum + confirmação</li><li>Login → onboarding Advogado</li><li>Escritório opcional no fluxo</li><li>Home Advogado, conforme autorização</li><li>Perfis e áreas → onboarding Cliente</li></ol></div><div class="flow"><strong>03 · Cadastro duplicado</strong><ol><li>Tentativa com identidade existente</li><li>Orientar acesso seguro à conta</li><li>Login e ativação do perfil desejado</li><li>Sem duplicar identidade ou credenciais</li></ol></div><div class="flow"><strong>04 · Onboarding adicional interrompido</strong><ol><li>Iniciar habilitação do novo perfil</li><li>Interromper o fluxo</li><li>Área já concluída continua disponível</li><li>Retomar por Perfis e áreas (regra exata pendente)</li></ol></div></div></div></section><section class="document-section" id="s5"><h2>5. Home padrão e contexto corrente</h2><p>Diretriz expressa pelo responsável após Q007.2: a primeira Home após o Login deve corresponder ao primeiro perfil cadastrado, mesmo quando a conta já tiver ambos os perfis.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Perfil inicial</th>
+<th>Perfis habilitados hoje</th>
+<th>Home padrão</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cliente</td>
+<td>Cliente</td>
+<td><code>client_home</code></td>
+</tr>
+<tr>
+<td>Cliente</td>
+<td>Cliente + Advogado</td>
+<td><code>client_home</code></td>
+</tr>
+<tr>
+<td>Advogado</td>
+<td>Advogado</td>
+<td><code>lawyer_home</code></td>
+</tr>
+<tr>
+<td>Advogado</td>
+<td>Advogado + Cliente</td>
+<td><code>lawyer_home</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>A contratação de Estudante ou o vínculo com Escritório não altera a Home padrão. A navegação anterior também não a altera. Não criar Home híbrida nem nova tela de seleção de perfil após Login.</p>
+<p>A Splash com sessão válida e o Login devem compartilhar a política de entrada de C01-D01, respeitando o primeiro perfil e seus estados autorizativos. Não exibir a Home transitoriamente antes de verificar a sessão. A navegação normal para outras Homes acontece pelo menu da mesma sessão.</p>
+<p><strong>Exceção a definir:</strong> o destino de entrada quando o perfil inicial estiver desativado, bloqueado ou não mais disponível. Não escolher automaticamente outra Home sem aprovação da regra de contingência. Uma política de deep link após autenticação também permanece aberta.</p>
+</section><section class="document-section" id="s6"><h2>6. Header contextual: uma área por vez</h2><h3>6.1. Regra principal</h3>
+<p>O subtítulo do header representa o contexto da tela atual, e não a lista de perfis habilitados. Por isso, a proposta H3-CA (“Cliente + Advogado”) da definição de header v1.2 deve ser retirada na próxima revisão. Não confundir a identificação geral da conta no drawer com o subtítulo do componente <code>brand</code>.</p>
+<p>Exemplo: uma pessoa que começou como Cliente e posteriormente habilitou Advogado entra pela Home Cliente. Ao abrir Atendimentos profissionais, o subtítulo muda para Advogado. Ao abrir Meus cursos, muda para Estudante. A mudança não cria nova sessão nem altera a Home de entrada dos próximos acessos.</p>
+<h3>6.2. Matriz funcional</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Situação / tela</th>
+<th>Composição</th>
+<th>Subtítulo</th>
+<th>Menu e sino</th>
+<th>Barra de título</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Splash e Boas-vindas</td>
+<td>H0 existente</td>
+<td>Ausente</td>
+<td>Não</td>
+<td>Ausente</td>
+</tr>
+<tr>
+<td>Login, cadastro comum, recuperação, redefinição</td>
+<td>H1 existente</td>
+<td>Ausente</td>
+<td>Não</td>
+<td>Título próprio da tela</td>
+</tr>
+<tr>
+<td>Onboarding Cliente, inicial ou adicional</td>
+<td>H2-C existente</td>
+<td>Cliente</td>
+<td>Não, padrão H2</td>
+<td>Título da etapa</td>
+</tr>
+<tr>
+<td>Onboarding Advogado, inicial ou adicional</td>
+<td>H2-A existente</td>
+<td>Advogado</td>
+<td>Não, padrão H2</td>
+<td>Título da etapa</td>
+</tr>
+<tr>
+<td>Home e telas Cliente</td>
+<td>H3-C existente</td>
+<td>Cliente</td>
+<td>Sim</td>
+<td>Título da tela</td>
+</tr>
+<tr>
+<td>Home e telas Advogado</td>
+<td>H3-A existente</td>
+<td>Advogado</td>
+<td>Sim</td>
+<td>Título da tela</td>
+</tr>
+<tr>
+<td>Home e telas Estudante</td>
+<td>H3, variante contextual proposta H3-E</td>
+<td>Estudante</td>
+<td>Sim</td>
+<td>Título da tela</td>
+</tr>
+<tr>
+<td>Home e telas Escritório</td>
+<td>H3, variante proposta H3-O</td>
+<td>Escritório (a confirmar)</td>
+<td>Sim</td>
+<td>Título da tela</td>
+</tr>
+<tr>
+<td>Configurações de Cliente</td>
+<td>H3-C</td>
+<td>Cliente</td>
+<td>Sim</td>
+<td>Título da tela</td>
+</tr>
+<tr>
+<td>Configurações de Advogado</td>
+<td>H3-A</td>
+<td>Advogado</td>
+<td>Sim</td>
+<td>Título da tela</td>
+</tr>
+<tr>
+<td>Configurações da conta, Perfis e áreas e telas comuns</td>
+<td>H3</td>
+<td>Regra a definir</td>
+<td>Sim</td>
+<td>Título da tela</td>
+</tr>
+<tr>
+<td>IA Jurídica</td>
+<td>H3 se adotado na revisão do módulo</td>
+<td>Regra a definir</td>
+<td>A confirmar no contrato</td>
+<td>Título próprio</td>
+</tr>
+</tbody>
+</table></div>
+<p>H3-E e H3-O são nomes sugeridos para documentar variantes do mesmo componente, não IDs canônicos já existentes nem componentes novos.</p>
+<p>Durante onboarding, a identificação é do perfil em ativação, inclusive quando o usuário já possui outro perfil. Essa é a interpretação preferida pelo responsável na discussão, a ratificar na revisão do documento. Não usar “Cliente + Advogado” e não exibir Estudante no onboarding de Cliente/Advogado. O cadastro comum permanece sem subtítulo.</p>
+<p>Preservar a exceção de <code>office_create</code>: no estado 0, criação opcional dentro do onboarding, manter H2-A e subtítulo Advogado. No estado 1, entrada pela área profissional pós-Home, manter H3 e decidir seu subtítulo conforme a regra de contexto aplicável ao fluxo de Escritório. O rótulo Escritório foi sugerido, mas não houve confirmação explícita. Não alterar a composição dos estados nem a regra do badge sem decisão.</p>
+<p>Para telas comuns, há duas alternativas a decidir: conservar o contexto de origem ou usar uma apresentação neutra sem subtítulo. Não inferir o contexto pela quantidade de perfis nem pelo último valor arbitrário em armazenamento local.</p>
+<h3>6.3. Separação da barra de título</h3>
+<p>O nome da tela continua pertencendo ao <code>title_header</code>. Exemplo: subtítulo Advogado no <code>brand</code> e título Atendimentos na faixa branca. O header não deve receber nome do escritório, status da OAB, saldo, papéis administrativos ou dados adicionais como parte desta revisão.</p>
+<p>O badge do sino mantém suas regras próprias e não depende da quantidade de perfis. A eventual segmentação de notificações por área não está decidida.</p>
+<div class="visual-inset"><div class="eyebrow">Ampliação visual · header</div><h3>Galeria de contextos</h3><p class="muted">Marca, ícones, fundo e dimensões extraídos dos HTMLs de referência. Badge 2 apenas ilustrativo. Escritório, telas comuns e IA não têm regra final de subtítulo.</p><div id="headerGallery" class="header-gallery"></div></div></section><section class="document-section" id="s7"><h2>7. Menu lateral unificado</h2><p>O componente <code>menu_drawer</code> reúne todas as áreas autorizadas, independentemente da tela atual. Deve ser um único componente compartilhado e contextual, não uma cópia diferente por combinação de perfis.</p>
+<h3>7.1. Hierarquia de referência: Cliente + Advogado + Escritório + Estudante</h3>
+<p>Exemplo com OAB validada, vínculo ativo e Plano Estudante ativo. Os itens abaixo preservam a nomenclatura das definições anteriores e a reorganização discutida.</p>
+<pre><code class="language-text">Identificação da conta
+├── Área Cliente
+│   ├── Início
+│   ├── Minhas solicitações
+│   ├── Contatos liberados
+│   ├── Meu perfil
+│   └── Planos
+├── Área Profissional
+│   ├── Início
+│   ├── Atendimentos
+│   ├── Meu perfil
+│   ├── Disponibilidade
+│   ├── Planos
+│   ├── Escritório
+│   │   ├── Início Escritório
+│   │   ├── Equipe jurídica
+│   │   ├── Convites
+│   │   ├── Distribuição interna
+│   │   └── Dados do escritório
+│   └── IA Jurídica [somente se benefício contratado estiver ativo]
+├── Área Estudante
+│   ├── Início Estudante
+│   ├── Catálogo de cursos
+│   ├── Meus cursos
+│   └── Dados acadêmicos
+├── Configurações
+│   ├── Configurações da conta
+│   ├── Perfis e áreas
+│   ├── Configurações de Cliente
+│   └── Configurações de Advogado
+└── Rodapé
+    ├── Sair
+    ├── Versão da aplicação
+    └── Disque 190
+</code></pre>
+<p>O cartão Online/Offline permanece condicionado à OAB validada e à existência do perfil Advogado. No simulador v03 foi colocado dentro da Área Profissional; esta localização visual ainda deve ser ratificada. Sem OAB validada, ocultar cartão e Atendimentos, exibir Validar OAB e manter o item Disponibilidade, conforme definição AJ-MENU-ADV-001.</p>
+<p>IA Jurídica não é automaticamente concedida pelo Plano Estudante nem pelo vínculo com Escritório. Sua posição dentro da Área Profissional reproduz a proposta v03; a posição definitiva ainda deve ser validada.</p>
+<p>Planos e Meu perfil foram mantidos em cada bloco para evitar excluir funcionalidades definidas anteriormente. Sua eventual centralização é pendente. A expansão inicial dos macroitens e o texto de identificação de uma conta multiperfil no drawer também permanecem abertos. O veto ao subtítulo combinado no header não decide esse rótulo de identificação do drawer.</p>
+<h3>7.2. Configurações como área independente (Q007.2)</h3>
+<p>Configurações aparece uma única vez no menu. Retirar os acessos duplicados de Configurações da Área Cliente e da Área Profissional. Preservar as páginas específicas já definidas (<code>client_settings</code> e <code>lawyer_configuracoes</code>) e direcionar a elas pelos novos subitens.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th style="text-align:center">Somente Cliente</th>
+<th style="text-align:center">Somente Advogado</th>
+<th style="text-align:center">Ambos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Configurações da conta</td>
+<td style="text-align:center">Sim</td>
+<td style="text-align:center">Sim</td>
+<td style="text-align:center">Sim</td>
+</tr>
+<tr>
+<td>Perfis e áreas</td>
+<td style="text-align:center">Sim</td>
+<td style="text-align:center">Sim</td>
+<td style="text-align:center">Sim</td>
+</tr>
+<tr>
+<td>Configurações de Cliente</td>
+<td style="text-align:center">Sim</td>
+<td style="text-align:center">Não</td>
+<td style="text-align:center">Sim</td>
+</tr>
+<tr>
+<td>Configurações de Advogado</td>
+<td style="text-align:center">Não</td>
+<td style="text-align:center">Sim</td>
+<td style="text-align:center">Sim</td>
+</tr>
+</tbody>
+</table></div>
+<p>Configurações da conta reúne assuntos comuns da identidade; Perfis e áreas é a entrada de habilitação dos perfis. O conteúdo exato desses destinos, a separação de preferências e os identificadores/rotas novos ainda precisam de definição. Não duplicar credenciais ou preferências comuns sem necessidade. As configurações de um escritório ainda não foram reposicionadas: Dados do escritório permanece no próprio módulo, como no v03, até decisão.</p>
+<h3>7.3. Condições de composição</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Item ou área</th>
+<th>Condição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Área Cliente</td>
+<td>Perfil Cliente habilitado, respeitando conclusão e permissões próprias</td>
+</tr>
+<tr>
+<td>Área Profissional</td>
+<td>Perfil Advogado habilitado, respeitando conclusão e permissões próprias</td>
+</tr>
+<tr>
+<td>Escritório</td>
+<td>Perfil Advogado e vínculo ativo/efetivado; convites ou pedidos pendentes não habilitam o macroitem</td>
+</tr>
+<tr>
+<td>Área Estudante</td>
+<td>Direito vigente ao Plano Estudante, uma única entrada para a conta</td>
+</tr>
+<tr>
+<td>IA Jurídica</td>
+<td>Benefício vigente e elegibilidade do módulo; não basta um plano qualquer</td>
+</tr>
+<tr>
+<td>Configurações específicas</td>
+<td>Perfil correspondente habilitado</td>
+</tr>
+</tbody>
+</table></div>
+<p>Um módulo opcional sem direito confirmado deve ficar oculto, preservando o padrão visual dos menus anteriores. As ofertas comerciais continuam acessíveis pelos caminhos de Planos pertinentes. Não confundir cancelamento agendado com perda imediata do direito vigente; respeitar as regras de cobrança existentes. Esgotamento de créditos da IA não implica ocultar a área quando o benefício permanece ativo.</p>
+<div class="visual-inset" id="simulador"><div class="eyebrow">Ampliação visual · laboratório multiperfil</div><h3>Menu e header na mesma sessão</h3><p class="muted">Escolha um cenário, expanda os grupos e clique nos destinos. O header acompanha a área atual; a Home de entrada continua ligada ao perfil inicial. Os controles representam dados fictícios, não permissões reais.</p><div class="scenario-actions no-print" id="presets"></div><div class="sim-grid"><div class="control-panel"><h4>Contexto da conta</h4><label for="initial">Primeiro perfil cadastrado</label><select id="initial"><option value="client">Cliente</option><option value="lawyer">Advogado</option></select><label for="client">Perfil Cliente</label><select id="client"><option value="none">Não habilitado</option><option value="pending">Onboarding em andamento</option><option value="ready">Onboarding concluído</option></select><label for="lawyer">Perfil Advogado</label><select id="lawyer"><option value="none">Não habilitado</option><option value="pending">Onboarding em andamento</option><option value="ready">Onboarding concluído</option></select><label for="oab">OAB</label><select id="oab"><option value="valid">Validada</option><option value="pending">Sem validação / pendente</option></select><label for="office">Vínculo com escritório</label><select id="office"><option value="none">Sem vínculo</option><option value="joined">Vínculo ativo</option><option value="invited">Convite pendente</option><option value="requested">Solicitação pendente</option><option value="suspended">Suspenso</option></select><label class="check"><input type="checkbox" id="student"> Plano Estudante ativo</label><label class="check"><input type="checkbox" id="ai"> Benefício IA ativo</label><label for="phase">Tela / etapa simulada</label><select id="phase"><option value="app">Pós-Home</option><option value="welcome">H0 · Boas-vindas</option><option value="login">H1 · Login</option><option value="register">H1 · Cadastro comum</option><option value="onclient">H2-C · Onboarding Cliente</option><option value="onlawyer">H2-A · Onboarding Advogado</option><option value="onoffice">H2-A · Criar escritório no onboarding</option></select><label for="common">Telas comuns (hipótese)</label><select id="common"><option value="neutral">Sem subtítulo</option><option value="origin">Manter área de origem</option></select><label for="officeHeader">Escritório pós-Home (a confirmar)</label><select id="officeHeader"><option>Escritório</option><option>Advogado</option></select><label class="check"><input type="checkbox" id="badge" checked> Mostrar badge ilustrativo</label><div class="actions"><button class="small primary" id="loginAgain">Simular Login / entrada</button><button class="small" id="expandAll">Expandir / recolher</button></div><p class="muted">A área em onboarding não é liberada no menu. Esta prévia não define persistência intermediária, permissões internas ou novas rotas.</p></div><div class="sim-preview"><div id="simHeader"></div><div id="simDrawer"></div><div class="sim-info" id="simInfo" aria-live="polite"></div></div></div><p class="source-note">Configurações segregadas por perfil; opções de escritório, disponibilidade, IA, rótulo do drawer e expansão inicial reproduzem propostas, não novas aprovações. A prévia não altera os protótipos históricos.</p></div></section><section class="document-section" id="s8"><h2>8. Escritório e Estudante</h2><h3>8.1. Escritório</h3>
+<p>Escritório é subordinado à Área Profissional e não um terceiro perfil da identidade. O fluxo existente de escolha/criação de escritório pode ocorrer no onboarding de Advogado, inclusive quando esse é o primeiro perfil ou quando um Cliente habilita Advogado posteriormente. A etapa é opcional no contrato atual; a confirmação da opcionalidade, retomada e regras de criação/vínculo será tratada na Q052 e nas questões de Escritório (Q072–Q078).</p>
+<p>Após o onboarding, a conta profissional deve dispor de caminho para estabelecer vínculo, conforme as jornadas A10/A11. O macroitem só aparece com vínculo efetivo e vigente. A capacidade de criar, convidar, distribuir solicitações ou editar dados depende de autorização própria; pertencer a um escritório não equivale a administrá-lo. A participação em vários escritórios e a seleção do contexto de escritório não estão decididas (Q073).</p>
+<h3>8.2. Área Estudante</h3>
+<p>É uma área independente, habilitada pelo plano ativo, conforme Q007. Não exige refazer o onboarding de Cliente ou Advogado e não cria uma identidade adicional. Dados acadêmicos próprios continuam pertencendo à área acadêmica; não se presume que os dados acadêmicos profissionais sejam equivalentes. Qualquer fluxo acadêmico complementar deve seguir as definições específicas do módulo.</p>
+<p>O header mostra Estudante ao navegar em telas acadêmicas autorizadas, seja qual for o perfil inicial. A Área Estudante não muda a Home inicial, não aparece no onboarding dos perfis e não habilita automaticamente a IA Jurídica.</p>
+</section><section class="document-section" id="s9"><h2>9. Permissões, sessão e isolamento das áreas</h2><p>A distinção discutida pelo responsável entre área e permissão é fundamental: o contexto determina quais regras se aplicam; a autorização efetiva depende da identidade autenticada, do perfil, dos direitos vigentes e das permissões da operação.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Área</th>
+<th>Verificações necessárias, em nível conceitual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cliente</td>
+<td>Sessão válida, perfil concluído/habilitado e acesso aos próprios dados e solicitações</td>
+</tr>
+<tr>
+<td>Advogado</td>
+<td>Sessão, perfil profissional, requisitos da operação, situação da OAB e elegibilidade aplicável</td>
+</tr>
+<tr>
+<td>Escritório</td>
+<td>Perfil profissional, vínculo vigente com o escritório correto e permissão específica da operação</td>
+</tr>
+<tr>
+<td>Estudante</td>
+<td>Sessão e direito vigente ao benefício acadêmico; autorizações de conteúdo quando aplicáveis</td>
+</tr>
+<tr>
+<td>IA Jurídica</td>
+<td>Elegibilidade, benefício vigente e controle de créditos para operações que os consomem</td>
+</tr>
+<tr>
+<td>Configurações</td>
+<td>Titularidade da conta e permissões do contexto específico quando houver</td>
+</tr>
+</tbody>
+</table></div>
+<p>O menu e o header não são mecanismos de segurança. Uma URL direta, alteração do DOM, mudança de subtítulo ou edição de estado local não concede acesso. Next.js deve apresentar somente a navegação pertinente e aplicar os guards adequados; o Node/backend deve conferir a autorização na operação protegida, com dados confiáveis da conta e do vínculo. A autenticação Firebase/Node segue as decisões existentes; não se introduz nova autenticação por área.</p>
+<p>Ao perder acesso a uma área, recalcular o menu e impedir operações protegidas também nas telas já abertas, sem retirar acessos independentes que continuam válidos. O destino visual após revogação precisa ser definido. As permissões granulares de cada módulo permanecem nas respectivas especificações.</p>
+<h3>9.1. Contrato lógico sugerido para revisão técnica</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Informação lógica</th>
+<th>Responsabilidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>accountId</code></td>
+<td>Referência estável à identidade única</td>
+</tr>
+<tr>
+<td><code>initialProfile</code></td>
+<td>Primeiro perfil cadastrado; política de entrada</td>
+</tr>
+<tr>
+<td><code>profiles.client</code> / <code>profiles.lawyer</code></td>
+<td>Estado e conclusão por perfil, separadamente</td>
+</tr>
+<tr>
+<td><code>currentArea</code></td>
+<td>Contexto da tela corrente, resolvido pela navegação autorizada</td>
+</tr>
+<tr>
+<td>OAB, disponibilidade, vínculos</td>
+<td>Estado profissional confirmado</td>
+</tr>
+<tr>
+<td>Direitos de planos e benefícios</td>
+<td>Elegibilidade atual para módulos</td>
+</tr>
+<tr>
+<td>Permissões</td>
+<td>Autorizações específicas de recurso e operação</td>
+</tr>
+</tbody>
+</table></div>
+<p>São nomes conceituais sugeridos. Não substituir mecanicamente <code>accountType</code>, <code>onboardingComplete</code>, <code>context.profileLabel</code> ou <code>menuContext</code> sem revisar consumidores e compatibilidade. Em especial, <code>context.profileLabel</code> hoje é usado pelo header e não deve continuar derivado apenas do perfil de origem quando a regra contextual for incorporada. O banco, os DTOs, a migração de contas existentes e o código não foram auditados nesta entrega.</p>
+</section><section class="document-section" id="s10"><h2>10. Cenários para revisão e homologação futura</h2><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Cenário</th>
+<th>Resultado esperado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MP-01</td>
+<td>Nova conta inicia como Cliente</td>
+<td>Cadastro único, onboarding Cliente; entrada pela Home Cliente</td>
+</tr>
+<tr>
+<td>MP-02</td>
+<td>Nova conta inicia como Advogado</td>
+<td>Cadastro único, onboarding profissional; entrada pela Home Advogado</td>
+</tr>
+<tr>
+<td>MP-03</td>
+<td>Cliente habilita Advogado em Perfis e áreas</td>
+<td>Apenas onboarding profissional; Cliente não é removido</td>
+</tr>
+<tr>
+<td>MP-04</td>
+<td>Advogado habilita Cliente</td>
+<td>Apenas onboarding Cliente; Profissional não é removido</td>
+</tr>
+<tr>
+<td>MP-05</td>
+<td>Tentativa de cadastro com identidade existente</td>
+<td>Não duplicar; orientar autenticação e ativação segura do perfil</td>
+</tr>
+<tr>
+<td>MP-06</td>
+<td>Abandonar onboarding adicional</td>
+<td>Áreas previamente habilitadas permanecem utilizáveis</td>
+</tr>
+<tr>
+<td>MP-07</td>
+<td>Cliente inicial, ambos habilitados, novo Login</td>
+<td>Home Cliente, header Cliente</td>
+</tr>
+<tr>
+<td>MP-08</td>
+<td>Advogado inicial, ambos habilitados, novo Login</td>
+<td>Home Advogado, header Advogado</td>
+</tr>
+<tr>
+<td>MP-09</td>
+<td>Navegar de Cliente a Atendimentos autorizados</td>
+<td>Header Advogado, mesma identidade e sessão</td>
+</tr>
+<tr>
+<td>MP-10</td>
+<td>Ambos os perfis e Estudante ativo</td>
+<td>Um único macroitem Estudante; header Estudante em suas telas</td>
+</tr>
+<tr>
+<td>MP-11</td>
+<td>Vínculo ativo com Escritório</td>
+<td>Macroitem subordinado à Área Profissional; operações limitadas por permissão</td>
+</tr>
+<tr>
+<td>MP-12</td>
+<td>Convite pendente ou vínculo suspenso</td>
+<td>Escritório não habilitado no menu</td>
+</tr>
+<tr>
+<td>MP-13</td>
+<td>OAB pendente</td>
+<td>Validar OAB no lugar de Atendimentos; sem switch Online/Offline</td>
+</tr>
+<tr>
+<td>MP-14</td>
+<td>Configurações com um perfil</td>
+<td>Somente a configuração específica correspondente, além das comuns</td>
+</tr>
+<tr>
+<td>MP-15</td>
+<td>Configurações com os dois perfis</td>
+<td>Configurações de Cliente e Advogado disponíveis, sem duplicar macroitem</td>
+</tr>
+<tr>
+<td>MP-16</td>
+<td>Onboarding adicional em conta multiperfil</td>
+<td>Subtítulo referente ao perfil em ativação, conforme diretriz a ratificar</td>
+</tr>
+<tr>
+<td>MP-17</td>
+<td>Plano Estudante perde vigência</td>
+<td>Ocultar módulo; impedir uso de conteúdo protegido; demais áreas continuam</td>
+</tr>
+<tr>
+<td>MP-18</td>
+<td>Tentativa de URL direta não autorizada</td>
+<td>Negar acesso independentemente do menu/header</td>
+</tr>
+<tr>
+<td>MP-19</td>
+<td>Alterar área atual</td>
+<td>Não alterar perfil inicial, dados pessoais ou credenciais</td>
+</tr>
+<tr>
+<td>MP-20</td>
+<td>Criação de escritório dentro do onboarding</td>
+<td>Preservar H2-A, título/estado canônico e opcionalidade vigente</td>
+</tr>
+<tr>
+<td>MP-21</td>
+<td>Abrir configuração específica de outro perfil habilitado</td>
+<td>Contexto da configuração selecionada, não do perfil inicial</td>
+</tr>
+<tr>
+<td>MP-22</td>
+<td>Comparação visual com referências originais</td>
+<td>Mesma identidade visual, marca, cores, fundo, tipografia e controles compartilhados</td>
+</tr>
+</tbody>
+</table></div>
+<p>Estes são critérios de aceite propostos, não resultados de testes executados.</p>
+</section><section class="document-section" id="s11"><h2>11. Preservação do design na próxima revisão HTML</h2><p>Manter a base dos HTMLs existentes e alterar somente as estruturas necessárias. Não substituir os SVGs originais, redesenhar a marca ou alterar o tema para representar os novos perfis.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Referência a preservar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fundo do header</td>
+<td><code>#10233f</code></td>
+</tr>
+<tr>
+<td>Fundo do menu lateral</td>
+<td><code>#394675</code></td>
+</tr>
+<tr>
+<td>Fundo externo dos simuladores</td>
+<td><code>#eef2f6</code></td>
+</tr>
+<tr>
+<td>Texto do header/menu</td>
+<td><code>#ffffff</code></td>
+</tr>
+<tr>
+<td>Sufixo Plus e badge do header</td>
+<td><code>#d9b65b</code></td>
+</tr>
+<tr>
+<td>Subtítulo do header</td>
+<td><code>#dbe3ee</code>, 10 px, peso 600</td>
+</tr>
+<tr>
+<td>Ícones do menu</td>
+<td>Assets originais, traço <code>#bcccec</code></td>
+</tr>
+<tr>
+<td>Rótulos/chevrons</td>
+<td><code>#b8c8e8</code> e <code>#bfd4f4</code>, conforme região</td>
+</tr>
+<tr>
+<td>Barra de título</td>
+<td>Fundo branco, texto <code>#10233f</code>, divisor <code>#dbe3ee</code></td>
+</tr>
+<tr>
+<td>Header compartilhado</td>
+<td>Altura mínima 64 px, padding 10 px / 18 px; logo original 28 px; botões 40 × 40 px</td>
+</tr>
+<tr>
+<td>Menu</td>
+<td>Recuos, divisores, realces, avatar, rodapé e expansão conforme v01/v03</td>
+</tr>
+</tbody>
+</table></div>
+<p>Preservar responsividade, foco visível, acessibilidade de expansão e navegação, comportamento do overlay, menu/sino e badge condicional. A mudança de subtítulo não deve alterar as dimensões estruturais das faixas.</p>
+<p>Na próxima revisão, o simulador deve permitir variar independentemente: primeiro perfil, perfis habilitados, contexto de tela, onboarding, OAB, vínculo e benefícios. As opções do simulador são fictícias; não são controles do produto nem autorizações reais. Deve ser possível demonstrar as transições entre as áreas mantendo o mesmo menu de acessos, além de comparar os exemplos originais. Não alterar os arquivos v01 históricos.</p>
+</section><section class="document-section" id="s12"><h2>12. Registro de decisões e pendências</h2><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Referência</th>
+<th>Estado</th>
+<th>Síntese</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q007</td>
+<td>Aprovada explicitamente</td>
+<td>Identidade única; Cliente e Advogado simultâneos; menu dinâmico; Escritório dentro da Área Profissional; Estudante independente por plano ativo</td>
+</tr>
+<tr>
+<td>Q007.1</td>
+<td>Aprovada em conversa</td>
+<td>Cadastro único; onboarding por perfil; ativação posterior nos dois sentidos; evitar duplicidade; áreas existentes continuam disponíveis</td>
+</tr>
+<tr>
+<td>Q007.2</td>
+<td>Aceita com ajuste em conversa</td>
+<td>Perfis e áreas dentro de Configurações; Configurações independente, subitens específicos conforme perfis</td>
+</tr>
+<tr>
+<td>Home inicial</td>
+<td>Diretriz expressa</td>
+<td>Primeiro perfil define a Home padrão, mesmo após adicionar outro perfil</td>
+</tr>
+<tr>
+<td>Header pós-Home</td>
+<td>Diretriz expressa</td>
+<td>Subtítulo da área corrente; Cliente, Advogado e Estudante separadamente; não usar combinação Cliente + Advogado</td>
+</tr>
+<tr>
+<td>Header onboarding</td>
+<td>Preferência discutida, a ratificar</td>
+<td>Subtítulo do perfil em ativação; não usar soma de perfis nem Estudante</td>
+</tr>
+<tr>
+<td>Permissões por área</td>
+<td>Diretriz discutida</td>
+<td>Acesso e operações sujeitos às regras e permissões da respectiva área</td>
+</tr>
+</tbody>
+</table></div>
+<h3>12.1. Pontos que ainda exigem decisão</h3>
+<ol>
+<li>Confirmar o rótulo Escritório no header pós-Home e o contexto de <code>office_create</code> fora do onboarding.</li>
+<li>Confirmar a apresentação H2 do onboarding adicional e o controle de saída/retorno às áreas existentes; detalhar retomada sem conflitar com Q020.</li>
+<li>Definir header de telas comuns (Configurações da conta, Perfis e áreas, Planos compartilhados se adotados, notificações e suporte) e IA Jurídica.</li>
+<li>Definir se o cadastro inicial permite selecionar ambos os perfis de uma vez; a regra discutida contempla início por um perfil e inclusão posterior, sem fechar essa alternativa.</li>
+<li>Definir destino imediato após ativação adicional, contingência se o perfil inicial ficar indisponível, e desativação/reativação de perfis.</li>
+<li>Revisar separação do conteúdo de Configurações, eventual configuração de Escritório, centralização de Planos e Meu perfil, localização do cartão Online/Offline, posição da IA e expansão inicial.</li>
+<li>Conciliar regras específicas com Q008 (campos pessoais), Q010 (CPF/identidade), Q020 (retomada), Q051/Q052 (onboarding profissional e escritório), Q072–Q078 (escritório), Q085 (preferências pós-Home) e demais questões pertinentes.</li>
+<li>Detalhar autorização, dados de contexto, migração e impacto nos contratos e rotas após inspeção do Front, Node e MongoDB. Não presumir suporte multiperfil já implementado.</li>
+</ol>
+<p>Os desdobramentos da Q007 não devem renumerar as 93 perguntas originais. Q008 permanece pendente. O documento não registra automaticamente respostas no armazenamento local do questionário.</p>
+</section><section class="document-section" id="s13"><h2>13. Rastreabilidade e próximos artefatos</h2><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Fonte conferida</th>
+<th>Uso na consolidação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Questionario_AdvogadoJa_Plus_Autocontido.html</code> (estudo 1.0.4)</td>
+<td>Q007 e questões relacionadas; C01-D01/D08/D10 e jornadas C01, A01, A02, A03, A10–A12, C11, C12/A14</td>
+</tr>
+<tr>
+<td><code>AdvogadoJa_Menu_Home_Cliente_Definicao_v1.0.md</code> e HTML v01</td>
+<td>Nomes de itens, direitos de acesso, páginas, hierarquia histórica e identidade visual</td>
+</tr>
+<tr>
+<td><code>AdvogadoJa_Menu_Home_Advogado_Definicao_v1.0.md</code> e HTML v01</td>
+<td>OAB, disponibilidade, Escritório, Estudante, IA, regras de visibilidade e rodapé</td>
+</tr>
+<tr>
+<td><code>AdvogadoJa_Menu_Unificado_Definicao_v03.md</code> e HTML v03</td>
+<td>Menu multiperfil, Configurações independente e pendências da revisão</td>
+</tr>
+<tr>
+<td><code>AdvogadoJa_Headers_Definicao_v1.2.md</code></td>
+<td>H0–H3, marca, barra de título, exceção <code>office_create</code>, tokens e proposta H3-CA a revisar</td>
+</tr>
+<tr>
+<td><code>REVISAO_MULTIPERFIS_Q007.md</code></td>
+<td>Registro das alterações documentais anteriores</td>
+</tr>
+<tr>
+<td>Discussão com o responsável em 08/12/2026</td>
+<td>Aprovações Q007/Q007.1/Q007.2 e diretrizes posteriores</td>
+</tr>
+</tbody>
+</table></div>
+<p>A definição histórica dos headers v1.2 ainda usa o subtítulo do perfil de origem nas áreas adicionais e acrescenta a proposta H3-CA. Essas regras entram em conflito com a nova diretriz de header contextual e precisam ser revisadas expressamente, incluindo matriz de estados, exemplos e critérios de aceite — não apenas o texto de um seletor. Também é preciso revisar a regra global de onboarding de C01-D01 para acomodar perfis independentes, preservando sua finalidade de proteção de acesso.</p>
+<p><strong>Ordem sugerida de trabalho:</strong> (1) revisar este MD com o responsável e fechar as pendências pertinentes; (2) atualizar a definição e os HTMLs de header e menu unificado, mantendo o design; (3) conciliar as jornadas, decisões do questionário e contratos canônicos; (4) revisar modelagem e implementação; (5) executar testes funcionais e de autorização.</p>
+<p><strong>Limite da entrega:</strong> apenas este arquivo Markdown foi criado. Os HTMLs, os documentos anteriores, o ZIP e o questionário permanecem inalterados.</p>
+</section><footer>AdvogadoJá Plus · edição visual autocontida do MD v1.0 · revisão funcional</footer></main></div><script>const DATA={"clientItems": [{"label": "Área Cliente", "group": true, "isButton": false}, {"label": "Início", "group": false, "isButton": true, "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNvbG9yPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIHN0cm9rZT0icmdiKDE4OCwgMjA0LCAyMzYpIiBmaWxsPSJub25lIj48cGF0aCBkPSJNMyAxMS41IDEyIDRsOSA3LjVNNSAxMHYxMGgxNFYxME05IDIwdi02aDZ2NiIvPjwvc3ZnPg==", "nodeRef": "menu_to_client_home", "disabled": false, "pageRef": "client_home"}, {"label": "Minhas solicitações", "group": false, "isButton": true, "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNvbG9yPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIHN0cm9rZT0icmdiKDE4OCwgMjA0LCAyMzYpIiBmaWxsPSJub25lIj48cGF0aCBkPSJNNyAzaDEwdjRIN3pNNSA1SDN2MTZoMThWNWgtNE03IDEyaDEwTTcgMTZoNiIvPjwvc3ZnPg==", "nodeRef": "menu_to_client_requests", "disabled": false, "pageRef": "client_requests"}, {"label": "Contatos liberados", "group": false, "isButton": true, "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNvbG9yPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIHN0cm9rZT0icmdiKDE4OCwgMjA0LCAyMzYpIiBmaWxsPSJub25lIj48cGF0aCBkPSJNNCA0aDE2djE2SDR6TTcgMTJsMyAzIDctNyIvPjwvc3ZnPg==", "nodeRef": "menu_to_client_contacts", "disabled": false, "pageRef": "client_contacts"}, {"label": "Meu perfil", "group": false, "isButton": true, "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNvbG9yPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIHN0cm9rZT0icmdiKDE4OCwgMjA0LCAyMzYpIiBmaWxsPSJub25lIj48cGF0aCBkPSJNMjAgMjF2LTJhNCA0IDAgMCAwLTQtNEg4YTQgNCAwIDAgMC00IDR2Mk0xMiAxMWE0IDQgMCAxIDAgMC04IDQgNCAwIDAgMCAwIDgiLz48L3N2Zz4=", "nodeRef": "menu_to_client_profile", "disabled": false, "pageRef": "client_profile"}, {"label": "Planos", "group": false, "isButton": true, "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNvbG9yPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIHN0cm9rZT0icmdiKDE4OCwgMjA0LCAyMzYpIiBmaWxsPSJub25lIj48cGF0aCBkPSJNMyA1aDE4djE0SDN6TTMgMTBoMThNNyAxNWg0Ii8+PC9zdmc+", "nodeRef": "menu_to_student_subscription", "disabled": false, "pageRef": "plans"}, {"label": "Configurações", "group": false, "isButton": true, "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNvbG9yPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIHN0cm9rZT0icmdiKDE4OCwgMjA0LCAyMzYpIiBmaWxsPSJub25lIj48cGF0aCBkPSJNMTIgM3YzTTEyIDE4djNNMyAxMmgzTTE4IDEyaDNNNS42IDUuNmwyLjEgMi4xTTE2LjMgMTYuM2wyLjEgMi4xTTE4LjQgNS42bC0yLjEgMi4xTTcuNyAxNi4zbC0yLjEgMi4xTTEyIDhhNCA0IDAgMSAwIDAgOCA0IDQgMCAwIDAgMC04Ii8+PC9zdmc+", "nodeRef": "menu_to_client_settings", "disabled": false, "pageRef": "client_settings"}], "studentItems": [{"label": "Área Estudante", "group": true, "isButton": false}, {"label": "Início Estudante", "group": false, "isButton": true, "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNvbG9yPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIHN0cm9rZT0icmdiKDE4OCwgMjA0LCAyMzYpIiBmaWxsPSJub25lIj48cGF0aCBkPSJNMiAxMGwxMC02IDEwIDYtMTAgNi0xMC02ek02IDEzdjVsNiAzIDYtM3YtNSIvPjwvc3ZnPg==", "nodeRef": "menu_to_student_home", "disabled": false, "pageRef": "student_home"}, {"label": "Catálogo de cursos", "group": false, "isButton": true, "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNvbG9yPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIHN0cm9rZT0icmdiKDE4OCwgMjA0LCAyMzYpIiBmaWxsPSJub25lIj48cGF0aCBkPSJNMyA1aDdsMiAyIDItMmg3djE1aC03bC0yIDItMi0ySDN6TTEyIDd2MTUiLz48L3N2Zz4=", "nodeRef": "menu_to_student_catalog", "disabled": false, "pageRef": "student_catalog"}, {"label": "Meus cursos", "group": false, "isButton": true, "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNvbG9yPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIHN0cm9rZT0icmdiKDE4OCwgMjA0LCAyMzYpIiBmaWxsPSJub25lIj48cGF0aCBkPSJNMyA1aDdsMiAyIDItMmg3djE1aC03bC0yIDItMi0ySDN6TTEyIDd2MTUiLz48L3N2Zz4=", "nodeRef": "menu_to_student_courses", "disabled": false, "pageRef": "student_courses"}, {"label": "Dados acadêmicos", "group": false, "isButton": true, "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNvbG9yPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIHN0cm9rZT0icmdiKDE4OCwgMjA0LCAyMzYpIiBmaWxsPSJub25lIj48cGF0aCBkPSJNNCA0aDE2djE2SDR6TTcgMTJsMyAzIDctNyIvPjwvc3ZnPg==", "nodeRef": "menu_to_student_academic", "disabled": false, "pageRef": "student_academic"}], "lawyerItems": [{"label": "Área profissional", "group": true, "isButton": false}, {"label": "Início", "group": false, "isButton": true, "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNvbG9yPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIHN0cm9rZT0icmdiKDE4OCwgMjA0LCAyMzYpIiBmaWxsPSJub25lIj48cGF0aCBkPSJNMyAxMS41IDEyIDRsOSA3LjVNNSAxMHYxMGgxNFYxME05IDIwdi02aDZ2NiIvPjwvc3ZnPg==", "nodeRef": "menu_to_lawyer_home", "disabled": false, "pageRef": "lawyer_home"}, {"label": "Atendimentos", "group": false, "isButton": true, "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNvbG9yPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIHN0cm9rZT0icmdiKDE4OCwgMjA0LCAyMzYpIiBmaWxsPSJub25lIj48cGF0aCBkPSJNNyAzaDEwdjRIN3pNNSA1SDN2MTZoMThWNWgtNE03IDEyaDEwTTcgMTZoNiIvPjwvc3ZnPg==", "nodeRef": "menu_to_lawyer_atendimentos", "disabled": false, "pageRef": "lawyer_atendimentos"}, {"label": "Meu perfil", "group": false, "isButton": true, "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNvbG9yPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIHN0cm9rZT0icmdiKDE4OCwgMjA0LCAyMzYpIiBmaWxsPSJub25lIj48cGF0aCBkPSJNMjAgMjF2LTJhNCA0IDAgMCAwLTQtNEg4YTQgNCAwIDAgMC00IDR2Mk0xMiAxMWE0IDQgMCAxIDAgMC04IDQgNCAwIDAgMCAwIDgiLz48L3N2Zz4=", "nodeRef": "menu_to_lawyer_meu_perfil", "disabled": false, "pageRef": "lawyer_meu_perfil"}, {"label": "Disponibilidade", "group": false, "isButton": true, "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNvbG9yPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIHN0cm9rZT0icmdiKDE4OCwgMjA0LCAyMzYpIiBmaWxsPSJub25lIj48cGF0aCBkPSJNMyA1aDE4djE2SDN6TTMgMTBoMThNOCAzdjRNMTYgM3Y0Ii8+PC9zdmc+", "nodeRef": "menu_to_lawyer_disponibilidade", "disabled": false, "pageRef": "lawyer_disponibilidade"}, {"label": "Planos", "group": false, "isButton": true, "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNvbG9yPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIHN0cm9rZT0icmdiKDE4OCwgMjA0LCAyMzYpIiBmaWxsPSJub25lIj48cGF0aCBkPSJNMyA1aDE4djE0SDN6TTMgMTBoMThNNyAxNWg0Ii8+PC9zdmc+", "nodeRef": "menu_to_lawyer_assinatura", "disabled": false, "pageRef": "plans"}, {"label": "Configurações", "group": false, "isButton": true, "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNvbG9yPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIHN0cm9rZT0icmdiKDE4OCwgMjA0LCAyMzYpIiBmaWxsPSJub25lIj48cGF0aCBkPSJNMTIgM3YzTTEyIDE4djNNMyAxMmgzTTE4IDEyaDNNNS42IDUuNmwyLjEgMi4xTTE2LjMgMTYuM2wyLjEgMi4xTTE4LjQgNS42bC0yLjEgMi4xTTcuNyAxNi4zbC0yLjEgMi4xTTEyIDhhNCA0IDAgMSAwIDAgOCA0IDQgMCAwIDAgMC04Ii8+PC9zdmc+", "nodeRef": "menu_to_lawyer_configuracoes", "disabled": false, "pageRef": "lawyer_configuracoes"}], "restrictedItems": [{"label": "Área profissional", "group": true, "isButton": false}, {"label": "Início", "group": false, "isButton": true, "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNvbG9yPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIHN0cm9rZT0icmdiKDE4OCwgMjA0LCAyMzYpIiBmaWxsPSJub25lIj48cGF0aCBkPSJNMyAxMS41IDEyIDRsOSA3LjVNNSAxMHYxMGgxNFYxME05IDIwdi02aDZ2NiIvPjwvc3ZnPg==", "nodeRef": "menu_to_lawyer_home", "disabled": false, "pageRef": "lawyer_home"}, {"label": "Validar OAB", "group": false, "isButton": true, "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNvbG9yPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIHN0cm9rZT0icmdiKDE4OCwgMjA0LCAyMzYpIiBmaWxsPSJub25lIj48cGF0aCBkPSJNNCA0aDE2djE2SDR6TTcgMTJsMyAzIDctNyIvPjwvc3ZnPg==", "nodeRef": "menu_to_lawyer_validacao_da_oab", "disabled": false, "pageRef": "lawyer_validacao_da_oab"}, {"label": "Meu perfil", "group": false, "isButton": true, "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNvbG9yPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIHN0cm9rZT0icmdiKDE4OCwgMjA0LCAyMzYpIiBmaWxsPSJub25lIj48cGF0aCBkPSJNMjAgMjF2LTJhNCA0IDAgMCAwLTQtNEg4YTQgNCAwIDAgMC00IDR2Mk0xMiAxMWE0IDQgMCAxIDAgMC04IDQgNCAwIDAgMCAwIDgiLz48L3N2Zz4=", "nodeRef": "menu_to_lawyer_meu_perfil", "disabled": false, "pageRef": "lawyer_meu_perfil"}, {"label": "Disponibilidade", "group": false, "isButton": true, "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNvbG9yPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIHN0cm9rZT0icmdiKDE4OCwgMjA0LCAyMzYpIiBmaWxsPSJub25lIj48cGF0aCBkPSJNMyA1aDE4djE2SDN6TTMgMTBoMThNOCAzdjRNMTYgM3Y0Ii8+PC9zdmc+", "nodeRef": "menu_to_lawyer_disponibilidade", "disabled": false, "pageRef": "lawyer_disponibilidade"}, {"label": "Planos", "group": false, "isButton": true, "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNvbG9yPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIHN0cm9rZT0icmdiKDE4OCwgMjA0LCAyMzYpIiBmaWxsPSJub25lIj48cGF0aCBkPSJNMyA1aDE4djE0SDN6TTMgMTBoMThNNyAxNWg0Ii8+PC9zdmc+", "nodeRef": "menu_to_lawyer_assinatura", "disabled": false, "pageRef": "plans"}, {"label": "Configurações", "group": false, "isButton": true, "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNvbG9yPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIHN0cm9rZT0icmdiKDE4OCwgMjA0LCAyMzYpIiBmaWxsPSJub25lIj48cGF0aCBkPSJNMTIgM3YzTTEyIDE4djNNMyAxMmgzTTE4IDEyaDNNNS42IDUuNmwyLjEgMi4xTTE2LjMgMTYuM2wyLjEgMi4xTTE4LjQgNS42bC0yLjEgMi4xTTcuNyAxNi4zbC0yLjEgMi4xTTEyIDhhNCA0IDAgMSAwIDAgOCA0IDQgMCAwIDAgMC04Ii8+PC9zdmc+", "nodeRef": "menu_to_lawyer_configuracoes", "disabled": false, "pageRef": "lawyer_configuracoes"}], "officeItems": [{"label": "Área Escritório", "group": true, "isButton": false}, {"label": "Início Escritório", "group": false, "isButton": true, "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNvbG9yPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIHN0cm9rZT0icmdiKDE4OCwgMjA0LCAyMzYpIiBmaWxsPSJub25lIj48cGF0aCBkPSJNMyA3aDE4djEzSDN6TTggN1Y1aDh2Mk0zIDEyaDE4Ii8+PC9zdmc+", "nodeRef": "menu_to_office_home", "disabled": false, "pageRef": "office_home"}, {"label": "Equipe jurídica", "group": false, "isButton": true, "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNvbG9yPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIHN0cm9rZT0icmdiKDE4OCwgMjA0LCAyMzYpIiBmaWxsPSJub25lIj48cGF0aCBkPSJNMTIgMTJhNCA0IDAgMSAwIDAtOCA0IDQgMCAwIDAgMCA4TTUgMjJ2LTNhNSA1IDAgMCAxIDUtNWg0YTUgNSAwIDAgMSA1IDV2M00yIDhoM00xOSA4aDMiLz48L3N2Zz4=", "nodeRef": "menu_to_office_equipe_juridica", "disabled": false, "pageRef": "office_equipe_juridica"}, {"label": "Convites", "group": false, "isButton": true, "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNvbG9yPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIHN0cm9rZT0icmdiKDE4OCwgMjA0LCAyMzYpIiBmaWxsPSJub25lIj48cGF0aCBkPSJNMyA1aDE4djE0SDN6TTMgNWw5IDggOS04Ii8+PC9zdmc+", "nodeRef": "menu_to_office_invites", "disabled": false, "pageRef": "office_invites"}, {"label": "Distribuição interna", "group": false, "isButton": true, "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNvbG9yPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIHN0cm9rZT0icmdiKDE4OCwgMjA0LCAyMzYpIiBmaWxsPSJub25lIj48cGF0aCBkPSJNMyA3aDE4TTE3IDNsNCA0LTQgNE0yMSAxN0gzTTcgMTNsLTQgNCA0IDQiLz48L3N2Zz4=", "nodeRef": "menu_to_office_distribuicao_interna", "disabled": false, "pageRef": "office_distribuicao_interna"}, {"label": "Dados do escritório", "group": false, "isButton": true, "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNvbG9yPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIHN0cm9rZT0icmdiKDE4OCwgMjA0LCAyMzYpIiBmaWxsPSJub25lIj48cGF0aCBkPSJNMTIgM3YzTTEyIDE4djNNMyAxMmgzTTE4IDEyaDNNNS42IDUuNmwyLjEgMi4xTTE2LjMgMTYuM2wyLjEgMi4xTTE4LjQgNS42bC0yLjEgMi4xTTcuNyAxNi4zbC0yLjEgMi4xTTEyIDhhNCA0IDAgMSAwIDAgOCA0IDQgMCAwIDAgMC04Ii8+PC9zdmc+", "nodeRef": "menu_to_office_data", "disabled": false, "pageRef": "office_data"}]}, LOGO="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUiPg0KICA8dGl0bGUgaWQ9InRpdGxlIj5Tw61tYm9sbyBBZHZvZ2Fkb0rDoTwvdGl0bGU+DQogIDxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+DQogICAgPHBhdGggZD0iTTUwIDdDMzQuOCA3IDIzIDE4LjcgMjMgMzQuMmMwIDE3IDI3IDQ2LjggMjcgNDYuOHMyNy0yOS44IDI3LTQ2LjhDNzcgMTguNyA2NS4yIDcgNTAgN1oiLz4NCiAgICA8Y2lyY2xlIGN4PSI1MCIgY3k9IjM0IiByPSI5LjMiLz4NCiAgICA8cGF0aCBkPSJNMjggNjAuNUMxNS4xIDY0LjEgOCA3MC4yIDggNzcuMiA4IDg4LjYgMjYuOCA5NyA1MCA5N3M0Mi04LjQgNDItMTkuOGMwLTctNy4xLTEzLjEtMjAtMTYuNyIvPg0KICAgIDxwYXRoIGQ9Ik0zNS41IDY4LjJDMjcgNzAuNCAyMiA3NCAyMiA3OGMwIDYgMTIuNSAxMC41IDI4IDEwLjVTNzggODQgNzggNzhjMC00LTUtNy42LTEzLjUtOS44Ii8+DQogIDwvZz4NCjwvc3ZnPg0K", BELL="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgY29sb3I9InJnYigyNTUsIDI1NSwgMjU1KSIgc3Ryb2tlPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIGZpbGw9Im5vbmUiPjxwYXRoIGQ9Ik0xOCA4YTYgNiAwIDAgMC0xMiAwYzAgNy0zIDctMyA5aDE4YzAtMi0zLTItMy05TTEwIDIxaDQiLz48L3N2Zz4=";
+const $=id=>document.getElementById(id);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const names={client:'Cliente',lawyer:'Advogado',student:'Estudante',office:'Escritório',ai:'IA Jurídica',common:'Compartilhado'};
+function header(type,sub,title,badge=false,interactive=false){const internal=type==='H3';return `<div class="frame">${type==='H0'?'':`<div class="canon-header">${internal?`<button class="canon-button" ${interactive?'id="toggleDrawer" aria-controls="simDrawer" aria-expanded="'+drawerOpen+'"':'disabled'} aria-label="Menu"><i></i><i></i><i></i></button>`:''}<div class="canon-brand"><img src="${LOGO}" alt=""><div class="brand-labels"><div class="brand-name">AdvogadoJá <small>Plus</small></div>${sub?`<div class="profile">${esc(sub)}</div>`:''}</div></div><div class="canon-space"></div>${internal?`<button class="canon-button" ${interactive?'id="bellPreview"':'disabled'} aria-label="Notificações"><img src="${BELL}" alt="">${badge?'<span class="count">2</span>':''}</button>`:''}</div><div class="canon-title">${esc(title)}</div>`}<div class="main-slot">${type==='H0'?'Composição de abertura sem header compartilhado':'Região Main · conteúdo da tela'}</div></div>`}
+const examples=[['H0 · Abertura','H0','','','Sem header compartilhado'],['H1 · Cadastro / login','H1','','Login','Sem subtítulo'],['H2-C · Onboarding','H2','Cliente','Localização','Preferência a ratificar para ativação adicional'],['H2-A · Onboarding','H2','Advogado','Dados da OAB','Preferência a ratificar para ativação adicional'],['H2-A · Escritório no onboarding','H2','Advogado','Criar escritório','Exceção preservada'],['H3-C · Cliente','H3','Cliente','Minhas solicitações','Área atual, não o perfil inicial'],['H3-A · Advogado','H3','Advogado','Atendimentos','Área atual, não a soma dos perfis'],['H3-E · Estudante','H3','Estudante','Meus cursos','Variante contextual proposta'],['H3-O · Escritório','H3','Escritório','Equipe jurídica','Rótulo a confirmar'],['H3 · Escritório alternativa','H3','Advogado','Equipe jurídica','Alternativa ainda em discussão'],['H3 · Configuração Cliente','H3','Cliente','Configurações','Contexto específico'],['H3 · Configuração Advogado','H3','Advogado','Configurações','Contexto específico'],['H3 · Tela comum neutra','H3','','Perfis e áreas','Hipótese pendente'],['H3 · Tela comum de origem','H3','Cliente','Perfis e áreas','Hipótese pendente; exemplo de origem Cliente'],['H3 · IA Jurídica','H3','Advogado','IA Jurídica','Hipótese visual; regra e composição a confirmar']];
+$('headerGallery').innerHTML=examples.map(([label,type,sub,title,note])=>`<article class="sample"><h3>${label}</h3><p>${note}</p>${header(type,sub,title,type==='H3')}</article>`).join('');
+let expanded=new Set(['client','lawyer','settings']),drawerOpen=true,online=false,current={area:'client',title:'Início',id:'client_home'},origin='client',seq=0,note='';
+const icon=(list,label)=>list.find(x=>x.label===label).icon, settingsIcon=icon(DATA.clientItems,'Configurações'),userIcon=icon(DATA.clientItems,'Meu perfil');
+const svg=path=>`<svg viewBox="0 0 24 24" fill="none" stroke="#bcccec" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`;const scaleIcon=svg('M12 3v18M5 21h14M3 7h18M5 7l-3 7h6L5 7M19 7l-3 7h6l-3-7'),aiIcon=svg('M12 2l2.7 7.3L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7L12 2');
+const img=i=>i.startsWith('<svg')?i:`<img src="${i}" alt="">`;const entry=(label,pageRef,icon)=>({label,pageRef,icon});
+const read=()=>({initial:$('initial').value,client:$('client').value,lawyer:$('lawyer').value,oab:$('oab').value,office:$('office').value,student:$('student').checked,ai:$('ai').checked,phase:$('phase').value});
+function visible(s){return {client:s.client==='ready',lawyer:s.lawyer==='ready',oab:s.lawyer==='ready'&&s.oab==='valid',office:s.lawyer==='ready'&&s.office==='joined',student:s.student&&(s.client==='ready'||s.lawyer==='ready'),ai:s.lawyer==='ready'&&s.ai,common:s.client==='ready'||s.lawyer==='ready'}}
+function item(x,area){return `<button class="item${current.id===x.pageRef&&current.area===area?' selected':''}" data-dest="${esc(x.pageRef)}" data-area="${area}" data-label="${esc(x.label)}" ${current.id===x.pageRef&&current.area===area?'aria-current="page"':''}>${img(x.icon)}<span>${esc(x.label)}</span></button>`}
+function items(list,area){return list.filter(x=>x.isButton&&x.label!=='Configurações').map(x=>item(x,area)).join('')}
+function macro(key,label,ico,children){const id='sub'+(++seq),open=expanded.has(key);return `<button class="item macro" data-macro="${key}" aria-expanded="${open}" aria-controls="${id}">${img(ico)}<span>${label}</span><span class="arrow" aria-hidden="true">›</span></button><div class="subitems" id="${id}" ${open?'':'hidden'}>${children}</div>`}
+function home(s){return {area:s.initial,title:'Início',id:s.initial==='client'?'client_home':'lawyer_home'}}
+function enter(){const s=read();current=home(s);origin=s.initial;if(s[s.initial]==='ready')$('phase').value='app';else if(s[s.initial]==='pending')$('phase').value=s.initial==='client'?'onclient':'onlawyer';else {$('phase').value='login';note='Perfil inicial indisponível: destino alternativo ainda não definido.';render();return}drawerOpen=true;note='Entrada simulada pelo primeiro perfil cadastrado.';render()}
+function render(){let s=read(),v=visible(s);if(!v.oab)online=false;for(const k of ['oab','office','ai'])$(k).disabled=s.lawyer==='none';for(const k of ['client','lawyer','office','student'])if(!v[k])expanded.delete(k);
+let phase=s.phase;if(phase==='app'&&!v.common){phase=s[s.initial]==='pending'?(s.initial==='client'?'onclient':'onlawyer'):'login';$('phase').value=phase;note='Nenhum perfil concluído: pós-Home não disponível nesta simulação.'}
+let validArea=a=>!!v[a];if(phase==='app'&&(!validArea(current.area)||(current.id==='lawyer_atendimentos'&&!v.oab)||(current.id==='lawyer_validacao_da_oab'&&v.oab))){if(v[s.initial])current=home(s);else current={area:v.client?'client':'lawyer',title:'Início',id:v.client?'client_home':'lawyer_home'};note='Acesso anterior indisponível. Tela elegível escolhida apenas para explorar a prévia; contingência de Login continua pendente.'}
+let type='H3',sub='',title=current.title;if(phase==='welcome'){type='H0';title=''}else if(phase==='login'||phase==='register'){type='H1';title=phase==='login'?'Login':'Dados pessoais'}else if(phase.startsWith('on')){type='H2';sub=phase==='onclient'?'Cliente':'Advogado';title=phase==='onclient'?'Localização':phase==='onoffice'?'Criar escritório':'Dados da OAB'}else {sub=current.area==='common'?($('common').value==='origin'?names[origin]||'':''):current.area==='office'?$('officeHeader').value:current.area==='ai'?'Advogado':names[current.area]||'';}
+$('simHeader').innerHTML=header(type,sub,title,$('badge').checked,true);$('simDrawer').hidden=type!=='H3'||!drawerOpen;
+let availability=v.oab?`<button class="availability ${online?'on':''}" data-availability aria-pressed="${online}"><span class="dot"></span><span><strong>${online?'Online':'Offline'}</strong><small>${online?'Disponível':'Indisponível'} para atendimentos</small></span><span class="switch"></span></button>`:'';
+let client=v.client?macro('client','Área Cliente',userIcon,items(DATA.clientItems,'client')):'';
+let office=v.office?macro('office','Escritório',DATA.officeItems[1].icon,items(DATA.officeItems,'office')):'';
+let lawyer=v.lawyer?macro('lawyer','Área Profissional',scaleIcon,availability+items(v.oab?DATA.lawyerItems:DATA.restrictedItems,'lawyer')+office+(v.ai?item(entry('IA Jurídica','lawyer_ia_juridica',aiIcon),'ai'):'')):'';
+let student=v.student?macro('student','Área Estudante',DATA.studentItems[1].icon,items(DATA.studentItems,'student')):'';
+let settings=macro('settings','Configurações',settingsIcon,item(entry('Configurações da conta','account_settings_proposta',settingsIcon),'common')+item(entry('Perfis e áreas','profiles_areas_proposta',userIcon),'common')+(v.client?item(entry('Configurações de Cliente','client_settings',settingsIcon),'client'):'')+(v.lawyer?item(entry('Configurações de Advogado','lawyer_configuracoes',settingsIcon),'lawyer'):''));
+let role=[v.client?'CLIENTE':'',v.lawyer?'ADVOGADO':''].filter(Boolean).join(' · ')||'MINHA CONTA';$('simDrawer').innerHTML=`<div class="drawer"><div class="identity"><div class="avatar">UP</div><div><strong>Usuário exemplo</strong><small>${role}</small></div></div><nav class="nav" aria-label="Menu unificado">${client}${lawyer}${student}<div class="section-break">${settings}</div></nav><div class="footer"><div class="footerrow"><button data-dest="logout">Sair</button><small>Versão: 1.0.55</small></div><button class="emergency" data-dest="emergency">Disque 190</button></div></div>`;
+let status=s[s.initial]==='ready'?'Home '+names[s.initial]:s[s.initial]==='pending'?'Onboarding '+names[s.initial]:'Contingência pendente';let context=type==='H3'?names[current.area]:type==='H2'?sub:'Sem perfil';$('simInfo').innerHTML=`<dl><dt>Perfil inicial</dt><dd>${names[s.initial]}</dd><dt>Entrada após Login</dt><dd>${status}</dd><dt>Contexto atual</dt><dd>${context}</dd><dt>Header</dt><dd>${sub||'Sem subtítulo'}</dd><dt>Áreas pós-Home</dt><dd>${['client','lawyer','office','student','ai'].filter(k=>v[k]).map(k=>names[k]).join(', ')||'Nenhuma'}</dd><dt>Onboarding em curso</dt><dd>${['client','lawyer'].filter(k=>s[k]==='pending').map(k=>names[k]).join(', ')||'Nenhum'}</dd></dl><p>${esc(note)}</p>${type==='H2'&&v.common?'<p class="pending-note">Retorno às áreas existentes permitido; controle H2 e retomada exata pendentes. Use o seletor de etapa ou simule Login para visualizar a área existente.</p>':''}${type==='H3'&&['office','common','ai'].includes(current.area)?'<p class="pending-note">Subtítulo ilustrativo: decisão ainda pendente.</p>':''}`;
+}
+const base={initial:'client',client:'ready',lawyer:'none',oab:'valid',office:'none',student:false,ai:false,phase:'app'};const presets=[['Só Cliente',base],['Só Advogado',{...base,initial:'lawyer',client:'none',lawyer:'ready'}],['Ambos · começou Cliente',{...base,lawyer:'ready'}],['Ambos · começou Advogado',{...base,initial:'lawyer',lawyer:'ready'}],['Completo + Escritório + Estudante',{...base,lawyer:'ready',office:'joined',student:true}],['OAB pendente',{...base,initial:'lawyer',client:'none',lawyer:'ready',oab:'pending'}],['Cliente ativa Advogado',{...base,lawyer:'pending',phase:'onlawyer'}],['Advogado ativa Cliente',{...base,initial:'lawyer',lawyer:'ready',client:'pending',phase:'onclient'}],['Novo Cliente',{...base,client:'pending',phase:'onclient'}],['Novo Advogado',{...base,initial:'lawyer',client:'none',lawyer:'pending',phase:'onlawyer'}],['Criar escritório no onboarding',{...base,initial:'lawyer',client:'none',lawyer:'pending',phase:'onoffice'}],['Estudante + IA',{...base,lawyer:'ready',student:true,ai:true}]];
+$('presets').innerHTML=presets.map(([label],i)=>`<button class="small" data-preset="${i}">${label}</button>`).join('');
+function apply(i){const s=presets[i][1];for(const [k,v] of Object.entries(s)){if(typeof v==='boolean')$(k).checked=v;else $(k).value=v}current=home(s);origin=s.initial;drawerOpen=true;expanded=new Set(['client','lawyer','settings','office','student']);online=false;note='Cenário: '+presets[i][0]+'.';document.querySelectorAll('[data-preset]').forEach(b=>b.classList.toggle('selected-preset',+b.dataset.preset===i));render()}
+for(const k of ['initial','client','lawyer','oab','office','student','ai','phase','common','officeHeader','badge'])$(k).addEventListener('change',()=>{note='Condição simulada alterada.';document.querySelectorAll('[data-preset]').forEach(b=>b.classList.remove('selected-preset'));render()});
+$('loginAgain').onclick=enter;$('expandAll').onclick=()=>{const v=visible(read()),keys=['client','lawyer','office','student','settings'].filter(k=>k==='settings'||v[k]);expanded=keys.every(k=>expanded.has(k))?new Set():new Set(keys);drawerOpen=true;render()};$('printDoc').onclick=()=>window.print();
+document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.preset!==undefined){apply(+b.dataset.preset);return}if(b.id==='toggleDrawer'){drawerOpen=!drawerOpen;render();$('toggleDrawer')?.focus();return}if(b.id==='bellPreview'){note='Notificações: badge ilustrativo; nenhuma operação real.';render();$('bellPreview')?.focus();return}if(b.dataset.macro){let k=b.dataset.macro;expanded.has(k)?expanded.delete(k):expanded.add(k);render();document.querySelector(`[data-macro="${k}"]`)?.focus();return}if(b.hasAttribute('data-availability')){online=!online;note='Disponibilidade simulada.';render();document.querySelector('[data-availability]')?.focus();return}if(b.dataset.dest){let dest=b.dataset.dest;if(dest==='logout'||dest==='emergency'){note='Demonstração: nenhuma sessão encerrada ou chamada realizada.';render();return}if(current.area!=='common')origin=current.area;current={area:b.dataset.area,title:b.dataset.label,id:dest};note='Destino ilustrativo: '+dest+'. Nenhuma rota real aberta.';render();document.querySelector(`[data-dest="${dest}"][data-area="${current.area}"]`)?.focus();}});apply(4);
+</script><script src="central.js"></script></body></html>

@@ -1,0 +1,184 @@
+{
+  "schema": "advogadoja-central-decisoes/1",
+  "date": "2026-12-08",
+  "source": "Conversa de revisão Q001–Q007 e documento AJ-MULTIPERFIS-001 v1.0",
+  "approved": {
+    "Q001": {
+      "title": "Intervalo de reenvio",
+      "answer": "60 segundos.",
+      "basis": "Evitar pedidos consecutivos sem impedir nova tentativa após o intervalo.",
+      "rules": [
+        "Intervalo mínimo de 60 segundos entre solicitações de confirmação.",
+        "Exibir contador regressivo e desabilitar reenvio durante a espera, conforme C01-D13.",
+        "A interface não substitui o controle de abuso no servidor/provedor."
+      ],
+      "refs": [
+        "C01-D13",
+        "C01-D10"
+      ],
+      "tests": [
+        "Solicitar reenvio com credenciais válidas e e-mail não confirmado; verificar bloqueio durante o intervalo e liberação depois.",
+        "Recarregar a tela não deve permitir contornar o controle autorizado (detalhe técnico a consolidar)."
+      ]
+    },
+    "Q002": {
+      "title": "Limite de envios",
+      "answer": "5 envios por hora por conta no Node, respeitando as cotas nativas do Firebase.",
+      "basis": "Limitar abuso por identidade sem depender apenas da interface.",
+      "rules": [
+        "Node aplica o limite por conta. Firebase aplica os limites nativos do provedor.",
+        "Detalhes de atomicidade, janela e armazenamento ainda precisam de consolidação técnica; não aprovar schema por inferência."
+      ],
+      "refs": [
+        "C01-D13"
+      ],
+      "tests": [
+        "Verificar que a sexta solicitação dentro do período permitido é bloqueada no Node.",
+        "Verificar respeito aos limites nativos do Firebase, inclusive quando mais restritivos."
+      ]
+    },
+    "Q003": {
+      "title": "Validade da confirmação",
+      "answer": "24 horas para o link de confirmação de e-mail no Node.",
+      "basis": "Prazo para confirmação de cadastro, distinto da recuperação de senha.",
+      "rules": [
+        "Validar expiração no Node; no Firebase, respeitar a validade nativa.",
+        "Não conceder acesso protegido antes de confirmação válida; preservar C01-D10."
+      ],
+      "refs": [
+        "C01-D13",
+        "C01-D10"
+      ],
+      "tests": [
+        "Conferir link válido e expirado no limite de 24 horas.",
+        "Não permitir confirmação por código inválido ou consumido."
+      ]
+    },
+    "Q004": {
+      "title": "Mensagens de reenvio",
+      "answer": "Informar envio aceito e orientar a verificar caixa de entrada e spam, com erro e nova tentativa.",
+      "basis": "Distinguir aceitação da solicitação de entrega efetiva do e-mail.",
+      "rules": [
+        "Mostrar feedback de sucesso/erro; orientar caixa de entrada e spam.",
+        "Nova tentativa respeita os limites Q001 e Q002.",
+        "Redação final e estados detalhados da interface ainda podem ser revisados."
+      ],
+      "refs": [
+        "C01-D13"
+      ],
+      "tests": [
+        "Simular sucesso, falha e nova tentativa, sem afirmar entrega efetiva."
+      ]
+    },
+    "Q005": {
+      "title": "Links vencidos e inválidos",
+      "answer": "Vencido/inválido: orientar retorno ao Login e reenvio após credenciais válidas; já confirmado: orientar Login.",
+      "basis": "Reutilizar o fluxo de autenticação sem liberar acesso por link inválido.",
+      "rules": [
+        "Retornar ao Login quando vencido ou inválido; reenviar somente após credenciais válidas e quando elegível.",
+        "Quando o estado já confirmado estiver validado, orientar Login; não expor existência/estado da conta sem contexto autorizado.",
+        "Preservar Q001–Q004."
+      ],
+      "refs": [
+        "C01-D13",
+        "C01-P05",
+        "C01-D10"
+      ],
+      "tests": [
+        "Testar link expirado, inválido e já confirmado; verificar destino e condições de reenvio."
+      ]
+    },
+    "Q006": {
+      "title": "Recuperação de senha",
+      "answer": "Aceitar a expiração nativa do Firebase, manter 60 minutos no Node e evitar Cloud Functions.",
+      "basis": "Preservar mecanismo nativo e evitar complexidade/custo adicional para uniformizar prazos.",
+      "rules": [
+        "Node: recuperação de senha com validade de 60 minutos. Firebase: validade nativa, sem impor artificialmente 60 minutos.",
+        "Preservar as demais regras de C01-D09 (uso único, resposta genérica, retorno ao Login).",
+        "Prazo nativo exato não foi verificado nesta rodada."
+      ],
+      "refs": [
+        "C01-D09",
+        "C01-P06"
+      ],
+      "tests": [
+        "Testar recuperação separadamente da confirmação; expiração, consumo e retorno ao Login.",
+        "Conferir comportamento do Firebase em ambiente autorizado, sem Cloud Functions."
+      ]
+    },
+    "Q007": {
+      "title": "Identidade e múltiplos perfis",
+      "answer": "Identidade única, perfis Cliente e Advogado simultâneos, menu dinâmico, Escritório dentro da Área Profissional e Área Estudante independente condicionada ao plano ativo.",
+      "basis": "Permitir múltiplas áreas sem duplicar identidade ou autenticação.",
+      "rules": [
+        "Q007.1 aprovada: cadastro único e onboarding específico de cada perfil, nos dois sentidos; áreas já habilitadas continuam disponíveis.",
+        "Q007.2 aceita com ajuste: Configurações independente, Perfis e áreas permanente e configurações específicas conforme os perfis.",
+        "Diretrizes expressas: Home padrão pelo primeiro perfil; header pelo contexto atual, sem somar perfis.",
+        "Preferências e pendências adicionais estão discriminadas no documento multiperfil, especialmente seção 12."
+      ],
+      "refs": [
+        "C01-P05",
+        "C01-D01",
+        "AJ-MULTIPERFIS-001"
+      ],
+      "tests": [
+        "Conferir os 22 cenários da seção 10 da definição multiperfil.",
+        "Reconciliar regras com o estudo vigente antes de implementar."
+      ]
+    }
+  },
+  "sections": [
+    {
+      "id": "s1",
+      "label": "Objetivo da definição"
+    },
+    {
+      "id": "s2",
+      "label": "Conceitos e identidade"
+    },
+    {
+      "id": "s3",
+      "label": "Cadastro e ativação"
+    },
+    {
+      "id": "s4",
+      "label": "Q007.1 · Onboardings"
+    },
+    {
+      "id": "s5",
+      "label": "Home inicial"
+    },
+    {
+      "id": "s6",
+      "label": "Headers e exemplos"
+    },
+    {
+      "id": "s7",
+      "label": "Q007.2 · Menu, configurações e simulador"
+    },
+    {
+      "id": "s8",
+      "label": "Escritório e Estudante"
+    },
+    {
+      "id": "s9",
+      "label": "Permissões e sessão"
+    },
+    {
+      "id": "s10",
+      "label": "Cenários de homologação"
+    },
+    {
+      "id": "s11",
+      "label": "Preservação visual"
+    },
+    {
+      "id": "s12",
+      "label": "Decisões e pendências"
+    },
+    {
+      "id": "s13",
+      "label": "Rastreabilidade"
+    }
+  ]
+}
