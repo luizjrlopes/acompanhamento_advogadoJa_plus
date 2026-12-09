@@ -1,72 +1,23 @@
-# Cadastro profissional concluído
+# Cadastro profissional concluído — V1
 
-**ID:** `lawyer_onboarding_complete`  
-**Área:** advogado / onboarding  
-**Rota funcional:** `/advogado/onboarding/cadastro-profissional-concluido`
+**ID:** `lawyer_onboarding_complete` · **Rota de referência:** `/advogado/onboarding/cadastro-profissional-concluido` · **Situação:** Regras aprovadas · prévia revisada · implementação pendente.
 
-## 1. Finalidade e acesso
+## Definição vigente
 
-Etapa do onboarding advogado, após cadastro compartilhado e antes da Home. Preservar o perfil de origem. Não habilitar menu nem notificações antes da conclusão.
+Acessar Home com restrições se OAB não validada.
 
-## 2. Header, título e layout
+- **DEC-PRO-005**: Permitir concluir onboarding e acessar Home Advogado sem OAB validada, com acesso profissional restrito. Editar dados e acompanhar validação; revisão conforme DEC-CAD-011. Criar ou ingressar em escritório somente com OAB validada.
+- **DEC-OAB-002**: Permitir Home Advogado, edição do perfil, validação/correção, configurações, contratação de planos e Área Estudante com plano ativo; bloquear visibilidade na busca, Online, criação/recebimento de atendimentos e criação/ingresso em escritório. Perfil Cliente permanece independente. Aplicar autorização real, não somente ocultação na interface.
 
-**H2-A** — marca original, subtítulo Advogado; sem hambúrguer, sino ou badge. Barra branca com título literal **Cadastro profissional concluído**, sem botão Voltar. Voltar, se previsto, fica no Main. Header e título fixos em relação à rolagem do conteúdo.
+## Estados e transições
 
-[Header](../../../02-componentes/header.md) · [Barra de título](../../../02-componentes/title-header.md) · [Marca](../../../02-componentes/brand.md) · [Layout Base e identidade visual](../../../01-design-visual/identidade-visual.md)
+- Advogado · Criar escritório · estado 0
 
-## 3. Hierarquia visual e componentes
+- Começar — Perfil concluído → `lawyer_home`.
 
-- **column** `regions`
+## Critérios de aceite
 
-  - **column** `onboard_body` · color=#172033, width=100%, gap=14
+- Concluir sem OAB e verificar bloqueios, mantendo perfil Cliente utilizável.
+- Testar acessos diretos e interface para OAB não informada, em análise ou não aprovada.
 
-    - **text** `icon` — ✓ · color=#b88932, fontSize=34, fontWeight=800, textAlign=center
-
-    - **text** `heading` — Seu perfil foi enviado! · color=#10233f, fontSize=24, fontWeight=800
-
-    - **text** `intro` — Recebemos seus dados profissionais. Você poderá acompanhar a validação da sua OAB pela plataforma. · color=#667085, fontSize=13
-
-    - **column** `notice` · backgroundColor=#f8fafc, width=100%, borderRadius=12, gap=8
-
-      - **text** `notice_title` — Validação em análise · color=#10233f, fontSize=12, fontWeight=700
-
-      - **text** `notice_body` — Enquanto a análise estiver pendente, você poderá acessar sua conta e atualizar seus dados. O recebimento de solicitações depende da validação da OAB. · color=#667085, fontSize=13
-
-    - **button** `finish_lawyer` — Acessar minha conta · backgroundColor=#10233f, color=#ffffff, fontSize=14, fontWeight=800, minHeight=48, width=100%, borderRadius=11
-
-## 4. Campos e validações
-
-| Campo / ID | Tipo | Obrigatório | Opções e observações |
-
-|---|---|---|---|
-
-| — | — | — | Sem campos editáveis nesta tela |
-
-## 5. Entradas e saídas
-
-Entradas: [Revisão profissional](revisao-profissional.md).
-
-| Ação | Destino | Condição |
-
-|---|---|---|
-
-| Acessar minha conta | [Home Advogado](../inicio/home-advogado.md) | OAB em análise |
-
-## 6. Estados e feedback
-
-- Inicial: conteúdo e campos definidos acima.
-- Validação: impedir avanço com campos obrigatórios inválidos; apresentar mensagem no Main e manter dados preenchidos.
-- Voltar/editar: preservar o rascunho durante a jornada.
-- Falhas de localização: usar a tela específica de indisponibilidade, sem obrigar autorização de geolocalização.
-- Nenhuma operação externa é executada no catálogo.
-
-## 7. Responsividade e critérios de aceite
-
-- Marca, perfil e título respeitam o componente compartilhado; sem menu e sino.
-- Conteúdo rola verticalmente, sem sobreposição; campos e ações cabem na largura disponível.
-- Ações de avanço, retorno e edição seguem a tabela; não há entrada prematura na Home.
-- Preservar rótulos, hierarquia e opções do catálogo; não inventar regras comerciais ou validações não definidas.
-
-## 8. Jornada relacionada
-
-[Onboarding advogado](../../../05-jornadas/advogado/onboarding.md)
+**Limite:** contrato declarativo; validações, persistência, serviços e autorização dependem de implementação. Questões restantes não aprovadas.

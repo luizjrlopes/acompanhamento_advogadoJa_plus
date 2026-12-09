@@ -1,67 +1,27 @@
-# OAB validada
+# OAB validada — V1
 
-**ID:** `oab_ok`
-**Área:** advogado / validacao-oab
-**Rota funcional:** `/advogado/validacao-oab/oab-validada`
+**ID:** `oab_ok` · **Rota de referência:** `/advogado/validacao-oab/oab-validada` · **Situação:** Regras aprovadas · prévia revisada · implementação pendente.
 
-## 1. Finalidade e contexto
-Validação concluída no cenário demonstrativo. O menu passa a exibir Atendimentos e o controle Online/Offline.
+## Definição vigente
 
-## 2. Acesso e sinais de contexto
-Sessão Advogado; acessível enquanto OAB ausente, pendente ou em correção; validação concluída atualiza o contexto.
+Notificar aprovação e liberar elegibilidade.
 
-## 3. Composição visual e componentes
+- **DEC-OAB-002**: Permitir Home Advogado, edição do perfil, validação/correção, configurações, contratação de planos e Área Estudante com plano ativo; bloquear visibilidade na busca, Online, criação/recebimento de atendimentos e criação/ingresso em escritório. Perfil Cliente permanece independente. Aplicar autorização real, não somente ocultação na interface.
+- **DEC-OAB-003**: Notificar aprovação ou reprovação; motivo da reprovação é opcional para a administração e exibido quando informado. Notificação direciona à validação; preservar dados, permitir correção e reenvio sem novo onboarding. Manter restrições até aprovação.
+- **DEC-OAB-004**: Alteração de número/UF principal exige revalidação; alteração suplementar revalida somente essa inscrição. Administração pode revogar validação manualmente, com notificação. Alterar foto/biografia não exige revalidação. Irregularidade da principal suspende permissões profissionais; nova aprovação restabelece permissões aplicáveis. Sem consulta automática periódica na V1.
+- **DEC-ESC-004**: Convite por número da OAB + UF (principal ou suplementar validada) e e-mail, válido por 72 horas a partir do envio; ingresso automático quando requisitos são atendidos dentro do prazo. Aceitar convite a pessoa ainda não cadastrada; encaminhar para cadastro/onboarding. Conta existente pode receber notificação interna. Não exigir CPF para convidar; vínculo definitivo referencia ID interno do advogado. Exigir inscrição correspondente validada, OAB principal validada para acesso profissional e ausência de outro vínculo ativo. Convite expirado ou cancelado não gera vínculo. Reenvio inicia novo prazo de 72 horas; se validação demorar, requer novo convite. Sem aceite manual adicional para efetivar ingresso.
 
-**H3-A — Advogado:** marca original, subtítulo do perfil, menu e sino presentes; badge somente quando houver contagem de não lidas. Barra de título branca, apenas título. Voltar, quando previsto, pertence ao Main.
+## Estados e transições
 
-Menu do perfil de origem, nunca troca o perfil por Estudante, Escritório ou IA Jurídica. Aplicar visibilidade por OAB, vínculo e plano conforme o perfil.
+- Advogado · OAB validada · estado 0
 
-[Header](../../../02-componentes/header.md) · [Barra de título](../../../02-componentes/title-header.md) · [Menu lateral](../../../02-componentes/menu-drawer.md) · [Cliente](../../../02-componentes/menu-cliente.md) · [Advogado](../../../02-componentes/menu-advogado.md)
-[Layout Base, identidade visual e responsividade](../../../01-design-visual/identidade-visual.md). [Padrões de interação](../../../02-componentes/padroes-de-interacao.md).
+- Voltar — Acesso profissional habilitado → `lawyer_home`.
 
-Header H3 compartilhado (símbolo original, perfil, menu e sino), barra de título somente com o título; botão Voltar no Main, conteúdo em card branco. Ação primária azul e secundárias com borda. Sem badge fixo de exemplo.
+## Critérios de aceite
 
-- Título da faixa: **Validação da OAB**.
-- Título do card: OAB validada
-- Texto de apoio: Validação concluída no cenário demonstrativo. O menu passa a exibir Atendimentos e o controle Online/Offline.
-- Ações em ordem: Acessar área profissional.
+- Testar acessos diretos e interface para OAB não informada, em análise ou não aprovada.
+- Testar aprovação, reprovação com e sem motivo e reenvio.
+- Testar alterações, suspensão, notificação e restabelecimento.
+- Testar não cadastrado, já validado, inscrição suplementar, expiração, cancelamento, reenvio, inscrição divergente e vínculo concorrente.
 
-## 4. Dados, campos e validações
-Sem formulário nesta tela; recebe os dados e status do contexto da jornada.
-
-## 5. Entradas e navegação
-| Origem | Contexto / estado |
-|---|---|
-| [Validação da OAB](validacao-da-oab.md) | conforme origem → 0 |
-| [Em análise](em-analise.md) | 0 → 0, conforme origem → 0 |
-
-## 6. Ações, eventos e saídas
-As ações com destino explícito são listadas abaixo. Ações locais alteram seleção, filtros ou estado sem navegar. O caminho de volta utiliza a origem da jornada.
-| Ação | Destino | Estado de destino |
-|---|---|---|
-| Acessar área profissional | [Home Advogado](../inicio/home-advogado.md) | 0 |
-
-### Transições observadas nas jornadas (inclui Próxima/Anterior)
-| Próxima tela na sequência | Estados origem → destino |
-|---|---|
-| [Home Advogado](../inicio/home-advogado.md) | 0 → 0 |
-
-## 7. Estados e variações
-- Estado 0: OAB validada. Validação concluída no cenário demonstrativo. O menu passa a exibir Atendimentos e o controle Online/Offline.
-
-## 8. Feedback e comportamento responsivo
-Aplicar o padrão de estados transitórios do documento de componentes. Não apresentar sucesso antes da confirmação da ação. Em erro, preservar os dados editados quando seguro; em restrição, manter explicação e retorno. A área principal deve rolar sem encobrir ações; em mobile, manter os controles em largura adequada.
-
-## 9. Critérios de aceite
-- [ ] Título, header e menu respeitam o contexto e a composição descrita.
-- [ ] Ordem dos elementos, labels, campos e estados correspondem às variações documentadas.
-- [ ] Ações de saída abrem a tela correta com o estado e entidade selecionados.
-- [ ] Cancelar/voltar preserva o contexto sem registrar sucesso indevido.
-- [ ] Restrições de perfil e assinatura respeitam as regras de acesso.
-- [ ] Campos e elementos interativos têm rótulo acessível e feedback claro.
-
-## 10. Jornadas relacionadas
-- [advogado · Validar OAB](../../../05-jornadas/advogado/validar-oab.md): Enviar e validar (etapa 4/5; estado 0)
-
----
-[Índice geral](../../../README.md)
+**Limite:** contrato declarativo; validações, persistência, serviços e autorização dependem de implementação. Questões restantes não aprovadas.

@@ -1,30 +1,23 @@
-# Onboarding — advogado
+# Onboarding — Jornadas V1
 
-Acesso após cadastro compartilhado. Modelo H2-A; menu e sino ocultos durante todo o fluxo.
+Aprovado no recorte Q001–Q023, Q047–Q060 e Q072–Q074. Sequências são declarativas e não rotas reais homologadas.
 
-## Atuação individual
+## A01 · Cadastro e onboarding profissional
 
-1. [Dados acadêmicos](../../04-telas/advogado/onboarding/dados-academicos.md)
-2. [Dados profissionais](../../04-telas/advogado/onboarding/dados-profissionais.md)
-3. [Dados da OAB](../../04-telas/advogado/onboarding/dados-da-oab.md)
-4. [Áreas de atuação](../../04-telas/advogado/onboarding/areas-de-atuacao.md)
-5. [Perfil profissional](../../04-telas/advogado/onboarding/perfil-profissional.md)
-6. [Disponibilidade inicial](../../04-telas/advogado/onboarding/disponibilidade-inicial.md)
-7. [Escolha de escritório (opcional)](../../04-telas/advogado/onboarding/escolha-de-escritorio-opcional.md)
-8. [Revisão profissional](../../04-telas/advogado/onboarding/revisao-profissional.md)
-9. [Cadastro profissional concluído](../../04-telas/advogado/onboarding/cadastro-profissional-concluido.md)
+Onboarding profissional independente, OAB e escritório opcionais conforme gates.
 
-## Cadastrar escritório
+### A01.01 · Cadastro → onboarding → Home com OAB não validada
 
-1. [Dados acadêmicos](../../04-telas/advogado/onboarding/dados-academicos.md)
-2. [Dados profissionais](../../04-telas/advogado/onboarding/dados-profissionais.md)
-3. [Dados da OAB](../../04-telas/advogado/onboarding/dados-da-oab.md)
-4. [Áreas de atuação](../../04-telas/advogado/onboarding/areas-de-atuacao.md)
-5. [Perfil profissional](../../04-telas/advogado/onboarding/perfil-profissional.md)
-6. [Disponibilidade inicial](../../04-telas/advogado/onboarding/disponibilidade-inicial.md)
-7. [Escolha de escritório (opcional)](../../04-telas/advogado/onboarding/escolha-de-escritorio-opcional.md)
-8. [Dados do escritório (opcional)](../../04-telas/escritorio/vinculo/criar-escritorio.md)
-9. [Revisão profissional](../../04-telas/advogado/onboarding/revisao-profissional.md)
-10. [Cadastro profissional concluído](../../04-telas/advogado/onboarding/cadastro-profissional-concluido.md)
+`splash` → `welcome` → `login` → `account_type` → `identification` → `consents` → `registration_review` → `registration_complete` → `login` → `lawyer_academic` → `lawyer_professional` → `lawyer_oab` → `lawyer_areas` → `lawyer_public` → `lawyer_availability` → `office_intent` → `lawyer_review` → `lawyer_onboarding_complete` → `lawyer_home`
 
-Destino após conclusão: [Home advogado](../../04-telas/advogado/inicio/home-advogado.md).
+### A01.02 · Criar escritório — somente com OAB já validada
+
+`lawyer_academic` → `lawyer_professional` → `lawyer_oab` → `lawyer_areas` → `lawyer_public` → `lawyer_availability` → `office_intent` → `office_create_onboarding` → `lawyer_review` → `lawyer_onboarding_complete`
+
+### A01.03 · Cliente ativa Advogado — sem repetir cadastro
+
+`account_settings` → `profiles_areas` → `lawyer_academic` → `lawyer_professional` → `lawyer_oab` → `lawyer_areas` → `lawyer_public` → `lawyer_availability` → `office_intent` → `lawyer_review` → `lawyer_onboarding_complete` → `lawyer_home`
+
+## Regras e pendências
+
+Consultar `modulo_10/estudo.json`, `modulo_10/decisoes/registro.json` e os MDs por tela. Gestão interna, demais funcionalidades e rotas novas permanecem a definir.

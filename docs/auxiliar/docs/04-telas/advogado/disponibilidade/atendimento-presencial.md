@@ -1,72 +1,42 @@
-# Atendimento presencial
+# Localização e raio de atendimento — V1
 
-**ID:** `radius`
-**Área:** advogado / disponibilidade
-**Rota funcional:** `/advogado/disponibilidade/atendimento-presencial`
+**ID:** `radius` · **Rota de referência:** `/advogado/disponibilidade/atendimento-presencial` · **Situação:** Regras aprovadas · prévia revisada · implementação pendente.
 
-## 1. Finalidade e contexto
-Defina o alcance geográfico para atendimento presencial.
+## Definição vigente
 
-## 2. Acesso e sinais de contexto
-Sessão Advogado. A validação OAB controla atuação individual e Online/Offline; não bloquear a edição de dados cadastrais por falta de OAB.
+Raio livre e origem da localização confirmada.
 
-## 3. Composição visual e componentes
+- **DEC-DISP-003**: Na V1, raio presencial definido livremente pelo advogado, sem teto de produto; online sem restrição de distância; híbrido aplica raio apenas ao presencial. Preferências editáveis posteriormente.
+- **DEC-DISP-004**: Utilizar endereço profissional cadastrado, GPS ou outro endereço manual como referência do raio presencial. Não expor publicamente coordenadas exatas.
+- **DEC-LOC-002**: Utilizar coordenadas do GPS ou geocodificação de endereço completo; não adotar o centro do município como referência padrão. ViaCEP para apoio ao endereço brasileiro e Geoapify na camada de geocodificação, com prioridade ao plano gratuito. Reutilizar coordenadas até alteração do endereço; permitir ajuste do ponto no mapa se impreciso.
 
-**H3-A — Advogado:** marca original, subtítulo do perfil, menu e sino presentes; badge somente quando houver contagem de não lidas. Barra de título branca, apenas título. Voltar, quando previsto, pertence ao Main.
+## Campos da prévia
 
-Menu do perfil de origem, nunca troca o perfil por Estudante, Escritório ou IA Jurídica. Aplicar visibilidade por OAB, vínculo e plano conforme o perfil.
-
-[Header](../../../02-componentes/header.md) · [Barra de título](../../../02-componentes/title-header.md) · [Menu lateral](../../../02-componentes/menu-drawer.md) · [Cliente](../../../02-componentes/menu-cliente.md) · [Advogado](../../../02-componentes/menu-advogado.md)
-[Layout Base, identidade visual e responsividade](../../../01-design-visual/identidade-visual.md). [Padrões de interação](../../../02-componentes/padroes-de-interacao.md).
-
-Header H3 compartilhado (símbolo original, perfil, menu e sino), barra de título somente com o título; botão Voltar no Main, conteúdo em card branco. Ação primária azul e secundárias com borda. Sem badge fixo de exemplo.
-
-- Título da faixa: **Raio de atendimento**.
-- Título do card: Atendimento presencial
-- Texto de apoio: Defina o alcance geográfico para atendimento presencial.
-- Campo `Cidade` — exemplo exibido: São Paulo.
-- Campo `Raio (km)` — exemplo exibido: 20.
-- Ações em ordem: Salvar raio, Voltar.
-
-## 4. Dados, campos e validações
-| Campo | Valor ilustrativo | Tratamento |
+| Campo | Tipo | Obrigatório na prévia |
 |---|---|---|
-| Cidade | São Paulo | Entrada editável do contexto; obrigatoriedade/limites não especificados na tela. |
-| Raio (km) | 20 | Entrada editável do contexto; obrigatoriedade/limites não especificados na tela. |
+| Modalidade | select | Sim |
+| Raio presencial (km) | number | Não / condicional conforme regra |
+| Referência geográfica | select | Sim |
+| País / código do país | text | Não / condicional conforme regra |
+| CEP / código postal | text | Não / condicional conforme regra |
+| Logradouro | text | Não / condicional conforme regra |
+| Número ou S/N | text | Não / condicional conforme regra |
+| Complemento | text | Não / condicional conforme regra |
+| Bairro | text | Não / condicional conforme regra |
+| Distrito | text | Não / condicional conforme regra |
+| Cidade | text | Não / condicional conforme regra |
+| UF / região | text | Não / condicional conforme regra |
 
-## 5. Entradas e navegação
-| Origem | Contexto / estado |
-|---|---|
-| [Disponibilidade](disponibilidade.md) | 0 → 0, conforme origem → 0 |
+## Estados e transições
 
-## 6. Ações, eventos e saídas
-As ações com destino explícito são listadas abaixo. Ações locais alteram seleção, filtros ou estado sem navegar. O caminho de volta utiliza a origem da jornada.
-| Ação | Destino | Estado de destino |
-|---|---|---|
-| Salvar raio | [Preferências salvas](preferencias-salvas.md) | 0 |
-| Voltar | [Disponibilidade](disponibilidade.md) | 0 |
+- Advogado · Atendimento presencial · estado 0
 
-### Transições observadas nas jornadas (inclui Próxima/Anterior)
-| Próxima tela na sequência | Estados origem → destino |
-|---|---|
-| [Preferências salvas](preferencias-salvas.md) | 0 → 0 |
+- Salvar — Dados válidos → `availability_ok`.
 
-## 7. Estados e variações
-- Estado 0: Atendimento presencial. Defina o alcance geográfico para atendimento presencial.
+## Critérios de aceite
 
-## 8. Feedback e comportamento responsivo
-Aplicar o padrão de estados transitórios do documento de componentes. Não apresentar sucesso antes da confirmação da ação. Em erro, preservar os dados editados quando seguro; em restrição, manter explicação e retorno. A área principal deve rolar sem encobrir ações; em mobile, manter os controles em largura adequada.
+- Testar raio configurável e busca online sem limitação geográfica.
+- Testar três origens de localização e cálculo do raio.
+- Testar endereço completo, cache, ajuste do ponto e indisponibilidade do provedor.
 
-## 9. Critérios de aceite
-- [ ] Título, header e menu respeitam o contexto e a composição descrita.
-- [ ] Ordem dos elementos, labels, campos e estados correspondem às variações documentadas.
-- [ ] Ações de saída abrem a tela correta com o estado e entidade selecionados.
-- [ ] Cancelar/voltar preserva o contexto sem registrar sucesso indevido.
-- [ ] Restrições de perfil e assinatura respeitam as regras de acesso.
-- [ ] Campos e elementos interativos têm rótulo acessível e feedback claro.
-
-## 10. Jornadas relacionadas
-- [advogado · Disponibilidade](../../../05-jornadas/advogado/disponibilidade.md): Raio de atendimento (etapa 2/3; estado 0)
-
----
-[Índice geral](../../../README.md)
+**Limite:** contrato declarativo; validações, persistência, serviços e autorização dependem de implementação. Questões restantes não aprovadas.

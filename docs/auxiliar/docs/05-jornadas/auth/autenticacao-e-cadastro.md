@@ -1,75 +1,59 @@
-# Autenticação e cadastro — auth
-**Variações:** 7 · **Etapas:** 23
-Cada sequência reproduz as etapas da aba; a seta de sequência não implica que exista um botão específico. Os links apontam para o MD único de cada tela.
+# Autenticacao E Cadastro — Jornadas V1
 
-## 01. Entrar como cliente
-Contexto: perfil e situação da variação escolhida.
-| Etapa | Tela | ID | Estado / variação |
-|---:|---|---|---|
-| 1 | [Login](../../04-telas/auth/acesso/login.md) | `login` | 0 · Inicial |
-| 2 | [Home Cliente](../../04-telas/cliente/inicio/home-cliente.md) | `client_home` | 0 · Inicial |
+Aprovado no recorte Q001–Q023, Q047–Q060 e Q072–Q074. Sequências são declarativas e não rotas reais homologadas.
 
-**Aceite da jornada:** percorrer a sequência na ordem, verificar o contexto de cada etapa e conferir as ações/retornos nos respectivos documentos. Não executar ações externas apenas ao abrir a tela.
+## C01 · Cadastro e onboarding
 
-## 02. Entrar como advogado · OAB validada
-Contexto: perfil e situação da variação escolhida.
-| Etapa | Tela | ID | Estado / variação |
-|---:|---|---|---|
-| 1 | [Login](../../04-telas/auth/acesso/login.md) | `login` | 0 · Inicial |
-| 2 | [Home Advogado](../../04-telas/advogado/inicio/home-advogado.md) | `lawyer_home` | 0 · OAB validada · Online |
+Cadastro comum, entrada, onboarding Cliente e ativação independente. Pós-Home permanece pendente.
 
-**Aceite da jornada:** percorrer a sequência na ordem, verificar o contexto de cada etapa e conferir as ações/retornos nos respectivos documentos. Não executar ações externas apenas ao abrir a tela.
+### principal · Cadastro + localização automática
 
-## 03. Entrar como advogado · OAB pendente
-Contexto: perfil e situação da variação escolhida.
-| Etapa | Tela | ID | Estado / variação |
-|---:|---|---|---|
-| 1 | [Login](../../04-telas/auth/acesso/login.md) | `login` | 0 · Inicial |
-| 2 | [Home Advogado](../../04-telas/advogado/inicio/home-advogado.md) | `lawyer_home` | 2 · OAB pendente · Acesso restrito |
+`splash` → `welcome` → `login` → `account_type` → `identification` → `consents` → `registration_review` → `registration_complete` → `login` → `client_onboarding_location` → `client_location_confirm` → `client_contact_preferences` → `client_onboarding_complete` → `client_home`
 
-**Aceite da jornada:** percorrer a sequência na ordem, verificar o contexto de cada etapa e conferir as ações/retornos nos respectivos documentos. Não executar ações externas apenas ao abrir a tela.
+### manual · Localização manual
 
-## 04. Recuperar senha
-Contexto: perfil e situação da variação escolhida.
-| Etapa | Tela | ID | Estado / variação |
-|---:|---|---|---|
-| 1 | [Login](../../04-telas/auth/acesso/login.md) | `login` | 0 · Inicial |
-| 2 | [Recuperação de senha](../../04-telas/auth/acesso/recuperar-senha.md) | `password_recovery` | 0 · Inicial |
-| 3 | [Redefinição de senha](../../04-telas/auth/acesso/redefinir-senha.md) | `password_reset` | 0 · Inicial |
-| 4 | [Login](../../04-telas/auth/acesso/login.md) | `login` | 0 · Inicial |
+`splash` → `welcome` → `login` → `account_type` → `identification` → `consents` → `registration_review` → `registration_complete` → `login` → `client_onboarding_location` → `client_location_manual` → `client_location_confirm` → `client_contact_preferences` → `client_onboarding_complete` → `client_home`
 
-**Aceite da jornada:** percorrer a sequência na ordem, verificar o contexto de cada etapa e conferir as ações/retornos nos respectivos documentos. Não executar ações externas apenas ao abrir a tela.
+### negada · Permissão negada / caminho manual
 
-## 05. Criar conta
-Contexto: perfil e situação da variação escolhida.
-| Etapa | Tela | ID | Estado / variação |
-|---:|---|---|---|
-| 1 | [Login](../../04-telas/auth/acesso/login.md) | `login` | 0 · Inicial |
-| 2 | [Criar conta](../../04-telas/auth/cadastro/tipo-de-conta.md) | `account_type` | 0 · Inicial |
-| 3 | [Dados pessoais](../../04-telas/auth/cadastro/dados-pessoais.md) | `identification` | 0 · Inicial |
-| 4 | [Termos e privacidade](../../04-telas/auth/cadastro/termos-e-privacidade.md) | `consents` | 0 · Inicial |
-| 5 | [Revisão do cadastro](../../04-telas/auth/cadastro/revisao-cadastro.md) | `registration_review` | 0 · Inicial |
-| 6 | [Cadastro concluído](../../04-telas/auth/cadastro/cadastro-concluido.md) | `registration_complete` | 0 · Inicial |
-| 7 | [Login](../../04-telas/auth/acesso/login.md) | `login` | 0 · Inicial |
+`splash` → `welcome` → `login` → `account_type` → `identification` → `consents` → `registration_review` → `registration_complete` → `login` → `client_onboarding_location` → `client_location_unavailable` → `client_location_manual` → `client_location_confirm` → `client_contact_preferences` → `client_onboarding_complete` → `client_home`
 
-**Aceite da jornada:** percorrer a sequência na ordem, verificar o contexto de cada etapa e conferir as ações/retornos nos respectivos documentos. Não executar ações externas apenas ao abrir a tela.
+### alterar · Ajustar referência detectada / outro endereço
 
-## 06. Ler termos durante cadastro
-Contexto: perfil e situação da variação escolhida.
-| Etapa | Tela | ID | Estado / variação |
-|---:|---|---|---|
-| 1 | [Termos e privacidade](../../04-telas/auth/cadastro/termos-e-privacidade.md) | `consents` | 0 · Inicial |
-| 2 | [Leitura de documentos legais](../../04-telas/auth/cadastro/leitura-documento-legal.md) | `registration_legal_document` | 0 · Termos de Uso |
-| 3 | [Termos e privacidade](../../04-telas/auth/cadastro/termos-e-privacidade.md) | `consents` | 0 · Inicial |
+`splash` → `welcome` → `login` → `account_type` → `identification` → `consents` → `registration_review` → `registration_complete` → `login` → `client_onboarding_location` → `client_location_confirm` → `client_location_manual` → `client_location_confirm` → `client_contact_preferences` → `client_onboarding_complete` → `client_home`
 
-**Aceite da jornada:** percorrer a sequência na ordem, verificar o contexto de cada etapa e conferir as ações/retornos nos respectivos documentos. Não executar ações externas apenas ao abrir a tela.
+### recuperacao-senha · Subjornada — recuperação de senha
 
-## 07. Ler privacidade durante cadastro
-Contexto: perfil e situação da variação escolhida.
-| Etapa | Tela | ID | Estado / variação |
-|---:|---|---|---|
-| 1 | [Termos e privacidade](../../04-telas/auth/cadastro/termos-e-privacidade.md) | `consents` | 0 · Inicial |
-| 2 | [Leitura de documentos legais](../../04-telas/auth/cadastro/leitura-documento-legal.md) | `registration_legal_document` | 1 · Política de Privacidade |
-| 3 | [Termos e privacidade](../../04-telas/auth/cadastro/termos-e-privacidade.md) | `consents` | 0 · Inicial |
+`login` → `password_recovery` → `password_reset` → `login`
 
-**Aceite da jornada:** percorrer a sequência na ordem, verificar o contexto de cada etapa e conferir as ações/retornos nos respectivos documentos. Não executar ações externas apenas ao abrir a tela.
+### C01.04 · Termos de uso
+
+`consents` → `registration_legal_document`
+
+### C01.05 · Política de privacidade
+
+`consents` → `registration_legal_document`
+
+### reenvio-confirmacao-sucesso · Reenvio de confirmação · sucesso
+
+`login` → `login` → `login`
+
+### reenvio-confirmacao-falha · Reenvio de confirmação · falha
+
+`login` → `login` → `login`
+
+### residencial · Reutilizar endereço residencial
+
+`client_onboarding_location` → `client_location_confirm` → `client_contact_preferences` → `client_onboarding_complete` → `client_home`
+
+### C01.06 · Advogado ativa Cliente — sem repetir cadastro
+
+`account_settings` → `profiles_areas` → `client_onboarding_location` → `client_location_confirm` → `client_contact_preferences` → `client_onboarding_complete` → `client_home`
+
+### C01.menu · Menu unificado · estados de perfis e OAB (prévia)
+
+`client_home` → `lawyer_home` → `lawyer_home` → `client_home` → `client_home`
+
+## Regras e pendências
+
+Consultar `modulo_10/estudo.json`, `modulo_10/decisoes/registro.json` e os MDs por tela. Gestão interna, demais funcionalidades e rotas novas permanecem a definir.

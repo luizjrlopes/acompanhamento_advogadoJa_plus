@@ -1,132 +1,35 @@
-# Disponibilidade inicial
+# Disponibilidade inicial — V1
 
-**ID:** `lawyer_availability`  
-**Área:** advogado / onboarding  
-**Rota funcional:** `/advogado/onboarding/disponibilidade-inicial`
+**ID:** `lawyer_availability` · **Rota de referência:** `/advogado/onboarding/disponibilidade-inicial` · **Situação:** Regras aprovadas · prévia revisada · implementação pendente.
 
-## 1. Finalidade e acesso
+## Definição vigente
 
-Etapa do onboarding advogado, após cadastro compartilhado e antes da Home. Preservar o perfil de origem. Não habilitar menu nem notificações antes da conclusão.
+Modalidade obrigatória; sem teto de raio.
 
-## 2. Header, título e layout
+- **DEC-PRO-002**: Reutilizar nome cadastrado com personalização profissional e foto da conta; exigir localização profissional, pelo menos uma área e modalidade de atendimento. Descrição, biografia, experiência, ano inicial, site, LinkedIn e Instagram opcionais.
+- **DEC-DISP-001**: Agenda semanal alterna Online no início e Offline no fim; advogado pode mudar manualmente para qualquer estado a qualquer momento, inclusive fora da agenda, até a próxima transição programada. Alteração manual não muda a agenda. Sem OAB validada, não fica Online. Atendimentos já iniciados continuam; Offline impede novas solicitações.
+- **DEC-DISP-003**: Na V1, raio presencial definido livremente pelo advogado, sem teto de produto; online sem restrição de distância; híbrido aplica raio apenas ao presencial. Preferências editáveis posteriormente.
+- **DEC-OAB-002**: Permitir Home Advogado, edição do perfil, validação/correção, configurações, contratação de planos e Área Estudante com plano ativo; bloquear visibilidade na busca, Online, criação/recebimento de atendimentos e criação/ingresso em escritório. Perfil Cliente permanece independente. Aplicar autorização real, não somente ocultação na interface.
 
-**H2-A** — marca original, subtítulo Advogado; sem hambúrguer, sino ou badge. Barra branca com título literal **Disponibilidade inicial**, sem botão Voltar. Voltar, se previsto, fica no Main. Header e título fixos em relação à rolagem do conteúdo.
+## Campos da prévia
 
-[Header](../../../02-componentes/header.md) · [Barra de título](../../../02-componentes/title-header.md) · [Marca](../../../02-componentes/brand.md) · [Layout Base e identidade visual](../../../01-design-visual/identidade-visual.md)
-
-## 3. Hierarquia visual e componentes
-
-- **column** `layout_regions_0`
-
-  - **scroll** `scroll_s0` · backgroundColor=#eef2f6, color=#172033, fontSize=16.0, fontWeight=400, minHeight=0, width=100%, textAlign=start
-
-    - **container** `container_s0_1` — main · backgroundColor=#eef2f6, color=#172033, fontSize=16.0, fontWeight=400, minHeight=100%, width=100%, maxWidth=100%, textAlign=start
-
-      - **container** `container_s0_1_0` · color=#172033, fontSize=16.0, fontWeight=400, width=100%, maxWidth=100%, paddingTop=0, paddingLeft=0, textAlign=start
-
-        - **container** `container_s0_1_0_0` · color=#172033, fontSize=16.0, fontWeight=400, maxWidth=100%, marginBottom=18.0, textAlign=start
-
-          - **text** `text_s0_1_0_0_0` — Onboarding profissional · 6 de 8 · color=#b88932, fontSize=12.0, fontWeight=800, width=100%, maxWidth=100%, marginBottom=10.0, textAlign=start
-
-          - **text** `text_s0_1_0_0_2` — Configure como você deseja aparecer para novas solicitações. · color=#667085, fontSize=14.0, fontWeight=400, width=100%, maxWidth=100%, textAlign=start
-
-        - **container** `container_s0_1_0_1` · backgroundColor=#dce4ed, color=#172033, fontSize=16.0, fontWeight=400, maxWidth=100%, borderTopLeftRadius=999.0, marginBottom=18.0, textAlign=start
-
-        - **form** `form_s0_1_0_2` · backgroundColor=#ffffff, color=#172033, fontSize=16.0, fontWeight=400, maxWidth=100%, borderTopLeftRadius=18.0, paddingTop=18.0, paddingLeft=18.0, textAlign=start
-
-          - **stack** `stack_s0_1_0_2_0` · color=#172033, fontSize=16.0, fontWeight=400, maxWidth=100%, marginBottom=14.0, textAlign=start
-
-            - **text** `text_s0_1_0_2_0_0` — Forma principal de atendimento · color=#10233f, fontSize=10.0, fontWeight=800, maxWidth=calc(100% - 20px), textAlign=start
-
-            - **input** `input_s0_1_0_2_0_1` — pro-work-mode · backgroundColor=#ffffff, color=#172033, fontSize=13.33, fontWeight=400, minHeight=57, width=100%, borderTopLeftRadius=12.0, paddingTop=22.0, paddingLeft=14.0, alignItems=center, textAlign=start
-
-          - **stack** `stack_s0_1_0_2_1` · color=#172033, fontSize=16.0, fontWeight=400, maxWidth=100%, marginBottom=14.0, textAlign=start
-
-            - **text** `text_s0_1_0_2_1_0` — Raio para atendimento presencial · color=#10233f, fontSize=10.0, fontWeight=800, maxWidth=calc(100% - 20px), textAlign=start
-
-            - **input** `input_s0_1_0_2_1_1` — pro-radius · backgroundColor=#ffffff, color=#172033, fontSize=13.33, fontWeight=400, minHeight=57, width=100%, borderTopLeftRadius=12.0, paddingTop=22.0, paddingLeft=14.0, alignItems=center, textAlign=start
-
-          - **grid** `grid_s0_1_0_2_2` · color=#172033, fontSize=16.0, fontWeight=400, maxWidth=100%, gap=10.0, marginBottom=14.0, textAlign=start
-
-            - **grid** `grid_s0_1_0_2_2_0` — label · backgroundColor=#ffffff, color=#172033, fontSize=16.0, fontWeight=400, minHeight=72.0, width=100%, maxWidth=100%, borderTopLeftRadius=14.0, paddingTop=14.0, paddingLeft=14.0, gap=14.0, alignItems=center, textAlign=start
-
-              - **container** `container_s0_1_0_2_2_0_0` · color=#172033, fontSize=16.0, fontWeight=400, maxWidth=100%, textAlign=start
-
-                - **text** `text_s0_1_0_2_2_0_0_0` — Disponível agora · color=#172033, fontSize=16.0, fontWeight=700, width=100%, maxWidth=100%, textAlign=start
-
-                - **text** `text_s0_1_0_2_2_0_0_1` — Indique se deseja receber solicitações após a validação da OAB. · color=#667085, fontSize=13.33, fontWeight=400, width=100%, maxWidth=100%, textAlign=start
-
-              - **input** `input_s0_1_0_2_2_0_1` · color=#000000, fontSize=16.0, fontWeight=400, width=20, marginBottom=3.0, textAlign=start
-
-            - **grid** `grid_s0_1_0_2_2_1` — label · backgroundColor=#ffffff, color=#172033, fontSize=16.0, fontWeight=400, minHeight=72.0, width=100%, maxWidth=100%, borderTopLeftRadius=14.0, paddingTop=14.0, paddingLeft=14.0, gap=14.0, alignItems=center, textAlign=start
-
-              - **container** `container_s0_1_0_2_2_1_0` · color=#172033, fontSize=16.0, fontWeight=400, maxWidth=100%, textAlign=start
-
-                - **text** `text_s0_1_0_2_2_1_0_0` — Contato prioritário · color=#172033, fontSize=16.0, fontWeight=700, width=100%, maxWidth=100%, textAlign=start
-
-                - **text** `text_s0_1_0_2_2_1_0_1` — Permitir solicitações dessa modalidade. · color=#667085, fontSize=13.33, fontWeight=400, width=100%, maxWidth=100%, textAlign=start
-
-              - **input** `input_s0_1_0_2_2_1_1` · color=#000000, fontSize=16.0, fontWeight=400, width=20, marginBottom=3.0, textAlign=start
-
-            - **grid** `grid_s0_1_0_2_2_2` — label · backgroundColor=#ffffff, color=#172033, fontSize=16.0, fontWeight=400, minHeight=72.0, width=100%, maxWidth=100%, borderTopLeftRadius=14.0, paddingTop=14.0, paddingLeft=14.0, gap=14.0, alignItems=center, textAlign=start
-
-              - **container** `container_s0_1_0_2_2_2_0` · color=#172033, fontSize=16.0, fontWeight=400, maxWidth=100%, textAlign=start
-
-                - **text** `text_s0_1_0_2_2_2_0_0` — Consultoria · color=#172033, fontSize=16.0, fontWeight=700, width=100%, maxWidth=100%, textAlign=start
-
-                - **text** `text_s0_1_0_2_2_2_0_1` — Permitir solicitações de consultoria. · color=#667085, fontSize=13.33, fontWeight=400, width=100%, maxWidth=100%, textAlign=start
-
-              - **input** `input_s0_1_0_2_2_2_1` · color=#000000, fontSize=16.0, fontWeight=400, width=20, marginBottom=3.0, textAlign=start
-
-          - **grid** `grid_s0_1_0_2_3` · color=#172033, fontSize=16.0, fontWeight=400, maxWidth=100%, gap=10.0, textAlign=start
-
-            - **button** `voltar_s0_1_0_2_3_0` — Voltar · backgroundColor=#ffffff, color=#10233f, fontSize=16.0, fontWeight=800, minHeight=54, width=100%, maxWidth=100%, borderTopLeftRadius=13.0, paddingTop=14.0, paddingLeft=16.0, textAlign=center
-
-            - **button** `continuar_s0_1_0_2_3_1` — Continuar · backgroundColor=#10233f, color=#ffffff, fontSize=14.0, fontWeight=800, minHeight=54, width=100%, maxWidth=100%, borderTopLeftRadius=13.0, paddingTop=14.0, paddingLeft=18.0, alignItems=center, textAlign=center
-
-## 4. Campos e validações
-
-| Campo / ID | Tipo | Obrigatório | Opções e observações |
-
-|---|---|---|---|
-
-| Forma principal de atendimento (`pro-work-mode`) | select | Sim | Selecionar, Online, Presencial, Híbrido |
-
-| Raio para atendimento presencial (`pro-radius`) | select | Não | Selecionar, 5 km, 10 km, 20 km, 30 km, 50 km, 100 km |
-
-| input_s0_1_0_2_2_0_1 (`input_s0_1_0_2_2_0_1`) | checkbox | Não | Conforme o tipo do campo |
-
-| input_s0_1_0_2_2_1_1 (`input_s0_1_0_2_2_1_1`) | checkbox | Não | Conforme o tipo do campo |
-
-| input_s0_1_0_2_2_2_1 (`input_s0_1_0_2_2_2_1`) | checkbox | Não | Conforme o tipo do campo |
-
-## 5. Entradas e saídas
-
-Entradas: [Perfil profissional](perfil-profissional.md), [Revisão profissional](revisao-profissional.md), [Escolha de escritório (opcional)](escolha-de-escritorio-opcional.md).
-
-| Ação | Destino | Condição |
-
+| Campo | Tipo | Obrigatório na prévia |
 |---|---|---|
+| Modalidade de atendimento | select | Sim |
+| Raio presencial em km | number | Não / condicional conforme regra |
+| Receber notificações | checkbox | Não / condicional conforme regra |
 
-| Continuar | [Escolha de escritório (opcional)](escolha-de-escritorio-opcional.md) | Campos obrigatórios válidos |
+## Estados e transições
 
-| Voltar | [Perfil profissional](perfil-profissional.md) | Etapa anterior; primeira etapa retorna ao limite do catálogo |
+- Advogado · Criar escritório · estado 0
 
-## 6. Estados e feedback
+- Continuar — Modalidade selecionada → `office_intent`.
 
-- Inicial: conteúdo e campos definidos acima.
-- Validação: impedir avanço com campos obrigatórios inválidos; apresentar mensagem no Main e manter dados preenchidos.
-- Voltar/editar: preservar o rascunho durante a jornada.
-- Falhas de localização: usar a tela específica de indisponibilidade, sem obrigar autorização de geolocalização.
-- Nenhuma operação externa é executada no catálogo.
+## Critérios de aceite
 
-## 7. Responsividade e critérios de aceite
+- Concluir com os mínimos e sem foto ou biografia.
+- Testar mudança manual nos dois sentidos, próxima transição, ausência de validação e atendimento existente.
+- Testar raio configurável e busca online sem limitação geográfica.
+- Testar acessos diretos e interface para OAB não informada, em análise ou não aprovada.
 
-- Marca, perfil e título respeitam o componente compartilhado; sem menu e sino.
-- Conteúdo rola verticalmente, sem sobreposição; campos e ações cabem na largura disponível.
-- Ações de avanço, retorno e edição seguem a tabela; não há entrada prematura na Home.
-- Preservar rótulos, hierarquia e opções do catálogo; não inventar regras comerciais ou validações não definidas.
-
-## 8. Jornada relacionada
-
-[Onboarding advogado](../../../05-jornadas/advogado/onboarding.md)
+**Limite:** contrato declarativo; validações, persistência, serviços e autorização dependem de implementação. Questões restantes não aprovadas.

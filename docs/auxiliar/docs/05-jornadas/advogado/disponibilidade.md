@@ -1,64 +1,27 @@
-# Disponibilidade — advogado
-**Variações:** 6 · **Etapas:** 19
-Cada sequência reproduz as etapas da aba; a seta de sequência não implica que exista um botão específico. Os links apontam para o MD único de cada tela.
+# Disponibilidade — Jornadas V1
 
-## 01. Online / Offline
-Contexto: perfil e situação da variação escolhida.
-| Etapa | Tela | ID | Estado / variação |
-|---:|---|---|---|
-| 1 | [Home Advogado](../../04-telas/advogado/inicio/home-advogado.md) | `lawyer_home` | 0 · OAB validada · Online |
-| 2 | [Disponibilidade](../../04-telas/advogado/disponibilidade/disponibilidade.md) | `lawyer_disponibilidade` | 0 · Disponibilidade |
-| 3 | [Home Advogado](../../04-telas/advogado/inicio/home-advogado.md) | `lawyer_home` | 1 · OAB validada · Offline |
-| 4 | [Disponibilidade](../../04-telas/advogado/disponibilidade/disponibilidade.md) | `lawyer_disponibilidade` | 0 · Disponibilidade |
-| 5 | [Home Advogado](../../04-telas/advogado/inicio/home-advogado.md) | `lawyer_home` | 0 · OAB validada · Online |
+Aprovado no recorte Q001–Q023, Q047–Q060 e Q072–Q074. Sequências são declarativas e não rotas reais homologadas.
 
-**Aceite da jornada:** percorrer a sequência na ordem, verificar o contexto de cada etapa e conferir as ações/retornos nos respectivos documentos. Não executar ações externas apenas ao abrir a tela.
+## A04 · Disponibilidade e localização
 
-## 02. Tipos de busca
-Contexto: perfil e situação da variação escolhida.
-| Etapa | Tela | ID | Estado / variação |
-|---:|---|---|---|
-| 1 | [Disponibilidade](../../04-telas/advogado/disponibilidade/disponibilidade.md) | `lawyer_disponibilidade` | 0 · Disponibilidade |
-| 2 | [Preferências salvas](../../04-telas/advogado/disponibilidade/preferencias-salvas.md) | `availability_ok` | 0 · Preferências salvas |
+Agenda, estado manual e automático, modalidade e localização.
 
-**Aceite da jornada:** percorrer a sequência na ordem, verificar o contexto de cada etapa e conferir as ações/retornos nos respectivos documentos. Não executar ações externas apenas ao abrir a tela.
+### A04.01 · Agenda semanal · intervalos, cópia e fuso
 
-## 03. Agenda semanal
-Contexto: perfil e situação da variação escolhida.
-| Etapa | Tela | ID | Estado / variação |
-|---:|---|---|---|
-| 1 | [Disponibilidade](../../04-telas/advogado/disponibilidade/disponibilidade.md) | `lawyer_disponibilidade` | 0 · Disponibilidade |
-| 2 | [Agenda semanal](../../04-telas/advogado/disponibilidade/agenda-semanal.md) | `lawyer_agenda_semanal` | 0 · Agenda semanal |
-| 3 | [Preferências salvas](../../04-telas/advogado/disponibilidade/preferencias-salvas.md) | `availability_ok` | 0 · Preferências salvas |
+`lawyer_disponibilidade` → `lawyer_agenda_semanal` → `lawyer_agenda_semanal`
 
-**Aceite da jornada:** percorrer a sequência na ordem, verificar o contexto de cada etapa e conferir as ações/retornos nos respectivos documentos. Não executar ações externas apenas ao abrir a tela.
+### A04.02 · Preferências
 
-## 04. Raio de atendimento
-Contexto: perfil e situação da variação escolhida.
-| Etapa | Tela | ID | Estado / variação |
-|---:|---|---|---|
-| 1 | [Disponibilidade](../../04-telas/advogado/disponibilidade/disponibilidade.md) | `lawyer_disponibilidade` | 0 · Disponibilidade |
-| 2 | [Atendimento presencial](../../04-telas/advogado/disponibilidade/atendimento-presencial.md) | `radius` | 0 · Atendimento presencial |
-| 3 | [Preferências salvas](../../04-telas/advogado/disponibilidade/preferencias-salvas.md) | `availability_ok` | 0 · Preferências salvas |
+`lawyer_disponibilidade` → `lawyer_preferencias_de_atendimento` → `availability_ok`
 
-**Aceite da jornada:** percorrer a sequência na ordem, verificar o contexto de cada etapa e conferir as ações/retornos nos respectivos documentos. Não executar ações externas apenas ao abrir a tela.
+### A04.03 · Atendimento presencial
 
-## 05. Preferências de atendimento
-Contexto: perfil e situação da variação escolhida.
-| Etapa | Tela | ID | Estado / variação |
-|---:|---|---|---|
-| 1 | [Disponibilidade](../../04-telas/advogado/disponibilidade/disponibilidade.md) | `lawyer_disponibilidade` | 0 · Disponibilidade |
-| 2 | [Preferências de atendimento](../../04-telas/advogado/disponibilidade/preferencias-de-atendimento.md) | `lawyer_preferencias_de_atendimento` | 0 · Preferências de atendimento |
-| 3 | [Preferências salvas](../../04-telas/advogado/disponibilidade/preferencias-salvas.md) | `availability_ok` | 0 · Preferências salvas |
+`lawyer_disponibilidade` → `radius` → `availability_ok`
 
-**Aceite da jornada:** percorrer a sequência na ordem, verificar o contexto de cada etapa e conferir as ações/retornos nos respectivos documentos. Não executar ações externas apenas ao abrir a tela.
+### A04.04 · Online/Offline manual com OAB validada
 
-## 06. Sem OAB validada
-Contexto específico: `{"oab": "pending", "online": false}`
-| Etapa | Tela | ID | Estado / variação |
-|---:|---|---|---|
-| 1 | [Home Advogado](../../04-telas/advogado/inicio/home-advogado.md) | `lawyer_home` | 2 · OAB pendente · Acesso restrito |
-| 2 | [Disponibilidade](../../04-telas/advogado/disponibilidade/disponibilidade.md) | `lawyer_disponibilidade` | 0 · Disponibilidade |
-| 3 | [Validação da OAB](../../04-telas/advogado/validacao-oab/validacao-da-oab.md) | `lawyer_validacao_da_oab` | 0 · Validação da OAB |
+`lawyer_disponibilidade` → `lawyer_agenda_semanal`
 
-**Aceite da jornada:** percorrer a sequência na ordem, verificar o contexto de cada etapa e conferir as ações/retornos nos respectivos documentos. Não executar ações externas apenas ao abrir a tela.
+## Regras e pendências
+
+Consultar `modulo_10/estudo.json`, `modulo_10/decisoes/registro.json` e os MDs por tela. Gestão interna, demais funcionalidades e rotas novas permanecem a definir.

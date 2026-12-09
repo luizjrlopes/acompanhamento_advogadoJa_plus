@@ -1,67 +1,40 @@
-# Correção necessária
+# Correção da OAB — V1
 
-**ID:** `oab_fix`
-**Área:** advogado / validacao-oab
-**Rota funcional:** `/advogado/validacao-oab/correcao-necessaria`
+**ID:** `oab_fix` · **Rota de referência:** `/advogado/validacao-oab/correcao-necessaria` · **Situação:** Regras aprovadas · prévia revisada · implementação pendente.
 
-## 1. Finalidade e contexto
-Revise o número, a UF e a legibilidade do documento para reenviar.
+## Definição vigente
 
-## 2. Acesso e sinais de contexto
-Sessão Advogado; acessível enquanto OAB ausente, pendente ou em correção; validação concluída atualiza o contexto.
+Validação individual manual; alteração principal suspende operações. Motivo opcional.
 
-## 3. Composição visual e componentes
+- **DEC-PRO-003**: A inscrição principal é necessária para validar e habilitar operações profissionais, mas pode ser informada após onboarding. Inscrições suplementares são opcionais, múltiplas e validadas individualmente. Número e UF identificam a inscrição; impedir duplicidade; status controlado pelo sistema. Comprovação adicional quando necessária; sem inscrição principal validada não criar nem receber atendimentos.
+- **DEC-OAB-001**: Administração realiza validação manual por fonte oficial gratuita, sem contratação de serviços pagos na V1. Conferir dados e situação da inscrição; solicitar comprovação adicional quando necessária. Consulta cadastral isolada não comprova titularidade.
+- **DEC-OAB-002**: Permitir Home Advogado, edição do perfil, validação/correção, configurações, contratação de planos e Área Estudante com plano ativo; bloquear visibilidade na busca, Online, criação/recebimento de atendimentos e criação/ingresso em escritório. Perfil Cliente permanece independente. Aplicar autorização real, não somente ocultação na interface.
+- **DEC-OAB-003**: Notificar aprovação ou reprovação; motivo da reprovação é opcional para a administração e exibido quando informado. Notificação direciona à validação; preservar dados, permitir correção e reenvio sem novo onboarding. Manter restrições até aprovação.
+- **DEC-OAB-004**: Alteração de número/UF principal exige revalidação; alteração suplementar revalida somente essa inscrição. Administração pode revogar validação manualmente, com notificação. Alterar foto/biografia não exige revalidação. Irregularidade da principal suspende permissões profissionais; nova aprovação restabelece permissões aplicáveis. Sem consulta automática periódica na V1.
 
-**H3-A — Advogado:** marca original, subtítulo do perfil, menu e sino presentes; badge somente quando houver contagem de não lidas. Barra de título branca, apenas título. Voltar, quando previsto, pertence ao Main.
+## Campos da prévia
 
-Menu do perfil de origem, nunca troca o perfil por Estudante, Escritório ou IA Jurídica. Aplicar visibilidade por OAB, vínculo e plano conforme o perfil.
-
-[Header](../../../02-componentes/header.md) · [Barra de título](../../../02-componentes/title-header.md) · [Menu lateral](../../../02-componentes/menu-drawer.md) · [Cliente](../../../02-componentes/menu-cliente.md) · [Advogado](../../../02-componentes/menu-advogado.md)
-[Layout Base, identidade visual e responsividade](../../../01-design-visual/identidade-visual.md). [Padrões de interação](../../../02-componentes/padroes-de-interacao.md).
-
-Header H3 compartilhado (símbolo original, perfil, menu e sino), barra de título somente com o título; botão Voltar no Main, conteúdo em card branco. Ação primária azul e secundárias com borda. Sem badge fixo de exemplo.
-
-- Título da faixa: **Validação da OAB**.
-- Título do card: Correção necessária
-- Texto de apoio: Revise o número, a UF e a legibilidade do documento para reenviar.
-- Ações em ordem: Corrigir dados.
-
-## 4. Dados, campos e validações
-Sem formulário nesta tela; recebe os dados e status do contexto da jornada.
-
-## 5. Entradas e navegação
-| Origem | Contexto / estado |
-|---|---|
-| [Validação da OAB](validacao-da-oab.md) | conforme origem → 0 |
-| [Em análise](em-analise.md) | 0 → 0, conforme origem → 0 |
-
-## 6. Ações, eventos e saídas
-As ações com destino explícito são listadas abaixo. Ações locais alteram seleção, filtros ou estado sem navegar. O caminho de volta utiliza a origem da jornada.
-| Ação | Destino | Estado de destino |
+| Campo | Tipo | Obrigatório na prévia |
 |---|---|---|
-| Corrigir dados | [Validação da OAB](validacao-da-oab.md) | 0 |
+| Número da OAB | text | Sim |
+| UF da OAB | select | Sim |
+| Comprovante (se necessário) | file | Não / condicional conforme regra |
+| Número da OAB | text | Não / condicional conforme regra |
+| UF da OAB | select | Não / condicional conforme regra |
+| Comprovante (se necessário) | file | Não / condicional conforme regra |
 
-### Transições observadas nas jornadas (inclui Próxima/Anterior)
-| Próxima tela na sequência | Estados origem → destino |
-|---|---|
-| [Validação da OAB](validacao-da-oab.md) | 0 → 0 |
+## Estados e transições
 
-## 7. Estados e variações
-- Estado 0: Correção necessária. Revise o número, a UF e a legibilidade do documento para reenviar.
+- Advogado · Corrigir documentação · estado 0
 
-## 8. Feedback e comportamento responsivo
-Aplicar o padrão de estados transitórios do documento de componentes. Não apresentar sucesso antes da confirmação da ação. Em erro, preservar os dados editados quando seguro; em restrição, manter explicação e retorno. A área principal deve rolar sem encobrir ações; em mobile, manter os controles em largura adequada.
+- Enviar — Inscrição informada; análise manual → `oab_review`.
 
-## 9. Critérios de aceite
-- [ ] Título, header e menu respeitam o contexto e a composição descrita.
-- [ ] Ordem dos elementos, labels, campos e estados correspondem às variações documentadas.
-- [ ] Ações de saída abrem a tela correta com o estado e entidade selecionados.
-- [ ] Cancelar/voltar preserva o contexto sem registrar sucesso indevido.
-- [ ] Restrições de perfil e assinatura respeitam as regras de acesso.
-- [ ] Campos e elementos interativos têm rótulo acessível e feedback claro.
+## Critérios de aceite
 
-## 10. Jornadas relacionadas
-- [advogado · Validar OAB](../../../05-jornadas/advogado/validar-oab.md): Correção necessária (etapa 4/6; estado 0)
+- Onboarding sem OAB; validação independente de suplementares; impedir inscrição duplicada.
+- Registrar análise e resultado manual; verificar comprovação quando exigida.
+- Testar acessos diretos e interface para OAB não informada, em análise ou não aprovada.
+- Testar aprovação, reprovação com e sem motivo e reenvio.
+- Testar alterações, suspensão, notificação e restabelecimento.
 
----
-[Índice geral](../../../README.md)
+**Limite:** contrato declarativo; validações, persistência, serviços e autorização dependem de implementação. Questões restantes não aprovadas.

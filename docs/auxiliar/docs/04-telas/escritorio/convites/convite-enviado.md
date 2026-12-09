@@ -1,62 +1,21 @@
-# Convite enviado
+# Convite enviado — V1
 
-**ID:** `office_invited`
-**Área:** escritorio / convites
-**Rota funcional:** `/advogado/escritorio/convites/convite-enviado`
+**ID:** `office_invited` · **Rota de referência:** `/advogado/escritorio/convites/convite-enviado` · **Situação:** Regras aprovadas · prévia revisada · implementação pendente.
 
-## 1. Finalidade e contexto
-O integrante só passa a ter vínculo ativo após aceitar. Nenhum e-mail foi enviado.
+## Definição vigente
 
-## 2. Acesso e sinais de contexto
-Sessão Advogado. Área Escritório com vínculo ativo; estado sem vínculo/convite pode ser exibido no fluxo de aquisição quando desenhado. Permissões de gestão por papel interno ainda não definidas.
+Prazo inicia no envio; reenvio inicia novo prazo.
 
-## 3. Composição visual e componentes
+- **DEC-ESC-004**: Convite por número da OAB + UF (principal ou suplementar validada) e e-mail, válido por 72 horas a partir do envio; ingresso automático quando requisitos são atendidos dentro do prazo. Aceitar convite a pessoa ainda não cadastrada; encaminhar para cadastro/onboarding. Conta existente pode receber notificação interna. Não exigir CPF para convidar; vínculo definitivo referencia ID interno do advogado. Exigir inscrição correspondente validada, OAB principal validada para acesso profissional e ausência de outro vínculo ativo. Convite expirado ou cancelado não gera vínculo. Reenvio inicia novo prazo de 72 horas; se validação demorar, requer novo convite. Sem aceite manual adicional para efetivar ingresso.
 
-**H3-A — Advogado:** marca original, subtítulo do perfil, menu e sino presentes; badge somente quando houver contagem de não lidas. Barra de título branca, apenas título. Voltar, quando previsto, pertence ao Main.
+## Estados e transições
 
-Menu do perfil de origem, nunca troca o perfil por Estudante, Escritório ou IA Jurídica. Aplicar visibilidade por OAB, vínculo e plano conforme o perfil.
+- Advogado · Equipe jurídica · estado 0
 
-[Header](../../../02-componentes/header.md) · [Barra de título](../../../02-componentes/title-header.md) · [Menu lateral](../../../02-componentes/menu-drawer.md) · [Cliente](../../../02-componentes/menu-cliente.md) · [Advogado](../../../02-componentes/menu-advogado.md)
-[Layout Base, identidade visual e responsividade](../../../01-design-visual/identidade-visual.md). [Padrões de interação](../../../02-componentes/padroes-de-interacao.md).
+- Ver convites — Consultar registros → `office_invites`.
 
-Header H3 compartilhado (símbolo original, perfil, menu e sino), barra de título somente com o título; botão Voltar no Main, conteúdo em card branco. Ação primária azul e secundárias com borda. Sem badge fixo de exemplo.
+## Critérios de aceite
 
-- Título da faixa: **Convites**.
-- Título do card: Convite enviado
-- Texto de apoio: O integrante só passa a ter vínculo ativo após aceitar. Nenhum e-mail foi enviado.
-- Ações em ordem: Ver convites, Equipe jurídica.
+- Testar não cadastrado, já validado, inscrição suplementar, expiração, cancelamento, reenvio, inscrição divergente e vínculo concorrente.
 
-## 4. Dados, campos e validações
-Sem formulário nesta tela; recebe os dados e status do contexto da jornada.
-
-## 5. Entradas e navegação
-| Origem | Contexto / estado |
-|---|---|
-| [Adicionar advogado](../equipe/adicionar-advogado.md) | 0 → 0, conforme origem → 0 |
-
-## 6. Ações, eventos e saídas
-As ações com destino explícito são listadas abaixo. Ações locais alteram seleção, filtros ou estado sem navegar. O caminho de volta utiliza a origem da jornada.
-| Ação | Destino | Estado de destino |
-|---|---|---|
-| Ver convites | [Convites](convites.md) | 0 |
-| Equipe jurídica | [Equipe jurídica](../equipe/equipe-juridica.md) | 0 |
-
-## 7. Estados e variações
-- Estado 0: Convite enviado. O integrante só passa a ter vínculo ativo após aceitar. Nenhum e-mail foi enviado.
-
-## 8. Feedback e comportamento responsivo
-Aplicar o padrão de estados transitórios do documento de componentes. Não apresentar sucesso antes da confirmação da ação. Em erro, preservar os dados editados quando seguro; em restrição, manter explicação e retorno. A área principal deve rolar sem encobrir ações; em mobile, manter os controles em largura adequada.
-
-## 9. Critérios de aceite
-- [ ] Título, header e menu respeitam o contexto e a composição descrita.
-- [ ] Ordem dos elementos, labels, campos e estados correspondem às variações documentadas.
-- [ ] Ações de saída abrem a tela correta com o estado e entidade selecionados.
-- [ ] Cancelar/voltar preserva o contexto sem registrar sucesso indevido.
-- [ ] Restrições de perfil e assinatura respeitam as regras de acesso.
-- [ ] Campos e elementos interativos têm rótulo acessível e feedback claro.
-
-## 10. Jornadas relacionadas
-- [advogado · Escritório](../../../05-jornadas/advogado/escritorio.md): Equipe jurídica · vazia (etapa 4/4; estado 0); Convites (etapa 4/4; estado 0)
-
----
-[Índice geral](../../../README.md)
+**Limite:** contrato declarativo; validações, persistência, serviços e autorização dependem de implementação. Questões restantes não aprovadas.

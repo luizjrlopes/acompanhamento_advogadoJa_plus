@@ -1,3 +1,5 @@
+> **Histórico:** as 93 perguntas originais estão preservadas, não são regras vigentes. Consulte `../decisoes/PROGRESSO.md` para o estado oficial e `../decisoes/registro.json` para decisões aprovadas.
+
 # Questionário — Módulo 10
 
 ## Finalidade

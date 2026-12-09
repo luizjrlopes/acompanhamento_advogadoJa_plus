@@ -1,39 +1,59 @@
-# Onboarding — cliente
+# Onboarding — Jornadas V1
 
-Acesso após cadastro compartilhado. Modelo H2-C; menu e sino ocultos durante todo o fluxo.
+Aprovado no recorte Q001–Q023, Q047–Q060 e Q072–Q074. Sequências são declarativas e não rotas reais homologadas.
 
-## Localização automática
+## C01 · Cadastro e onboarding
 
-1. [Localização](../../04-telas/cliente/onboarding/localizacao.md)
-2. [Confirme sua localização](../../04-telas/cliente/onboarding/confirme-sua-localizacao.md)
-3. [Preferências de contato (opcional)](../../04-telas/cliente/onboarding/preferencias-de-contato-opcional.md)
-4. [Onboarding concluído](../../04-telas/cliente/onboarding/onboarding-concluido.md)
+Cadastro comum, entrada, onboarding Cliente e ativação independente. Pós-Home permanece pendente.
 
-## Informar cidade manualmente
+### principal · Cadastro + localização automática
 
-1. [Localização](../../04-telas/cliente/onboarding/localizacao.md)
-2. [Informe sua localização](../../04-telas/cliente/onboarding/informe-sua-localizacao.md)
-3. [Preferências de contato (opcional)](../../04-telas/cliente/onboarding/preferencias-de-contato-opcional.md)
-4. [Onboarding concluído](../../04-telas/cliente/onboarding/onboarding-concluido.md)
+`splash` → `welcome` → `login` → `account_type` → `identification` → `consents` → `registration_review` → `registration_complete` → `login` → `client_onboarding_location` → `client_location_confirm` → `client_contact_preferences` → `client_onboarding_complete` → `client_home`
 
-## Localização indisponível
+### manual · Localização manual
 
-1. [Localização](../../04-telas/cliente/onboarding/localizacao.md)
-2. [Localização indisponível](../../04-telas/cliente/onboarding/localizacao-indisponivel.md)
-3. [Informe sua localização](../../04-telas/cliente/onboarding/informe-sua-localizacao.md)
-4. [Preferências de contato (opcional)](../../04-telas/cliente/onboarding/preferencias-de-contato-opcional.md)
-5. [Onboarding concluído](../../04-telas/cliente/onboarding/onboarding-concluido.md)
+`splash` → `welcome` → `login` → `account_type` → `identification` → `consents` → `registration_review` → `registration_complete` → `login` → `client_onboarding_location` → `client_location_manual` → `client_location_confirm` → `client_contact_preferences` → `client_onboarding_complete` → `client_home`
 
-## Sem preferências (opcional)
+### negada · Permissão negada / caminho manual
 
-1. [Localização](../../04-telas/cliente/onboarding/localizacao.md)
-2. [Confirme sua localização](../../04-telas/cliente/onboarding/confirme-sua-localizacao.md)
-3. [Onboarding concluído](../../04-telas/cliente/onboarding/onboarding-concluido.md)
+`splash` → `welcome` → `login` → `account_type` → `identification` → `consents` → `registration_review` → `registration_complete` → `login` → `client_onboarding_location` → `client_location_unavailable` → `client_location_manual` → `client_location_confirm` → `client_contact_preferences` → `client_onboarding_complete` → `client_home`
 
-## Cidade manual, sem preferências
+### alterar · Ajustar referência detectada / outro endereço
 
-1. [Localização](../../04-telas/cliente/onboarding/localizacao.md)
-2. [Informe sua localização](../../04-telas/cliente/onboarding/informe-sua-localizacao.md)
-3. [Onboarding concluído](../../04-telas/cliente/onboarding/onboarding-concluido.md)
+`splash` → `welcome` → `login` → `account_type` → `identification` → `consents` → `registration_review` → `registration_complete` → `login` → `client_onboarding_location` → `client_location_confirm` → `client_location_manual` → `client_location_confirm` → `client_contact_preferences` → `client_onboarding_complete` → `client_home`
 
-Destino após conclusão: [Home cliente](../../04-telas/cliente/inicio/home-cliente.md).
+### recuperacao-senha · Subjornada — recuperação de senha
+
+`login` → `password_recovery` → `password_reset` → `login`
+
+### C01.04 · Termos de uso
+
+`consents` → `registration_legal_document`
+
+### C01.05 · Política de privacidade
+
+`consents` → `registration_legal_document`
+
+### reenvio-confirmacao-sucesso · Reenvio de confirmação · sucesso
+
+`login` → `login` → `login`
+
+### reenvio-confirmacao-falha · Reenvio de confirmação · falha
+
+`login` → `login` → `login`
+
+### residencial · Reutilizar endereço residencial
+
+`client_onboarding_location` → `client_location_confirm` → `client_contact_preferences` → `client_onboarding_complete` → `client_home`
+
+### C01.06 · Advogado ativa Cliente — sem repetir cadastro
+
+`account_settings` → `profiles_areas` → `client_onboarding_location` → `client_location_confirm` → `client_contact_preferences` → `client_onboarding_complete` → `client_home`
+
+### C01.menu · Menu unificado · estados de perfis e OAB (prévia)
+
+`client_home` → `lawyer_home` → `lawyer_home` → `client_home` → `client_home`
+
+## Regras e pendências
+
+Consultar `modulo_10/estudo.json`, `modulo_10/decisoes/registro.json` e os MDs por tela. Gestão interna, demais funcionalidades e rotas novas permanecem a definir.

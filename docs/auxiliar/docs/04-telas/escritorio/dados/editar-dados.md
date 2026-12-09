@@ -1,74 +1,54 @@
-# Editar dados
+# Dados do escritório — V1
 
-**ID:** `office_edit`
-**Área:** escritorio / dados
-**Rota funcional:** `/advogado/escritorio/dados/editar-dados`
+**ID:** `office_edit` · **Rota de referência:** `/advogado/escritorio/dados/editar-dados` · **Situação:** Regras aprovadas · prévia revisada · implementação pendente.
 
-## 1. Finalidade e contexto
-Atualize os dados organizacionais.
+## Definição vigente
 
-## 2. Acesso e sinais de contexto
-Sessão Advogado. Área Escritório com vínculo ativo; estado sem vínculo/convite pode ser exibido no fluxo de aquisição quando desenhado. Permissões de gestão por papel interno ainda não definidas.
+Nome e responsável obrigatórios; endereço condicional e contatos opcionais.
 
-## 3. Composição visual e componentes
+- **DEC-ESC-001**: No onboarding, opções Criar meu escritório (se OAB validada) ou Agora não; depois, permitir criação ou ingresso exclusivamente mediante convite. Sem solicitação espontânea de ingresso. Mostrar módulo Escritório apenas após criação ou vínculo efetivo. OAB validada obrigatória para ambos.
+- **DEC-ESC-002**: Advogado com OAB validada pode criar escritório individual ou coletivo, físico ou exclusivamente digital; criação na plataforma não constitui sociedade formal. Nome e advogado responsável obrigatórios; outros advogados opcionais. Endereço de atendimento obrigatório apenas se houver presencial; telefone, e-mail, WhatsApp institucionais opcionais, com possibilidade de reutilizar contatos profissionais. CNPJ opcional no cadastro; registro da sociedade na OAB exigido quando cadastrado como sociedade formal; logo e descrição opcionais.
+- **DEC-ESC-003**: Cada advogado pode ter somente um vínculo ativo de escritório por vez, como proprietário, administrador ou integrante; todos com OAB validada. Encerrar vínculo anterior antes de ingressar em outro.
+- **DEC-CAD-006**: Endereço residencial obrigatório e privado, com estrutura internacional; reutilização de endereço em outros contextos depende de confirmação e gera cópia independente. País, CEP/código postal, logradouro, número ou S/N, complemento, bairro/distrito, região/UF e cidade conforme contexto do país. ViaCEP no Brasil com preenchimento manual quando indisponível. Endereço residencial não é automaticamente localização de busca, profissional, escritório ou fiscal.
 
-**H3-A — Advogado:** marca original, subtítulo do perfil, menu e sino presentes; badge somente quando houver contagem de não lidas. Barra de título branca, apenas título. Voltar, quando previsto, pertence ao Main.
+## Campos da prévia
 
-Menu do perfil de origem, nunca troca o perfil por Estudante, Escritório ou IA Jurídica. Aplicar visibilidade por OAB, vínculo e plano conforme o perfil.
-
-[Header](../../../02-componentes/header.md) · [Barra de título](../../../02-componentes/title-header.md) · [Menu lateral](../../../02-componentes/menu-drawer.md) · [Cliente](../../../02-componentes/menu-cliente.md) · [Advogado](../../../02-componentes/menu-advogado.md)
-[Layout Base, identidade visual e responsividade](../../../01-design-visual/identidade-visual.md). [Padrões de interação](../../../02-componentes/padroes-de-interacao.md).
-
-Header H3 compartilhado (símbolo original, perfil, menu e sino), barra de título somente com o título; botão Voltar no Main, conteúdo em card branco. Ação primária azul e secundárias com borda. Sem badge fixo de exemplo.
-
-- Título da faixa: **Dados do escritório**.
-- Título do card: Editar dados
-- Texto de apoio: Atualize os dados organizacionais.
-- Campo `Nome` — exemplo exibido: Escritório Exemplo.
-- Campo `E-mail` — exemplo exibido: contato@example.com.
-- Campo `Cidade` — exemplo exibido: São Paulo.
-- Ações em ordem: Salvar dados, Voltar.
-
-## 4. Dados, campos e validações
-| Campo | Valor ilustrativo | Tratamento |
+| Campo | Tipo | Obrigatório na prévia |
 |---|---|---|
-| Nome | Escritório Exemplo | Entrada editável do contexto; obrigatoriedade/limites não especificados na tela. |
-| E-mail | contato@example.com | Entrada editável do contexto; obrigatoriedade/limites não especificados na tela. |
-| Cidade | São Paulo | Entrada editável do contexto; obrigatoriedade/limites não especificados na tela. |
+| Nome do escritório | text | Sim |
+| Modalidade de atendimento | select | Não / condicional conforme regra |
+| CNPJ (opcional) | text | Não / condicional conforme regra |
+| Sociedade formal? | select | Não / condicional conforme regra |
+| Registro da sociedade na OAB (se formal) | text | Não / condicional conforme regra |
+| UF do registro (se formal) | text | Não / condicional conforme regra |
+| Logotipo | file | Não / condicional conforme regra |
+| Descrição | multiline | Não / condicional conforme regra |
+| Reutilizar contatos profissionais | checkbox | Não / condicional conforme regra |
+| E-mail | email | Não / condicional conforme regra |
+| Telefone | tel | Não / condicional conforme regra |
+| WhatsApp | tel | Não / condicional conforme regra |
+| Reutilizar endereço profissional mediante confirmação | checkbox | Não / condicional conforme regra |
+| País / código do país | text | Não / condicional conforme regra |
+| CEP / código postal | text | Não / condicional conforme regra |
+| Logradouro | text | Não / condicional conforme regra |
+| Número ou S/N | text | Não / condicional conforme regra |
+| Complemento | text | Não / condicional conforme regra |
+| Bairro | text | Não / condicional conforme regra |
+| Distrito | text | Não / condicional conforme regra |
+| Cidade | text | Não / condicional conforme regra |
+| UF / região | text | Não / condicional conforme regra |
 
-## 5. Entradas e navegação
-| Origem | Contexto / estado |
-|---|---|
-| [Dados do escritório](dados-do-escritorio.md) | 0 → 0, conforme origem → 0 |
+## Estados e transições
 
-## 6. Ações, eventos e saídas
-As ações com destino explícito são listadas abaixo. Ações locais alteram seleção, filtros ou estado sem navegar. O caminho de volta utiliza a origem da jornada.
-| Ação | Destino | Estado de destino |
-|---|---|---|
-| Salvar dados | [Dados salvos](dados-salvos.md) | 0 |
-| Voltar | [Dados do escritório](dados-do-escritorio.md) | 0 |
+- Advogado · Editar escritório · estado 0
 
-### Transições observadas nas jornadas (inclui Próxima/Anterior)
-| Próxima tela na sequência | Estados origem → destino |
-|---|---|
-| [Dados salvos](dados-salvos.md) | 0 → 0 |
+- Salvar — Requisitos e autorização verificados → `office_saved`.
 
-## 7. Estados e variações
-- Estado 0: Editar dados. Atualize os dados organizacionais.
+## Critérios de aceite
 
-## 8. Feedback e comportamento responsivo
-Aplicar o padrão de estados transitórios do documento de componentes. Não apresentar sucesso antes da confirmação da ação. Em erro, preservar os dados editados quando seguro; em restrição, manter explicação e retorno. A área principal deve rolar sem encobrir ações; em mobile, manter os controles em largura adequada.
+- Pular etapa, bloquear criação sem validação, liberar módulo após vínculo.
+- Criar escritório digital individual sem telefone institucional; exigir endereço para presencial e registro quando sociedade formal.
+- Impedir segundo vínculo ativo inclusive em concorrência.
+- Alterar uma cópia sem alterar as demais; confirmar reutilização e testar fallback manual.
 
-## 9. Critérios de aceite
-- [ ] Título, header e menu respeitam o contexto e a composição descrita.
-- [ ] Ordem dos elementos, labels, campos e estados correspondem às variações documentadas.
-- [ ] Ações de saída abrem a tela correta com o estado e entidade selecionados.
-- [ ] Cancelar/voltar preserva o contexto sem registrar sucesso indevido.
-- [ ] Restrições de perfil e assinatura respeitam as regras de acesso.
-- [ ] Campos e elementos interativos têm rótulo acessível e feedback claro.
-
-## 10. Jornadas relacionadas
-- [advogado · Escritório](../../../05-jornadas/advogado/escritorio.md): Dados do escritório (etapa 3/4; estado 0)
-
----
-[Índice geral](../../../README.md)
+**Limite:** contrato declarativo; validações, persistência, serviços e autorização dependem de implementação. Questões restantes não aprovadas.
