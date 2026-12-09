@@ -4,7 +4,7 @@
 
 Catálogo documental de **decisões efetivamente tomadas**, independente do questionário. Uma decisão pode nascer de uma resposta, reunião, revisão de arquitetura, protótipo, análise de tecnologia ou outra definição explicitamente aprovada. Não há relação obrigatória de 1:1, ordem Q001–Q093 ou exigência de que a origem seja uma pergunta. O catálogo não lista perguntas em aberto nem alternativas pendentes como se fossem decisões.
 
-A primeira edição desta organização registra as seis respostas de autenticação, identidade multiperfil, onboarding, configurações, Home inicial, header contextual e permissões por área. As decisões do Estúdio anteriores continuam preservadas no `estudo.json`; a importação seletiva do histórico exige conferir os trechos realmente aprovados e reconciliar duplicidades/conflitos. Diretrizes abertas (por exemplo o rótulo Escritório no header) permanecem apenas como limites de uma decisão ou hipóteses explícitas de visualização, não como registros pendentes no menu.
+Esta edição reúne 45 registros aprovados: os 12 anteriores (com notas de remissão atualizadas) e 33 novos, cobrindo 40 das 93 questões do levantamento, incluindo Q017 dispensada como definição adicional. Consulte [PROGRESSO.md](PROGRESSO.md) para rastreabilidade, [CONCILIACAO.md](CONCILIACAO.md) para divergências do estudo e [paralelo técnico](../docs/Paralelo_Tecnico_Cadastro_Onboardings_V1.md) para as duas arquiteturas. A Central não lista perguntas pendentes como decisões. Q075 não foi aprovada. O `estudo.json` e o questionário foram preservados; a consolidação de contratos e implementação ainda não foi executada.
 
 ## Navegação
 

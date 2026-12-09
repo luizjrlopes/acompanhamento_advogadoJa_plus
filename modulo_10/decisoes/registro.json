@@ -244,7 +244,7 @@
       "acceptance": [
         "Conta com Cliente, Advogado ou ambos; acesso a Escritório e Estudante conforme elegibilidade."
       ],
-      "notes": "Não define campos obrigatórios (Q008), schema físico, autorização interna do escritório ou contratação de IA.",
+      "notes": "Campos obrigatórios definidos em DEC-CAD-001 a DEC-CAD-010. Autorização interna de escritório e contratação de IA não definidas.",
       "visual": "identity"
     },
     {
@@ -270,7 +270,7 @@
       "acceptance": [
         "Novo Cliente; novo Advogado; ativação nos dois sentidos; interrupção; tentativa de cadastro duplicado."
       ],
-      "notes": "Retomada exata, persistência intermediária (Q020) e destino imediato após conclusão adicional não estão fechados. O fluxo opcional de escritório será conciliado com Q052.",
+      "notes": "Retomada definida em DEC-JOR-002; escritório opcional em DEC-ESC-001. Destino imediato após conclusão adicional ainda não fechado.",
       "visual": "onboard"
     },
     {
@@ -364,7 +364,755 @@
       "acceptance": [
         "Verificar acesso direto não autorizado e restrição de operações internas de escritório."
       ],
-      "notes": "Não define matriz granular de permissões, endpoints ou regras físicas de banco."
+      "notes": "Matriz sem OAB em DEC-OAB-002; vínculo exclusivo em DEC-ESC-003. Endpoints, regras físicas e gestão interna Q075 ainda não definidos."
+    },
+    {
+      "id": "DEC-CAD-001",
+      "category": "identidade",
+      "title": "Identificação pessoal no cadastro comum",
+      "status": "approved",
+      "date": "2026-12-08",
+      "sourceRefs": [
+        "Q008",
+        "C01-P05"
+      ],
+      "scopes": [
+        "geral"
+      ],
+      "decision": "Nome, sobrenome, CPF e nascimento obrigatórios; nome do meio, nome social, gênero, foto, nacionalidade e estado civil opcionais.",
+      "rules": [
+        "Nome e sobrenome aceitam termos compostos. Nome completo é derivado, sem campo independente.",
+        "RG não é solicitado no cadastro comum."
+      ],
+      "acceptance": [
+        "Cadastrar com campos mínimos; aceitar nome composto e ausência dos opcionais."
+      ],
+      "notes": "Campos adicionais de perfis não são automaticamente obrigatórios."
+    },
+    {
+      "id": "DEC-CAD-002",
+      "category": "identidade",
+      "title": "Identificador de acesso sem username",
+      "status": "approved",
+      "date": "2026-12-08",
+      "sourceRefs": [
+        "Q009",
+        "C01-P05"
+      ],
+      "scopes": [
+        "geral"
+      ],
+      "decision": "Remover nome de usuário do cadastro; utilizar e-mail para login e ID interno para referência da conta.",
+      "rules": [],
+      "acceptance": [
+        "Não exigir nem exibir campo username no cadastro."
+      ],
+      "notes": ""
+    },
+    {
+      "id": "DEC-CAD-003",
+      "category": "seguranca",
+      "title": "CPF obrigatório, único e validado matematicamente",
+      "status": "approved",
+      "date": "2026-12-08",
+      "sourceRefs": [
+        "Q010",
+        "C01-P05"
+      ],
+      "scopes": [
+        "geral"
+      ],
+      "decision": "CPF único por identidade, normalizado e validado por dígitos verificadores, sem consulta oficial paga nem prova de titularidade na V1.",
+      "rules": [
+        "Compartilhar CPF entre os perfis de uma conta.",
+        "Validação matemática não comprova titularidade; tratar duplicidade sem vincular contas automaticamente."
+      ],
+      "acceptance": [
+        "Rejeitar CPF inválido e duplicado inclusive em criação concorrente."
+      ],
+      "notes": "Controles de risco antes do lançamento; evolução em docs/AdvogadoJa_Q010_Validacao_CPF_Evolucao_Pos_V1.md."
+    },
+    {
+      "id": "DEC-CAD-004",
+      "category": "identidade",
+      "title": "Idade mínima de 18 anos",
+      "status": "approved",
+      "date": "2026-12-08",
+      "sourceRefs": [
+        "Q011",
+        "C01-P05"
+      ],
+      "scopes": [
+        "geral"
+      ],
+      "decision": "Na V1, todos os perfis exigem idade mínima de 18 anos.",
+      "rules": [],
+      "acceptance": [
+        "Bloquear cadastro de menor de 18 anos e aceitar a partir do aniversário de 18 anos."
+      ],
+      "notes": ""
+    },
+    {
+      "id": "DEC-CAD-005",
+      "category": "identidade",
+      "title": "Telefone com DDI sem verificação SMS",
+      "status": "approved",
+      "date": "2026-12-08",
+      "sourceRefs": [
+        "Q012",
+        "C01-P05"
+      ],
+      "scopes": [
+        "geral"
+      ],
+      "decision": "Celular obrigatório, Brasil como padrão, formato internacional E.164; sem autenticação ou verificação por SMS na V1.",
+      "rules": [
+        "Validação de formato por biblioteca gratuita; permitir outros DDIs.",
+        "Confirmação de e-mail permanece independente."
+      ],
+      "acceptance": [
+        "Validar números nacionais e internacionais; fluxo sem SMS."
+      ],
+      "notes": "Bibliotecas discutidas, sem dependência instalada: libphonenumber-js e alternativas Flutter phone_form_field/phone_numbers_parser."
+    },
+    {
+      "id": "DEC-CAD-006",
+      "category": "dados",
+      "title": "Endereço residencial e reaproveitamento independente",
+      "status": "approved",
+      "date": "2026-12-08",
+      "sourceRefs": [
+        "Q013",
+        "C01-P05",
+        "Q013.1",
+        "Q013.2",
+        "Q013.3"
+      ],
+      "scopes": [
+        "geral"
+      ],
+      "decision": "Endereço residencial obrigatório e privado, com estrutura internacional; reutilização de endereço em outros contextos depende de confirmação e gera cópia independente.",
+      "rules": [
+        "País, CEP/código postal, logradouro, número ou S/N, complemento, bairro/distrito, região/UF e cidade conforme contexto do país.",
+        "ViaCEP no Brasil com preenchimento manual quando indisponível.",
+        "Endereço residencial não é automaticamente localização de busca, profissional, escritório ou fiscal."
+      ],
+      "acceptance": [
+        "Alterar uma cópia sem alterar as demais; confirmar reutilização e testar fallback manual."
+      ],
+      "notes": ""
+    },
+    {
+      "id": "DEC-CAD-007",
+      "category": "identidade",
+      "title": "Foto única da conta",
+      "status": "approved",
+      "date": "2026-12-08",
+      "sourceRefs": [
+        "Q014",
+        "C01-P05"
+      ],
+      "scopes": [
+        "geral"
+      ],
+      "decision": "Foto pessoal opcional e compartilhada entre áreas; iniciais quando ausente. Imagem institucional do escritório independente.",
+      "rules": [],
+      "acceptance": [
+        "Trocar foto da conta e verificar reflexo em Cliente e Advogado sem alterar logo do escritório."
+      ],
+      "notes": ""
+    },
+    {
+      "id": "DEC-CAD-008",
+      "category": "seguranca",
+      "title": "Política de senha V1",
+      "status": "approved",
+      "date": "2026-12-08",
+      "sourceRefs": [
+        "Q015",
+        "C01-P05"
+      ],
+      "scopes": [
+        "geral"
+      ],
+      "decision": "Mínimo de oito caracteres, sem exigências de composição e sem troca periódica obrigatória; 2FA fora da V1.",
+      "rules": [
+        "Permitir colar, mostrar/ocultar, usar gerenciadores e confirmar a senha.",
+        "Manter recuperação por e-mail conforme decisões de autenticação."
+      ],
+      "acceptance": [
+        "Validar limite mínimo e confirmação; não bloquear senha válida por ausência de símbolos."
+      ],
+      "notes": ""
+    },
+    {
+      "id": "DEC-CAD-009",
+      "category": "seguranca",
+      "title": "Aceites obrigatórios e versionados",
+      "status": "approved",
+      "date": "2026-12-08",
+      "sourceRefs": [
+        "Q016",
+        "C01-P05"
+      ],
+      "scopes": [
+        "geral"
+      ],
+      "decision": "Termos e Política de Privacidade obrigatórios; exibir cada documento em modal e registrar aceites separadamente.",
+      "rules": [
+        "Botão de aceite disponível sem exigir rolagem; marcar checkbox ao aceitar.",
+        "Registrar versão, data/hora e conta para cada documento.",
+        "Sem marketing, notícias ou ofertas na V1."
+      ],
+      "acceptance": [
+        "Impedir conclusão sem ambos os aceites; verificar versões e registros separados."
+      ],
+      "notes": ""
+    },
+    {
+      "id": "DEC-CAD-010",
+      "category": "produto",
+      "title": "Documentos legais sob responsabilidade do responsável pelo produto",
+      "status": "approved",
+      "date": "2026-12-08",
+      "sourceRefs": [
+        "Q017",
+        "C01-P05"
+      ],
+      "scopes": [
+        "geral"
+      ],
+      "decision": "Dispensar uma definição funcional adicional para autoria/publicação de documentos legais: o responsável pelo produto escreverá e alterará os textos.",
+      "rules": [
+        "A aplicação exibe os documentos e registra os aceites conforme DEC-CAD-009."
+      ],
+      "acceptance": [
+        "Confirmar disponibilidade dos textos oficiais antes da publicação."
+      ],
+      "notes": "Q017 dispensada como pergunta adicional, não como obrigação legal; textos não foram produzidos nem publicados."
+    },
+    {
+      "id": "DEC-CAD-011",
+      "category": "jornadas",
+      "title": "Editar bloco e retornar à revisão",
+      "status": "approved",
+      "date": "2026-12-08",
+      "sourceRefs": [
+        "Q018",
+        "C01-P05"
+      ],
+      "scopes": [
+        "geral"
+      ],
+      "decision": "Abrir a tela original do bloco escolhido na revisão; ao continuar com dados válidos, retornar diretamente à revisão.",
+      "rules": [
+        "Preservar os demais blocos. Aplicar também na revisão profissional."
+      ],
+      "acceptance": [
+        "Editar bloco sem percorrer novamente todas as etapas."
+      ],
+      "notes": ""
+    },
+    {
+      "id": "DEC-CAD-012",
+      "category": "jornadas",
+      "title": "Falha e duplicidade no cadastro",
+      "status": "approved",
+      "date": "2026-12-08",
+      "sourceRefs": [
+        "Q019",
+        "C01-P05"
+      ],
+      "scopes": [
+        "geral"
+      ],
+      "decision": "Preservar dados preenchidos em falha e permitir nova tentativa segura, sem duplicar conta.",
+      "rules": [
+        "Erros de campo retornam ao bloco afetado; duplicidade orienta login ou recuperação.",
+        "Bloquear envios concorrentes e permitir continuidade segura."
+      ],
+      "acceptance": [
+        "Simular falha transitória, erro de campo e envio duplo."
+      ],
+      "notes": ""
+    },
+    {
+      "id": "DEC-JOR-002",
+      "category": "jornadas",
+      "title": "Retomada por etapas concluídas",
+      "status": "approved",
+      "date": "2026-12-08",
+      "sourceRefs": [
+        "Q020",
+        "C01-P04"
+      ],
+      "scopes": [
+        "geral"
+      ],
+      "decision": "Salvar somente etapas concluídas e retomar a primeira etapa incompleta, sem autosave de rascunho adicional.",
+      "rules": [
+        "Etapa incompleta pode precisar ser preenchida novamente.",
+        "Outro perfil já habilitado continua utilizável."
+      ],
+      "acceptance": [
+        "Interromper uma etapa e retomar; verificar que perfil concluído permanece acessível."
+      ],
+      "notes": "Substitui a premissa anterior de rascunho local e gravação apenas ao final; persistência física e mecanismo de retomada a conciliar com C01-D02/D08."
+    },
+    {
+      "id": "DEC-LOC-001",
+      "category": "jornadas",
+      "title": "Localização de busca obrigatória com GPS opcional",
+      "status": "approved",
+      "date": "2026-12-08",
+      "sourceRefs": [
+        "Q021",
+        "C01-P01"
+      ],
+      "scopes": [
+        "geral"
+      ],
+      "decision": "Para concluir o onboarding Cliente, escolher referência de busca por GPS, endereço residencial confirmado ou outro endereço manual.",
+      "rules": [
+        "Não exigir GPS; se negado ou indisponível, usar uma opção manual."
+      ],
+      "acceptance": [
+        "Concluir com GPS negado, endereço residencial ou endereço distinto."
+      ],
+      "notes": ""
+    },
+    {
+      "id": "DEC-LOC-002",
+      "category": "arquitetura",
+      "title": "Geocodificação de endereço completo na V1",
+      "status": "approved",
+      "date": "2026-12-08",
+      "sourceRefs": [
+        "Q022",
+        "C01-P02",
+        "Q022.1"
+      ],
+      "scopes": [
+        "geral"
+      ],
+      "decision": "Utilizar coordenadas do GPS ou geocodificação de endereço completo; não adotar o centro do município como referência padrão.",
+      "rules": [
+        "ViaCEP para apoio ao endereço brasileiro e Geoapify na camada de geocodificação, com prioridade ao plano gratuito.",
+        "Reutilizar coordenadas até alteração do endereço; permitir ajuste do ponto no mapa se impreciso."
+      ],
+      "acceptance": [
+        "Testar endereço completo, cache, ajuste do ponto e indisponibilidade do provedor."
+      ],
+      "notes": "Cotas, chaves, privacidade e condições vigentes devem ser verificadas antes de integrar; sem contratação automática."
+    },
+    {
+      "id": "DEC-CLI-001",
+      "category": "jornadas",
+      "title": "Preferências de contato opcionais sem seleção inicial",
+      "status": "approved",
+      "date": "2026-12-08",
+      "sourceRefs": [
+        "Q023",
+        "C01-P03"
+      ],
+      "scopes": [
+        "geral"
+      ],
+      "decision": "WhatsApp, ligação e e-mail opcionais, múltipla escolha, sem canal selecionado por padrão.",
+      "rules": [
+        "Não autoriza marketing nem exposição automática do contato."
+      ],
+      "acceptance": [
+        "Concluir sem canais e com múltiplos canais."
+      ],
+      "notes": ""
+    },
+    {
+      "id": "DEC-PRO-001",
+      "category": "jornadas",
+      "title": "Formação acadêmica opcional no onboarding",
+      "status": "approved",
+      "date": "2026-12-08",
+      "sourceRefs": [
+        "Q047",
+        "A01"
+      ],
+      "scopes": [
+        "geral"
+      ],
+      "decision": "Todos os dados acadêmicos do advogado são opcionais na V1; podem ser preenchidos posteriormente.",
+      "rules": [],
+      "acceptance": [
+        "Concluir onboarding sem formação preenchida."
+      ],
+      "notes": "Não define obrigatoriedade interna de campos de uma formação adicionada."
+    },
+    {
+      "id": "DEC-PRO-002",
+      "category": "produto",
+      "title": "Dados e apresentação profissional",
+      "status": "approved",
+      "date": "2026-12-08",
+      "sourceRefs": [
+        "Q048",
+        "A01"
+      ],
+      "scopes": [
+        "geral"
+      ],
+      "decision": "Reutilizar nome cadastrado com personalização profissional e foto da conta; exigir localização profissional, pelo menos uma área e modalidade de atendimento.",
+      "rules": [
+        "Descrição, biografia, experiência, ano inicial, site, LinkedIn e Instagram opcionais."
+      ],
+      "acceptance": [
+        "Concluir com os mínimos e sem foto ou biografia."
+      ],
+      "notes": "Seleção e catálogo de áreas permanecem conforme implementação existente (DEC-PRO-004)."
+    },
+    {
+      "id": "DEC-PRO-003",
+      "category": "seguranca",
+      "title": "Inscrições OAB principal e suplementares",
+      "status": "approved",
+      "date": "2026-12-08",
+      "sourceRefs": [
+        "Q049",
+        "A01/A02"
+      ],
+      "scopes": [
+        "geral"
+      ],
+      "decision": "A inscrição principal é necessária para validar e habilitar operações profissionais, mas pode ser informada após onboarding. Inscrições suplementares são opcionais, múltiplas e validadas individualmente.",
+      "rules": [
+        "Número e UF identificam a inscrição; impedir duplicidade; status controlado pelo sistema.",
+        "Comprovação adicional quando necessária; sem inscrição principal validada não criar nem receber atendimentos."
+      ],
+      "acceptance": [
+        "Onboarding sem OAB; validação independente de suplementares; impedir inscrição duplicada."
+      ],
+      "notes": ""
+    },
+    {
+      "id": "DEC-PRO-004",
+      "category": "produto",
+      "title": "Preservar áreas e especialidades implementadas",
+      "status": "approved",
+      "date": "2026-12-08",
+      "sourceRefs": [
+        "Q050",
+        "A01"
+      ],
+      "scopes": [
+        "geral"
+      ],
+      "decision": "Preservar o catálogo, a seleção de áreas de atuação e as especialidades já implementadas; não substituir por catálogo do HTML cadastral auxiliar.",
+      "rules": [],
+      "acceptance": [
+        "Comparar catálogo e regras existentes antes e depois da futura implementação."
+      ],
+      "notes": "Não aprova novos limites, área principal ou subáreas; implementação existente não foi auditada neste lote."
+    },
+    {
+      "id": "DEC-PRO-005",
+      "category": "jornadas",
+      "title": "Conclusão profissional independente da OAB",
+      "status": "approved",
+      "date": "2026-12-08",
+      "sourceRefs": [
+        "Q051",
+        "A01"
+      ],
+      "scopes": [
+        "geral"
+      ],
+      "decision": "Permitir concluir onboarding e acessar Home Advogado sem OAB validada, com acesso profissional restrito.",
+      "rules": [
+        "Editar dados e acompanhar validação; revisão conforme DEC-CAD-011.",
+        "Criar ou ingressar em escritório somente com OAB validada."
+      ],
+      "acceptance": [
+        "Concluir sem OAB e verificar bloqueios, mantendo perfil Cliente utilizável."
+      ],
+      "notes": ""
+    },
+    {
+      "id": "DEC-ESC-001",
+      "category": "jornadas",
+      "title": "Escritório opcional e ingresso somente por convite",
+      "status": "approved",
+      "date": "2026-12-08",
+      "sourceRefs": [
+        "Q052",
+        "A01/A10/A11"
+      ],
+      "scopes": [
+        "geral"
+      ],
+      "decision": "No onboarding, opções Criar meu escritório (se OAB validada) ou Agora não; depois, permitir criação ou ingresso exclusivamente mediante convite.",
+      "rules": [
+        "Sem solicitação espontânea de ingresso.",
+        "Mostrar módulo Escritório apenas após criação ou vínculo efetivo.",
+        "OAB validada obrigatória para ambos."
+      ],
+      "acceptance": [
+        "Pular etapa, bloquear criação sem validação, liberar módulo após vínculo."
+      ],
+      "notes": ""
+    },
+    {
+      "id": "DEC-OAB-001",
+      "category": "seguranca",
+      "title": "Validação manual da OAB na V1",
+      "status": "approved",
+      "date": "2026-12-08",
+      "sourceRefs": [
+        "Q053",
+        "A02"
+      ],
+      "scopes": [
+        "geral"
+      ],
+      "decision": "Administração realiza validação manual por fonte oficial gratuita, sem contratação de serviços pagos na V1.",
+      "rules": [
+        "Conferir dados e situação da inscrição; solicitar comprovação adicional quando necessária.",
+        "Consulta cadastral isolada não comprova titularidade."
+      ],
+      "acceptance": [
+        "Registrar análise e resultado manual; verificar comprovação quando exigida."
+      ],
+      "notes": "Referência discutida: Cadastro Nacional dos Advogados (https://cna.oab.org.br/); sem integração automática."
+    },
+    {
+      "id": "DEC-OAB-002",
+      "category": "seguranca",
+      "title": "Matriz de acesso sem OAB validada",
+      "status": "approved",
+      "date": "2026-12-08",
+      "sourceRefs": [
+        "Q054",
+        "A02/A03"
+      ],
+      "scopes": [
+        "geral"
+      ],
+      "decision": "Permitir Home Advogado, edição do perfil, validação/correção, configurações, contratação de planos e Área Estudante com plano ativo; bloquear visibilidade na busca, Online, criação/recebimento de atendimentos e criação/ingresso em escritório.",
+      "rules": [
+        "Perfil Cliente permanece independente.",
+        "Aplicar autorização real, não somente ocultação na interface."
+      ],
+      "acceptance": [
+        "Testar acessos diretos e interface para OAB não informada, em análise ou não aprovada."
+      ],
+      "notes": ""
+    },
+    {
+      "id": "DEC-OAB-003",
+      "category": "jornadas",
+      "title": "Resultado, correção e reenvio da OAB",
+      "status": "approved",
+      "date": "2026-12-08",
+      "sourceRefs": [
+        "Q055",
+        "A02"
+      ],
+      "scopes": [
+        "geral"
+      ],
+      "decision": "Notificar aprovação ou reprovação; motivo da reprovação é opcional para a administração e exibido quando informado.",
+      "rules": [
+        "Notificação direciona à validação; preservar dados, permitir correção e reenvio sem novo onboarding.",
+        "Manter restrições até aprovação."
+      ],
+      "acceptance": [
+        "Testar aprovação, reprovação com e sem motivo e reenvio."
+      ],
+      "notes": ""
+    },
+    {
+      "id": "DEC-OAB-004",
+      "category": "seguranca",
+      "title": "Revalidação e revogação da OAB",
+      "status": "approved",
+      "date": "2026-12-08",
+      "sourceRefs": [
+        "Q056",
+        "A02/A08"
+      ],
+      "scopes": [
+        "geral"
+      ],
+      "decision": "Alteração de número/UF principal exige revalidação; alteração suplementar revalida somente essa inscrição. Administração pode revogar validação manualmente, com notificação.",
+      "rules": [
+        "Alterar foto/biografia não exige revalidação.",
+        "Irregularidade da principal suspende permissões profissionais; nova aprovação restabelece permissões aplicáveis.",
+        "Sem consulta automática periódica na V1."
+      ],
+      "acceptance": [
+        "Testar alterações, suspensão, notificação e restabelecimento."
+      ],
+      "notes": ""
+    },
+    {
+      "id": "DEC-DISP-001",
+      "category": "produto",
+      "title": "Disponibilidade automática e manual",
+      "status": "approved",
+      "date": "2026-12-08",
+      "sourceRefs": [
+        "Q057",
+        "A04"
+      ],
+      "scopes": [
+        "geral"
+      ],
+      "decision": "Agenda semanal alterna Online no início e Offline no fim; advogado pode mudar manualmente para qualquer estado a qualquer momento, inclusive fora da agenda, até a próxima transição programada.",
+      "rules": [
+        "Alteração manual não muda a agenda.",
+        "Sem OAB validada, não fica Online.",
+        "Atendimentos já iniciados continuam; Offline impede novas solicitações."
+      ],
+      "acceptance": [
+        "Testar mudança manual nos dois sentidos, próxima transição, ausência de validação e atendimento existente."
+      ],
+      "notes": ""
+    },
+    {
+      "id": "DEC-DISP-002",
+      "category": "produto",
+      "title": "Agenda semanal por intervalos e fuso",
+      "status": "approved",
+      "date": "2026-12-08",
+      "sourceRefs": [
+        "Q058",
+        "A04"
+      ],
+      "scopes": [
+        "geral"
+      ],
+      "decision": "Configurar dias, múltiplos intervalos por dia, horários diferentes, cópia para outros dias e fuso horário.",
+      "rules": [
+        "Impedir sobreposição."
+      ],
+      "acceptance": [
+        "Testar dois turnos, cópia, conflito e transição no fuso configurado."
+      ],
+      "notes": "Tratamento técnico de virada do dia e horário de verão a especificar."
+    },
+    {
+      "id": "DEC-DISP-003",
+      "category": "produto",
+      "title": "Modalidades e raio presencial livre",
+      "status": "approved",
+      "date": "2026-12-08",
+      "sourceRefs": [
+        "Q059",
+        "A04"
+      ],
+      "scopes": [
+        "geral"
+      ],
+      "decision": "Na V1, raio presencial definido livremente pelo advogado, sem teto de produto; online sem restrição de distância; híbrido aplica raio apenas ao presencial.",
+      "rules": [
+        "Preferências editáveis posteriormente."
+      ],
+      "acceptance": [
+        "Testar raio configurável e busca online sem limitação geográfica."
+      ],
+      "notes": ""
+    },
+    {
+      "id": "DEC-DISP-004",
+      "category": "produto",
+      "title": "Referência de localização profissional",
+      "status": "approved",
+      "date": "2026-12-08",
+      "sourceRefs": [
+        "Q060",
+        "A04"
+      ],
+      "scopes": [
+        "geral"
+      ],
+      "decision": "Utilizar endereço profissional cadastrado, GPS ou outro endereço manual como referência do raio presencial.",
+      "rules": [
+        "Não expor publicamente coordenadas exatas."
+      ],
+      "acceptance": [
+        "Testar três origens de localização e cálculo do raio."
+      ],
+      "notes": ""
+    },
+    {
+      "id": "DEC-ESC-002",
+      "category": "produto",
+      "title": "Escritório individual, coletivo, físico ou digital",
+      "status": "approved",
+      "date": "2026-12-08",
+      "sourceRefs": [
+        "Q072",
+        "A10/A11"
+      ],
+      "scopes": [
+        "geral"
+      ],
+      "decision": "Advogado com OAB validada pode criar escritório individual ou coletivo, físico ou exclusivamente digital; criação na plataforma não constitui sociedade formal.",
+      "rules": [
+        "Nome e advogado responsável obrigatórios; outros advogados opcionais.",
+        "Endereço de atendimento obrigatório apenas se houver presencial; telefone, e-mail, WhatsApp institucionais opcionais, com possibilidade de reutilizar contatos profissionais.",
+        "CNPJ opcional no cadastro; registro da sociedade na OAB exigido quando cadastrado como sociedade formal; logo e descrição opcionais."
+      ],
+      "acceptance": [
+        "Criar escritório digital individual sem telefone institucional; exigir endereço para presencial e registro quando sociedade formal."
+      ],
+      "notes": "Requisitos jurídicos de uma sociedade formal devem ser verificados antes da implementação."
+    },
+    {
+      "id": "DEC-ESC-003",
+      "category": "seguranca",
+      "title": "Vínculo exclusivo e papéis do escritório",
+      "status": "approved",
+      "date": "2026-12-08",
+      "sourceRefs": [
+        "Q073",
+        "A10/A11"
+      ],
+      "scopes": [
+        "geral"
+      ],
+      "decision": "Cada advogado pode ter somente um vínculo ativo de escritório por vez, como proprietário, administrador ou integrante; todos com OAB validada.",
+      "rules": [
+        "Encerrar vínculo anterior antes de ingressar em outro."
+      ],
+      "acceptance": [
+        "Impedir segundo vínculo ativo inclusive em concorrência."
+      ],
+      "notes": "Matriz granular, saída do proprietário e transferência não aprovadas (Q075)."
+    },
+    {
+      "id": "DEC-ESC-004",
+      "category": "jornadas",
+      "title": "Convite por OAB e ingresso automático em 72 horas",
+      "status": "approved",
+      "date": "2026-12-08",
+      "sourceRefs": [
+        "Q074",
+        "A10/A11"
+      ],
+      "scopes": [
+        "geral"
+      ],
+      "decision": "Convite por número da OAB + UF (principal ou suplementar validada) e e-mail, válido por 72 horas a partir do envio; ingresso automático quando requisitos são atendidos dentro do prazo.",
+      "rules": [
+        "Aceitar convite a pessoa ainda não cadastrada; encaminhar para cadastro/onboarding. Conta existente pode receber notificação interna.",
+        "Não exigir CPF para convidar; vínculo definitivo referencia ID interno do advogado.",
+        "Exigir inscrição correspondente validada, OAB principal validada para acesso profissional e ausência de outro vínculo ativo.",
+        "Convite expirado ou cancelado não gera vínculo. Reenvio inicia novo prazo de 72 horas; se validação demorar, requer novo convite.",
+        "Sem aceite manual adicional para efetivar ingresso."
+      ],
+      "acceptance": [
+        "Testar não cadastrado, já validado, inscrição suplementar, expiração, cancelamento, reenvio, inscrição divergente e vínculo concorrente."
+      ],
+      "notes": "Permissões detalhadas de envio e gestão de integrantes permanecem para Q075. Como proteção técnica a validar, ingresso deve exigir identidade autenticada e vínculo inequívoco com inscrição validada; não confiar no e-mail ou número isolado."
     }
   ]
 }
