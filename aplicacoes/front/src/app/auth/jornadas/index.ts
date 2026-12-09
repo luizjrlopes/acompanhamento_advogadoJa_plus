@@ -218,7 +218,7 @@ export async function invite(officeId: string, details: Record<string,string|boo
 }
 export async function invitation(
   id: string,
-  decision: 'accepted' | 'declined',
+  decision: 'cancel' | 'resend',
 ) {
   return (await api.post<Invite>('/api/escritorio/convite', { id, decision }))
     .data;
