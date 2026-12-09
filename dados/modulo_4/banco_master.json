@@ -1,14 +1,10 @@
 {
   "schema": "advogadoja.database",
-  "versao": 4,
+  "versao": 5,
   "projeto": "AdvogadoJá Plus · Projeto 14",
   "tipo": "sql",
   "status": "proposal",
-  "origem": {
-    "contrato": "dados/modulo_1/contrato_aplicacao.json",
-    "schemaVersion": "2.0.0-visual-draft",
-    "observacao": "Proposta inferida das telas atuais, não homologada. Sem valores de mocks, sem operações de banco aprovadas."
-  },
+  "origem": "Modelo lógico conciliado com decisões V1; representação SQL ilustrativa, não migração Mongo/Firestore.",
   "dominios": [
     {
       "id": "core",
@@ -64,7 +60,7 @@
       "id": "users",
       "nome": "users",
       "dominio": "core",
-      "descricao": "Proposta · Identidade comum e dados de contato; credenciais fora do modelo.",
+      "descricao": "Identidade comum única; CPF matemático e normalizado; idade >=18; celular E.164; e-mail de acesso; foto única opcional. Credenciais e tokens protegidos pelo serviço. Sem username.",
       "campos": [
         {
           "nome": "id",
@@ -80,51 +76,41 @@
           "nome": "name",
           "tipo": "text",
           "pk": false,
-          "obrigatorio": false,
+          "obrigatorio": true,
           "unico": false,
           "indice": false,
           "padrao": "",
-          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+          "descricao": "Regra V1; implementação física a homologar."
         },
         {
           "nome": "last_name",
           "tipo": "text",
           "pk": false,
-          "obrigatorio": false,
+          "obrigatorio": true,
           "unico": false,
           "indice": false,
           "padrao": "",
-          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
-        },
-        {
-          "nome": "username",
-          "tipo": "text",
-          "pk": false,
-          "obrigatorio": false,
-          "unico": false,
-          "indice": false,
-          "padrao": "",
-          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+          "descricao": "Regra V1; implementação física a homologar."
         },
         {
           "nome": "cpf",
           "tipo": "text",
           "pk": false,
-          "obrigatorio": false,
-          "unico": false,
+          "obrigatorio": true,
+          "unico": true,
           "indice": false,
           "padrao": "",
-          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+          "descricao": "Regra V1; implementação física a homologar."
         },
         {
           "nome": "birth_date",
           "tipo": "date",
           "pk": false,
-          "obrigatorio": false,
+          "obrigatorio": true,
           "unico": false,
           "indice": false,
           "padrao": "",
-          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+          "descricao": "Regra V1; implementação física a homologar."
         },
         {
           "nome": "gender",
@@ -150,21 +136,21 @@
           "nome": "email",
           "tipo": "text",
           "pk": false,
-          "obrigatorio": false,
-          "unico": false,
+          "obrigatorio": true,
+          "unico": true,
           "indice": false,
           "padrao": "",
-          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+          "descricao": "Regra V1; implementação física a homologar."
         },
         {
           "nome": "phone",
           "tipo": "text",
           "pk": false,
-          "obrigatorio": false,
+          "obrigatorio": true,
           "unico": false,
           "indice": false,
           "padrao": "",
-          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+          "descricao": "Regra V1; implementação física a homologar."
         },
         {
           "nome": "account_status",
@@ -175,6 +161,66 @@
           "indice": false,
           "padrao": "",
           "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "middle_name",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Regra V1; implementação física a homologar."
+        },
+        {
+          "nome": "social_name",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Regra V1; implementação física a homologar."
+        },
+        {
+          "nome": "nationality",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Regra V1; implementação física a homologar."
+        },
+        {
+          "nome": "marital_status",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Regra V1; implementação física a homologar."
+        },
+        {
+          "nome": "first_profile",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": true,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Regra V1; implementação física a homologar."
+        },
+        {
+          "nome": "email_confirmed_at",
+          "tipo": "timestamp",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Regra V1; implementação física a homologar."
         }
       ],
       "constraints": [],
@@ -184,7 +230,7 @@
       "id": "user_profiles",
       "nome": "user_profiles",
       "dominio": "core",
-      "descricao": "Proposta · Perfil de Cliente ou Advogado e conclusão do onboarding.",
+      "descricao": "Um registro por identidade + tipo; Cliente e Advogado coexistem. Salvar apenas etapas concluídas; primeiro perfil pertence à identidade, não à sessão.",
       "campos": [
         {
           "nome": "id",
@@ -200,51 +246,63 @@
           "nome": "user_id",
           "tipo": "uuid",
           "pk": false,
-          "obrigatorio": false,
+          "obrigatorio": true,
           "unico": false,
           "indice": true,
           "padrao": "",
-          "descricao": "Referência proposta; cardinalidade e obrigatoriedade a validar."
+          "descricao": "Regra V1; implementação física a homologar."
         },
         {
           "nome": "profile_type",
           "tipo": "text",
           "pk": false,
-          "obrigatorio": false,
+          "obrigatorio": true,
           "unico": false,
           "indice": false,
           "padrao": "",
-          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+          "descricao": "Regra V1; implementação física a homologar."
         },
         {
           "nome": "onboarding_status",
           "tipo": "text",
           "pk": false,
-          "obrigatorio": false,
+          "obrigatorio": true,
           "unico": false,
           "indice": false,
           "padrao": "",
-          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+          "descricao": "Regra V1; implementação física a homologar."
         },
         {
           "nome": "profile_status",
           "tipo": "text",
           "pk": false,
-          "obrigatorio": false,
+          "obrigatorio": true,
           "unico": false,
           "indice": false,
           "padrao": "",
-          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+          "descricao": "Regra V1; implementação física a homologar."
+        },
+        {
+          "nome": "completed_steps",
+          "tipo": "jsonb",
+          "pk": false,
+          "obrigatorio": true,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Regra V1; implementação física a homologar."
         }
       ],
-      "constraints": [],
+      "constraints": [
+        "UNIQUE (user_id, profile_type)"
+      ],
       "status": "analysis"
     },
     {
       "id": "user_addresses",
       "nome": "user_addresses",
       "dominio": "core",
-      "descricao": "Proposta · Endereço residencial, distinto da localização operacional.",
+      "descricao": "Endereço residencial privado obrigatório, busca e profissional independentes por uso; estrutura internacional. Reuso confirmado gera cópia. Coordenadas e origem quando necessárias.",
       "campos": [
         {
           "nome": "id",
@@ -355,6 +413,46 @@
           "indice": false,
           "padrao": "",
           "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "usage",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": true,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Regra V1; implementação física a homologar."
+        },
+        {
+          "nome": "source",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Regra V1; implementação física a homologar."
+        },
+        {
+          "nome": "latitude",
+          "tipo": "numeric",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Regra V1; implementação física a homologar."
+        },
+        {
+          "nome": "longitude",
+          "tipo": "numeric",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Regra V1; implementação física a homologar."
         }
       ],
       "constraints": [],
@@ -504,7 +602,7 @@
       "id": "user_consents",
       "nome": "user_consents",
       "dominio": "legal",
-      "descricao": "Proposta · Registro de consentimento e aceite; sem política final de retenção.",
+      "descricao": "Termos e Política de Privacidade: aceites distintos com documento, versão, identidade e data/hora.",
       "campos": [
         {
           "nome": "id",
@@ -565,6 +663,16 @@
           "indice": false,
           "padrao": "",
           "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "document_version",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": true,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Regra V1; implementação física a homologar."
         }
       ],
       "constraints": [],
@@ -754,7 +862,7 @@
       "id": "oab_registrations",
       "nome": "oab_registrations",
       "dominio": "professional",
-      "descricao": "Proposta · Inscrição OAB e evidência documental; arquivo privado.",
+      "descricao": "Principal e suplementares individualmente validadas; unicidade de número+UF ativo; histórico preservado; alteração exige revalidação; principal aprovada governa operações. Motivo opcional.",
       "campos": [
         {
           "nome": "id",
@@ -780,31 +888,31 @@
           "nome": "number",
           "tipo": "text",
           "pk": false,
-          "obrigatorio": false,
+          "obrigatorio": true,
           "unico": false,
           "indice": false,
           "padrao": "",
-          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+          "descricao": "Regra V1; implementação física a homologar."
         },
         {
           "nome": "state",
           "tipo": "text",
           "pk": false,
-          "obrigatorio": false,
+          "obrigatorio": true,
           "unico": false,
           "indice": false,
           "padrao": "",
-          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+          "descricao": "Regra V1; implementação física a homologar."
         },
         {
           "nome": "registration_type",
           "tipo": "text",
           "pk": false,
-          "obrigatorio": false,
+          "obrigatorio": true,
           "unico": false,
           "indice": false,
           "padrao": "",
-          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+          "descricao": "Regra V1; implementação física a homologar."
         },
         {
           "nome": "document_ref",
@@ -820,11 +928,51 @@
           "nome": "validation_status",
           "tipo": "text",
           "pk": false,
+          "obrigatorio": true,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Regra V1; implementação física a homologar."
+        },
+        {
+          "nome": "validated_at",
+          "tipo": "timestamp",
+          "pk": false,
           "obrigatorio": false,
           "unico": false,
           "indice": false,
           "padrao": "",
-          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+          "descricao": "Regra V1; implementação física a homologar."
+        },
+        {
+          "nome": "validator_ref",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Regra V1; implementação física a homologar."
+        },
+        {
+          "nome": "reason",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Regra V1; implementação física a homologar."
+        },
+        {
+          "nome": "superseded",
+          "tipo": "boolean",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Regra V1; implementação física a homologar."
         }
       ],
       "constraints": [],
@@ -904,7 +1052,7 @@
       "id": "professional_availability",
       "nome": "professional_availability",
       "dominio": "professional",
-      "descricao": "Proposta · Status online, modalidades, região e tipos de busca.",
+      "descricao": "Estado efetivo combina OAB principal, agenda no fuso e override até próxima transição; raio presencial livre, online sem limite de distância.",
       "campos": [
         {
           "nome": "id",
@@ -1015,6 +1163,36 @@
           "indice": false,
           "padrao": "",
           "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "timezone",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Regra V1; implementação física a homologar."
+        },
+        {
+          "nome": "manual_override",
+          "tipo": "boolean",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Regra V1; implementação física a homologar."
+        },
+        {
+          "nome": "override_until",
+          "tipo": "timestamp",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Regra V1; implementação física a homologar."
         }
       ],
       "constraints": [],
@@ -1024,7 +1202,7 @@
       "id": "weekly_availability",
       "nome": "weekly_availability",
       "dominio": "professional",
-      "descricao": "Proposta · Dias e intervalos habituais.",
+      "descricao": "Vários intervalos por dia; evitar sobreposição, início menor que término; fuso do perfil; copiar horários entre dias.",
       "campos": [
         {
           "nome": "id",
@@ -1374,7 +1552,7 @@
       "id": "offices",
       "nome": "offices",
       "dominio": "office",
-      "descricao": "Proposta · Cadastro de escritório; vínculo e assinatura independentes.",
+      "descricao": "Individual/coletivo, digital/físico; nome obrigatório, contato institucional opcional, endereço condicional ao atendimento presencial; registro se sociedade formal.",
       "campos": [
         {
           "nome": "id",
@@ -1390,11 +1568,11 @@
           "nome": "name",
           "tipo": "text",
           "pk": false,
-          "obrigatorio": false,
+          "obrigatorio": true,
           "unico": false,
           "indice": false,
           "padrao": "",
-          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+          "descricao": "Regra V1; implementação física a homologar."
         },
         {
           "nome": "cnpj",
@@ -1505,6 +1683,76 @@
           "indice": false,
           "padrao": "",
           "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "kind",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Regra V1; implementação física a homologar."
+        },
+        {
+          "nome": "modality",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Regra V1; implementação física a homologar."
+        },
+        {
+          "nome": "formal_registration",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Regra V1; implementação física a homologar."
+        },
+        {
+          "nome": "registration_state",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Regra V1; implementação física a homologar."
+        },
+        {
+          "nome": "logo_ref",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Regra V1; implementação física a homologar."
+        },
+        {
+          "nome": "description",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Regra V1; implementação física a homologar."
+        },
+        {
+          "nome": "whatsapp",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Regra V1; implementação física a homologar."
         }
       ],
       "constraints": [],
@@ -1514,7 +1762,7 @@
       "id": "office_members",
       "nome": "office_members",
       "dominio": "office",
-      "descricao": "Proposta · Vínculo, situação e papel; permissões ainda a definir.",
+      "descricao": "Vínculo ativo exclusivo por advogado; OAB principal aprovada; transação atômica. Direitos granulares Q075 pendentes.",
       "campos": [
         {
           "nome": "id",
@@ -1574,7 +1822,7 @@
       "id": "office_invites",
       "nome": "office_invites",
       "dominio": "office",
-      "descricao": "Proposta · Convites e situação.",
+      "descricao": "Convite por OAB+UF e e-mail, 72h, ingresso automático elegível; reenvio reinicia prazo; sem aceite manual. Associação ao ID somente ao ingressar.",
       "campos": [
         {
           "nome": "id",
@@ -1604,17 +1852,17 @@
           "unico": false,
           "indice": true,
           "padrao": "",
-          "descricao": "Referência proposta; cardinalidade e obrigatoriedade a validar."
+          "descricao": "Regra V1; implementação física a homologar."
         },
         {
           "nome": "recipient_email",
           "tipo": "text",
           "pk": false,
-          "obrigatorio": false,
+          "obrigatorio": true,
           "unico": false,
           "indice": false,
           "padrao": "",
-          "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+          "descricao": "Regra V1; implementação física a homologar."
         },
         {
           "nome": "status",
@@ -1635,6 +1883,56 @@
           "indice": false,
           "padrao": "",
           "descricao": "Campo candidato; tipo e obrigatoriedade a validar."
+        },
+        {
+          "nome": "oab_number",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": true,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Regra V1; implementação física a homologar."
+        },
+        {
+          "nome": "oab_state",
+          "tipo": "text",
+          "pk": false,
+          "obrigatorio": true,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Regra V1; implementação física a homologar."
+        },
+        {
+          "nome": "expires_at",
+          "tipo": "timestamp",
+          "pk": false,
+          "obrigatorio": true,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Regra V1; implementação física a homologar."
+        },
+        {
+          "nome": "joined_at",
+          "tipo": "timestamp",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Regra V1; implementação física a homologar."
+        },
+        {
+          "nome": "cancelled_at",
+          "tipo": "timestamp",
+          "pk": false,
+          "obrigatorio": false,
+          "unico": false,
+          "indice": false,
+          "padrao": "",
+          "descricao": "Regra V1; implementação física a homologar."
         }
       ],
       "constraints": [],
@@ -6934,6 +7232,72 @@
       ],
       "status": "analysis",
       "observacao": "Associações candidatas pelo domínio da jornada. Confirmar os campos e operações antes da homologação."
+    },
+    "account_settings": {
+      "identity": {
+        "id": "account_settings",
+        "type": "page",
+        "name": "Configurações da conta"
+      },
+      "classification": {
+        "profileRef": "common",
+        "namespace": [
+          "account",
+          "account_settings"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "users",
+        "user_addresses",
+        "user_consents"
+      ],
+      "status": "analysis",
+      "observacao": "Regra aprovada V1; fonte Front/Mock atualizada; schema físico e integração ainda a homologar."
+    },
+    "profiles_areas": {
+      "identity": {
+        "id": "profiles_areas",
+        "type": "page",
+        "name": "Perfis e áreas"
+      },
+      "classification": {
+        "profileRef": "common",
+        "namespace": [
+          "account",
+          "profiles_areas"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "users",
+        "user_profiles"
+      ],
+      "status": "analysis",
+      "observacao": "Regra aprovada V1; fonte Front/Mock atualizada; schema físico e integração ainda a homologar."
+    },
+    "email_confirmation": {
+      "identity": {
+        "id": "email_confirmation",
+        "type": "page",
+        "name": "Confirmação de e-mail"
+      },
+      "classification": {
+        "profileRef": "common",
+        "namespace": [
+          "account",
+          "email_confirmation"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "users"
+      ],
+      "status": "analysis",
+      "observacao": "Regra aprovada V1; fonte Front/Mock atualizada; schema físico e integração ainda a homologar."
     }
   }
 }

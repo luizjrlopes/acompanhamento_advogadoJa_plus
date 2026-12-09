@@ -1,9 +1,13 @@
 import api from '@/app/services/api';
 export type Validation = {
   id: string;
-  status: 'pending' | 'approved' | 'declined' | 'needs_review';
+  status: 'pending' | 'approved' | 'declined' | 'needs_review' | 'revoked';
   submittedAt?: string;
   decidedAt?: string;
+  number?:string;
+  uf?:string;
+  type?:string;
+  reason?:string;
 };
 export type Subscription = {
   id: string;
@@ -34,7 +38,7 @@ export type Office = {
   ownerId: string;
   members: string[];
   team?: { id: string; name: string }[];
-  pending?: { id: string; name: string; status: string }[];
+  pending?: { id: string; name: string; status: string; expiresAt?:string;email?:string }[];
   details?: Record<string, string | boolean>;
   requests?: LawRequest[];
 };
@@ -44,11 +48,16 @@ export type Invite = {
   lawyerId: string;
   status: string;
   officeName?: string;
+  expiresAt?:string;
 };
 export type AccountContext = {
+  firstProfile: 'cliente'|'advogado';
+  profiles: Partial<Record<'cliente'|'advogado',{complete:boolean;steps:string[]}>>;
   onboardingComplete: boolean;
   online: boolean;
   oab: Validation | null;
+  oabRegistrations:Validation[];
+  residentialAddress?:Record<string,string>;
   academic: Validation | null;
   subscriptions: Subscription[];
   entitlements: string[];
@@ -102,8 +111,9 @@ export type WeekSlot = { id: string; day: number; start: string; end: string };
 export async function context() {
   return (await api.get<AccountContext>('/api/contexto/conta')).data;
 }
-export async function completeOnboarding() {
-  return (await api.post('/api/contexto/onboarding')).data;
+export async function activateProfile(profile:'cliente'|'advogado'){return (await api.post('/api/contexto/perfis',{profile})).data;}
+export async function completeOnboarding(profile:'cliente'|'advogado') {
+  return (await api.post('/api/contexto/onboarding',{profile})).data;
 }
 export async function preferences(
   section: string,
@@ -201,9 +211,9 @@ export async function professionals() {
     )
   ).data;
 }
-export async function invite(officeId: string, userId: string) {
+export async function invite(officeId: string, details: Record<string,string|boolean>) {
   return (
-    await api.post<Invite>('/api/escritorio/convidar', { officeId, userId })
+    await api.post<Invite>('/api/escritorio/convidar', { officeId, ...details })
   ).data;
 }
 export async function invitation(

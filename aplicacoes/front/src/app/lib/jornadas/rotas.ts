@@ -2,6 +2,8 @@
 export type Perfil = 'cliente' | 'advogado';
 export const rotas: Record<Perfil, Record<string, string>> = {
   cliente: {
+    account_settings:'/cliente/configuracoes/minha-conta',
+    account_profiles:'/cliente/configuracoes/perfis-e-areas',
     login: '/entrar',
     password_recovery: '/esqueceu-senha',
     password_reset: '/redefinir-senha',
@@ -69,6 +71,8 @@ export const rotas: Record<Perfil, Record<string, string>> = {
     security: '/cadastro/acesso-seguranca',
   },
   advogado: {
+    account_settings:'/advogado/configuracoes/minha-conta',
+    account_profiles:'/advogado/configuracoes/perfis-e-areas',
     lawyer_assinatura: '/advogado/assinatura/assinatura',
     lawyer_historico_de_assinatura:
       '/advogado/assinatura/historico-de-assinatura',

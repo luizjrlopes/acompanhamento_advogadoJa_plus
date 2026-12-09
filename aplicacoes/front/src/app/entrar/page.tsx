@@ -27,7 +27,7 @@ export default function Page(){ const {draft,change,act,status,busy}=useScreen('
 </div>
 <a className={"help"} href={frontPath("/esqueceu-senha/")} onClick={e => {e.preventDefault(); void act("recover_password");}}>{"Esqueci minha senha"}</a>
 <button className={"button"} type="submit" disabled={busy}>{"Entrar"}</button>
-<div className={"divider"}>{"ou"}</div>
+<button type="button" className="secondary" disabled={busy} onClick={e=>void act("resend_confirmation",e.currentTarget.form)}>Reenviar confirmação de e-mail</button><div className={"divider"}>{"ou"}</div>
 <button className={"secondary"} type={"button"} disabled={true} title={"Login social não habilitado nesta versão"} onClick={e => {void act("google_sign_in",e.currentTarget.form);}}>{"Continuar com Google"}</button>
 <button className={"secondary"} type={"button"} disabled={true} title={"Login social não habilitado nesta versão"} onClick={e => {void act("apple_sign_in",e.currentTarget.form);}}>{"Continuar com Apple"}</button>
 <p className={"signup"}>

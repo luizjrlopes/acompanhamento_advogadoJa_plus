@@ -1,3 +1,7 @@
+# Precedência V1
+
+A fonte normativa é `modulo_10/decisoes/registro.json` (45 registros; 40/93 questões). M3 histórico; M9 acompanha implementação sem redefinir decisões. Menu M2 canônico, espelhado por prepare-central.cjs no Front; não editar cópias geradas. `docs/` é vigente, `legado/` é obsoleto, `pendentes_revisao/` não é normativa. Não usar histórico como requisito. Q024/Q075 e demais questões pendentes não foram decididas. Preserve assets, cores e catálogo existente. Consulte RELATORIO_SINCRONIZACAO.md para limites da implementação.
+
 # Projeto 14 — contrato de conclusão
 
 ## Regra vigente — revisão pelo Estúdio (prioridade sobre instruções anteriores)

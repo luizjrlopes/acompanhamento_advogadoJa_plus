@@ -1,0 +1,8 @@
+'use client';
+import {useRouter} from 'next/navigation';
+import {useStore} from '@/app/store/Context';
+import {useAccount} from './AccountLayout';
+import {activateProfile} from '@/app/auth/jornadas';
+import {me} from '@/app/auth/usuarios';
+import {rota,type Perfil} from '@/app/lib/jornadas/rotas';
+export default function ProfilesScreen({perfil,settings=false}:{perfil:Perfil;settings?:boolean}){const {account,run}=useAccount(),store=useStore(),router=useRouter();if(!account)return null;return <main className="ajc-main"><section className="ajc-card"><h2>{settings?'Minha conta':'Perfis e áreas'}</h2>{settings?<><p>{account.profile.name}</p><p>{account.profile.email}</p><p>Identidade única compartilhada entre suas áreas.</p><button className="ajc-btn" onClick={()=>router.push(rota(perfil,'account_profiles'))}>Perfis e áreas</button><button className="ajc-btn" onClick={()=>router.push(rota(perfil,perfil==='cliente'?'client_profile':'lawyer_meu_perfil'))}>Meu perfil</button></>:<><p>Home padrão: {account.firstProfile==='cliente'?'Cliente':'Advogado'}</p>{(['cliente','advogado'] as const).map(p=>{const state=account.profiles[p];return <div className="ajc-row" key={p}><div><strong>{p==='cliente'?'Cliente':'Advogado'}</strong><p>{state?.complete?'Ativo':state?'Onboarding em andamento':'Não ativado'}</p></div><button className="ajc-btn" onClick={()=>void (async()=>{const ok=await run(async()=>{if(!state)await activateProfile(p);store.setUser(await me());return true});if(ok)router.push(rota(p,state?.complete?(p==='cliente'?'client_home':'lawyer_home'):(p==='cliente'?'client_home':'lawyer_home')));})()}>{state?.complete?'Acessar':state?'Retomar':'Ativar'}</button></div>})}</>}</section></main>}

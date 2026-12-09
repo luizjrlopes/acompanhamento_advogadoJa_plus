@@ -1,5 +1,5 @@
 {
-  "source": "Front atualizado / catálogo v4",
+  "source": "Front atualizado / catálogo v4 | Complemento V1: novas rotas de conta e confirmação, sem alterar o mapa histórico.",
   "routes": [
     {
       "route": "/cliente/home",
@@ -7779,6 +7779,115 @@
         "legal_documents"
       ],
       "candidate": false
+    },
+    {
+      "route": "/confirmar-email",
+      "id": "email_confirmation",
+      "title": "Confirmação de e-mail",
+      "profiles": [
+        "common"
+      ],
+      "blocks": [
+        "auth"
+      ],
+      "journeys": [],
+      "prev": [],
+      "next": [],
+      "states": [],
+      "mapExisting": false,
+      "bankExisting": true,
+      "tables": [
+        "users"
+      ],
+      "candidate": "Fonte Front adicionada; homologação pendente."
+    },
+    {
+      "route": "/cliente/configuracoes/minha-conta",
+      "id": "account_settings",
+      "title": "Minha conta",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "menus"
+      ],
+      "journeys": [],
+      "prev": [],
+      "next": [],
+      "states": [],
+      "mapExisting": false,
+      "bankExisting": true,
+      "tables": [
+        "users",
+        "user_addresses"
+      ],
+      "candidate": "Fonte Front adicionada; homologação pendente."
+    },
+    {
+      "route": "/cliente/configuracoes/perfis-e-areas",
+      "id": "profiles_areas",
+      "title": "Perfis e áreas",
+      "profiles": [
+        "cliente"
+      ],
+      "blocks": [
+        "menus"
+      ],
+      "journeys": [],
+      "prev": [],
+      "next": [],
+      "states": [],
+      "mapExisting": false,
+      "bankExisting": true,
+      "tables": [
+        "users",
+        "user_profiles"
+      ],
+      "candidate": "Fonte Front adicionada; homologação pendente."
+    },
+    {
+      "route": "/advogado/configuracoes/minha-conta",
+      "id": "account_settings",
+      "title": "Minha conta",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "menus"
+      ],
+      "journeys": [],
+      "prev": [],
+      "next": [],
+      "states": [],
+      "mapExisting": false,
+      "bankExisting": true,
+      "tables": [
+        "users",
+        "user_addresses"
+      ],
+      "candidate": "Fonte Front adicionada; homologação pendente."
+    },
+    {
+      "route": "/advogado/configuracoes/perfis-e-areas",
+      "id": "profiles_areas",
+      "title": "Perfis e áreas",
+      "profiles": [
+        "advogado"
+      ],
+      "blocks": [
+        "menus"
+      ],
+      "journeys": [],
+      "prev": [],
+      "next": [],
+      "states": [],
+      "mapExisting": false,
+      "bankExisting": true,
+      "tables": [
+        "users",
+        "user_profiles"
+      ],
+      "candidate": "Fonte Front adicionada; homologação pendente."
     }
   ],
   "blocks": [
@@ -7833,15 +7942,16 @@
   ],
   "variables": [
     {
-      "id": "accountType",
-      "source": "usuarios.accountType",
+      "id": "profiles / firstProfile / currentArea",
+      "source": "contexto/conta e perfil da rota",
       "values": [
-        "cliente",
-        "advogado",
-        "admin"
+        "Cliente",
+        "Advogado",
+        "Cliente + Advogado",
+        "Estudante (benefício)"
       ],
-      "writer": "Cadastro / sessão",
-      "reads": "Login, destino inicial e contexto",
+      "writer": "Cadastro e ativação de perfil; primeira Home imutável",
+      "reads": "Menu compartilhado, header contextual e guardas por área",
       "blocks": [
         "auth",
         "onboarding",

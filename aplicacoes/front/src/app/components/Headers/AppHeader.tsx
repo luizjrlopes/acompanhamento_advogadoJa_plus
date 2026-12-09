@@ -23,7 +23,7 @@ const HeaderStyle=createGlobalStyle`
 .aj-layout-app-header.aj-board{grid-template-columns:minmax(0,1fr)!important;padding:10px 18px!important}
 .aj-layout-app-header.aj-public,.aj-layout-app-header.aj-board{position:sticky;top:0}
 `;
-type Props=({variant:'routes'}|{variant:'board';profile:'Cliente'|'Advogado'}|{variant:'home';profile:'Cliente'|'Advogado';notifications:number;onMenu:()=>void;onNotifications:()=>void}) & {title?:string};
+type Props=({variant:'routes'}|{variant:'board';profile:'Cliente'|'Advogado'}|{variant:'home';profile:'Cliente'|'Advogado'|'Estudante';notifications:number;onMenu:()=>void;onNotifications:()=>void}) & {title?:string};
 export default function AppHeader(p:Props){return <><HeaderStyle/><header className={'aj-layout-app-header '+(p.variant==='home'?'aj-internal':p.variant==='board'?'aj-board':'aj-public')}>
 {p.variant==='home'&&<button type="button" className="aj-layout-icon-button app-menu-button" aria-label="Abrir menu" onClick={p.onMenu}><span/><span/><span/></button>}
 <div className="aj-layout-brand"><img src={frontPath("/identidade/aj-header-logo.svg")} alt="AdvogadoJá Plus"/><div className="aj-layout-brand-copy"><strong>AdvogadoJá<sup className="brand-plus">Plus</sup></strong>{p.variant!=='routes'&&<small>{p.profile}</small>}</div></div>

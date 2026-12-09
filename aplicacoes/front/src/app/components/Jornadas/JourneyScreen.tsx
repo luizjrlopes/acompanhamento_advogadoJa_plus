@@ -248,7 +248,7 @@ const onboarding = [
 ];
 const fields = (id: string) =>
   S[id]?.fields.filter(
-    (v) => !v.label.startsWith('input_') && !/^\d+$/.test(v.label),
+    (v) => (id==='lawyer_areas'||!v.label.startsWith('input_')) && !/^\d+$/.test(v.label),
   ) || [];
 function Inner({ id, perfil }: { id: string; perfil: Perfil }) {
   const router = useRouter(),
@@ -508,10 +508,11 @@ function Inner({ id, perfil }: { id: string; perfil: Perfil }) {
     if (id === 'office_intent')
       return layout(
         <Card>
-          <p>Vincule-se a um escritório ou prossiga de forma independente.</p>
+          <p>Crie seu escritório ou prossiga de forma independente. O ingresso em outro escritório ocorre somente por convite.</p>
           <Nav>
-            {nav('office_create_onboarding', 'Criar escritório')}
-            {nav('lawyer_review', 'Continuar sem escritório')}
+            {valid&&nav('office_create_onboarding', 'Criar meu escritório')}
+            {!valid&&<p>Criação disponível após validação da OAB.</p>}
+            <B action={()=>void update(()=>A.preferences('office_intent',{skipped:true}),'lawyer_review')}>Agora não</B>
           </Nav>
         </Card>,
       );
@@ -560,20 +561,19 @@ function Inner({ id, perfil }: { id: string; perfil: Perfil }) {
         <Form
           key={id}
           fields={fs}
-          initial={a.preferences[id]}
+          initial={a.preferences[id]||(id==='lawyer_professional'?{'pro-professional-name':a.profile.name}:undefined)}
           button="Continuar"
           back={idx ? () => go(onboarding[idx - 1]) : undefined}
           onSave={(v) =>
             void update(async () => {
-              await A.preferences(id, v);
-              if (id === 'lawyer_oab' && !a.oab)
-                await A.submitValidation('oab', v);
+              if(id==='lawyer_oab')await A.submitValidation('oab',v);
+              await A.preferences(id,v);
               return true;
             }, next)
           }
         />
-        {id === 'lawyer_oab' && (
-          <B secondary action={() => go(next)}>
+        {(id==='lawyer_oab'||id==='lawyer_academic') && (
+          <B secondary action={()=>void update(()=>A.preferences(id,{skipped:true}),next)}>
             Informar depois
           </B>
         )}
@@ -598,14 +598,14 @@ function Inner({ id, perfil }: { id: string; perfil: Perfil }) {
             ? 'Seu cadastro profissional foi concluído. Acompanhe a validação da OAB na sua conta.'
             : 'Encontre profissionais e acompanhe suas solicitações.'}
         </p>
-        <B action={() => void update(A.completeOnboarding, home)}>Começar</B>
+        <B action={() => void update(()=>A.completeOnboarding(perfil), home)}>Começar</B>
       </Card>,
     );
   if (id === 'client_onboarding_location')
     return layout(
       <Card>
         <h2>Profissionais na sua região</h2>
-        <p>Use a cidade de referência para encontrar profissionais próximos.</p>
+        <p>Escolha a referência de busca. Os pontos de GPS abaixo são cenários fictícios do Mock.</p>
         <Nav>
           {locations.value?.map((loc) => (
             <B
@@ -625,8 +625,8 @@ function Inner({ id, perfil }: { id: string; perfil: Perfil }) {
               {loc.name}
             </B>
           ))}
-          {nav('client_location_manual', 'Informar cidade manualmente')}
-          {nav('client_location_unavailable', 'Continuar sem localização')}
+          {nav('client_location_manual', 'Informar outro endereço')}
+          {nav('client_location_manual','Usar endereço residencial',{source:'residential'})}
         </Nav>
       </Card>,
     );
@@ -634,9 +634,9 @@ function Inner({ id, perfil }: { id: string; perfil: Perfil }) {
     return layout(
       form(
         id,
-        [f('city', 'Cidade'), f('uf', 'UF', 'select', true, uf)],
+        [f('address','Logradouro'),f('addressNumber','Número ou S/N'),f('zipCode','CEP','text',false),f('city','Cidade'),f('uf','UF / região'),f('country','País'),f('lat','Latitude confirmada (simulação)'),f('lng','Longitude confirmada (simulação)'),f('source','Origem','select',true,[{label:'Endereço manual',value:'manual'},{label:'Residencial confirmado',value:'residential'}])],
         'client_location_confirm',
-        { city: a.profile.city, uf: a.profile.uf },
+        {...(q.get('source')==='residential'?a.residentialAddress:{}),city:a.residentialAddress?.city||a.profile.city,uf:a.residentialAddress?.uf||a.profile.uf,country:a.residentialAddress?.country||'BR',source:q.get('source')||'manual'},
         'Confirmar',
         () => go('client_onboarding_location'),
       ),
@@ -652,7 +652,7 @@ function Inner({ id, perfil }: { id: string; perfil: Perfil }) {
         </p>
         <Nav>
           {nav('client_contact_preferences', 'Confirmar localização')}
-          {nav('client_location_manual', 'Alterar cidade')}
+          {nav('client_location_manual', 'Alterar endereço')}
         </Nav>
       </Card>,
     );
@@ -660,12 +660,10 @@ function Inner({ id, perfil }: { id: string; perfil: Perfil }) {
     return layout(
       <Card>
         <p>
-          Informe sua cidade manualmente ou prossiga para definir as
-          preferências de contato.
+          Informe um endereço completo para continuar.
         </p>
         <Nav>
-          {nav('client_location_manual', 'Informar cidade')}
-          {nav('client_contact_preferences', 'Continuar')}
+          {nav('client_location_manual', 'Informar endereço')}
         </Nav>
       </Card>,
     );
@@ -678,13 +676,13 @@ function Inner({ id, perfil }: { id: string; perfil: Perfil }) {
             f('whatsapp', 'WhatsApp', 'checkbox', false),
             f('phone', 'Ligação', 'checkbox', false),
             f('email', 'E-mail', 'checkbox', false),
-            f('bestTime', 'Melhor horário', 'text', false),
+            
           ],
           'client_onboarding_complete',
           undefined,
           'Salvar preferências',
         )}
-        {nav('client_onboarding_complete', 'Agora não')}
+        <B secondary action={()=>void update(()=>A.preferences(id,{}),'client_onboarding_complete')}>Agora não</B>
       </>,
       'Como prefere ser contatado?',
     );
@@ -940,7 +938,9 @@ function Inner({ id, perfil }: { id: string; perfil: Perfil }) {
             <p>Informe os dados da inscrição profissional para validação.</p>
           )}
         </Card>
-        {(!v || ['declined', 'needs_review'].includes(v.status)) && (
+        {v?.reason&&<Card><p>{v.reason}</p></Card>}
+        {a.oabRegistrations?.filter(r=>r.type==='suplementar').map(r=><Card key={r.id}><strong>Suplementar {r.uf} {r.number}</strong><p>{status(r.status)}</p>{r.reason&&<p>{r.reason}</p>}</Card>)}
+        {(!v || ['declined', 'needs_review','revoked'].includes(v.status)) && (
           <Form
             fields={fields('lawyer_oab')}
             initial={a.preferences.lawyer_oab}
@@ -953,6 +953,7 @@ function Inner({ id, perfil }: { id: string; perfil: Perfil }) {
             }
           />
         )}
+        {v?.status==='approved'&&<Form fields={fields('lawyer_oab')} initial={{'pro-oab-type':'suplementar'}} button="Adicionar inscrição ou alterar principal" onSave={values=>void update(()=>A.submitValidation('oab',values),'lawyer_validacao_da_oab')}/>}
       </>,
     );
   }
@@ -1064,6 +1065,8 @@ function Inner({ id, perfil }: { id: string; perfil: Perfil }) {
             ).then(() => agenda.reload())
           }
         />
+        <Form fields={[f('timezone','Fuso horário (IANA)')]} initial={{timezone:'America/Maceio'}} button="Salvar fuso" onSave={v=>void update(()=>post('/api/advogado/agenda/fuso',v))}/>
+        <Form fields={[f('source','Copiar de','select',true,days.map((label,i)=>({label,value:String(i)}))),f('target','Copiar para','select',true,days.map((label,i)=>({label,value:String(i)})))]} button="Copiar horários" onSave={v=>void update(()=>post('/api/advogado/agenda/copiar',v)).then(()=>agenda.reload())}/>
       </>,
     );
   }
@@ -1077,11 +1080,13 @@ function Inner({ id, perfil }: { id: string; perfil: Perfil }) {
             'Modalidade',
             'select',
             true,
-            opts(['Online', 'Presencial', 'Híbrido']),
+            [{label:'Online',value:'online'},{label:'Presencial',value:'presencial'},{label:'Híbrido',value:'hibrido'}],
           ),
           f('pro-radius', 'Raio presencial (km)', 'number'),
           f('city', 'Cidade'),
           f('uf', 'UF', 'select', true, uf),
+          f('source','Referência','select',true,[{label:'Endereço profissional',value:'professional'},{label:'GPS (simulado)',value:'gps'},{label:'Outro endereço',value:'manual'}]),
+          f('address','Logradouro','text',false),f('addressNumber','Número','text',false),f('lat','Latitude (simulação)','text',false),f('lng','Longitude (simulação)','text',false),
         ],
         'availability_ok',
         a.preferences.lawyer_availability,
@@ -1288,37 +1293,7 @@ function Inner({ id, perfil }: { id: string; perfil: Perfil }) {
     if (id === 'office_link' || id === 'office_invitation') {
       return layout(
         <>
-          {a.invites
-            .filter((i) => i.status === 'pending')
-            .map((i) => (
-              <Card key={i.id}>
-                <h3>{i.officeName || 'Convite de escritório'}</h3>
-                <p>Convite recebido</p>
-                <div className="ajx-actions">
-                  <B
-                    action={() =>
-                      void update(
-                        () => A.invitation(i.id, 'accepted'),
-                        'office_home',
-                      )
-                    }
-                  >
-                    Aceitar
-                  </B>
-                  <B
-                    secondary
-                    action={() =>
-                      void update(
-                        () => A.invitation(i.id, 'declined'),
-                        'office_rejected',
-                      )
-                    }
-                  >
-                    Recusar
-                  </B>
-                </div>
-              </Card>
-            ))}
+          {a.invites.filter(i=>i.status==='pending').map(i=><Card key={i.id}><h3>{i.officeName||'Convite de escritório'}</h3><p>Ingresso automático após validação da inscrição e cumprimento dos requisitos, até {dt(i.expiresAt)}.</p></Card>)}
           {office ? (
             <Card>
               <h3>{office.name}</h3>
@@ -1327,13 +1302,14 @@ function Inner({ id, perfil }: { id: string; perfil: Perfil }) {
           ) : (
             <Card>
               <p>Você não possui vínculo ativo.</p>
-              {nav('office_create', 'Criar escritório')}
+              {valid?nav('office_create', 'Criar escritório'):nav('lawyer_validacao_da_oab','Validar OAB')}
             </Card>
           )}
         </>,
       );
     }
     if (id === 'office_create' || id === 'office_create_onboarding') {
+      if(!valid)return layout(<Card><p>Valide a OAB antes de criar escritório.</p>{nav('lawyer_validacao_da_oab','Validar OAB')}</Card>);
       if (office)
         return layout(
           <Card>
@@ -1375,7 +1351,7 @@ function Inner({ id, perfil }: { id: string; perfil: Perfil }) {
           {nav('office_link', 'Vínculo com escritório')}
         </Card>,
       );
-    if (!office)
+    if (!office || !valid)
       return layout(
         <Card>
           <p>Você precisa de um vínculo ativo com um escritório.</p>
@@ -1420,36 +1396,13 @@ function Inner({ id, perfil }: { id: string; perfil: Perfil }) {
             nav('office_adicionar_advogado', 'Adicionar advogado')}
         </>,
       );
-    if (id === 'office_adicionar_advogado') {
-      return layout(
-        <>
-          {people.value
-            ?.filter((v) => !office.members.includes(v.id))
-            .map((v) => (
-              <Card key={v.id}>
-                <h3>{v.name}</h3>
-                <B
-                  action={() =>
-                    void update(
-                      () => A.invite(office.id, v.id),
-                      'office_invited',
-                    )
-                  }
-                >
-                  Enviar convite
-                </B>
-              </Card>
-            ))}
-          {people.error && <Empty>{people.error}</Empty>}
-        </>,
-      );
-    }
+    if(id==='office_adicionar_advogado')return layout(<Form fields={[f('number','Número da OAB'),f('uf','UF da OAB','select',true,uf),f('email','E-mail do convidado (.test no Mock)','email')]} button="Enviar convite (72 horas)" onSave={v=>void update(()=>A.invite(office.id,v),'office_invited')}/>);
     if (id === 'office_invites' || id === 'office_invited')
       return layout(
         <>
           {office.pending?.length ? (
             office.pending.map((v) => (
-              <Card key={v.id}>{v.name} · Aguardando resposta</Card>
+              <Card key={v.id}><p>{v.name} · {v.status}</p><p>Expira em {dt(v.expiresAt)}</p>{office.ownerId===store.user?.id&&v.status==='pending'&&<B secondary action={()=>void update(()=>A.invitation(v.id,'cancel')).then(()=>team.reload())}>Cancelar</B>}{office.ownerId===store.user?.id&&['pending','expired','cancelled'].includes(v.status)&&<B action={()=>void update(()=>A.invitation(v.id,'resend')).then(()=>team.reload())}>Reenviar</B>}</Card>
             ))
           ) : (
             <Empty>Nenhum convite pendente.</Empty>

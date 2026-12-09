@@ -843,49 +843,49 @@
         "name": "office-cnpj",
         "label": "CNPJ",
         "type": "text",
-        "required": true,
+        "required": false,
         "options": []
       },
       {
         "name": "office-email",
         "label": "E-mail",
         "type": "email",
-        "required": true,
+        "required": false,
         "options": []
       },
       {
         "name": "office-phone",
         "label": "Telefone",
         "type": "tel",
-        "required": true,
+        "required": false,
         "options": []
       },
       {
         "name": "office-address",
         "label": "Logradouro",
         "type": "text",
-        "required": true,
+        "required": false,
         "options": []
       },
       {
         "name": "office-address-number",
         "label": "Número",
         "type": "text",
-        "required": true,
+        "required": false,
         "options": []
       },
       {
         "name": "office-zip",
         "label": "CEP",
         "type": "text",
-        "required": true,
+        "required": false,
         "options": []
       },
       {
         "name": "office-neighborhood",
         "label": "Bairro",
         "type": "text",
-        "required": true,
+        "required": false,
         "options": []
       },
       {
@@ -899,14 +899,14 @@
         "name": "office-city",
         "label": "Cidade",
         "type": "text",
-        "required": true,
+        "required": false,
         "options": []
       },
       {
         "name": "office-uf",
         "label": "UF",
         "type": "select",
-        "required": true,
+        "required": false,
         "options": [
           {
             "label": "Selecionar",
@@ -1021,6 +1021,50 @@
             "value": "TO"
           }
         ]
+      },
+      {
+        "name": "office-mode",
+        "label": "Modalidade",
+        "type": "select",
+        "required": true,
+        "options": [
+          {
+            "label": "Digital",
+            "value": "digital"
+          },
+          {
+            "label": "Com atendimento presencial",
+            "value": "presencial"
+          }
+        ]
+      },
+      {
+        "name": "office-formal",
+        "label": "Sociedade formal registrada",
+        "type": "checkbox",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "office-registration",
+        "label": "Registro da sociedade na OAB",
+        "type": "text",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "office-whatsapp",
+        "label": "WhatsApp institucional",
+        "type": "tel",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "office-description",
+        "label": "Descrição",
+        "type": "multiline",
+        "required": false,
+        "options": []
       }
     ]
   },
@@ -1567,28 +1611,28 @@
         "name": "pro-education-institution",
         "label": "Instituição de ensino",
         "type": "text",
-        "required": true,
+        "required": false,
         "options": []
       },
       {
         "name": "pro-education-city",
         "label": "Cidade da instituição",
         "type": "text",
-        "required": true,
+        "required": false,
         "options": []
       },
       {
         "name": "pro-education-course",
         "label": "Curso",
         "type": "text",
-        "required": true,
+        "required": false,
         "options": []
       },
       {
         "name": "pro-graduation-year",
         "label": "Ano de conclusão",
         "type": "number",
-        "required": true,
+        "required": false,
         "options": []
       },
       {
@@ -1608,28 +1652,28 @@
         "name": "pro-professional-name",
         "label": "Nome profissional",
         "type": "text",
-        "required": true,
+        "required": false,
         "options": []
       },
       {
         "name": "pro-practice-start-year",
         "label": "Ano de início da atuação",
         "type": "number",
-        "required": true,
+        "required": false,
         "options": []
       },
       {
         "name": "pro-job-description",
         "label": "Descrição da atuação profissional",
         "type": "multiline",
-        "required": true,
+        "required": false,
         "options": []
       },
       {
         "name": "pro-experience",
         "label": "Experiência profissional",
         "type": "multiline",
-        "required": true,
+        "required": false,
         "options": []
       }
     ]
@@ -1772,16 +1816,8 @@
         "required": true,
         "options": [
           {
-            "label": "Selecionar",
-            "value": ""
-          },
-          {
-            "label": "Advogado",
+            "label": "Principal",
             "value": "advogado"
-          },
-          {
-            "label": "Estagiário",
-            "value": "estagiario"
           },
           {
             "label": "Suplementar",
@@ -1903,7 +1939,7 @@
         "name": "pro-bio",
         "label": "Biografia profissional",
         "type": "multiline",
-        "required": true,
+        "required": false,
         "options": []
       },
       {
@@ -2032,6 +2068,48 @@
             "value": "TO"
           }
         ]
+      },
+      {
+        "name": "pro-address",
+        "label": "Logradouro profissional",
+        "type": "text",
+        "required": true,
+        "options": []
+      },
+      {
+        "name": "pro-address-number",
+        "label": "Número ou S/N",
+        "type": "text",
+        "required": true,
+        "options": []
+      },
+      {
+        "name": "pro-zip",
+        "label": "CEP",
+        "type": "text",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "pro-site",
+        "label": "Site",
+        "type": "text",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "pro-linkedin",
+        "label": "LinkedIn",
+        "type": "text",
+        "required": false,
+        "options": []
+      },
+      {
+        "name": "pro-instagram",
+        "label": "Instagram",
+        "type": "text",
+        "required": false,
+        "options": []
       }
     ]
   },
@@ -2065,39 +2143,10 @@
       },
       {
         "name": "pro-radius",
-        "label": "Raio para atendimento presencial",
-        "type": "select",
+        "label": "Raio presencial (km)",
+        "type": "number",
         "required": false,
-        "options": [
-          {
-            "label": "Selecionar",
-            "value": ""
-          },
-          {
-            "label": "5 km",
-            "value": "5"
-          },
-          {
-            "label": "10 km",
-            "value": "10"
-          },
-          {
-            "label": "20 km",
-            "value": "20"
-          },
-          {
-            "label": "30 km",
-            "value": "30"
-          },
-          {
-            "label": "50 km",
-            "value": "50"
-          },
-          {
-            "label": "100 km",
-            "value": "100"
-          }
-        ]
+        "options": []
       },
       {
         "name": "input_s0_1_0_2_2_0_1",

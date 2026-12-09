@@ -31,12 +31,9 @@ export default function Page(){ const {draft,change,act,status,busy}=useScreen('
 </div>
 <div >
 <dt >{"Nome"}</dt>
-<dd >{(String(draft["name"] ?? "") + " " + String(draft["surname"] ?? ""))}</dd>
+<dd >{([draft.name,draft.middleName,draft.surname].filter(Boolean).join(" "))}</dd>
 </div>
-<div >
-<dt >{"Usuário"}</dt>
-<dd >{(draft["username"] ? draft["username"] : "—")}</dd>
-</div>
+
 <div >
 <dt >{"CPF"}</dt>
 <dd >{(draft["cpf"] ? draft["cpf"] : "—")}</dd>
@@ -77,7 +74,7 @@ export default function Page(){ const {draft,change,act,status,busy}=useScreen('
 <dt >{"Endereço"}</dt>
 <dd >{(String(draft["address"] ?? "") + ", " + String(draft["addressNumber"] ?? "") + " · " + String(draft["city"] ?? "") + " / " + String(draft["uf"] ?? ""))}</dd>
 </div>
-<div><dt>CEP</dt><dd>{draft.zipCode||'—'}</dd></div><div><dt>Bairro</dt><dd>{draft.neighborhood||'—'}</dd></div><div><dt>Complemento</dt><dd>{draft.complement||'—'}</dd></div><div><dt>Distrito</dt><dd>{draft.district||'—'}</dd></div><div><dt>País</dt><dd>Brasil</dd></div>
+<div><dt>CEP</dt><dd>{draft.zipCode||'—'}</dd></div><div><dt>Bairro</dt><dd>{draft.neighborhood||'—'}</dd></div><div><dt>Complemento</dt><dd>{draft.complement||'—'}</dd></div><div><dt>Distrito</dt><dd>{draft.district||'—'}</dd></div><div><dt>País</dt><dd>{draft.country||"BR"}</dd></div>
 </dl>
 </div>
 <div className={"review-section"}>
@@ -88,7 +85,7 @@ export default function Page(){ const {draft,change,act,status,busy}=useScreen('
 <dl >
 <div >
 <dt >{"Termos e Privacidade"}</dt>
-<dd >{draft["legalAccepted"] ? "Aceitos" : "—"}</dd>
+<dd >{draft.termsAccepted&&draft.privacyAccepted ? "Aceitos" : "—"}</dd>
 </div>
 </dl>
 </div>

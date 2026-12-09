@@ -6,3 +6,6 @@ export async function me(){return (await api.get<{user:User}>('/api/usuarios/me'
 export async function logout(){await api.post('/api/usuarios/logout');}
 export async function recover(email:string){await api.post('/api/usuarios/esqueceu-senha',{email});}
 export async function reset(token:string,password:string){await api.post('/api/usuarios/redefinir-senha',{token,password});}
+
+export async function resendConfirmation(email:string,password:string){return (await api.post('/api/usuarios/reenviar-confirmacao',{email,password})).data;}
+export async function confirmEmail(token:string){return (await api.post('/api/usuarios/confirmar-email',{token})).data;}

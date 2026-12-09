@@ -12,10 +12,8 @@ export default function Page(){const {draft,change,act,status,busy}=useScreen('i
 <input id={"reg-surname"} name={"surname"} type={"text"} placeholder={" "} autoComplete={"family-name"} required={true} value={String(draft["surname"] ?? "")} onChange={e => change("surname",e.target.value)} />
 <label htmlFor={"reg-surname"}>{"Sobrenome"}</label>
 </div>
-<div className={"field"}>
-<input id={"reg-username"} name={"username"} type={"text"} placeholder={" "} autoComplete={"username"} required={true} value={String(draft["username"] ?? "")} onChange={e => change("username",e.target.value)} />
-<label htmlFor={"reg-username"}>{"Nome de usuário"}</label>
-</div>
+
+<div className="field"><input id="reg-middleName" name="middleName" type="text" placeholder=" " value={String(draft.middleName??"")} onChange={e=>change("middleName",e.target.value)}/><label htmlFor="reg-middleName">Nome do meio (opcional)</label></div><div className="field"><input id="reg-socialName" name="socialName" type="text" placeholder=" " value={String(draft.socialName??"")} onChange={e=>change("socialName",e.target.value)}/><label htmlFor="reg-socialName">Nome social (opcional)</label></div><div className="field"><input id="reg-nationality" name="nationality" type="text" placeholder=" " value={String(draft.nationality??"")} onChange={e=>change("nationality",e.target.value)}/><label htmlFor="reg-nationality">Nacionalidade (opcional)</label></div><div className="field"><input id="reg-maritalStatus" name="maritalStatus" type="text" placeholder=" " value={String(draft.maritalStatus??"")} onChange={e=>change("maritalStatus",e.target.value)}/><label htmlFor="reg-maritalStatus">Estado civil (opcional)</label></div>
 <div className={"field"}>
 <input id={"reg-cpf"} name={"cpf"} type={"text"} placeholder={" "} inputMode={"numeric"} autoComplete={"off"} required={true} value={String(draft["cpf"] ?? "")} onChange={e => change("cpf",e.target.value)} />
 <label htmlFor={"reg-cpf"}>{"CPF"}</label>
@@ -26,7 +24,7 @@ export default function Page(){const {draft,change,act,status,busy}=useScreen('i
 </div>
 <div className={"select-field"}>
 <label htmlFor={"reg-gender"}>{"Gênero"}</label>
-<select id={"reg-gender"} name={"gender"} required={true} value={String(draft["gender"] ?? "")} onChange={e => change("gender",e.target.value)}>
+<select id={"reg-gender"} name={"gender"} required={false} value={String(draft["gender"] ?? "")} onChange={e => change("gender",e.target.value)}>
 <option value={""}>{"Selecionar"}</option>
 <option value={"feminino"}>{"Feminino"}</option>
 <option value={"masculino"}>{"Masculino"}</option>
@@ -55,7 +53,7 @@ export default function Page(){const {draft,change,act,status,busy}=useScreen('i
 </div></details>
 <details className="aj-reg-block" open={undefined}><summary>Endereço</summary><div className="aj-reg-fields">
 <div className={"field"}>
-<input id={"reg-zip"} name={"zipCode"} type={"text"} placeholder={" "} autoComplete={"postal-code"} inputMode={"numeric"} required={true} value={String(draft["zipCode"] ?? "")} onChange={e => change("zipCode",e.target.value)} />
+<input id={"reg-zip"} name={"zipCode"} type={"text"} placeholder={" "} autoComplete={"postal-code"} inputMode={"numeric"} required={draft.country==='BR'} value={String(draft["zipCode"] ?? "")} onChange={e => change("zipCode",e.target.value)} />
 <label htmlFor={"reg-zip"}>{"CEP"}</label>
 </div>
 <div className={"field"}>
@@ -74,7 +72,7 @@ export default function Page(){const {draft,change,act,status,busy}=useScreen('i
 </div>
 <div className={"field-grid"}>
 <div className={"field"}>
-<input id={"reg-neighborhood"} name={"neighborhood"} type={"text"} placeholder={" "} required={true} value={String(draft["neighborhood"] ?? "")} onChange={e => change("neighborhood",e.target.value)} />
+<input id={"reg-neighborhood"} name={"neighborhood"} type={"text"} placeholder={" "} required={draft.country==='BR'} value={String(draft["neighborhood"] ?? "")} onChange={e => change("neighborhood",e.target.value)} />
 <label htmlFor={"reg-neighborhood"}>{"Bairro"}</label>
 </div>
 <div className={"field"}>
@@ -89,7 +87,7 @@ export default function Page(){const {draft,change,act,status,busy}=useScreen('i
 <div className={"field-grid"}>
 <div className={"select-field"}>
 <label htmlFor={"reg-uf"}>{"UF"}</label>
-<select id={"reg-uf"} name={"uf"} autoComplete={"address-level1"} required={true} value={String(draft["uf"] ?? "")} onChange={e => change("uf",e.target.value)}>
+{draft.country!=='BR'?<input id="reg-region" value={String(draft.uf??'')} onChange={e=>change('uf',e.target.value)} required/>:<select id={"reg-uf"} name={"uf"} autoComplete={"address-level1"} required={true} value={String(draft["uf"] ?? "")} onChange={e => change("uf",e.target.value)}>
 <option value={""}>{"Selecionar"}</option>
 <option >{"AC"}</option>
 <option >{"AL"}</option>
@@ -118,13 +116,11 @@ export default function Page(){const {draft,change,act,status,busy}=useScreen('i
 <option >{"SP"}</option>
 <option >{"SE"}</option>
 <option >{"TO"}</option>
-</select>
+</select>}
 </div>
 <div className={"select-field"}>
 <label htmlFor={"reg-country"}>{"País"}</label>
-<select id={"reg-country"} name={"country"} value={String(draft["country"] ?? "BR")} onChange={e => change("country",e.target.value)}>
-<option value={"BR"}>{"Brasil"}</option>
-</select>
+<input id="reg-country" name="country" value={String(draft.country??"BR")} onChange={e=>change("country",e.target.value.toUpperCase())} required placeholder="BR (código do país)"/>
 </div>
 </div>
 </div></details>

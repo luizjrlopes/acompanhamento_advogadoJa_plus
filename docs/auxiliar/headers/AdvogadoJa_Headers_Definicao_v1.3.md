@@ -15,4 +15,4 @@ DEC-NAV-003 e DEC-NAV-002. Preservar componentes, marca, ícones, fundos e sino 
 
 Não usar Cliente + Advogado como subtítulo, mesmo com ambos ativos. O menu lista todas as áreas habilitadas, a Home inicial deriva do primeiro perfil cadastrado. O título da tela é um componente independente. O Estúdio preserva o header compartilhado; só ajusta propriedades nas telas afetadas.
 
-[Prévia unificada de menu e header](../menus/AdvogadoJa_Menu_Unificado_Variacoes_v04.html). Versões anteriores foram retiradas da documentação vigente.
+[Componentes compartilhados](../../../index.html#components/header). Versões anteriores foram retiradas da documentação vigente.

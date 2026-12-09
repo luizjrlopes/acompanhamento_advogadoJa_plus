@@ -34,8 +34,8 @@ A Central → Aplicações → Mock abre o painel. Use o Front original Next.js 
 | POST `/api/advogado/solicitacoes/decidir` | `id`, `decision` (`accepted`, `declined`) |
 | GET / POST `/api/advogado/agenda` | Lista / adiciona `day` (0–6), `start`, `end` |
 | GET `/api/escritorio` | Escritórios e convites do advogado |
-| POST `/api/escritorio/convidar` | `officeId`, `userId` |
-| POST `/api/escritorio/convite` | `id`, `decision` |
+| POST `/api/escritorio/convidar` | `officeId`, `number`, `uf`, `email` fictício → ingresso automático quando elegível, prazo de 72h |
+| POST `/api/escritorio/convite` | `id`, `decision`: cancel ou resend (sem aceite manual) |
 
 Rotas legadas de autenticação, recuperação e Cliente mantidas. Todas as novas rotas acima exigem sessão fictícia; ações do painel são comandos locais de teste, não endpoints de administração de produção. A distribuição exige que os profissionais pertençam ao escritório. Assinaturas de planos diferentes podem coexistir neste laboratório; regras de exclusividade, upgrades, prorrata, renovação automática, limites quantitativos, documentos/IA e políticas reais ainda não estão definidos. Cancelamento e estorno aplicam revogação imediata de teste, e somente o estorno do último pagamento modifica a vigência. A aprovação acadêmica libera a vigência de teste; não há validação documental real. Estados não cobertos respondem `NOT_IMPLEMENTED`, não sucesso falso.
 
@@ -50,3 +50,9 @@ Rotas legadas de autenticação, recuperação e Cliente mantidas. Todas as nova
 `node aplicacoes/mock/teste-dominios.mjs`
 
 O build Next copia os arquivos necessários para `_mock/` por `front/scripts/prepare-central.cjs`. Para teste do painel sem build, sirva o diretório pai de `projeto_14` via servidor estático local e abra `/projeto_14/aplicacoes/mock/`. O Front real exige a compilação normal do catálogo. Não inclua dependências ou builds gerados no ZIP de fontes.
+
+## Revisão V1
+
+`GET /api/contexto/conta` traz perfis, primeiro perfil, OAB, vínculo e benefícios. `POST /api/contexto/perfis` habilita perfil; `/api/contexto/onboarding` conclui o perfil indicado. `POST /api/usuarios/reenviar-confirmacao` (email/password) e `/api/usuarios/confirmar-email` (token), caixa de saída fictícia, cooldown de 60s, cinco envios/hora, validade 24h; recuperação 60min. OAB principal e suplementar individualizadas, revogação, notificação e motivo opcional. Agenda com fuso, intervalos e override manual. `node aplicacoes/mock/teste-v1.mjs` verifica cenários adicionais.
+
+Não confundir este laboratório com autenticação de produção; dados e código de acesso simulados, sem envio real de e-mail nem serviços externos.

@@ -6,7 +6,11 @@ Front e Mock continuam separados; para executar Next.js, siga `aplicacoes/front/
 
 ## Telas e Jornadas
 
-O menu da engenharia voltou a separar áreas e etapas. Use **Todas as telas** para o catálogo com Simulador, Galeria, JSON, Estrutura, Fluxo e Conclusão, ou **Jornadas completas** para as sequências do Front. Veja `docs/REVISAO_14_TELAS_JORNADAS.md`.
+O menu da engenharia voltou a separar áreas e etapas. Use **Todas as telas** para o catálogo com Simulador, Galeria, JSON, Estrutura, Fluxo e Conclusão, ou **Jornadas completas** para as sequências do Front. Veja `RELATORIO_SINCRONIZACAO.md`.
 
 ### Simulação das jornadas no Estúdio
 No menu **Estúdio de Jornadas → Laboratórios de jornadas → Cliente → João**, selecione um caminho e siga os botões das telas até a Home. O mesmo JSON gera o menu de estudo e o de execução, com dados fictícios em memória. Os laboratórios técnicos originais continuam no M8. Não é necessário Python: utilize o Live Server habitual.
+
+## Revisão V1
+
+A Central M10 é normativa. Menu M2 canônico; M3 histórico. Consulte `docs/LEIA-ME_V1.md`, `RELATORIO_SINCRONIZACAO.md` e `modulo_10/decisoes/`. Abra o menu multiperfis por `index.html#components/menu`.

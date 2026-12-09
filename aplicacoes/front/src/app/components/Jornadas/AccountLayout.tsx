@@ -13,6 +13,7 @@ import AppHeader from '@/app/components/Headers/AppHeader';
 import { ScreenStyle } from '@/app/styles/area-cliente/shared';
 import Loading from '@/app/Loading';
 import { useStore } from '@/app/store/Context';
+import { hasProfile } from '@/app/_types/usuarios';
 import { logout } from '@/app/auth/usuarios';
 import * as A from '@/app/auth/jornadas';
 import { apiError } from '@/app/services/api';
@@ -122,6 +123,9 @@ export function AccountDrawer({
   const panel = useRef<HTMLDivElement>(null);
   const name = a?.profile.name || store.user?.name || 'Minha conta';
   const valid = a?.oab?.status === 'approved';
+  const hasClient=!!a?.profiles?.cliente?.complete, hasLawyer=!!a?.profiles?.advogado?.complete;
+  const group=(label:string)=><div style={{padding:'12px 20px 6px',fontSize:10,color:'#b8c8e8',fontWeight:800}}>{label}</div>;
+  const routeFor=(id:string,owner:Perfil=perfil)=>rota(owner,id);
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null;
     panel.current?.focus();
@@ -152,15 +156,15 @@ export function AccountDrawer({
       previous?.focus();
     };
   }, [close]);
-  const go = (id: string) => {
+  const go = (id: string,owner:Perfil=perfil) => {
     close();
-    router.push(rota(perfil, id));
+    router.push(routeFor(id,owner));
   };
-  const item = (i: ItemMenu) => (
+  const item = (i: ItemMenu,owner:Perfil=perfil) => (
     <button
       key={i.id}
-      aria-current={path === rota(perfil, i.id) ? 'page' : undefined}
-      onClick={() => go(i.id)}
+      aria-current={path === routeFor(i.id,owner) ? 'page' : undefined}
+      onClick={() => go(i.id,owner)}
     >
       {i.icon && <img src={i.icon} alt="" width={20} height={20} />}
       <strong>{i.label}</strong>
@@ -180,7 +184,7 @@ export function AccountDrawer({
       </button>
       {open[id] && (
         <div style={{ paddingLeft: 18, borderLeft: '2px solid #ffffff30' }}>
-          {items.map(item)}
+          {items.map(i=>item(i,id==='office'?'advogado':perfil))}
         </div>
       )}
     </div>
@@ -213,10 +217,10 @@ export function AccountDrawer({
           </div>
           <div>
             <strong>{name}</strong>
-            <small>{perfil === 'advogado' ? 'ADVOGADO' : 'MINHA CONTA'}</small>
+            <small>MINHA CONTA</small>
           </div>
         </div>
-        {perfil === 'advogado' && valid && (
+        {hasLawyer && valid && (
           <button
             style={{
               margin: '0 15px 12px',
@@ -239,51 +243,16 @@ export function AccountDrawer({
           </button>
         )}
         <nav className="drawer-nav">
-          <div
-            style={{
-              padding: '8px 20px',
-              fontSize: 10,
-              color: '#b8c8e8',
-              fontWeight: 800,
-            }}
-          >
-            {perfil === 'cliente' ? 'ÁREA CLIENTE' : 'ÁREA PROFISSIONAL'}
-          </div>
-          {(
-            menus[
-              perfil === 'cliente'
-                ? 'clientItems'
-                : valid
-                  ? 'lawyerItems'
-                  : 'restrictedItems'
-            ] || []
-          ).map(item)}
-          {((!!a?.offices.length && perfil === 'advogado') ||
-            hasStudent(a) ||
-            (perfil === 'advogado' && hasAI(a))) && (
-            <div
-              style={{
-                padding: '12px 20px 6px',
-                fontSize: 10,
-                color: '#b8c8e8',
-                fontWeight: 800,
-              }}
-            >
-              ÁREAS ADICIONAIS
-            </div>
-          )}
-          {perfil === 'advogado' &&
-            !!a?.offices.length &&
-            macro('office', 'Escritório', menus.officeItems)}
-          {hasStudent(a) &&
-            macro('student', 'Área Estudante', menus.studentItems)}
-          {perfil === 'advogado' && hasAI(a) && (
-            <button onClick={() => go('ia_home')}>
-              <span style={{ color: '#d9b65b' }}>✦</span>
-              <strong>IA Jurídica</strong>
-              <span>›</span>
-            </button>
-          )}
+          {hasClient && <>{group('ÁREA CLIENTE')}{menus.clientItems.filter(i=>i.id!=='client_settings').map(i=>item(i,'cliente'))}</>}
+          {hasLawyer && <>{group('ÁREA PROFISSIONAL')}{menus[valid?'lawyerItems':'restrictedItems'].filter(i=>i.id!=='lawyer_configuracoes').map(i=>item(i,'advogado'))}
+            {valid&&!!a?.offices.length&&<div style={{paddingLeft:12}}>{group('ESCRITÓRIO')}{menus.officeItems.map(i=>item(i,'advogado'))}</div>}
+            {hasAI(a)&&menus.aiItems.map(i=>item(i,'advogado'))}
+          </>}
+          {hasStudent(a)&&<>{group('ÁREA ESTUDANTE')}{menus.studentItems.map(i=>item(i))}</>}
+          {group('CONFIGURAÇÕES')}
+          {menus.accountSettings.map(i=>item(i))}
+          {hasClient&&item({...menus.clientSettings[0]!,label:'Configurações Cliente'},'cliente')}
+          {hasLawyer&&item({...menus.lawyerSettings[0]!,label:'Configurações Advogado'},'advogado')}
         </nav>
         <div className="aj-layout-footer">
           <div className="aj-layout-footer-row">
@@ -325,6 +294,9 @@ export function AccountLayout({
   const scroll = useRef<HTMLDivElement>(null);
   const onboarding = path.includes('/onboarding/'),
     role = perfil === 'cliente' ? 'Cliente' : 'Advogado';
+  const areaLabel=path.includes('/estudante/')?'Estudante':role;
+  const completed=a?.profiles?.[perfil]?.complete??a?.onboardingComplete;
+  const firstIncomplete=()=>{const steps=a?.profiles?.[perfil]?.steps||[];const order=perfil==='cliente'?['client_onboarding_location','client_contact_preferences','client_onboarding_complete']:['lawyer_academic','lawyer_professional','lawyer_oab','lawyer_areas','lawyer_public','lawyer_availability','office_intent','lawyer_review','lawyer_onboarding_complete'];return order.find(k=>!steps.includes(k))||order[0];};
   const title =
     path.endsWith('/home') &&
     !path.includes('/estudante/') &&
@@ -336,16 +308,14 @@ export function AccountLayout({
     scroll.current?.scrollTo(0, 0);
   }, [path, close]);
   useEffect(() => {
-    if (a && !a.onboardingComplete && !onboarding)
+    if (a && !completed && !onboarding)
       router.replace(
         rota(
           perfil,
-          perfil === 'cliente'
-            ? 'client_onboarding_location'
-            : 'lawyer_academic',
+          firstIncomplete(),
         ),
       );
-  }, [a, onboarding, perfil, router]);
+  }, [a, completed, onboarding, perfil, router]);
   return (
     <>
       <ScreenStyle />
@@ -357,7 +327,7 @@ export function AccountLayout({
                 ? { variant: 'board' as const, profile: role, title }
                 : {
                     variant: 'home' as const,
-                    profile: role,
+                    profile: areaLabel,
                     title,
                     notifications:
                       clientNotifications ??
@@ -373,7 +343,7 @@ export function AccountLayout({
             ref={scroll}
             style={{ height: 'auto', flex: 1, minHeight: 0 }}
           >
-            {a && (a.onboardingComplete || onboarding) && clientReady ? (
+            {a && (completed || onboarding) && clientReady ? (
               children
             ) : error ? (
               <main className="ajc-main">

@@ -20,6 +20,6 @@
 - Header: Cliente, Advogado ou Estudante conforme a tela; cadastro comum sem subtítulo. Nunca Cliente + Advogado como subtítulo. Não aprovar novo subtítulo de Escritório sem decisão específica.
 - O menu de demonstração não concede permissões; o backend valida todas as operações. Q075 e demais decisões de gestão permanecem pendentes.
 
-## Prévia
+## Fonte compartilhada e prévia
 
-[Menu unificado v04](AdvogadoJa_Menu_Unificado_Variacoes_v04.html). O override no Estúdio usa `study.componentOverrides.menu_drawer`; M2 ainda não alterado. A IA é preservada como referência documental; o contrato M2 original não possuía bloco específico de IA no drawer e sua integração está pendente.
+Contrato único: `dados/modulo_2/componentes.json`, menu_drawer. A Central M2 em [Componentes / Menu](../../../index.html#components/menu) oferece cenários combináveis. M1, M10 e Front consomem as mesmas listas (Front gerado por prepare-central.cjs). Menu em revisão visual, não homologado. Perfil incompleto só pode ser retomado pelas configurações; grupo operacional após concluir. Ações granulares de escritório continuam pendentes.

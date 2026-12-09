@@ -8,11 +8,11 @@
       "start": "",
       "end": "",
       "progress": 0,
-      "status": "Planejado",
+      "status": "Em revisão",
       "dependencies": [],
       "evidence": "",
       "taskRef": "",
-      "description": "Validar sessão e destino após login; cadastro concluído retorna ao acesso. Conferir retorno de leitura legal, permissão negada e retomada do cadastro. As junções entre sequências exigem teste real."
+      "description": "Validar sessão e destino após login; cadastro concluído retorna ao acesso. Conferir retorno de leitura legal, permissão negada e retomada do cadastro. As junções entre sequências exigem teste real. | Reaberto para homologação conforme Central M10 V1."
     },
     {
       "id": "C02",
@@ -201,13 +201,13 @@
       "start": "",
       "end": "",
       "progress": 0,
-      "status": "Planejado",
+      "status": "Em revisão",
       "dependencies": [
         "C13"
       ],
       "evidence": "",
       "taskRef": "",
-      "description": "Reutilizar definições comuns do Cliente; validar sessão e OAB sem presumir aprovação."
+      "description": "Reutilizar definições comuns do Cliente; validar sessão e OAB sem presumir aprovação. | Reaberto para homologação conforme Central M10 V1."
     },
     {
       "id": "A02",
@@ -216,13 +216,13 @@
       "start": "",
       "end": "",
       "progress": 0,
-      "status": "Planejado",
+      "status": "Em revisão",
       "dependencies": [
         "A01"
       ],
       "evidence": "",
       "taskRef": "",
-      "description": "Revisar sequencialmente os caminhos e seus estados; registrar apenas lacunas e efeitos."
+      "description": "Revisar sequencialmente os caminhos e seus estados; registrar apenas lacunas e efeitos. | Reaberto para homologação conforme Central M10 V1."
     },
     {
       "id": "A03",
@@ -246,13 +246,13 @@
       "start": "",
       "end": "",
       "progress": 0,
-      "status": "Planejado",
+      "status": "Em revisão",
       "dependencies": [
         "A03"
       ],
       "evidence": "",
       "taskRef": "",
-      "description": "Revisar sequencialmente os caminhos e seus estados; registrar apenas lacunas e efeitos."
+      "description": "Revisar sequencialmente os caminhos e seus estados; registrar apenas lacunas e efeitos. | Reaberto para homologação conforme Central M10 V1."
     },
     {
       "id": "A05",
@@ -336,13 +336,13 @@
       "start": "",
       "end": "",
       "progress": 0,
-      "status": "Planejado",
+      "status": "Em revisão",
       "dependencies": [
         "A09"
       ],
       "evidence": "",
       "taskRef": "",
-      "description": "Revisar sequencialmente os caminhos e seus estados; registrar apenas lacunas e efeitos."
+      "description": "Revisar sequencialmente os caminhos e seus estados; registrar apenas lacunas e efeitos. | Reaberto para homologação conforme Central M10 V1."
     },
     {
       "id": "A11",
@@ -351,13 +351,13 @@
       "start": "",
       "end": "",
       "progress": 0,
-      "status": "Planejado",
+      "status": "Em revisão",
       "dependencies": [
         "A10"
       ],
       "evidence": "",
       "taskRef": "",
-      "description": "Revisar sequencialmente os caminhos e seus estados; registrar apenas lacunas e efeitos."
+      "description": "Revisar sequencialmente os caminhos e seus estados; registrar apenas lacunas e efeitos. | Reaberto para homologação conforme Central M10 V1."
     },
     {
       "id": "A12",
@@ -539,6 +539,94 @@
       "evidence": "",
       "taskRef": "P14-007",
       "description": "Executar build Next.js no ambiente compatível, testes de integração e revisão de segurança."
+    },
+    {
+      "id": "V1-ID",
+      "title": "Identidade, menu e onboarding independentes",
+      "phase": "Sincronização V1",
+      "start": "",
+      "end": "",
+      "progress": 50,
+      "status": "Em revisão",
+      "dependencies": [],
+      "evidence": "RELATORIO_SINCRONIZACAO.md",
+      "taskRef": "V1-ID",
+      "description": "DEC-ID-001; DEC-JOR-001/002; DEC-NAV-001/002/003; DEC-SEG-001 | Front, Mock, M1/M2/M4/M10 | Sem homologação."
+    },
+    {
+      "id": "V1-AUTH",
+      "title": "Cadastro e autenticação V1",
+      "phase": "Sincronização V1",
+      "start": "",
+      "end": "",
+      "progress": 50,
+      "status": "Em revisão",
+      "dependencies": [
+        "V1-ID"
+      ],
+      "evidence": "RELATORIO_SINCRONIZACAO.md",
+      "taskRef": "V1-AUTH",
+      "description": "DEC-AUTH-001–006; DEC-CAD-001–012 | Front, Mock, M1/M4/M10 | Sem homologação."
+    },
+    {
+      "id": "V1-PRO",
+      "title": "OAB, localização e disponibilidade",
+      "phase": "Sincronização V1",
+      "start": "",
+      "end": "",
+      "progress": 50,
+      "status": "Em revisão",
+      "dependencies": [
+        "V1-ID"
+      ],
+      "evidence": "RELATORIO_SINCRONIZACAO.md",
+      "taskRef": "V1-PRO",
+      "description": "DEC-LOC-001/002; DEC-CLI-001; DEC-PRO-001–005; DEC-OAB-001–004; DEC-DISP-001–004 | Front, Mock, M1/M4/M10 | Sem homologação."
+    },
+    {
+      "id": "V1-ESC",
+      "title": "Escritório e convite automático",
+      "phase": "Sincronização V1",
+      "start": "",
+      "end": "",
+      "progress": 50,
+      "status": "Em revisão",
+      "dependencies": [
+        "V1-ID"
+      ],
+      "evidence": "RELATORIO_SINCRONIZACAO.md",
+      "taskRef": "V1-ESC",
+      "description": "DEC-ESC-001–004 | Front, Mock, M2/M4/M10 | Sem homologação."
+    },
+    {
+      "id": "V1-VIS",
+      "title": "Homologação funcional e visual",
+      "phase": "Sincronização V1",
+      "start": "",
+      "end": "",
+      "progress": 0,
+      "status": "Planejado",
+      "dependencies": [
+        "V1-ID"
+      ],
+      "evidence": "RELATORIO_SINCRONIZACAO.md",
+      "taskRef": "V1-VIS",
+      "description": "Todas as 45 decisões | Build Next, navegador, regressão e cenários | Sem homologação."
+    },
+    {
+      "id": "V1-REAL",
+      "title": "Integração real Mongo e paridade Firebase",
+      "phase": "Sincronização V1",
+      "start": "",
+      "end": "",
+      "progress": 0,
+      "status": "Planejado",
+      "dependencies": [
+        "V1-ID"
+      ],
+      "evidence": "RELATORIO_SINCRONIZACAO.md",
+      "taskRef": "V1-REAL",
+      "description": "Todas as 45 decisões | Backend/Flutter não presentes no ZIP atual; serviços reais e segurança | Sem homologação."
     }
   ],
   "review": {
