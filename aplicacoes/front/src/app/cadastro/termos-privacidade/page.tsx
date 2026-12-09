@@ -11,7 +11,7 @@ export default function Page(){ const {draft,change,act,status,busy}=useScreen('
 <section className={"registration"}>
 <div className={"registration__shell"}>
 <div className={"registration__intro"}>
-<h1 >{"Termos e privacidade"}</h1>
+
 <p >{"Antes de criar a conta, confirme a leitura dos documentos legais."}</p>
 </div>
 <div className={"progress"} aria-label={"Etapa 3 de 4"}>

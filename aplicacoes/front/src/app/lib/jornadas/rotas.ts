@@ -197,6 +197,10 @@ export const rotas: Record<Perfil, Record<string, string>> = {
   },
 };
 export const titulos: Record<string, string> = {
+  '/cliente/configuracoes/minha-conta':'Minha conta',
+  '/cliente/configuracoes/perfis-e-areas':'Perfis e áreas',
+  '/advogado/configuracoes/minha-conta':'Minha conta',
+  '/advogado/configuracoes/perfis-e-areas':'Perfis e áreas',
   '/advogado/assinatura/assinatura': 'Assinatura',
   '/advogado/assinatura/historico-de-assinatura': 'Histórico de assinatura',
   '/advogado/assinatura/pagamento': 'Pagamento',
@@ -310,7 +314,7 @@ export const titulos: Record<string, string> = {
   '/advogado/escritorio/vinculo/convite-de-escritorio': 'Convite de escritório',
   '/advogado/escritorio/vinculo/vinculo-com-escritorio':
     'Vínculo com escritório',
-  '/advogado/escritorio/vinculo/convite-recusado': 'Convite recusado',
+  '/advogado/escritorio/vinculo/convite-recusado': 'Convite indisponível',
   '/cliente/estudante/assinatura/checkout-do-plano-estudante':
     'Checkout do Plano Estudante',
   '/advogado/estudante/assinatura/checkout-do-plano-estudante':
@@ -496,7 +500,7 @@ export const titulosPagina: Record<string, string> = {
   consents_saved: 'Preferências salvas',
   law_support: 'Central de suporte',
   office_created: 'Escritório criado',
-  office_rejected: 'Convite recusado',
+  office_rejected: 'Convite indisponível',
   office_invited: 'Convite enviado',
   office_team_full: 'Integrantes',
   office_member: 'Dados do integrante',

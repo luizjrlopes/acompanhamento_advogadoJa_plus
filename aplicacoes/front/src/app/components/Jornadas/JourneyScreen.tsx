@@ -447,7 +447,7 @@ function Inner({ id, perfil }: { id: string; perfil: Perfil }) {
     'Minha conta';
   const layout = (content: ReactNode, headline = title, desc?: string) => (
     <main className="ajc-main ajx-main">
-      <h1 className="ajx-title">{headline}</h1>
+      {(headline!==title||!(onboarding.includes(id)||id.startsWith('client_onboarding_')||id.startsWith('client_location_')||id==='lawyer_onboarding_complete'||['office_create','office_create_onboarding','office_link','office_invitation','office_rejected','office_adicionar_advogado','office_invites','office_invited','lawyer_validacao_da_oab','oab_review','oab_fix','oab_ok','lawyer_agenda_semanal'].includes(id)))&&<h1 className="ajx-title">{headline}</h1>}
       {desc && <p className="ajc-muted">{desc}</p>}
       {flash && (
         <p role="status" className="ajc-note">
@@ -538,17 +538,9 @@ function Inner({ id, perfil }: { id: string; perfil: Perfil }) {
         </>,
       );
     let fs = fields(id);
+    if(id==='lawyer_oab')fs=fs.filter(x=>x.name!=='pro-oab-type');
     if (id === 'lawyer_availability')
-      fs = [
-        ...fs,
-        f('notifications', 'Receber notificações', 'checkbox', false),
-        f(
-          'online',
-          'Disponibilidade para atendimento online',
-          'checkbox',
-          false,
-        ),
-      ];
+      fs = [...fs,f('notifications','Receber notificações','checkbox',false)];
     return layout(
       <>
         <div className="ajx-kicker">
@@ -558,6 +550,7 @@ function Inner({ id, perfil }: { id: string; perfil: Perfil }) {
           <div style={{ width: ((idx + 1) / 8) * 100 + '%' }} />
         </div>
         <p className="ajc-muted">{S[id]?.description}</p>
+        {id==='lawyer_oab'&&<p className="ajc-muted">Inscrição principal. As suplementares podem ser cadastradas e validadas individualmente.</p>}
         <Form
           key={id}
           fields={fs}
@@ -566,7 +559,7 @@ function Inner({ id, perfil }: { id: string; perfil: Perfil }) {
           back={idx ? () => go(onboarding[idx - 1]) : undefined}
           onSave={(v) =>
             void update(async () => {
-              if(id==='lawyer_oab')await A.submitValidation('oab',v);
+              if(id==='lawyer_oab')await A.submitValidation('oab',{...v,'pro-oab-type':'principal'});
               await A.preferences(id,v);
               return true;
             }, next)
@@ -1347,7 +1340,7 @@ function Inner({ id, perfil }: { id: string; perfil: Perfil }) {
     if (id === 'office_rejected')
       return layout(
         <Card>
-          <p>Consulte seus vínculos e convites.</p>
+          <p>O convite não está mais disponível. Solicite um novo convite ao escritório, se necessário.</p>
           {nav('office_link', 'Vínculo com escritório')}
         </Card>,
       );

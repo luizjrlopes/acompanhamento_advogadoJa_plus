@@ -7,12 +7,12 @@ import Loading from '@/app/Loading';
 export default function Page(){ const {draft,change,act,status,busy}=useScreen('account_type'); return <>
 <ScreenStyle/>
 <div className={"auth-root screen-scroll"}>
-<AppHeader variant="routes" title="Criar conta"/>
+<AppHeader variant="routes" title="Perfil inicial"/>
 <section className={"registration"}>
 <div className={"registration__shell"}>
 <div className={"registration__intro"}>
-<h1>Criar conta</h1>
-<p>Como você vai usar o AdvogadoJá?</p>
+<h1>Como deseja começar?</h1>
+<p>Escolha seu primeiro perfil. Ele define a Home inicial; você poderá habilitar outro depois.</p>
 </div>
 <div className={"progress"} aria-label={"Etapa 1 de 4"}>
 <span style={{"width": "25%"} as React.CSSProperties}>
@@ -20,7 +20,7 @@ export default function Page(){ const {draft,change,act,status,busy}=useScreen('
 </div>
 <form className={"form-card"} onSubmit={e => { e.preventDefault(); void act("continue", e.currentTarget); }}>
 <fieldset className={"choice-group"}>
-<legend >{"Tipo de conta"}</legend>
+<legend >{"Escolha uma opção"}</legend>
 <label className={"choice-card"}>
 <input type={"radio"} name={"accountType"} value={"cliente"} required={true} checked={draft["accountType"] === "cliente"} onChange={e => change("accountType",e.target.value)} />
 <span >

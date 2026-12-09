@@ -631,7 +631,7 @@
   ],
   "review": {
     "version": 1,
-    "source": "modulo_1/front-atual.html + dados/modulo_9/inventario.json",
+    "source": "Catálogo M1 V1 regenerado das fontes atuais; referências antigas preservadas e caminhos aprovados conciliados.",
     "lines": [
       {
         "id": "C01",
@@ -703,7 +703,7 @@
                 ],
                 "route": "/cadastro/tipo-conta",
                 "screen": "account_type",
-                "title": "Criar conta",
+                "title": "Perfil inicial",
                 "profile": "cliente",
                 "state": 0,
                 "context": {},
@@ -785,6 +785,24 @@
                 "id": "C01.01.08"
               },
               {
+                "id": "C01.01.08.V1EMAIL",
+                "bridge": false,
+                "ref": [
+                  3,
+                  1,
+                  0,
+                  5
+                ],
+                "route": "/confirmar-email",
+                "screen": "email_confirmation",
+                "title": "Confirmação de e-mail",
+                "profile": "cliente",
+                "state": 0,
+                "context": {},
+                "scenario": "Criar conta",
+                "source": "Autenticação / Cadastro Cliente / Criar conta"
+              },
+              {
                 "ref": [
                   3,
                   0,
@@ -815,9 +833,9 @@
                 "profile": "cliente",
                 "state": 0,
                 "context": {},
-                "scenario": "Localização selecionada",
+                "scenario": "Localização por GPS",
                 "bridge": true,
-                "source": "Onboarding / Cliente / Localização selecionada",
+                "source": "Onboarding / Cliente / Localização por GPS",
                 "id": "C01.01.10"
               },
               {
@@ -833,9 +851,9 @@
                 "profile": "cliente",
                 "state": 0,
                 "context": {},
-                "scenario": "Localização selecionada",
+                "scenario": "Localização por GPS",
                 "bridge": false,
-                "source": "Onboarding / Cliente / Localização selecionada",
+                "source": "Onboarding / Cliente / Localização por GPS",
                 "id": "C01.01.11"
               },
               {
@@ -851,9 +869,9 @@
                 "profile": "cliente",
                 "state": 0,
                 "context": {},
-                "scenario": "Localização selecionada",
+                "scenario": "Localização por GPS",
                 "bridge": false,
-                "source": "Onboarding / Cliente / Localização selecionada",
+                "source": "Onboarding / Cliente / Localização por GPS",
                 "id": "C01.01.12"
               },
               {
@@ -869,9 +887,9 @@
                 "profile": "cliente",
                 "state": 0,
                 "context": {},
-                "scenario": "Localização selecionada",
+                "scenario": "Localização por GPS",
                 "bridge": false,
-                "source": "Onboarding / Cliente / Localização selecionada",
+                "source": "Onboarding / Cliente / Localização por GPS",
                 "id": "C01.01.13"
               },
               {
@@ -896,7 +914,7 @@
             "id": "C01.01"
           },
           {
-            "title": "Cidade manual",
+            "title": "Outro endereço completo",
             "steps": [
               {
                 "ref": [
@@ -911,9 +929,9 @@
                 "profile": "cliente",
                 "state": 0,
                 "context": {},
-                "scenario": "Cidade manual",
+                "scenario": "Outro endereço completo",
                 "bridge": false,
-                "source": "Onboarding / Cliente / Cidade manual",
+                "source": "Onboarding / Cliente / Outro endereço completo",
                 "id": "C01.02.01"
               },
               {
@@ -929,9 +947,9 @@
                 "profile": "cliente",
                 "state": 0,
                 "context": {},
-                "scenario": "Cidade manual",
+                "scenario": "Outro endereço completo",
                 "bridge": false,
-                "source": "Onboarding / Cliente / Cidade manual",
+                "source": "Onboarding / Cliente / Outro endereço completo",
                 "id": "C01.02.02"
               },
               {
@@ -947,9 +965,9 @@
                 "profile": "cliente",
                 "state": 0,
                 "context": {},
-                "scenario": "Cidade manual",
+                "scenario": "Outro endereço completo",
                 "bridge": false,
-                "source": "Onboarding / Cliente / Cidade manual",
+                "source": "Onboarding / Cliente / Outro endereço completo",
                 "id": "C01.02.03"
               },
               {
@@ -965,9 +983,9 @@
                 "profile": "cliente",
                 "state": 0,
                 "context": {},
-                "scenario": "Cidade manual",
+                "scenario": "Outro endereço completo",
                 "bridge": false,
-                "source": "Onboarding / Cliente / Cidade manual",
+                "source": "Onboarding / Cliente / Outro endereço completo",
                 "id": "C01.02.04"
               },
               {
@@ -983,16 +1001,16 @@
                 "profile": "cliente",
                 "state": 0,
                 "context": {},
-                "scenario": "Cidade manual",
+                "scenario": "Outro endereço completo",
                 "bridge": false,
-                "source": "Onboarding / Cliente / Cidade manual",
+                "source": "Onboarding / Cliente / Outro endereço completo",
                 "id": "C01.02.05"
               }
             ],
             "id": "C01.02"
           },
           {
-            "title": "Continuar sem localização",
+            "title": "GPS indisponível · confirmar endereço",
             "steps": [
               {
                 "ref": [
@@ -1007,9 +1025,9 @@
                 "profile": "cliente",
                 "state": 0,
                 "context": {},
-                "scenario": "Continuar sem localização",
+                "scenario": "GPS indisponível · confirmar endereço",
                 "bridge": false,
-                "source": "Onboarding / Cliente / Continuar sem localização",
+                "source": "Onboarding / Cliente / GPS indisponível · confirmar endereço",
                 "id": "C01.03.01"
               },
               {
@@ -1025,17 +1043,53 @@
                 "profile": "cliente",
                 "state": 0,
                 "context": {},
-                "scenario": "Continuar sem localização",
+                "scenario": "GPS indisponível · confirmar endereço",
                 "bridge": false,
-                "source": "Onboarding / Cliente / Continuar sem localização",
+                "source": "Onboarding / Cliente / GPS indisponível · confirmar endereço",
                 "id": "C01.03.02"
+              },
+              {
+                "id": "C01.03.02.V1LOC2",
+                "bridge": false,
+                "ref": [
+                  2,
+                  0,
+                  2,
+                  2
+                ],
+                "route": "/cliente/onboarding/informe-sua-localizacao",
+                "screen": "client_location_manual",
+                "title": "Informe sua localização",
+                "profile": "cliente",
+                "state": 0,
+                "context": {},
+                "scenario": "GPS indisponível · confirmar endereço",
+                "source": "Onboarding / Cliente / GPS indisponível · confirmar endereço"
+              },
+              {
+                "id": "C01.03.02.V1LOC3",
+                "bridge": false,
+                "ref": [
+                  2,
+                  0,
+                  2,
+                  3
+                ],
+                "route": "/cliente/onboarding/confirme-sua-localizacao",
+                "screen": "client_location_confirm",
+                "title": "Confirme sua localização",
+                "profile": "cliente",
+                "state": 0,
+                "context": {},
+                "scenario": "GPS indisponível · confirmar endereço",
+                "source": "Onboarding / Cliente / GPS indisponível · confirmar endereço"
               },
               {
                 "ref": [
                   2,
                   0,
                   2,
-                  2
+                  4
                 ],
                 "route": "/cliente/onboarding/preferencias-de-contato-opcional",
                 "screen": "client_contact_preferences",
@@ -1043,9 +1097,9 @@
                 "profile": "cliente",
                 "state": 0,
                 "context": {},
-                "scenario": "Continuar sem localização",
+                "scenario": "GPS indisponível · confirmar endereço",
                 "bridge": false,
-                "source": "Onboarding / Cliente / Continuar sem localização",
+                "source": "Onboarding / Cliente / GPS indisponível · confirmar endereço",
                 "id": "C01.03.03"
               },
               {
@@ -1053,7 +1107,7 @@
                   2,
                   0,
                   2,
-                  3
+                  5
                 ],
                 "route": "/cliente/onboarding/onboarding-concluido",
                 "screen": "client_onboarding_complete",
@@ -1061,9 +1115,9 @@
                 "profile": "cliente",
                 "state": 0,
                 "context": {},
-                "scenario": "Continuar sem localização",
+                "scenario": "GPS indisponível · confirmar endereço",
                 "bridge": false,
-                "source": "Onboarding / Cliente / Continuar sem localização",
+                "source": "Onboarding / Cliente / GPS indisponível · confirmar endereço",
                 "id": "C01.03.04"
               }
             ],
@@ -1152,6 +1206,103 @@
               }
             ],
             "id": "C01.05"
+          },
+          {
+            "title": "Reutilizar endereço residencial",
+            "steps": [
+              {
+                "id": "C01.V1.06.01",
+                "bridge": false,
+                "ref": [
+                  2,
+                  0,
+                  3,
+                  0
+                ],
+                "route": "/cliente/onboarding/localizacao",
+                "screen": "client_onboarding_location",
+                "title": "Localização",
+                "profile": "cliente",
+                "state": 0,
+                "context": {},
+                "scenario": "Reutilizar endereço residencial",
+                "source": "Onboarding / Cliente / Reutilizar endereço residencial"
+              },
+              {
+                "id": "C01.V1.06.02",
+                "bridge": false,
+                "ref": [
+                  2,
+                  0,
+                  3,
+                  1
+                ],
+                "route": "/cliente/onboarding/informe-sua-localizacao",
+                "screen": "client_location_manual",
+                "title": "Informe sua localização",
+                "profile": "cliente",
+                "state": 0,
+                "context": {
+                  "locationSource": "residential"
+                },
+                "scenario": "Reutilizar endereço residencial",
+                "source": "Onboarding / Cliente / Reutilizar endereço residencial"
+              },
+              {
+                "id": "C01.V1.06.03",
+                "bridge": false,
+                "ref": [
+                  2,
+                  0,
+                  3,
+                  2
+                ],
+                "route": "/cliente/onboarding/confirme-sua-localizacao",
+                "screen": "client_location_confirm",
+                "title": "Confirme sua localização",
+                "profile": "cliente",
+                "state": 0,
+                "context": {},
+                "scenario": "Reutilizar endereço residencial",
+                "source": "Onboarding / Cliente / Reutilizar endereço residencial"
+              },
+              {
+                "id": "C01.V1.06.04",
+                "bridge": false,
+                "ref": [
+                  2,
+                  0,
+                  3,
+                  3
+                ],
+                "route": "/cliente/onboarding/preferencias-de-contato-opcional",
+                "screen": "client_contact_preferences",
+                "title": "Preferências de contato (opcional)",
+                "profile": "cliente",
+                "state": 0,
+                "context": {},
+                "scenario": "Reutilizar endereço residencial",
+                "source": "Onboarding / Cliente / Reutilizar endereço residencial"
+              },
+              {
+                "id": "C01.V1.06.05",
+                "bridge": false,
+                "ref": [
+                  2,
+                  0,
+                  3,
+                  4
+                ],
+                "route": "/cliente/onboarding/onboarding-concluido",
+                "screen": "client_onboarding_complete",
+                "title": "Onboarding concluído",
+                "profile": "cliente",
+                "state": 0,
+                "context": {},
+                "scenario": "Reutilizar endereço residencial",
+                "source": "Onboarding / Cliente / Reutilizar endereço residencial"
+              }
+            ]
           }
         ],
         "pendingRefs": [
@@ -1331,6 +1482,81 @@
               }
             ],
             "id": "C03.01"
+          },
+          {
+            "title": "Link expirado",
+            "steps": [
+              {
+                "id": "C03.V1.02.01",
+                "bridge": false,
+                "ref": [
+                  3,
+                  0,
+                  3,
+                  0
+                ],
+                "route": "/confirmar-email",
+                "screen": "email_confirmation",
+                "title": "Confirmação de e-mail",
+                "profile": "cliente",
+                "state": 0,
+                "context": {
+                  "confirmationExpired": true
+                },
+                "scenario": "Link expirado",
+                "source": "Autenticação / Acesso / Link expirado"
+              }
+            ]
+          },
+          {
+            "title": "Link inválido",
+            "steps": [
+              {
+                "id": "C03.V1.03.01",
+                "bridge": false,
+                "ref": [
+                  3,
+                  0,
+                  4,
+                  0
+                ],
+                "route": "/confirmar-email",
+                "screen": "email_confirmation",
+                "title": "Confirmação de e-mail",
+                "profile": "cliente",
+                "state": 0,
+                "context": {
+                  "confirmationInvalid": true
+                },
+                "scenario": "Link inválido",
+                "source": "Autenticação / Acesso / Link inválido"
+              }
+            ]
+          },
+          {
+            "title": "E-mail já confirmado",
+            "steps": [
+              {
+                "id": "C03.V1.04.01",
+                "bridge": false,
+                "ref": [
+                  3,
+                  0,
+                  5,
+                  0
+                ],
+                "route": "/confirmar-email",
+                "screen": "email_confirmation",
+                "title": "Confirmação de e-mail",
+                "profile": "cliente",
+                "state": 0,
+                "context": {
+                  "confirmationAlready": true
+                },
+                "scenario": "E-mail já confirmado",
+                "source": "Autenticação / Acesso / E-mail já confirmado"
+              }
+            ]
           }
         ],
         "pendingRefs": [],
@@ -2112,7 +2338,7 @@
                 "profile": "cliente",
                 "state": 0,
                 "context": {},
-                "scenario": "Confirmação da contratação",
+                "scenario": "Contratar plano",
                 "bridge": false,
                 "source": "Cliente / Planos / Contratar plano",
                 "id": "C10.02.02"
@@ -2130,7 +2356,7 @@
                 "profile": "cliente",
                 "state": 0,
                 "context": {},
-                "scenario": "Pagamento pendente",
+                "scenario": "Contratar plano",
                 "bridge": false,
                 "source": "Cliente / Planos / Contratar plano",
                 "id": "C10.02.03"
@@ -2154,7 +2380,7 @@
                 "profile": "cliente",
                 "state": 0,
                 "context": {},
-                "scenario": "Assinatura ativa",
+                "scenario": "Assinatura ativa e cancelamento",
                 "bridge": false,
                 "source": "Cliente / Planos / Assinatura ativa e cancelamento",
                 "id": "C10.03.01"
@@ -2172,7 +2398,7 @@
                 "profile": "cliente",
                 "state": 0,
                 "context": {},
-                "scenario": "Assinatura cancelada",
+                "scenario": "Assinatura ativa e cancelamento",
                 "bridge": false,
                 "source": "Cliente / Planos / Assinatura ativa e cancelamento",
                 "id": "C10.03.02"
@@ -3009,6 +3235,151 @@
               }
             ],
             "id": "C12.11"
+          },
+          {
+            "title": "Conta com um perfil",
+            "steps": [
+              {
+                "id": "C12.V1.12.01",
+                "bridge": false,
+                "ref": [
+                  0,
+                  5,
+                  6,
+                  0
+                ],
+                "route": "/cliente/configuracoes/minha-conta",
+                "screen": "account_settings",
+                "title": "Minha conta",
+                "profile": "cliente",
+                "state": 0,
+                "context": {},
+                "scenario": "Conta com um perfil",
+                "source": "Cliente / Configurações / Conta com um perfil"
+              },
+              {
+                "id": "C12.V1.12.02",
+                "bridge": false,
+                "ref": [
+                  0,
+                  5,
+                  6,
+                  1
+                ],
+                "route": "/cliente/configuracoes/perfis-e-areas",
+                "screen": "account_profiles",
+                "title": "Perfis e áreas",
+                "profile": "cliente",
+                "state": 0,
+                "context": {},
+                "scenario": "Conta com um perfil",
+                "source": "Cliente / Configurações / Conta com um perfil"
+              }
+            ]
+          },
+          {
+            "title": "Cliente + Advogado",
+            "steps": [
+              {
+                "id": "C12.V1.13.01",
+                "bridge": false,
+                "ref": [
+                  0,
+                  5,
+                  7,
+                  0
+                ],
+                "route": "/cliente/configuracoes/minha-conta",
+                "screen": "account_settings",
+                "title": "Minha conta",
+                "profile": "cliente",
+                "state": 0,
+                "context": {
+                  "hasClient": true,
+                  "hasLawyer": true,
+                  "firstProfile": "cliente",
+                  "oab": "approved"
+                },
+                "scenario": "Cliente + Advogado",
+                "source": "Cliente / Configurações / Cliente + Advogado"
+              },
+              {
+                "id": "C12.V1.13.02",
+                "bridge": false,
+                "ref": [
+                  0,
+                  5,
+                  7,
+                  1
+                ],
+                "route": "/cliente/configuracoes/perfis-e-areas",
+                "screen": "account_profiles",
+                "title": "Perfis e áreas",
+                "profile": "cliente",
+                "state": 0,
+                "context": {
+                  "hasClient": true,
+                  "hasLawyer": true,
+                  "firstProfile": "cliente",
+                  "oab": "approved"
+                },
+                "scenario": "Cliente + Advogado",
+                "source": "Cliente / Configurações / Cliente + Advogado"
+              }
+            ]
+          },
+          {
+            "title": "Segundo onboarding em andamento",
+            "steps": [
+              {
+                "id": "C12.V1.14.01",
+                "bridge": false,
+                "ref": [
+                  0,
+                  5,
+                  8,
+                  0
+                ],
+                "route": "/cliente/configuracoes/minha-conta",
+                "screen": "account_settings",
+                "title": "Minha conta",
+                "profile": "cliente",
+                "state": 0,
+                "context": {
+                  "hasClient": true,
+                  "hasLawyer": true,
+                  "firstProfile": "cliente",
+                  "lawyerIncomplete": true,
+                  "oab": "pending"
+                },
+                "scenario": "Segundo onboarding em andamento",
+                "source": "Cliente / Configurações / Segundo onboarding em andamento"
+              },
+              {
+                "id": "C12.V1.14.02",
+                "bridge": false,
+                "ref": [
+                  0,
+                  5,
+                  8,
+                  1
+                ],
+                "route": "/cliente/configuracoes/perfis-e-areas",
+                "screen": "account_profiles",
+                "title": "Perfis e áreas",
+                "profile": "cliente",
+                "state": 0,
+                "context": {
+                  "hasClient": true,
+                  "hasLawyer": true,
+                  "firstProfile": "cliente",
+                  "lawyerIncomplete": true,
+                  "oab": "pending"
+                },
+                "scenario": "Segundo onboarding em andamento",
+                "source": "Cliente / Configurações / Segundo onboarding em andamento"
+              }
+            ]
           }
         ],
         "pendingRefs": [],
@@ -3176,7 +3547,7 @@
                 ],
                 "route": "/cadastro/tipo-conta",
                 "screen": "account_type",
-                "title": "Criar conta",
+                "title": "Perfil inicial",
                 "profile": "advogado",
                 "state": 0,
                 "context": {},
@@ -3256,6 +3627,24 @@
                 "bridge": false,
                 "source": "Autenticação / Cadastro Advogado / Criar conta",
                 "id": "A01.01.08"
+              },
+              {
+                "id": "A01.01.08.V1EMAIL",
+                "bridge": false,
+                "ref": [
+                  3,
+                  2,
+                  0,
+                  5
+                ],
+                "route": "/confirmar-email",
+                "screen": "email_confirmation",
+                "title": "Confirmação de e-mail",
+                "profile": "advogado",
+                "state": 0,
+                "context": {},
+                "scenario": "Criar conta",
+                "source": "Autenticação / Cadastro Advogado / Criar conta"
               },
               {
                 "ref": [
@@ -3461,7 +3850,7 @@
             "id": "A01.01"
           },
           {
-            "title": "Criar escritório",
+            "title": "Criar escritório · OAB já validada",
             "steps": [
               {
                 "ref": [
@@ -3476,9 +3865,9 @@
                 "profile": "advogado",
                 "state": 0,
                 "context": {},
-                "scenario": "Criar escritório",
+                "scenario": "Criar escritório · OAB já validada",
                 "bridge": false,
-                "source": "Onboarding / Advogado / Criar escritório",
+                "source": "Onboarding / Advogado / Criar escritório · OAB já validada",
                 "id": "A01.02.01"
               },
               {
@@ -3494,9 +3883,9 @@
                 "profile": "advogado",
                 "state": 0,
                 "context": {},
-                "scenario": "Criar escritório",
+                "scenario": "Criar escritório · OAB já validada",
                 "bridge": false,
-                "source": "Onboarding / Advogado / Criar escritório",
+                "source": "Onboarding / Advogado / Criar escritório · OAB já validada",
                 "id": "A01.02.02"
               },
               {
@@ -3512,9 +3901,9 @@
                 "profile": "advogado",
                 "state": 0,
                 "context": {},
-                "scenario": "Criar escritório",
+                "scenario": "Criar escritório · OAB já validada",
                 "bridge": false,
-                "source": "Onboarding / Advogado / Criar escritório",
+                "source": "Onboarding / Advogado / Criar escritório · OAB já validada",
                 "id": "A01.02.03"
               },
               {
@@ -3530,9 +3919,9 @@
                 "profile": "advogado",
                 "state": 0,
                 "context": {},
-                "scenario": "Criar escritório",
+                "scenario": "Criar escritório · OAB já validada",
                 "bridge": false,
-                "source": "Onboarding / Advogado / Criar escritório",
+                "source": "Onboarding / Advogado / Criar escritório · OAB já validada",
                 "id": "A01.02.04"
               },
               {
@@ -3548,9 +3937,9 @@
                 "profile": "advogado",
                 "state": 0,
                 "context": {},
-                "scenario": "Criar escritório",
+                "scenario": "Criar escritório · OAB já validada",
                 "bridge": false,
-                "source": "Onboarding / Advogado / Criar escritório",
+                "source": "Onboarding / Advogado / Criar escritório · OAB já validada",
                 "id": "A01.02.05"
               },
               {
@@ -3566,9 +3955,9 @@
                 "profile": "advogado",
                 "state": 0,
                 "context": {},
-                "scenario": "Criar escritório",
+                "scenario": "Criar escritório · OAB já validada",
                 "bridge": false,
-                "source": "Onboarding / Advogado / Criar escritório",
+                "source": "Onboarding / Advogado / Criar escritório · OAB já validada",
                 "id": "A01.02.06"
               },
               {
@@ -3583,10 +3972,12 @@
                 "title": "Escolha de escritório (opcional)",
                 "profile": "advogado",
                 "state": 0,
-                "context": {},
-                "scenario": "Criar escritório",
+                "context": {
+                  "oab": "approved"
+                },
+                "scenario": "Criar escritório · OAB já validada",
                 "bridge": false,
-                "source": "Onboarding / Advogado / Criar escritório",
+                "source": "Onboarding / Advogado / Criar escritório · OAB já validada",
                 "id": "A01.02.07"
               },
               {
@@ -3601,10 +3992,12 @@
                 "title": "Dados do escritório (opcional)",
                 "profile": "advogado",
                 "state": 0,
-                "context": {},
-                "scenario": "Criar escritório",
+                "context": {
+                  "oab": "approved"
+                },
+                "scenario": "Criar escritório · OAB já validada",
                 "bridge": false,
-                "source": "Onboarding / Advogado / Criar escritório",
+                "source": "Onboarding / Advogado / Criar escritório · OAB já validada",
                 "id": "A01.02.08"
               },
               {
@@ -3619,10 +4012,12 @@
                 "title": "Revisão profissional",
                 "profile": "advogado",
                 "state": 0,
-                "context": {},
-                "scenario": "Criar escritório",
+                "context": {
+                  "oab": "approved"
+                },
+                "scenario": "Criar escritório · OAB já validada",
                 "bridge": false,
-                "source": "Onboarding / Advogado / Criar escritório",
+                "source": "Onboarding / Advogado / Criar escritório · OAB já validada",
                 "id": "A01.02.09"
               },
               {
@@ -3637,10 +4032,12 @@
                 "title": "Cadastro profissional concluído",
                 "profile": "advogado",
                 "state": 0,
-                "context": {},
-                "scenario": "Criar escritório",
+                "context": {
+                  "oab": "approved"
+                },
+                "scenario": "Criar escritório · OAB já validada",
                 "bridge": false,
-                "source": "Onboarding / Advogado / Criar escritório",
+                "source": "Onboarding / Advogado / Criar escritório · OAB já validada",
                 "id": "A01.02.10"
               }
             ],
@@ -4064,7 +4461,7 @@
                 "profile": "advogado",
                 "state": 1,
                 "context": {},
-                "scenario": "Horário cadastrado",
+                "scenario": "Agenda semanal",
                 "bridge": false,
                 "source": "Advogado / Disponibilidade / Agenda semanal",
                 "id": "A04.01.03"
@@ -4416,7 +4813,7 @@
                 "profile": "advogado",
                 "state": 0,
                 "context": {},
-                "scenario": "Atendimento aceito",
+                "scenario": "Encerrar atendimento",
                 "bridge": false,
                 "source": "Advogado / Atendimentos / Encerrar atendimento",
                 "id": "A06.01.02"
@@ -4848,7 +5245,7 @@
                 "profile": "advogado",
                 "state": 0,
                 "context": {},
-                "scenario": "Confirmação da contratação",
+                "scenario": "Contratar plano",
                 "bridge": false,
                 "source": "Advogado / Planos / Contratar plano",
                 "id": "A09.02.02"
@@ -4866,7 +5263,7 @@
                 "profile": "advogado",
                 "state": 0,
                 "context": {},
-                "scenario": "Pagamento pendente",
+                "scenario": "Contratar plano",
                 "bridge": false,
                 "source": "Advogado / Planos / Contratar plano",
                 "id": "A09.02.03"
@@ -4890,7 +5287,7 @@
                 "profile": "advogado",
                 "state": 0,
                 "context": {},
-                "scenario": "Assinatura ativa",
+                "scenario": "Assinatura ativa e cancelamento",
                 "bridge": false,
                 "source": "Advogado / Planos / Assinatura ativa e cancelamento",
                 "id": "A09.03.01"
@@ -4908,7 +5305,7 @@
                 "profile": "advogado",
                 "state": 0,
                 "context": {},
-                "scenario": "Assinatura cancelada",
+                "scenario": "Assinatura ativa e cancelamento",
                 "bridge": false,
                 "source": "Advogado / Planos / Assinatura ativa e cancelamento",
                 "id": "A09.03.02"
@@ -5645,7 +6042,7 @@
         "title": "Convites e vínculos",
         "paths": [
           {
-            "title": "Aceitar convite",
+            "title": "Ingresso automático por convite",
             "steps": [
               {
                 "ref": [
@@ -5659,10 +6056,13 @@
                 "title": "Vínculo com escritório",
                 "profile": "advogado",
                 "state": 0,
-                "context": {},
-                "scenario": "Aceitar convite",
+                "context": {
+                  "invitePending": true,
+                  "oab": "pending"
+                },
+                "scenario": "Ingresso automático por convite",
                 "bridge": false,
-                "source": "Advogado / Escritório / Aceitar convite",
+                "source": "Advogado / Escritório / Ingresso automático por convite",
                 "id": "A11.01.01"
               },
               {
@@ -5678,16 +6078,16 @@
                 "profile": "advogado",
                 "state": 0,
                 "context": {},
-                "scenario": "Aceitar convite",
+                "scenario": "Ingresso automático por convite",
                 "bridge": false,
-                "source": "Advogado / Escritório / Aceitar convite",
+                "source": "Advogado / Escritório / Ingresso automático por convite",
                 "id": "A11.01.02"
               }
             ],
             "id": "A11.01"
           },
           {
-            "title": "Recusar convite",
+            "title": "Convite expirado",
             "steps": [
               {
                 "ref": [
@@ -5701,10 +6101,13 @@
                 "title": "Vínculo com escritório",
                 "profile": "advogado",
                 "state": 0,
-                "context": {},
-                "scenario": "Recusar convite",
+                "context": {
+                  "inviteExpired": true,
+                  "oab": "pending"
+                },
+                "scenario": "Convite expirado",
                 "bridge": false,
-                "source": "Advogado / Escritório / Recusar convite",
+                "source": "Advogado / Escritório / Convite expirado",
                 "id": "A11.02.01"
               },
               {
@@ -5716,13 +6119,15 @@
                 ],
                 "route": "/advogado/escritorio/vinculo/convite-recusado",
                 "screen": "office_rejected",
-                "title": "Convite recusado",
+                "title": "Convite indisponível",
                 "profile": "advogado",
                 "state": 0,
-                "context": {},
-                "scenario": "Recusar convite",
+                "context": {
+                  "inviteExpired": true
+                },
+                "scenario": "Convite expirado",
                 "bridge": false,
-                "source": "Advogado / Escritório / Recusar convite",
+                "source": "Advogado / Escritório / Convite expirado",
                 "id": "A11.02.02"
               }
             ],
@@ -6837,6 +7242,151 @@
               }
             ],
             "id": "A14.07"
+          },
+          {
+            "title": "Conta com um perfil",
+            "steps": [
+              {
+                "id": "A14.V1.08.01",
+                "bridge": false,
+                "ref": [
+                  1,
+                  6,
+                  6,
+                  0
+                ],
+                "route": "/advogado/configuracoes/minha-conta",
+                "screen": "account_settings",
+                "title": "Minha conta",
+                "profile": "advogado",
+                "state": 0,
+                "context": {},
+                "scenario": "Conta com um perfil",
+                "source": "Advogado / Configurações / Conta com um perfil"
+              },
+              {
+                "id": "A14.V1.08.02",
+                "bridge": false,
+                "ref": [
+                  1,
+                  6,
+                  6,
+                  1
+                ],
+                "route": "/advogado/configuracoes/perfis-e-areas",
+                "screen": "account_profiles",
+                "title": "Perfis e áreas",
+                "profile": "advogado",
+                "state": 0,
+                "context": {},
+                "scenario": "Conta com um perfil",
+                "source": "Advogado / Configurações / Conta com um perfil"
+              }
+            ]
+          },
+          {
+            "title": "Cliente + Advogado",
+            "steps": [
+              {
+                "id": "A14.V1.09.01",
+                "bridge": false,
+                "ref": [
+                  1,
+                  6,
+                  7,
+                  0
+                ],
+                "route": "/advogado/configuracoes/minha-conta",
+                "screen": "account_settings",
+                "title": "Minha conta",
+                "profile": "advogado",
+                "state": 0,
+                "context": {
+                  "hasClient": true,
+                  "hasLawyer": true,
+                  "firstProfile": "advogado",
+                  "oab": "approved"
+                },
+                "scenario": "Cliente + Advogado",
+                "source": "Advogado / Configurações / Cliente + Advogado"
+              },
+              {
+                "id": "A14.V1.09.02",
+                "bridge": false,
+                "ref": [
+                  1,
+                  6,
+                  7,
+                  1
+                ],
+                "route": "/advogado/configuracoes/perfis-e-areas",
+                "screen": "account_profiles",
+                "title": "Perfis e áreas",
+                "profile": "advogado",
+                "state": 0,
+                "context": {
+                  "hasClient": true,
+                  "hasLawyer": true,
+                  "firstProfile": "advogado",
+                  "oab": "approved"
+                },
+                "scenario": "Cliente + Advogado",
+                "source": "Advogado / Configurações / Cliente + Advogado"
+              }
+            ]
+          },
+          {
+            "title": "Segundo onboarding em andamento",
+            "steps": [
+              {
+                "id": "A14.V1.10.01",
+                "bridge": false,
+                "ref": [
+                  1,
+                  6,
+                  8,
+                  0
+                ],
+                "route": "/advogado/configuracoes/minha-conta",
+                "screen": "account_settings",
+                "title": "Minha conta",
+                "profile": "advogado",
+                "state": 0,
+                "context": {
+                  "hasClient": true,
+                  "hasLawyer": true,
+                  "firstProfile": "advogado",
+                  "clientIncomplete": true,
+                  "oab": "pending"
+                },
+                "scenario": "Segundo onboarding em andamento",
+                "source": "Advogado / Configurações / Segundo onboarding em andamento"
+              },
+              {
+                "id": "A14.V1.10.02",
+                "bridge": false,
+                "ref": [
+                  1,
+                  6,
+                  8,
+                  1
+                ],
+                "route": "/advogado/configuracoes/perfis-e-areas",
+                "screen": "account_profiles",
+                "title": "Perfis e áreas",
+                "profile": "advogado",
+                "state": 0,
+                "context": {
+                  "hasClient": true,
+                  "hasLawyer": true,
+                  "firstProfile": "advogado",
+                  "clientIncomplete": true,
+                  "oab": "pending"
+                },
+                "scenario": "Segundo onboarding em andamento",
+                "source": "Advogado / Configurações / Segundo onboarding em andamento"
+              }
+            ]
           }
         ],
         "pendingRefs": [],
@@ -7170,7 +7720,7 @@
                 "profile": "advogado",
                 "state": 0,
                 "context": {},
-                "scenario": "Atendimento aceito",
+                "scenario": "Encerrar atendimento",
                 "bridge": false,
                 "source": "Advogado / Atendimentos / Encerrar atendimento",
                 "id": "H01.02.02"
@@ -7356,7 +7906,7 @@
                 "profile": "advogado",
                 "state": 0,
                 "context": {},
-                "scenario": "Confirmação da contratação",
+                "scenario": "Contratar plano",
                 "bridge": false,
                 "source": "Advogado / Planos / Contratar plano",
                 "id": "H01.03.02"
@@ -7374,7 +7924,7 @@
                 "profile": "advogado",
                 "state": 0,
                 "context": {},
-                "scenario": "Pagamento pendente",
+                "scenario": "Contratar plano",
                 "bridge": false,
                 "source": "Advogado / Planos / Contratar plano",
                 "id": "H01.03.03"
@@ -7392,7 +7942,7 @@
                 "profile": "advogado",
                 "state": 0,
                 "context": {},
-                "scenario": "Assinatura ativa",
+                "scenario": "Assinatura ativa e cancelamento",
                 "bridge": true,
                 "source": "Advogado / Planos / Assinatura ativa e cancelamento",
                 "id": "H01.03.04"
@@ -7410,7 +7960,7 @@
                 "profile": "advogado",
                 "state": 0,
                 "context": {},
-                "scenario": "Assinatura cancelada",
+                "scenario": "Assinatura ativa e cancelamento",
                 "bridge": false,
                 "source": "Advogado / Planos / Assinatura ativa e cancelamento",
                 "id": "H01.03.05"
@@ -7444,8 +7994,8 @@
     ],
     "records": {},
     "coverage": {
-      "catalogRoutes": 156,
-      "frontPages": 183,
+      "catalogRoutes": 161,
+      "frontPages": 188,
       "unclassified": [
         "/",
         "/auth/acesso/recuperar-senha",

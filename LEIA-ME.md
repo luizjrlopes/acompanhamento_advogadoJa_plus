@@ -14,3 +14,6 @@ No menu **Estúdio de Jornadas → Laboratórios de jornadas → Cliente → Jo�
 ## Revisão V1
 
 A Central M10 é normativa. Menu M2 canônico; M3 histórico. Consulte `docs/LEIA-ME_V1.md`, `RELATORIO_SINCRONIZACAO.md` e `modulo_10/decisoes/`. Abra o menu multiperfis por `index.html#components/menu`.
+
+## Prévia atualizada do M1
+O pacote inclui o bundle regenerado das fontes do Front e Mock. Após editar fontes ou dados, use `node scripts/gerar-previas-m1.cjs` e `node scripts/teste-previas-m1.cjs` antes de abrir o Live Server. Consulte as evidências em `evidencias/previas_m1/` e o relatório vigente para o escopo real de testes.

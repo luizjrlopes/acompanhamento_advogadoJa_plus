@@ -1,4 +1,4 @@
 window.AJ_CENTRAL_CONFIG = {
-  front: "aplicacoes/front/out/app/",
+  front: "aplicacoes/front/app/",
   mock: "aplicacoes/mock/index.html",
 };

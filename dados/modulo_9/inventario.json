@@ -1,5 +1,5 @@
 {
-  "source": "Front atualizado / catálogo v4 | Complemento V1: novas rotas de conta e confirmação, sem alterar o mapa histórico.",
+  "source": "Catálogo M1 V1 regenerado; 161 rotas, incluindo confirmação e configurações.",
   "routes": [
     {
       "route": "/cliente/home",
@@ -1061,40 +1061,6 @@
         {
           "state": 0,
           "context": {}
-        },
-        {
-          "state": 0,
-          "context": {},
-          "phase": "checkout",
-          "planId": "cliente_essencial",
-          "stateName": "Confirmação da contratação"
-        },
-        {
-          "state": 0,
-          "context": {},
-          "phase": "payment",
-          "planId": "cliente_essencial",
-          "stateName": "Pagamento pendente"
-        },
-        {
-          "state": 0,
-          "context": {},
-          "phase": "active",
-          "planId": "cliente_essencial",
-          "stateName": "Assinatura ativa"
-        },
-        {
-          "state": 0,
-          "context": {},
-          "phase": "cancelled",
-          "planId": "cliente_essencial",
-          "stateName": "Assinatura cancelada"
-        },
-        {
-          "state": 0,
-          "context": {},
-          "phase": "payment",
-          "planId": "estudante"
         }
       ],
       "mapExisting": true,
@@ -1151,12 +1117,6 @@
       "states": [
         {
           "state": 0,
-          "context": {},
-          "phase": "checkout",
-          "planId": "estudante"
-        },
-        {
-          "state": 0,
           "context": {}
         }
       ],
@@ -1209,12 +1169,6 @@
         "/cliente/estudante/assinatura/historico-do-plano-estudante"
       ],
       "states": [
-        {
-          "state": 0,
-          "context": {},
-          "phase": "academic",
-          "planId": "estudante"
-        },
         {
           "state": 0,
           "context": {}
@@ -2562,11 +2516,6 @@
         {
           "state": 0,
           "context": {}
-        },
-        {
-          "state": 0,
-          "context": {},
-          "stateName": "Atendimento aceito"
         }
       ],
       "mapExisting": true,
@@ -3452,8 +3401,7 @@
         },
         {
           "state": 1,
-          "context": {},
-          "stateName": "Horário cadastrado"
+          "context": {}
         }
       ],
       "mapExisting": true,
@@ -3746,35 +3694,7 @@
       "states": [
         {
           "state": 0,
-          "context": {},
-          "phase": "checkout",
-          "planId": "advogado_essencial",
-          "stateName": "Confirmação da contratação"
-        },
-        {
-          "state": 0,
-          "context": {},
-          "phase": "payment",
-          "planId": "advogado_essencial",
-          "stateName": "Pagamento pendente"
-        },
-        {
-          "state": 0,
-          "context": {},
-          "phase": "payment",
-          "planId": "estudante"
-        },
-        {
-          "state": 0,
-          "context": {},
-          "phase": "checkout",
-          "planId": "jurisprudencia"
-        },
-        {
-          "state": 0,
-          "context": {},
-          "phase": "payment",
-          "planId": "jurisprudencia"
+          "context": {}
         }
       ],
       "mapExisting": true,
@@ -3844,29 +3764,7 @@
       "states": [
         {
           "state": 0,
-          "context": {},
-          "phase": "active",
-          "planId": "advogado_essencial",
-          "stateName": "Assinatura ativa"
-        },
-        {
-          "state": 0,
-          "context": {},
-          "phase": "cancelled",
-          "planId": "advogado_essencial",
-          "stateName": "Assinatura cancelada"
-        },
-        {
-          "state": 0,
-          "context": {},
-          "phase": "active",
-          "planId": "advogado_essencial"
-        },
-        {
-          "state": 0,
-          "context": {},
-          "phase": "active",
-          "planId": "jurisprudencia"
+          "context": {}
         }
       ],
       "mapExisting": true,
@@ -3917,12 +3815,6 @@
         "/advogado/assinatura/pagamento"
       ],
       "states": [
-        {
-          "state": 0,
-          "context": {},
-          "phase": "checkout",
-          "planId": "estudante"
-        },
         {
           "state": 0,
           "context": {}
@@ -3977,12 +3869,6 @@
         "/advogado/estudante/assinatura/historico-do-plano-estudante"
       ],
       "states": [
-        {
-          "state": 0,
-          "context": {},
-          "phase": "academic",
-          "planId": "estudante"
-        },
         {
           "state": 0,
           "context": {}
@@ -4076,9 +3962,7 @@
       "states": [
         {
           "state": 0,
-          "context": {},
-          "phase": "history",
-          "planId": "advogado_essencial"
+          "context": {}
         }
       ],
       "mapExisting": true,
@@ -4637,7 +4521,7 @@
         {
           "area": "Advogado",
           "tab": "Escritório",
-          "name": "Aceitar convite",
+          "name": "Ingresso automático por convite",
           "a": 1,
           "t": 7,
           "v": 1,
@@ -4646,7 +4530,7 @@
         {
           "area": "Advogado",
           "tab": "Escritório",
-          "name": "Recusar convite",
+          "name": "Convite expirado",
           "a": 1,
           "t": 7,
           "v": 2,
@@ -4665,6 +4549,20 @@
         {
           "state": 0,
           "context": {}
+        },
+        {
+          "state": 0,
+          "context": {
+            "invitePending": true,
+            "oab": "pending"
+          }
+        },
+        {
+          "state": 0,
+          "context": {
+            "inviteExpired": true,
+            "oab": "pending"
+          }
         }
       ],
       "mapExisting": true,
@@ -4784,7 +4682,7 @@
         {
           "area": "Advogado",
           "tab": "Escritório",
-          "name": "Aceitar convite",
+          "name": "Ingresso automático por convite",
           "a": 1,
           "t": 7,
           "v": 1,
@@ -4863,7 +4761,7 @@
     {
       "route": "/advogado/escritorio/vinculo/convite-recusado",
       "id": "office_rejected",
-      "title": "Convite recusado",
+      "title": "Convite indisponível",
       "profiles": [
         "advogado"
       ],
@@ -4875,7 +4773,7 @@
         {
           "area": "Advogado",
           "tab": "Escritório",
-          "name": "Recusar convite",
+          "name": "Convite expirado",
           "a": 1,
           "t": 7,
           "v": 2,
@@ -4889,7 +4787,9 @@
       "states": [
         {
           "state": 0,
-          "context": {}
+          "context": {
+            "inviteExpired": true
+          }
         }
       ],
       "mapExisting": false,
@@ -6460,7 +6360,7 @@
         {
           "area": "Onboarding",
           "tab": "Cliente",
-          "name": "Localização selecionada",
+          "name": "Localização por GPS",
           "a": 2,
           "t": 0,
           "v": 0,
@@ -6469,7 +6369,7 @@
         {
           "area": "Onboarding",
           "tab": "Cliente",
-          "name": "Cidade manual",
+          "name": "Outro endereço completo",
           "a": 2,
           "t": 0,
           "v": 1,
@@ -6478,10 +6378,19 @@
         {
           "area": "Onboarding",
           "tab": "Cliente",
-          "name": "Continuar sem localização",
+          "name": "GPS indisponível · confirmar endereço",
           "a": 2,
           "t": 0,
           "v": 2,
+          "s": 0
+        },
+        {
+          "area": "Onboarding",
+          "tab": "Cliente",
+          "name": "Reutilizar endereço residencial",
+          "a": 2,
+          "t": 0,
+          "v": 3,
           "s": 0
         }
       ],
@@ -6519,7 +6428,7 @@
         {
           "area": "Onboarding",
           "tab": "Cliente",
-          "name": "Localização selecionada",
+          "name": "Localização por GPS",
           "a": 2,
           "t": 0,
           "v": 0,
@@ -6528,10 +6437,28 @@
         {
           "area": "Onboarding",
           "tab": "Cliente",
-          "name": "Cidade manual",
+          "name": "Outro endereço completo",
           "a": 2,
           "t": 0,
           "v": 1,
+          "s": 2
+        },
+        {
+          "area": "Onboarding",
+          "tab": "Cliente",
+          "name": "GPS indisponível · confirmar endereço",
+          "a": 2,
+          "t": 0,
+          "v": 2,
+          "s": 3
+        },
+        {
+          "area": "Onboarding",
+          "tab": "Cliente",
+          "name": "Reutilizar endereço residencial",
+          "a": 2,
+          "t": 0,
+          "v": 3,
           "s": 2
         }
       ],
@@ -6571,7 +6498,7 @@
         {
           "area": "Onboarding",
           "tab": "Cliente",
-          "name": "Localização selecionada",
+          "name": "Localização por GPS",
           "a": 2,
           "t": 0,
           "v": 0,
@@ -6580,7 +6507,7 @@
         {
           "area": "Onboarding",
           "tab": "Cliente",
-          "name": "Cidade manual",
+          "name": "Outro endereço completo",
           "a": 2,
           "t": 0,
           "v": 1,
@@ -6589,16 +6516,24 @@
         {
           "area": "Onboarding",
           "tab": "Cliente",
-          "name": "Continuar sem localização",
+          "name": "GPS indisponível · confirmar endereço",
           "a": 2,
           "t": 0,
           "v": 2,
-          "s": 2
+          "s": 4
+        },
+        {
+          "area": "Onboarding",
+          "tab": "Cliente",
+          "name": "Reutilizar endereço residencial",
+          "a": 2,
+          "t": 0,
+          "v": 3,
+          "s": 3
         }
       ],
       "prev": [
-        "/cliente/onboarding/confirme-sua-localizacao",
-        "/cliente/onboarding/localizacao-indisponivel"
+        "/cliente/onboarding/confirme-sua-localizacao"
       ],
       "next": [
         "/cliente/onboarding/onboarding-concluido"
@@ -6631,7 +6566,7 @@
         {
           "area": "Onboarding",
           "tab": "Cliente",
-          "name": "Localização selecionada",
+          "name": "Localização por GPS",
           "a": 2,
           "t": 0,
           "v": 0,
@@ -6640,7 +6575,7 @@
         {
           "area": "Onboarding",
           "tab": "Cliente",
-          "name": "Cidade manual",
+          "name": "Outro endereço completo",
           "a": 2,
           "t": 0,
           "v": 1,
@@ -6649,11 +6584,20 @@
         {
           "area": "Onboarding",
           "tab": "Cliente",
-          "name": "Continuar sem localização",
+          "name": "GPS indisponível · confirmar endereço",
           "a": 2,
           "t": 0,
           "v": 2,
-          "s": 3
+          "s": 5
+        },
+        {
+          "area": "Onboarding",
+          "tab": "Cliente",
+          "name": "Reutilizar endereço residencial",
+          "a": 2,
+          "t": 0,
+          "v": 3,
+          "s": 4
         }
       ],
       "prev": [
@@ -6688,15 +6632,34 @@
         {
           "area": "Onboarding",
           "tab": "Cliente",
-          "name": "Cidade manual",
+          "name": "Outro endereço completo",
           "a": 2,
           "t": 0,
           "v": 1,
           "s": 1
+        },
+        {
+          "area": "Onboarding",
+          "tab": "Cliente",
+          "name": "GPS indisponível · confirmar endereço",
+          "a": 2,
+          "t": 0,
+          "v": 2,
+          "s": 2
+        },
+        {
+          "area": "Onboarding",
+          "tab": "Cliente",
+          "name": "Reutilizar endereço residencial",
+          "a": 2,
+          "t": 0,
+          "v": 3,
+          "s": 1
         }
       ],
       "prev": [
-        "/cliente/onboarding/localizacao"
+        "/cliente/onboarding/localizacao",
+        "/cliente/onboarding/localizacao-indisponivel"
       ],
       "next": [
         "/cliente/onboarding/confirme-sua-localizacao"
@@ -6705,6 +6668,12 @@
         {
           "state": 0,
           "context": {}
+        },
+        {
+          "state": 0,
+          "context": {
+            "locationSource": "residential"
+          }
         }
       ],
       "mapExisting": false,
@@ -6730,7 +6699,7 @@
         {
           "area": "Onboarding",
           "tab": "Cliente",
-          "name": "Continuar sem localização",
+          "name": "GPS indisponível · confirmar endereço",
           "a": 2,
           "t": 0,
           "v": 2,
@@ -6741,7 +6710,7 @@
         "/cliente/onboarding/localizacao"
       ],
       "next": [
-        "/cliente/onboarding/preferencias-de-contato-opcional"
+        "/cliente/onboarding/informe-sua-localizacao"
       ],
       "states": [
         {
@@ -6781,7 +6750,7 @@
         {
           "area": "Onboarding",
           "tab": "Advogado",
-          "name": "Criar escritório",
+          "name": "Criar escritório · OAB já validada",
           "a": 2,
           "t": 1,
           "v": 1,
@@ -6829,7 +6798,7 @@
         {
           "area": "Onboarding",
           "tab": "Advogado",
-          "name": "Criar escritório",
+          "name": "Criar escritório · OAB já validada",
           "a": 2,
           "t": 1,
           "v": 1,
@@ -6879,7 +6848,7 @@
         {
           "area": "Onboarding",
           "tab": "Advogado",
-          "name": "Criar escritório",
+          "name": "Criar escritório · OAB já validada",
           "a": 2,
           "t": 1,
           "v": 1,
@@ -6929,7 +6898,7 @@
         {
           "area": "Onboarding",
           "tab": "Advogado",
-          "name": "Criar escritório",
+          "name": "Criar escritório · OAB já validada",
           "a": 2,
           "t": 1,
           "v": 1,
@@ -6980,7 +6949,7 @@
         {
           "area": "Onboarding",
           "tab": "Advogado",
-          "name": "Criar escritório",
+          "name": "Criar escritório · OAB já validada",
           "a": 2,
           "t": 1,
           "v": 1,
@@ -7030,7 +6999,7 @@
         {
           "area": "Onboarding",
           "tab": "Advogado",
-          "name": "Criar escritório",
+          "name": "Criar escritório · OAB já validada",
           "a": 2,
           "t": 1,
           "v": 1,
@@ -7080,7 +7049,7 @@
         {
           "area": "Onboarding",
           "tab": "Advogado",
-          "name": "Criar escritório",
+          "name": "Criar escritório · OAB já validada",
           "a": 2,
           "t": 1,
           "v": 1,
@@ -7098,6 +7067,12 @@
         {
           "state": 0,
           "context": {}
+        },
+        {
+          "state": 0,
+          "context": {
+            "oab": "approved"
+          }
         }
       ],
       "mapExisting": true,
@@ -7131,7 +7106,7 @@
         {
           "area": "Onboarding",
           "tab": "Advogado",
-          "name": "Criar escritório",
+          "name": "Criar escritório · OAB já validada",
           "a": 2,
           "t": 1,
           "v": 1,
@@ -7149,6 +7124,12 @@
         {
           "state": 0,
           "context": {}
+        },
+        {
+          "state": 0,
+          "context": {
+            "oab": "approved"
+          }
         }
       ],
       "mapExisting": true,
@@ -7185,7 +7166,7 @@
         {
           "area": "Onboarding",
           "tab": "Advogado",
-          "name": "Criar escritório",
+          "name": "Criar escritório · OAB já validada",
           "a": 2,
           "t": 1,
           "v": 1,
@@ -7200,6 +7181,12 @@
         {
           "state": 0,
           "context": {}
+        },
+        {
+          "state": 0,
+          "context": {
+            "oab": "approved"
+          }
         }
       ],
       "mapExisting": false,
@@ -7225,7 +7212,7 @@
         {
           "area": "Onboarding",
           "tab": "Advogado",
-          "name": "Criar escritório",
+          "name": "Criar escritório · OAB já validada",
           "a": 2,
           "t": 1,
           "v": 1,
@@ -7241,7 +7228,9 @@
       "states": [
         {
           "state": 0,
-          "context": {}
+          "context": {
+            "oab": "approved"
+          }
         }
       ],
       "mapExisting": false,
@@ -7457,7 +7446,7 @@
     {
       "route": "/cadastro/tipo-conta",
       "id": "account_type",
-      "title": "Criar conta",
+      "title": "Perfil inicial",
       "profiles": [
         "cliente",
         "advogado"
@@ -7717,7 +7706,9 @@
       "prev": [
         "/cadastro/revisao"
       ],
-      "next": [],
+      "next": [
+        "/confirmar-email"
+      ],
       "states": [
         {
           "state": 0,
@@ -7790,10 +7781,81 @@
       "blocks": [
         "auth"
       ],
-      "journeys": [],
-      "prev": [],
+      "journeys": [
+        {
+          "area": "Autenticação",
+          "tab": "Acesso",
+          "name": "Link expirado",
+          "a": 3,
+          "t": 0,
+          "v": 3,
+          "s": 0
+        },
+        {
+          "area": "Autenticação",
+          "tab": "Acesso",
+          "name": "Link inválido",
+          "a": 3,
+          "t": 0,
+          "v": 4,
+          "s": 0
+        },
+        {
+          "area": "Autenticação",
+          "tab": "Acesso",
+          "name": "E-mail já confirmado",
+          "a": 3,
+          "t": 0,
+          "v": 5,
+          "s": 0
+        },
+        {
+          "area": "Autenticação",
+          "tab": "Cadastro Cliente",
+          "name": "Criar conta",
+          "a": 3,
+          "t": 1,
+          "v": 0,
+          "s": 5
+        },
+        {
+          "area": "Autenticação",
+          "tab": "Cadastro Advogado",
+          "name": "Criar conta",
+          "a": 3,
+          "t": 2,
+          "v": 0,
+          "s": 5
+        }
+      ],
+      "prev": [
+        "/cadastro/concluido"
+      ],
       "next": [],
-      "states": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {
+            "confirmationExpired": true
+          }
+        },
+        {
+          "state": 0,
+          "context": {
+            "confirmationInvalid": true
+          }
+        },
+        {
+          "state": 0,
+          "context": {
+            "confirmationAlready": true
+          }
+        },
+        {
+          "state": 0,
+          "context": {}
+        }
+      ],
       "mapExisting": false,
       "bankExisting": true,
       "tables": [
@@ -7811,10 +7873,64 @@
       "blocks": [
         "menus"
       ],
-      "journeys": [],
+      "journeys": [
+        {
+          "area": "Cliente",
+          "tab": "Configurações",
+          "name": "Conta com um perfil",
+          "a": 0,
+          "t": 5,
+          "v": 6,
+          "s": 0
+        },
+        {
+          "area": "Cliente",
+          "tab": "Configurações",
+          "name": "Cliente + Advogado",
+          "a": 0,
+          "t": 5,
+          "v": 7,
+          "s": 0
+        },
+        {
+          "area": "Cliente",
+          "tab": "Configurações",
+          "name": "Segundo onboarding em andamento",
+          "a": 0,
+          "t": 5,
+          "v": 8,
+          "s": 0
+        }
+      ],
       "prev": [],
-      "next": [],
-      "states": [],
+      "next": [
+        "/cliente/configuracoes/perfis-e-areas"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        },
+        {
+          "state": 0,
+          "context": {
+            "hasClient": true,
+            "hasLawyer": true,
+            "firstProfile": "cliente",
+            "oab": "approved"
+          }
+        },
+        {
+          "state": 0,
+          "context": {
+            "hasClient": true,
+            "hasLawyer": true,
+            "firstProfile": "cliente",
+            "lawyerIncomplete": true,
+            "oab": "pending"
+          }
+        }
+      ],
       "mapExisting": false,
       "bankExisting": true,
       "tables": [
@@ -7833,10 +7949,64 @@
       "blocks": [
         "menus"
       ],
-      "journeys": [],
-      "prev": [],
+      "journeys": [
+        {
+          "area": "Cliente",
+          "tab": "Configurações",
+          "name": "Conta com um perfil",
+          "a": 0,
+          "t": 5,
+          "v": 6,
+          "s": 1
+        },
+        {
+          "area": "Cliente",
+          "tab": "Configurações",
+          "name": "Cliente + Advogado",
+          "a": 0,
+          "t": 5,
+          "v": 7,
+          "s": 1
+        },
+        {
+          "area": "Cliente",
+          "tab": "Configurações",
+          "name": "Segundo onboarding em andamento",
+          "a": 0,
+          "t": 5,
+          "v": 8,
+          "s": 1
+        }
+      ],
+      "prev": [
+        "/cliente/configuracoes/minha-conta"
+      ],
       "next": [],
-      "states": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        },
+        {
+          "state": 0,
+          "context": {
+            "hasClient": true,
+            "hasLawyer": true,
+            "firstProfile": "cliente",
+            "oab": "approved"
+          }
+        },
+        {
+          "state": 0,
+          "context": {
+            "hasClient": true,
+            "hasLawyer": true,
+            "firstProfile": "cliente",
+            "lawyerIncomplete": true,
+            "oab": "pending"
+          }
+        }
+      ],
       "mapExisting": false,
       "bankExisting": true,
       "tables": [
@@ -7855,10 +8025,64 @@
       "blocks": [
         "menus"
       ],
-      "journeys": [],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Configurações",
+          "name": "Conta com um perfil",
+          "a": 1,
+          "t": 6,
+          "v": 6,
+          "s": 0
+        },
+        {
+          "area": "Advogado",
+          "tab": "Configurações",
+          "name": "Cliente + Advogado",
+          "a": 1,
+          "t": 6,
+          "v": 7,
+          "s": 0
+        },
+        {
+          "area": "Advogado",
+          "tab": "Configurações",
+          "name": "Segundo onboarding em andamento",
+          "a": 1,
+          "t": 6,
+          "v": 8,
+          "s": 0
+        }
+      ],
       "prev": [],
-      "next": [],
-      "states": [],
+      "next": [
+        "/advogado/configuracoes/perfis-e-areas"
+      ],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        },
+        {
+          "state": 0,
+          "context": {
+            "hasClient": true,
+            "hasLawyer": true,
+            "firstProfile": "advogado",
+            "oab": "approved"
+          }
+        },
+        {
+          "state": 0,
+          "context": {
+            "hasClient": true,
+            "hasLawyer": true,
+            "firstProfile": "advogado",
+            "clientIncomplete": true,
+            "oab": "pending"
+          }
+        }
+      ],
       "mapExisting": false,
       "bankExisting": true,
       "tables": [
@@ -7877,10 +8101,64 @@
       "blocks": [
         "menus"
       ],
-      "journeys": [],
-      "prev": [],
+      "journeys": [
+        {
+          "area": "Advogado",
+          "tab": "Configurações",
+          "name": "Conta com um perfil",
+          "a": 1,
+          "t": 6,
+          "v": 6,
+          "s": 1
+        },
+        {
+          "area": "Advogado",
+          "tab": "Configurações",
+          "name": "Cliente + Advogado",
+          "a": 1,
+          "t": 6,
+          "v": 7,
+          "s": 1
+        },
+        {
+          "area": "Advogado",
+          "tab": "Configurações",
+          "name": "Segundo onboarding em andamento",
+          "a": 1,
+          "t": 6,
+          "v": 8,
+          "s": 1
+        }
+      ],
+      "prev": [
+        "/advogado/configuracoes/minha-conta"
+      ],
       "next": [],
-      "states": [],
+      "states": [
+        {
+          "state": 0,
+          "context": {}
+        },
+        {
+          "state": 0,
+          "context": {
+            "hasClient": true,
+            "hasLawyer": true,
+            "firstProfile": "advogado",
+            "oab": "approved"
+          }
+        },
+        {
+          "state": 0,
+          "context": {
+            "hasClient": true,
+            "hasLawyer": true,
+            "firstProfile": "advogado",
+            "clientIncomplete": true,
+            "oab": "pending"
+          }
+        }
+      ],
       "mapExisting": false,
       "bankExisting": true,
       "tables": [
@@ -8205,5 +8483,5 @@
     "plans": "dados/aplicacoes/plan_catalog.json",
     "ledger": "dados/modulo_9/decisoes.json"
   },
-  "sourceSha256": "9cce088a9f815ee67c6c730021efeb5aae2cccaba2f7236e5d4c44cd41a8a0f8"
+  "sourceSha256": "c1f510dac542368c67999831c1724c7dd6c3eae1f67722dcb42bbc9635d1f4bc"
 }

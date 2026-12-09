@@ -26,7 +26,7 @@ export default function Page(){ const {draft,change,act,status,busy}=useScreen('
 </div>
 <dl >
 <div >
-<dt >{"Tipo"}</dt>
+<dt >{"Perfil inicial"}</dt>
 <dd >{(draft["accountType"] ? draft["accountType"] : "—")}</dd>
 </div>
 <div >

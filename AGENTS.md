@@ -26,3 +26,6 @@ As instruções do protocolo são parte obrigatória deste contrato. Registrar u
 
 ### Execução de jornadas no Estúdio (M10)
 O estudo e a simulação compartilham `modulo_10/estudo.json`. Os laboratórios internos do Estúdio não substituem os laboratórios técnicos do M8. Em revisão normal, manter o motor e alterar somente o contrato JSON, incluindo ações de laboratório declarativas e fixtures sintéticas quando necessário. Nunca considerar um caminho simulado como implementação/homologação do Front ou Mock. Consulte `modulo_10/AGENTS.md` para o contrato do executor.
+
+## Regeneração das prévias de Telas e Jornadas (M1)
+Após alterar fontes do Front, Mock, dados ou assets, execute `node scripts/gerar-previas-m1.cjs` e `node scripts/teste-previas-m1.cjs`. O bundle de `modulo_1/front-atual.html` é gerado, não uma segunda implementação a editar manualmente. A execução pelo servidor estático usa a versão gerada; um contrato JSON atualizado sozinho não atualiza o bundle. O manifesto comprova sincronização de fontes, não homologação visual ou build Next.js.
