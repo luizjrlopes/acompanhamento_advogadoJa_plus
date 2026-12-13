@@ -1,0 +1,2646 @@
+{
+  "identity": {
+    "id": "login",
+    "type": "page",
+    "name": "Login"
+  },
+  "classification": {
+    "profileRef": "common",
+    "namespace": [
+      "auth",
+      "login"
+    ],
+    "journeys": []
+  },
+  "structure": [
+    {
+      "id": 0,
+      "elements": {
+        "id": "layout_regions_0",
+        "type": "column",
+        "children": [
+          {
+            "id": "shared_header_grid_s0_0_0",
+            "componentRef": "header",
+            "properties": {
+              "layoutRegion": "header",
+              "subtitle": "",
+              "showMenu": false,
+              "showNotifications": false
+            }
+          },
+          {
+            "id": "shared_title_login",
+            "componentRef": "title_header",
+            "properties": {
+              "title": "Login",
+              "layoutRegion": "title"
+            }
+          },
+          {
+            "id": "scroll_s0",
+            "type": "scroll",
+            "styleRefs": [
+              "style_1"
+            ],
+            "children": [
+              {
+                "id": "n0",
+                "type": "container",
+                "styleRefs": [
+                  "style_2"
+                ],
+                "children": [
+                  {
+                    "id": "n5",
+                    "type": "container",
+                    "styleRefs": [
+                      "style_9"
+                    ],
+                    "children": [
+                      {
+                        "id": "n6",
+                        "type": "container",
+                        "styleRefs": [
+                          "style_10"
+                        ],
+                        "children": [
+                          {
+                            "id": "n7",
+                            "type": "container",
+                            "styleRefs": [
+                              "style_11"
+                            ],
+                            "children": [
+                              {
+                                "id": "n10",
+                                "type": "text",
+                                "styleRefs": [
+                                  "style_14"
+                                ],
+                                "text": "Entre na sua conta",
+                                "properties": {
+                                  "role": "heading",
+                                  "level": 1
+                                }
+                              },
+                              {
+                                "id": "n11",
+                                "type": "text",
+                                "styleRefs": [
+                                  "style_15"
+                                ],
+                                "text": "Acesse sua jornada na plataforma."
+                              }
+                            ]
+                          },
+                          {
+                            "id": "n12",
+                            "type": "form",
+                            "styleRefs": [
+                              "style_16"
+                            ],
+                            "children": [
+                              {
+                                "id": "n13",
+                                "type": "stack",
+                                "styleRefs": [
+                                  "style_17"
+                                ],
+                                "children": [
+                                  {
+                                    "id": "n14",
+                                    "type": "input",
+                                    "styleRefs": [
+                                      "style_18"
+                                    ],
+                                    "value": {
+                                      "ref": "data.n14"
+                                    },
+                                    "properties": {
+                                      "type": "email",
+                                      "name": "email",
+                                      "placeholder": " ",
+                                      "required": true,
+                                      "fieldName": "email"
+                                    }
+                                  },
+                                  {
+                                    "id": "n15",
+                                    "type": "text",
+                                    "styleRefs": [
+                                      "style_19"
+                                    ],
+                                    "text": "E-mail",
+                                    "properties": {
+                                      "role": "label",
+                                      "labelFor": "email"
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "n16",
+                                "type": "stack",
+                                "styleRefs": [
+                                  "style_17"
+                                ],
+                                "children": [
+                                  {
+                                    "id": "n17",
+                                    "type": "input",
+                                    "styleRefs": [
+                                      "style_18"
+                                    ],
+                                    "value": {
+                                      "ref": "data.n17"
+                                    },
+                                    "properties": {
+                                      "type": "password",
+                                      "name": "password",
+                                      "placeholder": " ",
+                                      "required": true,
+                                      "fieldName": "password"
+                                    }
+                                  },
+                                  {
+                                    "id": "n18",
+                                    "type": "text",
+                                    "styleRefs": [
+                                      "style_19"
+                                    ],
+                                    "text": "Senha",
+                                    "properties": {
+                                      "role": "label",
+                                      "labelFor": "password"
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "n19",
+                                "type": "link",
+                                "styleRefs": [
+                                  "style_20"
+                                ],
+                                "text": "Esqueci minha senha"
+                              },
+                              {
+                                "id": "n20",
+                                "type": "button",
+                                "styleRefs": [
+                                  "style_21"
+                                ],
+                                "text": "Entrar"
+                              },
+                              {
+                                "id": "n21",
+                                "type": "row",
+                                "styleRefs": [
+                                  "style_22"
+                                ],
+                                "children": [
+                                  {
+                                    "id": "container_s0_0_1_0_1_4_0",
+                                    "type": "container",
+                                    "styleRefs": [
+                                      "style_23"
+                                    ]
+                                  },
+                                  {
+                                    "id": "text_s0_0_1_0_1_4_1",
+                                    "type": "text",
+                                    "styleRefs": [
+                                      "style_divider"
+                                    ],
+                                    "text": "ou"
+                                  },
+                                  {
+                                    "id": "container_s0_0_1_0_1_4_2",
+                                    "type": "container",
+                                    "styleRefs": [
+                                      "style_23"
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "n22",
+                                "type": "button",
+                                "styleRefs": [
+                                  "style_25"
+                                ],
+                                "text": "Continuar com Google",
+                                "properties": {
+                                  "disabled": true
+                                }
+                              },
+                              {
+                                "id": "n23",
+                                "type": "button",
+                                "styleRefs": [
+                                  "style_25"
+                                ],
+                                "text": "Continuar com Apple",
+                                "properties": {
+                                  "disabled": true
+                                }
+                              },
+                              {
+                                "id": "n24",
+                                "type": "container",
+                                "styleRefs": [
+                                  "style_26"
+                                ],
+                                "children": [
+                                  {
+                                    "id": "n25",
+                                    "type": "text",
+                                    "styleRefs": [
+                                      "style_27"
+                                    ],
+                                    "text": "Ainda não tem conta? "
+                                  },
+                                  {
+                                    "id": "n26",
+                                    "type": "button",
+                                    "styleRefs": [
+                                      "style_28"
+                                    ],
+                                    "text": "Criar uma conta"
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "n27",
+                                "type": "container",
+                                "styleRefs": [
+                                  "style_29"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ],
+                    "properties": {
+                      "role": "region"
+                    }
+                  }
+                ]
+              }
+            ],
+            "properties": {
+              "layoutRegion": "main"
+            }
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {
+          "style_1": {
+            "minWidth": 0,
+            "backgroundColor": "#eef2f6",
+            "width": "100%",
+            "fontFamily": "Arial, sans-serif"
+          },
+          "style_2": {
+            "width": "100%"
+          },
+          "style_9": {
+            "width": "100%"
+          },
+          "style_10": {
+            "width": "100%",
+            "maxWidth": 520,
+            "marginLeft": "auto",
+            "marginRight": "auto",
+            "paddingTop": 28,
+            "paddingLeft": 20,
+            "paddingRight": 20,
+            "paddingBottom": 48,
+            "responsive": [
+              {
+                "minWidth": 700,
+                "style": {
+                  "paddingTop": 54
+                }
+              }
+            ]
+          },
+          "style_11": {
+            "marginTop": 8,
+            "marginBottom": 24,
+            "textAlign": "center"
+          },
+          "style_12": {
+            "width": 64,
+            "height": 64,
+            "marginLeft": "auto",
+            "marginRight": "auto",
+            "marginBottom": 16,
+            "borderRadius": 21,
+            "backgroundColor": "#10233f",
+            "alignItems": "center",
+            "justifyItems": "center",
+            "columns": [
+              64
+            ],
+            "rows": [
+              64
+            ],
+            "shadow": [
+              {
+                "offsetX": 0,
+                "offsetY": 10,
+                "blur": 22,
+                "spread": 0,
+                "color": "#0000002e"
+              }
+            ]
+          },
+          "style_13": {
+            "width": 34.55,
+            "height": 34.55,
+            "objectFit": "contain"
+          },
+          "style_14": {
+            "fontSize": 27,
+            "fontWeight": 700,
+            "color": "#10233f",
+            "textAlign": "center",
+            "width": "100%"
+          },
+          "style_15": {
+            "marginTop": 8,
+            "fontSize": 14,
+            "color": "#667085",
+            "textAlign": "center"
+          },
+          "style_16": {
+            "padding": 20,
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 18,
+            "backgroundColor": "#ffffff",
+            "responsive": [
+              {
+                "minWidth": 700,
+                "style": {
+                  "padding": 28,
+                  "shadow": [
+                    {
+                      "offsetX": 0,
+                      "offsetY": 12,
+                      "blur": 36,
+                      "spread": 0,
+                      "color": "#10233f24"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "style_17": {
+            "position": "relative",
+            "marginBottom": 14
+          },
+          "style_18": {
+            "width": "100%",
+            "minHeight": 57,
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 12,
+            "paddingTop": 22,
+            "paddingRight": 14,
+            "paddingBottom": 9,
+            "paddingLeft": 14,
+            "fontSize": 16
+          },
+          "style_19": {
+            "position": "absolute",
+            "top": 8,
+            "left": 14,
+            "color": "#10233f",
+            "fontSize": 10,
+            "fontWeight": 800
+          },
+          "style_20": {
+            "marginTop": 2,
+            "marginBottom": 14,
+            "color": "#10233f",
+            "fontSize": 13,
+            "fontWeight": 800,
+            "block": true
+          },
+          "style_21": {
+            "width": "100%",
+            "minHeight": 54,
+            "borderRadius": 13,
+            "paddingTop": 14,
+            "paddingBottom": 14,
+            "paddingLeft": 18,
+            "paddingRight": 18,
+            "backgroundColor": "#10233f",
+            "color": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": 800
+          },
+          "style_22": {
+            "alignItems": "center",
+            "gap": 10,
+            "marginTop": 20,
+            "marginBottom": 12,
+            "color": "#667085",
+            "fontSize": 12
+          },
+          "style_23": {
+            "height": 1,
+            "flexGrow": 1,
+            "backgroundColor": "#dbe3ee"
+          },
+          "style_divider": {
+            "fontSize": 12
+          },
+          "style_25": {
+            "width": "100%",
+            "minHeight": 50,
+            "marginTop": 9,
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 12,
+            "backgroundColor": "#ffffff",
+            "color": "#10233f",
+            "fontWeight": 800
+          },
+          "style_26": {
+            "marginTop": 20,
+            "color": "#667085",
+            "textAlign": "center",
+            "fontSize": 13
+          },
+          "style_27": {
+            "color": "#667085",
+            "fontSize": 13,
+            "inline": true
+          },
+          "style_28": {
+            "color": "#10233f",
+            "fontWeight": 800,
+            "fontSize": 13,
+            "backgroundColor": "transparent",
+            "inline": true
+          },
+          "style_29": {
+            "minHeight": 20,
+            "marginTop": 12,
+            "color": "#10233f",
+            "textAlign": "center",
+            "fontSize": 12,
+            "fontWeight": 700
+          }
+        }
+      }
+    },
+    {
+      "id": 1,
+      "elements": {
+        "id": "layout_regions_0",
+        "type": "column",
+        "children": [
+          {
+            "id": "shared_header_grid_s0_0_0",
+            "componentRef": "header",
+            "properties": {
+              "layoutRegion": "header",
+              "subtitle": "",
+              "showMenu": false,
+              "showNotifications": false
+            }
+          },
+          {
+            "id": "shared_title_login",
+            "componentRef": "title_header",
+            "properties": {
+              "title": "Login",
+              "layoutRegion": "title"
+            }
+          },
+          {
+            "id": "scroll_s0",
+            "type": "scroll",
+            "styleRefs": [
+              "style_1"
+            ],
+            "children": [
+              {
+                "id": "n0",
+                "type": "container",
+                "styleRefs": [
+                  "style_2"
+                ],
+                "children": [
+                  {
+                    "id": "n5",
+                    "type": "container",
+                    "styleRefs": [
+                      "style_9"
+                    ],
+                    "children": [
+                      {
+                        "id": "n6",
+                        "type": "container",
+                        "styleRefs": [
+                          "style_10"
+                        ],
+                        "children": [
+                          {
+                            "id": "n7",
+                            "type": "container",
+                            "styleRefs": [
+                              "style_11"
+                            ],
+                            "children": [
+                              {
+                                "id": "n10",
+                                "type": "text",
+                                "styleRefs": [
+                                  "style_14"
+                                ],
+                                "text": "Entre na sua conta",
+                                "properties": {
+                                  "role": "heading",
+                                  "level": 1
+                                }
+                              },
+                              {
+                                "id": "n11",
+                                "type": "text",
+                                "styleRefs": [
+                                  "style_15"
+                                ],
+                                "text": "Acesse sua jornada na plataforma."
+                              }
+                            ]
+                          },
+                          {
+                            "id": "n12",
+                            "type": "form",
+                            "styleRefs": [
+                              "style_16"
+                            ],
+                            "children": [
+                              {
+                                "id": "n13",
+                                "type": "stack",
+                                "styleRefs": [
+                                  "style_17"
+                                ],
+                                "children": [
+                                  {
+                                    "id": "n14",
+                                    "type": "input",
+                                    "styleRefs": [
+                                      "style_18"
+                                    ],
+                                    "value": {
+                                      "ref": "data.n14"
+                                    },
+                                    "properties": {
+                                      "type": "email",
+                                      "name": "email",
+                                      "placeholder": " ",
+                                      "required": true,
+                                      "fieldName": "email"
+                                    }
+                                  },
+                                  {
+                                    "id": "n15",
+                                    "type": "text",
+                                    "styleRefs": [
+                                      "style_19"
+                                    ],
+                                    "text": "E-mail",
+                                    "properties": {
+                                      "role": "label",
+                                      "labelFor": "email"
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "n16",
+                                "type": "stack",
+                                "styleRefs": [
+                                  "style_17"
+                                ],
+                                "children": [
+                                  {
+                                    "id": "n17",
+                                    "type": "input",
+                                    "styleRefs": [
+                                      "style_18"
+                                    ],
+                                    "value": {
+                                      "ref": "data.n17"
+                                    },
+                                    "properties": {
+                                      "type": "password",
+                                      "name": "password",
+                                      "placeholder": " ",
+                                      "required": true,
+                                      "fieldName": "password"
+                                    }
+                                  },
+                                  {
+                                    "id": "n18",
+                                    "type": "text",
+                                    "styleRefs": [
+                                      "style_19"
+                                    ],
+                                    "text": "Senha",
+                                    "properties": {
+                                      "role": "label",
+                                      "labelFor": "password"
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "n19",
+                                "type": "link",
+                                "styleRefs": [
+                                  "style_20"
+                                ],
+                                "text": "Esqueci minha senha"
+                              },
+                              {
+                                "id": "n20",
+                                "type": "button",
+                                "styleRefs": [
+                                  "style_21"
+                                ],
+                                "text": "Entrar"
+                              },
+                              {
+                                "id": "n21",
+                                "type": "row",
+                                "styleRefs": [
+                                  "style_22"
+                                ],
+                                "children": [
+                                  {
+                                    "id": "container_s0_0_1_0_1_4_0",
+                                    "type": "container",
+                                    "styleRefs": [
+                                      "style_23"
+                                    ]
+                                  },
+                                  {
+                                    "id": "text_s0_0_1_0_1_4_1",
+                                    "type": "text",
+                                    "styleRefs": [
+                                      "style_divider"
+                                    ],
+                                    "text": "ou"
+                                  },
+                                  {
+                                    "id": "container_s0_0_1_0_1_4_2",
+                                    "type": "container",
+                                    "styleRefs": [
+                                      "style_23"
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "n22",
+                                "type": "button",
+                                "styleRefs": [
+                                  "style_25"
+                                ],
+                                "text": "Continuar com Google",
+                                "properties": {
+                                  "disabled": true
+                                }
+                              },
+                              {
+                                "id": "n23",
+                                "type": "button",
+                                "styleRefs": [
+                                  "style_25"
+                                ],
+                                "text": "Continuar com Apple",
+                                "properties": {
+                                  "disabled": true
+                                }
+                              },
+                              {
+                                "id": "n24",
+                                "type": "container",
+                                "styleRefs": [
+                                  "style_26"
+                                ],
+                                "children": [
+                                  {
+                                    "id": "n25",
+                                    "type": "text",
+                                    "styleRefs": [
+                                      "style_27"
+                                    ],
+                                    "text": "Ainda não tem conta? "
+                                  },
+                                  {
+                                    "id": "n26",
+                                    "type": "button",
+                                    "styleRefs": [
+                                      "style_28"
+                                    ],
+                                    "text": "Criar uma conta"
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "n27",
+                                "type": "container",
+                                "styleRefs": [
+                                  "style_29"
+                                ],
+                                "children": [
+                                  {
+                                    "id": "n28",
+                                    "type": "button",
+                                    "text": "Reenviar confirmação",
+                                    "properties": {
+                                      "type": "button",
+                                      "disabled": false
+                                    },
+                                    "styleRefs": [
+                                      "style_28"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ],
+                    "properties": {
+                      "role": "region"
+                    }
+                  }
+                ]
+              }
+            ],
+            "properties": {
+              "layoutRegion": "main"
+            }
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {
+          "style_1": {
+            "minWidth": 0,
+            "backgroundColor": "#eef2f6",
+            "width": "100%",
+            "fontFamily": "Arial, sans-serif"
+          },
+          "style_2": {
+            "width": "100%"
+          },
+          "style_9": {
+            "width": "100%"
+          },
+          "style_10": {
+            "width": "100%",
+            "maxWidth": 520,
+            "marginLeft": "auto",
+            "marginRight": "auto",
+            "paddingTop": 28,
+            "paddingLeft": 20,
+            "paddingRight": 20,
+            "paddingBottom": 48,
+            "responsive": [
+              {
+                "minWidth": 700,
+                "style": {
+                  "paddingTop": 54
+                }
+              }
+            ]
+          },
+          "style_11": {
+            "marginTop": 8,
+            "marginBottom": 24,
+            "textAlign": "center"
+          },
+          "style_12": {
+            "width": 64,
+            "height": 64,
+            "marginLeft": "auto",
+            "marginRight": "auto",
+            "marginBottom": 16,
+            "borderRadius": 21,
+            "backgroundColor": "#10233f",
+            "alignItems": "center",
+            "justifyItems": "center",
+            "columns": [
+              64
+            ],
+            "rows": [
+              64
+            ],
+            "shadow": [
+              {
+                "offsetX": 0,
+                "offsetY": 10,
+                "blur": 22,
+                "spread": 0,
+                "color": "#0000002e"
+              }
+            ]
+          },
+          "style_13": {
+            "width": 34.55,
+            "height": 34.55,
+            "objectFit": "contain"
+          },
+          "style_14": {
+            "fontSize": 27,
+            "fontWeight": 700,
+            "color": "#10233f",
+            "textAlign": "center",
+            "width": "100%"
+          },
+          "style_15": {
+            "marginTop": 8,
+            "fontSize": 14,
+            "color": "#667085",
+            "textAlign": "center"
+          },
+          "style_16": {
+            "padding": 20,
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 18,
+            "backgroundColor": "#ffffff",
+            "responsive": [
+              {
+                "minWidth": 700,
+                "style": {
+                  "padding": 28,
+                  "shadow": [
+                    {
+                      "offsetX": 0,
+                      "offsetY": 12,
+                      "blur": 36,
+                      "spread": 0,
+                      "color": "#10233f24"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "style_17": {
+            "position": "relative",
+            "marginBottom": 14
+          },
+          "style_18": {
+            "width": "100%",
+            "minHeight": 57,
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 12,
+            "paddingTop": 22,
+            "paddingRight": 14,
+            "paddingBottom": 9,
+            "paddingLeft": 14,
+            "fontSize": 16
+          },
+          "style_19": {
+            "position": "absolute",
+            "top": 8,
+            "left": 14,
+            "color": "#10233f",
+            "fontSize": 10,
+            "fontWeight": 800
+          },
+          "style_20": {
+            "marginTop": 2,
+            "marginBottom": 14,
+            "color": "#10233f",
+            "fontSize": 13,
+            "fontWeight": 800,
+            "block": true
+          },
+          "style_21": {
+            "width": "100%",
+            "minHeight": 54,
+            "borderRadius": 13,
+            "paddingTop": 14,
+            "paddingBottom": 14,
+            "paddingLeft": 18,
+            "paddingRight": 18,
+            "backgroundColor": "#10233f",
+            "color": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": 800
+          },
+          "style_22": {
+            "alignItems": "center",
+            "gap": 10,
+            "marginTop": 20,
+            "marginBottom": 12,
+            "color": "#667085",
+            "fontSize": 12
+          },
+          "style_23": {
+            "height": 1,
+            "flexGrow": 1,
+            "backgroundColor": "#dbe3ee"
+          },
+          "style_divider": {
+            "fontSize": 12
+          },
+          "style_25": {
+            "width": "100%",
+            "minHeight": 50,
+            "marginTop": 9,
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 12,
+            "backgroundColor": "#ffffff",
+            "color": "#10233f",
+            "fontWeight": 800
+          },
+          "style_26": {
+            "marginTop": 20,
+            "color": "#667085",
+            "textAlign": "center",
+            "fontSize": 13
+          },
+          "style_27": {
+            "color": "#667085",
+            "fontSize": 13,
+            "inline": true
+          },
+          "style_28": {
+            "color": "#10233f",
+            "fontWeight": 800,
+            "fontSize": 13,
+            "backgroundColor": "transparent",
+            "inline": true
+          },
+          "style_29": {
+            "minHeight": 20,
+            "marginTop": 12,
+            "color": "#10233f",
+            "textAlign": "center",
+            "fontSize": 12,
+            "fontWeight": 700
+          }
+        }
+      }
+    },
+    {
+      "id": 2,
+      "elements": {
+        "id": "layout_regions_0",
+        "type": "column",
+        "children": [
+          {
+            "id": "shared_header_grid_s0_0_0",
+            "componentRef": "header",
+            "properties": {
+              "layoutRegion": "header",
+              "subtitle": "",
+              "showMenu": false,
+              "showNotifications": false
+            }
+          },
+          {
+            "id": "shared_title_login",
+            "componentRef": "title_header",
+            "properties": {
+              "title": "Login",
+              "layoutRegion": "title"
+            }
+          },
+          {
+            "id": "scroll_s0",
+            "type": "scroll",
+            "styleRefs": [
+              "style_1"
+            ],
+            "children": [
+              {
+                "id": "n0",
+                "type": "container",
+                "styleRefs": [
+                  "style_2"
+                ],
+                "children": [
+                  {
+                    "id": "n5",
+                    "type": "container",
+                    "styleRefs": [
+                      "style_9"
+                    ],
+                    "children": [
+                      {
+                        "id": "n6",
+                        "type": "container",
+                        "styleRefs": [
+                          "style_10"
+                        ],
+                        "children": [
+                          {
+                            "id": "n7",
+                            "type": "container",
+                            "styleRefs": [
+                              "style_11"
+                            ],
+                            "children": [
+                              {
+                                "id": "n10",
+                                "type": "text",
+                                "styleRefs": [
+                                  "style_14"
+                                ],
+                                "text": "Entre na sua conta",
+                                "properties": {
+                                  "role": "heading",
+                                  "level": 1
+                                }
+                              },
+                              {
+                                "id": "n11",
+                                "type": "text",
+                                "styleRefs": [
+                                  "style_15"
+                                ],
+                                "text": "Acesse sua jornada na plataforma."
+                              }
+                            ]
+                          },
+                          {
+                            "id": "n12",
+                            "type": "form",
+                            "styleRefs": [
+                              "style_16"
+                            ],
+                            "children": [
+                              {
+                                "id": "n13",
+                                "type": "stack",
+                                "styleRefs": [
+                                  "style_17"
+                                ],
+                                "children": [
+                                  {
+                                    "id": "n14",
+                                    "type": "input",
+                                    "styleRefs": [
+                                      "style_18"
+                                    ],
+                                    "value": {
+                                      "ref": "data.n14"
+                                    },
+                                    "properties": {
+                                      "type": "email",
+                                      "name": "email",
+                                      "placeholder": " ",
+                                      "required": true,
+                                      "fieldName": "email"
+                                    }
+                                  },
+                                  {
+                                    "id": "n15",
+                                    "type": "text",
+                                    "styleRefs": [
+                                      "style_19"
+                                    ],
+                                    "text": "E-mail",
+                                    "properties": {
+                                      "role": "label",
+                                      "labelFor": "email"
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "n16",
+                                "type": "stack",
+                                "styleRefs": [
+                                  "style_17"
+                                ],
+                                "children": [
+                                  {
+                                    "id": "n17",
+                                    "type": "input",
+                                    "styleRefs": [
+                                      "style_18"
+                                    ],
+                                    "value": {
+                                      "ref": "data.n17"
+                                    },
+                                    "properties": {
+                                      "type": "password",
+                                      "name": "password",
+                                      "placeholder": " ",
+                                      "required": true,
+                                      "fieldName": "password"
+                                    }
+                                  },
+                                  {
+                                    "id": "n18",
+                                    "type": "text",
+                                    "styleRefs": [
+                                      "style_19"
+                                    ],
+                                    "text": "Senha",
+                                    "properties": {
+                                      "role": "label",
+                                      "labelFor": "password"
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "n19",
+                                "type": "link",
+                                "styleRefs": [
+                                  "style_20"
+                                ],
+                                "text": "Esqueci minha senha"
+                              },
+                              {
+                                "id": "n20",
+                                "type": "button",
+                                "styleRefs": [
+                                  "style_21"
+                                ],
+                                "text": "Entrar"
+                              },
+                              {
+                                "id": "n21",
+                                "type": "row",
+                                "styleRefs": [
+                                  "style_22"
+                                ],
+                                "children": [
+                                  {
+                                    "id": "container_s0_0_1_0_1_4_0",
+                                    "type": "container",
+                                    "styleRefs": [
+                                      "style_23"
+                                    ]
+                                  },
+                                  {
+                                    "id": "text_s0_0_1_0_1_4_1",
+                                    "type": "text",
+                                    "styleRefs": [
+                                      "style_divider"
+                                    ],
+                                    "text": "ou"
+                                  },
+                                  {
+                                    "id": "container_s0_0_1_0_1_4_2",
+                                    "type": "container",
+                                    "styleRefs": [
+                                      "style_23"
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "n22",
+                                "type": "button",
+                                "styleRefs": [
+                                  "style_25"
+                                ],
+                                "text": "Continuar com Google",
+                                "properties": {
+                                  "disabled": true
+                                }
+                              },
+                              {
+                                "id": "n23",
+                                "type": "button",
+                                "styleRefs": [
+                                  "style_25"
+                                ],
+                                "text": "Continuar com Apple",
+                                "properties": {
+                                  "disabled": true
+                                }
+                              },
+                              {
+                                "id": "n24",
+                                "type": "container",
+                                "styleRefs": [
+                                  "style_26"
+                                ],
+                                "children": [
+                                  {
+                                    "id": "n25",
+                                    "type": "text",
+                                    "styleRefs": [
+                                      "style_27"
+                                    ],
+                                    "text": "Ainda não tem conta? "
+                                  },
+                                  {
+                                    "id": "n26",
+                                    "type": "button",
+                                    "styleRefs": [
+                                      "style_28"
+                                    ],
+                                    "text": "Criar uma conta"
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "n27",
+                                "type": "container",
+                                "styleRefs": [
+                                  "style_29"
+                                ],
+                                "children": [
+                                  {
+                                    "id": "n29",
+                                    "type": "text",
+                                    "text": "Solicitação enviada. Confira seu e-mail. Aguarde 60 segundos para solicitar novamente.",
+                                    "styleRefs": [
+                                      "style_29"
+                                    ]
+                                  },
+                                  {
+                                    "id": "n28",
+                                    "type": "button",
+                                    "text": "Reenviar confirmação",
+                                    "properties": {
+                                      "type": "button",
+                                      "disabled": true
+                                    },
+                                    "styleRefs": [
+                                      "style_28"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ],
+                    "properties": {
+                      "role": "region"
+                    }
+                  }
+                ]
+              }
+            ],
+            "properties": {
+              "layoutRegion": "main"
+            }
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {
+          "style_1": {
+            "minWidth": 0,
+            "backgroundColor": "#eef2f6",
+            "width": "100%",
+            "fontFamily": "Arial, sans-serif"
+          },
+          "style_2": {
+            "width": "100%"
+          },
+          "style_9": {
+            "width": "100%"
+          },
+          "style_10": {
+            "width": "100%",
+            "maxWidth": 520,
+            "marginLeft": "auto",
+            "marginRight": "auto",
+            "paddingTop": 28,
+            "paddingLeft": 20,
+            "paddingRight": 20,
+            "paddingBottom": 48,
+            "responsive": [
+              {
+                "minWidth": 700,
+                "style": {
+                  "paddingTop": 54
+                }
+              }
+            ]
+          },
+          "style_11": {
+            "marginTop": 8,
+            "marginBottom": 24,
+            "textAlign": "center"
+          },
+          "style_12": {
+            "width": 64,
+            "height": 64,
+            "marginLeft": "auto",
+            "marginRight": "auto",
+            "marginBottom": 16,
+            "borderRadius": 21,
+            "backgroundColor": "#10233f",
+            "alignItems": "center",
+            "justifyItems": "center",
+            "columns": [
+              64
+            ],
+            "rows": [
+              64
+            ],
+            "shadow": [
+              {
+                "offsetX": 0,
+                "offsetY": 10,
+                "blur": 22,
+                "spread": 0,
+                "color": "#0000002e"
+              }
+            ]
+          },
+          "style_13": {
+            "width": 34.55,
+            "height": 34.55,
+            "objectFit": "contain"
+          },
+          "style_14": {
+            "fontSize": 27,
+            "fontWeight": 700,
+            "color": "#10233f",
+            "textAlign": "center",
+            "width": "100%"
+          },
+          "style_15": {
+            "marginTop": 8,
+            "fontSize": 14,
+            "color": "#667085",
+            "textAlign": "center"
+          },
+          "style_16": {
+            "padding": 20,
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 18,
+            "backgroundColor": "#ffffff",
+            "responsive": [
+              {
+                "minWidth": 700,
+                "style": {
+                  "padding": 28,
+                  "shadow": [
+                    {
+                      "offsetX": 0,
+                      "offsetY": 12,
+                      "blur": 36,
+                      "spread": 0,
+                      "color": "#10233f24"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "style_17": {
+            "position": "relative",
+            "marginBottom": 14
+          },
+          "style_18": {
+            "width": "100%",
+            "minHeight": 57,
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 12,
+            "paddingTop": 22,
+            "paddingRight": 14,
+            "paddingBottom": 9,
+            "paddingLeft": 14,
+            "fontSize": 16
+          },
+          "style_19": {
+            "position": "absolute",
+            "top": 8,
+            "left": 14,
+            "color": "#10233f",
+            "fontSize": 10,
+            "fontWeight": 800
+          },
+          "style_20": {
+            "marginTop": 2,
+            "marginBottom": 14,
+            "color": "#10233f",
+            "fontSize": 13,
+            "fontWeight": 800,
+            "block": true
+          },
+          "style_21": {
+            "width": "100%",
+            "minHeight": 54,
+            "borderRadius": 13,
+            "paddingTop": 14,
+            "paddingBottom": 14,
+            "paddingLeft": 18,
+            "paddingRight": 18,
+            "backgroundColor": "#10233f",
+            "color": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": 800
+          },
+          "style_22": {
+            "alignItems": "center",
+            "gap": 10,
+            "marginTop": 20,
+            "marginBottom": 12,
+            "color": "#667085",
+            "fontSize": 12
+          },
+          "style_23": {
+            "height": 1,
+            "flexGrow": 1,
+            "backgroundColor": "#dbe3ee"
+          },
+          "style_divider": {
+            "fontSize": 12
+          },
+          "style_25": {
+            "width": "100%",
+            "minHeight": 50,
+            "marginTop": 9,
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 12,
+            "backgroundColor": "#ffffff",
+            "color": "#10233f",
+            "fontWeight": 800
+          },
+          "style_26": {
+            "marginTop": 20,
+            "color": "#667085",
+            "textAlign": "center",
+            "fontSize": 13
+          },
+          "style_27": {
+            "color": "#667085",
+            "fontSize": 13,
+            "inline": true
+          },
+          "style_28": {
+            "color": "#10233f",
+            "fontWeight": 800,
+            "fontSize": 13,
+            "backgroundColor": "transparent",
+            "inline": true
+          },
+          "style_29": {
+            "minHeight": 20,
+            "marginTop": 12,
+            "color": "#10233f",
+            "textAlign": "center",
+            "fontSize": 12,
+            "fontWeight": 700
+          }
+        }
+      }
+    },
+    {
+      "id": 3,
+      "elements": {
+        "id": "layout_regions_0",
+        "type": "column",
+        "children": [
+          {
+            "id": "shared_header_grid_s0_0_0",
+            "componentRef": "header",
+            "properties": {
+              "layoutRegion": "header",
+              "subtitle": "",
+              "showMenu": false,
+              "showNotifications": false
+            }
+          },
+          {
+            "id": "shared_title_login",
+            "componentRef": "title_header",
+            "properties": {
+              "title": "Login",
+              "layoutRegion": "title"
+            }
+          },
+          {
+            "id": "scroll_s0",
+            "type": "scroll",
+            "styleRefs": [
+              "style_1"
+            ],
+            "children": [
+              {
+                "id": "n0",
+                "type": "container",
+                "styleRefs": [
+                  "style_2"
+                ],
+                "children": [
+                  {
+                    "id": "n5",
+                    "type": "container",
+                    "styleRefs": [
+                      "style_9"
+                    ],
+                    "children": [
+                      {
+                        "id": "n6",
+                        "type": "container",
+                        "styleRefs": [
+                          "style_10"
+                        ],
+                        "children": [
+                          {
+                            "id": "n7",
+                            "type": "container",
+                            "styleRefs": [
+                              "style_11"
+                            ],
+                            "children": [
+                              {
+                                "id": "n10",
+                                "type": "text",
+                                "styleRefs": [
+                                  "style_14"
+                                ],
+                                "text": "Entre na sua conta",
+                                "properties": {
+                                  "role": "heading",
+                                  "level": 1
+                                }
+                              },
+                              {
+                                "id": "n11",
+                                "type": "text",
+                                "styleRefs": [
+                                  "style_15"
+                                ],
+                                "text": "Acesse sua jornada na plataforma."
+                              }
+                            ]
+                          },
+                          {
+                            "id": "n12",
+                            "type": "form",
+                            "styleRefs": [
+                              "style_16"
+                            ],
+                            "children": [
+                              {
+                                "id": "n13",
+                                "type": "stack",
+                                "styleRefs": [
+                                  "style_17"
+                                ],
+                                "children": [
+                                  {
+                                    "id": "n14",
+                                    "type": "input",
+                                    "styleRefs": [
+                                      "style_18"
+                                    ],
+                                    "value": {
+                                      "ref": "data.n14"
+                                    },
+                                    "properties": {
+                                      "type": "email",
+                                      "name": "email",
+                                      "placeholder": " ",
+                                      "required": true,
+                                      "fieldName": "email"
+                                    }
+                                  },
+                                  {
+                                    "id": "n15",
+                                    "type": "text",
+                                    "styleRefs": [
+                                      "style_19"
+                                    ],
+                                    "text": "E-mail",
+                                    "properties": {
+                                      "role": "label",
+                                      "labelFor": "email"
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "n16",
+                                "type": "stack",
+                                "styleRefs": [
+                                  "style_17"
+                                ],
+                                "children": [
+                                  {
+                                    "id": "n17",
+                                    "type": "input",
+                                    "styleRefs": [
+                                      "style_18"
+                                    ],
+                                    "value": {
+                                      "ref": "data.n17"
+                                    },
+                                    "properties": {
+                                      "type": "password",
+                                      "name": "password",
+                                      "placeholder": " ",
+                                      "required": true,
+                                      "fieldName": "password"
+                                    }
+                                  },
+                                  {
+                                    "id": "n18",
+                                    "type": "text",
+                                    "styleRefs": [
+                                      "style_19"
+                                    ],
+                                    "text": "Senha",
+                                    "properties": {
+                                      "role": "label",
+                                      "labelFor": "password"
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "n19",
+                                "type": "link",
+                                "styleRefs": [
+                                  "style_20"
+                                ],
+                                "text": "Esqueci minha senha"
+                              },
+                              {
+                                "id": "n20",
+                                "type": "button",
+                                "styleRefs": [
+                                  "style_21"
+                                ],
+                                "text": "Entrar"
+                              },
+                              {
+                                "id": "n21",
+                                "type": "row",
+                                "styleRefs": [
+                                  "style_22"
+                                ],
+                                "children": [
+                                  {
+                                    "id": "container_s0_0_1_0_1_4_0",
+                                    "type": "container",
+                                    "styleRefs": [
+                                      "style_23"
+                                    ]
+                                  },
+                                  {
+                                    "id": "text_s0_0_1_0_1_4_1",
+                                    "type": "text",
+                                    "styleRefs": [
+                                      "style_divider"
+                                    ],
+                                    "text": "ou"
+                                  },
+                                  {
+                                    "id": "container_s0_0_1_0_1_4_2",
+                                    "type": "container",
+                                    "styleRefs": [
+                                      "style_23"
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "n22",
+                                "type": "button",
+                                "styleRefs": [
+                                  "style_25"
+                                ],
+                                "text": "Continuar com Google",
+                                "properties": {
+                                  "disabled": true
+                                }
+                              },
+                              {
+                                "id": "n23",
+                                "type": "button",
+                                "styleRefs": [
+                                  "style_25"
+                                ],
+                                "text": "Continuar com Apple",
+                                "properties": {
+                                  "disabled": true
+                                }
+                              },
+                              {
+                                "id": "n24",
+                                "type": "container",
+                                "styleRefs": [
+                                  "style_26"
+                                ],
+                                "children": [
+                                  {
+                                    "id": "n25",
+                                    "type": "text",
+                                    "styleRefs": [
+                                      "style_27"
+                                    ],
+                                    "text": "Ainda não tem conta? "
+                                  },
+                                  {
+                                    "id": "n26",
+                                    "type": "button",
+                                    "styleRefs": [
+                                      "style_28"
+                                    ],
+                                    "text": "Criar uma conta"
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "n27",
+                                "type": "container",
+                                "styleRefs": [
+                                  "style_29"
+                                ],
+                                "children": [
+                                  {
+                                    "id": "n29",
+                                    "type": "text",
+                                    "text": "Você pode solicitar um novo link de confirmação.",
+                                    "styleRefs": [
+                                      "style_29"
+                                    ]
+                                  },
+                                  {
+                                    "id": "n28",
+                                    "type": "button",
+                                    "text": "Reenviar confirmação",
+                                    "properties": {
+                                      "type": "button",
+                                      "disabled": false
+                                    },
+                                    "styleRefs": [
+                                      "style_28"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ],
+                    "properties": {
+                      "role": "region"
+                    }
+                  }
+                ]
+              }
+            ],
+            "properties": {
+              "layoutRegion": "main"
+            }
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {
+          "style_1": {
+            "minWidth": 0,
+            "backgroundColor": "#eef2f6",
+            "width": "100%",
+            "fontFamily": "Arial, sans-serif"
+          },
+          "style_2": {
+            "width": "100%"
+          },
+          "style_9": {
+            "width": "100%"
+          },
+          "style_10": {
+            "width": "100%",
+            "maxWidth": 520,
+            "marginLeft": "auto",
+            "marginRight": "auto",
+            "paddingTop": 28,
+            "paddingLeft": 20,
+            "paddingRight": 20,
+            "paddingBottom": 48,
+            "responsive": [
+              {
+                "minWidth": 700,
+                "style": {
+                  "paddingTop": 54
+                }
+              }
+            ]
+          },
+          "style_11": {
+            "marginTop": 8,
+            "marginBottom": 24,
+            "textAlign": "center"
+          },
+          "style_12": {
+            "width": 64,
+            "height": 64,
+            "marginLeft": "auto",
+            "marginRight": "auto",
+            "marginBottom": 16,
+            "borderRadius": 21,
+            "backgroundColor": "#10233f",
+            "alignItems": "center",
+            "justifyItems": "center",
+            "columns": [
+              64
+            ],
+            "rows": [
+              64
+            ],
+            "shadow": [
+              {
+                "offsetX": 0,
+                "offsetY": 10,
+                "blur": 22,
+                "spread": 0,
+                "color": "#0000002e"
+              }
+            ]
+          },
+          "style_13": {
+            "width": 34.55,
+            "height": 34.55,
+            "objectFit": "contain"
+          },
+          "style_14": {
+            "fontSize": 27,
+            "fontWeight": 700,
+            "color": "#10233f",
+            "textAlign": "center",
+            "width": "100%"
+          },
+          "style_15": {
+            "marginTop": 8,
+            "fontSize": 14,
+            "color": "#667085",
+            "textAlign": "center"
+          },
+          "style_16": {
+            "padding": 20,
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 18,
+            "backgroundColor": "#ffffff",
+            "responsive": [
+              {
+                "minWidth": 700,
+                "style": {
+                  "padding": 28,
+                  "shadow": [
+                    {
+                      "offsetX": 0,
+                      "offsetY": 12,
+                      "blur": 36,
+                      "spread": 0,
+                      "color": "#10233f24"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "style_17": {
+            "position": "relative",
+            "marginBottom": 14
+          },
+          "style_18": {
+            "width": "100%",
+            "minHeight": 57,
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 12,
+            "paddingTop": 22,
+            "paddingRight": 14,
+            "paddingBottom": 9,
+            "paddingLeft": 14,
+            "fontSize": 16
+          },
+          "style_19": {
+            "position": "absolute",
+            "top": 8,
+            "left": 14,
+            "color": "#10233f",
+            "fontSize": 10,
+            "fontWeight": 800
+          },
+          "style_20": {
+            "marginTop": 2,
+            "marginBottom": 14,
+            "color": "#10233f",
+            "fontSize": 13,
+            "fontWeight": 800,
+            "block": true
+          },
+          "style_21": {
+            "width": "100%",
+            "minHeight": 54,
+            "borderRadius": 13,
+            "paddingTop": 14,
+            "paddingBottom": 14,
+            "paddingLeft": 18,
+            "paddingRight": 18,
+            "backgroundColor": "#10233f",
+            "color": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": 800
+          },
+          "style_22": {
+            "alignItems": "center",
+            "gap": 10,
+            "marginTop": 20,
+            "marginBottom": 12,
+            "color": "#667085",
+            "fontSize": 12
+          },
+          "style_23": {
+            "height": 1,
+            "flexGrow": 1,
+            "backgroundColor": "#dbe3ee"
+          },
+          "style_divider": {
+            "fontSize": 12
+          },
+          "style_25": {
+            "width": "100%",
+            "minHeight": 50,
+            "marginTop": 9,
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 12,
+            "backgroundColor": "#ffffff",
+            "color": "#10233f",
+            "fontWeight": 800
+          },
+          "style_26": {
+            "marginTop": 20,
+            "color": "#667085",
+            "textAlign": "center",
+            "fontSize": 13
+          },
+          "style_27": {
+            "color": "#667085",
+            "fontSize": 13,
+            "inline": true
+          },
+          "style_28": {
+            "color": "#10233f",
+            "fontWeight": 800,
+            "fontSize": 13,
+            "backgroundColor": "transparent",
+            "inline": true
+          },
+          "style_29": {
+            "minHeight": 20,
+            "marginTop": 12,
+            "color": "#10233f",
+            "textAlign": "center",
+            "fontSize": 12,
+            "fontWeight": 700
+          }
+        }
+      }
+    },
+    {
+      "id": 4,
+      "elements": {
+        "id": "layout_regions_0",
+        "type": "column",
+        "children": [
+          {
+            "id": "shared_header_grid_s0_0_0",
+            "componentRef": "header",
+            "properties": {
+              "layoutRegion": "header",
+              "subtitle": "",
+              "showMenu": false,
+              "showNotifications": false
+            }
+          },
+          {
+            "id": "shared_title_login",
+            "componentRef": "title_header",
+            "properties": {
+              "title": "Login",
+              "layoutRegion": "title"
+            }
+          },
+          {
+            "id": "scroll_s0",
+            "type": "scroll",
+            "styleRefs": [
+              "style_1"
+            ],
+            "children": [
+              {
+                "id": "n0",
+                "type": "container",
+                "styleRefs": [
+                  "style_2"
+                ],
+                "children": [
+                  {
+                    "id": "n5",
+                    "type": "container",
+                    "styleRefs": [
+                      "style_9"
+                    ],
+                    "children": [
+                      {
+                        "id": "n6",
+                        "type": "container",
+                        "styleRefs": [
+                          "style_10"
+                        ],
+                        "children": [
+                          {
+                            "id": "n7",
+                            "type": "container",
+                            "styleRefs": [
+                              "style_11"
+                            ],
+                            "children": [
+                              {
+                                "id": "n10",
+                                "type": "text",
+                                "styleRefs": [
+                                  "style_14"
+                                ],
+                                "text": "Entre na sua conta",
+                                "properties": {
+                                  "role": "heading",
+                                  "level": 1
+                                }
+                              },
+                              {
+                                "id": "n11",
+                                "type": "text",
+                                "styleRefs": [
+                                  "style_15"
+                                ],
+                                "text": "Acesse sua jornada na plataforma."
+                              }
+                            ]
+                          },
+                          {
+                            "id": "n12",
+                            "type": "form",
+                            "styleRefs": [
+                              "style_16"
+                            ],
+                            "children": [
+                              {
+                                "id": "n13",
+                                "type": "stack",
+                                "styleRefs": [
+                                  "style_17"
+                                ],
+                                "children": [
+                                  {
+                                    "id": "n14",
+                                    "type": "input",
+                                    "styleRefs": [
+                                      "style_18"
+                                    ],
+                                    "value": {
+                                      "ref": "data.n14"
+                                    },
+                                    "properties": {
+                                      "type": "email",
+                                      "name": "email",
+                                      "placeholder": " ",
+                                      "required": true,
+                                      "fieldName": "email"
+                                    }
+                                  },
+                                  {
+                                    "id": "n15",
+                                    "type": "text",
+                                    "styleRefs": [
+                                      "style_19"
+                                    ],
+                                    "text": "E-mail",
+                                    "properties": {
+                                      "role": "label",
+                                      "labelFor": "email"
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "n16",
+                                "type": "stack",
+                                "styleRefs": [
+                                  "style_17"
+                                ],
+                                "children": [
+                                  {
+                                    "id": "n17",
+                                    "type": "input",
+                                    "styleRefs": [
+                                      "style_18"
+                                    ],
+                                    "value": {
+                                      "ref": "data.n17"
+                                    },
+                                    "properties": {
+                                      "type": "password",
+                                      "name": "password",
+                                      "placeholder": " ",
+                                      "required": true,
+                                      "fieldName": "password"
+                                    }
+                                  },
+                                  {
+                                    "id": "n18",
+                                    "type": "text",
+                                    "styleRefs": [
+                                      "style_19"
+                                    ],
+                                    "text": "Senha",
+                                    "properties": {
+                                      "role": "label",
+                                      "labelFor": "password"
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "n19",
+                                "type": "link",
+                                "styleRefs": [
+                                  "style_20"
+                                ],
+                                "text": "Esqueci minha senha"
+                              },
+                              {
+                                "id": "n20",
+                                "type": "button",
+                                "styleRefs": [
+                                  "style_21"
+                                ],
+                                "text": "Entrar"
+                              },
+                              {
+                                "id": "n21",
+                                "type": "row",
+                                "styleRefs": [
+                                  "style_22"
+                                ],
+                                "children": [
+                                  {
+                                    "id": "container_s0_0_1_0_1_4_0",
+                                    "type": "container",
+                                    "styleRefs": [
+                                      "style_23"
+                                    ]
+                                  },
+                                  {
+                                    "id": "text_s0_0_1_0_1_4_1",
+                                    "type": "text",
+                                    "styleRefs": [
+                                      "style_divider"
+                                    ],
+                                    "text": "ou"
+                                  },
+                                  {
+                                    "id": "container_s0_0_1_0_1_4_2",
+                                    "type": "container",
+                                    "styleRefs": [
+                                      "style_23"
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "n22",
+                                "type": "button",
+                                "styleRefs": [
+                                  "style_25"
+                                ],
+                                "text": "Continuar com Google",
+                                "properties": {
+                                  "disabled": true
+                                }
+                              },
+                              {
+                                "id": "n23",
+                                "type": "button",
+                                "styleRefs": [
+                                  "style_25"
+                                ],
+                                "text": "Continuar com Apple",
+                                "properties": {
+                                  "disabled": true
+                                }
+                              },
+                              {
+                                "id": "n24",
+                                "type": "container",
+                                "styleRefs": [
+                                  "style_26"
+                                ],
+                                "children": [
+                                  {
+                                    "id": "n25",
+                                    "type": "text",
+                                    "styleRefs": [
+                                      "style_27"
+                                    ],
+                                    "text": "Ainda não tem conta? "
+                                  },
+                                  {
+                                    "id": "n26",
+                                    "type": "button",
+                                    "styleRefs": [
+                                      "style_28"
+                                    ],
+                                    "text": "Criar uma conta"
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "n27",
+                                "type": "container",
+                                "styleRefs": [
+                                  "style_29"
+                                ],
+                                "children": [
+                                  {
+                                    "id": "n29",
+                                    "type": "text",
+                                    "text": "Não foi possível enviar a solicitação. Aguarde 60 segundos para tentar novamente.",
+                                    "styleRefs": [
+                                      "style_29"
+                                    ]
+                                  },
+                                  {
+                                    "id": "n28",
+                                    "type": "button",
+                                    "text": "Reenviar confirmação",
+                                    "properties": {
+                                      "type": "button",
+                                      "disabled": true
+                                    },
+                                    "styleRefs": [
+                                      "style_28"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ],
+                    "properties": {
+                      "role": "region"
+                    }
+                  }
+                ]
+              }
+            ],
+            "properties": {
+              "layoutRegion": "main"
+            }
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {
+          "style_1": {
+            "minWidth": 0,
+            "backgroundColor": "#eef2f6",
+            "width": "100%",
+            "fontFamily": "Arial, sans-serif"
+          },
+          "style_2": {
+            "width": "100%"
+          },
+          "style_9": {
+            "width": "100%"
+          },
+          "style_10": {
+            "width": "100%",
+            "maxWidth": 520,
+            "marginLeft": "auto",
+            "marginRight": "auto",
+            "paddingTop": 28,
+            "paddingLeft": 20,
+            "paddingRight": 20,
+            "paddingBottom": 48,
+            "responsive": [
+              {
+                "minWidth": 700,
+                "style": {
+                  "paddingTop": 54
+                }
+              }
+            ]
+          },
+          "style_11": {
+            "marginTop": 8,
+            "marginBottom": 24,
+            "textAlign": "center"
+          },
+          "style_12": {
+            "width": 64,
+            "height": 64,
+            "marginLeft": "auto",
+            "marginRight": "auto",
+            "marginBottom": 16,
+            "borderRadius": 21,
+            "backgroundColor": "#10233f",
+            "alignItems": "center",
+            "justifyItems": "center",
+            "columns": [
+              64
+            ],
+            "rows": [
+              64
+            ],
+            "shadow": [
+              {
+                "offsetX": 0,
+                "offsetY": 10,
+                "blur": 22,
+                "spread": 0,
+                "color": "#0000002e"
+              }
+            ]
+          },
+          "style_13": {
+            "width": 34.55,
+            "height": 34.55,
+            "objectFit": "contain"
+          },
+          "style_14": {
+            "fontSize": 27,
+            "fontWeight": 700,
+            "color": "#10233f",
+            "textAlign": "center",
+            "width": "100%"
+          },
+          "style_15": {
+            "marginTop": 8,
+            "fontSize": 14,
+            "color": "#667085",
+            "textAlign": "center"
+          },
+          "style_16": {
+            "padding": 20,
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 18,
+            "backgroundColor": "#ffffff",
+            "responsive": [
+              {
+                "minWidth": 700,
+                "style": {
+                  "padding": 28,
+                  "shadow": [
+                    {
+                      "offsetX": 0,
+                      "offsetY": 12,
+                      "blur": 36,
+                      "spread": 0,
+                      "color": "#10233f24"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "style_17": {
+            "position": "relative",
+            "marginBottom": 14
+          },
+          "style_18": {
+            "width": "100%",
+            "minHeight": 57,
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 12,
+            "paddingTop": 22,
+            "paddingRight": 14,
+            "paddingBottom": 9,
+            "paddingLeft": 14,
+            "fontSize": 16
+          },
+          "style_19": {
+            "position": "absolute",
+            "top": 8,
+            "left": 14,
+            "color": "#10233f",
+            "fontSize": 10,
+            "fontWeight": 800
+          },
+          "style_20": {
+            "marginTop": 2,
+            "marginBottom": 14,
+            "color": "#10233f",
+            "fontSize": 13,
+            "fontWeight": 800,
+            "block": true
+          },
+          "style_21": {
+            "width": "100%",
+            "minHeight": 54,
+            "borderRadius": 13,
+            "paddingTop": 14,
+            "paddingBottom": 14,
+            "paddingLeft": 18,
+            "paddingRight": 18,
+            "backgroundColor": "#10233f",
+            "color": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": 800
+          },
+          "style_22": {
+            "alignItems": "center",
+            "gap": 10,
+            "marginTop": 20,
+            "marginBottom": 12,
+            "color": "#667085",
+            "fontSize": 12
+          },
+          "style_23": {
+            "height": 1,
+            "flexGrow": 1,
+            "backgroundColor": "#dbe3ee"
+          },
+          "style_divider": {
+            "fontSize": 12
+          },
+          "style_25": {
+            "width": "100%",
+            "minHeight": 50,
+            "marginTop": 9,
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 12,
+            "backgroundColor": "#ffffff",
+            "color": "#10233f",
+            "fontWeight": 800
+          },
+          "style_26": {
+            "marginTop": 20,
+            "color": "#667085",
+            "textAlign": "center",
+            "fontSize": 13
+          },
+          "style_27": {
+            "color": "#667085",
+            "fontSize": 13,
+            "inline": true
+          },
+          "style_28": {
+            "color": "#10233f",
+            "fontWeight": 800,
+            "fontSize": 13,
+            "backgroundColor": "transparent",
+            "inline": true
+          },
+          "style_29": {
+            "minHeight": 20,
+            "marginTop": 12,
+            "color": "#10233f",
+            "textAlign": "center",
+            "fontSize": 12,
+            "fontWeight": 700
+          }
+        }
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": 0,
+      "name": "Inicial",
+      "conditions": [],
+      "structureRef": 0,
+      "navigationRef": 0
+    },
+    {
+      "id": 1,
+      "name": "Credenciais válidas · e-mail não confirmado",
+      "conditions": [
+        {
+          "field": "credentialsValid",
+          "equals": true
+        },
+        {
+          "field": "emailVerified",
+          "equals": false
+        }
+      ],
+      "structureRef": 1,
+      "navigationRef": 0
+    },
+    {
+      "id": 2,
+      "name": "Reenvio simulado · sucesso e intervalo",
+      "conditions": [
+        {
+          "field": "emailResendStatus",
+          "equals": "success"
+        }
+      ],
+      "structureRef": 2,
+      "navigationRef": 0
+    },
+    {
+      "id": 3,
+      "name": "Intervalo concluído · novo pedido disponível",
+      "conditions": [
+        {
+          "field": "resendCooldownSeconds",
+          "equals": 0
+        }
+      ],
+      "structureRef": 3,
+      "navigationRef": 0
+    },
+    {
+      "id": 4,
+      "name": "Reenvio simulado · falha e intervalo",
+      "conditions": [
+        {
+          "field": "emailResendStatus",
+          "equals": "failure"
+        }
+      ],
+      "structureRef": 4,
+      "navigationRef": 0
+    }
+  ],
+  "navigation": [
+    {
+      "id": 0,
+      "contexts": [],
+      "routes": [],
+      "entries": [],
+      "exits": []
+    }
+  ],
+  "interactions": [],
+  "data": {
+    "values": {
+      "n14": "",
+      "n17": ""
+    },
+    "local": {},
+    "fields": [
+      {
+        "id": "field_n14",
+        "nodeRef": "n14",
+        "type": "email",
+        "required": true,
+        "retainDuringPreview": false,
+        "binding": "data.n14"
+      },
+      {
+        "id": "field_n17",
+        "nodeRef": "n17",
+        "type": "password",
+        "required": true,
+        "retainDuringPreview": false,
+        "binding": "data.n17"
+      }
+    ],
+    "sources": [],
+    "operations": []
+  },
+  "mocks": []
+}

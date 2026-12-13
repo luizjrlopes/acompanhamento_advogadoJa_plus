@@ -1,0 +1,780 @@
+{
+  "identity": {
+    "id": "lawyer_review",
+    "type": "page",
+    "name": "Revisão profissional"
+  },
+  "classification": {
+    "profileRef": "lawyer",
+    "namespace": [
+      "advogado",
+      "onboarding"
+    ],
+    "journeys": []
+  },
+  "structure": [
+    {
+      "id": 0,
+      "elements": {
+        "id": "capture_root",
+        "type": "column",
+        "children": [
+          {
+            "id": "v0_cap_0",
+            "componentRef": "header",
+            "properties": {
+              "layoutRegion": "header",
+              "subtitle": "Advogado",
+              "showMenu": false,
+              "showNotifications": false,
+              "menuNodeRef": "shared_menu",
+              "notificationsNodeRef": "shared_notifications",
+              "notificationCount": ""
+            }
+          },
+          {
+            "id": "v0_cap_1",
+            "componentRef": "title_header",
+            "properties": {
+              "layoutRegion": "title",
+              "title": "Revisão profissional"
+            }
+          },
+          {
+            "id": "v0_cap_2",
+            "type": "container",
+            "styleRefs": [
+              "observed_2"
+            ],
+            "children": [
+              {
+                "id": "v0_cap_3",
+                "type": "container",
+                "styleRefs": [
+                  "observed_3"
+                ],
+                "children": [
+                  {
+                    "id": "v0_cap_4",
+                    "type": "text",
+                    "styleRefs": [
+                      "observed_4"
+                    ],
+                    "properties": {
+                      "role": "heading",
+                      "level": 1
+                    },
+                    "text": "Revisão profissional"
+                  },
+                  {
+                    "id": "v0_cap_6",
+                    "type": "container",
+                    "styleRefs": [
+                      "observed_5"
+                    ],
+                    "children": [
+                      {
+                        "id": "v0_cap_7",
+                        "type": "row",
+                        "styleRefs": [
+                          "observed_6"
+                        ],
+                        "children": [
+                          {
+                            "id": "v0_cap_8",
+                            "type": "container",
+                            "styleRefs": [
+                              "observed_7"
+                            ],
+                            "children": [
+                              {
+                                "id": "v0_cap_9",
+                                "type": "text",
+                                "styleRefs": [
+                                  "observed_8"
+                                ],
+                                "text": "Dados acadêmicos"
+                              },
+                              {
+                                "id": "v0_cap_11",
+                                "type": "text",
+                                "styleRefs": [
+                                  "observed_9"
+                                ],
+                                "text": "Dados preenchidos"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "v0_cap_13",
+                            "type": "button",
+                            "styleRefs": [
+                              "observed_10"
+                            ],
+                            "properties": {
+                              "disabled": false,
+                              "accessibleName": ""
+                            },
+                            "children": [
+                              {
+                                "id": "v0_cap_14",
+                                "type": "text",
+                                "text": "Editar",
+                                "styleRefs": []
+                              },
+                              {
+                                "id": "v0_cap_15",
+                                "type": "text",
+                                "text": " ›",
+                                "styleRefs": []
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "v0_cap_16",
+                        "type": "row",
+                        "styleRefs": [
+                          "observed_6"
+                        ],
+                        "children": [
+                          {
+                            "id": "v0_cap_17",
+                            "type": "container",
+                            "styleRefs": [
+                              "observed_7"
+                            ],
+                            "children": [
+                              {
+                                "id": "v0_cap_18",
+                                "type": "text",
+                                "styleRefs": [
+                                  "observed_8"
+                                ],
+                                "text": "Dados profissionais"
+                              },
+                              {
+                                "id": "v0_cap_20",
+                                "type": "text",
+                                "styleRefs": [
+                                  "observed_9"
+                                ],
+                                "text": "Dados preenchidos"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "v0_cap_22",
+                            "type": "button",
+                            "styleRefs": [
+                              "observed_10"
+                            ],
+                            "properties": {
+                              "disabled": false,
+                              "accessibleName": ""
+                            },
+                            "children": [
+                              {
+                                "id": "v0_cap_23",
+                                "type": "text",
+                                "text": "Editar",
+                                "styleRefs": []
+                              },
+                              {
+                                "id": "v0_cap_24",
+                                "type": "text",
+                                "text": " ›",
+                                "styleRefs": []
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "v0_cap_25",
+                        "type": "row",
+                        "styleRefs": [
+                          "observed_6"
+                        ],
+                        "children": [
+                          {
+                            "id": "v0_cap_26",
+                            "type": "container",
+                            "styleRefs": [
+                              "observed_7"
+                            ],
+                            "children": [
+                              {
+                                "id": "v0_cap_27",
+                                "type": "text",
+                                "styleRefs": [
+                                  "observed_8"
+                                ],
+                                "text": "Dados da OAB"
+                              },
+                              {
+                                "id": "v0_cap_29",
+                                "type": "text",
+                                "styleRefs": [
+                                  "observed_9"
+                                ],
+                                "text": "Dados preenchidos"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "v0_cap_31",
+                            "type": "button",
+                            "styleRefs": [
+                              "observed_10"
+                            ],
+                            "properties": {
+                              "disabled": false,
+                              "accessibleName": ""
+                            },
+                            "children": [
+                              {
+                                "id": "v0_cap_32",
+                                "type": "text",
+                                "text": "Editar",
+                                "styleRefs": []
+                              },
+                              {
+                                "id": "v0_cap_33",
+                                "type": "text",
+                                "text": " ›",
+                                "styleRefs": []
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "v0_cap_34",
+                        "type": "row",
+                        "styleRefs": [
+                          "observed_6"
+                        ],
+                        "children": [
+                          {
+                            "id": "v0_cap_35",
+                            "type": "container",
+                            "styleRefs": [
+                              "observed_7"
+                            ],
+                            "children": [
+                              {
+                                "id": "v0_cap_36",
+                                "type": "text",
+                                "styleRefs": [
+                                  "observed_8"
+                                ],
+                                "text": "Áreas de atuação"
+                              },
+                              {
+                                "id": "v0_cap_38",
+                                "type": "text",
+                                "styleRefs": [
+                                  "observed_9"
+                                ],
+                                "text": "Dados preenchidos"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "v0_cap_40",
+                            "type": "button",
+                            "styleRefs": [
+                              "observed_10"
+                            ],
+                            "properties": {
+                              "disabled": false,
+                              "accessibleName": ""
+                            },
+                            "children": [
+                              {
+                                "id": "v0_cap_41",
+                                "type": "text",
+                                "text": "Editar",
+                                "styleRefs": []
+                              },
+                              {
+                                "id": "v0_cap_42",
+                                "type": "text",
+                                "text": " ›",
+                                "styleRefs": []
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "v0_cap_43",
+                        "type": "row",
+                        "styleRefs": [
+                          "observed_6"
+                        ],
+                        "children": [
+                          {
+                            "id": "v0_cap_44",
+                            "type": "container",
+                            "styleRefs": [
+                              "observed_7"
+                            ],
+                            "children": [
+                              {
+                                "id": "v0_cap_45",
+                                "type": "text",
+                                "styleRefs": [
+                                  "observed_8"
+                                ],
+                                "text": "Perfil profissional"
+                              },
+                              {
+                                "id": "v0_cap_47",
+                                "type": "text",
+                                "styleRefs": [
+                                  "observed_9"
+                                ],
+                                "text": "Dados preenchidos"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "v0_cap_49",
+                            "type": "button",
+                            "styleRefs": [
+                              "observed_10"
+                            ],
+                            "properties": {
+                              "disabled": false,
+                              "accessibleName": ""
+                            },
+                            "children": [
+                              {
+                                "id": "v0_cap_50",
+                                "type": "text",
+                                "text": "Editar",
+                                "styleRefs": []
+                              },
+                              {
+                                "id": "v0_cap_51",
+                                "type": "text",
+                                "text": " ›",
+                                "styleRefs": []
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "v0_cap_52",
+                        "type": "row",
+                        "styleRefs": [
+                          "observed_6"
+                        ],
+                        "children": [
+                          {
+                            "id": "v0_cap_53",
+                            "type": "container",
+                            "styleRefs": [
+                              "observed_7"
+                            ],
+                            "children": [
+                              {
+                                "id": "v0_cap_54",
+                                "type": "text",
+                                "styleRefs": [
+                                  "observed_8"
+                                ],
+                                "text": "Disponibilidade inicial"
+                              },
+                              {
+                                "id": "v0_cap_56",
+                                "type": "text",
+                                "styleRefs": [
+                                  "observed_9"
+                                ],
+                                "text": "Dados preenchidos"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "v0_cap_58",
+                            "type": "button",
+                            "styleRefs": [
+                              "observed_10"
+                            ],
+                            "properties": {
+                              "disabled": false,
+                              "accessibleName": ""
+                            },
+                            "children": [
+                              {
+                                "id": "v0_cap_59",
+                                "type": "text",
+                                "text": "Editar",
+                                "styleRefs": []
+                              },
+                              {
+                                "id": "v0_cap_60",
+                                "type": "text",
+                                "text": " ›",
+                                "styleRefs": []
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "v0_cap_61",
+                        "type": "button",
+                        "styleRefs": [
+                          "observed_11"
+                        ],
+                        "properties": {
+                          "disabled": false,
+                          "accessibleName": ""
+                        },
+                        "text": "Concluir cadastro profissional"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "properties": {
+              "layoutRegion": "main"
+            }
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {
+          "observed_0": {
+            "width": "390px",
+            "height": "64px",
+            "minHeight": "64px",
+            "paddingTop": "10px",
+            "paddingRight": "18px",
+            "paddingBottom": "10px",
+            "paddingLeft": "18px",
+            "gap": "10px",
+            "backgroundColor": "rgb(16, 35, 63)",
+            "color": "rgb(255, 255, 255)",
+            "fontFamily": "Inter, \"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "16px",
+            "fontWeight": 400,
+            "textAlign": "start",
+            "opacity": 1,
+            "position": "sticky",
+            "zIndex": 35,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap",
+            "alignItems": "center",
+            "columns": [
+              354
+            ]
+          },
+          "observed_1": {
+            "width": "390px",
+            "minHeight": "38px",
+            "paddingTop": "10px",
+            "paddingRight": "18px",
+            "paddingBottom": "10px",
+            "paddingLeft": "18px",
+            "borderBottomWidth": "1px",
+            "borderBottomColor": "rgb(219, 227, 238)",
+            "borderBottomStyle": "solid",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "color": "rgb(16, 35, 63)",
+            "fontFamily": "Inter, Arial, sans-serif",
+            "fontSize": "13px",
+            "fontWeight": 700,
+            "lineHeight": "17.55px",
+            "textAlign": "start",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 0,
+            "flexWrap": "nowrap"
+          },
+          "observed_2": {
+            "height": "717.453px",
+            "color": "rgb(23, 32, 51)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "16px",
+            "fontWeight": 400,
+            "textAlign": "start",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 1,
+            "flexShrink": 1,
+            "flexBasis": "0%",
+            "flexWrap": "nowrap"
+          },
+          "observed_3": {
+            "paddingTop": "18px",
+            "paddingRight": "16px",
+            "paddingBottom": "32px",
+            "paddingLeft": "16px",
+            "color": "rgb(23, 32, 51)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": 400,
+            "lineHeight": "20.3px",
+            "textAlign": "start",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap"
+          },
+          "observed_4": {
+            "marginTop": "8px",
+            "marginBottom": "8px",
+            "color": "rgb(16, 35, 63)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "24px",
+            "fontWeight": 700,
+            "lineHeight": "34.8px",
+            "textAlign": "start",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap"
+          },
+          "observed_5": {
+            "paddingTop": "18px",
+            "paddingRight": "18px",
+            "paddingBottom": "18px",
+            "paddingLeft": "18px",
+            "marginBottom": "12px",
+            "borderTopWidth": "1px",
+            "borderRightWidth": "1px",
+            "borderBottomWidth": "1px",
+            "borderLeftWidth": "1px",
+            "borderTopColor": "rgb(219, 227, 238)",
+            "borderRightColor": "rgb(219, 227, 238)",
+            "borderBottomColor": "rgb(219, 227, 238)",
+            "borderLeftColor": "rgb(219, 227, 238)",
+            "borderTopStyle": "solid",
+            "borderRightStyle": "solid",
+            "borderBottomStyle": "solid",
+            "borderLeftStyle": "solid",
+            "borderTopLeftRadius": "14px",
+            "borderTopRightRadius": "14px",
+            "borderBottomLeftRadius": "14px",
+            "borderBottomRightRadius": "14px",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "color": "rgb(23, 32, 51)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": 400,
+            "lineHeight": "20.3px",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap"
+          },
+          "observed_6": {
+            "paddingTop": "10px",
+            "paddingBottom": "10px",
+            "gap": "12px",
+            "borderBottomWidth": "1px",
+            "borderBottomColor": "rgb(237, 240, 244)",
+            "borderBottomStyle": "solid",
+            "color": "rgb(23, 32, 51)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": 400,
+            "lineHeight": "20.3px",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "wrap",
+            "alignItems": "center",
+            "justifyContent": "space-between"
+          },
+          "observed_7": {
+            "color": "rgb(23, 32, 51)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": 400,
+            "lineHeight": "20.3px",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap"
+          },
+          "observed_8": {
+            "color": "rgb(23, 32, 51)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": 700,
+            "lineHeight": "20.3px",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap",
+            "inline": true
+          },
+          "observed_9": {
+            "marginTop": "5px",
+            "marginBottom": "12px",
+            "color": "rgb(102, 112, 133)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "13px",
+            "fontWeight": 400,
+            "lineHeight": "18.85px",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap",
+            "block": true
+          },
+          "observed_10": {
+            "height": "48px",
+            "minHeight": "48px",
+            "maxWidth": "100%",
+            "paddingTop": "11px",
+            "paddingRight": "13px",
+            "paddingBottom": "11px",
+            "paddingLeft": "13px",
+            "marginTop": "4px",
+            "borderTopWidth": "1px",
+            "borderRightWidth": "1px",
+            "borderBottomWidth": "1px",
+            "borderLeftWidth": "1px",
+            "borderTopColor": "rgb(203, 213, 225)",
+            "borderRightColor": "rgb(203, 213, 225)",
+            "borderBottomColor": "rgb(203, 213, 225)",
+            "borderLeftColor": "rgb(203, 213, 225)",
+            "borderTopStyle": "solid",
+            "borderRightStyle": "solid",
+            "borderBottomStyle": "solid",
+            "borderLeftStyle": "solid",
+            "borderTopLeftRadius": "10px",
+            "borderTopRightRadius": "10px",
+            "borderBottomLeftRadius": "10px",
+            "borderBottomRightRadius": "10px",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "color": "rgb(16, 35, 63)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": 400,
+            "lineHeight": "20.3px",
+            "textAlign": "left",
+            "overflowWrap": "anywhere",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 0,
+            "flexWrap": "nowrap",
+            "whiteSpace": "nowrap"
+          },
+          "observed_11": {
+            "width": "211.641px",
+            "height": "48px",
+            "minHeight": "48px",
+            "maxWidth": "100%",
+            "paddingTop": "11px",
+            "paddingRight": "13px",
+            "paddingBottom": "11px",
+            "paddingLeft": "13px",
+            "marginTop": "4px",
+            "borderTopWidth": "1px",
+            "borderRightWidth": "1px",
+            "borderBottomWidth": "1px",
+            "borderLeftWidth": "1px",
+            "borderTopColor": "rgb(16, 35, 63)",
+            "borderRightColor": "rgb(16, 35, 63)",
+            "borderBottomColor": "rgb(16, 35, 63)",
+            "borderLeftColor": "rgb(16, 35, 63)",
+            "borderTopStyle": "solid",
+            "borderRightStyle": "solid",
+            "borderBottomStyle": "solid",
+            "borderLeftStyle": "solid",
+            "borderTopLeftRadius": "10px",
+            "borderTopRightRadius": "10px",
+            "borderBottomLeftRadius": "10px",
+            "borderBottomRightRadius": "10px",
+            "backgroundColor": "rgb(16, 35, 63)",
+            "color": "rgb(255, 255, 255)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": 400,
+            "lineHeight": "20.3px",
+            "textAlign": "center",
+            "overflowWrap": "anywhere",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap",
+            "inline": true
+          }
+        }
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": 0,
+      "name": "Advogado · Criar escritório · estado 0",
+      "conditions": [
+        {
+          "ref": "context.profile",
+          "in": [
+            "lawyer"
+          ]
+        }
+      ],
+      "structureRef": 0,
+      "navigationRef": 0,
+      "sourceState": 0,
+      "sourceRoute": "/advogado/onboarding/revisao-profissional",
+      "sourceProfile": "advogado",
+      "sourceContext": {},
+      "previewValues": {}
+    }
+  ],
+  "navigation": [
+    {
+      "id": 0,
+      "contexts": [],
+      "routes": [],
+      "entries": [],
+      "exits": []
+    }
+  ],
+  "interactions": [],
+  "data": {
+    "values": {},
+    "local": {},
+    "fields": [],
+    "sources": [],
+    "operations": []
+  },
+  "mocks": []
+}

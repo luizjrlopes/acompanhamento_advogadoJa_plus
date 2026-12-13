@@ -1,0 +1,3 @@
+'use client';import type {Channel} from '../auth/conta';import {Button,Secondary,Row} from '../styles/forms';
+export const channels:Channel[]=['WhatsApp','Ligação','E-mail'];
+export default function ChannelSelection({value,onChange,allowed=channels}:{value:Channel[];onChange:(v:Channel[])=>void;allowed?:Channel[]}){return <Row>{allowed.map(channel=>{const active=value.includes(channel);const Choice=active?Button:Secondary;return <Choice key={channel} type="button" aria-pressed={active} onClick={()=>onChange(active?value.filter(c=>c!==channel):[...value,channel])}>{channel}</Choice>;})}</Row>;}

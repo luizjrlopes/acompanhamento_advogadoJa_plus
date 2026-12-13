@@ -1,0 +1,2015 @@
+{
+  "identity": {
+    "id": "client_profile",
+    "type": "page",
+    "name": "Meu perfil"
+  },
+  "classification": {
+    "profileRef": "client",
+    "namespace": [
+      "client",
+      "profile"
+    ],
+    "journeys": []
+  },
+  "structure": [
+    {
+      "id": 0,
+      "elements": {
+        "id": "column_s0",
+        "type": "column",
+        "styleRefs": [
+          "style_1",
+          "responsive_column_s0"
+        ],
+        "children": [
+          {
+            "id": "shared_header_grid_s0_0",
+            "componentRef": "header",
+            "properties": {
+              "layoutRegion": "header",
+              "subtitle": {
+                "ref": "context.profileLabel"
+              },
+              "showMenu": true,
+              "showNotifications": true,
+              "menuNodeRef": "abrir_menu_s0_0_0",
+              "notificationsNodeRef": "notificacoes_s0_0_2",
+              "notificationIcon": "@AJ_ASSET:15",
+              "notificationCount": {
+                "ref": "context.notificationCount"
+              }
+            }
+          },
+          {
+            "id": "shared_title_0",
+            "componentRef": "title_header",
+            "properties": {
+              "title": "Meu perfil",
+              "layoutRegion": "title"
+            }
+          },
+          {
+            "id": "scroll_s0_2",
+            "type": "scroll",
+            "styleRefs": [
+              "style_16",
+              "responsive_scroll_s0_2",
+              "responsive_scroll_s0_2_1"
+            ],
+            "children": [
+              {
+                "id": "base",
+                "type": "container",
+                "styleRefs": [
+                  "style_17",
+                  "responsive_base"
+                ],
+                "children": [
+                  {
+                    "id": "page_content",
+                    "type": "container",
+                    "styleRefs": [
+                      "style_17",
+                      "responsive_page_content"
+                    ],
+                    "children": [
+                      {
+                        "id": "page_root",
+                        "type": "stack",
+                        "styleRefs": [
+                          "style_18",
+                          "responsive_page_root"
+                        ],
+                        "children": [
+                          {
+                            "id": "page_scroll",
+                            "type": "scroll",
+                            "styleRefs": [
+                              "style_19",
+                              "responsive_page_scroll"
+                            ],
+                            "children": [
+                              {
+                                "id": "n2",
+                                "type": "container",
+                                "styleRefs": [
+                                  "style_20",
+                                  "responsive_n2"
+                                ]
+                              },
+                              {
+                                "id": "main",
+                                "type": "container",
+                                "styleRefs": [
+                                  "style_21",
+                                  "responsive_main",
+                                  "layout_spacing_main"
+                                ],
+                                "children": [
+                                  {
+                                    "id": "main_intro",
+                                    "type": "text",
+                                    "styleRefs": [
+                                      "style_23",
+                                      "responsive_main_intro"
+                                    ],
+                                    "text": "Consulte e atualize os dados da sua conta."
+                                  },
+                                  {
+                                    "id": "summary",
+                                    "type": "container",
+                                    "styleRefs": [
+                                      "style_24",
+                                      "responsive_summary"
+                                    ],
+                                    "children": [
+                                      {
+                                        "id": "avatar",
+                                        "type": "grid",
+                                        "styleRefs": [
+                                          "style_25",
+                                          "responsive_avatar"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "text_s0_2_0_0_0_0_1_2_0_0",
+                                            "type": "text",
+                                            "text": "MO",
+                                            "styleRefs": [
+                                              "responsive_text_s0_2_0_0_0_0_1_2_0_0"
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "profile_name",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "style_26",
+                                          "responsive_profile_name"
+                                        ],
+                                        "text": "Mariana Oliveira",
+                                        "properties": {
+                                          "role": "heading",
+                                          "level": 3
+                                        }
+                                      },
+                                      {
+                                        "id": "role",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "style_27",
+                                          "responsive_role"
+                                        ],
+                                        "text": "Cliente · São Paulo / SP"
+                                      },
+                                      {
+                                        "id": "status",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "style_28",
+                                          "responsive_status"
+                                        ],
+                                        "text": "Ativo"
+                                      }
+                                    ],
+                                    "properties": {
+                                      "role": "region"
+                                    }
+                                  },
+                                  {
+                                    "id": "view",
+                                    "type": "container",
+                                    "styleRefs": [
+                                      "style_24",
+                                      "responsive_view"
+                                    ],
+                                    "children": [
+                                      {
+                                        "id": "row_name",
+                                        "type": "row",
+                                        "styleRefs": [
+                                          "style_29",
+                                          "responsive_row_name"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "label_name",
+                                            "type": "text",
+                                            "styleRefs": [
+                                              "style_30",
+                                              "responsive_label_name"
+                                            ],
+                                            "text": "Nome"
+                                          },
+                                          {
+                                            "id": "value_name",
+                                            "type": "text",
+                                            "styleRefs": [
+                                              "style_31",
+                                              "responsive_value_name"
+                                            ],
+                                            "text": "Mariana Oliveira"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "row_email",
+                                        "type": "row",
+                                        "styleRefs": [
+                                          "style_29",
+                                          "responsive_row_email"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "label_email",
+                                            "type": "text",
+                                            "styleRefs": [
+                                              "style_30",
+                                              "responsive_label_email"
+                                            ],
+                                            "text": "E-mail"
+                                          },
+                                          {
+                                            "id": "value_email",
+                                            "type": "text",
+                                            "styleRefs": [
+                                              "style_31",
+                                              "responsive_value_email"
+                                            ],
+                                            "text": "mariana@example.invalid"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "row_phone",
+                                        "type": "row",
+                                        "styleRefs": [
+                                          "style_29",
+                                          "responsive_row_phone"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "label_phone",
+                                            "type": "text",
+                                            "styleRefs": [
+                                              "style_30",
+                                              "responsive_label_phone"
+                                            ],
+                                            "text": "Telefone"
+                                          },
+                                          {
+                                            "id": "value_phone",
+                                            "type": "text",
+                                            "styleRefs": [
+                                              "style_31",
+                                              "responsive_value_phone"
+                                            ],
+                                            "text": "(11) 98888-1010"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "row_city",
+                                        "type": "row",
+                                        "styleRefs": [
+                                          "style_29",
+                                          "responsive_row_city"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "label_city",
+                                            "type": "text",
+                                            "styleRefs": [
+                                              "style_30",
+                                              "responsive_label_city"
+                                            ],
+                                            "text": "Cidade"
+                                          },
+                                          {
+                                            "id": "value_city",
+                                            "type": "text",
+                                            "styleRefs": [
+                                              "style_31",
+                                              "responsive_value_city"
+                                            ],
+                                            "text": "São Paulo"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "row_uf",
+                                        "type": "row",
+                                        "styleRefs": [
+                                          "style_29",
+                                          "responsive_row_uf"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "label_uf",
+                                            "type": "text",
+                                            "styleRefs": [
+                                              "style_30",
+                                              "responsive_label_uf"
+                                            ],
+                                            "text": "UF"
+                                          },
+                                          {
+                                            "id": "value_uf",
+                                            "type": "text",
+                                            "styleRefs": [
+                                              "style_31",
+                                              "responsive_value_uf"
+                                            ],
+                                            "text": "SP"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "edit",
+                                        "type": "button",
+                                        "styleRefs": [
+                                          "style_32",
+                                          "responsive_edit"
+                                        ],
+                                        "text": "Editar dados"
+                                      },
+                                      {
+                                        "id": "delete",
+                                        "type": "button",
+                                        "styleRefs": [
+                                          "style_33",
+                                          "responsive_delete"
+                                        ],
+                                        "text": "Excluir conta"
+                                      }
+                                    ],
+                                    "properties": {
+                                      "role": "region"
+                                    }
+                                  }
+                                ],
+                                "properties": {
+                                  "role": "main"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "n4",
+                            "type": "container",
+                            "styleRefs": [
+                              "style_34",
+                              "responsive_n4"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "properties": {
+              "layoutRegion": "main"
+            }
+          },
+          {
+            "id": "row_s0_menu",
+            "componentRef": "menu_drawer",
+            "properties": {
+              "layoutRegion": "overlay",
+              "closeNodeRef": "fechar_menu_s0_menu_0",
+              "logout": {
+                "label": "Sair",
+                "nodeRef": "sair_s0_menu_1_2_0_0"
+              },
+              "version": "Versão: 1.0.55",
+              "emergency": {
+                "label": "Disque 190",
+                "nodeRef": "disque_190_s0_menu_1_2_1"
+              }
+            },
+            "visibleWhen": {
+              "ref": "local.menuOpen"
+            }
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {
+          "style_1": {
+            "maxWidth": "100%",
+            "fontSize": 14.0,
+            "lineHeight": 20.3,
+            "backgroundColor": "#eef2f6",
+            "color": "#17283e",
+            "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "position": "relative",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "flexShrink": 0,
+            "width": "100%",
+            "minHeight": "100%",
+            "height": "100%"
+          },
+          "style_16": {
+            "backgroundColor": "#eef2f6",
+            "overflowY": "auto",
+            "flexGrow": 1,
+            "direction": "column",
+            "width": "100%",
+            "minHeight": 0
+          },
+          "style_17": {
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#000000",
+            "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%"
+          },
+          "style_18": {
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "backgroundColor": "#eef2f6",
+            "color": "#172033",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "position": "relative",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%"
+          },
+          "style_19": {
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "overflowY": "auto",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%"
+          },
+          "style_20": {
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "position": "sticky",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "zIndex": 10,
+            "width": 388,
+            "height": 0
+          },
+          "style_21": {
+            "paddingTop": 18.0,
+            "paddingRight": 16.0,
+            "paddingBottom": 32.0,
+            "paddingLeft": 16.0,
+            "fontSize": 14.0,
+            "lineHeight": 20.3,
+            "color": "#172033",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%"
+          },
+          "style_23": {
+            "marginTop": 5.0,
+            "marginBottom": 12.0,
+            "fontSize": 13.0,
+            "lineHeight": 18.85,
+            "color": "#667085",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "block": true
+          },
+          "style_24": {
+            "paddingTop": 16.0,
+            "paddingRight": 16.0,
+            "paddingBottom": 16.0,
+            "paddingLeft": 16.0,
+            "marginBottom": 12.0,
+            "borderTopWidth": 1.0,
+            "borderRightWidth": 1.0,
+            "borderBottomWidth": 1.0,
+            "borderLeftWidth": 1.0,
+            "borderTopLeftRadius": 14.0,
+            "borderTopRightRadius": 14.0,
+            "borderBottomLeftRadius": 14.0,
+            "borderBottomRightRadius": 14.0,
+            "fontSize": 14.0,
+            "lineHeight": 20.3,
+            "borderTopColor": "#dbe3ee",
+            "borderTopStyle": "solid",
+            "borderRightColor": "#dbe3ee",
+            "borderRightStyle": "solid",
+            "borderBottomColor": "#dbe3ee",
+            "borderBottomStyle": "solid",
+            "borderLeftColor": "#dbe3ee",
+            "borderLeftStyle": "solid",
+            "backgroundColor": "#ffffff",
+            "color": "#172033",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400
+          },
+          "style_25": {
+            "borderTopLeftRadius": "50%",
+            "borderTopRightRadius": "50%",
+            "borderBottomLeftRadius": "50%",
+            "borderBottomRightRadius": "50%",
+            "fontSize": 14.0,
+            "lineHeight": 20.3,
+            "backgroundColor": "#e0eafa",
+            "color": "#173c6b",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "alignItems": "center",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 800,
+            "columns": [
+              50.0
+            ],
+            "rows": [
+              50.0
+            ],
+            "justifyItems": "center"
+          },
+          "style_26": {
+            "marginBottom": 8.0,
+            "fontSize": 16.0,
+            "lineHeight": 20.8,
+            "color": "#10233f",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 700,
+            "block": true
+          },
+          "style_27": {
+            "marginTop": 5.0,
+            "marginBottom": 12.0,
+            "fontSize": 13.0,
+            "lineHeight": 18.85,
+            "color": "#667085",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "block": true
+          },
+          "style_28": {
+            "paddingTop": 4.0,
+            "paddingRight": 8.0,
+            "paddingBottom": 4.0,
+            "paddingLeft": 8.0,
+            "borderTopLeftRadius": 20.0,
+            "borderTopRightRadius": 20.0,
+            "borderBottomLeftRadius": 20.0,
+            "borderBottomRightRadius": 20.0,
+            "fontSize": 11.0,
+            "lineHeight": 15.95,
+            "backgroundColor": "#e7f0fb",
+            "color": "#173c6b",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "inline": true,
+            "width": 40.47
+          },
+          "style_29": {
+            "paddingTop": 10.0,
+            "paddingBottom": 10.0,
+            "gap": 12.0,
+            "rowGap": 12.0,
+            "columnGap": 12.0,
+            "borderBottomWidth": 1.0,
+            "fontSize": 14.0,
+            "lineHeight": 20.3,
+            "borderBottomColor": "#edf0f4",
+            "borderBottomStyle": "solid",
+            "color": "#172033",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "alignItems": "center",
+            "justifyContent": "spaceBetween",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400
+          },
+          "style_30": {
+            "fontSize": 14.0,
+            "lineHeight": 20.3,
+            "color": "#172033",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "block": true
+          },
+          "style_31": {
+            "fontSize": 14.0,
+            "lineHeight": 20.3,
+            "color": "#172033",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 700,
+            "block": true
+          },
+          "style_32": {
+            "paddingTop": 11.0,
+            "paddingRight": 13.0,
+            "paddingBottom": 11.0,
+            "paddingLeft": 13.0,
+            "marginTop": 4.0,
+            "maxWidth": "100%",
+            "borderTopWidth": 1.0,
+            "borderRightWidth": 1.0,
+            "borderBottomWidth": 1.0,
+            "borderLeftWidth": 1.0,
+            "borderTopLeftRadius": 10.0,
+            "borderTopRightRadius": 10.0,
+            "borderBottomLeftRadius": 10.0,
+            "borderBottomRightRadius": 10.0,
+            "fontSize": 14.0,
+            "lineHeight": 20.3,
+            "borderTopColor": "#10233f",
+            "borderTopStyle": "solid",
+            "borderRightColor": "#10233f",
+            "borderRightStyle": "solid",
+            "borderBottomColor": "#10233f",
+            "borderBottomStyle": "solid",
+            "borderLeftColor": "#10233f",
+            "borderLeftStyle": "solid",
+            "backgroundColor": "#10233f",
+            "color": "#ffffff",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "center",
+            "overflowWrap": "anywhere",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 650,
+            "inline": true,
+            "width": 112.8,
+            "height": 44.3
+          },
+          "style_33": {
+            "paddingTop": 11.0,
+            "paddingRight": 13.0,
+            "paddingBottom": 11.0,
+            "paddingLeft": 13.0,
+            "marginTop": 4.0,
+            "maxWidth": "100%",
+            "borderTopWidth": 1.0,
+            "borderRightWidth": 1.0,
+            "borderBottomWidth": 1.0,
+            "borderLeftWidth": 1.0,
+            "borderTopLeftRadius": 10.0,
+            "borderTopRightRadius": 10.0,
+            "borderBottomLeftRadius": 10.0,
+            "borderBottomRightRadius": 10.0,
+            "fontSize": 14.0,
+            "lineHeight": 20.3,
+            "borderTopColor": "#e4b7b7",
+            "borderTopStyle": "solid",
+            "borderRightColor": "#e4b7b7",
+            "borderRightStyle": "solid",
+            "borderBottomColor": "#e4b7b7",
+            "borderBottomStyle": "solid",
+            "borderLeftColor": "#e4b7b7",
+            "borderLeftStyle": "solid",
+            "backgroundColor": "#ffffff",
+            "color": "#a12626",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "left",
+            "overflowWrap": "anywhere",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 650,
+            "inline": true,
+            "width": 115.92,
+            "height": 44.3
+          },
+          "style_34": {
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "top": 0.0,
+            "right": 0.0,
+            "bottom": 0.0,
+            "left": 0.0,
+            "color": "#172033",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "position": "absolute",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400
+          },
+          "responsive_column_s0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_scroll_s0_2": {
+            "minWidth": 0,
+            "minHeight": 0,
+            "overflowX": "hidden"
+          },
+          "responsive_base": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_page_content": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_page_root": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_page_scroll": {
+            "minWidth": 0,
+            "minHeight": 0,
+            "overflowX": "hidden"
+          },
+          "responsive_n2": {
+            "minWidth": 0,
+            "width": "100%",
+            "maxWidth": "100%"
+          },
+          "responsive_main": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_main_intro": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_summary": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_avatar": {
+            "minWidth": 0,
+            "columns": [
+              {
+                "size": "flex",
+                "value": 50.0
+              }
+            ],
+            "rows": [
+              "auto"
+            ],
+            "maxWidth": "100%"
+          },
+          "responsive_text_s0_2_0_0_0_0_1_2_0_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_profile_name": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_role": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_status": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_view": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_row_name": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_label_name": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_value_name": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_row_email": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_label_email": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_value_email": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_row_phone": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_label_phone": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_value_phone": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_row_city": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_label_city": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_value_city": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_row_uf": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_label_uf": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_value_uf": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_edit": {
+            "minWidth": 0,
+            "height": "auto",
+            "minHeight": 44.3,
+            "maxWidth": "100%"
+          },
+          "responsive_delete": {
+            "minWidth": 0,
+            "height": "auto",
+            "minHeight": 44.3,
+            "maxWidth": "100%"
+          },
+          "responsive_n4": {
+            "width": "auto",
+            "height": "auto"
+          },
+          "responsive_scroll_s0_2_1": {
+            "height": "auto",
+            "minHeight": 0,
+            "flexGrow": 1,
+            "flexBasis": "auto",
+            "overflowY": "visible"
+          },
+          "layout_spacing_main": {
+            "paddingTop": 0,
+            "paddingRight": 0,
+            "paddingBottom": 0,
+            "paddingLeft": 0
+          }
+        }
+      }
+    },
+    {
+      "id": 1,
+      "elements": {
+        "id": "column_s1",
+        "type": "column",
+        "styleRefs": [
+          "style_1",
+          "responsive_column_s1"
+        ],
+        "children": [
+          {
+            "id": "shared_header_grid_s1_0",
+            "componentRef": "header",
+            "properties": {
+              "layoutRegion": "header",
+              "subtitle": {
+                "ref": "context.profileLabel"
+              },
+              "showMenu": true,
+              "showNotifications": true,
+              "menuNodeRef": "abrir_menu_s1_0_0",
+              "notificationsNodeRef": "notificacoes_s1_0_2",
+              "notificationIcon": "@AJ_ASSET:15",
+              "notificationCount": {
+                "ref": "context.notificationCount"
+              }
+            }
+          },
+          {
+            "id": "shared_title_1",
+            "componentRef": "title_header",
+            "properties": {
+              "title": "Meu perfil",
+              "layoutRegion": "title"
+            }
+          },
+          {
+            "id": "scroll_s1_2",
+            "type": "scroll",
+            "styleRefs": [
+              "style_16",
+              "responsive_scroll_s1_2",
+              "responsive_scroll_s1_2_1"
+            ],
+            "children": [
+              {
+                "id": "base",
+                "type": "container",
+                "styleRefs": [
+                  "style_17",
+                  "responsive_base"
+                ],
+                "children": [
+                  {
+                    "id": "page_content",
+                    "type": "container",
+                    "styleRefs": [
+                      "style_17",
+                      "responsive_page_content"
+                    ],
+                    "children": [
+                      {
+                        "id": "page_root",
+                        "type": "stack",
+                        "styleRefs": [
+                          "style_18",
+                          "responsive_page_root"
+                        ],
+                        "children": [
+                          {
+                            "id": "page_scroll",
+                            "type": "scroll",
+                            "styleRefs": [
+                              "style_19",
+                              "responsive_page_scroll"
+                            ],
+                            "children": [
+                              {
+                                "id": "n2",
+                                "type": "container",
+                                "styleRefs": [
+                                  "style_20",
+                                  "responsive_n2"
+                                ]
+                              },
+                              {
+                                "id": "main",
+                                "type": "container",
+                                "styleRefs": [
+                                  "style_21",
+                                  "responsive_main",
+                                  "layout_spacing_main"
+                                ],
+                                "children": [
+                                  {
+                                    "id": "main_intro",
+                                    "type": "text",
+                                    "styleRefs": [
+                                      "style_23",
+                                      "responsive_main_intro"
+                                    ],
+                                    "text": "Consulte e atualize os dados da sua conta."
+                                  },
+                                  {
+                                    "id": "summary",
+                                    "type": "container",
+                                    "styleRefs": [
+                                      "style_24",
+                                      "responsive_summary"
+                                    ],
+                                    "children": [
+                                      {
+                                        "id": "avatar",
+                                        "type": "grid",
+                                        "styleRefs": [
+                                          "style_25",
+                                          "responsive_avatar"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "text_s1_2_0_0_0_0_1_2_0_0",
+                                            "type": "text",
+                                            "text": "MO",
+                                            "styleRefs": [
+                                              "responsive_text_s1_2_0_0_0_0_1_2_0_0"
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "profile_name",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "style_26",
+                                          "responsive_profile_name"
+                                        ],
+                                        "text": "Mariana Oliveira",
+                                        "properties": {
+                                          "role": "heading",
+                                          "level": 3
+                                        }
+                                      },
+                                      {
+                                        "id": "role",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "style_27",
+                                          "responsive_role"
+                                        ],
+                                        "text": "Cliente · São Paulo / SP"
+                                      },
+                                      {
+                                        "id": "status",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "style_28",
+                                          "responsive_status"
+                                        ],
+                                        "text": "Ativo"
+                                      }
+                                    ],
+                                    "properties": {
+                                      "role": "region"
+                                    }
+                                  },
+                                  {
+                                    "id": "view",
+                                    "type": "container",
+                                    "styleRefs": [
+                                      "style_24",
+                                      "responsive_view"
+                                    ],
+                                    "children": [
+                                      {
+                                        "id": "row_name",
+                                        "type": "row",
+                                        "styleRefs": [
+                                          "style_29",
+                                          "responsive_row_name"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "label_name",
+                                            "type": "text",
+                                            "styleRefs": [
+                                              "style_30",
+                                              "responsive_label_name"
+                                            ],
+                                            "text": "Nome"
+                                          },
+                                          {
+                                            "id": "value_name",
+                                            "type": "text",
+                                            "styleRefs": [
+                                              "style_31",
+                                              "responsive_value_name"
+                                            ],
+                                            "text": "Mariana Oliveira"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "row_email",
+                                        "type": "row",
+                                        "styleRefs": [
+                                          "style_29",
+                                          "responsive_row_email"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "label_email",
+                                            "type": "text",
+                                            "styleRefs": [
+                                              "style_30",
+                                              "responsive_label_email"
+                                            ],
+                                            "text": "E-mail"
+                                          },
+                                          {
+                                            "id": "value_email",
+                                            "type": "text",
+                                            "styleRefs": [
+                                              "style_31",
+                                              "responsive_value_email"
+                                            ],
+                                            "text": "mariana@example.invalid"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "row_phone",
+                                        "type": "row",
+                                        "styleRefs": [
+                                          "style_29",
+                                          "responsive_row_phone"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "label_phone",
+                                            "type": "text",
+                                            "styleRefs": [
+                                              "style_30",
+                                              "responsive_label_phone"
+                                            ],
+                                            "text": "Telefone"
+                                          },
+                                          {
+                                            "id": "value_phone",
+                                            "type": "text",
+                                            "styleRefs": [
+                                              "style_31",
+                                              "responsive_value_phone"
+                                            ],
+                                            "text": "(11) 98888-1010"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "row_city",
+                                        "type": "row",
+                                        "styleRefs": [
+                                          "style_29",
+                                          "responsive_row_city"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "label_city",
+                                            "type": "text",
+                                            "styleRefs": [
+                                              "style_30",
+                                              "responsive_label_city"
+                                            ],
+                                            "text": "Cidade"
+                                          },
+                                          {
+                                            "id": "value_city",
+                                            "type": "text",
+                                            "styleRefs": [
+                                              "style_31",
+                                              "responsive_value_city"
+                                            ],
+                                            "text": "São Paulo"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "row_uf",
+                                        "type": "row",
+                                        "styleRefs": [
+                                          "style_29",
+                                          "responsive_row_uf"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "label_uf",
+                                            "type": "text",
+                                            "styleRefs": [
+                                              "style_30",
+                                              "responsive_label_uf"
+                                            ],
+                                            "text": "UF"
+                                          },
+                                          {
+                                            "id": "value_uf",
+                                            "type": "text",
+                                            "styleRefs": [
+                                              "style_31",
+                                              "responsive_value_uf"
+                                            ],
+                                            "text": "SP"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "edit",
+                                        "type": "button",
+                                        "styleRefs": [
+                                          "style_32",
+                                          "responsive_edit"
+                                        ],
+                                        "text": "Editar dados"
+                                      },
+                                      {
+                                        "id": "delete",
+                                        "type": "button",
+                                        "styleRefs": [
+                                          "style_33",
+                                          "responsive_delete"
+                                        ],
+                                        "text": "Excluir conta"
+                                      }
+                                    ],
+                                    "properties": {
+                                      "role": "region"
+                                    }
+                                  }
+                                ],
+                                "properties": {
+                                  "role": "main"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "n4",
+                            "type": "container",
+                            "styleRefs": [
+                              "style_34",
+                              "responsive_n4"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "properties": {
+              "layoutRegion": "main"
+            }
+          },
+          {
+            "id": "row_s1_menu",
+            "componentRef": "menu_drawer",
+            "properties": {
+              "layoutRegion": "overlay",
+              "closeNodeRef": "fechar_menu_s1_menu_0",
+              "logout": {
+                "label": "Sair",
+                "nodeRef": "sair_s1_menu_1_2_0_0"
+              },
+              "version": "Versão: 1.0.55",
+              "emergency": {
+                "label": "Disque 190",
+                "nodeRef": "disque_190_s1_menu_1_2_1"
+              }
+            },
+            "visibleWhen": {
+              "ref": "local.menuOpen"
+            }
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {
+          "style_1": {
+            "maxWidth": "100%",
+            "fontSize": 14.0,
+            "lineHeight": 20.3,
+            "backgroundColor": "#eef2f6",
+            "color": "#17283e",
+            "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "position": "relative",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "flexShrink": 0,
+            "width": "100%",
+            "minHeight": "100%",
+            "height": "100%"
+          },
+          "style_16": {
+            "backgroundColor": "#eef2f6",
+            "overflowY": "auto",
+            "flexGrow": 1,
+            "direction": "column",
+            "width": "100%",
+            "minHeight": 0
+          },
+          "style_17": {
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#000000",
+            "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%"
+          },
+          "style_18": {
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "backgroundColor": "#eef2f6",
+            "color": "#172033",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "position": "relative",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%"
+          },
+          "style_19": {
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "overflowY": "auto",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%"
+          },
+          "style_20": {
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "position": "sticky",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "zIndex": 10,
+            "width": 388,
+            "height": 0
+          },
+          "style_21": {
+            "paddingTop": 18.0,
+            "paddingRight": 16.0,
+            "paddingBottom": 32.0,
+            "paddingLeft": 16.0,
+            "fontSize": 14.0,
+            "lineHeight": 20.3,
+            "color": "#172033",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%"
+          },
+          "style_23": {
+            "marginTop": 5.0,
+            "marginBottom": 12.0,
+            "fontSize": 13.0,
+            "lineHeight": 18.85,
+            "color": "#667085",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "block": true
+          },
+          "style_24": {
+            "paddingTop": 16.0,
+            "paddingRight": 16.0,
+            "paddingBottom": 16.0,
+            "paddingLeft": 16.0,
+            "marginBottom": 12.0,
+            "borderTopWidth": 1.0,
+            "borderRightWidth": 1.0,
+            "borderBottomWidth": 1.0,
+            "borderLeftWidth": 1.0,
+            "borderTopLeftRadius": 14.0,
+            "borderTopRightRadius": 14.0,
+            "borderBottomLeftRadius": 14.0,
+            "borderBottomRightRadius": 14.0,
+            "fontSize": 14.0,
+            "lineHeight": 20.3,
+            "borderTopColor": "#dbe3ee",
+            "borderTopStyle": "solid",
+            "borderRightColor": "#dbe3ee",
+            "borderRightStyle": "solid",
+            "borderBottomColor": "#dbe3ee",
+            "borderBottomStyle": "solid",
+            "borderLeftColor": "#dbe3ee",
+            "borderLeftStyle": "solid",
+            "backgroundColor": "#ffffff",
+            "color": "#172033",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400
+          },
+          "style_25": {
+            "borderTopLeftRadius": "50%",
+            "borderTopRightRadius": "50%",
+            "borderBottomLeftRadius": "50%",
+            "borderBottomRightRadius": "50%",
+            "fontSize": 14.0,
+            "lineHeight": 20.3,
+            "backgroundColor": "#e0eafa",
+            "color": "#173c6b",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "alignItems": "center",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 800,
+            "columns": [
+              50.0
+            ],
+            "rows": [
+              50.0
+            ],
+            "justifyItems": "center"
+          },
+          "style_26": {
+            "marginBottom": 8.0,
+            "fontSize": 16.0,
+            "lineHeight": 20.8,
+            "color": "#10233f",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 700,
+            "block": true
+          },
+          "style_27": {
+            "marginTop": 5.0,
+            "marginBottom": 12.0,
+            "fontSize": 13.0,
+            "lineHeight": 18.85,
+            "color": "#667085",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "block": true
+          },
+          "style_28": {
+            "paddingTop": 4.0,
+            "paddingRight": 8.0,
+            "paddingBottom": 4.0,
+            "paddingLeft": 8.0,
+            "borderTopLeftRadius": 20.0,
+            "borderTopRightRadius": 20.0,
+            "borderBottomLeftRadius": 20.0,
+            "borderBottomRightRadius": 20.0,
+            "fontSize": 11.0,
+            "lineHeight": 15.95,
+            "backgroundColor": "#e7f0fb",
+            "color": "#173c6b",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "inline": true,
+            "width": 40.47
+          },
+          "style_29": {
+            "paddingTop": 10.0,
+            "paddingBottom": 10.0,
+            "gap": 12.0,
+            "rowGap": 12.0,
+            "columnGap": 12.0,
+            "borderBottomWidth": 1.0,
+            "fontSize": 14.0,
+            "lineHeight": 20.3,
+            "borderBottomColor": "#edf0f4",
+            "borderBottomStyle": "solid",
+            "color": "#172033",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "alignItems": "center",
+            "justifyContent": "spaceBetween",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400
+          },
+          "style_30": {
+            "fontSize": 14.0,
+            "lineHeight": 20.3,
+            "color": "#172033",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "block": true
+          },
+          "style_31": {
+            "fontSize": 14.0,
+            "lineHeight": 20.3,
+            "color": "#172033",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 700,
+            "block": true
+          },
+          "style_32": {
+            "paddingTop": 11.0,
+            "paddingRight": 13.0,
+            "paddingBottom": 11.0,
+            "paddingLeft": 13.0,
+            "marginTop": 4.0,
+            "maxWidth": "100%",
+            "borderTopWidth": 1.0,
+            "borderRightWidth": 1.0,
+            "borderBottomWidth": 1.0,
+            "borderLeftWidth": 1.0,
+            "borderTopLeftRadius": 10.0,
+            "borderTopRightRadius": 10.0,
+            "borderBottomLeftRadius": 10.0,
+            "borderBottomRightRadius": 10.0,
+            "fontSize": 14.0,
+            "lineHeight": 20.3,
+            "borderTopColor": "#10233f",
+            "borderTopStyle": "solid",
+            "borderRightColor": "#10233f",
+            "borderRightStyle": "solid",
+            "borderBottomColor": "#10233f",
+            "borderBottomStyle": "solid",
+            "borderLeftColor": "#10233f",
+            "borderLeftStyle": "solid",
+            "backgroundColor": "#10233f",
+            "color": "#ffffff",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "center",
+            "overflowWrap": "anywhere",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 650,
+            "inline": true,
+            "width": 112.8,
+            "height": 44.3
+          },
+          "style_33": {
+            "paddingTop": 11.0,
+            "paddingRight": 13.0,
+            "paddingBottom": 11.0,
+            "paddingLeft": 13.0,
+            "marginTop": 4.0,
+            "maxWidth": "100%",
+            "borderTopWidth": 1.0,
+            "borderRightWidth": 1.0,
+            "borderBottomWidth": 1.0,
+            "borderLeftWidth": 1.0,
+            "borderTopLeftRadius": 10.0,
+            "borderTopRightRadius": 10.0,
+            "borderBottomLeftRadius": 10.0,
+            "borderBottomRightRadius": 10.0,
+            "fontSize": 14.0,
+            "lineHeight": 20.3,
+            "borderTopColor": "#e4b7b7",
+            "borderTopStyle": "solid",
+            "borderRightColor": "#e4b7b7",
+            "borderRightStyle": "solid",
+            "borderBottomColor": "#e4b7b7",
+            "borderBottomStyle": "solid",
+            "borderLeftColor": "#e4b7b7",
+            "borderLeftStyle": "solid",
+            "backgroundColor": "#ffffff",
+            "color": "#a12626",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "left",
+            "overflowWrap": "anywhere",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 650,
+            "inline": true,
+            "width": 115.92,
+            "height": 44.3
+          },
+          "style_34": {
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "top": 0.0,
+            "right": 0.0,
+            "bottom": 0.0,
+            "left": 0.0,
+            "color": "#172033",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "position": "absolute",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400
+          },
+          "responsive_column_s1": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_scroll_s1_2": {
+            "minWidth": 0,
+            "minHeight": 0,
+            "overflowX": "hidden"
+          },
+          "responsive_base": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_page_content": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_page_root": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_page_scroll": {
+            "minWidth": 0,
+            "minHeight": 0,
+            "overflowX": "hidden"
+          },
+          "responsive_n2": {
+            "minWidth": 0,
+            "width": "100%",
+            "maxWidth": "100%"
+          },
+          "responsive_main": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_main_intro": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_summary": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_avatar": {
+            "minWidth": 0,
+            "columns": [
+              {
+                "size": "flex",
+                "value": 50.0
+              }
+            ],
+            "rows": [
+              "auto"
+            ],
+            "maxWidth": "100%"
+          },
+          "responsive_text_s1_2_0_0_0_0_1_2_0_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_profile_name": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_role": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_status": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_view": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_row_name": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_label_name": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_value_name": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_row_email": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_label_email": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_value_email": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_row_phone": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_label_phone": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_value_phone": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_row_city": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_label_city": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_value_city": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_row_uf": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_label_uf": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_value_uf": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_edit": {
+            "minWidth": 0,
+            "height": "auto",
+            "minHeight": 44.3,
+            "maxWidth": "100%"
+          },
+          "responsive_delete": {
+            "minWidth": 0,
+            "height": "auto",
+            "minHeight": 44.3,
+            "maxWidth": "100%"
+          },
+          "responsive_n4": {
+            "width": "auto",
+            "height": "auto"
+          },
+          "responsive_scroll_s1_2_1": {
+            "height": "auto",
+            "minHeight": 0,
+            "flexGrow": 1,
+            "flexBasis": "auto",
+            "overflowY": "visible"
+          },
+          "layout_spacing_main": {
+            "paddingTop": 0,
+            "paddingRight": 0,
+            "paddingBottom": 0,
+            "paddingLeft": 0
+          }
+        }
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": 0,
+      "name": "Meu perfil",
+      "conditions": [],
+      "structureRef": 0,
+      "navigationRef": 0
+    },
+    {
+      "id": 1,
+      "name": "Meu perfil · Menu aberto",
+      "conditions": [],
+      "structureRef": 1,
+      "navigationRef": 1
+    }
+  ],
+  "navigation": [
+    {
+      "id": 0,
+      "contexts": [],
+      "routes": [],
+      "entries": [],
+      "exits": []
+    },
+    {
+      "id": 1,
+      "contexts": [],
+      "routes": [],
+      "entries": [],
+      "exits": []
+    }
+  ],
+  "interactions": [
+    {
+      "id": "action_s0_abrir_menu_s0_0_0",
+      "origin": {
+        "nodeRef": "abrir_menu_s0_0_0",
+        "event": "click"
+      },
+      "conditions": [],
+      "actions": [
+        {
+          "id": 0,
+          "type": "set",
+          "targetRef": "local.menuOpen",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "action_s0_fechar_menu_s0_menu_0",
+      "origin": {
+        "nodeRef": "fechar_menu_s0_menu_0",
+        "event": "click"
+      },
+      "conditions": [],
+      "actions": [
+        {
+          "id": 0,
+          "type": "set",
+          "targetRef": "local.menuOpen",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": "action_s1_abrir_menu_s1_0_0",
+      "origin": {
+        "nodeRef": "abrir_menu_s1_0_0",
+        "event": "click"
+      },
+      "conditions": [],
+      "actions": [
+        {
+          "id": 0,
+          "type": "set",
+          "targetRef": "local.menuOpen",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "action_s1_fechar_menu_s1_menu_0",
+      "origin": {
+        "nodeRef": "fechar_menu_s1_menu_0",
+        "event": "click"
+      },
+      "conditions": [],
+      "actions": [
+        {
+          "id": 0,
+          "type": "set",
+          "targetRef": "local.menuOpen",
+          "value": false
+        }
+      ]
+    }
+  ],
+  "data": {
+    "values": {
+      "menuContext": {
+        "studentPlan": "none",
+        "officeLink": "none",
+        "oab": "valid",
+        "online": true,
+        "availabilityLabel": "Online",
+        "availabilityDescription": "Recebendo novas solicitações",
+        "profile": "client",
+        "profileLabel": "Cliente",
+        "initials": "CL",
+        "accountName": "Cliente",
+        "accountRole": "MINHA CONTA"
+      }
+    },
+    "local": {
+      "menuOpen": false
+    },
+    "fields": [],
+    "sources": [],
+    "operations": []
+  },
+  "mocks": []
+}

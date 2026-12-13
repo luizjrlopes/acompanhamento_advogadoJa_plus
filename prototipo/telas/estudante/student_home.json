@@ -1,0 +1,2331 @@
+{
+  "identity": {
+    "id": "student_home",
+    "type": "page",
+    "name": "Home Estudante"
+  },
+  "classification": {
+    "profileRef": "common",
+    "namespace": [
+      "education",
+      "home"
+    ],
+    "journeys": []
+  },
+  "structure": [
+    {
+      "id": 0,
+      "elements": {
+        "id": "home",
+        "type": "column",
+        "styleRefs": [
+          "style_1",
+          "responsive_home"
+        ],
+        "children": [
+          {
+            "id": "shared_header_header",
+            "componentRef": "header",
+            "properties": {
+              "layoutRegion": "header",
+              "subtitle": {
+                "ref": "context.profileLabel"
+              },
+              "showMenu": true,
+              "showNotifications": true,
+              "menuNodeRef": "header_0",
+              "notificationsNodeRef": "header_2",
+              "notificationIcon": "@AJ_ASSET:15",
+              "notificationCount": {
+                "ref": "context.notificationCount"
+              }
+            }
+          },
+          {
+            "id": "shared_title_0",
+            "componentRef": "title_header",
+            "properties": {
+              "title": "Home Estudante",
+              "layoutRegion": "title"
+            }
+          },
+          {
+            "id": "main_0",
+            "type": "scroll",
+            "styleRefs": [
+              "style_9",
+              "responsive_main_0",
+              "responsive_main_0_1"
+            ],
+            "children": [
+              {
+                "id": "main_0_0",
+                "type": "container",
+                "styleRefs": [
+                  "style_10",
+                  "responsive_main_0_0"
+                ],
+                "children": [
+                  {
+                    "id": "main_0_0_0",
+                    "type": "container",
+                    "styleRefs": [
+                      "style_10",
+                      "responsive_main_0_0_0"
+                    ],
+                    "children": [
+                      {
+                        "id": "main_0_0_0_0",
+                        "type": "stack",
+                        "styleRefs": [
+                          "style_11",
+                          "responsive_main_0_0_0_0"
+                        ],
+                        "children": [
+                          {
+                            "id": "main_0_0_0_0_0",
+                            "type": "scroll",
+                            "styleRefs": [
+                              "style_12",
+                              "responsive_main_0_0_0_0_0"
+                            ],
+                            "children": [
+                              {
+                                "id": "main_0_0_0_0_0_0",
+                                "type": "container",
+                                "styleRefs": [
+                                  "style_13",
+                                  "responsive_main_0_0_0_0_0_0"
+                                ]
+                              },
+                              {
+                                "id": "main_0_0_0_0_0_1",
+                                "type": "container",
+                                "styleRefs": [
+                                  "style_14",
+                                  "responsive_main_0_0_0_0_0_1",
+                                  "layout_spacing_main_0_0_0_0_0_1"
+                                ],
+                                "children": [
+                                  {
+                                    "id": "main_0_0_0_0_0_1_0",
+                                    "type": "container",
+                                    "styleRefs": [
+                                      "style_15",
+                                      "responsive_main_0_0_0_0_0_1_0"
+                                    ],
+                                    "children": [
+                                      {
+                                        "id": "main_0_0_0_0_0_1_0_0",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "style_16",
+                                          "responsive_main_0_0_0_0_0_1_0_0"
+                                        ],
+                                        "text": "Sem plano"
+                                      },
+                                      {
+                                        "id": "main_0_0_0_0_0_1_0_1",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "style_17",
+                                          "responsive_main_0_0_0_0_0_1_0_1"
+                                        ],
+                                        "text": "Área Estudante",
+                                        "properties": {
+                                          "role": "heading",
+                                          "level": 2
+                                        }
+                                      },
+                                      {
+                                        "id": "main_0_0_0_0_0_1_0_2",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "style_18",
+                                          "responsive_main_0_0_0_0_0_1_0_2"
+                                        ],
+                                        "text": "Conheça o catálogo e os módulos antes de contratar."
+                                      },
+                                      {
+                                        "id": "main_0_0_0_0_0_1_0_3",
+                                        "type": "button",
+                                        "styleRefs": [
+                                          "style_19",
+                                          "responsive_main_0_0_0_0_0_1_0_3"
+                                        ],
+                                        "text": "Conhecer Plano Estudante"
+                                      }
+                                    ],
+                                    "properties": {
+                                      "role": "region"
+                                    }
+                                  },
+                                  {
+                                    "id": "main_0_0_0_0_0_1_1",
+                                    "type": "container",
+                                    "styleRefs": [
+                                      "style_20",
+                                      "responsive_main_0_0_0_0_0_1_1"
+                                    ],
+                                    "children": [
+                                      {
+                                        "id": "main_0_0_0_0_0_1_1_0",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "style_21",
+                                          "responsive_main_0_0_0_0_0_1_1_0"
+                                        ],
+                                        "text": "Seu ambiente de estudos",
+                                        "properties": {
+                                          "role": "heading",
+                                          "level": 3
+                                        }
+                                      },
+                                      {
+                                        "id": "main_0_0_0_0_0_1_1_1",
+                                        "type": "grid",
+                                        "styleRefs": [
+                                          "style_22",
+                                          "responsive_main_0_0_0_0_0_1_1_1"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "main_0_0_0_0_0_1_1_1_0",
+                                            "type": "button",
+                                            "styleRefs": [
+                                              "style_23",
+                                              "responsive_main_0_0_0_0_0_1_1_1_0"
+                                            ],
+                                            "text": "Catálogo de cursos"
+                                          },
+                                          {
+                                            "id": "main_0_0_0_0_0_1_1_1_1",
+                                            "type": "button",
+                                            "styleRefs": [
+                                              "style_23",
+                                              "responsive_main_0_0_0_0_0_1_1_1_1"
+                                            ],
+                                            "text": "Meus cursos"
+                                          },
+                                          {
+                                            "id": "main_0_0_0_0_0_1_1_1_2",
+                                            "type": "button",
+                                            "styleRefs": [
+                                              "style_23",
+                                              "responsive_main_0_0_0_0_0_1_1_1_2"
+                                            ],
+                                            "text": "Dados acadêmicos"
+                                          },
+                                          {
+                                            "id": "main_0_0_0_0_0_1_1_1_3",
+                                            "type": "button",
+                                            "styleRefs": [
+                                              "style_23",
+                                              "responsive_main_0_0_0_0_0_1_1_1_3"
+                                            ],
+                                            "text": "Minha assinatura"
+                                          }
+                                        ]
+                                      }
+                                    ],
+                                    "properties": {
+                                      "role": "region"
+                                    }
+                                  },
+                                  {
+                                    "id": "main_0_0_0_0_0_1_2",
+                                    "type": "container",
+                                    "styleRefs": [
+                                      "style_24",
+                                      "responsive_main_0_0_0_0_0_1_2"
+                                    ],
+                                    "children": [
+                                      {
+                                        "id": "main_0_0_0_0_0_1_2_0",
+                                        "type": "text",
+                                        "text": "O conteúdo dos cursos é acessado na plataforma The Members.",
+                                        "styleRefs": [
+                                          "responsive_main_0_0_0_0_0_1_2_0"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "properties": {
+                                  "role": "main"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "main_0_0_0_0_1",
+                            "type": "container",
+                            "styleRefs": [
+                              "style_25",
+                              "responsive_main_0_0_0_0_1"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "visibleWhen": {
+              "ref": "state.id",
+              "in": [
+                0
+              ]
+            },
+            "properties": {
+              "layoutRegion": "main"
+            }
+          },
+          {
+            "id": "main_1",
+            "type": "scroll",
+            "styleRefs": [
+              "style_9",
+              "responsive_main_1",
+              "responsive_main_1_1"
+            ],
+            "children": [
+              {
+                "id": "main_1_0",
+                "type": "container",
+                "styleRefs": [
+                  "style_10",
+                  "responsive_main_1_0"
+                ],
+                "children": [
+                  {
+                    "id": "main_1_0_0",
+                    "type": "container",
+                    "styleRefs": [
+                      "style_10",
+                      "responsive_main_1_0_0"
+                    ],
+                    "children": [
+                      {
+                        "id": "main_1_0_0_0",
+                        "type": "stack",
+                        "styleRefs": [
+                          "style_11",
+                          "responsive_main_1_0_0_0"
+                        ],
+                        "children": [
+                          {
+                            "id": "main_1_0_0_0_0",
+                            "type": "scroll",
+                            "styleRefs": [
+                              "style_12",
+                              "responsive_main_1_0_0_0_0"
+                            ],
+                            "children": [
+                              {
+                                "id": "main_1_0_0_0_0_0",
+                                "type": "container",
+                                "styleRefs": [
+                                  "style_13",
+                                  "responsive_main_1_0_0_0_0_0"
+                                ]
+                              },
+                              {
+                                "id": "main_1_0_0_0_0_1",
+                                "type": "container",
+                                "styleRefs": [
+                                  "style_14",
+                                  "responsive_main_1_0_0_0_0_1",
+                                  "layout_spacing_main_1_0_0_0_0_1"
+                                ],
+                                "children": [
+                                  {
+                                    "id": "main_1_0_0_0_0_1_0",
+                                    "type": "container",
+                                    "styleRefs": [
+                                      "style_15",
+                                      "responsive_main_1_0_0_0_0_1_0"
+                                    ],
+                                    "children": [
+                                      {
+                                        "id": "main_1_0_0_0_0_1_0_0",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "style_26",
+                                          "responsive_main_1_0_0_0_0_1_0_0"
+                                        ],
+                                        "text": "Pagamento pendente"
+                                      },
+                                      {
+                                        "id": "main_1_0_0_0_0_1_0_1",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "style_17",
+                                          "responsive_main_1_0_0_0_0_1_0_1"
+                                        ],
+                                        "text": "Área Estudante",
+                                        "properties": {
+                                          "role": "heading",
+                                          "level": 2
+                                        }
+                                      },
+                                      {
+                                        "id": "main_1_0_0_0_0_1_0_2",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "style_18",
+                                          "responsive_main_1_0_0_0_0_1_0_2"
+                                        ],
+                                        "text": "Aguarde a confirmação do pagamento. O catálogo permanece disponível."
+                                      },
+                                      {
+                                        "id": "main_1_0_0_0_0_1_0_3",
+                                        "type": "button",
+                                        "styleRefs": [
+                                          "style_19",
+                                          "responsive_main_1_0_0_0_0_1_0_3"
+                                        ],
+                                        "text": "Conhecer Plano Estudante"
+                                      }
+                                    ],
+                                    "properties": {
+                                      "role": "region"
+                                    }
+                                  },
+                                  {
+                                    "id": "main_1_0_0_0_0_1_1",
+                                    "type": "container",
+                                    "styleRefs": [
+                                      "style_20",
+                                      "responsive_main_1_0_0_0_0_1_1"
+                                    ],
+                                    "children": [
+                                      {
+                                        "id": "main_1_0_0_0_0_1_1_0",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "style_21",
+                                          "responsive_main_1_0_0_0_0_1_1_0"
+                                        ],
+                                        "text": "Seu ambiente de estudos",
+                                        "properties": {
+                                          "role": "heading",
+                                          "level": 3
+                                        }
+                                      },
+                                      {
+                                        "id": "main_1_0_0_0_0_1_1_1",
+                                        "type": "grid",
+                                        "styleRefs": [
+                                          "style_22",
+                                          "responsive_main_1_0_0_0_0_1_1_1"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "main_1_0_0_0_0_1_1_1_0",
+                                            "type": "button",
+                                            "styleRefs": [
+                                              "style_23",
+                                              "responsive_main_1_0_0_0_0_1_1_1_0"
+                                            ],
+                                            "text": "Catálogo de cursos"
+                                          },
+                                          {
+                                            "id": "main_1_0_0_0_0_1_1_1_1",
+                                            "type": "button",
+                                            "styleRefs": [
+                                              "style_23",
+                                              "responsive_main_1_0_0_0_0_1_1_1_1"
+                                            ],
+                                            "text": "Meus cursos"
+                                          },
+                                          {
+                                            "id": "main_1_0_0_0_0_1_1_1_2",
+                                            "type": "button",
+                                            "styleRefs": [
+                                              "style_23",
+                                              "responsive_main_1_0_0_0_0_1_1_1_2"
+                                            ],
+                                            "text": "Dados acadêmicos"
+                                          },
+                                          {
+                                            "id": "main_1_0_0_0_0_1_1_1_3",
+                                            "type": "button",
+                                            "styleRefs": [
+                                              "style_23",
+                                              "responsive_main_1_0_0_0_0_1_1_1_3"
+                                            ],
+                                            "text": "Minha assinatura"
+                                          }
+                                        ]
+                                      }
+                                    ],
+                                    "properties": {
+                                      "role": "region"
+                                    }
+                                  },
+                                  {
+                                    "id": "main_1_0_0_0_0_1_2",
+                                    "type": "container",
+                                    "styleRefs": [
+                                      "style_24",
+                                      "responsive_main_1_0_0_0_0_1_2"
+                                    ],
+                                    "children": [
+                                      {
+                                        "id": "main_1_0_0_0_0_1_2_0",
+                                        "type": "text",
+                                        "text": "O conteúdo dos cursos é acessado na plataforma The Members.",
+                                        "styleRefs": [
+                                          "responsive_main_1_0_0_0_0_1_2_0"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "properties": {
+                                  "role": "main"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "main_1_0_0_0_1",
+                            "type": "container",
+                            "styleRefs": [
+                              "style_25",
+                              "responsive_main_1_0_0_0_1"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "visibleWhen": {
+              "ref": "state.id",
+              "in": [
+                1
+              ]
+            },
+            "properties": {
+              "layoutRegion": "main"
+            }
+          },
+          {
+            "id": "main_2",
+            "type": "scroll",
+            "styleRefs": [
+              "style_9",
+              "responsive_main_2",
+              "responsive_main_2_1"
+            ],
+            "children": [
+              {
+                "id": "main_2_0",
+                "type": "container",
+                "styleRefs": [
+                  "style_10",
+                  "responsive_main_2_0"
+                ],
+                "children": [
+                  {
+                    "id": "main_2_0_0",
+                    "type": "container",
+                    "styleRefs": [
+                      "style_10",
+                      "responsive_main_2_0_0"
+                    ],
+                    "children": [
+                      {
+                        "id": "main_2_0_0_0",
+                        "type": "stack",
+                        "styleRefs": [
+                          "style_11",
+                          "responsive_main_2_0_0_0"
+                        ],
+                        "children": [
+                          {
+                            "id": "main_2_0_0_0_0",
+                            "type": "scroll",
+                            "styleRefs": [
+                              "style_12",
+                              "responsive_main_2_0_0_0_0"
+                            ],
+                            "children": [
+                              {
+                                "id": "main_2_0_0_0_0_0",
+                                "type": "container",
+                                "styleRefs": [
+                                  "style_13",
+                                  "responsive_main_2_0_0_0_0_0"
+                                ]
+                              },
+                              {
+                                "id": "main_2_0_0_0_0_1",
+                                "type": "container",
+                                "styleRefs": [
+                                  "style_14",
+                                  "responsive_main_2_0_0_0_0_1",
+                                  "layout_spacing_main_2_0_0_0_0_1"
+                                ],
+                                "children": [
+                                  {
+                                    "id": "main_2_0_0_0_0_1_0",
+                                    "type": "container",
+                                    "styleRefs": [
+                                      "style_15",
+                                      "responsive_main_2_0_0_0_0_1_0"
+                                    ],
+                                    "children": [
+                                      {
+                                        "id": "main_2_0_0_0_0_1_0_0",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "style_27",
+                                          "responsive_main_2_0_0_0_0_1_0_0"
+                                        ],
+                                        "text": "Plano ativo"
+                                      },
+                                      {
+                                        "id": "main_2_0_0_0_0_1_0_1",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "style_17",
+                                          "responsive_main_2_0_0_0_0_1_0_1"
+                                        ],
+                                        "text": "Área Estudante",
+                                        "properties": {
+                                          "role": "heading",
+                                          "level": 2
+                                        }
+                                      },
+                                      {
+                                        "id": "main_2_0_0_0_0_1_0_2",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "style_18",
+                                          "responsive_main_2_0_0_0_0_1_0_2"
+                                        ],
+                                        "text": "Acesse os cursos autorizados pelo seu plano."
+                                      },
+                                      {
+                                        "id": "main_2_0_0_0_0_1_0_3",
+                                        "type": "button",
+                                        "styleRefs": [
+                                          "style_19",
+                                          "responsive_main_2_0_0_0_0_1_0_3"
+                                        ],
+                                        "text": "Meus cursos"
+                                      }
+                                    ],
+                                    "properties": {
+                                      "role": "region"
+                                    }
+                                  },
+                                  {
+                                    "id": "main_2_0_0_0_0_1_1",
+                                    "type": "container",
+                                    "styleRefs": [
+                                      "style_20",
+                                      "responsive_main_2_0_0_0_0_1_1"
+                                    ],
+                                    "children": [
+                                      {
+                                        "id": "main_2_0_0_0_0_1_1_0",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "style_21",
+                                          "responsive_main_2_0_0_0_0_1_1_0"
+                                        ],
+                                        "text": "Seu ambiente de estudos",
+                                        "properties": {
+                                          "role": "heading",
+                                          "level": 3
+                                        }
+                                      },
+                                      {
+                                        "id": "main_2_0_0_0_0_1_1_1",
+                                        "type": "grid",
+                                        "styleRefs": [
+                                          "style_22",
+                                          "responsive_main_2_0_0_0_0_1_1_1"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "main_2_0_0_0_0_1_1_1_0",
+                                            "type": "button",
+                                            "styleRefs": [
+                                              "style_23",
+                                              "responsive_main_2_0_0_0_0_1_1_1_0"
+                                            ],
+                                            "text": "Catálogo de cursos"
+                                          },
+                                          {
+                                            "id": "main_2_0_0_0_0_1_1_1_1",
+                                            "type": "button",
+                                            "styleRefs": [
+                                              "style_23",
+                                              "responsive_main_2_0_0_0_0_1_1_1_1"
+                                            ],
+                                            "text": "Meus cursos"
+                                          },
+                                          {
+                                            "id": "main_2_0_0_0_0_1_1_1_2",
+                                            "type": "button",
+                                            "styleRefs": [
+                                              "style_23",
+                                              "responsive_main_2_0_0_0_0_1_1_1_2"
+                                            ],
+                                            "text": "Dados acadêmicos"
+                                          },
+                                          {
+                                            "id": "main_2_0_0_0_0_1_1_1_3",
+                                            "type": "button",
+                                            "styleRefs": [
+                                              "style_23",
+                                              "responsive_main_2_0_0_0_0_1_1_1_3"
+                                            ],
+                                            "text": "Minha assinatura"
+                                          }
+                                        ]
+                                      }
+                                    ],
+                                    "properties": {
+                                      "role": "region"
+                                    }
+                                  },
+                                  {
+                                    "id": "main_2_0_0_0_0_1_2",
+                                    "type": "container",
+                                    "styleRefs": [
+                                      "style_24",
+                                      "responsive_main_2_0_0_0_0_1_2"
+                                    ],
+                                    "children": [
+                                      {
+                                        "id": "main_2_0_0_0_0_1_2_0",
+                                        "type": "text",
+                                        "text": "O conteúdo dos cursos é acessado na plataforma The Members.",
+                                        "styleRefs": [
+                                          "responsive_main_2_0_0_0_0_1_2_0"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "properties": {
+                                  "role": "main"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "main_2_0_0_0_1",
+                            "type": "container",
+                            "styleRefs": [
+                              "style_25",
+                              "responsive_main_2_0_0_0_1"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "visibleWhen": {
+              "ref": "state.id",
+              "in": [
+                2
+              ]
+            },
+            "properties": {
+              "layoutRegion": "main"
+            }
+          },
+          {
+            "id": "main_3",
+            "type": "scroll",
+            "styleRefs": [
+              "style_9",
+              "responsive_main_3",
+              "responsive_main_3_1"
+            ],
+            "children": [
+              {
+                "id": "main_3_0",
+                "type": "container",
+                "styleRefs": [
+                  "style_10",
+                  "responsive_main_3_0"
+                ],
+                "children": [
+                  {
+                    "id": "main_3_0_0",
+                    "type": "container",
+                    "styleRefs": [
+                      "style_10",
+                      "responsive_main_3_0_0"
+                    ],
+                    "children": [
+                      {
+                        "id": "main_3_0_0_0",
+                        "type": "stack",
+                        "styleRefs": [
+                          "style_11",
+                          "responsive_main_3_0_0_0"
+                        ],
+                        "children": [
+                          {
+                            "id": "main_3_0_0_0_0",
+                            "type": "scroll",
+                            "styleRefs": [
+                              "style_12",
+                              "responsive_main_3_0_0_0_0"
+                            ],
+                            "children": [
+                              {
+                                "id": "main_3_0_0_0_0_0",
+                                "type": "container",
+                                "styleRefs": [
+                                  "style_13",
+                                  "responsive_main_3_0_0_0_0_0"
+                                ]
+                              },
+                              {
+                                "id": "main_3_0_0_0_0_1",
+                                "type": "container",
+                                "styleRefs": [
+                                  "style_14",
+                                  "responsive_main_3_0_0_0_0_1",
+                                  "layout_spacing_main_3_0_0_0_0_1"
+                                ],
+                                "children": [
+                                  {
+                                    "id": "main_3_0_0_0_0_1_0",
+                                    "type": "container",
+                                    "styleRefs": [
+                                      "style_15",
+                                      "responsive_main_3_0_0_0_0_1_0"
+                                    ],
+                                    "children": [
+                                      {
+                                        "id": "main_3_0_0_0_0_1_0_0",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "style_28",
+                                          "responsive_main_3_0_0_0_0_1_0_0"
+                                        ],
+                                        "text": "Plano vencido"
+                                      },
+                                      {
+                                        "id": "main_3_0_0_0_0_1_0_1",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "style_17",
+                                          "responsive_main_3_0_0_0_0_1_0_1"
+                                        ],
+                                        "text": "Área Estudante",
+                                        "properties": {
+                                          "role": "heading",
+                                          "level": 2
+                                        }
+                                      },
+                                      {
+                                        "id": "main_3_0_0_0_0_1_0_2",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "style_18",
+                                          "responsive_main_3_0_0_0_0_1_0_2"
+                                        ],
+                                        "text": "Consulte o catálogo e regularize sua assinatura para recuperar os acessos autorizados."
+                                      },
+                                      {
+                                        "id": "main_3_0_0_0_0_1_0_3",
+                                        "type": "button",
+                                        "styleRefs": [
+                                          "style_19",
+                                          "responsive_main_3_0_0_0_0_1_0_3"
+                                        ],
+                                        "text": "Conhecer Plano Estudante"
+                                      }
+                                    ],
+                                    "properties": {
+                                      "role": "region"
+                                    }
+                                  },
+                                  {
+                                    "id": "main_3_0_0_0_0_1_1",
+                                    "type": "container",
+                                    "styleRefs": [
+                                      "style_20",
+                                      "responsive_main_3_0_0_0_0_1_1"
+                                    ],
+                                    "children": [
+                                      {
+                                        "id": "main_3_0_0_0_0_1_1_0",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "style_21",
+                                          "responsive_main_3_0_0_0_0_1_1_0"
+                                        ],
+                                        "text": "Seu ambiente de estudos",
+                                        "properties": {
+                                          "role": "heading",
+                                          "level": 3
+                                        }
+                                      },
+                                      {
+                                        "id": "main_3_0_0_0_0_1_1_1",
+                                        "type": "grid",
+                                        "styleRefs": [
+                                          "style_22",
+                                          "responsive_main_3_0_0_0_0_1_1_1"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "main_3_0_0_0_0_1_1_1_0",
+                                            "type": "button",
+                                            "styleRefs": [
+                                              "style_23",
+                                              "responsive_main_3_0_0_0_0_1_1_1_0"
+                                            ],
+                                            "text": "Catálogo de cursos"
+                                          },
+                                          {
+                                            "id": "main_3_0_0_0_0_1_1_1_1",
+                                            "type": "button",
+                                            "styleRefs": [
+                                              "style_23",
+                                              "responsive_main_3_0_0_0_0_1_1_1_1"
+                                            ],
+                                            "text": "Meus cursos"
+                                          },
+                                          {
+                                            "id": "main_3_0_0_0_0_1_1_1_2",
+                                            "type": "button",
+                                            "styleRefs": [
+                                              "style_23",
+                                              "responsive_main_3_0_0_0_0_1_1_1_2"
+                                            ],
+                                            "text": "Dados acadêmicos"
+                                          },
+                                          {
+                                            "id": "main_3_0_0_0_0_1_1_1_3",
+                                            "type": "button",
+                                            "styleRefs": [
+                                              "style_23",
+                                              "responsive_main_3_0_0_0_0_1_1_1_3"
+                                            ],
+                                            "text": "Minha assinatura"
+                                          }
+                                        ]
+                                      }
+                                    ],
+                                    "properties": {
+                                      "role": "region"
+                                    }
+                                  },
+                                  {
+                                    "id": "main_3_0_0_0_0_1_2",
+                                    "type": "container",
+                                    "styleRefs": [
+                                      "style_24",
+                                      "responsive_main_3_0_0_0_0_1_2"
+                                    ],
+                                    "children": [
+                                      {
+                                        "id": "main_3_0_0_0_0_1_2_0",
+                                        "type": "text",
+                                        "text": "O conteúdo dos cursos é acessado na plataforma The Members.",
+                                        "styleRefs": [
+                                          "responsive_main_3_0_0_0_0_1_2_0"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "properties": {
+                                  "role": "main"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "main_3_0_0_0_1",
+                            "type": "container",
+                            "styleRefs": [
+                              "style_25",
+                              "responsive_main_3_0_0_0_1"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "visibleWhen": {
+              "ref": "state.id",
+              "in": [
+                3
+              ]
+            },
+            "properties": {
+              "layoutRegion": "main"
+            }
+          },
+          {
+            "id": "menu_0",
+            "componentRef": "menu_drawer",
+            "properties": {
+              "layoutRegion": "overlay",
+              "closeNodeRef": "menu_0_0",
+              "logout": {
+                "label": "Sair",
+                "nodeRef": "menu_0_1_2_0_0"
+              },
+              "version": "Versão: 1.0.55",
+              "emergency": {
+                "label": "Disque 190",
+                "nodeRef": "menu_0_1_2_1"
+              }
+            },
+            "visibleWhen": {
+              "all": [
+                {
+                  "ref": "state.id",
+                  "in": [
+                    0,
+                    1,
+                    3
+                  ]
+                },
+                {
+                  "ref": "local.menuOpen"
+                }
+              ]
+            }
+          },
+          {
+            "id": "menu_1",
+            "componentRef": "menu_drawer",
+            "properties": {
+              "layoutRegion": "overlay",
+              "closeNodeRef": "menu_1_0",
+              "logout": {
+                "label": "Sair",
+                "nodeRef": "menu_1_1_2_0_0"
+              },
+              "version": "Versão: 1.0.55",
+              "emergency": {
+                "label": "Disque 190",
+                "nodeRef": "menu_1_1_2_1"
+              }
+            },
+            "visibleWhen": {
+              "all": [
+                {
+                  "ref": "state.id",
+                  "in": [
+                    2
+                  ]
+                },
+                {
+                  "ref": "local.menuOpen"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {
+          "style_1": {
+            "maxWidth": "100%",
+            "fontSize": 14.0,
+            "lineHeight": 20.3,
+            "backgroundColor": "#eef2f6",
+            "color": "#17283e",
+            "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "position": "relative",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "flexShrink": 0,
+            "width": "100%",
+            "minHeight": "100%",
+            "height": "100%"
+          },
+          "style_9": {
+            "backgroundColor": "#eef2f6",
+            "overflowY": "auto",
+            "flexGrow": 1,
+            "direction": "column",
+            "width": "100%",
+            "minHeight": 0
+          },
+          "style_10": {
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#000000",
+            "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%"
+          },
+          "style_11": {
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "backgroundColor": "#eef2f6",
+            "color": "#172033",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "position": "relative",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%"
+          },
+          "style_12": {
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "overflowY": "auto",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%"
+          },
+          "style_13": {
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "position": "sticky",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "zIndex": 10,
+            "width": 388,
+            "height": 0
+          },
+          "style_14": {
+            "paddingTop": 18.0,
+            "paddingRight": 16.0,
+            "paddingBottom": 32.0,
+            "paddingLeft": 16.0,
+            "fontSize": 14.0,
+            "lineHeight": 20.3,
+            "color": "#172033",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%"
+          },
+          "style_15": {
+            "paddingTop": 18.0,
+            "paddingRight": 18.0,
+            "paddingBottom": 18.0,
+            "paddingLeft": 18.0,
+            "marginBottom": 12.0,
+            "borderTopLeftRadius": 14.0,
+            "borderTopRightRadius": 14.0,
+            "borderBottomLeftRadius": 14.0,
+            "borderBottomRightRadius": 14.0,
+            "fontSize": 14.0,
+            "lineHeight": 20.3,
+            "color": "#ffffff",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "gradient": {
+              "type": "linear",
+              "stops": [
+                {
+                  "color": "#10233f"
+                },
+                {
+                  "color": "#173c6b"
+                }
+              ],
+              "angle": 135.0
+            },
+            "shadow": [
+              {
+                "color": "#10233f09",
+                "offsetX": 0.0,
+                "offsetY": 2.0,
+                "blur": 8.0,
+                "spread": 0.0,
+                "inset": false
+              }
+            ]
+          },
+          "style_16": {
+            "paddingTop": 4.0,
+            "paddingRight": 9.0,
+            "paddingBottom": 4.0,
+            "paddingLeft": 9.0,
+            "marginBottom": 9.0,
+            "borderTopLeftRadius": 999.0,
+            "borderTopRightRadius": 999.0,
+            "borderBottomLeftRadius": 999.0,
+            "borderBottomRightRadius": 999.0,
+            "fontSize": 10.0,
+            "letterSpacing": 0.4,
+            "lineHeight": 14.5,
+            "backgroundColor": "#ffffff1f",
+            "color": "#ffffff",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "textTransform": "uppercase",
+            "overflowWrap": "anywhere",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 800,
+            "inline": true,
+            "width": 81.06
+          },
+          "style_17": {
+            "marginBottom": 8.0,
+            "fontSize": 23.0,
+            "lineHeight": 29.9,
+            "color": "#ffffff",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 700,
+            "block": true
+          },
+          "style_18": {
+            "marginTop": 5.0,
+            "marginBottom": 12.0,
+            "fontSize": 14.0,
+            "lineHeight": 20.3,
+            "color": "#dbeafe",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "block": true
+          },
+          "style_19": {
+            "paddingTop": 11.0,
+            "paddingRight": 13.0,
+            "paddingBottom": 11.0,
+            "paddingLeft": 13.0,
+            "marginTop": 4.0,
+            "minHeight": 42.0,
+            "maxWidth": "100%",
+            "borderTopWidth": 1.0,
+            "borderRightWidth": 1.0,
+            "borderBottomWidth": 1.0,
+            "borderLeftWidth": 1.0,
+            "borderTopLeftRadius": 10.0,
+            "borderTopRightRadius": 10.0,
+            "borderBottomLeftRadius": 10.0,
+            "borderBottomRightRadius": 10.0,
+            "fontSize": 14.0,
+            "lineHeight": 20.3,
+            "borderTopColor": "#cbd5e1",
+            "borderTopStyle": "solid",
+            "borderRightColor": "#cbd5e1",
+            "borderRightStyle": "solid",
+            "borderBottomColor": "#cbd5e1",
+            "borderBottomStyle": "solid",
+            "borderLeftColor": "#cbd5e1",
+            "borderLeftStyle": "solid",
+            "backgroundColor": "#ffffff",
+            "color": "#10233f",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "center",
+            "overflowWrap": "anywhere",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 650,
+            "width": "100%",
+            "height": 44.3
+          },
+          "style_20": {
+            "paddingTop": 16.0,
+            "paddingRight": 16.0,
+            "paddingBottom": 16.0,
+            "paddingLeft": 16.0,
+            "marginBottom": 12.0,
+            "borderTopWidth": 1.0,
+            "borderRightWidth": 1.0,
+            "borderBottomWidth": 1.0,
+            "borderLeftWidth": 1.0,
+            "borderTopLeftRadius": 14.0,
+            "borderTopRightRadius": 14.0,
+            "borderBottomLeftRadius": 14.0,
+            "borderBottomRightRadius": 14.0,
+            "fontSize": 14.0,
+            "lineHeight": 20.3,
+            "borderTopColor": "#dbe3ee",
+            "borderTopStyle": "solid",
+            "borderRightColor": "#dbe3ee",
+            "borderRightStyle": "solid",
+            "borderBottomColor": "#dbe3ee",
+            "borderBottomStyle": "solid",
+            "borderLeftColor": "#dbe3ee",
+            "borderLeftStyle": "solid",
+            "backgroundColor": "#ffffff",
+            "color": "#172033",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "shadow": [
+              {
+                "color": "#10233f09",
+                "offsetX": 0.0,
+                "offsetY": 2.0,
+                "blur": 8.0,
+                "spread": 0.0,
+                "inset": false
+              }
+            ]
+          },
+          "style_21": {
+            "marginBottom": 8.0,
+            "fontSize": 16.0,
+            "lineHeight": 20.8,
+            "color": "#10233f",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 700,
+            "block": true
+          },
+          "style_22": {
+            "gap": 8.0,
+            "rowGap": 8.0,
+            "columnGap": 8.0,
+            "fontSize": 14.0,
+            "lineHeight": 20.3,
+            "color": "#172033",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "columns": [
+              157.0,
+              157.0
+            ],
+            "rows": [
+              69.0,
+              69.0
+            ]
+          },
+          "style_23": {
+            "paddingTop": 11.0,
+            "paddingRight": 13.0,
+            "paddingBottom": 11.0,
+            "paddingLeft": 13.0,
+            "marginTop": 4.0,
+            "minHeight": 65.0,
+            "maxWidth": "100%",
+            "borderTopWidth": 1.0,
+            "borderRightWidth": 1.0,
+            "borderBottomWidth": 1.0,
+            "borderLeftWidth": 1.0,
+            "borderTopLeftRadius": 10.0,
+            "borderTopRightRadius": 10.0,
+            "borderBottomLeftRadius": 10.0,
+            "borderBottomRightRadius": 10.0,
+            "fontSize": 12.0,
+            "lineHeight": 17.4,
+            "borderTopColor": "#cbd5e1",
+            "borderTopStyle": "solid",
+            "borderRightColor": "#cbd5e1",
+            "borderRightStyle": "solid",
+            "borderBottomColor": "#cbd5e1",
+            "borderBottomStyle": "solid",
+            "borderLeftColor": "#cbd5e1",
+            "borderLeftStyle": "solid",
+            "backgroundColor": "#ffffff",
+            "color": "#10233f",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "left",
+            "overflowWrap": "anywhere",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 650,
+            "width": 157,
+            "height": 65
+          },
+          "style_24": {
+            "paddingTop": 12.0,
+            "paddingRight": 14.0,
+            "paddingBottom": 12.0,
+            "paddingLeft": 14.0,
+            "marginBottom": 12.0,
+            "borderTopWidth": 1.0,
+            "borderRightWidth": 1.0,
+            "borderBottomWidth": 1.0,
+            "borderLeftWidth": 1.0,
+            "borderTopLeftRadius": 10.0,
+            "borderTopRightRadius": 10.0,
+            "borderBottomLeftRadius": 10.0,
+            "borderBottomRightRadius": 10.0,
+            "fontSize": 12.0,
+            "lineHeight": 18.0,
+            "borderTopColor": "#c9d9ef",
+            "borderTopStyle": "solid",
+            "borderRightColor": "#c9d9ef",
+            "borderRightStyle": "solid",
+            "borderBottomColor": "#c9d9ef",
+            "borderBottomStyle": "solid",
+            "borderLeftColor": "#c9d9ef",
+            "borderLeftStyle": "solid",
+            "backgroundColor": "#f5f9ff",
+            "color": "#365477",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400
+          },
+          "style_25": {
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "top": 0.0,
+            "right": 0.0,
+            "bottom": 0.0,
+            "left": 0.0,
+            "color": "#172033",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "position": "absolute",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400
+          },
+          "style_26": {
+            "paddingTop": 4.0,
+            "paddingRight": 9.0,
+            "paddingBottom": 4.0,
+            "paddingLeft": 9.0,
+            "marginBottom": 9.0,
+            "borderTopLeftRadius": 999.0,
+            "borderTopRightRadius": 999.0,
+            "borderBottomLeftRadius": 999.0,
+            "borderBottomRightRadius": 999.0,
+            "fontSize": 10.0,
+            "letterSpacing": 0.4,
+            "lineHeight": 14.5,
+            "backgroundColor": "#ffffff1f",
+            "color": "#ffffff",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "textTransform": "uppercase",
+            "overflowWrap": "anywhere",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 800,
+            "inline": true,
+            "width": 146.52
+          },
+          "style_27": {
+            "paddingTop": 4.0,
+            "paddingRight": 9.0,
+            "paddingBottom": 4.0,
+            "paddingLeft": 9.0,
+            "marginBottom": 9.0,
+            "borderTopLeftRadius": 999.0,
+            "borderTopRightRadius": 999.0,
+            "borderBottomLeftRadius": 999.0,
+            "borderBottomRightRadius": 999.0,
+            "fontSize": 10.0,
+            "letterSpacing": 0.4,
+            "lineHeight": 14.5,
+            "backgroundColor": "#ffffff1f",
+            "color": "#ffffff",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "textTransform": "uppercase",
+            "overflowWrap": "anywhere",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 800,
+            "inline": true,
+            "width": 89.62
+          },
+          "style_28": {
+            "paddingTop": 4.0,
+            "paddingRight": 9.0,
+            "paddingBottom": 4.0,
+            "paddingLeft": 9.0,
+            "marginBottom": 9.0,
+            "borderTopLeftRadius": 999.0,
+            "borderTopRightRadius": 999.0,
+            "borderBottomLeftRadius": 999.0,
+            "borderBottomRightRadius": 999.0,
+            "fontSize": 10.0,
+            "letterSpacing": 0.4,
+            "lineHeight": 14.5,
+            "backgroundColor": "#ffffff1f",
+            "color": "#ffffff",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "textTransform": "uppercase",
+            "overflowWrap": "anywhere",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 800,
+            "inline": true,
+            "width": 106.55
+          },
+          "responsive_home": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_main_0": {
+            "minWidth": 0,
+            "minHeight": 0,
+            "overflowX": "hidden"
+          },
+          "responsive_main_0_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_main_0_0_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_main_0_0_0_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_main_0_0_0_0_0": {
+            "minWidth": 0,
+            "minHeight": 0,
+            "overflowX": "hidden"
+          },
+          "responsive_main_0_0_0_0_0_0": {
+            "minWidth": 0,
+            "width": "100%",
+            "maxWidth": "100%"
+          },
+          "responsive_main_0_0_0_0_0_1": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_main_0_0_0_0_0_1_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_main_0_0_0_0_0_1_0_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_main_0_0_0_0_0_1_0_1": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_main_0_0_0_0_0_1_0_2": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_main_0_0_0_0_0_1_0_3": {
+            "minWidth": 0,
+            "height": "auto",
+            "minHeight": 44.3,
+            "maxWidth": "100%"
+          },
+          "responsive_main_0_0_0_0_0_1_1": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_main_0_0_0_0_0_1_1_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_main_0_0_0_0_0_1_1_1": {
+            "minWidth": 0,
+            "columns": [
+              {
+                "size": "flex",
+                "value": 157.0
+              },
+              {
+                "size": "flex",
+                "value": 157.0
+              }
+            ],
+            "rows": [
+              "auto",
+              "auto"
+            ],
+            "maxWidth": "100%"
+          },
+          "responsive_main_0_0_0_0_0_1_1_1_0": {
+            "minWidth": 0,
+            "width": "100%",
+            "height": "auto",
+            "minHeight": 65,
+            "maxWidth": "100%"
+          },
+          "responsive_main_0_0_0_0_0_1_1_1_1": {
+            "minWidth": 0,
+            "width": "100%",
+            "height": "auto",
+            "minHeight": 65,
+            "maxWidth": "100%"
+          },
+          "responsive_main_0_0_0_0_0_1_1_1_2": {
+            "minWidth": 0,
+            "width": "100%",
+            "height": "auto",
+            "minHeight": 65,
+            "maxWidth": "100%"
+          },
+          "responsive_main_0_0_0_0_0_1_1_1_3": {
+            "minWidth": 0,
+            "width": "100%",
+            "height": "auto",
+            "minHeight": 65,
+            "maxWidth": "100%"
+          },
+          "responsive_main_0_0_0_0_0_1_2": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_main_0_0_0_0_0_1_2_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_main_0_0_0_0_1": {
+            "width": "auto",
+            "height": "auto"
+          },
+          "responsive_main_1": {
+            "minWidth": 0,
+            "minHeight": 0,
+            "overflowX": "hidden"
+          },
+          "responsive_main_1_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_main_1_0_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_main_1_0_0_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_main_1_0_0_0_0": {
+            "minWidth": 0,
+            "minHeight": 0,
+            "overflowX": "hidden"
+          },
+          "responsive_main_1_0_0_0_0_0": {
+            "minWidth": 0,
+            "width": "100%",
+            "maxWidth": "100%"
+          },
+          "responsive_main_1_0_0_0_0_1": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_main_1_0_0_0_0_1_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_main_1_0_0_0_0_1_0_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_main_1_0_0_0_0_1_0_1": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_main_1_0_0_0_0_1_0_2": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_main_1_0_0_0_0_1_0_3": {
+            "minWidth": 0,
+            "height": "auto",
+            "minHeight": 44.3,
+            "maxWidth": "100%"
+          },
+          "responsive_main_1_0_0_0_0_1_1": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_main_1_0_0_0_0_1_1_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_main_1_0_0_0_0_1_1_1": {
+            "minWidth": 0,
+            "columns": [
+              {
+                "size": "flex",
+                "value": 157.0
+              },
+              {
+                "size": "flex",
+                "value": 157.0
+              }
+            ],
+            "rows": [
+              "auto",
+              "auto"
+            ],
+            "maxWidth": "100%"
+          },
+          "responsive_main_1_0_0_0_0_1_1_1_0": {
+            "minWidth": 0,
+            "width": "100%",
+            "height": "auto",
+            "minHeight": 65,
+            "maxWidth": "100%"
+          },
+          "responsive_main_1_0_0_0_0_1_1_1_1": {
+            "minWidth": 0,
+            "width": "100%",
+            "height": "auto",
+            "minHeight": 65,
+            "maxWidth": "100%"
+          },
+          "responsive_main_1_0_0_0_0_1_1_1_2": {
+            "minWidth": 0,
+            "width": "100%",
+            "height": "auto",
+            "minHeight": 65,
+            "maxWidth": "100%"
+          },
+          "responsive_main_1_0_0_0_0_1_1_1_3": {
+            "minWidth": 0,
+            "width": "100%",
+            "height": "auto",
+            "minHeight": 65,
+            "maxWidth": "100%"
+          },
+          "responsive_main_1_0_0_0_0_1_2": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_main_1_0_0_0_0_1_2_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_main_1_0_0_0_1": {
+            "width": "auto",
+            "height": "auto"
+          },
+          "responsive_main_2": {
+            "minWidth": 0,
+            "minHeight": 0,
+            "overflowX": "hidden"
+          },
+          "responsive_main_2_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_main_2_0_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_main_2_0_0_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_main_2_0_0_0_0": {
+            "minWidth": 0,
+            "minHeight": 0,
+            "overflowX": "hidden"
+          },
+          "responsive_main_2_0_0_0_0_0": {
+            "minWidth": 0,
+            "width": "100%",
+            "maxWidth": "100%"
+          },
+          "responsive_main_2_0_0_0_0_1": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_main_2_0_0_0_0_1_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_main_2_0_0_0_0_1_0_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_main_2_0_0_0_0_1_0_1": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_main_2_0_0_0_0_1_0_2": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_main_2_0_0_0_0_1_0_3": {
+            "minWidth": 0,
+            "height": "auto",
+            "minHeight": 44.3,
+            "maxWidth": "100%"
+          },
+          "responsive_main_2_0_0_0_0_1_1": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_main_2_0_0_0_0_1_1_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_main_2_0_0_0_0_1_1_1": {
+            "minWidth": 0,
+            "columns": [
+              {
+                "size": "flex",
+                "value": 157.0
+              },
+              {
+                "size": "flex",
+                "value": 157.0
+              }
+            ],
+            "rows": [
+              "auto",
+              "auto"
+            ],
+            "maxWidth": "100%"
+          },
+          "responsive_main_2_0_0_0_0_1_1_1_0": {
+            "minWidth": 0,
+            "width": "100%",
+            "height": "auto",
+            "minHeight": 65,
+            "maxWidth": "100%"
+          },
+          "responsive_main_2_0_0_0_0_1_1_1_1": {
+            "minWidth": 0,
+            "width": "100%",
+            "height": "auto",
+            "minHeight": 65,
+            "maxWidth": "100%"
+          },
+          "responsive_main_2_0_0_0_0_1_1_1_2": {
+            "minWidth": 0,
+            "width": "100%",
+            "height": "auto",
+            "minHeight": 65,
+            "maxWidth": "100%"
+          },
+          "responsive_main_2_0_0_0_0_1_1_1_3": {
+            "minWidth": 0,
+            "width": "100%",
+            "height": "auto",
+            "minHeight": 65,
+            "maxWidth": "100%"
+          },
+          "responsive_main_2_0_0_0_0_1_2": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_main_2_0_0_0_0_1_2_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_main_2_0_0_0_1": {
+            "width": "auto",
+            "height": "auto"
+          },
+          "responsive_main_3": {
+            "minWidth": 0,
+            "minHeight": 0,
+            "overflowX": "hidden"
+          },
+          "responsive_main_3_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_main_3_0_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_main_3_0_0_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_main_3_0_0_0_0": {
+            "minWidth": 0,
+            "minHeight": 0,
+            "overflowX": "hidden"
+          },
+          "responsive_main_3_0_0_0_0_0": {
+            "minWidth": 0,
+            "width": "100%",
+            "maxWidth": "100%"
+          },
+          "responsive_main_3_0_0_0_0_1": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_main_3_0_0_0_0_1_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_main_3_0_0_0_0_1_0_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_main_3_0_0_0_0_1_0_1": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_main_3_0_0_0_0_1_0_2": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_main_3_0_0_0_0_1_0_3": {
+            "minWidth": 0,
+            "height": "auto",
+            "minHeight": 44.3,
+            "maxWidth": "100%"
+          },
+          "responsive_main_3_0_0_0_0_1_1": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_main_3_0_0_0_0_1_1_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_main_3_0_0_0_0_1_1_1": {
+            "minWidth": 0,
+            "columns": [
+              {
+                "size": "flex",
+                "value": 157.0
+              },
+              {
+                "size": "flex",
+                "value": 157.0
+              }
+            ],
+            "rows": [
+              "auto",
+              "auto"
+            ],
+            "maxWidth": "100%"
+          },
+          "responsive_main_3_0_0_0_0_1_1_1_0": {
+            "minWidth": 0,
+            "width": "100%",
+            "height": "auto",
+            "minHeight": 65,
+            "maxWidth": "100%"
+          },
+          "responsive_main_3_0_0_0_0_1_1_1_1": {
+            "minWidth": 0,
+            "width": "100%",
+            "height": "auto",
+            "minHeight": 65,
+            "maxWidth": "100%"
+          },
+          "responsive_main_3_0_0_0_0_1_1_1_2": {
+            "minWidth": 0,
+            "width": "100%",
+            "height": "auto",
+            "minHeight": 65,
+            "maxWidth": "100%"
+          },
+          "responsive_main_3_0_0_0_0_1_1_1_3": {
+            "minWidth": 0,
+            "width": "100%",
+            "height": "auto",
+            "minHeight": 65,
+            "maxWidth": "100%"
+          },
+          "responsive_main_3_0_0_0_0_1_2": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_main_3_0_0_0_0_1_2_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_main_3_0_0_0_1": {
+            "width": "auto",
+            "height": "auto"
+          },
+          "responsive_main_0_1": {
+            "height": "auto",
+            "minHeight": 0,
+            "flexGrow": 1,
+            "flexBasis": "auto",
+            "overflowY": "visible"
+          },
+          "responsive_main_1_1": {
+            "height": "auto",
+            "minHeight": 0,
+            "flexGrow": 1,
+            "flexBasis": "auto",
+            "overflowY": "visible"
+          },
+          "responsive_main_2_1": {
+            "height": "auto",
+            "minHeight": 0,
+            "flexGrow": 1,
+            "flexBasis": "auto",
+            "overflowY": "visible"
+          },
+          "responsive_main_3_1": {
+            "height": "auto",
+            "minHeight": 0,
+            "flexGrow": 1,
+            "flexBasis": "auto",
+            "overflowY": "visible"
+          },
+          "layout_spacing_main_0_0_0_0_0_1": {
+            "paddingTop": 0,
+            "paddingRight": 0,
+            "paddingBottom": 0,
+            "paddingLeft": 0
+          },
+          "layout_spacing_main_1_0_0_0_0_1": {
+            "paddingTop": 0,
+            "paddingRight": 0,
+            "paddingBottom": 0,
+            "paddingLeft": 0
+          },
+          "layout_spacing_main_2_0_0_0_0_1": {
+            "paddingTop": 0,
+            "paddingRight": 0,
+            "paddingBottom": 0,
+            "paddingLeft": 0
+          },
+          "layout_spacing_main_3_0_0_0_0_1": {
+            "paddingTop": 0,
+            "paddingRight": 0,
+            "paddingBottom": 0,
+            "paddingLeft": 0
+          }
+        }
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": 0,
+      "name": "Sem plano",
+      "conditions": [
+        {
+          "ref": "context.studentPlan",
+          "in": [
+            "none"
+          ]
+        }
+      ],
+      "structureRef": 0,
+      "navigationRef": 0
+    },
+    {
+      "id": 1,
+      "name": "Pagamento pendente",
+      "conditions": [
+        {
+          "ref": "context.studentPlan",
+          "in": [
+            "pending"
+          ]
+        }
+      ],
+      "structureRef": 0,
+      "navigationRef": 1
+    },
+    {
+      "id": 2,
+      "name": "Plano ativo",
+      "conditions": [
+        {
+          "ref": "context.studentPlan",
+          "in": [
+            "active"
+          ]
+        }
+      ],
+      "structureRef": 0,
+      "navigationRef": 2
+    },
+    {
+      "id": 3,
+      "name": "Plano vencido",
+      "conditions": [
+        {
+          "ref": "context.studentPlan",
+          "in": [
+            "expired"
+          ]
+        }
+      ],
+      "structureRef": 0,
+      "navigationRef": 3
+    }
+  ],
+  "navigation": [
+    {
+      "id": 0,
+      "contexts": [],
+      "routes": [],
+      "entries": [],
+      "exits": []
+    },
+    {
+      "id": 1,
+      "contexts": [],
+      "routes": [],
+      "entries": [],
+      "exits": []
+    },
+    {
+      "id": 2,
+      "contexts": [],
+      "routes": [],
+      "entries": [],
+      "exits": []
+    },
+    {
+      "id": 3,
+      "contexts": [],
+      "routes": [],
+      "entries": [],
+      "exits": []
+    }
+  ],
+  "interactions": [
+    {
+      "id": "action_s0_header_0",
+      "origin": {
+        "nodeRef": "header_0",
+        "event": "click"
+      },
+      "conditions": [],
+      "actions": [
+        {
+          "id": 0,
+          "type": "set",
+          "targetRef": "local.menuOpen",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "action_s0_menu_0_0",
+      "origin": {
+        "nodeRef": "menu_0_0",
+        "event": "click"
+      },
+      "conditions": [],
+      "actions": [
+        {
+          "id": 0,
+          "type": "set",
+          "targetRef": "local.menuOpen",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": "action_s1_header_0",
+      "origin": {
+        "nodeRef": "header_0",
+        "event": "click"
+      },
+      "conditions": [],
+      "actions": [
+        {
+          "id": 0,
+          "type": "set",
+          "targetRef": "local.menuOpen",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "action_s1_menu_0_0",
+      "origin": {
+        "nodeRef": "menu_0_0",
+        "event": "click"
+      },
+      "conditions": [],
+      "actions": [
+        {
+          "id": 0,
+          "type": "set",
+          "targetRef": "local.menuOpen",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": "action_s2_header_0",
+      "origin": {
+        "nodeRef": "header_0",
+        "event": "click"
+      },
+      "conditions": [],
+      "actions": [
+        {
+          "id": 0,
+          "type": "set",
+          "targetRef": "local.menuOpen",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "action_s2_menu_1_0",
+      "origin": {
+        "nodeRef": "menu_1_0",
+        "event": "click"
+      },
+      "conditions": [],
+      "actions": [
+        {
+          "id": 0,
+          "type": "set",
+          "targetRef": "local.menuOpen",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": "action_s3_header_0",
+      "origin": {
+        "nodeRef": "header_0",
+        "event": "click"
+      },
+      "conditions": [],
+      "actions": [
+        {
+          "id": 0,
+          "type": "set",
+          "targetRef": "local.menuOpen",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "action_s3_menu_0_0",
+      "origin": {
+        "nodeRef": "menu_0_0",
+        "event": "click"
+      },
+      "conditions": [],
+      "actions": [
+        {
+          "id": 0,
+          "type": "set",
+          "targetRef": "local.menuOpen",
+          "value": false
+        }
+      ]
+    }
+  ],
+  "data": {
+    "values": {
+      "menuContext": {
+        "studentPlan": "none",
+        "officeLink": "none",
+        "oab": "valid",
+        "online": true,
+        "availabilityLabel": "Online",
+        "availabilityDescription": "Recebendo novas solicitações",
+        "profile": "client",
+        "profileLabel": "Cliente",
+        "initials": "CL",
+        "accountName": "Cliente",
+        "accountRole": "MINHA CONTA"
+      }
+    },
+    "local": {
+      "menuOpen": false
+    },
+    "fields": [],
+    "sources": [],
+    "operations": []
+  },
+  "mocks": []
+}

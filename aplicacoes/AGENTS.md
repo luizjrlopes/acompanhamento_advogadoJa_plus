@@ -1,3 +1,5 @@
-# Aplicações — V1
+# Entrada obrigatória — aplicações
+Leia CONTRATO_MOCK.md, os dois manuais em docs/, a matriz COMP e os AGENTS da raiz do Projeto 16. Preserve Q001–Q097, IDs e referência visual. O escopo desta entrega é fundação/prova técnica, não implementação comercial. Não criar fixtures operacionais em Next.js/Flutter, nem executar HTML como UI comercial. Não instalar versões sem COMP-001/002/003. Não promover o painel local a API ou expor dados administrativos. Não alterar contrato, seeds, testes ou referências para ocultar regressões. Divergência de autoridade: ver docs/FRONTEIRAS.md. Validar e registrar cada incremento na governança principal; nenhuma aprovação automática.
 
-Respeitar AGENTS.md da raiz e Central M10. Front e Mock compartilham contrato; não editar `_mock` ou `public/projeto_14` gerados. Reutilizar componentes, estilo, rotas e catálogo. Mock apenas com dados fictícios; integração real não homologada. Consultar RELATORIO_SINCRONIZACAO.md.
+## Atualização de topologia
+A orientação vigente do responsável é API Mock direta por padrão ou API backend real por configuração explícita. Não recriar o proxy anterior; ver docs/API_DUPLA.md. Preservar contrato comum, isolar cookies e dados, não expor chave administrativa ao frontend, não fabricar sucesso. COMP e conciliação formal permanecem pendentes.

@@ -1,0 +1,15 @@
+'use client';
+import styled from 'styled-components';
+export const Frame=styled.div`min-height:100dvh;display:flex;flex-direction:column;`;
+export const Title=styled.h1`font-size:18px;padding:16px;text-align:center;background:white;border-bottom:1px solid #dbe2eb;`;
+export const Content=styled.main`width:min(100%,540px);margin:0 auto;padding:24px 16px;display:grid;gap:16px;`;
+export const Card=styled.section`background:white;border:1px solid #dbe2eb;border-radius:12px;padding:20px;display:grid;gap:16px;`;
+export const Form=styled.form`display:grid;gap:14px;`;
+export const Field=styled.label`display:grid;gap:6px;font-size:14px;`;
+export const Input=styled.input`width:100%;min-height:46px;border:1px solid #cbd5e1;border-radius:8px;padding:10px 12px;background:white;color:#10233f;`;
+export const Select=styled.select`width:100%;min-height:46px;border:1px solid #cbd5e1;border-radius:8px;padding:10px;background:white;`;
+export const Button=styled.button`min-height:48px;padding:12px 16px;border-radius:8px;border:1px solid #10233f;background:#10233f;color:white;font-weight:700;`;
+export const Secondary=styled(Button)`background:white;color:#10233f;`;
+export const Notice=styled.p`color:#9d2525;font-size:14px;line-height:1.5;`;
+export const LinkButton=styled.button`background:none;border:0;color:#10233f;text-decoration:underline;padding:8px;`;
+export const Row=styled.div`display:flex;gap:8px;align-items:center;flex-wrap:wrap;`;

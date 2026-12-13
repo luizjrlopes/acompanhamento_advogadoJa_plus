@@ -1,0 +1,843 @@
+{
+  "groups": [
+    [
+      "Compartilhadas",
+      [
+        "splash",
+        "welcome",
+        "login",
+        "account_type",
+        "identification",
+        "consents",
+        "registration_legal_document",
+        "registration_review",
+        "registration_complete",
+        "password_recovery",
+        "password_reset"
+      ]
+    ],
+    [
+      "Jornada Cliente",
+      [
+        "client_onboarding_location",
+        "client_location_unavailable",
+        "client_location_manual",
+        "client_location_confirm",
+        "client_contact_preferences",
+        "client_onboarding_complete",
+        "client_home"
+      ]
+    ],
+    [
+      "Jornada Advogado",
+      [
+        "lawyer_professional",
+        "office_intent",
+        "office_create_onboarding",
+        "lawyer_review",
+        "lawyer_onboarding_complete",
+        "lawyer_home"
+      ]
+    ],
+    [
+      "Cliente · pós-Home",
+      [
+        "professional_profile",
+        "contact_confirm",
+        "client_request_detail",
+        "map_empty",
+        "client_requests",
+        "external_contact_notice",
+        "client_contacts",
+        "call_confirm",
+        "external_return",
+        "cancel_confirm",
+        "request_close",
+        "experience_review",
+        "client_profile",
+        "profile_edit",
+        "profile_saved",
+        "client_settings",
+        "settings_saved",
+        "delete_confirm",
+        "delete_done"
+      ]
+    ],
+    [
+      "Advogado · pós-Home",
+      [
+        "lawyer_validacao_da_oab",
+        "oab_review",
+        "oab_fix",
+        "oab_ok",
+        "lawyer_atendimentos",
+        "home_empty",
+        "lawyer_disponibilidade",
+        "lawyer_agenda_semanal",
+        "lawyer_preferencias_de_atendimento",
+        "availability_ok",
+        "radius",
+        "lawyer_solicitacoes_recebidas",
+        "lawyer_analise_da_solicitacao",
+        "lawyer_aceitar_contato",
+        "accepted",
+        "lawyer_contato_liberado",
+        "contact_external",
+        "requests_accepted",
+        "close_lawyer",
+        "closed_lawyer",
+        "no_attend",
+        "ongoing",
+        "lawyer_recusar_solicitacao",
+        "refused",
+        "requests_refused",
+        "lawyer_meu_perfil",
+        "academic_edit",
+        "profile_ok",
+        "professional_edit",
+        "lawyer_pagamento",
+        "lawyer_assinatura",
+        "lawyer_historico_de_assinatura",
+        "lawyer_configuracoes",
+        "lawyer_consentimentos",
+        "consents_saved",
+        "lawyer_termos_e_privacidade",
+        "law_support"
+      ]
+    ],
+    [
+      "Escritório",
+      [
+        "office_link",
+        "office_create",
+        "office_created",
+        "office_home",
+        "office_equipe_juridica",
+        "office_adicionar_advogado",
+        "office_invited",
+        "office_member",
+        "office_invites",
+        "office_distribuicao_interna",
+        "distribution_saved",
+        "office_data",
+        "office_edit",
+        "office_saved",
+        "office_overview_distribution",
+        "office_overview_team",
+        "office_team_full",
+        "office_rejected",
+        "office_invitation"
+      ]
+    ],
+    [
+      "Estudante",
+      [
+        "student_checkout",
+        "student_subscription",
+        "student_academic",
+        "student_complete",
+        "student_home",
+        "student_catalog",
+        "student_course",
+        "course_external",
+        "student_courses",
+        "student_history",
+        "student_access",
+        "student_plan"
+      ]
+    ],
+    [
+      "IA Jurídica",
+      [
+        "ia_home",
+        "ia_results",
+        "ia_read_1",
+        "ia_empty",
+        "ia_history",
+        "ia_saved",
+        "ia_credits",
+        "ia_limit",
+        "ia_read_2"
+      ]
+    ],
+    [
+      "Compartilhadas · pós-Home",
+      [
+        "plans",
+        "legal_document",
+        "client_support",
+        "support_contact",
+        "support_tickets",
+        "support_help",
+        "notifications",
+        "ticket_detail",
+        "ticket_sent",
+        "exit_confirm"
+      ]
+    ]
+  ],
+  "pages": [
+    {
+      "id": "splash",
+      "grupo": "Compartilhadas",
+      "arquivo": "telas/compartilhadas/splash.json"
+    },
+    {
+      "id": "welcome",
+      "grupo": "Compartilhadas",
+      "arquivo": "telas/compartilhadas/welcome.json"
+    },
+    {
+      "id": "login",
+      "grupo": "Compartilhadas",
+      "arquivo": "telas/compartilhadas/login.json"
+    },
+    {
+      "id": "account_type",
+      "grupo": "Compartilhadas",
+      "arquivo": "telas/compartilhadas/account_type.json"
+    },
+    {
+      "id": "identification",
+      "grupo": "Compartilhadas",
+      "arquivo": "telas/compartilhadas/identification.json"
+    },
+    {
+      "id": "consents",
+      "grupo": "Compartilhadas",
+      "arquivo": "telas/compartilhadas/consents.json"
+    },
+    {
+      "id": "registration_legal_document",
+      "grupo": "Compartilhadas",
+      "arquivo": "telas/compartilhadas/registration_legal_document.json"
+    },
+    {
+      "id": "registration_review",
+      "grupo": "Compartilhadas",
+      "arquivo": "telas/compartilhadas/registration_review.json"
+    },
+    {
+      "id": "registration_complete",
+      "grupo": "Compartilhadas",
+      "arquivo": "telas/compartilhadas/registration_complete.json"
+    },
+    {
+      "id": "password_recovery",
+      "grupo": "Compartilhadas",
+      "arquivo": "telas/compartilhadas/password_recovery.json"
+    },
+    {
+      "id": "password_reset",
+      "grupo": "Compartilhadas",
+      "arquivo": "telas/compartilhadas/password_reset.json"
+    },
+    {
+      "id": "client_onboarding_location",
+      "grupo": "Jornada Cliente",
+      "arquivo": "telas/cliente/client_onboarding_location.json"
+    },
+    {
+      "id": "client_location_unavailable",
+      "grupo": "Jornada Cliente",
+      "arquivo": "telas/cliente/client_location_unavailable.json"
+    },
+    {
+      "id": "client_location_manual",
+      "grupo": "Jornada Cliente",
+      "arquivo": "telas/cliente/client_location_manual.json"
+    },
+    {
+      "id": "client_location_confirm",
+      "grupo": "Jornada Cliente",
+      "arquivo": "telas/cliente/client_location_confirm.json"
+    },
+    {
+      "id": "client_contact_preferences",
+      "grupo": "Jornada Cliente",
+      "arquivo": "telas/cliente/client_contact_preferences.json"
+    },
+    {
+      "id": "client_onboarding_complete",
+      "grupo": "Jornada Cliente",
+      "arquivo": "telas/cliente/client_onboarding_complete.json"
+    },
+    {
+      "id": "client_home",
+      "grupo": "Jornada Cliente",
+      "arquivo": "telas/cliente/client_home.json"
+    },
+    {
+      "id": "lawyer_professional",
+      "grupo": "Jornada Advogado",
+      "arquivo": "telas/advogado/lawyer_professional.json"
+    },
+    {
+      "id": "office_intent",
+      "grupo": "Jornada Advogado",
+      "arquivo": "telas/advogado/office_intent.json"
+    },
+    {
+      "id": "office_create_onboarding",
+      "grupo": "Jornada Advogado",
+      "arquivo": "telas/advogado/office_create_onboarding.json"
+    },
+    {
+      "id": "lawyer_review",
+      "grupo": "Jornada Advogado",
+      "arquivo": "telas/advogado/lawyer_review.json"
+    },
+    {
+      "id": "lawyer_onboarding_complete",
+      "grupo": "Jornada Advogado",
+      "arquivo": "telas/advogado/lawyer_onboarding_complete.json"
+    },
+    {
+      "id": "lawyer_home",
+      "grupo": "Jornada Advogado",
+      "arquivo": "telas/advogado/lawyer_home.json"
+    },
+    {
+      "id": "professional_profile",
+      "grupo": "Cliente · pós-Home",
+      "arquivo": "telas/cliente/professional_profile.json"
+    },
+    {
+      "id": "contact_confirm",
+      "grupo": "Cliente · pós-Home",
+      "arquivo": "telas/cliente/contact_confirm.json"
+    },
+    {
+      "id": "client_request_detail",
+      "grupo": "Cliente · pós-Home",
+      "arquivo": "telas/cliente/client_request_detail.json"
+    },
+    {
+      "id": "map_empty",
+      "grupo": "Cliente · pós-Home",
+      "arquivo": "telas/cliente/map_empty.json"
+    },
+    {
+      "id": "client_requests",
+      "grupo": "Cliente · pós-Home",
+      "arquivo": "telas/cliente/client_requests.json"
+    },
+    {
+      "id": "external_contact_notice",
+      "grupo": "Cliente · pós-Home",
+      "arquivo": "telas/cliente/external_contact_notice.json"
+    },
+    {
+      "id": "client_contacts",
+      "grupo": "Cliente · pós-Home",
+      "arquivo": "telas/cliente/client_contacts.json"
+    },
+    {
+      "id": "call_confirm",
+      "grupo": "Cliente · pós-Home",
+      "arquivo": "telas/cliente/call_confirm.json"
+    },
+    {
+      "id": "external_return",
+      "grupo": "Cliente · pós-Home",
+      "arquivo": "telas/cliente/external_return.json"
+    },
+    {
+      "id": "cancel_confirm",
+      "grupo": "Cliente · pós-Home",
+      "arquivo": "telas/cliente/cancel_confirm.json"
+    },
+    {
+      "id": "request_close",
+      "grupo": "Cliente · pós-Home",
+      "arquivo": "telas/cliente/request_close.json"
+    },
+    {
+      "id": "experience_review",
+      "grupo": "Cliente · pós-Home",
+      "arquivo": "telas/cliente/experience_review.json"
+    },
+    {
+      "id": "client_profile",
+      "grupo": "Cliente · pós-Home",
+      "arquivo": "telas/cliente/client_profile.json"
+    },
+    {
+      "id": "profile_edit",
+      "grupo": "Cliente · pós-Home",
+      "arquivo": "telas/cliente/profile_edit.json"
+    },
+    {
+      "id": "profile_saved",
+      "grupo": "Cliente · pós-Home",
+      "arquivo": "telas/cliente/profile_saved.json"
+    },
+    {
+      "id": "plans",
+      "grupo": "Compartilhadas · pós-Home",
+      "arquivo": "telas/compartilhadas/plans.json"
+    },
+    {
+      "id": "student_checkout",
+      "grupo": "Estudante",
+      "arquivo": "telas/estudante/student_checkout.json"
+    },
+    {
+      "id": "student_subscription",
+      "grupo": "Estudante",
+      "arquivo": "telas/estudante/student_subscription.json"
+    },
+    {
+      "id": "student_academic",
+      "grupo": "Estudante",
+      "arquivo": "telas/estudante/student_academic.json"
+    },
+    {
+      "id": "student_complete",
+      "grupo": "Estudante",
+      "arquivo": "telas/estudante/student_complete.json"
+    },
+    {
+      "id": "student_home",
+      "grupo": "Estudante",
+      "arquivo": "telas/estudante/student_home.json"
+    },
+    {
+      "id": "student_catalog",
+      "grupo": "Estudante",
+      "arquivo": "telas/estudante/student_catalog.json"
+    },
+    {
+      "id": "student_course",
+      "grupo": "Estudante",
+      "arquivo": "telas/estudante/student_course.json"
+    },
+    {
+      "id": "course_external",
+      "grupo": "Estudante",
+      "arquivo": "telas/estudante/course_external.json"
+    },
+    {
+      "id": "student_courses",
+      "grupo": "Estudante",
+      "arquivo": "telas/estudante/student_courses.json"
+    },
+    {
+      "id": "student_history",
+      "grupo": "Estudante",
+      "arquivo": "telas/estudante/student_history.json"
+    },
+    {
+      "id": "student_access",
+      "grupo": "Estudante",
+      "arquivo": "telas/estudante/student_access.json"
+    },
+    {
+      "id": "student_plan",
+      "grupo": "Estudante",
+      "arquivo": "telas/estudante/student_plan.json"
+    },
+    {
+      "id": "client_settings",
+      "grupo": "Cliente · pós-Home",
+      "arquivo": "telas/cliente/client_settings.json"
+    },
+    {
+      "id": "legal_document",
+      "grupo": "Compartilhadas · pós-Home",
+      "arquivo": "telas/compartilhadas/legal_document.json"
+    },
+    {
+      "id": "client_support",
+      "grupo": "Compartilhadas · pós-Home",
+      "arquivo": "telas/compartilhadas/client_support.json"
+    },
+    {
+      "id": "support_contact",
+      "grupo": "Compartilhadas · pós-Home",
+      "arquivo": "telas/compartilhadas/support_contact.json"
+    },
+    {
+      "id": "support_tickets",
+      "grupo": "Compartilhadas · pós-Home",
+      "arquivo": "telas/compartilhadas/support_tickets.json"
+    },
+    {
+      "id": "support_help",
+      "grupo": "Compartilhadas · pós-Home",
+      "arquivo": "telas/compartilhadas/support_help.json"
+    },
+    {
+      "id": "notifications",
+      "grupo": "Compartilhadas · pós-Home",
+      "arquivo": "telas/compartilhadas/notifications.json"
+    },
+    {
+      "id": "settings_saved",
+      "grupo": "Cliente · pós-Home",
+      "arquivo": "telas/cliente/settings_saved.json"
+    },
+    {
+      "id": "ticket_detail",
+      "grupo": "Compartilhadas · pós-Home",
+      "arquivo": "telas/compartilhadas/ticket_detail.json"
+    },
+    {
+      "id": "ticket_sent",
+      "grupo": "Compartilhadas · pós-Home",
+      "arquivo": "telas/compartilhadas/ticket_sent.json"
+    },
+    {
+      "id": "exit_confirm",
+      "grupo": "Compartilhadas · pós-Home",
+      "arquivo": "telas/compartilhadas/exit_confirm.json"
+    },
+    {
+      "id": "delete_confirm",
+      "grupo": "Cliente · pós-Home",
+      "arquivo": "telas/cliente/delete_confirm.json"
+    },
+    {
+      "id": "delete_done",
+      "grupo": "Cliente · pós-Home",
+      "arquivo": "telas/cliente/delete_done.json"
+    },
+    {
+      "id": "lawyer_validacao_da_oab",
+      "grupo": "Advogado · pós-Home",
+      "arquivo": "telas/advogado/lawyer_validacao_da_oab.json"
+    },
+    {
+      "id": "oab_review",
+      "grupo": "Advogado · pós-Home",
+      "arquivo": "telas/advogado/oab_review.json"
+    },
+    {
+      "id": "oab_fix",
+      "grupo": "Advogado · pós-Home",
+      "arquivo": "telas/advogado/oab_fix.json"
+    },
+    {
+      "id": "oab_ok",
+      "grupo": "Advogado · pós-Home",
+      "arquivo": "telas/advogado/oab_ok.json"
+    },
+    {
+      "id": "lawyer_atendimentos",
+      "grupo": "Advogado · pós-Home",
+      "arquivo": "telas/advogado/lawyer_atendimentos.json"
+    },
+    {
+      "id": "home_empty",
+      "grupo": "Advogado · pós-Home",
+      "arquivo": "telas/advogado/home_empty.json"
+    },
+    {
+      "id": "lawyer_disponibilidade",
+      "grupo": "Advogado · pós-Home",
+      "arquivo": "telas/advogado/lawyer_disponibilidade.json"
+    },
+    {
+      "id": "lawyer_agenda_semanal",
+      "grupo": "Advogado · pós-Home",
+      "arquivo": "telas/advogado/lawyer_agenda_semanal.json"
+    },
+    {
+      "id": "lawyer_preferencias_de_atendimento",
+      "grupo": "Advogado · pós-Home",
+      "arquivo": "telas/advogado/lawyer_preferencias_de_atendimento.json"
+    },
+    {
+      "id": "availability_ok",
+      "grupo": "Advogado · pós-Home",
+      "arquivo": "telas/advogado/availability_ok.json"
+    },
+    {
+      "id": "radius",
+      "grupo": "Advogado · pós-Home",
+      "arquivo": "telas/advogado/radius.json"
+    },
+    {
+      "id": "lawyer_solicitacoes_recebidas",
+      "grupo": "Advogado · pós-Home",
+      "arquivo": "telas/advogado/lawyer_solicitacoes_recebidas.json"
+    },
+    {
+      "id": "lawyer_analise_da_solicitacao",
+      "grupo": "Advogado · pós-Home",
+      "arquivo": "telas/advogado/lawyer_analise_da_solicitacao.json"
+    },
+    {
+      "id": "lawyer_aceitar_contato",
+      "grupo": "Advogado · pós-Home",
+      "arquivo": "telas/advogado/lawyer_aceitar_contato.json"
+    },
+    {
+      "id": "accepted",
+      "grupo": "Advogado · pós-Home",
+      "arquivo": "telas/advogado/accepted.json"
+    },
+    {
+      "id": "lawyer_contato_liberado",
+      "grupo": "Advogado · pós-Home",
+      "arquivo": "telas/advogado/lawyer_contato_liberado.json"
+    },
+    {
+      "id": "contact_external",
+      "grupo": "Advogado · pós-Home",
+      "arquivo": "telas/advogado/contact_external.json"
+    },
+    {
+      "id": "requests_accepted",
+      "grupo": "Advogado · pós-Home",
+      "arquivo": "telas/advogado/requests_accepted.json"
+    },
+    {
+      "id": "close_lawyer",
+      "grupo": "Advogado · pós-Home",
+      "arquivo": "telas/advogado/close_lawyer.json"
+    },
+    {
+      "id": "closed_lawyer",
+      "grupo": "Advogado · pós-Home",
+      "arquivo": "telas/advogado/closed_lawyer.json"
+    },
+    {
+      "id": "no_attend",
+      "grupo": "Advogado · pós-Home",
+      "arquivo": "telas/advogado/no_attend.json"
+    },
+    {
+      "id": "ongoing",
+      "grupo": "Advogado · pós-Home",
+      "arquivo": "telas/advogado/ongoing.json"
+    },
+    {
+      "id": "lawyer_recusar_solicitacao",
+      "grupo": "Advogado · pós-Home",
+      "arquivo": "telas/advogado/lawyer_recusar_solicitacao.json"
+    },
+    {
+      "id": "refused",
+      "grupo": "Advogado · pós-Home",
+      "arquivo": "telas/advogado/refused.json"
+    },
+    {
+      "id": "requests_refused",
+      "grupo": "Advogado · pós-Home",
+      "arquivo": "telas/advogado/requests_refused.json"
+    },
+    {
+      "id": "lawyer_meu_perfil",
+      "grupo": "Advogado · pós-Home",
+      "arquivo": "telas/advogado/lawyer_meu_perfil.json"
+    },
+    {
+      "id": "academic_edit",
+      "grupo": "Advogado · pós-Home",
+      "arquivo": "telas/advogado/academic_edit.json"
+    },
+    {
+      "id": "profile_ok",
+      "grupo": "Advogado · pós-Home",
+      "arquivo": "telas/advogado/profile_ok.json"
+    },
+    {
+      "id": "professional_edit",
+      "grupo": "Advogado · pós-Home",
+      "arquivo": "telas/advogado/professional_edit.json"
+    },
+    {
+      "id": "lawyer_pagamento",
+      "grupo": "Advogado · pós-Home",
+      "arquivo": "telas/advogado/lawyer_pagamento.json"
+    },
+    {
+      "id": "lawyer_assinatura",
+      "grupo": "Advogado · pós-Home",
+      "arquivo": "telas/advogado/lawyer_assinatura.json"
+    },
+    {
+      "id": "lawyer_historico_de_assinatura",
+      "grupo": "Advogado · pós-Home",
+      "arquivo": "telas/advogado/lawyer_historico_de_assinatura.json"
+    },
+    {
+      "id": "office_link",
+      "grupo": "Escritório",
+      "arquivo": "telas/escritorio/office_link.json"
+    },
+    {
+      "id": "office_create",
+      "grupo": "Escritório",
+      "arquivo": "telas/escritorio/office_create.json"
+    },
+    {
+      "id": "office_created",
+      "grupo": "Escritório",
+      "arquivo": "telas/escritorio/office_created.json"
+    },
+    {
+      "id": "office_home",
+      "grupo": "Escritório",
+      "arquivo": "telas/escritorio/office_home.json"
+    },
+    {
+      "id": "office_equipe_juridica",
+      "grupo": "Escritório",
+      "arquivo": "telas/escritorio/office_equipe_juridica.json"
+    },
+    {
+      "id": "office_adicionar_advogado",
+      "grupo": "Escritório",
+      "arquivo": "telas/escritorio/office_adicionar_advogado.json"
+    },
+    {
+      "id": "office_invited",
+      "grupo": "Escritório",
+      "arquivo": "telas/escritorio/office_invited.json"
+    },
+    {
+      "id": "office_member",
+      "grupo": "Escritório",
+      "arquivo": "telas/escritorio/office_member.json"
+    },
+    {
+      "id": "office_invites",
+      "grupo": "Escritório",
+      "arquivo": "telas/escritorio/office_invites.json"
+    },
+    {
+      "id": "office_distribuicao_interna",
+      "grupo": "Escritório",
+      "arquivo": "telas/escritorio/office_distribuicao_interna.json"
+    },
+    {
+      "id": "distribution_saved",
+      "grupo": "Escritório",
+      "arquivo": "telas/escritorio/distribution_saved.json"
+    },
+    {
+      "id": "office_data",
+      "grupo": "Escritório",
+      "arquivo": "telas/escritorio/office_data.json"
+    },
+    {
+      "id": "office_edit",
+      "grupo": "Escritório",
+      "arquivo": "telas/escritorio/office_edit.json"
+    },
+    {
+      "id": "office_saved",
+      "grupo": "Escritório",
+      "arquivo": "telas/escritorio/office_saved.json"
+    },
+    {
+      "id": "office_overview_distribution",
+      "grupo": "Escritório",
+      "arquivo": "telas/escritorio/office_overview_distribution.json"
+    },
+    {
+      "id": "office_overview_team",
+      "grupo": "Escritório",
+      "arquivo": "telas/escritorio/office_overview_team.json"
+    },
+    {
+      "id": "office_team_full",
+      "grupo": "Escritório",
+      "arquivo": "telas/escritorio/office_team_full.json"
+    },
+    {
+      "id": "office_rejected",
+      "grupo": "Escritório",
+      "arquivo": "telas/escritorio/office_rejected.json"
+    },
+    {
+      "id": "lawyer_configuracoes",
+      "grupo": "Advogado · pós-Home",
+      "arquivo": "telas/advogado/lawyer_configuracoes.json"
+    },
+    {
+      "id": "office_invitation",
+      "grupo": "Escritório",
+      "arquivo": "telas/escritorio/office_invitation.json"
+    },
+    {
+      "id": "ia_home",
+      "grupo": "IA Jurídica",
+      "arquivo": "telas/ia_juridica/ia_home.json"
+    },
+    {
+      "id": "ia_results",
+      "grupo": "IA Jurídica",
+      "arquivo": "telas/ia_juridica/ia_results.json"
+    },
+    {
+      "id": "ia_read_1",
+      "grupo": "IA Jurídica",
+      "arquivo": "telas/ia_juridica/ia_read_1.json"
+    },
+    {
+      "id": "ia_empty",
+      "grupo": "IA Jurídica",
+      "arquivo": "telas/ia_juridica/ia_empty.json"
+    },
+    {
+      "id": "ia_history",
+      "grupo": "IA Jurídica",
+      "arquivo": "telas/ia_juridica/ia_history.json"
+    },
+    {
+      "id": "ia_saved",
+      "grupo": "IA Jurídica",
+      "arquivo": "telas/ia_juridica/ia_saved.json"
+    },
+    {
+      "id": "ia_credits",
+      "grupo": "IA Jurídica",
+      "arquivo": "telas/ia_juridica/ia_credits.json"
+    },
+    {
+      "id": "ia_limit",
+      "grupo": "IA Jurídica",
+      "arquivo": "telas/ia_juridica/ia_limit.json"
+    },
+    {
+      "id": "ia_read_2",
+      "grupo": "IA Jurídica",
+      "arquivo": "telas/ia_juridica/ia_read_2.json"
+    },
+    {
+      "id": "lawyer_consentimentos",
+      "grupo": "Advogado · pós-Home",
+      "arquivo": "telas/advogado/lawyer_consentimentos.json"
+    },
+    {
+      "id": "consents_saved",
+      "grupo": "Advogado · pós-Home",
+      "arquivo": "telas/advogado/consents_saved.json"
+    },
+    {
+      "id": "lawyer_termos_e_privacidade",
+      "grupo": "Advogado · pós-Home",
+      "arquivo": "telas/advogado/lawyer_termos_e_privacidade.json"
+    },
+    {
+      "id": "law_support",
+      "grupo": "Advogado · pós-Home",
+      "arquivo": "telas/advogado/law_support.json"
+    }
+  ],
+  "layouts": {
+    "base": "componentes/layout_base.json"
+  },
+  "components": {
+    "header": "componentes/header.json",
+    "title_header": "componentes/title_header.json",
+    "brand": "componentes/brand.json",
+    "menu_drawer": "componentes/menu_drawer.json",
+    "plan_card": "componentes/plan_card.json",
+    "plan_detail": "componentes/plan_detail.json",
+    "legal_draft": "componentes/legal_draft.json"
+  }
+}

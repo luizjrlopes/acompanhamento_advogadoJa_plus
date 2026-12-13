@@ -1,0 +1,311 @@
+[
+  {
+    "id": "auth",
+    "title": "Inicialização e autenticação",
+    "scope": "Abertura, sessão, autenticação, recuperação e validações de Login. Login social adiado (botões visíveis e desabilitados); reenvio operacional de confirmação definido em C01-D13; cadastro comum e documentos legais seguem pendentes em C01-P05.",
+    "pageRefs": [
+      "splash",
+      "welcome",
+      "login",
+      "password_recovery",
+      "password_reset"
+    ],
+    "decisionRefs": [
+      "C01-D01",
+      "C01-D02",
+      "C01-D03",
+      "C01-P04",
+      "C01-P05",
+      "C01-D09",
+      "C01-P06",
+      "C01-D10",
+      "C01-D11",
+      "C01-D12",
+      "C01-D13"
+    ],
+    "definition": "A regra de entrada é compartilhada pelas telas. Ver decisões vinculadas; não presumir que a proposta já está no Front.\n\n## Diretriz transversal de implementação\nUma definição funcional e visual, três estruturas: HTML/JS declarativo, Next.js/Node.js/MongoDB e Flutter/Firebase. Reutilizar os recursos nativos e existentes; priorizar plano gratuito e evitar Cloud Functions, serviços pagos, operações e armazenamento redundantes. Registrar por decisão bibliotecas, limites, alternativas de baixo custo, impacto lógico dos dados e lacunas de paridade. Não introduzir serviço faturável ou mudar plano sem aprovação. A recuperação de senha exemplifica esta diretriz em C01-D09/C01-P06.\n\nA confirmação do e-mail antes do primeiro acesso é obrigatória (C01-D10); detalhes técnicos e estados visuais ainda em revisão.\n\nValidações, mensagens, carregamento e disponibilidade de reenvio no Login aprovados (C01-D11). Detalhes operacionais de reenvio definidos em C01-D13; link inválido/reutilizado e redação final seguem em C01-P05. Login social adiado conforme C01-D12; manter os botões visíveis e desabilitados, com roteiro de implementação futura para as três estruturas."
+  },
+  {
+    "id": "signup",
+    "title": "Cadastro comum",
+    "scope": "Escolha do perfil, identificação, consentimentos, revisão e conclusão.",
+    "pageRefs": [
+      "account_type",
+      "identification",
+      "consents",
+      "registration_review",
+      "registration_complete",
+      "registration_legal_document"
+    ],
+    "decisionRefs": [
+      "C01-D03",
+      "C01-P05",
+      "C01-D10",
+      "C01-D13"
+    ],
+    "definition": "Bloco ainda em revisão. Preservar a sequência de cadastro e retorno ao Login como proposta de jornada; validar campos e regras no Front.\n\nA confirmação do e-mail antes do primeiro acesso é obrigatória (C01-D10); detalhes de reenvio/validade definidos em C01-D13; cadastro e documentos legais permanecem em C01-P05."
+  },
+  {
+    "id": "onboarding",
+    "title": "Onboarding do Cliente",
+    "scope": "Localização, confirmação, preferências opcionais e conclusão.",
+    "pageRefs": [
+      "client_onboarding_location",
+      "client_location_manual",
+      "client_location_confirm",
+      "client_location_unavailable",
+      "client_contact_preferences",
+      "client_onboarding_complete"
+    ],
+    "decisionRefs": [
+      "C01-D02",
+      "C01-D03",
+      "C01-D04",
+      "C01-D05",
+      "C01-D06",
+      "C01-D07",
+      "C01-D08",
+      "C01-P01",
+      "C01-P02",
+      "C01-P03",
+      "C01-P04"
+    ],
+    "definition": "Persistência, localização e preferências são regras transversais deste bloco. As decisões vinculadas são a fonte; pendências não são aprovações."
+  },
+  {
+    "id": "home",
+    "title": "Chegada à Home Cliente",
+    "scope": "Fim de C01; busca e atendimento ficam fora deste estudo.",
+    "pageRefs": [
+      "client_home"
+    ],
+    "decisionRefs": [
+      "C01-D01",
+      "C01-D08"
+    ],
+    "definition": "A Home é o limite desta jornada. Seu comportamento funcional pós-entrada permanece a revisar."
+  },
+  {
+    "id": "access-profile",
+    "title": "Acesso e perfis",
+    "scope": "Telas vinculadas às linhas C02, C03, C09, A03, A08, A02.",
+    "pageRefs": [
+      "splash",
+      "welcome",
+      "login",
+      "client_home",
+      "password_recovery",
+      "password_reset",
+      "client_profile",
+      "profile_edit",
+      "profile_saved",
+      "lawyer_validacao_da_oab",
+      "oab_review",
+      "oab_fix",
+      "oab_ok",
+      "lawyer_home",
+      "lawyer_atendimentos",
+      "home_empty",
+      "lawyer_meu_perfil",
+      "academic_edit",
+      "profile_ok",
+      "professional_edit"
+    ],
+    "decisionRefs": [],
+    "definition": "Agrupamento das funcionalidades existentes, para leitura e curadoria. Não redefine permissões, preços ou regras de negócio."
+  },
+  {
+    "id": "search",
+    "title": "Busca, localização e disponibilidade",
+    "scope": "Telas vinculadas às linhas C04, A04.",
+    "pageRefs": [
+      "client_home",
+      "professional_profile",
+      "contact_confirm",
+      "client_request_detail",
+      "map_empty",
+      "lawyer_disponibilidade",
+      "lawyer_agenda_semanal",
+      "lawyer_preferencias_de_atendimento",
+      "availability_ok",
+      "radius"
+    ],
+    "decisionRefs": [],
+    "definition": "Agrupamento das funcionalidades existentes, para leitura e curadoria. Não redefine permissões, preços ou regras de negócio."
+  },
+  {
+    "id": "requests",
+    "title": "Solicitações, contatos e atendimentos",
+    "scope": "Telas vinculadas às linhas C05, C06, C07, C08, A05, A06, A07, H01.",
+    "pageRefs": [
+      "client_requests",
+      "client_request_detail",
+      "client_home",
+      "professional_profile",
+      "external_contact_notice",
+      "client_contacts",
+      "call_confirm",
+      "external_return",
+      "cancel_confirm",
+      "request_close",
+      "experience_review",
+      "lawyer_atendimentos",
+      "lawyer_solicitacoes_recebidas",
+      "lawyer_analise_da_solicitacao",
+      "lawyer_aceitar_contato",
+      "accepted",
+      "lawyer_contato_liberado",
+      "contact_external",
+      "requests_accepted",
+      "close_lawyer",
+      "closed_lawyer",
+      "no_attend",
+      "ongoing",
+      "lawyer_recusar_solicitacao",
+      "refused",
+      "requests_refused",
+      "contact_confirm",
+      "plans",
+      "lawyer_pagamento",
+      "lawyer_assinatura"
+    ],
+    "decisionRefs": [],
+    "definition": "Agrupamento das funcionalidades existentes, para leitura e curadoria. Não redefine permissões, preços ou regras de negócio."
+  },
+  {
+    "id": "professional-onboarding",
+    "title": "Onboarding profissional",
+    "scope": "Telas vinculadas às linhas A01.",
+    "pageRefs": [
+      "splash",
+      "welcome",
+      "login",
+      "account_type",
+      "identification",
+      "consents",
+      "registration_review",
+      "registration_complete",
+      "lawyer_professional",
+      "office_intent",
+      "lawyer_review",
+      "lawyer_onboarding_complete",
+      "lawyer_home",
+      "office_create_onboarding"
+    ],
+    "decisionRefs": [],
+    "definition": "Agrupamento das funcionalidades existentes, para leitura e curadoria. Não redefine permissões, preços ou regras de negócio."
+  },
+  {
+    "id": "subscriptions",
+    "title": "Planos, benefícios e assinaturas",
+    "scope": "Telas vinculadas às linhas C10, A09.",
+    "pageRefs": [
+      "plans",
+      "student_checkout",
+      "student_subscription",
+      "student_academic",
+      "student_complete",
+      "lawyer_pagamento",
+      "lawyer_assinatura",
+      "lawyer_historico_de_assinatura"
+    ],
+    "decisionRefs": [],
+    "definition": "Agrupamento das funcionalidades existentes, para leitura e curadoria. Não redefine permissões, preços ou regras de negócio."
+  },
+  {
+    "id": "education",
+    "title": "Área Estudante",
+    "scope": "Telas vinculadas às linhas C11, A12.",
+    "pageRefs": [
+      "student_home",
+      "student_catalog",
+      "student_course",
+      "course_external",
+      "student_courses",
+      "student_academic",
+      "student_subscription",
+      "student_history",
+      "student_access",
+      "student_plan",
+      "student_checkout"
+    ],
+    "decisionRefs": [],
+    "definition": "Agrupamento das funcionalidades existentes, para leitura e curadoria. Não redefine permissões, preços ou regras de negócio."
+  },
+  {
+    "id": "office",
+    "title": "Escritórios e vínculos",
+    "scope": "Telas vinculadas às linhas A10, A11.",
+    "pageRefs": [
+      "office_link",
+      "office_create",
+      "office_created",
+      "office_home",
+      "office_equipe_juridica",
+      "office_adicionar_advogado",
+      "office_invited",
+      "office_member",
+      "office_invites",
+      "office_distribuicao_interna",
+      "distribution_saved",
+      "office_data",
+      "office_edit",
+      "office_saved",
+      "office_overview_distribution",
+      "office_overview_team",
+      "office_team_full",
+      "office_rejected",
+      "lawyer_configuracoes",
+      "office_invitation"
+    ],
+    "decisionRefs": [],
+    "definition": "Agrupamento das funcionalidades existentes, para leitura e curadoria. Não redefine permissões, preços ou regras de negócio."
+  },
+  {
+    "id": "legal-ai",
+    "title": "IA Jurídica",
+    "scope": "Telas vinculadas às linhas A13.",
+    "pageRefs": [
+      "ia_home",
+      "ia_results",
+      "ia_read_1",
+      "ia_empty",
+      "ia_history",
+      "ia_saved",
+      "ia_credits",
+      "ia_limit",
+      "ia_read_2"
+    ],
+    "decisionRefs": [],
+    "definition": "Agrupamento das funcionalidades existentes, para leitura e curadoria. Não redefine permissões, preços ou regras de negócio."
+  },
+  {
+    "id": "settings",
+    "title": "Configurações, notificações e conta",
+    "scope": "Telas vinculadas às linhas C12, C13, A14, A15.",
+    "pageRefs": [
+      "client_settings",
+      "legal_document",
+      "client_support",
+      "support_contact",
+      "support_tickets",
+      "support_help",
+      "notifications",
+      "settings_saved",
+      "ticket_detail",
+      "ticket_sent",
+      "exit_confirm",
+      "client_profile",
+      "delete_confirm",
+      "delete_done",
+      "lawyer_configuracoes",
+      "lawyer_consentimentos",
+      "consents_saved",
+      "lawyer_termos_e_privacidade",
+      "law_support",
+      "lawyer_analise_da_solicitacao"
+    ],
+    "decisionRefs": [],
+    "definition": "Agrupamento das funcionalidades existentes, para leitura e curadoria. Não redefine permissões, preços ou regras de negócio."
+  }
+]

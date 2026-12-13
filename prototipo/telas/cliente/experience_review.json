@@ -1,0 +1,2583 @@
+{
+  "identity": {
+    "id": "experience_review",
+    "type": "page",
+    "name": "Avaliar experiência"
+  },
+  "classification": {
+    "profileRef": "client",
+    "namespace": [
+      "client",
+      "experience_review"
+    ],
+    "journeys": []
+  },
+  "structure": [
+    {
+      "id": 0,
+      "elements": {
+        "id": "column_s0",
+        "type": "column",
+        "styleRefs": [
+          "style_1",
+          "responsive_column_s0"
+        ],
+        "children": [
+          {
+            "id": "shared_header_grid_s0_0",
+            "componentRef": "header",
+            "properties": {
+              "layoutRegion": "header",
+              "subtitle": {
+                "ref": "context.profileLabel"
+              },
+              "showMenu": true,
+              "showNotifications": true,
+              "menuNodeRef": "abrir_menu_s0_0_0",
+              "notificationsNodeRef": "notificacoes_s0_0_2",
+              "notificationIcon": "@AJ_ASSET:15",
+              "notificationCount": {
+                "ref": "context.notificationCount"
+              }
+            }
+          },
+          {
+            "id": "shared_title_0",
+            "componentRef": "title_header",
+            "properties": {
+              "title": "Avaliar atendimento",
+              "layoutRegion": "title"
+            }
+          },
+          {
+            "id": "scroll_s0_2",
+            "type": "scroll",
+            "styleRefs": [
+              "style_16",
+              "responsive_scroll_s0_2",
+              "responsive_scroll_s0_2_1"
+            ],
+            "children": [
+              {
+                "id": "base",
+                "type": "container",
+                "styleRefs": [
+                  "style_17",
+                  "responsive_base"
+                ],
+                "children": [
+                  {
+                    "id": "page_content",
+                    "type": "container",
+                    "styleRefs": [
+                      "style_17",
+                      "responsive_page_content"
+                    ],
+                    "children": [
+                      {
+                        "id": "page_root",
+                        "type": "stack",
+                        "styleRefs": [
+                          "style_18",
+                          "responsive_page_root"
+                        ],
+                        "children": [
+                          {
+                            "id": "page_scroll",
+                            "type": "scroll",
+                            "styleRefs": [
+                              "style_19",
+                              "responsive_page_scroll"
+                            ],
+                            "children": [
+                              {
+                                "id": "n2",
+                                "type": "container",
+                                "styleRefs": [
+                                  "style_20",
+                                  "responsive_n2"
+                                ]
+                              },
+                              {
+                                "id": "v328",
+                                "type": "container",
+                                "styleRefs": [
+                                  "style_21",
+                                  "responsive_v328",
+                                  "layout_spacing_v328"
+                                ],
+                                "children": [
+                                  {
+                                    "id": "v247",
+                                    "type": "container",
+                                    "styleRefs": [
+                                      "style_22",
+                                      "responsive_v247",
+                                      "layout_spacing_v247"
+                                    ],
+                                    "children": [
+                                      {
+                                        "id": "v248",
+                                        "type": "container",
+                                        "styleRefs": [
+                                          "style_23",
+                                          "responsive_v248"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "v249",
+                                            "type": "text",
+                                            "styleRefs": [
+                                              "style_24",
+                                              "responsive_v249"
+                                            ],
+                                            "text": "ATENDIMENTO ENCERRADO"
+                                          },
+                                          {
+                                            "id": "v250",
+                                            "type": "text",
+                                            "styleRefs": [
+                                              "style_25",
+                                              "responsive_v250"
+                                            ],
+                                            "text": "Avalie sua experiência",
+                                            "properties": {
+                                              "role": "heading",
+                                              "level": 1
+                                            }
+                                          },
+                                          {
+                                            "id": "v251",
+                                            "type": "text",
+                                            "styleRefs": [
+                                              "style_26",
+                                              "responsive_v251"
+                                            ],
+                                            "text": "Sua avaliação ajuda a representar a experiência de atendimento. Ela não avalia o resultado jurídico da causa."
+                                          }
+                                        ],
+                                        "properties": {
+                                          "role": "region"
+                                        }
+                                      },
+                                      {
+                                        "id": "v252",
+                                        "type": "row",
+                                        "styleRefs": [
+                                          "style_27",
+                                          "responsive_v252"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "v253",
+                                            "type": "grid",
+                                            "styleRefs": [
+                                              "style_28",
+                                              "responsive_v253"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "text_s0_2_0_0_0_0_1_0_1_0_0",
+                                                "type": "text",
+                                                "text": "AS",
+                                                "styleRefs": [
+                                                  "responsive_text_s0_2_0_0_0_0_1_0_1_0_0"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "v254",
+                                            "type": "container",
+                                            "styleRefs": [
+                                              "style_29",
+                                              "responsive_v254"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "v255",
+                                                "type": "text",
+                                                "styleRefs": [
+                                                  "style_30",
+                                                  "responsive_v255"
+                                                ],
+                                                "text": "Dra. Ana Souza"
+                                              },
+                                              {
+                                                "id": "v256",
+                                                "type": "text",
+                                                "styleRefs": [
+                                                  "style_31",
+                                                  "responsive_v256"
+                                                ],
+                                                "text": "OAB/SP 123456"
+                                              }
+                                            ]
+                                          }
+                                        ],
+                                        "properties": {
+                                          "role": "region",
+                                          "accessibleName": "Profissional avaliado"
+                                        }
+                                      },
+                                      {
+                                        "id": "v257",
+                                        "type": "form",
+                                        "styleRefs": [
+                                          "style_32",
+                                          "responsive_v257"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "v258",
+                                            "type": "container",
+                                            "styleRefs": [
+                                              "style_33",
+                                              "responsive_v258"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "v259",
+                                                "type": "container",
+                                                "styleRefs": [
+                                                  "style_29",
+                                                  "responsive_v259"
+                                                ],
+                                                "children": [
+                                                  {
+                                                    "id": "v260",
+                                                    "type": "container",
+                                                    "styleRefs": [
+                                                      "style_34",
+                                                      "responsive_v260"
+                                                    ],
+                                                    "children": [
+                                                      {
+                                                        "id": "v261",
+                                                        "type": "text",
+                                                        "styleRefs": [
+                                                          "style_35",
+                                                          "responsive_v261"
+                                                        ],
+                                                        "text": "Avaliação geral",
+                                                        "properties": {
+                                                          "role": "heading",
+                                                          "level": 2
+                                                        }
+                                                      },
+                                                      {
+                                                        "id": "v262",
+                                                        "type": "text",
+                                                        "styleRefs": [
+                                                          "style_36",
+                                                          "responsive_v262"
+                                                        ],
+                                                        "text": "Como você avalia a experiência de atendimento?"
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    "id": "v263",
+                                                    "type": "stack",
+                                                    "styleRefs": [
+                                                      "style_34",
+                                                      "responsive_v263"
+                                                    ],
+                                                    "children": [
+                                                      {
+                                                        "id": "v264",
+                                                        "type": "text",
+                                                        "styleRefs": [
+                                                          "style_37",
+                                                          "responsive_v264"
+                                                        ],
+                                                        "text": "Avaliação geral de 1 a 5 estrelas"
+                                                      },
+                                                      {
+                                                        "id": "v265",
+                                                        "type": "row",
+                                                        "styleRefs": [
+                                                          "style_38",
+                                                          "responsive_v265"
+                                                        ],
+                                                        "children": [
+                                                          {
+                                                            "id": "v266",
+                                                            "type": "input",
+                                                            "styleRefs": [
+                                                              "style_39"
+                                                            ],
+                                                            "value": {
+                                                              "ref": "data.v266"
+                                                            },
+                                                            "properties": {
+                                                              "type": "radio",
+                                                              "name": "overallRating",
+                                                              "required": true,
+                                                              "fieldName": "overall-5"
+                                                            }
+                                                          },
+                                                          {
+                                                            "id": "v267",
+                                                            "type": "text",
+                                                            "styleRefs": [
+                                                              "style_40",
+                                                              "responsive_v267"
+                                                            ],
+                                                            "text": "★",
+                                                            "properties": {
+                                                              "role": "label",
+                                                              "labelFor": "overall-5"
+                                                            }
+                                                          },
+                                                          {
+                                                            "id": "v268",
+                                                            "type": "input",
+                                                            "styleRefs": [
+                                                              "style_39"
+                                                            ],
+                                                            "value": {
+                                                              "ref": "data.v268"
+                                                            },
+                                                            "properties": {
+                                                              "type": "radio",
+                                                              "name": "overallRating",
+                                                              "fieldName": "overall-4"
+                                                            }
+                                                          },
+                                                          {
+                                                            "id": "v269",
+                                                            "type": "text",
+                                                            "styleRefs": [
+                                                              "style_40",
+                                                              "responsive_v269"
+                                                            ],
+                                                            "text": "★",
+                                                            "properties": {
+                                                              "role": "label",
+                                                              "labelFor": "overall-4"
+                                                            }
+                                                          },
+                                                          {
+                                                            "id": "v270",
+                                                            "type": "input",
+                                                            "styleRefs": [
+                                                              "style_39"
+                                                            ],
+                                                            "value": {
+                                                              "ref": "data.v270"
+                                                            },
+                                                            "properties": {
+                                                              "type": "radio",
+                                                              "name": "overallRating",
+                                                              "fieldName": "overall-3"
+                                                            }
+                                                          },
+                                                          {
+                                                            "id": "v271",
+                                                            "type": "text",
+                                                            "styleRefs": [
+                                                              "style_40",
+                                                              "responsive_v271"
+                                                            ],
+                                                            "text": "★",
+                                                            "properties": {
+                                                              "role": "label",
+                                                              "labelFor": "overall-3"
+                                                            }
+                                                          },
+                                                          {
+                                                            "id": "v272",
+                                                            "type": "input",
+                                                            "styleRefs": [
+                                                              "style_39"
+                                                            ],
+                                                            "value": {
+                                                              "ref": "data.v272"
+                                                            },
+                                                            "properties": {
+                                                              "type": "radio",
+                                                              "name": "overallRating",
+                                                              "fieldName": "overall-2"
+                                                            }
+                                                          },
+                                                          {
+                                                            "id": "v273",
+                                                            "type": "text",
+                                                            "styleRefs": [
+                                                              "style_40",
+                                                              "responsive_v273"
+                                                            ],
+                                                            "text": "★",
+                                                            "properties": {
+                                                              "role": "label",
+                                                              "labelFor": "overall-2"
+                                                            }
+                                                          },
+                                                          {
+                                                            "id": "v274",
+                                                            "type": "input",
+                                                            "styleRefs": [
+                                                              "style_39"
+                                                            ],
+                                                            "value": {
+                                                              "ref": "data.v274"
+                                                            },
+                                                            "properties": {
+                                                              "type": "radio",
+                                                              "name": "overallRating",
+                                                              "fieldName": "overall-1"
+                                                            }
+                                                          },
+                                                          {
+                                                            "id": "v275",
+                                                            "type": "text",
+                                                            "styleRefs": [
+                                                              "style_40",
+                                                              "responsive_v275"
+                                                            ],
+                                                            "text": "★",
+                                                            "properties": {
+                                                              "role": "label",
+                                                              "labelFor": "overall-1"
+                                                            }
+                                                          }
+                                                        ],
+                                                        "properties": {
+                                                          "accessibleName": "Avaliação geral"
+                                                        }
+                                                      },
+                                                      {
+                                                        "id": "v276",
+                                                        "type": "text",
+                                                        "styleRefs": [
+                                                          "style_41",
+                                                          "responsive_v276"
+                                                        ],
+                                                        "text": "Obrigatório · 1 a 5 estrelas"
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            ],
+                                            "properties": {
+                                              "role": "region"
+                                            }
+                                          },
+                                          {
+                                            "id": "v277",
+                                            "type": "container",
+                                            "styleRefs": [
+                                              "style_33",
+                                              "responsive_v277"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "v278",
+                                                "type": "container",
+                                                "styleRefs": [
+                                                  "style_29",
+                                                  "responsive_v278"
+                                                ],
+                                                "children": [
+                                                  {
+                                                    "id": "v279",
+                                                    "type": "container",
+                                                    "styleRefs": [
+                                                      "style_34",
+                                                      "responsive_v279"
+                                                    ],
+                                                    "children": [
+                                                      {
+                                                        "id": "v280",
+                                                        "type": "text",
+                                                        "styleRefs": [
+                                                          "style_35",
+                                                          "responsive_v280"
+                                                        ],
+                                                        "text": "Clareza",
+                                                        "properties": {
+                                                          "role": "heading",
+                                                          "level": 2
+                                                        }
+                                                      },
+                                                      {
+                                                        "id": "v281",
+                                                        "type": "text",
+                                                        "styleRefs": [
+                                                          "style_36",
+                                                          "responsive_v281"
+                                                        ],
+                                                        "text": "As orientações e explicações foram claras?"
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    "id": "v282",
+                                                    "type": "stack",
+                                                    "styleRefs": [
+                                                      "style_34",
+                                                      "responsive_v282"
+                                                    ],
+                                                    "children": [
+                                                      {
+                                                        "id": "v283",
+                                                        "type": "text",
+                                                        "styleRefs": [
+                                                          "style_42",
+                                                          "responsive_v283"
+                                                        ],
+                                                        "text": "Nota de clareza de 1 a 5 estrelas"
+                                                      },
+                                                      {
+                                                        "id": "v284",
+                                                        "type": "row",
+                                                        "styleRefs": [
+                                                          "style_38",
+                                                          "responsive_v284"
+                                                        ],
+                                                        "children": [
+                                                          {
+                                                            "id": "v285",
+                                                            "type": "input",
+                                                            "styleRefs": [
+                                                              "style_43"
+                                                            ],
+                                                            "value": {
+                                                              "ref": "data.v285"
+                                                            },
+                                                            "properties": {
+                                                              "type": "radio",
+                                                              "name": "clarityRating",
+                                                              "required": true,
+                                                              "fieldName": "clarity-5"
+                                                            }
+                                                          },
+                                                          {
+                                                            "id": "v286",
+                                                            "type": "text",
+                                                            "styleRefs": [
+                                                              "style_40",
+                                                              "responsive_v286"
+                                                            ],
+                                                            "text": "★",
+                                                            "properties": {
+                                                              "role": "label",
+                                                              "labelFor": "clarity-5"
+                                                            }
+                                                          },
+                                                          {
+                                                            "id": "v287",
+                                                            "type": "input",
+                                                            "styleRefs": [
+                                                              "style_43"
+                                                            ],
+                                                            "value": {
+                                                              "ref": "data.v287"
+                                                            },
+                                                            "properties": {
+                                                              "type": "radio",
+                                                              "name": "clarityRating",
+                                                              "fieldName": "clarity-4"
+                                                            }
+                                                          },
+                                                          {
+                                                            "id": "v288",
+                                                            "type": "text",
+                                                            "styleRefs": [
+                                                              "style_40",
+                                                              "responsive_v288"
+                                                            ],
+                                                            "text": "★",
+                                                            "properties": {
+                                                              "role": "label",
+                                                              "labelFor": "clarity-4"
+                                                            }
+                                                          },
+                                                          {
+                                                            "id": "v289",
+                                                            "type": "input",
+                                                            "styleRefs": [
+                                                              "style_43"
+                                                            ],
+                                                            "value": {
+                                                              "ref": "data.v289"
+                                                            },
+                                                            "properties": {
+                                                              "type": "radio",
+                                                              "name": "clarityRating",
+                                                              "fieldName": "clarity-3"
+                                                            }
+                                                          },
+                                                          {
+                                                            "id": "v290",
+                                                            "type": "text",
+                                                            "styleRefs": [
+                                                              "style_40",
+                                                              "responsive_v290"
+                                                            ],
+                                                            "text": "★",
+                                                            "properties": {
+                                                              "role": "label",
+                                                              "labelFor": "clarity-3"
+                                                            }
+                                                          },
+                                                          {
+                                                            "id": "v291",
+                                                            "type": "input",
+                                                            "styleRefs": [
+                                                              "style_43"
+                                                            ],
+                                                            "value": {
+                                                              "ref": "data.v291"
+                                                            },
+                                                            "properties": {
+                                                              "type": "radio",
+                                                              "name": "clarityRating",
+                                                              "fieldName": "clarity-2"
+                                                            }
+                                                          },
+                                                          {
+                                                            "id": "v292",
+                                                            "type": "text",
+                                                            "styleRefs": [
+                                                              "style_40",
+                                                              "responsive_v292"
+                                                            ],
+                                                            "text": "★",
+                                                            "properties": {
+                                                              "role": "label",
+                                                              "labelFor": "clarity-2"
+                                                            }
+                                                          },
+                                                          {
+                                                            "id": "v293",
+                                                            "type": "input",
+                                                            "styleRefs": [
+                                                              "style_43"
+                                                            ],
+                                                            "value": {
+                                                              "ref": "data.v293"
+                                                            },
+                                                            "properties": {
+                                                              "type": "radio",
+                                                              "name": "clarityRating",
+                                                              "fieldName": "clarity-1"
+                                                            }
+                                                          },
+                                                          {
+                                                            "id": "v294",
+                                                            "type": "text",
+                                                            "styleRefs": [
+                                                              "style_40",
+                                                              "responsive_v294"
+                                                            ],
+                                                            "text": "★",
+                                                            "properties": {
+                                                              "role": "label",
+                                                              "labelFor": "clarity-1"
+                                                            }
+                                                          }
+                                                        ],
+                                                        "properties": {
+                                                          "accessibleName": "Clareza"
+                                                        }
+                                                      },
+                                                      {
+                                                        "id": "v295",
+                                                        "type": "text",
+                                                        "styleRefs": [
+                                                          "style_41",
+                                                          "responsive_v295"
+                                                        ],
+                                                        "text": "Essa nota alimenta o indicador de clareza do perfil."
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            ],
+                                            "properties": {
+                                              "role": "region"
+                                            }
+                                          },
+                                          {
+                                            "id": "v296",
+                                            "type": "container",
+                                            "styleRefs": [
+                                              "style_33",
+                                              "responsive_v296"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "v297",
+                                                "type": "container",
+                                                "styleRefs": [
+                                                  "style_29",
+                                                  "responsive_v297"
+                                                ],
+                                                "children": [
+                                                  {
+                                                    "id": "v298",
+                                                    "type": "container",
+                                                    "styleRefs": [
+                                                      "style_34",
+                                                      "responsive_v298"
+                                                    ],
+                                                    "children": [
+                                                      {
+                                                        "id": "v299",
+                                                        "type": "text",
+                                                        "styleRefs": [
+                                                          "style_35",
+                                                          "responsive_v299"
+                                                        ],
+                                                        "text": "Tempo de resposta",
+                                                        "properties": {
+                                                          "role": "heading",
+                                                          "level": 2
+                                                        }
+                                                      },
+                                                      {
+                                                        "id": "v300",
+                                                        "type": "text",
+                                                        "styleRefs": [
+                                                          "style_36",
+                                                          "responsive_v300"
+                                                        ],
+                                                        "text": "Como você avalia o tempo de resposta durante o atendimento?"
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    "id": "v301",
+                                                    "type": "stack",
+                                                    "styleRefs": [
+                                                      "style_34",
+                                                      "responsive_v301"
+                                                    ],
+                                                    "children": [
+                                                      {
+                                                        "id": "v302",
+                                                        "type": "text",
+                                                        "styleRefs": [
+                                                          "style_44",
+                                                          "responsive_v302"
+                                                        ],
+                                                        "text": "Nota de tempo de resposta de 1 a 5 estrelas"
+                                                      },
+                                                      {
+                                                        "id": "v303",
+                                                        "type": "row",
+                                                        "styleRefs": [
+                                                          "style_38",
+                                                          "responsive_v303"
+                                                        ],
+                                                        "children": [
+                                                          {
+                                                            "id": "v304",
+                                                            "type": "input",
+                                                            "styleRefs": [
+                                                              "style_45"
+                                                            ],
+                                                            "value": {
+                                                              "ref": "data.v304"
+                                                            },
+                                                            "properties": {
+                                                              "type": "radio",
+                                                              "name": "responseTimeRating",
+                                                              "required": true,
+                                                              "fieldName": "response-5"
+                                                            }
+                                                          },
+                                                          {
+                                                            "id": "v305",
+                                                            "type": "text",
+                                                            "styleRefs": [
+                                                              "style_40",
+                                                              "responsive_v305"
+                                                            ],
+                                                            "text": "★",
+                                                            "properties": {
+                                                              "role": "label",
+                                                              "labelFor": "response-5"
+                                                            }
+                                                          },
+                                                          {
+                                                            "id": "v306",
+                                                            "type": "input",
+                                                            "styleRefs": [
+                                                              "style_45"
+                                                            ],
+                                                            "value": {
+                                                              "ref": "data.v306"
+                                                            },
+                                                            "properties": {
+                                                              "type": "radio",
+                                                              "name": "responseTimeRating",
+                                                              "fieldName": "response-4"
+                                                            }
+                                                          },
+                                                          {
+                                                            "id": "v307",
+                                                            "type": "text",
+                                                            "styleRefs": [
+                                                              "style_40",
+                                                              "responsive_v307"
+                                                            ],
+                                                            "text": "★",
+                                                            "properties": {
+                                                              "role": "label",
+                                                              "labelFor": "response-4"
+                                                            }
+                                                          },
+                                                          {
+                                                            "id": "v308",
+                                                            "type": "input",
+                                                            "styleRefs": [
+                                                              "style_45"
+                                                            ],
+                                                            "value": {
+                                                              "ref": "data.v308"
+                                                            },
+                                                            "properties": {
+                                                              "type": "radio",
+                                                              "name": "responseTimeRating",
+                                                              "fieldName": "response-3"
+                                                            }
+                                                          },
+                                                          {
+                                                            "id": "v309",
+                                                            "type": "text",
+                                                            "styleRefs": [
+                                                              "style_40",
+                                                              "responsive_v309"
+                                                            ],
+                                                            "text": "★",
+                                                            "properties": {
+                                                              "role": "label",
+                                                              "labelFor": "response-3"
+                                                            }
+                                                          },
+                                                          {
+                                                            "id": "v310",
+                                                            "type": "input",
+                                                            "styleRefs": [
+                                                              "style_45"
+                                                            ],
+                                                            "value": {
+                                                              "ref": "data.v310"
+                                                            },
+                                                            "properties": {
+                                                              "type": "radio",
+                                                              "name": "responseTimeRating",
+                                                              "fieldName": "response-2"
+                                                            }
+                                                          },
+                                                          {
+                                                            "id": "v311",
+                                                            "type": "text",
+                                                            "styleRefs": [
+                                                              "style_40",
+                                                              "responsive_v311"
+                                                            ],
+                                                            "text": "★",
+                                                            "properties": {
+                                                              "role": "label",
+                                                              "labelFor": "response-2"
+                                                            }
+                                                          },
+                                                          {
+                                                            "id": "v312",
+                                                            "type": "input",
+                                                            "styleRefs": [
+                                                              "style_45"
+                                                            ],
+                                                            "value": {
+                                                              "ref": "data.v312"
+                                                            },
+                                                            "properties": {
+                                                              "type": "radio",
+                                                              "name": "responseTimeRating",
+                                                              "fieldName": "response-1"
+                                                            }
+                                                          },
+                                                          {
+                                                            "id": "v313",
+                                                            "type": "text",
+                                                            "styleRefs": [
+                                                              "style_40",
+                                                              "responsive_v313"
+                                                            ],
+                                                            "text": "★",
+                                                            "properties": {
+                                                              "role": "label",
+                                                              "labelFor": "response-1"
+                                                            }
+                                                          }
+                                                        ],
+                                                        "properties": {
+                                                          "accessibleName": "Tempo de resposta"
+                                                        }
+                                                      },
+                                                      {
+                                                        "id": "v314",
+                                                        "type": "text",
+                                                        "styleRefs": [
+                                                          "style_41",
+                                                          "responsive_v314"
+                                                        ],
+                                                        "text": "Essa nota alimenta o indicador de tempo de resposta do perfil."
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            ],
+                                            "properties": {
+                                              "role": "region"
+                                            }
+                                          },
+                                          {
+                                            "id": "v315",
+                                            "type": "container",
+                                            "styleRefs": [
+                                              "style_33",
+                                              "responsive_v315"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "v316",
+                                                "type": "container",
+                                                "styleRefs": [
+                                                  "style_46",
+                                                  "responsive_v316"
+                                                ],
+                                                "children": [
+                                                  {
+                                                    "id": "v317",
+                                                    "type": "container",
+                                                    "styleRefs": [
+                                                      "style_47",
+                                                      "responsive_v317"
+                                                    ],
+                                                    "children": [
+                                                      {
+                                                        "id": "text_s0_2_0_0_0_0_1_0_2_3_0_0_0",
+                                                        "type": "text",
+                                                        "text": "Comentário",
+                                                        "styleRefs": [
+                                                          "responsive_text_s0_2_0_0_0_0_1_0_2_3_0_0_0"
+                                                        ]
+                                                      },
+                                                      {
+                                                        "id": "v318",
+                                                        "type": "text",
+                                                        "styleRefs": [
+                                                          "style_48",
+                                                          "responsive_v318"
+                                                        ],
+                                                        "text": "opcional"
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    "id": "v319",
+                                                    "type": "input",
+                                                    "styleRefs": [
+                                                      "style_49",
+                                                      "responsive_v319"
+                                                    ],
+                                                    "value": {
+                                                      "ref": "data.v319"
+                                                    },
+                                                    "properties": {
+                                                      "type": "multiline",
+                                                      "name": "comment",
+                                                      "placeholder": "Conte como foi o atendimento, sem incluir dados pessoais ou informações sensíveis do seu caso.",
+                                                      "fieldName": "evaluation-comment"
+                                                    }
+                                                  },
+                                                  {
+                                                    "id": "v320",
+                                                    "type": "text",
+                                                    "styleRefs": [
+                                                      "style_50",
+                                                      "responsive_v320"
+                                                    ],
+                                                    "text": "Até 600 caracteres. A regra de publicação/moderação do comentário será definida separadamente."
+                                                  }
+                                                ],
+                                                "properties": {
+                                                  "role": "label",
+                                                  "labelFor": "evaluation-comment"
+                                                }
+                                              }
+                                            ],
+                                            "properties": {
+                                              "role": "region"
+                                            }
+                                          },
+                                          {
+                                            "id": "v321",
+                                            "type": "grid",
+                                            "styleRefs": [
+                                              "style_51",
+                                              "responsive_v321"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "v322",
+                                                "type": "text",
+                                                "styleRefs": [
+                                                  "style_52",
+                                                  "responsive_v322"
+                                                ],
+                                                "text": "Importante"
+                                              },
+                                              {
+                                                "id": "v323",
+                                                "type": "text",
+                                                "styleRefs": [
+                                                  "style_53",
+                                                  "responsive_v323"
+                                                ],
+                                                "text": "A avaliação deve refletir atendimento, comunicação e experiência de contato. Não use a nota para indicar promessa de êxito ou resultado jurídico."
+                                              }
+                                            ],
+                                            "properties": {
+                                              "role": "region"
+                                            }
+                                          },
+                                          {
+                                            "id": "v324",
+                                            "type": "container",
+                                            "styleRefs": [
+                                              "style_54",
+                                              "responsive_v324"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "v325",
+                                                "type": "button",
+                                                "styleRefs": [
+                                                  "style_55",
+                                                  "responsive_v325"
+                                                ],
+                                                "text": "Enviar avaliação"
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "v326",
+                                            "type": "container",
+                                            "styleRefs": [
+                                              "style_56",
+                                              "responsive_v326"
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "v327",
+                                        "type": "button",
+                                        "styleRefs": [
+                                          "style_57",
+                                          "responsive_v327"
+                                        ],
+                                        "text": "Avaliar depois"
+                                      }
+                                    ],
+                                    "properties": {
+                                      "role": "main"
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "id": "n4",
+                            "type": "container",
+                            "styleRefs": [
+                              "style_58",
+                              "responsive_n4"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "properties": {
+              "layoutRegion": "main"
+            }
+          },
+          {
+            "id": "row_s0_menu",
+            "componentRef": "menu_drawer",
+            "properties": {
+              "layoutRegion": "overlay",
+              "closeNodeRef": "fechar_menu_s0_menu_0",
+              "logout": {
+                "label": "Sair",
+                "nodeRef": "sair_s0_menu_1_2_0_0"
+              },
+              "version": "Versão: 1.0.55",
+              "emergency": {
+                "label": "Disque 190",
+                "nodeRef": "disque_190_s0_menu_1_2_1"
+              }
+            },
+            "visibleWhen": {
+              "ref": "local.menuOpen"
+            }
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {
+          "style_1": {
+            "maxWidth": "100%",
+            "fontSize": 14.0,
+            "lineHeight": 20.3,
+            "backgroundColor": "#eef2f6",
+            "color": "#17283e",
+            "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "position": "relative",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "flexShrink": 0,
+            "width": "100%",
+            "minHeight": "100%",
+            "height": "100%"
+          },
+          "style_16": {
+            "backgroundColor": "#eef2f6",
+            "overflowY": "auto",
+            "flexGrow": 1,
+            "direction": "column",
+            "width": "100%",
+            "minHeight": 0
+          },
+          "style_17": {
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#000000",
+            "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%"
+          },
+          "style_18": {
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "backgroundColor": "#eef2f6",
+            "color": "#172033",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "position": "relative",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%"
+          },
+          "style_19": {
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "overflowY": "auto",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%"
+          },
+          "style_20": {
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "position": "sticky",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "zIndex": 10,
+            "width": 388,
+            "height": 0
+          },
+          "style_21": {
+            "paddingBottom": 18.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "backgroundColor": "#eef2f6",
+            "color": "#172033",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%",
+            "minHeight": "100%"
+          },
+          "style_22": {
+            "paddingTop": 22.0,
+            "paddingRight": 18.0,
+            "paddingBottom": 48.0,
+            "paddingLeft": 18.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%"
+          },
+          "style_23": {
+            "marginRight": 2.0,
+            "marginBottom": 18.0,
+            "marginLeft": 2.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400
+          },
+          "style_24": {
+            "marginBottom": 7.0,
+            "fontSize": 11.0,
+            "letterSpacing": 0.88,
+            "lineHeight": "normal",
+            "color": "#b88932",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 900,
+            "block": true,
+            "width": "100%"
+          },
+          "style_25": {
+            "fontSize": 24.0,
+            "lineHeight": 26.88,
+            "color": "#10233f",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 700,
+            "block": true,
+            "width": "100%"
+          },
+          "style_26": {
+            "marginTop": 9.0,
+            "fontSize": 13.0,
+            "lineHeight": 20.15,
+            "color": "#667085",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "block": true,
+            "width": "100%"
+          },
+          "style_27": {
+            "paddingTop": 17.0,
+            "paddingRight": 17.0,
+            "paddingBottom": 17.0,
+            "paddingLeft": 17.0,
+            "marginBottom": 12.0,
+            "gap": 12.0,
+            "rowGap": 12.0,
+            "columnGap": 12.0,
+            "borderTopWidth": 1.0,
+            "borderRightWidth": 1.0,
+            "borderBottomWidth": 1.0,
+            "borderLeftWidth": 1.0,
+            "borderTopLeftRadius": 16.0,
+            "borderTopRightRadius": 16.0,
+            "borderBottomLeftRadius": 16.0,
+            "borderBottomRightRadius": 16.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "borderTopColor": "#dbe3ee",
+            "borderTopStyle": "solid",
+            "borderRightColor": "#dbe3ee",
+            "borderRightStyle": "solid",
+            "borderBottomColor": "#dbe3ee",
+            "borderBottomStyle": "solid",
+            "borderLeftColor": "#dbe3ee",
+            "borderLeftStyle": "solid",
+            "backgroundColor": "#ffffff",
+            "color": "#172033",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "alignItems": "center",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400
+          },
+          "style_28": {
+            "borderTopLeftRadius": "50%",
+            "borderTopRightRadius": "50%",
+            "borderBottomLeftRadius": "50%",
+            "borderBottomRightRadius": "50%",
+            "fontSize": 13.0,
+            "lineHeight": "normal",
+            "backgroundColor": "#e8eef5",
+            "color": "#10233f",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "alignItems": "center",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 900,
+            "flexShrink": 0,
+            "flexBasis": 46.0,
+            "columns": [
+              46.0
+            ],
+            "rows": [
+              46.0
+            ],
+            "width": 46,
+            "height": 46,
+            "justifyItems": "center"
+          },
+          "style_29": {
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400
+          },
+          "style_30": {
+            "fontSize": 14.0,
+            "lineHeight": "normal",
+            "color": "#10233f",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 700,
+            "block": true,
+            "width": "100%"
+          },
+          "style_31": {
+            "marginTop": 3.0,
+            "fontSize": 11.0,
+            "lineHeight": "normal",
+            "color": "#667085",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "block": true,
+            "width": "100%"
+          },
+          "style_32": {
+            "gap": 12.0,
+            "rowGap": 12.0,
+            "columnGap": 12.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "columns": [
+              352.0
+            ],
+            "rows": [
+              138.0,
+              138.0,
+              156.0,
+              222.5,
+              87.0,
+              58.0,
+              0.0
+            ],
+            "layout": "grid"
+          },
+          "style_33": {
+            "paddingTop": 17.0,
+            "paddingRight": 17.0,
+            "paddingBottom": 17.0,
+            "paddingLeft": 17.0,
+            "borderTopWidth": 1.0,
+            "borderRightWidth": 1.0,
+            "borderBottomWidth": 1.0,
+            "borderLeftWidth": 1.0,
+            "borderTopLeftRadius": 16.0,
+            "borderTopRightRadius": 16.0,
+            "borderBottomLeftRadius": 16.0,
+            "borderBottomRightRadius": 16.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "borderTopColor": "#dbe3ee",
+            "borderTopStyle": "solid",
+            "borderRightColor": "#dbe3ee",
+            "borderRightStyle": "solid",
+            "borderBottomColor": "#dbe3ee",
+            "borderBottomStyle": "solid",
+            "borderLeftColor": "#dbe3ee",
+            "borderLeftStyle": "solid",
+            "backgroundColor": "#ffffff",
+            "color": "#172033",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%"
+          },
+          "style_34": {
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%"
+          },
+          "style_35": {
+            "fontSize": 15.0,
+            "lineHeight": "normal",
+            "color": "#10233f",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 700,
+            "block": true,
+            "width": "100%"
+          },
+          "style_36": {
+            "marginTop": 5.0,
+            "marginBottom": 12.0,
+            "fontSize": 12.0,
+            "lineHeight": 18.0,
+            "color": "#667085",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "block": true,
+            "width": "100%"
+          },
+          "style_37": {
+            "marginTop": -1.0,
+            "marginRight": -1.0,
+            "marginBottom": -1.0,
+            "marginLeft": -1.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "top": 299.16,
+            "right": 353.0,
+            "bottom": 335.84,
+            "left": 36.0,
+            "color": "#172033",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "whiteSpace": "nowrap",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "position": "absolute",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "block": true
+          },
+          "style_38": {
+            "gap": 4.0,
+            "rowGap": 4.0,
+            "columnGap": 4.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "justifyContent": "end",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "inline": true,
+            "width": 168.42
+          },
+          "style_39": {
+            "marginTop": 3.0,
+            "marginRight": 3.0,
+            "marginLeft": 5.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "top": 299.16,
+            "right": 343.0,
+            "bottom": 330.84,
+            "left": 36.0,
+            "color": "#000000",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "position": "absolute",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "opacity": 0
+          },
+          "style_40": {
+            "fontSize": 34.0,
+            "lineHeight": 34.0,
+            "color": "#c8d0da",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "block": true
+          },
+          "style_41": {
+            "marginTop": 5.0,
+            "fontSize": 10.0,
+            "lineHeight": "normal",
+            "color": "#667085",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "block": true,
+            "width": "100%"
+          },
+          "style_42": {
+            "marginTop": -1.0,
+            "marginRight": -1.0,
+            "marginBottom": -1.0,
+            "marginLeft": -1.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "top": 449.16,
+            "right": 353.0,
+            "bottom": 185.84,
+            "left": 36.0,
+            "color": "#172033",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "whiteSpace": "nowrap",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "position": "absolute",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "block": true
+          },
+          "style_43": {
+            "marginTop": 3.0,
+            "marginRight": 3.0,
+            "marginLeft": 5.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "top": 449.16,
+            "right": 343.0,
+            "bottom": 180.84,
+            "left": 36.0,
+            "color": "#000000",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "position": "absolute",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "opacity": 0
+          },
+          "style_44": {
+            "marginTop": -1.0,
+            "marginRight": -1.0,
+            "marginBottom": -1.0,
+            "marginLeft": -1.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "top": 617.16,
+            "right": 353.0,
+            "bottom": 17.84,
+            "left": 36.0,
+            "color": "#172033",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "whiteSpace": "nowrap",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "position": "absolute",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "block": true
+          },
+          "style_45": {
+            "marginTop": 3.0,
+            "marginRight": 3.0,
+            "marginLeft": 5.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "top": 617.16,
+            "right": 343.0,
+            "bottom": 12.84,
+            "left": 36.0,
+            "color": "#000000",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "position": "absolute",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "opacity": 0
+          },
+          "style_46": {
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "inline": true
+          },
+          "style_47": {
+            "marginBottom": 8.0,
+            "fontSize": 13.0,
+            "lineHeight": "normal",
+            "color": "#10233f",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 800,
+            "width": "100%"
+          },
+          "style_48": {
+            "fontSize": 10.0,
+            "lineHeight": "normal",
+            "color": "#667085",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 700,
+            "inline": true
+          },
+          "style_49": {
+            "paddingTop": 12.0,
+            "paddingRight": 13.0,
+            "paddingBottom": 12.0,
+            "paddingLeft": 13.0,
+            "minHeight": 120.0,
+            "borderTopWidth": 1.0,
+            "borderRightWidth": 1.0,
+            "borderBottomWidth": 1.0,
+            "borderLeftWidth": 1.0,
+            "borderTopLeftRadius": 12.0,
+            "borderTopRightRadius": 12.0,
+            "borderBottomLeftRadius": 12.0,
+            "borderBottomRightRadius": 12.0,
+            "fontSize": 13.0,
+            "lineHeight": 19.5,
+            "borderTopColor": "#dbe3ee",
+            "borderTopStyle": "solid",
+            "borderRightColor": "#dbe3ee",
+            "borderRightStyle": "solid",
+            "borderBottomColor": "#dbe3ee",
+            "borderBottomStyle": "solid",
+            "borderLeftColor": "#dbe3ee",
+            "borderLeftStyle": "solid",
+            "backgroundColor": "#ffffff",
+            "color": "#172033",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "whiteSpace": "pre-wrap",
+            "overflowWrap": "break-word",
+            "overflowY": "auto",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "inline": true,
+            "width": 316,
+            "height": 123.5
+          },
+          "style_50": {
+            "marginTop": 7.0,
+            "fontSize": 10.0,
+            "lineHeight": 14.5,
+            "color": "#667085",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "block": true,
+            "width": "100%"
+          },
+          "style_51": {
+            "paddingTop": 13.0,
+            "paddingRight": 14.0,
+            "paddingBottom": 13.0,
+            "paddingLeft": 14.0,
+            "gap": 4.0,
+            "rowGap": 4.0,
+            "columnGap": 4.0,
+            "borderTopLeftRadius": 13.0,
+            "borderTopRightRadius": 13.0,
+            "borderBottomLeftRadius": 13.0,
+            "borderBottomRightRadius": 13.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "backgroundColor": "#f3f6fa",
+            "color": "#172033",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "columns": [
+              324.0
+            ],
+            "rows": [
+              12.0,
+              45.0
+            ],
+            "width": "100%"
+          },
+          "style_52": {
+            "fontSize": 11.0,
+            "lineHeight": "normal",
+            "color": "#10233f",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 700,
+            "block": true
+          },
+          "style_53": {
+            "fontSize": 10.0,
+            "lineHeight": 15.0,
+            "color": "#667085",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "block": true
+          },
+          "style_54": {
+            "marginTop": 4.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%"
+          },
+          "style_55": {
+            "paddingTop": 14.0,
+            "paddingRight": 18.0,
+            "paddingBottom": 14.0,
+            "paddingLeft": 18.0,
+            "minHeight": 54.0,
+            "borderTopLeftRadius": 13.0,
+            "borderTopRightRadius": 13.0,
+            "borderBottomLeftRadius": 13.0,
+            "borderBottomRightRadius": 13.0,
+            "fontSize": 14.0,
+            "lineHeight": "normal",
+            "backgroundColor": "#10233f",
+            "color": "#ffffff",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "center",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 800,
+            "inline": true,
+            "width": 352,
+            "height": 54
+          },
+          "style_56": {
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": 352,
+            "height": 0
+          },
+          "style_57": {
+            "paddingTop": 12.0,
+            "paddingRight": 14.0,
+            "paddingBottom": 12.0,
+            "paddingLeft": 14.0,
+            "minHeight": 48.0,
+            "borderTopWidth": 1.0,
+            "borderRightWidth": 1.0,
+            "borderBottomWidth": 1.0,
+            "borderLeftWidth": 1.0,
+            "borderTopLeftRadius": 12.0,
+            "borderTopRightRadius": 12.0,
+            "borderBottomLeftRadius": 12.0,
+            "borderBottomRightRadius": 12.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "borderTopColor": "#dbe3ee",
+            "borderTopStyle": "solid",
+            "borderRightColor": "#dbe3ee",
+            "borderRightStyle": "solid",
+            "borderBottomColor": "#dbe3ee",
+            "borderBottomStyle": "solid",
+            "borderLeftColor": "#dbe3ee",
+            "borderLeftStyle": "solid",
+            "backgroundColor": "#ffffff",
+            "color": "#10233f",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "center",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 800,
+            "inline": true,
+            "width": 138.78,
+            "height": 48
+          },
+          "style_58": {
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "top": 0.0,
+            "right": 0.0,
+            "bottom": 0.0,
+            "left": 0.0,
+            "color": "#172033",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "position": "absolute",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400
+          },
+          "responsive_column_s0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_scroll_s0_2": {
+            "minWidth": 0,
+            "minHeight": 0,
+            "overflowX": "hidden"
+          },
+          "responsive_base": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_page_content": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_page_root": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_page_scroll": {
+            "minWidth": 0,
+            "minHeight": 0,
+            "overflowX": "hidden"
+          },
+          "responsive_n2": {
+            "minWidth": 0,
+            "width": "100%",
+            "maxWidth": "100%"
+          },
+          "responsive_v328": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_v247": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_v248": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_v249": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_v250": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_v251": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_v252": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_v253": {
+            "minWidth": 0,
+            "columns": [
+              {
+                "size": "flex",
+                "value": 46.0
+              }
+            ],
+            "rows": [
+              "auto"
+            ],
+            "maxWidth": "100%"
+          },
+          "responsive_text_s0_2_0_0_0_0_1_0_1_0_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_v254": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_v255": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_v256": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_v257": {
+            "minWidth": 0,
+            "columns": [
+              {
+                "size": "flex",
+                "value": 352.0
+              }
+            ],
+            "rows": [
+              "auto",
+              "auto",
+              "auto",
+              "auto",
+              "auto",
+              "auto",
+              "auto"
+            ],
+            "maxWidth": "100%"
+          },
+          "responsive_v258": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_v259": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_v260": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_v261": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_v262": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_v263": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_v264": {
+            "right": "auto",
+            "bottom": "auto",
+            "maxWidth": "calc(100% - 20px)"
+          },
+          "responsive_v265": {
+            "minWidth": 0,
+            "width": "100%",
+            "maxWidth": "100%"
+          },
+          "responsive_v267": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_v269": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_v271": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_v273": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_v275": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_v276": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_v277": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_v278": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_v279": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_v280": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_v281": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_v282": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_v283": {
+            "right": "auto",
+            "bottom": "auto",
+            "maxWidth": "calc(100% - 20px)"
+          },
+          "responsive_v284": {
+            "minWidth": 0,
+            "width": "100%",
+            "maxWidth": "100%"
+          },
+          "responsive_v286": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_v288": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_v290": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_v292": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_v294": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_v295": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_v296": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_v297": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_v298": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_v299": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_v300": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_v301": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_v302": {
+            "right": "auto",
+            "bottom": "auto",
+            "maxWidth": "calc(100% - 20px)"
+          },
+          "responsive_v303": {
+            "minWidth": 0,
+            "width": "100%",
+            "maxWidth": "100%"
+          },
+          "responsive_v305": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_v307": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_v309": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_v311": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_v313": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_v314": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_v315": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_v316": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_v317": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_text_s0_2_0_0_0_0_1_0_2_3_0_0_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_v318": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_v319": {
+            "minWidth": 0,
+            "width": "100%",
+            "height": "auto",
+            "minHeight": 123.5
+          },
+          "responsive_v320": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_v321": {
+            "minWidth": 0,
+            "columns": [
+              {
+                "size": "flex",
+                "value": 324.0
+              }
+            ],
+            "rows": [
+              "auto",
+              "auto"
+            ],
+            "maxWidth": "100%"
+          },
+          "responsive_v322": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_v323": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_v324": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_v325": {
+            "minWidth": 0,
+            "width": "100%",
+            "maxWidth": "100%",
+            "height": "auto",
+            "minHeight": 54
+          },
+          "responsive_v326": {
+            "minWidth": 0,
+            "width": "100%",
+            "maxWidth": "100%"
+          },
+          "responsive_v327": {
+            "minWidth": 0,
+            "height": "auto",
+            "minHeight": 48,
+            "maxWidth": "100%"
+          },
+          "responsive_n4": {
+            "width": "auto",
+            "height": "auto"
+          },
+          "responsive_scroll_s0_2_1": {
+            "height": "auto",
+            "minHeight": 0,
+            "flexGrow": 1,
+            "flexBasis": "auto",
+            "overflowY": "visible"
+          },
+          "layout_spacing_v328": {
+            "paddingBottom": 0
+          },
+          "layout_spacing_v247": {
+            "paddingTop": 0,
+            "paddingRight": 0,
+            "paddingBottom": 0,
+            "paddingLeft": 0
+          }
+        }
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": 0,
+      "name": "Avaliar experiência · Solicitação encerrada · exemplo",
+      "conditions": [],
+      "structureRef": 0,
+      "navigationRef": 0
+    }
+  ],
+  "navigation": [
+    {
+      "id": 0,
+      "contexts": [],
+      "routes": [],
+      "entries": [],
+      "exits": []
+    }
+  ],
+  "interactions": [
+    {
+      "id": "action_s0_abrir_menu_s0_0_0",
+      "origin": {
+        "nodeRef": "abrir_menu_s0_0_0",
+        "event": "click"
+      },
+      "conditions": [],
+      "actions": [
+        {
+          "id": 0,
+          "type": "set",
+          "targetRef": "local.menuOpen",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "action_s0_fechar_menu_s0_menu_0",
+      "origin": {
+        "nodeRef": "fechar_menu_s0_menu_0",
+        "event": "click"
+      },
+      "conditions": [],
+      "actions": [
+        {
+          "id": 0,
+          "type": "set",
+          "targetRef": "local.menuOpen",
+          "value": false
+        }
+      ]
+    }
+  ],
+  "data": {
+    "values": {
+      "v266": false,
+      "v268": false,
+      "v270": false,
+      "v272": false,
+      "v274": false,
+      "v285": false,
+      "v287": false,
+      "v289": false,
+      "v291": false,
+      "v293": false,
+      "v304": false,
+      "v306": false,
+      "v308": false,
+      "v310": false,
+      "v312": false,
+      "v319": "",
+      "menuContext": {
+        "studentPlan": "none",
+        "officeLink": "none",
+        "oab": "valid",
+        "online": true,
+        "availabilityLabel": "Online",
+        "availabilityDescription": "Recebendo novas solicitações",
+        "profile": "client",
+        "profileLabel": "Cliente",
+        "initials": "CL",
+        "accountName": "Cliente",
+        "accountRole": "MINHA CONTA"
+      }
+    },
+    "local": {
+      "menuOpen": false
+    },
+    "fields": [
+      {
+        "id": "field_v266",
+        "nodeRef": "v266",
+        "type": "radio",
+        "required": true,
+        "retainDuringPreview": false,
+        "binding": "data.v266"
+      },
+      {
+        "id": "field_v268",
+        "nodeRef": "v268",
+        "type": "radio",
+        "required": false,
+        "retainDuringPreview": false,
+        "binding": "data.v268"
+      },
+      {
+        "id": "field_v270",
+        "nodeRef": "v270",
+        "type": "radio",
+        "required": false,
+        "retainDuringPreview": false,
+        "binding": "data.v270"
+      },
+      {
+        "id": "field_v272",
+        "nodeRef": "v272",
+        "type": "radio",
+        "required": false,
+        "retainDuringPreview": false,
+        "binding": "data.v272"
+      },
+      {
+        "id": "field_v274",
+        "nodeRef": "v274",
+        "type": "radio",
+        "required": false,
+        "retainDuringPreview": false,
+        "binding": "data.v274"
+      },
+      {
+        "id": "field_v285",
+        "nodeRef": "v285",
+        "type": "radio",
+        "required": true,
+        "retainDuringPreview": false,
+        "binding": "data.v285"
+      },
+      {
+        "id": "field_v287",
+        "nodeRef": "v287",
+        "type": "radio",
+        "required": false,
+        "retainDuringPreview": false,
+        "binding": "data.v287"
+      },
+      {
+        "id": "field_v289",
+        "nodeRef": "v289",
+        "type": "radio",
+        "required": false,
+        "retainDuringPreview": false,
+        "binding": "data.v289"
+      },
+      {
+        "id": "field_v291",
+        "nodeRef": "v291",
+        "type": "radio",
+        "required": false,
+        "retainDuringPreview": false,
+        "binding": "data.v291"
+      },
+      {
+        "id": "field_v293",
+        "nodeRef": "v293",
+        "type": "radio",
+        "required": false,
+        "retainDuringPreview": false,
+        "binding": "data.v293"
+      },
+      {
+        "id": "field_v304",
+        "nodeRef": "v304",
+        "type": "radio",
+        "required": true,
+        "retainDuringPreview": false,
+        "binding": "data.v304"
+      },
+      {
+        "id": "field_v306",
+        "nodeRef": "v306",
+        "type": "radio",
+        "required": false,
+        "retainDuringPreview": false,
+        "binding": "data.v306"
+      },
+      {
+        "id": "field_v308",
+        "nodeRef": "v308",
+        "type": "radio",
+        "required": false,
+        "retainDuringPreview": false,
+        "binding": "data.v308"
+      },
+      {
+        "id": "field_v310",
+        "nodeRef": "v310",
+        "type": "radio",
+        "required": false,
+        "retainDuringPreview": false,
+        "binding": "data.v310"
+      },
+      {
+        "id": "field_v312",
+        "nodeRef": "v312",
+        "type": "radio",
+        "required": false,
+        "retainDuringPreview": false,
+        "binding": "data.v312"
+      },
+      {
+        "id": "field_v319",
+        "nodeRef": "v319",
+        "type": "multiline",
+        "required": false,
+        "retainDuringPreview": false,
+        "binding": "data.v319"
+      }
+    ],
+    "sources": [],
+    "operations": []
+  },
+  "mocks": []
+}

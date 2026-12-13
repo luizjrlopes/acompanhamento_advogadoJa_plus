@@ -1,31 +1,28 @@
-# Precedência V1
+# AdvogadoJá Plus — regras obrigatórias do Projeto 16
 
-A fonte normativa é `modulo_10/decisoes/registro.json` (45 registros; 40/93 questões). M3 histórico; M9 acompanha implementação sem redefinir decisões. Menu M2 canônico, espelhado por prepare-central.cjs no Front; não editar cópias geradas. `docs/` é vigente, `legado/` é obsoleto, `pendentes_revisao/` não é normativa. Não usar histórico como requisito. Q024/Q075 e demais questões pendentes não foram decididas. Preserve assets, cores e catálogo existente. Consulte RELATORIO_SINCRONIZACAO.md para limites da implementação.
+Escopo: este diretório e seus descendentes. Preserve a independência entre Controle, HTML/JSON, React/Node e Flutter. A identidade visual, regras de produto, estados e permissões comuns não são diferentes por tecnologia.
 
-# Projeto 14 — contrato de conclusão
+## Antes de editar
+1. Leia `governanca/README.md` e consulte os documentos específicos da tarefa. Execute `python governanca/validar_consistencia.py` e `python governanca/sincronizar.py` (somente diagnóstico). Não apague mudanças de outro agente/usuário. Se já houver divergências, identifique a origem e não as atribua à sua tarefa.
+2. Consulte a Central de decisões para regras aprovadas; o Questionário contém perguntas e rascunhos, não novas aprovações. Identifique a fonte responsável e os ambientes afetados. Não trate o protótipo visual como autorização para alterar regras de negócio.
+3. Faça mudanças pequenas e preserve IDs, oito blocos canônicos, motores independentes, contratos e design vigente.
 
-## Regra vigente — revisão pelo Estúdio (prioridade sobre instruções anteriores)
+## Ao editar e concluir
+- Alterações de tela, estado, componente, jornada e referência devem atualizar catálogos, documentos vigentes e projeções de todos os ambientes aplicáveis. Não mantenha HTMLs antigos, backups, nem aliases de telas excluídas sem decisão explícita.
+- Para visual/estrutura, altere a fonte modular HTML/JSON vigente (mesmo se a solicitação nasceu no Controle), depois execute `python governanca/sincronizar.py --aplicar --regerar-previas`. O Controle terá suas próprias definições e prévias; não importe o motor do Protótipo em tempo de execução. Para alterações exclusivamente documentais/decisões, use `--aplicar` se as projeções forem afetadas. Não faça sincronização cega; conflitos de regra, exclusão de referência e classificação exigem conciliação explícita.
+- Atualize o conteúdo normativo dos documentos e as referências, não apenas contagens. Mantenha as decisões aprovadas e vincule novas aprovações ao Questionário sem sobrescrever respostas locais. As futuras implementações têm estados de implementação separados; não invente entregas.
+- Regere o contrato, o HTML autocontido e a cópia offline do Controle quando as fontes mudarem. Execute os testes estruturais e funcionais aplicáveis, compare os visuais nas resoluções previstas e registre o que foi efetivamente testado. Não confunda consistência estrutural com homologação visual.
+- O único histórico de alterações de produto/implementação é o módulo 06, alimentado por `governanca/registrar_alteracao.py`; o Git retém versões de arquivos. Não criar relatórios históricos dispersos. A Central de decisões conserva aprovações e substituições por ID, não o diário de execução.
+- Preencha uma ficha temporária fora do repositório, seguindo `governanca/ficha_exemplo.json`. Execute `python governanca/validar_consistencia.py --antes-de-registrar`, depois `python governanca/registrar_alteracao.py <ficha.json>`, e finalmente `python governanca/validar_consistencia.py`. Nenhuma tarefa pode ser declarada concluída se houver alteração não registrada ou inconsistência. Se houver bloqueio, registre-o como pendência, sem declarar validação inexistente.
 
-O Estúdio M10 (`modulo_10/estudo.json`) é a fonte de trabalho das novas definições de telas e blocos. Front vigente e Telas e Jornadas M1 são a referência do comportamento atual. M3 está obsoleto e permanece histórico, sem autoridade e sem sincronização obrigatória. M2 fornece componentes compartilhados. Leia `modulo_10/AGENTS.md` antes de revisar. A revisão começa pelas Sequências propostas do Estúdio, atualmente C01/João; M5 conserva planejamento e evidências, M9 conserva execução/decisões consolidadas, sem reaprovação nem duplicação de regra. Durante revisão, editar apenas o JSON do Estúdio. Quando autorizado, aplicar decisões em lote às fontes afetadas; não usar o Mapa antigo para contradizer as definições novas. As instruções anteriores abaixo valem somente quando compatíveis com esta regra.
+Documentação por assunto: `governanca/docs/`; especificações técnicas HTML/JSON: `prototipo/docs/`. As regras locais de cada ambiente complementam estas, nunca as anulam.
 
-O Projeto 13 está congelado no ZIP de origem. Trabalhe somente nesta árvore. O Front atual é a referência visual e funcional observável; o catálogo de jornadas é uma projeção dele, não uma segunda especificação.
+## Diretrizes aprovadas em 11/12/2026
+- Consultar DEC-ARQ-001/002/003 e DEC-INF-001/002 antes de qualquer implementação: três tecnologias, processamento local prioritário, custo, qualidade, segurança e critérios de aceite.
+- Aplicar `controle/POLITICA_TESTES_PUBLICACAO_APK.md` para cada entrega, registrando evidências e bloqueando exposição de funcionalidades críticas com falhas. Produção restrita não substitui testes.
 
-1. **Obrigatório:** ler `docs/PROTOCOLO_CONCLUSAO.md` e `modulo_10/AGENTS.md`. Retomar a sequência e bloco em revisão no Estúdio. O plano anterior C01–C13, A01–A15, H01–H02 permanece referência de cobertura, não cursor obrigatório. Abrir a prévia exata e a rota real da etapa; consultar Módulo 9 para decisões e impactos. Reutilizar definições já resolvidas; testar apenas novas condições e transições, sem nova aprovação visual geral.
-2. Registrar a decisão uma única vez com ID, regra, rotas, entidades/campos e critério/evidência. Distinguir pendente, decidido, implementado e validado.
-3. Sincronizar Banco (associações lógicas), Cronograma, Tarefas, Entregas e catálogo de planos quando afetados. O Mapa M3 é histórico; não exigir sua atualização. A transação legada pode tocar o M3: verificar e reconciliar antes de aplicar, não executar automaticamente. Não executar DDL nem alterar código automaticamente.
-4. Implementar no Front/Mock apenas os efeitos necessários, mantendo a interface de produto, e testar condições positivas, negativas e persistência. Nunca marcar validado sem evidência.
-5. Atualizar as jornadas a partir do Front quando houver mudança de código, usando os mesmos componentes. O inventário lista as rotas do catálogo v4, não prova cobertura integral.
-6. Registrar integrações externas não concluídas como pendências específicas. Não inventar preço, políticas, permissões, contratos ou resultado de teste.
-7. Para mudanças físicas do banco e operações novas, definir campos, tipos, restrições e migração explicitamente; não confundir vínculo conceitual com schema implantado.
+- Aplicar DEC-ARQ-004: não concluir questão com parâmetros, limites ou comportamentos necessários indefinidos. Conciliar perguntas já respondidas; registrar aprovação e implementação separadamente.
 
-Referências: `docs/auxiliar/`, `aplicacoes/front/docs/`, `dados/modulo_9/`, `docs/PROJETO_14.md`.
-
-## Controle de conclusão
-
-As instruções do protocolo são parte obrigatória deste contrato. Registrar uma decisão única por regra no Estúdio e referenciar seu ID nos checklists pertinentes. Nenhuma aprovação automática por repetição de tela, nenhum avanço que oculte pendências. Manter evidências no cronograma e no registro de decisões, exportar/reconciliar arquivos locais. Não criar cronograma paralelo; blocos do Estúdio agrupam regras compartilhadas e complementam as sequências de usuário.
-
-### Execução de jornadas no Estúdio (M10)
-O estudo e a simulação compartilham `modulo_10/estudo.json`. Os laboratórios internos do Estúdio não substituem os laboratórios técnicos do M8. Em revisão normal, manter o motor e alterar somente o contrato JSON, incluindo ações de laboratório declarativas e fixtures sintéticas quando necessário. Nunca considerar um caminho simulado como implementação/homologação do Front ou Mock. Consulte `modulo_10/AGENTS.md` para o contrato do executor.
-
-## Regeneração das prévias de Telas e Jornadas (M1)
-Após alterar fontes do Front, Mock, dados ou assets, execute `node scripts/gerar-previas-m1.cjs` e `node scripts/teste-previas-m1.cjs`. O bundle de `modulo_1/front-atual.html` é gerado, não uma segunda implementação a editar manualmente. A execução pelo servidor estático usa a versão gerada; um contrato JSON atualizado sozinho não atualiza o bundle. O manifesto comprova sincronização de fontes, não homologação visual ou build Next.js.
+## Proteção visual obrigatória
+- Consulte `central_padroes_visuais/README.md`. Antes de editar, confira a integridade estrutural; após alterações, execute `python central_padroes_visuais/validar.py --visual --relatorio` com caminho externo ao projeto. Em caso de fonte inalterada, selecione as telas pertinentes com `--tela`.
+- Não exporte oficialmente alterações de produto com divergência não autorizada ou teste visual pendente. Aprovação explícita do responsável vinculada ao relatório é necessária para promover referência; o agente não deve aprovar em seu nome. Registre na governança. Mudança funcional não autoriza redesenho, textos extras ou alteração de componentes compartilhados.

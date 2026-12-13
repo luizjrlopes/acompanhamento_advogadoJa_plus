@@ -1,0 +1,6 @@
+const bcrypt=require('bcryptjs');const {User,Session}=require('../../model/usuarios');const {readSession,issue,cookieName,options}=require('../../middlewares/authenticate');const {unavailable,need}=require('../../utils/http');
+exports.session=async(req,res)=>{const s=await readSession(req);res.json(s?{status:'authenticated',user:{id:s.user.id,name:s.user.name,roles:s.user.roles}}:{status:'anonymous',user:null});};
+exports.login=async(req,res)=>{const {email,password}=req.body||{};need(typeof email==='string'&&typeof password==='string'&&Buffer.byteLength(password)<=72,'Credenciais inválidas');const u=await User.findOne({email:email.trim().toLowerCase()}).select('+passwordHash');if(!u||!await bcrypt.compare(password,u.passwordHash))return res.json({kind:'invalid'});if(!u.confirmed)return res.json({kind:'unconfirmed',email:u.email});await issue(u,res);res.json({kind:'authenticated',destination:u.roles[0]==='Advogado'?'/advogado':u.roles[0]==='Estudante'?'/estudante':'/cliente'});};
+exports.logout=async(req,res)=>{await Session.deleteOne({_id:req.session.id});res.clearCookie(cookieName,options());res.json({});};
+// Cadastro e recuperação não podem registrar sucesso sem provedor de e-mail.
+exports.register=exports.resend=exports.recover=exports.reset=unavailable;

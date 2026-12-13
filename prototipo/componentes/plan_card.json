@@ -1,0 +1,335 @@
+{
+  "identity": {
+    "id": "plan_card",
+    "type": "component",
+    "name": "Card de plano"
+  },
+  "classification": {
+    "namespace": [
+      "components",
+      "plan_card"
+    ]
+  },
+  "properties": [
+    {
+      "id": "plan",
+      "type": "object",
+      "required": true
+    },
+    {
+      "id": "kind",
+      "type": "string",
+      "required": true
+    },
+    {
+      "id": "status",
+      "type": "string",
+      "required": true
+    },
+    {
+      "id": "hasStatus",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "id": "actionLabel",
+      "type": "string",
+      "required": true
+    },
+    {
+      "id": "actionRef",
+      "type": "string",
+      "required": true
+    }
+  ],
+  "structure": {
+    "elements": {
+      "id": "plan_card",
+      "type": "column",
+      "children": [
+        {
+          "id": "label",
+          "type": "text",
+          "styleRefs": [
+            "label"
+          ],
+          "text": {
+            "ref": "props.plan.label"
+          }
+        },
+        {
+          "id": "name",
+          "type": "text",
+          "styleRefs": [
+            "name"
+          ],
+          "text": {
+            "ref": "props.plan.name"
+          },
+          "properties": {
+            "role": "heading",
+            "level": 3
+          }
+        },
+        {
+          "id": "desc",
+          "type": "text",
+          "styleRefs": [
+            "sub"
+          ],
+          "text": {
+            "ref": "props.plan.desc"
+          }
+        },
+        {
+          "id": "price",
+          "type": "text",
+          "styleRefs": [
+            "price"
+          ],
+          "text": {
+            "ref": "props.plan.price"
+          }
+        },
+        {
+          "id": "status",
+          "type": "text",
+          "styleRefs": [
+            "status"
+          ],
+          "text": {
+            "ref": "props.status"
+          },
+          "visibleWhen": {
+            "ref": "props.hasStatus"
+          }
+        },
+        {
+          "id": "divider",
+          "type": "box",
+          "styleRefs": [
+            "divider"
+          ]
+        },
+        {
+          "id": "features",
+          "type": "column",
+          "children": [
+            {
+              "id": "feature",
+              "type": "row",
+              "children": [
+                {
+                  "id": "tick",
+                  "type": "text",
+                  "styleRefs": [
+                    "check"
+                  ],
+                  "text": "✓"
+                },
+                {
+                  "id": "feature_text",
+                  "type": "text",
+                  "styleRefs": [
+                    "sub"
+                  ],
+                  "text": {
+                    "ref": "feature"
+                  }
+                }
+              ],
+              "styleRefs": [
+                "checkrow"
+              ],
+              "repeat": {
+                "source": {
+                  "ref": "props.plan.summary"
+                },
+                "as": "feature"
+              }
+            }
+          ],
+          "styleRefs": [
+            "features"
+          ]
+        },
+        {
+          "id": "detail",
+          "type": "button",
+          "styleRefs": [
+            "btn",
+            "outline"
+          ],
+          "text": {
+            "ref": "props.actionLabel"
+          },
+          "properties": {
+            "nodeRef": {
+              "ref": "props.actionRef"
+            }
+          }
+        }
+      ],
+      "styleRefs": [
+        "card"
+      ]
+    },
+    "styles": {
+      "tokens": {},
+      "rules": {
+        "label": {
+          "fontSize": 10,
+          "fontWeight": 750,
+          "letterSpacing": ".7px",
+          "color": "#806020"
+        },
+        "h3": {
+          "fontSize": 15,
+          "fontWeight": 700,
+          "color": "#10233f",
+          "margin": 0
+        },
+        "sub": {
+          "fontSize": 13,
+          "color": "#60717b",
+          "margin": 0
+        },
+        "price": {
+          "fontSize": 25,
+          "fontWeight": 750,
+          "color": "#10233f",
+          "lineHeight": "1.2"
+        },
+        "status": {
+          "fontSize": 11,
+          "fontWeight": 650,
+          "color": "#267a62",
+          "backgroundColor": "#eaf5ef",
+          "borderRadius": 5,
+          "padding": 5,
+          "alignSelf": "start"
+        },
+        "checkrow": {
+          "gap": 9,
+          "alignItems": "start"
+        },
+        "check": {
+          "fontWeight": 700,
+          "color": "#267a62",
+          "flexShrink": 0
+        },
+        "btn": {
+          "minHeight": 40,
+          "paddingTop": 11,
+          "paddingBottom": 11,
+          "paddingLeft": 14,
+          "paddingRight": 14,
+          "borderWidth": 1,
+          "borderColor": "#10233f",
+          "borderRadius": 9,
+          "backgroundColor": "#10233f",
+          "color": "#ffffff",
+          "fontSize": 13,
+          "fontWeight": 700,
+          "textAlign": "center",
+          "width": "100%"
+        },
+        "outline": {
+          "backgroundColor": "#ffffff",
+          "color": "#10233f",
+          "borderColor": "#becbd1"
+        },
+        "list": {
+          "gap": 14,
+          "width": "100%"
+        },
+        "card": {
+          "backgroundColor": "#ffffff",
+          "borderWidth": 1,
+          "borderColor": "#dce4e7",
+          "borderRadius": 14,
+          "padding": 20,
+          "gap": 9,
+          "shadow": [
+            {
+              "offsetX": 0,
+              "offsetY": 3,
+              "blur": 9,
+              "spread": 0,
+              "color": "#172c3605"
+            }
+          ],
+          "responsive": [
+            {
+              "maxWidth": 480,
+              "style": {
+                "padding": 16
+              }
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "eq": [
+                  {
+                    "ref": "props.kind"
+                  },
+                  "student"
+                ]
+              },
+              "style": {
+                "borderColor": "#b6d9cd"
+              }
+            },
+            {
+              "when": {
+                "eq": [
+                  {
+                    "ref": "props.kind"
+                  },
+                  "gold"
+                ]
+              },
+              "style": {
+                "borderColor": "#c8a963"
+              }
+            }
+          ]
+        },
+        "name": {
+          "fontSize": 21,
+          "lineHeight": "1.25",
+          "fontWeight": 750,
+          "color": "#10233f"
+        },
+        "divider": {
+          "height": 1,
+          "width": "100%",
+          "backgroundColor": "#dce4e7",
+          "marginTop": 7,
+          "marginBottom": 4
+        },
+        "features": {
+          "gap": 8,
+          "paddingBottom": 7
+        }
+      }
+    }
+  },
+  "states": [
+    {
+      "id": 0,
+      "name": "Padrão",
+      "conditions": []
+    }
+  ],
+  "interactions": [],
+  "data": {
+    "values": {},
+    "local": {},
+    "fields": [],
+    "sources": [],
+    "operations": []
+  },
+  "mocks": []
+}

@@ -1,0 +1,402 @@
+{
+  "identity": {
+    "id": "splash",
+    "type": "page",
+    "name": "Splash"
+  },
+  "classification": {
+    "profileRef": "common",
+    "namespace": [
+      "initialization",
+      "splash"
+    ],
+    "journeys": []
+  },
+  "structure": [
+    {
+      "id": 0,
+      "elements": {
+        "id": "scroll_s0",
+        "type": "scroll",
+        "styleRefs": [
+          "style_1",
+          "responsive_scroll_s0"
+        ],
+        "children": [
+          {
+            "id": "n0",
+            "type": "container",
+            "styleRefs": [
+              "style_2",
+              "responsive_n0"
+            ],
+            "children": [
+              {
+                "id": "n1",
+                "type": "grid",
+                "styleRefs": [
+                  "style_3",
+                  "responsive_n1"
+                ],
+                "children": [
+                  {
+                    "id": "n2",
+                    "type": "container",
+                    "styleRefs": [
+                      "style_4",
+                      "responsive_n2"
+                    ],
+                    "children": [
+                      {
+                        "id": "n3",
+                        "type": "grid",
+                        "styleRefs": [
+                          "style_5",
+                          "responsive_n3"
+                        ],
+                        "children": [
+                          {
+                            "id": "n4",
+                            "type": "image",
+                            "styleRefs": [
+                              "style_6",
+                              "responsive_n4"
+                            ],
+                            "properties": {
+                              "source": "@AJ_ASSET:0",
+                              "alt": "AdvogadoJáPlus"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "n5",
+                        "type": "container",
+                        "styleRefs": [
+                          "style_7",
+                          "responsive_n5"
+                        ],
+                        "children": [
+                          {
+                            "id": "n6",
+                            "type": "text",
+                            "styleRefs": [
+                              "style_8",
+                              "responsive_n6"
+                            ],
+                            "text": "AdvogadoJá"
+                          },
+                          {
+                            "id": "n7",
+                            "type": "text",
+                            "styleRefs": [
+                              "style_9",
+                              "responsive_n7"
+                            ],
+                            "text": "Plus"
+                          }
+                        ],
+                        "properties": {
+                          "role": "heading",
+                          "level": 1
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "properties": {
+                  "role": "region"
+                }
+              }
+            ],
+            "properties": {
+              "accessibleName": "Toque para continuar"
+            }
+          }
+        ],
+        "properties": {
+          "layoutRegion": "main"
+        }
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {
+          "style_1": {
+            "minWidth": 320.0,
+            "minHeight": "100%",
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "backgroundColor": "#eef2f6",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "overflowY": "auto",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%",
+            "height": "100%",
+            "position": "relative"
+          },
+          "style_2": {
+            "minHeight": "100%",
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "backgroundColor": "#eef2f6",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%",
+            "height": "100%"
+          },
+          "style_3": {
+            "paddingTop": 28.0,
+            "paddingRight": 28.0,
+            "paddingBottom": 28.0,
+            "paddingLeft": 28.0,
+            "minHeight": "100%",
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#ffffff",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "alignItems": "center",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "columns": [
+              332.0
+            ],
+            "width": "100%",
+            "gradient": {
+              "type": "radial",
+              "stops": [
+                {
+                  "color": "#284e7d",
+                  "position": 0.0,
+                  "unit": "logical"
+                },
+                {
+                  "color": "#10233f",
+                  "position": 0.48,
+                  "unit": "fraction"
+                },
+                {
+                  "color": "#08172d",
+                  "position": 1.0,
+                  "unit": "fraction"
+                }
+              ],
+              "shape": "circle",
+              "center": [
+                0.5,
+                0.2
+              ]
+            },
+            "height": "100%",
+            "justifyItems": "center"
+          },
+          "style_4": {
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#ffffff",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "center",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400
+          },
+          "style_5": {
+            "marginRight": "auto",
+            "marginLeft": "auto",
+            "borderTopLeftRadius": 24.0,
+            "borderTopRightRadius": 24.0,
+            "borderBottomLeftRadius": 24.0,
+            "borderBottomRightRadius": 24.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "backgroundColor": "#10233f",
+            "color": "#ffffff",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "center",
+            "alignItems": "center",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "columns": [
+              76.0
+            ],
+            "rows": [
+              76.0
+            ],
+            "justifyItems": "center",
+            "width": 76,
+            "shadow": [
+              {
+                "color": "#0000002e",
+                "offsetX": 0.0,
+                "offsetY": 10.0,
+                "blur": 22.0,
+                "spread": 0.0,
+                "inset": false
+              }
+            ],
+            "height": 76
+          },
+          "style_6": {
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#ffffff",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "center",
+            "overflowX": "clip",
+            "overflowY": "clip",
+            "objectFit": "contain",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": 41.03,
+            "height": 41.03
+          },
+          "style_7": {
+            "marginTop": 22.0,
+            "fontSize": 31.04,
+            "letterSpacing": -1.24,
+            "lineHeight": 31.04,
+            "color": "#ffffff",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "center",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 700,
+            "width": "100%"
+          },
+          "style_8": {
+            "fontSize": 31.04,
+            "letterSpacing": -1.24,
+            "lineHeight": 31.04,
+            "color": "#ffffff",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "center",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 700,
+            "contents": true
+          },
+          "style_9": {
+            "fontSize": 31.04,
+            "letterSpacing": -1.24,
+            "lineHeight": 31.04,
+            "color": "#d6ac60",
+            "fontFamily": "Arial, sans-serif",
+            "fontStyle": "italic",
+            "textAlign": "center",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 700,
+            "inline": true
+          },
+          "responsive_scroll_s0": {
+            "minWidth": 0,
+            "minHeight": 0,
+            "overflowX": "hidden"
+          },
+          "responsive_n0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n1": {
+            "minWidth": 0,
+            "columns": [
+              {
+                "size": "flex",
+                "value": 332.0
+              }
+            ],
+            "maxWidth": "100%"
+          },
+          "responsive_n2": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n3": {
+            "minWidth": 0,
+            "columns": [
+              {
+                "size": "flex",
+                "value": 76.0
+              }
+            ],
+            "rows": [
+              "auto"
+            ],
+            "maxWidth": "100%"
+          },
+          "responsive_n4": {
+            "minWidth": 0
+          },
+          "responsive_n5": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n6": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n7": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          }
+        }
+      },
+      "layoutVariant": "full_bleed"
+    }
+  ],
+  "states": [
+    {
+      "id": 0,
+      "name": "Inicial",
+      "conditions": [],
+      "structureRef": 0,
+      "navigationRef": 0
+    }
+  ],
+  "navigation": [
+    {
+      "id": 0,
+      "contexts": [],
+      "routes": [],
+      "entries": [],
+      "exits": []
+    }
+  ],
+  "interactions": [],
+  "data": {
+    "values": {},
+    "local": {},
+    "fields": [],
+    "sources": [],
+    "operations": []
+  },
+  "mocks": []
+}

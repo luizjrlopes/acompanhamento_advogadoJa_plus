@@ -1,0 +1,1936 @@
+{
+  "identity": {
+    "id": "support_contact",
+    "type": "page",
+    "name": "Falar com o suporte"
+  },
+  "classification": {
+    "profileRef": "common",
+    "namespace": [
+      "common",
+      "support_contact"
+    ],
+    "journeys": []
+  },
+  "structure": [
+    {
+      "id": 0,
+      "elements": {
+        "id": "column_s0",
+        "type": "column",
+        "styleRefs": [
+          "style_1",
+          "responsive_column_s0"
+        ],
+        "children": [
+          {
+            "id": "shared_header_grid_s0_0",
+            "componentRef": "header",
+            "properties": {
+              "layoutRegion": "header",
+              "subtitle": {
+                "ref": "context.profileLabel"
+              },
+              "showMenu": true,
+              "showNotifications": true,
+              "menuNodeRef": "abrir_menu_s0_0_0",
+              "notificationsNodeRef": "notificacoes_s0_0_2",
+              "notificationIcon": "@AJ_ASSET:15",
+              "notificationCount": {
+                "ref": "context.notificationCount"
+              }
+            }
+          },
+          {
+            "id": "shared_title_0",
+            "componentRef": "title_header",
+            "properties": {
+              "title": "Falar com o suporte",
+              "layoutRegion": "title"
+            }
+          },
+          {
+            "id": "scroll_s0_2",
+            "type": "scroll",
+            "styleRefs": [
+              "style_16",
+              "responsive_scroll_s0_2",
+              "responsive_scroll_s0_2_1"
+            ],
+            "children": [
+              {
+                "id": "base",
+                "type": "container",
+                "styleRefs": [
+                  "style_17",
+                  "responsive_base"
+                ],
+                "children": [
+                  {
+                    "id": "page_content",
+                    "type": "container",
+                    "styleRefs": [
+                      "style_17",
+                      "responsive_page_content"
+                    ],
+                    "children": [
+                      {
+                        "id": "page_root",
+                        "type": "stack",
+                        "styleRefs": [
+                          "style_18",
+                          "responsive_page_root"
+                        ],
+                        "children": [
+                          {
+                            "id": "page_scroll",
+                            "type": "scroll",
+                            "styleRefs": [
+                              "style_19",
+                              "responsive_page_scroll"
+                            ],
+                            "children": [
+                              {
+                                "id": "n2",
+                                "type": "container",
+                                "styleRefs": [
+                                  "style_20",
+                                  "responsive_n2"
+                                ]
+                              },
+                              {
+                                "id": "main",
+                                "type": "container",
+                                "styleRefs": [
+                                  "style_21",
+                                  "responsive_main",
+                                  "layout_spacing_main"
+                                ],
+                                "children": [
+                                  {
+                                    "id": "main_intro",
+                                    "type": "text",
+                                    "styleRefs": [
+                                      "style_23",
+                                      "responsive_main_intro"
+                                    ],
+                                    "text": "Envie uma solicitação para a equipe de suporte."
+                                  },
+                                  {
+                                    "id": "back",
+                                    "type": "button",
+                                    "styleRefs": [
+                                      "style_24",
+                                      "responsive_back"
+                                    ],
+                                    "text": "← Suporte"
+                                  },
+                                  {
+                                    "id": "form",
+                                    "type": "container",
+                                    "styleRefs": [
+                                      "style_25",
+                                      "responsive_form"
+                                    ],
+                                    "children": [
+                                      {
+                                        "id": "subject_label",
+                                        "type": "grid",
+                                        "styleRefs": [
+                                          "style_26",
+                                          "responsive_subject_label"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "subject_title",
+                                            "type": "text",
+                                            "styleRefs": [
+                                              "style_27",
+                                              "responsive_subject_title"
+                                            ],
+                                            "text": "Assunto"
+                                          },
+                                          {
+                                            "id": "subject",
+                                            "type": "input",
+                                            "styleRefs": [
+                                              "style_28",
+                                              "responsive_subject"
+                                            ],
+                                            "value": {
+                                              "ref": "data.subject"
+                                            },
+                                            "properties": {
+                                              "type": "select",
+                                              "required": true,
+                                              "options": [
+                                                {
+                                                  "label": "Acesso e conta",
+                                                  "value": "Acesso e conta",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "Busca de profissionais",
+                                                  "value": "Busca de profissionais",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "Solicitações e contatos",
+                                                  "value": "Solicitações e contatos",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "Avaliação",
+                                                  "value": "Avaliação",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "Denúncia de conduta",
+                                                  "value": "Denúncia de conduta",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "Outro",
+                                                  "value": "Outro",
+                                                  "disabled": false
+                                                }
+                                              ],
+                                              "fieldName": "subject"
+                                            }
+                                          }
+                                        ],
+                                        "properties": {
+                                          "role": "label"
+                                        }
+                                      },
+                                      {
+                                        "id": "message_label",
+                                        "type": "grid",
+                                        "styleRefs": [
+                                          "style_29",
+                                          "responsive_message_label"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "message_title",
+                                            "type": "text",
+                                            "styleRefs": [
+                                              "style_27",
+                                              "responsive_message_title"
+                                            ],
+                                            "text": "Mensagem"
+                                          },
+                                          {
+                                            "id": "message",
+                                            "type": "input",
+                                            "styleRefs": [
+                                              "style_30",
+                                              "responsive_message"
+                                            ],
+                                            "value": {
+                                              "ref": "data.message"
+                                            },
+                                            "properties": {
+                                              "type": "multiline",
+                                              "placeholder": "Descreva sua dúvida ou problema.",
+                                              "required": true,
+                                              "fieldName": "message"
+                                            }
+                                          }
+                                        ],
+                                        "properties": {
+                                          "role": "label"
+                                        }
+                                      },
+                                      {
+                                        "id": "actions",
+                                        "type": "grid",
+                                        "styleRefs": [
+                                          "style_31",
+                                          "responsive_actions"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "send",
+                                            "type": "button",
+                                            "styleRefs": [
+                                              "style_32",
+                                              "responsive_send"
+                                            ],
+                                            "text": "Enviar chamado"
+                                          },
+                                          {
+                                            "id": "cancel",
+                                            "type": "button",
+                                            "styleRefs": [
+                                              "style_33",
+                                              "responsive_cancel"
+                                            ],
+                                            "text": "Cancelar"
+                                          }
+                                        ]
+                                      }
+                                    ],
+                                    "properties": {
+                                      "role": "region"
+                                    }
+                                  }
+                                ],
+                                "properties": {
+                                  "role": "main"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "n4",
+                            "type": "container",
+                            "styleRefs": [
+                              "style_34",
+                              "responsive_n4"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "properties": {
+              "layoutRegion": "main"
+            }
+          },
+          {
+            "id": "row_s0_menu",
+            "componentRef": "menu_drawer",
+            "properties": {
+              "layoutRegion": "overlay",
+              "closeNodeRef": "fechar_menu_s0_menu_0",
+              "logout": {
+                "label": "Sair",
+                "nodeRef": "sair_s0_menu_1_2_0_0"
+              },
+              "version": "Versão: 1.0.55",
+              "emergency": {
+                "label": "Disque 190",
+                "nodeRef": "disque_190_s0_menu_1_2_1"
+              }
+            },
+            "visibleWhen": {
+              "ref": "local.menuOpen"
+            }
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {
+          "style_1": {
+            "maxWidth": "100%",
+            "fontSize": 14.0,
+            "lineHeight": 20.3,
+            "backgroundColor": "#eef2f6",
+            "color": "#17283e",
+            "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "position": "relative",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "flexShrink": 0,
+            "width": "100%",
+            "minHeight": "100%",
+            "height": "100%"
+          },
+          "style_16": {
+            "backgroundColor": "#eef2f6",
+            "overflowY": "auto",
+            "flexGrow": 1,
+            "direction": "column",
+            "width": "100%",
+            "minHeight": 0
+          },
+          "style_17": {
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#000000",
+            "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%"
+          },
+          "style_18": {
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "backgroundColor": "#eef2f6",
+            "color": "#172033",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "position": "relative",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%"
+          },
+          "style_19": {
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "overflowY": "auto",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%"
+          },
+          "style_20": {
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "position": "sticky",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "zIndex": 10,
+            "width": 388,
+            "height": 0
+          },
+          "style_21": {
+            "paddingTop": 18.0,
+            "paddingRight": 16.0,
+            "paddingBottom": 32.0,
+            "paddingLeft": 16.0,
+            "fontSize": 14.0,
+            "lineHeight": 20.3,
+            "color": "#172033",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%"
+          },
+          "style_23": {
+            "marginTop": 5.0,
+            "marginBottom": 12.0,
+            "fontSize": 13.0,
+            "lineHeight": 18.85,
+            "color": "#667085",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "block": true
+          },
+          "style_24": {
+            "paddingTop": 11.0,
+            "paddingRight": 13.0,
+            "paddingBottom": 11.0,
+            "paddingLeft": 13.0,
+            "maxWidth": "100%",
+            "borderTopWidth": 1.0,
+            "borderRightWidth": 1.0,
+            "borderBottomWidth": 1.0,
+            "borderLeftWidth": 1.0,
+            "borderTopLeftRadius": 10.0,
+            "borderTopRightRadius": 10.0,
+            "borderBottomLeftRadius": 10.0,
+            "borderBottomRightRadius": 10.0,
+            "fontSize": 14.0,
+            "lineHeight": 20.3,
+            "borderTopColor": "#cbd5e1",
+            "borderTopStyle": "solid",
+            "borderRightColor": "#cbd5e1",
+            "borderRightStyle": "solid",
+            "borderBottomColor": "#cbd5e1",
+            "borderBottomStyle": "solid",
+            "borderLeftColor": "#cbd5e1",
+            "borderLeftStyle": "solid",
+            "backgroundColor": "#ffffff",
+            "color": "#10233f",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "left",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 650,
+            "inline": true,
+            "width": 98.78,
+            "height": 44.3
+          },
+          "style_25": {
+            "paddingTop": 16.0,
+            "paddingRight": 16.0,
+            "paddingBottom": 16.0,
+            "paddingLeft": 16.0,
+            "marginBottom": 12.0,
+            "borderTopWidth": 1.0,
+            "borderRightWidth": 1.0,
+            "borderBottomWidth": 1.0,
+            "borderLeftWidth": 1.0,
+            "borderTopLeftRadius": 14.0,
+            "borderTopRightRadius": 14.0,
+            "borderBottomLeftRadius": 14.0,
+            "borderBottomRightRadius": 14.0,
+            "fontSize": 14.0,
+            "lineHeight": 20.3,
+            "borderTopColor": "#dbe3ee",
+            "borderTopStyle": "solid",
+            "borderRightColor": "#dbe3ee",
+            "borderRightStyle": "solid",
+            "borderBottomColor": "#dbe3ee",
+            "borderBottomStyle": "solid",
+            "borderLeftColor": "#dbe3ee",
+            "borderLeftStyle": "solid",
+            "backgroundColor": "#ffffff",
+            "color": "#172033",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400
+          },
+          "style_26": {
+            "marginTop": 12.0,
+            "marginBottom": 12.0,
+            "gap": 5.0,
+            "rowGap": 5.0,
+            "columnGap": 5.0,
+            "fontSize": 13.0,
+            "lineHeight": 18.85,
+            "color": "#344054",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 600,
+            "columns": [
+              322.0
+            ],
+            "rows": [
+              18.84,
+              41.0
+            ]
+          },
+          "style_27": {
+            "fontSize": 13.0,
+            "lineHeight": 18.85,
+            "color": "#344054",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 600,
+            "block": true,
+            "width": "100%"
+          },
+          "style_28": {
+            "paddingTop": 11.0,
+            "paddingRight": 11.0,
+            "paddingBottom": 11.0,
+            "paddingLeft": 11.0,
+            "borderTopWidth": 1.0,
+            "borderRightWidth": 1.0,
+            "borderBottomWidth": 1.0,
+            "borderLeftWidth": 1.0,
+            "borderTopLeftRadius": 9.0,
+            "borderTopRightRadius": 9.0,
+            "borderBottomLeftRadius": 9.0,
+            "borderBottomRightRadius": 9.0,
+            "fontSize": 13.0,
+            "lineHeight": "normal",
+            "borderTopColor": "#cbd5e1",
+            "borderTopStyle": "solid",
+            "borderRightColor": "#cbd5e1",
+            "borderRightStyle": "solid",
+            "borderBottomColor": "#cbd5e1",
+            "borderBottomStyle": "solid",
+            "borderLeftColor": "#cbd5e1",
+            "borderLeftStyle": "solid",
+            "backgroundColor": "#ffffff",
+            "color": "#172033",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "whiteSpace": "pre",
+            "overflowWrap": "anywhere",
+            "alignItems": "center",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%",
+            "height": 41
+          },
+          "style_29": {
+            "marginTop": 12.0,
+            "marginBottom": 12.0,
+            "gap": 5.0,
+            "rowGap": 5.0,
+            "columnGap": 5.0,
+            "fontSize": 13.0,
+            "lineHeight": 18.85,
+            "color": "#344054",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 600,
+            "columns": [
+              322.0
+            ],
+            "rows": [
+              18.84,
+              105.0
+            ]
+          },
+          "style_30": {
+            "paddingTop": 11.0,
+            "paddingRight": 11.0,
+            "paddingBottom": 11.0,
+            "paddingLeft": 11.0,
+            "minHeight": 105.0,
+            "borderTopWidth": 1.0,
+            "borderRightWidth": 1.0,
+            "borderBottomWidth": 1.0,
+            "borderLeftWidth": 1.0,
+            "borderTopLeftRadius": 9.0,
+            "borderTopRightRadius": 9.0,
+            "borderBottomLeftRadius": 9.0,
+            "borderBottomRightRadius": 9.0,
+            "fontSize": 13.0,
+            "lineHeight": 18.85,
+            "borderTopColor": "#cbd5e1",
+            "borderTopStyle": "solid",
+            "borderRightColor": "#cbd5e1",
+            "borderRightStyle": "solid",
+            "borderBottomColor": "#cbd5e1",
+            "borderBottomStyle": "solid",
+            "borderLeftColor": "#cbd5e1",
+            "borderLeftStyle": "solid",
+            "backgroundColor": "#ffffff",
+            "color": "#172033",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "whiteSpace": "pre-wrap",
+            "overflowWrap": "break-word",
+            "overflowY": "auto",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%",
+            "height": 105
+          },
+          "style_31": {
+            "gap": 9.0,
+            "rowGap": 9.0,
+            "columnGap": 9.0,
+            "fontSize": 14.0,
+            "lineHeight": 20.3,
+            "color": "#172033",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "columns": [
+              322.0
+            ],
+            "rows": [
+              48.3,
+              48.3
+            ]
+          },
+          "style_32": {
+            "paddingTop": 11.0,
+            "paddingRight": 13.0,
+            "paddingBottom": 11.0,
+            "paddingLeft": 13.0,
+            "marginTop": 4.0,
+            "maxWidth": "100%",
+            "borderTopWidth": 1.0,
+            "borderRightWidth": 1.0,
+            "borderBottomWidth": 1.0,
+            "borderLeftWidth": 1.0,
+            "borderTopLeftRadius": 10.0,
+            "borderTopRightRadius": 10.0,
+            "borderBottomLeftRadius": 10.0,
+            "borderBottomRightRadius": 10.0,
+            "fontSize": 14.0,
+            "lineHeight": 20.3,
+            "borderTopColor": "#10233f",
+            "borderTopStyle": "solid",
+            "borderRightColor": "#10233f",
+            "borderRightStyle": "solid",
+            "borderBottomColor": "#10233f",
+            "borderBottomStyle": "solid",
+            "borderLeftColor": "#10233f",
+            "borderLeftStyle": "solid",
+            "backgroundColor": "#10233f",
+            "color": "#ffffff",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "center",
+            "overflowWrap": "anywhere",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 650,
+            "width": "100%",
+            "height": 44.3
+          },
+          "style_33": {
+            "paddingTop": 11.0,
+            "paddingRight": 13.0,
+            "paddingBottom": 11.0,
+            "paddingLeft": 13.0,
+            "marginTop": 4.0,
+            "maxWidth": "100%",
+            "borderTopWidth": 1.0,
+            "borderRightWidth": 1.0,
+            "borderBottomWidth": 1.0,
+            "borderLeftWidth": 1.0,
+            "borderTopLeftRadius": 10.0,
+            "borderTopRightRadius": 10.0,
+            "borderBottomLeftRadius": 10.0,
+            "borderBottomRightRadius": 10.0,
+            "fontSize": 14.0,
+            "lineHeight": 20.3,
+            "borderTopColor": "#cbd5e1",
+            "borderTopStyle": "solid",
+            "borderRightColor": "#cbd5e1",
+            "borderRightStyle": "solid",
+            "borderBottomColor": "#cbd5e1",
+            "borderBottomStyle": "solid",
+            "borderLeftColor": "#cbd5e1",
+            "borderLeftStyle": "solid",
+            "backgroundColor": "#ffffff",
+            "color": "#10233f",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "left",
+            "overflowWrap": "anywhere",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 650,
+            "width": "100%",
+            "height": 44.3
+          },
+          "style_34": {
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "top": 0.0,
+            "right": 0.0,
+            "bottom": 0.0,
+            "left": 0.0,
+            "color": "#172033",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "position": "absolute",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400
+          },
+          "responsive_column_s0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_scroll_s0_2": {
+            "minWidth": 0,
+            "minHeight": 0,
+            "overflowX": "hidden"
+          },
+          "responsive_base": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_page_content": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_page_root": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_page_scroll": {
+            "minWidth": 0,
+            "minHeight": 0,
+            "overflowX": "hidden"
+          },
+          "responsive_n2": {
+            "minWidth": 0,
+            "width": "100%",
+            "maxWidth": "100%"
+          },
+          "responsive_main": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_main_intro": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_back": {
+            "minWidth": 0,
+            "height": "auto",
+            "minHeight": 44.3,
+            "maxWidth": "100%"
+          },
+          "responsive_form": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_subject_label": {
+            "minWidth": 0,
+            "columns": [
+              {
+                "size": "flex",
+                "value": 322.0
+              }
+            ],
+            "rows": [
+              "auto",
+              "auto"
+            ],
+            "maxWidth": "100%"
+          },
+          "responsive_subject_title": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_subject": {
+            "minWidth": 0,
+            "height": "auto",
+            "minHeight": 41
+          },
+          "responsive_message_label": {
+            "minWidth": 0,
+            "columns": [
+              {
+                "size": "flex",
+                "value": 322.0
+              }
+            ],
+            "rows": [
+              "auto",
+              "auto"
+            ],
+            "maxWidth": "100%"
+          },
+          "responsive_message_title": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_message": {
+            "minWidth": 0,
+            "height": "auto",
+            "minHeight": 105
+          },
+          "responsive_actions": {
+            "minWidth": 0,
+            "columns": [
+              {
+                "size": "flex",
+                "value": 322.0
+              }
+            ],
+            "rows": [
+              "auto",
+              "auto"
+            ],
+            "maxWidth": "100%"
+          },
+          "responsive_send": {
+            "minWidth": 0,
+            "height": "auto",
+            "minHeight": 44.3,
+            "maxWidth": "100%"
+          },
+          "responsive_cancel": {
+            "minWidth": 0,
+            "height": "auto",
+            "minHeight": 44.3,
+            "maxWidth": "100%"
+          },
+          "responsive_n4": {
+            "width": "auto",
+            "height": "auto"
+          },
+          "responsive_scroll_s0_2_1": {
+            "height": "auto",
+            "minHeight": 0,
+            "flexGrow": 1,
+            "flexBasis": "auto",
+            "overflowY": "visible"
+          },
+          "layout_spacing_main": {
+            "paddingTop": 0,
+            "paddingRight": 0,
+            "paddingBottom": 0,
+            "paddingLeft": 0
+          }
+        }
+      }
+    },
+    {
+      "id": 1,
+      "elements": {
+        "id": "column_s1",
+        "type": "column",
+        "styleRefs": [
+          "style_1",
+          "responsive_column_s1"
+        ],
+        "children": [
+          {
+            "id": "shared_header_grid_s1_0",
+            "componentRef": "header",
+            "properties": {
+              "layoutRegion": "header",
+              "subtitle": {
+                "ref": "context.profileLabel"
+              },
+              "showMenu": true,
+              "showNotifications": true,
+              "menuNodeRef": "abrir_menu_s1_0_0",
+              "notificationsNodeRef": "notificacoes_s1_0_2",
+              "notificationIcon": "@AJ_ASSET:15",
+              "notificationCount": {
+                "ref": "context.notificationCount"
+              }
+            }
+          },
+          {
+            "id": "shared_title_1",
+            "componentRef": "title_header",
+            "properties": {
+              "title": "Falar com o suporte",
+              "layoutRegion": "title"
+            }
+          },
+          {
+            "id": "scroll_s1_2",
+            "type": "scroll",
+            "styleRefs": [
+              "style_15",
+              "responsive_scroll_s1_2",
+              "responsive_scroll_s1_2_1"
+            ],
+            "children": [
+              {
+                "id": "container_s1_2_0",
+                "type": "container",
+                "styleRefs": [
+                  "style_16",
+                  "responsive_container_s1_2_0"
+                ],
+                "children": [
+                  {
+                    "id": "container_s1_2_0_0",
+                    "type": "container",
+                    "styleRefs": [
+                      "style_17",
+                      "responsive_container_s1_2_0_0"
+                    ],
+                    "children": [
+                      {
+                        "id": "container_s1_2_0_0_0",
+                        "type": "container",
+                        "styleRefs": [
+                          "style_16",
+                          "responsive_container_s1_2_0_0_0"
+                        ],
+                        "children": [
+                          {
+                            "id": "container_s1_2_0_0_0_0",
+                            "type": "container",
+                            "styleRefs": [
+                              "style_18",
+                              "responsive_container_s1_2_0_0_0_0"
+                            ],
+                            "children": [
+                              {
+                                "id": "container_s1_2_0_0_0_0_0",
+                                "type": "container",
+                                "styleRefs": [
+                                  "style_18",
+                                  "responsive_container_s1_2_0_0_0_0_0"
+                                ],
+                                "children": [
+                                  {
+                                    "id": "container_s1_2_0_0_0_0_0_0",
+                                    "type": "container",
+                                    "styleRefs": [
+                                      "style_19",
+                                      "responsive_container_s1_2_0_0_0_0_0_0",
+                                      "layout_spacing_container_s1_2_0_0_0_0_0_0"
+                                    ],
+                                    "children": [
+                                      {
+                                        "id": "suporte_s1_2_0_0_0_0_0_0_0",
+                                        "type": "button",
+                                        "styleRefs": [
+                                          "style_20",
+                                          "responsive_suporte_s1_2_0_0_0_0_0_0_0"
+                                        ],
+                                        "text": "← Suporte"
+                                      },
+                                      {
+                                        "id": "container_s1_2_0_0_0_0_0_0_1",
+                                        "type": "container",
+                                        "styleRefs": [
+                                          "style_21",
+                                          "responsive_container_s1_2_0_0_0_0_0_0_1"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "text_s1_2_0_0_0_0_0_0_1_1",
+                                            "type": "text",
+                                            "styleRefs": [
+                                              "style_23",
+                                              "responsive_text_s1_2_0_0_0_0_0_0_1_1"
+                                            ],
+                                            "text": "Envie uma solicitação para a equipe de suporte."
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "form_s1_2_0_0_0_0_0_0_2",
+                                        "type": "form",
+                                        "styleRefs": [
+                                          "style_24",
+                                          "responsive_form_s1_2_0_0_0_0_0_0_2"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "container_s1_2_0_0_0_0_0_0_2_0",
+                                            "type": "container",
+                                            "styleRefs": [
+                                              "style_25",
+                                              "responsive_container_s1_2_0_0_0_0_0_0_2_0"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "text_s1_2_0_0_0_0_0_0_2_0_0",
+                                                "type": "text",
+                                                "styleRefs": [
+                                                  "style_26",
+                                                  "responsive_text_s1_2_0_0_0_0_0_0_2_0_0"
+                                                ],
+                                                "text": "Assunto"
+                                              },
+                                              {
+                                                "id": "input_s1_2_0_0_0_0_0_0_2_0_1",
+                                                "type": "input",
+                                                "styleRefs": [
+                                                  "style_27",
+                                                  "responsive_input_s1_2_0_0_0_0_0_0_2_0_1"
+                                                ],
+                                                "value": {
+                                                  "ref": "data.input_s1_2_0_0_0_0_0_0_2_0_1_state_1"
+                                                },
+                                                "properties": {
+                                                  "type": "select",
+                                                  "options": [
+                                                    {
+                                                      "label": "Acesso e conta",
+                                                      "value": "Acesso e conta",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "Validação da OAB",
+                                                      "value": "Validação da OAB",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "Solicitações e atendimentos",
+                                                      "value": "Solicitações e atendimentos",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "Planos e assinatura",
+                                                      "value": "Planos e assinatura",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "Escritório",
+                                                      "value": "Escritório",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "Denúncia de conduta",
+                                                      "value": "Denúncia de conduta",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "Outro",
+                                                      "value": "Outro",
+                                                      "disabled": false
+                                                    }
+                                                  ]
+                                                }
+                                              }
+                                            ],
+                                            "properties": {
+                                              "role": "label"
+                                            }
+                                          },
+                                          {
+                                            "id": "container_s1_2_0_0_0_0_0_0_2_1",
+                                            "type": "container",
+                                            "styleRefs": [
+                                              "style_25",
+                                              "responsive_container_s1_2_0_0_0_0_0_0_2_1"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "text_s1_2_0_0_0_0_0_0_2_1_0",
+                                                "type": "text",
+                                                "styleRefs": [
+                                                  "style_26",
+                                                  "responsive_text_s1_2_0_0_0_0_0_0_2_1_0"
+                                                ],
+                                                "text": "Mensagem"
+                                              },
+                                              {
+                                                "id": "input_s1_2_0_0_0_0_0_0_2_1_1",
+                                                "type": "input",
+                                                "styleRefs": [
+                                                  "style_28",
+                                                  "responsive_input_s1_2_0_0_0_0_0_0_2_1_1"
+                                                ],
+                                                "value": {
+                                                  "ref": "data.input_s1_2_0_0_0_0_0_0_2_1_1_state_1"
+                                                },
+                                                "properties": {
+                                                  "type": "multiline",
+                                                  "placeholder": "Descreva sua dúvida ou problema.",
+                                                  "required": true
+                                                }
+                                              }
+                                            ],
+                                            "properties": {
+                                              "role": "label"
+                                            }
+                                          },
+                                          {
+                                            "id": "column_s1_2_0_0_0_0_0_0_2_2",
+                                            "type": "column",
+                                            "styleRefs": [
+                                              "style_29",
+                                              "responsive_column_s1_2_0_0_0_0_0_0_2_2"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "cancelar_s1_2_0_0_0_0_0_0_2_2_0",
+                                                "type": "button",
+                                                "styleRefs": [
+                                                  "style_30",
+                                                  "responsive_cancelar_s1_2_0_0_0_0_0_0_2_2_0"
+                                                ],
+                                                "text": "Cancelar"
+                                              },
+                                              {
+                                                "id": "enviar_chamado_s1_2_0_0_0_0_0_0_2_2_1",
+                                                "type": "button",
+                                                "styleRefs": [
+                                                  "style_31",
+                                                  "responsive_enviar_chamado_s1_2_0_0_0_0_0_0_2_2_1"
+                                                ],
+                                                "text": "Enviar chamado"
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ],
+                                    "properties": {
+                                      "role": "main"
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "id": "container_s1_2_0_0_0_1",
+                            "type": "container",
+                            "styleRefs": [
+                              "style_32",
+                              "responsive_container_s1_2_0_0_0_1"
+                            ]
+                          },
+                          {
+                            "id": "container_s1_2_0_0_0_2",
+                            "type": "container",
+                            "styleRefs": [
+                              "style_32",
+                              "responsive_container_s1_2_0_0_0_2"
+                            ]
+                          }
+                        ],
+                        "properties": {
+                          "role": "region"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "properties": {
+              "layoutRegion": "main"
+            }
+          },
+          {
+            "id": "row_s1_menu",
+            "componentRef": "menu_drawer",
+            "properties": {
+              "layoutRegion": "overlay",
+              "closeNodeRef": "fechar_menu_s1_menu_0",
+              "logout": {
+                "label": "Sair",
+                "nodeRef": "sair_s1_menu_1_3_0_0"
+              },
+              "version": "Versão: 1.0.55",
+              "emergency": {
+                "label": "Disque 190",
+                "nodeRef": "disque_190_s1_menu_1_3_1"
+              }
+            },
+            "visibleWhen": {
+              "ref": "local.menuOpen"
+            }
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {
+          "style_1": {
+            "maxWidth": "100%",
+            "fontSize": 14.0,
+            "lineHeight": 20.3,
+            "backgroundColor": "#eef2f6",
+            "color": "#17283e",
+            "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "position": "relative",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "flexShrink": 0,
+            "width": "100%",
+            "minHeight": "100%",
+            "height": "100%"
+          },
+          "style_15": {
+            "backgroundColor": "#eef2f6",
+            "overflowY": "auto",
+            "flexGrow": 1,
+            "direction": "column",
+            "width": "100%",
+            "minHeight": 0
+          },
+          "style_16": {
+            "minHeight": "100%",
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%"
+          },
+          "style_17": {
+            "minHeight": "100%",
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%",
+            "height": "100%"
+          },
+          "style_18": {
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "contents": true
+          },
+          "style_19": {
+            "paddingTop": 28.0,
+            "paddingRight": 13.0,
+            "paddingBottom": 40.0,
+            "paddingLeft": 13.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%"
+          },
+          "style_20": {
+            "marginBottom": 14.0,
+            "gap": 6.0,
+            "rowGap": 6.0,
+            "columnGap": 6.0,
+            "fontSize": 12.0,
+            "lineHeight": "normal",
+            "color": "#10233f",
+            "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "center",
+            "alignItems": "center",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 800,
+            "inline": true,
+            "width": 61.67,
+            "height": 15
+          },
+          "style_21": {
+            "marginRight": 2.0,
+            "marginBottom": 14.0,
+            "marginLeft": 2.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400
+          },
+          "style_23": {
+            "marginTop": 6.0,
+            "fontSize": 12.0,
+            "lineHeight": 18.0,
+            "color": "#667085",
+            "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "block": true,
+            "width": "100%"
+          },
+          "style_24": {
+            "paddingTop": 15.0,
+            "paddingRight": 15.0,
+            "paddingBottom": 15.0,
+            "paddingLeft": 15.0,
+            "marginTop": 12.0,
+            "gap": 11.0,
+            "rowGap": 11.0,
+            "columnGap": 11.0,
+            "borderTopWidth": 1.0,
+            "borderRightWidth": 1.0,
+            "borderBottomWidth": 1.0,
+            "borderLeftWidth": 1.0,
+            "borderTopLeftRadius": 15.0,
+            "borderTopRightRadius": 15.0,
+            "borderBottomLeftRadius": 15.0,
+            "borderBottomRightRadius": 15.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "borderTopColor": "#dbe3ee",
+            "borderTopStyle": "solid",
+            "borderRightColor": "#dbe3ee",
+            "borderRightStyle": "solid",
+            "borderBottomColor": "#dbe3ee",
+            "borderBottomStyle": "solid",
+            "borderLeftColor": "#dbe3ee",
+            "borderLeftStyle": "solid",
+            "backgroundColor": "#ffffff",
+            "color": "#172033",
+            "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "columns": [
+              330.0
+            ],
+            "rows": [
+              60.0,
+              131.0,
+              104.0
+            ],
+            "layout": "grid",
+            "shadow": [
+              {
+                "color": "#10233f09",
+                "offsetX": 0.0,
+                "offsetY": 3.0,
+                "blur": 10.0,
+                "spread": 0.0,
+                "inset": false
+              }
+            ]
+          },
+          "style_25": {
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400
+          },
+          "style_26": {
+            "marginBottom": 5.0,
+            "fontSize": 10.0,
+            "lineHeight": "normal",
+            "color": "#10233f",
+            "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 800,
+            "block": true,
+            "width": "100%"
+          },
+          "style_27": {
+            "paddingTop": 10.0,
+            "paddingRight": 11.0,
+            "paddingBottom": 10.0,
+            "paddingLeft": 11.0,
+            "minHeight": 43.0,
+            "borderTopWidth": 1.0,
+            "borderRightWidth": 1.0,
+            "borderBottomWidth": 1.0,
+            "borderLeftWidth": 1.0,
+            "borderTopLeftRadius": 10.0,
+            "borderTopRightRadius": 10.0,
+            "borderBottomLeftRadius": 10.0,
+            "borderBottomRightRadius": 10.0,
+            "fontSize": 11.0,
+            "lineHeight": "normal",
+            "borderTopColor": "#dbe3ee",
+            "borderTopStyle": "solid",
+            "borderRightColor": "#dbe3ee",
+            "borderRightStyle": "solid",
+            "borderBottomColor": "#dbe3ee",
+            "borderBottomStyle": "solid",
+            "borderLeftColor": "#dbe3ee",
+            "borderLeftStyle": "solid",
+            "backgroundColor": "#ffffff",
+            "color": "#172033",
+            "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "whiteSpace": "pre",
+            "alignItems": "center",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "inline": true,
+            "width": 330,
+            "height": 43
+          },
+          "style_28": {
+            "paddingTop": 10.0,
+            "paddingRight": 11.0,
+            "paddingBottom": 10.0,
+            "paddingLeft": 11.0,
+            "minHeight": 110.0,
+            "borderTopWidth": 1.0,
+            "borderRightWidth": 1.0,
+            "borderBottomWidth": 1.0,
+            "borderLeftWidth": 1.0,
+            "borderTopLeftRadius": 10.0,
+            "borderTopRightRadius": 10.0,
+            "borderBottomLeftRadius": 10.0,
+            "borderBottomRightRadius": 10.0,
+            "fontSize": 11.0,
+            "lineHeight": "normal",
+            "borderTopColor": "#dbe3ee",
+            "borderTopStyle": "solid",
+            "borderRightColor": "#dbe3ee",
+            "borderRightStyle": "solid",
+            "borderBottomColor": "#dbe3ee",
+            "borderBottomStyle": "solid",
+            "borderLeftColor": "#dbe3ee",
+            "borderLeftStyle": "solid",
+            "backgroundColor": "#ffffff",
+            "color": "#172033",
+            "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "whiteSpace": "pre-wrap",
+            "overflowWrap": "break-word",
+            "overflowY": "auto",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "inline": true,
+            "width": 330,
+            "height": 110
+          },
+          "style_29": {
+            "marginTop": 12.0,
+            "gap": 8.0,
+            "rowGap": 8.0,
+            "columnGap": 8.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "justifyContent": "end",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400
+          },
+          "style_30": {
+            "paddingTop": 9.0,
+            "paddingRight": 14.0,
+            "paddingBottom": 9.0,
+            "paddingLeft": 14.0,
+            "minHeight": 42.0,
+            "borderTopWidth": 1.0,
+            "borderRightWidth": 1.0,
+            "borderBottomWidth": 1.0,
+            "borderLeftWidth": 1.0,
+            "borderTopLeftRadius": 10.0,
+            "borderTopRightRadius": 10.0,
+            "borderBottomLeftRadius": 10.0,
+            "borderBottomRightRadius": 10.0,
+            "fontSize": 11.0,
+            "lineHeight": "normal",
+            "borderTopColor": "#dbe3ee",
+            "borderTopStyle": "solid",
+            "borderRightColor": "#dbe3ee",
+            "borderRightStyle": "solid",
+            "borderBottomColor": "#dbe3ee",
+            "borderBottomStyle": "solid",
+            "borderLeftColor": "#dbe3ee",
+            "borderLeftStyle": "solid",
+            "backgroundColor": "#ffffff",
+            "color": "#10233f",
+            "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "center",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 800,
+            "width": "100%",
+            "height": 42
+          },
+          "style_31": {
+            "paddingTop": 9.0,
+            "paddingRight": 14.0,
+            "paddingBottom": 9.0,
+            "paddingLeft": 14.0,
+            "minHeight": 42.0,
+            "borderTopLeftRadius": 10.0,
+            "borderTopRightRadius": 10.0,
+            "borderBottomLeftRadius": 10.0,
+            "borderBottomRightRadius": 10.0,
+            "fontSize": 11.0,
+            "lineHeight": "normal",
+            "backgroundColor": "#10233f",
+            "color": "#ffffff",
+            "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "center",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 800,
+            "width": "100%",
+            "height": 42
+          },
+          "style_32": {
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "contents": true,
+            "width": 0,
+            "height": 0
+          },
+          "responsive_column_s1": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_scroll_s1_2": {
+            "minWidth": 0,
+            "minHeight": 0,
+            "overflowX": "hidden"
+          },
+          "responsive_container_s1_2_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_container_s1_2_0_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_container_s1_2_0_0_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_container_s1_2_0_0_0_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_container_s1_2_0_0_0_0_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_container_s1_2_0_0_0_0_0_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_suporte_s1_2_0_0_0_0_0_0_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_container_s1_2_0_0_0_0_0_0_1": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_text_s1_2_0_0_0_0_0_0_1_1": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_form_s1_2_0_0_0_0_0_0_2": {
+            "minWidth": 0,
+            "columns": [
+              {
+                "size": "flex",
+                "value": 330.0
+              }
+            ],
+            "rows": [
+              "auto",
+              "auto",
+              "auto"
+            ],
+            "maxWidth": "100%"
+          },
+          "responsive_container_s1_2_0_0_0_0_0_0_2_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_text_s1_2_0_0_0_0_0_0_2_0_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_input_s1_2_0_0_0_0_0_0_2_0_1": {
+            "minWidth": 0,
+            "width": "100%",
+            "height": "auto",
+            "minHeight": 43
+          },
+          "responsive_container_s1_2_0_0_0_0_0_0_2_1": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_text_s1_2_0_0_0_0_0_0_2_1_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_input_s1_2_0_0_0_0_0_0_2_1_1": {
+            "minWidth": 0,
+            "width": "100%",
+            "height": "auto",
+            "minHeight": 110
+          },
+          "responsive_column_s1_2_0_0_0_0_0_0_2_2": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_cancelar_s1_2_0_0_0_0_0_0_2_2_0": {
+            "minWidth": 0,
+            "height": "auto",
+            "minHeight": 42,
+            "maxWidth": "100%"
+          },
+          "responsive_enviar_chamado_s1_2_0_0_0_0_0_0_2_2_1": {
+            "minWidth": 0,
+            "height": "auto",
+            "minHeight": 42,
+            "maxWidth": "100%"
+          },
+          "responsive_container_s1_2_0_0_0_1": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_container_s1_2_0_0_0_2": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_scroll_s1_2_1": {
+            "height": "auto",
+            "minHeight": 0,
+            "flexGrow": 1,
+            "flexBasis": "auto",
+            "overflowY": "visible"
+          },
+          "layout_spacing_container_s1_2_0_0_0_0_0_0": {
+            "paddingTop": 0,
+            "paddingRight": 0,
+            "paddingBottom": 0,
+            "paddingLeft": 0
+          }
+        }
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": 0,
+      "name": "Falar com o suporte",
+      "conditions": [],
+      "structureRef": 0,
+      "navigationRef": 0
+    },
+    {
+      "id": 1,
+      "name": "Falar com o suporte",
+      "conditions": [],
+      "structureRef": 1,
+      "navigationRef": 1
+    }
+  ],
+  "navigation": [
+    {
+      "id": 0,
+      "contexts": [],
+      "routes": [],
+      "entries": [],
+      "exits": []
+    },
+    {
+      "id": 1,
+      "contexts": [],
+      "routes": [],
+      "entries": [],
+      "exits": []
+    }
+  ],
+  "interactions": [
+    {
+      "id": "action_s0_abrir_menu_s0_0_0",
+      "origin": {
+        "nodeRef": "abrir_menu_s0_0_0",
+        "event": "click"
+      },
+      "conditions": [],
+      "actions": [
+        {
+          "id": 0,
+          "type": "set",
+          "targetRef": "local.menuOpen",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "action_s0_fechar_menu_s0_menu_0",
+      "origin": {
+        "nodeRef": "fechar_menu_s0_menu_0",
+        "event": "click"
+      },
+      "conditions": [],
+      "actions": [
+        {
+          "id": 0,
+          "type": "set",
+          "targetRef": "local.menuOpen",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": "action_s1_abrir_menu_s1_0_0",
+      "origin": {
+        "nodeRef": "abrir_menu_s1_0_0",
+        "event": "click"
+      },
+      "conditions": [],
+      "actions": [
+        {
+          "id": 0,
+          "type": "set",
+          "targetRef": "local.menuOpen",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "action_s1_fechar_menu_s1_menu_0",
+      "origin": {
+        "nodeRef": "fechar_menu_s1_menu_0",
+        "event": "click"
+      },
+      "conditions": [],
+      "actions": [
+        {
+          "id": 0,
+          "type": "set",
+          "targetRef": "local.menuOpen",
+          "value": false
+        }
+      ]
+    }
+  ],
+  "data": {
+    "values": {
+      "subject": "Acesso e conta",
+      "message": "",
+      "input_s1_2_0_0_0_0_0_0_2_0_1_state_1": "Acesso e conta",
+      "input_s1_2_0_0_0_0_0_0_2_1_1_state_1": "",
+      "menuContext": {
+        "studentPlan": "none",
+        "officeLink": "none",
+        "oab": "valid",
+        "online": true,
+        "availabilityLabel": "Online",
+        "availabilityDescription": "Recebendo novas solicitações",
+        "profile": "client",
+        "profileLabel": "Cliente",
+        "initials": "CL",
+        "accountName": "Cliente",
+        "accountRole": "MINHA CONTA"
+      }
+    },
+    "local": {
+      "menuOpen": false
+    },
+    "fields": [
+      {
+        "id": "field_subject",
+        "nodeRef": "subject",
+        "type": "select",
+        "required": true,
+        "retainDuringPreview": false,
+        "binding": "data.subject"
+      },
+      {
+        "id": "field_message",
+        "nodeRef": "message",
+        "type": "multiline",
+        "required": true,
+        "retainDuringPreview": false,
+        "binding": "data.message"
+      },
+      {
+        "id": "field_input_s1_2_0_0_0_0_0_0_2_0_1_state_1",
+        "nodeRef": "input_s1_2_0_0_0_0_0_0_2_0_1",
+        "type": "select",
+        "required": false,
+        "retainDuringPreview": false,
+        "binding": "data.input_s1_2_0_0_0_0_0_0_2_0_1_state_1"
+      },
+      {
+        "id": "field_input_s1_2_0_0_0_0_0_0_2_1_1_state_1",
+        "nodeRef": "input_s1_2_0_0_0_0_0_0_2_1_1",
+        "type": "multiline",
+        "required": true,
+        "retainDuringPreview": false,
+        "binding": "data.input_s1_2_0_0_0_0_0_0_2_1_1_state_1"
+      }
+    ],
+    "sources": [],
+    "operations": []
+  },
+  "mocks": []
+}

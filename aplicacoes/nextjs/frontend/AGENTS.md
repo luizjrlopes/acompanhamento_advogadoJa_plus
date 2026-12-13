@@ -1,0 +1,2 @@
+# Regras do frontend
+Leia docs/Padrao_Generico_NextJS_Node_MongoDB_v1.1.md e os contratos originais do Projeto 16. Cada página tem page.tsx servidor e main.tsx para conteúdo. Estados React, componentes semânticos, Styled Components, Context e Axios. Não copiar o runtime do protótipo nem gerar StateN.tsx. Não simular identidade ou confirmações externas. Preservar a versão congelada. Build e homologação local foram adiados pelo usuário. Não declarar funcionalidades completas sem evidência.

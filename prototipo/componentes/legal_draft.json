@@ -1,0 +1,316 @@
+{
+  "identity": {
+    "id": "legal_draft",
+    "type": "component",
+    "name": "Minuta de documento legal"
+  },
+  "classification": {
+    "namespace": [
+      "components",
+      "legal_draft"
+    ]
+  },
+  "properties": [
+    {
+      "id": "document",
+      "type": "string",
+      "required": true
+    },
+    {
+      "id": "profile",
+      "type": "string",
+      "required": true
+    },
+    {
+      "id": "profileLabel",
+      "type": "string",
+      "required": true
+    }
+  ],
+  "structure": {
+    "elements": {
+      "id": "legal_article",
+      "type": "column",
+      "styleRefs": [
+        "article"
+      ],
+      "properties": {
+        "role": "article"
+      },
+      "repeat": {
+        "source": {
+          "ref": "componentData.documents"
+        },
+        "as": "document"
+      },
+      "visibleWhen": {
+        "eq": [
+          {
+            "ref": "document.id"
+          },
+          {
+            "ref": "props.document"
+          }
+        ]
+      },
+      "children": [
+        {
+          "id": "legal_heading",
+          "type": "text",
+          "text": {
+            "ref": "document.title"
+          },
+          "styleRefs": [
+            "title"
+          ],
+          "properties": {
+            "role": "heading",
+            "level": 1
+          }
+        },
+        {
+          "id": "legal_profile",
+          "type": "text",
+          "text": {
+            "ref": "props.profileLabel"
+          },
+          "styleRefs": [
+            "profile"
+          ]
+        },
+        {
+          "id": "legal_notice",
+          "type": "text",
+          "text": {
+            "ref": "componentData.notice"
+          },
+          "styleRefs": [
+            "notice"
+          ]
+        },
+        {
+          "id": "legal_clauses",
+          "type": "column",
+          "styleRefs": [
+            "clause"
+          ],
+          "repeat": {
+            "source": {
+              "ref": "document.sections"
+            },
+            "as": "clause"
+          },
+          "children": [
+            {
+              "id": "legal_clause_heading",
+              "type": "text",
+              "text": {
+                "ref": "clause.heading"
+              },
+              "styleRefs": [
+                "heading"
+              ],
+              "properties": {
+                "role": "heading",
+                "level": 2
+              }
+            },
+            {
+              "id": "legal_clause_body",
+              "type": "text",
+              "text": {
+                "ref": "clause.body"
+              },
+              "styleRefs": [
+                "body"
+              ]
+            },
+            {
+              "id": "legal_notes_client",
+              "type": "text",
+              "text": {
+                "ref": "clause.client"
+              },
+              "styleRefs": [
+                "body"
+              ],
+              "visibleWhen": {
+                "all": [
+                  {
+                    "eq": [
+                      {
+                        "ref": "props.profile"
+                      },
+                      "client"
+                    ]
+                  },
+                  {
+                    "ref": "clause.client"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "legal_notes_lawyer",
+              "type": "text",
+              "text": {
+                "ref": "clause.lawyer"
+              },
+              "styleRefs": [
+                "body"
+              ],
+              "visibleWhen": {
+                "all": [
+                  {
+                    "eq": [
+                      {
+                        "ref": "props.profile"
+                      },
+                      "lawyer"
+                    ]
+                  },
+                  {
+                    "ref": "clause.lawyer"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "styles": {
+      "tokens": {},
+      "rules": {
+        "article": {
+          "width": "100%",
+          "minWidth": 0,
+          "padding": 20,
+          "gap": 14,
+          "borderRadius": 14,
+          "borderWidth": 1,
+          "borderColor": "#dbe3ee",
+          "backgroundColor": "#ffffff",
+          "color": "#17243a"
+        },
+        "title": {
+          "fontSize": 24,
+          "fontWeight": 750,
+          "lineHeight": 30,
+          "color": "#10233f"
+        },
+        "profile": {
+          "fontSize": 13,
+          "fontWeight": 650,
+          "color": "#36516e"
+        },
+        "notice": {
+          "padding": 12,
+          "borderRadius": 8,
+          "backgroundColor": "#edf3fa",
+          "color": "#263d58",
+          "fontSize": 14,
+          "lineHeight": 21
+        },
+        "clause": {
+          "gap": 6,
+          "minWidth": 0
+        },
+        "heading": {
+          "fontSize": 16,
+          "fontWeight": 700,
+          "lineHeight": 23,
+          "color": "#10233f"
+        },
+        "body": {
+          "fontSize": 15,
+          "lineHeight": 23,
+          "overflowWrap": "break-word"
+        }
+      }
+    }
+  },
+  "states": [
+    {
+      "id": 0,
+      "name": "Padrão",
+      "conditions": []
+    }
+  ],
+  "interactions": [],
+  "data": {
+    "values": {
+      "notice": "Minuta ilustrativa · v0.1 · não vigente. Sujeita à revisão jurídica e validação das práticas reais.",
+      "documents": [
+        {
+          "id": "terms",
+          "title": "Termos de Uso",
+          "sections": [
+            {
+              "heading": "1. Finalidade",
+              "body": "O AdvogadoJá Plus é uma plataforma de aproximação entre clientes e profissionais da advocacia. O uso da plataforma não garante contratação, resultado jurídico ou disponibilidade de atendimento.",
+              "client": "O Cliente usa a plataforma para consultar perfis e solicitar contato. Uma solicitação não equivale a uma contratação.",
+              "lawyer": "O Advogado usa a área profissional para manter seu perfil, indicar disponibilidade e avaliar solicitações. A inscrição profissional deve estar regular e pode passar por validação no cadastro."
+            },
+            {
+              "heading": "2. Conta e acesso",
+              "body": "Forneça informações corretas e mantenha suas credenciais em segurança. Não utilize a conta de terceiros nem compartilhe senhas."
+            },
+            {
+              "heading": "3. Uso responsável",
+              "body": "Não publique conteúdo ilícito, fraudulento, discriminatório ou que viole direitos de terceiros. Respeite a confidencialidade das comunicações.",
+              "client": "Não inclua peças processuais, dados sensíveis ou informações de terceiros em buscas ou solicitações quando não forem necessários. Combine um canal adequado com o profissional para compartilhar documentos do caso.",
+              "lawyer": "Mantenha as informações do perfil objetivas e atualizadas. Observe o sigilo profissional e as normas da OAB sobre publicidade, incluindo as restrições à captação indevida de clientela."
+            },
+            {
+              "heading": "4. Relação profissional",
+              "body": "A contratação, os honorários e as condições do atendimento devem ser acordados entre cliente e profissional. A plataforma não substitui a orientação jurídica individual.",
+              "client": "Antes de contratar, confirme com o profissional o escopo, os valores e as condições do serviço.",
+              "lawyer": "Cabe ao Advogado avaliar conflitos de interesses e definir com o Cliente o escopo, os honorários e as condições do atendimento. A assinatura da plataforma é distinta dos honorários advocatícios."
+            },
+            {
+              "heading": "5. Alterações e encerramento",
+              "body": "A versão final deverá detalhar as hipóteses de suspensão, encerramento, alterações dos termos e canais de atendimento."
+            }
+          ]
+        },
+        {
+          "id": "privacy",
+          "title": "Política de Privacidade",
+          "sections": [
+            {
+              "heading": "1. Dados tratados",
+              "body": "O cadastro solicita dados de identificação, contato, endereço e acesso. Outros dados poderão ser solicitados conforme o perfil e as funcionalidades utilizadas.",
+              "client": "No perfil Cliente, o fluxo pode envolver cidade ou região informada, preferências de contato, solicitações e avaliações. A localização pontual depende da autorização do dispositivo, quando o recurso for usado.",
+              "lawyer": "No perfil Advogado, o fluxo pode envolver registro e documentos de validação da OAB, dados de atuação, área atendida, agenda e disponibilidade."
+            },
+            {
+              "heading": "2. Finalidades",
+              "body": "Os dados destinam-se à criação e segurança da conta, comunicação, funcionamento da plataforma e prestação dos serviços solicitados.",
+              "client": "Os dados do fluxo do Cliente servem para apresentar profissionais, administrar solicitações e permitir o contato quando liberado no aplicativo.",
+              "lawyer": "Os dados da área profissional servem para validar o cadastro, compor o perfil apresentado aos clientes, aplicar preferências de atendimento e administrar solicitações."
+            },
+            {
+              "heading": "3. Compartilhamento",
+              "body": "A versão final deve identificar as situações de compartilhamento, fornecedores, destinatários e eventuais transferências de dados.",
+              "client": "Quando um contato é liberado, os dados necessários ao atendimento podem ser exibidos às partes conforme a etapa do fluxo. Antes de usar um canal externo, consulte as regras de privacidade do serviço escolhido.",
+              "lawyer": "A versão final deve distinguir os campos exibidos no perfil público dos documentos da OAB usados para validação. Na liberação de contato, deve indicar quais dados são exibidos e para quem."
+            },
+            {
+              "heading": "4. Proteção e retenção",
+              "body": "As credenciais devem ser protegidas e o acesso aos dados limitado às finalidades necessárias. Os prazos de retenção e descarte serão definidos na política final."
+            },
+            {
+              "heading": "5. Direitos e contato",
+              "body": "A política definitiva deverá indicar o responsável pelo tratamento, o canal de atendimento e os procedimentos para solicitações relacionadas a dados pessoais.",
+              "client": "Nos casos previstos na LGPD, o titular pode solicitar confirmação do tratamento, acesso e correção dos seus dados, entre outros direitos. A identificação do controlador, os canais de atendimento e as bases legais por finalidade precisam ser confirmados na versão oficial.",
+              "lawyer": "Nos casos previstos na LGPD, o titular pode solicitar confirmação do tratamento, acesso e correção dos seus dados, entre outros direitos. A versão oficial deve esclarecer o papel da plataforma e do profissional no tratamento dos dados de atendimento, além das bases legais e dos canais de contato."
+            }
+          ]
+        }
+      ]
+    },
+    "local": {}
+  },
+  "mocks": []
+}

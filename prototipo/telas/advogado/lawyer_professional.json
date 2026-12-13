@@ -1,0 +1,3041 @@
+{
+  "identity": {
+    "id": "lawyer_professional",
+    "type": "page",
+    "name": "Cadastro profissional"
+  },
+  "classification": {
+    "profileRef": "lawyer",
+    "namespace": [
+      "advogado",
+      "onboarding"
+    ],
+    "journeys": []
+  },
+  "structure": [
+    {
+      "id": 0,
+      "elements": {
+        "id": "layout_regions_0",
+        "type": "column",
+        "children": [
+          {
+            "id": "shared_header_grid_s0_0_0",
+            "componentRef": "header",
+            "properties": {
+              "layoutRegion": "header",
+              "subtitle": "Advogado",
+              "showMenu": false,
+              "showNotifications": false
+            }
+          },
+          {
+            "id": "shared_title_0",
+            "componentRef": "title_header",
+            "properties": {
+              "title": "Cadastro profissional",
+              "layoutRegion": "title"
+            }
+          },
+          {
+            "id": "scroll_s0",
+            "type": "scroll",
+            "styleRefs": [
+              "style_1",
+              "responsive_scroll_s0",
+              "responsive_scroll_s0_1",
+              "responsive_scroll_s0_2"
+            ],
+            "children": [
+              {
+                "id": "n0",
+                "type": "container",
+                "styleRefs": [
+                  "style_2",
+                  "responsive_n0",
+                  "responsive_n0_1"
+                ],
+                "children": [
+                  {
+                    "id": "n5",
+                    "type": "container",
+                    "styleRefs": [
+                      "style_9",
+                      "responsive_n5"
+                    ],
+                    "children": [
+                      {
+                        "id": "n6",
+                        "type": "container",
+                        "styleRefs": [
+                          "style_10",
+                          "responsive_n6",
+                          "layout_spacing_n6"
+                        ],
+                        "children": [
+                          {
+                            "id": "n13",
+                            "type": "form",
+                            "styleRefs": [
+                              "accordion_wrap"
+                            ],
+                            "children": [
+                              {
+                                "id": "block_academic",
+                                "type": "column",
+                                "styleRefs": [
+                                  "accordion_card"
+                                ],
+                                "children": [
+                                  {
+                                    "id": "toggle_academic",
+                                    "type": "button",
+                                    "styleRefs": [
+                                      "accordion_toggle"
+                                    ],
+                                    "text": "Dados acadêmicos",
+                                    "properties": {
+                                      "accessibleName": "Dados acadêmicos",
+                                      "sectionTarget": "body_academic",
+                                      "defaultExpanded": true
+                                    }
+                                  },
+                                  {
+                                    "id": "body_academic",
+                                    "type": "column",
+                                    "styleRefs": [
+                                      "accordion_body"
+                                    ],
+                                    "children": [
+                                      {
+                                        "id": "academic__v0_cap_16",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "academic__observed_11"
+                                        ],
+                                        "properties": {
+                                          "role": "label",
+                                          "labelFor": "academic__v0_cap_18"
+                                        },
+                                        "children": [
+                                          {
+                                            "id": "academic__v0_cap_17",
+                                            "type": "text",
+                                            "text": "Instituição de ensino",
+                                            "styleRefs": []
+                                          },
+                                          {
+                                            "id": "academic__v0_cap_18",
+                                            "type": "input",
+                                            "styleRefs": [
+                                              "academic__observed_12"
+                                            ],
+                                            "value": {
+                                              "ref": "data.academic__v0_cap_18"
+                                            },
+                                            "properties": {
+                                              "type": "text",
+                                              "name": "",
+                                              "placeholder": "",
+                                              "required": true,
+                                              "disabled": false,
+                                              "accessibleName": "Instituição de ensino",
+                                              "fieldName": "academic__v0_cap_18"
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "academic__v0_cap_19",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "academic__observed_11"
+                                        ],
+                                        "properties": {
+                                          "role": "label",
+                                          "labelFor": "academic__v0_cap_21"
+                                        },
+                                        "children": [
+                                          {
+                                            "id": "academic__v0_cap_20",
+                                            "type": "text",
+                                            "text": "Cidade da instituição",
+                                            "styleRefs": []
+                                          },
+                                          {
+                                            "id": "academic__v0_cap_21",
+                                            "type": "input",
+                                            "styleRefs": [
+                                              "academic__observed_12"
+                                            ],
+                                            "value": {
+                                              "ref": "data.academic__v0_cap_21"
+                                            },
+                                            "properties": {
+                                              "type": "text",
+                                              "name": "",
+                                              "placeholder": "",
+                                              "required": true,
+                                              "disabled": false,
+                                              "accessibleName": "Cidade da instituição",
+                                              "fieldName": "academic__v0_cap_21"
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "academic__v0_cap_22",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "academic__observed_11"
+                                        ],
+                                        "properties": {
+                                          "role": "label",
+                                          "labelFor": "academic__v0_cap_24"
+                                        },
+                                        "children": [
+                                          {
+                                            "id": "academic__v0_cap_23",
+                                            "type": "text",
+                                            "text": "Curso",
+                                            "styleRefs": []
+                                          },
+                                          {
+                                            "id": "academic__v0_cap_24",
+                                            "type": "input",
+                                            "styleRefs": [
+                                              "academic__observed_12"
+                                            ],
+                                            "value": {
+                                              "ref": "data.academic__v0_cap_24"
+                                            },
+                                            "properties": {
+                                              "type": "text",
+                                              "name": "",
+                                              "placeholder": "",
+                                              "required": true,
+                                              "disabled": false,
+                                              "accessibleName": "Curso",
+                                              "fieldName": "academic__v0_cap_24"
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "academic__v0_cap_25",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "academic__observed_11"
+                                        ],
+                                        "properties": {
+                                          "role": "label",
+                                          "labelFor": "academic__v0_cap_27"
+                                        },
+                                        "children": [
+                                          {
+                                            "id": "academic__v0_cap_26",
+                                            "type": "text",
+                                            "text": "Ano de conclusão",
+                                            "styleRefs": []
+                                          },
+                                          {
+                                            "id": "academic__v0_cap_27",
+                                            "type": "input",
+                                            "styleRefs": [
+                                              "academic__observed_12"
+                                            ],
+                                            "value": {
+                                              "ref": "data.academic__v0_cap_27"
+                                            },
+                                            "properties": {
+                                              "type": "number",
+                                              "name": "",
+                                              "placeholder": "",
+                                              "required": true,
+                                              "disabled": false,
+                                              "accessibleName": "Ano de conclusão",
+                                              "fieldName": "academic__v0_cap_27"
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "academic__v0_cap_28",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "academic__observed_11"
+                                        ],
+                                        "properties": {
+                                          "role": "label",
+                                          "labelFor": "academic__v0_cap_30"
+                                        },
+                                        "children": [
+                                          {
+                                            "id": "academic__v0_cap_29",
+                                            "type": "text",
+                                            "text": "Especialização (opcional)",
+                                            "styleRefs": []
+                                          },
+                                          {
+                                            "id": "academic__v0_cap_30",
+                                            "type": "input",
+                                            "styleRefs": [
+                                              "academic__observed_12"
+                                            ],
+                                            "value": {
+                                              "ref": "data.academic__v0_cap_30"
+                                            },
+                                            "properties": {
+                                              "type": "text",
+                                              "name": "",
+                                              "placeholder": "",
+                                              "required": false,
+                                              "disabled": false,
+                                              "accessibleName": "Especialização (opcional)",
+                                              "fieldName": "academic__v0_cap_30"
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "block_professional",
+                                "type": "column",
+                                "styleRefs": [
+                                  "accordion_card"
+                                ],
+                                "children": [
+                                  {
+                                    "id": "toggle_professional",
+                                    "type": "button",
+                                    "styleRefs": [
+                                      "accordion_toggle"
+                                    ],
+                                    "text": "Dados profissionais",
+                                    "properties": {
+                                      "accessibleName": "Dados profissionais",
+                                      "sectionTarget": "body_professional",
+                                      "defaultExpanded": false
+                                    }
+                                  },
+                                  {
+                                    "id": "body_professional",
+                                    "type": "column",
+                                    "styleRefs": [
+                                      "accordion_body"
+                                    ],
+                                    "children": [
+                                      {
+                                        "id": "professional__v0_cap_16",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "professional__observed_11"
+                                        ],
+                                        "properties": {
+                                          "role": "label",
+                                          "labelFor": "professional__v0_cap_18"
+                                        },
+                                        "children": [
+                                          {
+                                            "id": "professional__v0_cap_17",
+                                            "type": "text",
+                                            "text": "Nome profissional",
+                                            "styleRefs": []
+                                          },
+                                          {
+                                            "id": "professional__v0_cap_18",
+                                            "type": "input",
+                                            "styleRefs": [
+                                              "professional__observed_12"
+                                            ],
+                                            "value": {
+                                              "ref": "data.professional__v0_cap_18"
+                                            },
+                                            "properties": {
+                                              "type": "text",
+                                              "name": "",
+                                              "placeholder": "",
+                                              "required": true,
+                                              "disabled": false,
+                                              "accessibleName": "Nome profissional",
+                                              "fieldName": "professional__v0_cap_18"
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "professional__v0_cap_19",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "professional__observed_11"
+                                        ],
+                                        "properties": {
+                                          "role": "label",
+                                          "labelFor": "professional__v0_cap_21"
+                                        },
+                                        "children": [
+                                          {
+                                            "id": "professional__v0_cap_20",
+                                            "type": "text",
+                                            "text": "Ano de início da atuação",
+                                            "styleRefs": []
+                                          },
+                                          {
+                                            "id": "professional__v0_cap_21",
+                                            "type": "input",
+                                            "styleRefs": [
+                                              "professional__observed_12"
+                                            ],
+                                            "value": {
+                                              "ref": "data.professional__v0_cap_21"
+                                            },
+                                            "properties": {
+                                              "type": "number",
+                                              "name": "",
+                                              "placeholder": "",
+                                              "required": true,
+                                              "disabled": false,
+                                              "accessibleName": "Ano de início da atuação",
+                                              "fieldName": "professional__v0_cap_21"
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "professional__v0_cap_22",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "professional__observed_11"
+                                        ],
+                                        "properties": {
+                                          "role": "label",
+                                          "labelFor": "professional__v0_cap_24"
+                                        },
+                                        "children": [
+                                          {
+                                            "id": "professional__v0_cap_23",
+                                            "type": "text",
+                                            "text": "Descrição da atuação profissional",
+                                            "styleRefs": []
+                                          },
+                                          {
+                                            "id": "professional__v0_cap_24",
+                                            "type": "input",
+                                            "styleRefs": [
+                                              "professional__observed_13"
+                                            ],
+                                            "value": {
+                                              "ref": "data.professional__v0_cap_24"
+                                            },
+                                            "properties": {
+                                              "type": "multiline",
+                                              "name": "",
+                                              "placeholder": "",
+                                              "required": true,
+                                              "disabled": false,
+                                              "accessibleName": "Descrição da atuação profissional",
+                                              "fieldName": "professional__v0_cap_24"
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "professional__v0_cap_25",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "professional__observed_11"
+                                        ],
+                                        "properties": {
+                                          "role": "label",
+                                          "labelFor": "professional__v0_cap_27"
+                                        },
+                                        "children": [
+                                          {
+                                            "id": "professional__v0_cap_26",
+                                            "type": "text",
+                                            "text": "Experiência profissional",
+                                            "styleRefs": []
+                                          },
+                                          {
+                                            "id": "professional__v0_cap_27",
+                                            "type": "input",
+                                            "styleRefs": [
+                                              "professional__observed_13"
+                                            ],
+                                            "value": {
+                                              "ref": "data.professional__v0_cap_27"
+                                            },
+                                            "properties": {
+                                              "type": "multiline",
+                                              "name": "",
+                                              "placeholder": "",
+                                              "required": true,
+                                              "disabled": false,
+                                              "accessibleName": "Experiência profissional",
+                                              "fieldName": "professional__v0_cap_27"
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "block_oab",
+                                "type": "column",
+                                "styleRefs": [
+                                  "accordion_card"
+                                ],
+                                "children": [
+                                  {
+                                    "id": "toggle_oab",
+                                    "type": "button",
+                                    "styleRefs": [
+                                      "accordion_toggle"
+                                    ],
+                                    "text": "Dados da OAB",
+                                    "properties": {
+                                      "accessibleName": "Dados da OAB",
+                                      "sectionTarget": "body_oab",
+                                      "defaultExpanded": false
+                                    }
+                                  },
+                                  {
+                                    "id": "body_oab",
+                                    "type": "column",
+                                    "styleRefs": [
+                                      "accordion_body"
+                                    ],
+                                    "children": [
+                                      {
+                                        "id": "oab__v0_cap_16",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "oab__observed_11"
+                                        ],
+                                        "properties": {
+                                          "role": "label",
+                                          "labelFor": "oab__v0_cap_18"
+                                        },
+                                        "children": [
+                                          {
+                                            "id": "oab__v0_cap_17",
+                                            "type": "text",
+                                            "text": "Número da OAB",
+                                            "styleRefs": []
+                                          },
+                                          {
+                                            "id": "oab__v0_cap_18",
+                                            "type": "input",
+                                            "styleRefs": [
+                                              "oab__observed_12"
+                                            ],
+                                            "value": {
+                                              "ref": "data.oab__v0_cap_18"
+                                            },
+                                            "properties": {
+                                              "type": "text",
+                                              "name": "",
+                                              "placeholder": "",
+                                              "required": true,
+                                              "disabled": false,
+                                              "accessibleName": "Número da OAB",
+                                              "fieldName": "oab__v0_cap_18"
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "oab__v0_cap_19",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "oab__observed_11"
+                                        ],
+                                        "properties": {
+                                          "role": "label",
+                                          "labelFor": "oab__v0_cap_21"
+                                        },
+                                        "children": [
+                                          {
+                                            "id": "oab__v0_cap_20",
+                                            "type": "text",
+                                            "text": "UF da OAB",
+                                            "styleRefs": []
+                                          },
+                                          {
+                                            "id": "oab__v0_cap_21",
+                                            "type": "input",
+                                            "styleRefs": [
+                                              "oab__observed_13"
+                                            ],
+                                            "value": {
+                                              "ref": "data.oab__v0_cap_21"
+                                            },
+                                            "properties": {
+                                              "type": "select",
+                                              "name": "",
+                                              "placeholder": "",
+                                              "required": true,
+                                              "disabled": false,
+                                              "accessibleName": "UF da OAB",
+                                              "options": [
+                                                {
+                                                  "label": "Selecionar",
+                                                  "value": "",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "AC",
+                                                  "value": "AC",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "AL",
+                                                  "value": "AL",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "AP",
+                                                  "value": "AP",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "AM",
+                                                  "value": "AM",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "BA",
+                                                  "value": "BA",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "CE",
+                                                  "value": "CE",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "DF",
+                                                  "value": "DF",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "ES",
+                                                  "value": "ES",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "GO",
+                                                  "value": "GO",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "MA",
+                                                  "value": "MA",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "MT",
+                                                  "value": "MT",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "MS",
+                                                  "value": "MS",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "MG",
+                                                  "value": "MG",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "PA",
+                                                  "value": "PA",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "PB",
+                                                  "value": "PB",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "PR",
+                                                  "value": "PR",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "PE",
+                                                  "value": "PE",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "PI",
+                                                  "value": "PI",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "RJ",
+                                                  "value": "RJ",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "RN",
+                                                  "value": "RN",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "RS",
+                                                  "value": "RS",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "RO",
+                                                  "value": "RO",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "RR",
+                                                  "value": "RR",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "SC",
+                                                  "value": "SC",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "SP",
+                                                  "value": "SP",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "SE",
+                                                  "value": "SE",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "TO",
+                                                  "value": "TO",
+                                                  "disabled": false
+                                                }
+                                              ],
+                                              "fieldName": "oab__v0_cap_21"
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "oab__v0_cap_22",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "oab__observed_11"
+                                        ],
+                                        "properties": {
+                                          "role": "label",
+                                          "labelFor": "oab__v0_cap_24"
+                                        },
+                                        "children": [
+                                          {
+                                            "id": "oab__v0_cap_23",
+                                            "type": "text",
+                                            "text": "Tipo de inscrição",
+                                            "styleRefs": []
+                                          },
+                                          {
+                                            "id": "oab__v0_cap_24",
+                                            "type": "input",
+                                            "styleRefs": [
+                                              "oab__observed_13"
+                                            ],
+                                            "value": {
+                                              "ref": "data.oab__v0_cap_24"
+                                            },
+                                            "properties": {
+                                              "type": "select",
+                                              "name": "",
+                                              "placeholder": "",
+                                              "required": true,
+                                              "disabled": false,
+                                              "accessibleName": "Tipo de inscrição",
+                                              "options": [
+                                                {
+                                                  "label": "Selecionar",
+                                                  "value": "",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "Advogado",
+                                                  "value": "advogado",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "Estagiário",
+                                                  "value": "estagiario",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "Suplementar",
+                                                  "value": "suplementar",
+                                                  "disabled": false
+                                                }
+                                              ],
+                                              "fieldName": "oab__v0_cap_24"
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "oab__v0_cap_25",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "oab__observed_11"
+                                        ],
+                                        "properties": {
+                                          "role": "label",
+                                          "labelFor": "oab__v0_cap_27"
+                                        },
+                                        "children": [
+                                          {
+                                            "id": "oab__v0_cap_26",
+                                            "type": "text",
+                                            "text": "Escolher arquivo",
+                                            "styleRefs": []
+                                          },
+                                          {
+                                            "id": "oab__v0_cap_27",
+                                            "type": "input",
+                                            "styleRefs": [
+                                              "oab__observed_14"
+                                            ],
+                                            "value": {
+                                              "ref": "data.oab__v0_cap_27"
+                                            },
+                                            "properties": {
+                                              "type": "file",
+                                              "name": "",
+                                              "placeholder": "",
+                                              "required": false,
+                                              "disabled": false,
+                                              "accessibleName": "Escolher arquivo",
+                                              "fieldName": "oab__v0_cap_27"
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "oab_defer",
+                                        "type": "button",
+                                        "text": "Informar depois",
+                                        "styleRefs": [
+                                          "flow_back"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "block_areas",
+                                "type": "column",
+                                "styleRefs": [
+                                  "accordion_card"
+                                ],
+                                "children": [
+                                  {
+                                    "id": "toggle_areas",
+                                    "type": "button",
+                                    "styleRefs": [
+                                      "accordion_toggle"
+                                    ],
+                                    "text": "Áreas de atuação",
+                                    "properties": {
+                                      "accessibleName": "Áreas de atuação",
+                                      "sectionTarget": "body_areas",
+                                      "defaultExpanded": false
+                                    }
+                                  },
+                                  {
+                                    "id": "body_areas",
+                                    "type": "column",
+                                    "styleRefs": [
+                                      "accordion_body"
+                                    ],
+                                    "children": [
+                                      {
+                                        "id": "areas__v0_cap_15",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "areas__observed_11"
+                                        ],
+                                        "properties": {
+                                          "role": "label",
+                                          "labelFor": "areas__v0_cap_16"
+                                        },
+                                        "children": [
+                                          {
+                                            "id": "areas__v0_cap_16",
+                                            "type": "input",
+                                            "styleRefs": [
+                                              "areas__observed_12"
+                                            ],
+                                            "value": {
+                                              "ref": "data.areas__v0_cap_16"
+                                            },
+                                            "properties": {
+                                              "type": "checkbox",
+                                              "name": "",
+                                              "placeholder": "",
+                                              "required": false,
+                                              "disabled": false,
+                                              "accessibleName": "Criminal",
+                                              "fieldName": "areas__v0_cap_16"
+                                            }
+                                          },
+                                          {
+                                            "id": "areas__v0_cap_17",
+                                            "type": "text",
+                                            "text": "Criminal",
+                                            "styleRefs": []
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "areas__v0_cap_18",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "areas__observed_11"
+                                        ],
+                                        "properties": {
+                                          "role": "label",
+                                          "labelFor": "areas__v0_cap_19"
+                                        },
+                                        "children": [
+                                          {
+                                            "id": "areas__v0_cap_19",
+                                            "type": "input",
+                                            "styleRefs": [
+                                              "areas__observed_12"
+                                            ],
+                                            "value": {
+                                              "ref": "data.areas__v0_cap_19"
+                                            },
+                                            "properties": {
+                                              "type": "checkbox",
+                                              "name": "",
+                                              "placeholder": "",
+                                              "required": false,
+                                              "disabled": false,
+                                              "accessibleName": "Cível",
+                                              "fieldName": "areas__v0_cap_19"
+                                            }
+                                          },
+                                          {
+                                            "id": "areas__v0_cap_20",
+                                            "type": "text",
+                                            "text": "Cível",
+                                            "styleRefs": []
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "areas__v0_cap_21",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "areas__observed_11"
+                                        ],
+                                        "properties": {
+                                          "role": "label",
+                                          "labelFor": "areas__v0_cap_22"
+                                        },
+                                        "children": [
+                                          {
+                                            "id": "areas__v0_cap_22",
+                                            "type": "input",
+                                            "styleRefs": [
+                                              "areas__observed_12"
+                                            ],
+                                            "value": {
+                                              "ref": "data.areas__v0_cap_22"
+                                            },
+                                            "properties": {
+                                              "type": "checkbox",
+                                              "name": "",
+                                              "placeholder": "",
+                                              "required": false,
+                                              "disabled": false,
+                                              "accessibleName": "Trabalhista",
+                                              "fieldName": "areas__v0_cap_22"
+                                            }
+                                          },
+                                          {
+                                            "id": "areas__v0_cap_23",
+                                            "type": "text",
+                                            "text": "Trabalhista",
+                                            "styleRefs": []
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "areas__v0_cap_24",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "areas__observed_11"
+                                        ],
+                                        "properties": {
+                                          "role": "label",
+                                          "labelFor": "areas__v0_cap_25"
+                                        },
+                                        "children": [
+                                          {
+                                            "id": "areas__v0_cap_25",
+                                            "type": "input",
+                                            "styleRefs": [
+                                              "areas__observed_12"
+                                            ],
+                                            "value": {
+                                              "ref": "data.areas__v0_cap_25"
+                                            },
+                                            "properties": {
+                                              "type": "checkbox",
+                                              "name": "",
+                                              "placeholder": "",
+                                              "required": false,
+                                              "disabled": false,
+                                              "accessibleName": "Consumidor",
+                                              "fieldName": "areas__v0_cap_25"
+                                            }
+                                          },
+                                          {
+                                            "id": "areas__v0_cap_26",
+                                            "type": "text",
+                                            "text": "Consumidor",
+                                            "styleRefs": []
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "areas__v0_cap_27",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "areas__observed_11"
+                                        ],
+                                        "properties": {
+                                          "role": "label",
+                                          "labelFor": "areas__v0_cap_28"
+                                        },
+                                        "children": [
+                                          {
+                                            "id": "areas__v0_cap_28",
+                                            "type": "input",
+                                            "styleRefs": [
+                                              "areas__observed_12"
+                                            ],
+                                            "value": {
+                                              "ref": "data.areas__v0_cap_28"
+                                            },
+                                            "properties": {
+                                              "type": "checkbox",
+                                              "name": "",
+                                              "placeholder": "",
+                                              "required": false,
+                                              "disabled": false,
+                                              "accessibleName": "Família",
+                                              "fieldName": "areas__v0_cap_28"
+                                            }
+                                          },
+                                          {
+                                            "id": "areas__v0_cap_29",
+                                            "type": "text",
+                                            "text": "Família",
+                                            "styleRefs": []
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "areas__v0_cap_30",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "areas__observed_11"
+                                        ],
+                                        "properties": {
+                                          "role": "label",
+                                          "labelFor": "areas__v0_cap_31"
+                                        },
+                                        "children": [
+                                          {
+                                            "id": "areas__v0_cap_31",
+                                            "type": "input",
+                                            "styleRefs": [
+                                              "areas__observed_12"
+                                            ],
+                                            "value": {
+                                              "ref": "data.areas__v0_cap_31"
+                                            },
+                                            "properties": {
+                                              "type": "checkbox",
+                                              "name": "",
+                                              "placeholder": "",
+                                              "required": false,
+                                              "disabled": false,
+                                              "accessibleName": "Previdenciário",
+                                              "fieldName": "areas__v0_cap_31"
+                                            }
+                                          },
+                                          {
+                                            "id": "areas__v0_cap_32",
+                                            "type": "text",
+                                            "text": "Previdenciário",
+                                            "styleRefs": []
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "areas__v0_cap_33",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "areas__observed_11"
+                                        ],
+                                        "properties": {
+                                          "role": "label",
+                                          "labelFor": "areas__v0_cap_34"
+                                        },
+                                        "children": [
+                                          {
+                                            "id": "areas__v0_cap_34",
+                                            "type": "input",
+                                            "styleRefs": [
+                                              "areas__observed_12"
+                                            ],
+                                            "value": {
+                                              "ref": "data.areas__v0_cap_34"
+                                            },
+                                            "properties": {
+                                              "type": "checkbox",
+                                              "name": "",
+                                              "placeholder": "",
+                                              "required": false,
+                                              "disabled": false,
+                                              "accessibleName": "Direito Intelectual",
+                                              "fieldName": "areas__v0_cap_34"
+                                            }
+                                          },
+                                          {
+                                            "id": "areas__v0_cap_35",
+                                            "type": "text",
+                                            "text": "Direito Intelectual",
+                                            "styleRefs": []
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "areas__v0_cap_36",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "areas__observed_11"
+                                        ],
+                                        "properties": {
+                                          "role": "label",
+                                          "labelFor": "areas__v0_cap_37"
+                                        },
+                                        "children": [
+                                          {
+                                            "id": "areas__v0_cap_37",
+                                            "type": "input",
+                                            "styleRefs": [
+                                              "areas__observed_12"
+                                            ],
+                                            "value": {
+                                              "ref": "data.areas__v0_cap_37"
+                                            },
+                                            "properties": {
+                                              "type": "checkbox",
+                                              "name": "",
+                                              "placeholder": "",
+                                              "required": false,
+                                              "disabled": false,
+                                              "accessibleName": "Tributário",
+                                              "fieldName": "areas__v0_cap_37"
+                                            }
+                                          },
+                                          {
+                                            "id": "areas__v0_cap_38",
+                                            "type": "text",
+                                            "text": "Tributário",
+                                            "styleRefs": []
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "areas__v0_cap_39",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "areas__observed_11"
+                                        ],
+                                        "properties": {
+                                          "role": "label",
+                                          "labelFor": "areas__v0_cap_40"
+                                        },
+                                        "children": [
+                                          {
+                                            "id": "areas__v0_cap_40",
+                                            "type": "input",
+                                            "styleRefs": [
+                                              "areas__observed_12"
+                                            ],
+                                            "value": {
+                                              "ref": "data.areas__v0_cap_40"
+                                            },
+                                            "properties": {
+                                              "type": "checkbox",
+                                              "name": "",
+                                              "placeholder": "",
+                                              "required": false,
+                                              "disabled": false,
+                                              "accessibleName": "Trânsito",
+                                              "fieldName": "areas__v0_cap_40"
+                                            }
+                                          },
+                                          {
+                                            "id": "areas__v0_cap_41",
+                                            "type": "text",
+                                            "text": "Trânsito",
+                                            "styleRefs": []
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "areas__v0_cap_42",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "areas__observed_11"
+                                        ],
+                                        "properties": {
+                                          "role": "label",
+                                          "labelFor": "areas__v0_cap_43"
+                                        },
+                                        "children": [
+                                          {
+                                            "id": "areas__v0_cap_43",
+                                            "type": "input",
+                                            "styleRefs": [
+                                              "areas__observed_12"
+                                            ],
+                                            "value": {
+                                              "ref": "data.areas__v0_cap_43"
+                                            },
+                                            "properties": {
+                                              "type": "checkbox",
+                                              "name": "",
+                                              "placeholder": "",
+                                              "required": false,
+                                              "disabled": false,
+                                              "accessibleName": "Imobiliário",
+                                              "fieldName": "areas__v0_cap_43"
+                                            }
+                                          },
+                                          {
+                                            "id": "areas__v0_cap_44",
+                                            "type": "text",
+                                            "text": "Imobiliário",
+                                            "styleRefs": []
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "areas__v0_cap_45",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "areas__observed_11"
+                                        ],
+                                        "properties": {
+                                          "role": "label",
+                                          "labelFor": "areas__v0_cap_46"
+                                        },
+                                        "children": [
+                                          {
+                                            "id": "areas__v0_cap_46",
+                                            "type": "input",
+                                            "styleRefs": [
+                                              "areas__observed_12"
+                                            ],
+                                            "value": {
+                                              "ref": "data.areas__v0_cap_46"
+                                            },
+                                            "properties": {
+                                              "type": "checkbox",
+                                              "name": "",
+                                              "placeholder": "",
+                                              "required": false,
+                                              "disabled": false,
+                                              "accessibleName": "Bancário",
+                                              "fieldName": "areas__v0_cap_46"
+                                            }
+                                          },
+                                          {
+                                            "id": "areas__v0_cap_47",
+                                            "type": "text",
+                                            "text": "Bancário",
+                                            "styleRefs": []
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "areas__v0_cap_48",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "areas__observed_11"
+                                        ],
+                                        "properties": {
+                                          "role": "label",
+                                          "labelFor": "areas__v0_cap_49"
+                                        },
+                                        "children": [
+                                          {
+                                            "id": "areas__v0_cap_49",
+                                            "type": "input",
+                                            "styleRefs": [
+                                              "areas__observed_12"
+                                            ],
+                                            "value": {
+                                              "ref": "data.areas__v0_cap_49"
+                                            },
+                                            "properties": {
+                                              "type": "checkbox",
+                                              "name": "",
+                                              "placeholder": "",
+                                              "required": false,
+                                              "disabled": false,
+                                              "accessibleName": "Empresarial",
+                                              "fieldName": "areas__v0_cap_49"
+                                            }
+                                          },
+                                          {
+                                            "id": "areas__v0_cap_50",
+                                            "type": "text",
+                                            "text": "Empresarial",
+                                            "styleRefs": []
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "areas__v0_cap_51",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "areas__observed_11"
+                                        ],
+                                        "properties": {
+                                          "role": "label",
+                                          "labelFor": "areas__v0_cap_52"
+                                        },
+                                        "children": [
+                                          {
+                                            "id": "areas__v0_cap_52",
+                                            "type": "input",
+                                            "styleRefs": [
+                                              "areas__observed_12"
+                                            ],
+                                            "value": {
+                                              "ref": "data.areas__v0_cap_52"
+                                            },
+                                            "properties": {
+                                              "type": "checkbox",
+                                              "name": "",
+                                              "placeholder": "",
+                                              "required": false,
+                                              "disabled": false,
+                                              "accessibleName": "Não sei informar",
+                                              "fieldName": "areas__v0_cap_52"
+                                            }
+                                          },
+                                          {
+                                            "id": "areas__v0_cap_53",
+                                            "type": "text",
+                                            "text": "Não sei informar",
+                                            "styleRefs": []
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "block_public",
+                                "type": "column",
+                                "styleRefs": [
+                                  "accordion_card"
+                                ],
+                                "children": [
+                                  {
+                                    "id": "toggle_public",
+                                    "type": "button",
+                                    "styleRefs": [
+                                      "accordion_toggle"
+                                    ],
+                                    "text": "Perfil profissional",
+                                    "properties": {
+                                      "accessibleName": "Perfil profissional",
+                                      "sectionTarget": "body_public",
+                                      "defaultExpanded": false
+                                    }
+                                  },
+                                  {
+                                    "id": "body_public",
+                                    "type": "column",
+                                    "styleRefs": [
+                                      "accordion_body"
+                                    ],
+                                    "children": [
+                                      {
+                                        "id": "public__v0_cap_16",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "public__observed_11"
+                                        ],
+                                        "properties": {
+                                          "role": "label",
+                                          "labelFor": "public__v0_cap_18"
+                                        },
+                                        "children": [
+                                          {
+                                            "id": "public__v0_cap_17",
+                                            "type": "text",
+                                            "text": "Biografia profissional",
+                                            "styleRefs": []
+                                          },
+                                          {
+                                            "id": "public__v0_cap_18",
+                                            "type": "input",
+                                            "styleRefs": [
+                                              "public__observed_12"
+                                            ],
+                                            "value": {
+                                              "ref": "data.public__v0_cap_18"
+                                            },
+                                            "properties": {
+                                              "type": "multiline",
+                                              "name": "",
+                                              "placeholder": "",
+                                              "required": true,
+                                              "disabled": false,
+                                              "accessibleName": "Biografia profissional",
+                                              "fieldName": "public__v0_cap_18"
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "public__v0_cap_19",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "public__observed_11"
+                                        ],
+                                        "properties": {
+                                          "role": "label",
+                                          "labelFor": "public__v0_cap_21"
+                                        },
+                                        "children": [
+                                          {
+                                            "id": "public__v0_cap_20",
+                                            "type": "text",
+                                            "text": "Cidade de atendimento",
+                                            "styleRefs": []
+                                          },
+                                          {
+                                            "id": "public__v0_cap_21",
+                                            "type": "input",
+                                            "styleRefs": [
+                                              "public__observed_13"
+                                            ],
+                                            "value": {
+                                              "ref": "data.public__v0_cap_21"
+                                            },
+                                            "properties": {
+                                              "type": "text",
+                                              "name": "",
+                                              "placeholder": "",
+                                              "required": true,
+                                              "disabled": false,
+                                              "accessibleName": "Cidade de atendimento",
+                                              "fieldName": "public__v0_cap_21"
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "public__v0_cap_22",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "public__observed_11"
+                                        ],
+                                        "properties": {
+                                          "role": "label",
+                                          "labelFor": "public__v0_cap_24"
+                                        },
+                                        "children": [
+                                          {
+                                            "id": "public__v0_cap_23",
+                                            "type": "text",
+                                            "text": "UF",
+                                            "styleRefs": []
+                                          },
+                                          {
+                                            "id": "public__v0_cap_24",
+                                            "type": "input",
+                                            "styleRefs": [
+                                              "public__observed_14"
+                                            ],
+                                            "value": {
+                                              "ref": "data.public__v0_cap_24"
+                                            },
+                                            "properties": {
+                                              "type": "select",
+                                              "name": "",
+                                              "placeholder": "",
+                                              "required": true,
+                                              "disabled": false,
+                                              "accessibleName": "UF",
+                                              "options": [
+                                                {
+                                                  "label": "Selecionar",
+                                                  "value": "",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "AC",
+                                                  "value": "AC",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "AL",
+                                                  "value": "AL",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "AP",
+                                                  "value": "AP",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "AM",
+                                                  "value": "AM",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "BA",
+                                                  "value": "BA",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "CE",
+                                                  "value": "CE",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "DF",
+                                                  "value": "DF",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "ES",
+                                                  "value": "ES",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "GO",
+                                                  "value": "GO",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "MA",
+                                                  "value": "MA",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "MT",
+                                                  "value": "MT",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "MS",
+                                                  "value": "MS",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "MG",
+                                                  "value": "MG",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "PA",
+                                                  "value": "PA",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "PB",
+                                                  "value": "PB",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "PR",
+                                                  "value": "PR",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "PE",
+                                                  "value": "PE",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "PI",
+                                                  "value": "PI",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "RJ",
+                                                  "value": "RJ",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "RN",
+                                                  "value": "RN",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "RS",
+                                                  "value": "RS",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "RO",
+                                                  "value": "RO",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "RR",
+                                                  "value": "RR",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "SC",
+                                                  "value": "SC",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "SP",
+                                                  "value": "SP",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "SE",
+                                                  "value": "SE",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "TO",
+                                                  "value": "TO",
+                                                  "disabled": false
+                                                }
+                                              ],
+                                              "fieldName": "public__v0_cap_24"
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "block_availability",
+                                "type": "column",
+                                "styleRefs": [
+                                  "accordion_card"
+                                ],
+                                "children": [
+                                  {
+                                    "id": "toggle_availability",
+                                    "type": "button",
+                                    "styleRefs": [
+                                      "accordion_toggle"
+                                    ],
+                                    "text": "Disponibilidade inicial",
+                                    "properties": {
+                                      "accessibleName": "Disponibilidade inicial",
+                                      "sectionTarget": "body_availability",
+                                      "defaultExpanded": false
+                                    }
+                                  },
+                                  {
+                                    "id": "body_availability",
+                                    "type": "column",
+                                    "styleRefs": [
+                                      "accordion_body"
+                                    ],
+                                    "children": [
+                                      {
+                                        "id": "availability__v0_cap_16",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "availability__observed_11"
+                                        ],
+                                        "properties": {
+                                          "role": "label",
+                                          "labelFor": "availability__v0_cap_18"
+                                        },
+                                        "children": [
+                                          {
+                                            "id": "availability__v0_cap_17",
+                                            "type": "text",
+                                            "text": "Forma principal de atendimento",
+                                            "styleRefs": []
+                                          },
+                                          {
+                                            "id": "availability__v0_cap_18",
+                                            "type": "input",
+                                            "styleRefs": [
+                                              "availability__observed_12"
+                                            ],
+                                            "value": {
+                                              "ref": "data.availability__v0_cap_18"
+                                            },
+                                            "properties": {
+                                              "type": "select",
+                                              "name": "",
+                                              "placeholder": "",
+                                              "required": true,
+                                              "disabled": false,
+                                              "accessibleName": "Forma principal de atendimento",
+                                              "options": [
+                                                {
+                                                  "label": "Selecionar",
+                                                  "value": "",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "Online",
+                                                  "value": "online",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "Presencial",
+                                                  "value": "presencial",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "Híbrido",
+                                                  "value": "hibrido",
+                                                  "disabled": false
+                                                }
+                                              ],
+                                              "fieldName": "availability__v0_cap_18"
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "availability__v0_cap_19",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "availability__observed_11"
+                                        ],
+                                        "properties": {
+                                          "role": "label",
+                                          "labelFor": "availability__v0_cap_21"
+                                        },
+                                        "children": [
+                                          {
+                                            "id": "availability__v0_cap_20",
+                                            "type": "text",
+                                            "text": "Raio para atendimento presencial",
+                                            "styleRefs": []
+                                          },
+                                          {
+                                            "id": "availability__v0_cap_21",
+                                            "type": "input",
+                                            "styleRefs": [
+                                              "availability__observed_12"
+                                            ],
+                                            "value": {
+                                              "ref": "data.availability__v0_cap_21"
+                                            },
+                                            "properties": {
+                                              "type": "select",
+                                              "name": "",
+                                              "placeholder": "",
+                                              "required": false,
+                                              "disabled": false,
+                                              "accessibleName": "Raio para atendimento presencial",
+                                              "options": [
+                                                {
+                                                  "label": "Selecionar",
+                                                  "value": "",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "5 km",
+                                                  "value": "5",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "10 km",
+                                                  "value": "10",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "20 km",
+                                                  "value": "20",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "30 km",
+                                                  "value": "30",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "50 km",
+                                                  "value": "50",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "100 km",
+                                                  "value": "100",
+                                                  "disabled": false
+                                                }
+                                              ],
+                                              "fieldName": "availability__v0_cap_21"
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "availability__v0_cap_22",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "availability__observed_13"
+                                        ],
+                                        "properties": {
+                                          "role": "label",
+                                          "labelFor": "availability__v0_cap_23"
+                                        },
+                                        "children": [
+                                          {
+                                            "id": "availability__v0_cap_23",
+                                            "type": "input",
+                                            "styleRefs": [
+                                              "availability__observed_14"
+                                            ],
+                                            "value": {
+                                              "ref": "data.availability__v0_cap_23"
+                                            },
+                                            "properties": {
+                                              "type": "checkbox",
+                                              "name": "",
+                                              "placeholder": "",
+                                              "required": false,
+                                              "disabled": false,
+                                              "accessibleName": "Receber notificações",
+                                              "fieldName": "availability__v0_cap_23"
+                                            }
+                                          },
+                                          {
+                                            "id": "availability__v0_cap_24",
+                                            "type": "text",
+                                            "text": "Receber notificações",
+                                            "styleRefs": []
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "availability__v0_cap_25",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "availability__observed_13"
+                                        ],
+                                        "properties": {
+                                          "role": "label",
+                                          "labelFor": "availability__v0_cap_26"
+                                        },
+                                        "children": [
+                                          {
+                                            "id": "availability__v0_cap_26",
+                                            "type": "input",
+                                            "styleRefs": [
+                                              "availability__observed_14"
+                                            ],
+                                            "value": {
+                                              "ref": "data.availability__v0_cap_26"
+                                            },
+                                            "properties": {
+                                              "type": "checkbox",
+                                              "name": "",
+                                              "placeholder": "",
+                                              "required": false,
+                                              "disabled": false,
+                                              "accessibleName": "Disponibilidade para atendimento online",
+                                              "fieldName": "availability__v0_cap_26"
+                                            }
+                                          },
+                                          {
+                                            "id": "availability__v0_cap_27",
+                                            "type": "text",
+                                            "text": "Disponibilidade para atendimento online",
+                                            "styleRefs": []
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "data_continue",
+                                "type": "button",
+                                "styleRefs": [
+                                  "flow_btn"
+                                ],
+                                "text": "Continuar"
+                              },
+                              {
+                                "id": "data_back",
+                                "type": "button",
+                                "styleRefs": [
+                                  "flow_back"
+                                ],
+                                "text": "Voltar"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ],
+                    "properties": {
+                      "role": "region"
+                    }
+                  }
+                ]
+              }
+            ],
+            "properties": {
+              "layoutRegion": "main"
+            }
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {
+          "style_1": {
+            "minWidth": 320.0,
+            "minHeight": "100%",
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "backgroundColor": "#eef2f6",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "overflowY": "auto",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%",
+            "height": "100%",
+            "position": "relative"
+          },
+          "style_2": {
+            "minHeight": "100%",
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "backgroundColor": "#eef2f6",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%",
+            "height": "100%"
+          },
+          "style_9": {
+            "minHeight": "100%",
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "backgroundColor": "#eef2f6",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%"
+          },
+          "style_10": {
+            "paddingTop": 24.0,
+            "paddingRight": 18.0,
+            "paddingBottom": 48.0,
+            "paddingLeft": 18.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%"
+          },
+          "responsive_scroll_s0": {
+            "minWidth": 0,
+            "minHeight": 0,
+            "overflowX": "hidden"
+          },
+          "responsive_n0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n5": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n6": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_scroll_s0_1": {
+            "width": "100%",
+            "height": "auto",
+            "minHeight": "100%",
+            "overflowY": "visible",
+            "minWidth": 0
+          },
+          "responsive_n0_1": {
+            "height": "auto",
+            "minHeight": 0
+          },
+          "responsive_scroll_s0_2": {
+            "height": "auto",
+            "minHeight": 0,
+            "flexGrow": 1,
+            "flexBasis": "auto",
+            "overflowY": "visible"
+          },
+          "layout_spacing_n6": {
+            "paddingTop": 0,
+            "paddingRight": 0,
+            "paddingBottom": 0,
+            "paddingLeft": 0
+          },
+          "accordion_wrap": {
+            "width": "100%",
+            "gap": 12,
+            "direction": "column"
+          },
+          "accordion_card": {
+            "width": "100%",
+            "backgroundColor": "#ffffff",
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 14,
+            "overflowX": "hidden"
+          },
+          "accordion_toggle": {
+            "width": "100%",
+            "minHeight": 56,
+            "padding": 16,
+            "textAlign": "left",
+            "backgroundColor": "#ffffff",
+            "color": "#10233f",
+            "fontSize": 16,
+            "fontWeight": 800,
+            "borderWidth": 0
+          },
+          "accordion_body": {
+            "width": "100%",
+            "padding": 14,
+            "gap": 0
+          },
+          "flow_btn": {
+            "width": "100%",
+            "minHeight": 52,
+            "borderRadius": 12,
+            "backgroundColor": "#10233f",
+            "color": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": 800,
+            "borderWidth": 0,
+            "padding": 12
+          },
+          "flow_back": {
+            "width": "100%",
+            "minHeight": 48,
+            "borderRadius": 12,
+            "backgroundColor": "#ffffff",
+            "color": "#10233f",
+            "fontSize": 14,
+            "fontWeight": 800,
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "padding": 12
+          },
+          "academic__observed_12": {
+            "width": "100%",
+            "height": "48px",
+            "minHeight": "48px",
+            "paddingTop": "12px",
+            "paddingRight": "12px",
+            "paddingBottom": "12px",
+            "paddingLeft": "12px",
+            "borderTopWidth": "1px",
+            "borderRightWidth": "1px",
+            "borderBottomWidth": "1px",
+            "borderLeftWidth": "1px",
+            "borderTopColor": "rgb(219, 227, 238)",
+            "borderRightColor": "rgb(219, 227, 238)",
+            "borderBottomColor": "rgb(219, 227, 238)",
+            "borderLeftColor": "rgb(219, 227, 238)",
+            "borderTopStyle": "solid",
+            "borderRightStyle": "solid",
+            "borderBottomStyle": "solid",
+            "borderLeftStyle": "solid",
+            "borderTopLeftRadius": "12px",
+            "borderTopRightRadius": "12px",
+            "borderBottomLeftRadius": "12px",
+            "borderBottomRightRadius": "12px",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "color": "rgb(23, 32, 51)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "12px",
+            "fontWeight": 700,
+            "lineHeight": "17.4px",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "overflowX": "clip",
+            "overflowY": "clip",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap",
+            "maxWidth": "100%"
+          },
+          "academic__observed_11": {
+            "gap": "5px",
+            "color": "rgb(16, 35, 63)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "12px",
+            "fontWeight": 700,
+            "lineHeight": "17.4px",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap",
+            "columns": [
+              {
+                "size": "flex",
+                "value": 1
+              }
+            ]
+          },
+          "professional__observed_12": {
+            "width": "100%",
+            "height": "48px",
+            "minHeight": "48px",
+            "paddingTop": "12px",
+            "paddingRight": "12px",
+            "paddingBottom": "12px",
+            "paddingLeft": "12px",
+            "borderTopWidth": "1px",
+            "borderRightWidth": "1px",
+            "borderBottomWidth": "1px",
+            "borderLeftWidth": "1px",
+            "borderTopColor": "rgb(219, 227, 238)",
+            "borderRightColor": "rgb(219, 227, 238)",
+            "borderBottomColor": "rgb(219, 227, 238)",
+            "borderLeftColor": "rgb(219, 227, 238)",
+            "borderTopStyle": "solid",
+            "borderRightStyle": "solid",
+            "borderBottomStyle": "solid",
+            "borderLeftStyle": "solid",
+            "borderTopLeftRadius": "12px",
+            "borderTopRightRadius": "12px",
+            "borderBottomLeftRadius": "12px",
+            "borderBottomRightRadius": "12px",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "color": "rgb(23, 32, 51)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "12px",
+            "fontWeight": 700,
+            "lineHeight": "17.4px",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "overflowX": "clip",
+            "overflowY": "clip",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap",
+            "maxWidth": "100%"
+          },
+          "professional__observed_11": {
+            "gap": "5px",
+            "color": "rgb(16, 35, 63)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "12px",
+            "fontWeight": 700,
+            "lineHeight": "17.4px",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap",
+            "columns": [
+              {
+                "size": "flex",
+                "value": 1
+              }
+            ]
+          },
+          "professional__observed_13": {
+            "width": "100%",
+            "height": "95px",
+            "minHeight": "95px",
+            "paddingTop": "12px",
+            "paddingRight": "12px",
+            "paddingBottom": "12px",
+            "paddingLeft": "12px",
+            "borderTopWidth": "1px",
+            "borderRightWidth": "1px",
+            "borderBottomWidth": "1px",
+            "borderLeftWidth": "1px",
+            "borderTopColor": "rgb(219, 227, 238)",
+            "borderRightColor": "rgb(219, 227, 238)",
+            "borderBottomColor": "rgb(219, 227, 238)",
+            "borderLeftColor": "rgb(219, 227, 238)",
+            "borderTopStyle": "solid",
+            "borderRightStyle": "solid",
+            "borderBottomStyle": "solid",
+            "borderLeftStyle": "solid",
+            "borderTopLeftRadius": "12px",
+            "borderTopRightRadius": "12px",
+            "borderBottomLeftRadius": "12px",
+            "borderBottomRightRadius": "12px",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "color": "rgb(23, 32, 51)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "12px",
+            "fontWeight": 700,
+            "lineHeight": "17.4px",
+            "textAlign": "start",
+            "whiteSpace": "pre-wrap",
+            "overflowWrap": "break-word",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap",
+            "maxWidth": "100%"
+          },
+          "oab__observed_12": {
+            "width": "100%",
+            "height": "48px",
+            "minHeight": "48px",
+            "paddingTop": "12px",
+            "paddingRight": "12px",
+            "paddingBottom": "12px",
+            "paddingLeft": "12px",
+            "borderTopWidth": "1px",
+            "borderRightWidth": "1px",
+            "borderBottomWidth": "1px",
+            "borderLeftWidth": "1px",
+            "borderTopColor": "rgb(219, 227, 238)",
+            "borderRightColor": "rgb(219, 227, 238)",
+            "borderBottomColor": "rgb(219, 227, 238)",
+            "borderLeftColor": "rgb(219, 227, 238)",
+            "borderTopStyle": "solid",
+            "borderRightStyle": "solid",
+            "borderBottomStyle": "solid",
+            "borderLeftStyle": "solid",
+            "borderTopLeftRadius": "12px",
+            "borderTopRightRadius": "12px",
+            "borderBottomLeftRadius": "12px",
+            "borderBottomRightRadius": "12px",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "color": "rgb(23, 32, 51)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "12px",
+            "fontWeight": 700,
+            "lineHeight": "17.4px",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "overflowX": "clip",
+            "overflowY": "clip",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap",
+            "maxWidth": "100%"
+          },
+          "oab__observed_11": {
+            "gap": "5px",
+            "color": "rgb(16, 35, 63)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "12px",
+            "fontWeight": 700,
+            "lineHeight": "17.4px",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap",
+            "columns": [
+              {
+                "size": "flex",
+                "value": 1
+              }
+            ]
+          },
+          "oab__observed_13": {
+            "width": "100%",
+            "height": "48px",
+            "minHeight": "48px",
+            "paddingTop": "12px",
+            "paddingRight": "12px",
+            "paddingBottom": "12px",
+            "paddingLeft": "12px",
+            "borderTopWidth": "1px",
+            "borderRightWidth": "1px",
+            "borderBottomWidth": "1px",
+            "borderLeftWidth": "1px",
+            "borderTopColor": "rgb(219, 227, 238)",
+            "borderRightColor": "rgb(219, 227, 238)",
+            "borderBottomColor": "rgb(219, 227, 238)",
+            "borderLeftColor": "rgb(219, 227, 238)",
+            "borderTopStyle": "solid",
+            "borderRightStyle": "solid",
+            "borderBottomStyle": "solid",
+            "borderLeftStyle": "solid",
+            "borderTopLeftRadius": "12px",
+            "borderTopRightRadius": "12px",
+            "borderBottomLeftRadius": "12px",
+            "borderBottomRightRadius": "12px",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "color": "rgb(23, 32, 51)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "12px",
+            "fontWeight": 700,
+            "textAlign": "start",
+            "whiteSpace": "pre",
+            "overflowWrap": "anywhere",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap",
+            "alignItems": "center",
+            "maxWidth": "100%"
+          },
+          "oab__observed_14": {
+            "width": "100%",
+            "height": "48px",
+            "minHeight": "48px",
+            "paddingTop": "12px",
+            "paddingRight": "12px",
+            "paddingBottom": "12px",
+            "paddingLeft": "12px",
+            "borderTopWidth": "1px",
+            "borderRightWidth": "1px",
+            "borderBottomWidth": "1px",
+            "borderLeftWidth": "1px",
+            "borderTopColor": "rgb(219, 227, 238)",
+            "borderRightColor": "rgb(219, 227, 238)",
+            "borderBottomColor": "rgb(219, 227, 238)",
+            "borderLeftColor": "rgb(219, 227, 238)",
+            "borderTopStyle": "solid",
+            "borderRightStyle": "solid",
+            "borderBottomStyle": "solid",
+            "borderLeftStyle": "solid",
+            "borderTopLeftRadius": "12px",
+            "borderTopRightRadius": "12px",
+            "borderBottomLeftRadius": "12px",
+            "borderBottomRightRadius": "12px",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "color": "rgb(23, 32, 51)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "12px",
+            "fontWeight": 700,
+            "lineHeight": "17.4px",
+            "textAlign": "start",
+            "whiteSpace": "pre",
+            "overflowWrap": "anywhere",
+            "overflowX": "clip",
+            "overflowY": "clip",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap",
+            "maxWidth": "100%"
+          },
+          "areas__observed_12": {
+            "width": "13px",
+            "height": "13px",
+            "marginTop": "3px",
+            "marginRight": "3px",
+            "marginBottom": "3px",
+            "marginLeft": "4px",
+            "color": "rgb(0, 0, 0)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "12px",
+            "fontWeight": 700,
+            "lineHeight": "17.4px",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap"
+          },
+          "areas__observed_11": {
+            "minHeight": "36px",
+            "gap": "10px",
+            "color": "rgb(16, 35, 63)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "12px",
+            "fontWeight": 700,
+            "lineHeight": "17.4px",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap",
+            "alignItems": "center"
+          },
+          "public__observed_12": {
+            "width": "100%",
+            "height": "95px",
+            "minHeight": "95px",
+            "paddingTop": "12px",
+            "paddingRight": "12px",
+            "paddingBottom": "12px",
+            "paddingLeft": "12px",
+            "borderTopWidth": "1px",
+            "borderRightWidth": "1px",
+            "borderBottomWidth": "1px",
+            "borderLeftWidth": "1px",
+            "borderTopColor": "rgb(219, 227, 238)",
+            "borderRightColor": "rgb(219, 227, 238)",
+            "borderBottomColor": "rgb(219, 227, 238)",
+            "borderLeftColor": "rgb(219, 227, 238)",
+            "borderTopStyle": "solid",
+            "borderRightStyle": "solid",
+            "borderBottomStyle": "solid",
+            "borderLeftStyle": "solid",
+            "borderTopLeftRadius": "12px",
+            "borderTopRightRadius": "12px",
+            "borderBottomLeftRadius": "12px",
+            "borderBottomRightRadius": "12px",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "color": "rgb(23, 32, 51)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "12px",
+            "fontWeight": 700,
+            "lineHeight": "17.4px",
+            "textAlign": "start",
+            "whiteSpace": "pre-wrap",
+            "overflowWrap": "break-word",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap",
+            "maxWidth": "100%"
+          },
+          "public__observed_11": {
+            "gap": "5px",
+            "color": "rgb(16, 35, 63)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "12px",
+            "fontWeight": 700,
+            "lineHeight": "17.4px",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap",
+            "columns": [
+              {
+                "size": "flex",
+                "value": 1
+              }
+            ]
+          },
+          "public__observed_13": {
+            "width": "100%",
+            "height": "48px",
+            "minHeight": "48px",
+            "paddingTop": "12px",
+            "paddingRight": "12px",
+            "paddingBottom": "12px",
+            "paddingLeft": "12px",
+            "borderTopWidth": "1px",
+            "borderRightWidth": "1px",
+            "borderBottomWidth": "1px",
+            "borderLeftWidth": "1px",
+            "borderTopColor": "rgb(219, 227, 238)",
+            "borderRightColor": "rgb(219, 227, 238)",
+            "borderBottomColor": "rgb(219, 227, 238)",
+            "borderLeftColor": "rgb(219, 227, 238)",
+            "borderTopStyle": "solid",
+            "borderRightStyle": "solid",
+            "borderBottomStyle": "solid",
+            "borderLeftStyle": "solid",
+            "borderTopLeftRadius": "12px",
+            "borderTopRightRadius": "12px",
+            "borderBottomLeftRadius": "12px",
+            "borderBottomRightRadius": "12px",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "color": "rgb(23, 32, 51)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "12px",
+            "fontWeight": 700,
+            "lineHeight": "17.4px",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "overflowX": "clip",
+            "overflowY": "clip",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap",
+            "maxWidth": "100%"
+          },
+          "public__observed_14": {
+            "width": "100%",
+            "height": "48px",
+            "minHeight": "48px",
+            "paddingTop": "12px",
+            "paddingRight": "12px",
+            "paddingBottom": "12px",
+            "paddingLeft": "12px",
+            "borderTopWidth": "1px",
+            "borderRightWidth": "1px",
+            "borderBottomWidth": "1px",
+            "borderLeftWidth": "1px",
+            "borderTopColor": "rgb(219, 227, 238)",
+            "borderRightColor": "rgb(219, 227, 238)",
+            "borderBottomColor": "rgb(219, 227, 238)",
+            "borderLeftColor": "rgb(219, 227, 238)",
+            "borderTopStyle": "solid",
+            "borderRightStyle": "solid",
+            "borderBottomStyle": "solid",
+            "borderLeftStyle": "solid",
+            "borderTopLeftRadius": "12px",
+            "borderTopRightRadius": "12px",
+            "borderBottomLeftRadius": "12px",
+            "borderBottomRightRadius": "12px",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "color": "rgb(23, 32, 51)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "12px",
+            "fontWeight": 700,
+            "textAlign": "start",
+            "whiteSpace": "pre",
+            "overflowWrap": "anywhere",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap",
+            "alignItems": "center",
+            "maxWidth": "100%"
+          },
+          "availability__observed_12": {
+            "width": "100%",
+            "height": "48px",
+            "minHeight": "48px",
+            "paddingTop": "12px",
+            "paddingRight": "12px",
+            "paddingBottom": "12px",
+            "paddingLeft": "12px",
+            "borderTopWidth": "1px",
+            "borderRightWidth": "1px",
+            "borderBottomWidth": "1px",
+            "borderLeftWidth": "1px",
+            "borderTopColor": "rgb(219, 227, 238)",
+            "borderRightColor": "rgb(219, 227, 238)",
+            "borderBottomColor": "rgb(219, 227, 238)",
+            "borderLeftColor": "rgb(219, 227, 238)",
+            "borderTopStyle": "solid",
+            "borderRightStyle": "solid",
+            "borderBottomStyle": "solid",
+            "borderLeftStyle": "solid",
+            "borderTopLeftRadius": "12px",
+            "borderTopRightRadius": "12px",
+            "borderBottomLeftRadius": "12px",
+            "borderBottomRightRadius": "12px",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "color": "rgb(23, 32, 51)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "12px",
+            "fontWeight": 700,
+            "textAlign": "start",
+            "whiteSpace": "pre",
+            "overflowWrap": "anywhere",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap",
+            "alignItems": "center",
+            "maxWidth": "100%"
+          },
+          "availability__observed_11": {
+            "gap": "5px",
+            "color": "rgb(16, 35, 63)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "12px",
+            "fontWeight": 700,
+            "lineHeight": "17.4px",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap",
+            "columns": [
+              {
+                "size": "flex",
+                "value": 1
+              }
+            ]
+          },
+          "availability__observed_13": {
+            "minHeight": "36px",
+            "gap": "10px",
+            "color": "rgb(16, 35, 63)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "12px",
+            "fontWeight": 700,
+            "lineHeight": "17.4px",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap",
+            "alignItems": "center"
+          },
+          "availability__observed_14": {
+            "width": "13px",
+            "height": "13px",
+            "marginTop": "3px",
+            "marginRight": "3px",
+            "marginBottom": "3px",
+            "marginLeft": "4px",
+            "color": "rgb(0, 0, 0)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "12px",
+            "fontWeight": 700,
+            "lineHeight": "17.4px",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap"
+          }
+        }
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": 0,
+      "name": "Inicial",
+      "conditions": [],
+      "structureRef": 0,
+      "navigationRef": 0
+    }
+  ],
+  "navigation": [
+    {
+      "id": 0,
+      "contexts": [],
+      "routes": [],
+      "entries": [],
+      "exits": []
+    }
+  ],
+  "interactions": [],
+  "data": {
+    "values": {
+      "academic__v0_cap_18": "",
+      "academic__v0_cap_21": "",
+      "academic__v0_cap_24": "",
+      "academic__v0_cap_27": "",
+      "academic__v0_cap_30": "",
+      "professional__v0_cap_18": "",
+      "professional__v0_cap_21": "",
+      "professional__v0_cap_24": "",
+      "professional__v0_cap_27": "",
+      "oab__v0_cap_18": "",
+      "oab__v0_cap_21": "",
+      "oab__v0_cap_24": "",
+      "oab__v0_cap_27": "",
+      "areas__v0_cap_16": false,
+      "areas__v0_cap_19": false,
+      "areas__v0_cap_22": false,
+      "areas__v0_cap_25": false,
+      "areas__v0_cap_28": false,
+      "areas__v0_cap_31": false,
+      "areas__v0_cap_34": false,
+      "areas__v0_cap_37": false,
+      "areas__v0_cap_40": false,
+      "areas__v0_cap_43": false,
+      "areas__v0_cap_46": false,
+      "areas__v0_cap_49": false,
+      "areas__v0_cap_52": false,
+      "public__v0_cap_18": "",
+      "public__v0_cap_21": "",
+      "public__v0_cap_24": "",
+      "availability__v0_cap_18": "",
+      "availability__v0_cap_21": "",
+      "availability__v0_cap_23": false,
+      "availability__v0_cap_26": false
+    },
+    "local": {},
+    "fields": [
+      {
+        "id": "academic__v0_field_cap_18",
+        "nodeRef": "academic__v0_cap_18",
+        "type": "text",
+        "required": true,
+        "binding": "data.academic__v0_cap_18",
+        "label": "Instituição de ensino",
+        "stateRef": 0
+      },
+      {
+        "id": "academic__v0_field_cap_21",
+        "nodeRef": "academic__v0_cap_21",
+        "type": "text",
+        "required": true,
+        "binding": "data.academic__v0_cap_21",
+        "label": "Cidade da instituição",
+        "stateRef": 0
+      },
+      {
+        "id": "academic__v0_field_cap_24",
+        "nodeRef": "academic__v0_cap_24",
+        "type": "text",
+        "required": true,
+        "binding": "data.academic__v0_cap_24",
+        "label": "Curso",
+        "stateRef": 0
+      },
+      {
+        "id": "academic__v0_field_cap_27",
+        "nodeRef": "academic__v0_cap_27",
+        "type": "number",
+        "required": true,
+        "binding": "data.academic__v0_cap_27",
+        "label": "Ano de conclusão",
+        "stateRef": 0
+      },
+      {
+        "id": "academic__v0_field_cap_30",
+        "nodeRef": "academic__v0_cap_30",
+        "type": "text",
+        "required": false,
+        "binding": "data.academic__v0_cap_30",
+        "label": "Especialização (opcional)",
+        "stateRef": 0
+      },
+      {
+        "id": "professional__v0_field_cap_18",
+        "nodeRef": "professional__v0_cap_18",
+        "type": "text",
+        "required": true,
+        "binding": "data.professional__v0_cap_18",
+        "label": "Nome profissional",
+        "stateRef": 0
+      },
+      {
+        "id": "professional__v0_field_cap_21",
+        "nodeRef": "professional__v0_cap_21",
+        "type": "number",
+        "required": true,
+        "binding": "data.professional__v0_cap_21",
+        "label": "Ano de início da atuação",
+        "stateRef": 0
+      },
+      {
+        "id": "professional__v0_field_cap_24",
+        "nodeRef": "professional__v0_cap_24",
+        "type": "multiline",
+        "required": true,
+        "binding": "data.professional__v0_cap_24",
+        "label": "Descrição da atuação profissional",
+        "stateRef": 0
+      },
+      {
+        "id": "professional__v0_field_cap_27",
+        "nodeRef": "professional__v0_cap_27",
+        "type": "multiline",
+        "required": true,
+        "binding": "data.professional__v0_cap_27",
+        "label": "Experiência profissional",
+        "stateRef": 0
+      },
+      {
+        "id": "oab__v0_field_cap_18",
+        "nodeRef": "oab__v0_cap_18",
+        "type": "text",
+        "required": true,
+        "binding": "data.oab__v0_cap_18",
+        "label": "Número da OAB",
+        "stateRef": 0
+      },
+      {
+        "id": "oab__v0_field_cap_21",
+        "nodeRef": "oab__v0_cap_21",
+        "type": "select",
+        "required": true,
+        "binding": "data.oab__v0_cap_21",
+        "label": "UF da OAB\nSelecionar\nAC\nAL\nAP\nAM\nBA\nCE\nDF\nES\nGO\nMA\nMT\nMS\nMG\nPA\nPB\nPR\nPE\nPI\nRJ\nRN\nRS\nRO\nRR\nSC\nSP\nSE\nTO",
+        "stateRef": 0
+      },
+      {
+        "id": "oab__v0_field_cap_24",
+        "nodeRef": "oab__v0_cap_24",
+        "type": "select",
+        "required": true,
+        "binding": "data.oab__v0_cap_24",
+        "label": "Tipo de inscrição\nSelecionar\nAdvogado\nEstagiário\nSuplementar",
+        "stateRef": 0
+      },
+      {
+        "id": "oab__v0_field_cap_27",
+        "nodeRef": "oab__v0_cap_27",
+        "type": "file",
+        "required": false,
+        "binding": "data.oab__v0_cap_27",
+        "label": "Escolher arquivo",
+        "stateRef": 0
+      },
+      {
+        "id": "areas__v0_field_cap_16",
+        "nodeRef": "areas__v0_cap_16",
+        "type": "checkbox",
+        "required": false,
+        "binding": "data.areas__v0_cap_16",
+        "label": "Criminal",
+        "stateRef": 0
+      },
+      {
+        "id": "areas__v0_field_cap_19",
+        "nodeRef": "areas__v0_cap_19",
+        "type": "checkbox",
+        "required": false,
+        "binding": "data.areas__v0_cap_19",
+        "label": "Cível",
+        "stateRef": 0
+      },
+      {
+        "id": "areas__v0_field_cap_22",
+        "nodeRef": "areas__v0_cap_22",
+        "type": "checkbox",
+        "required": false,
+        "binding": "data.areas__v0_cap_22",
+        "label": "Trabalhista",
+        "stateRef": 0
+      },
+      {
+        "id": "areas__v0_field_cap_25",
+        "nodeRef": "areas__v0_cap_25",
+        "type": "checkbox",
+        "required": false,
+        "binding": "data.areas__v0_cap_25",
+        "label": "Consumidor",
+        "stateRef": 0
+      },
+      {
+        "id": "areas__v0_field_cap_28",
+        "nodeRef": "areas__v0_cap_28",
+        "type": "checkbox",
+        "required": false,
+        "binding": "data.areas__v0_cap_28",
+        "label": "Família",
+        "stateRef": 0
+      },
+      {
+        "id": "areas__v0_field_cap_31",
+        "nodeRef": "areas__v0_cap_31",
+        "type": "checkbox",
+        "required": false,
+        "binding": "data.areas__v0_cap_31",
+        "label": "Previdenciário",
+        "stateRef": 0
+      },
+      {
+        "id": "areas__v0_field_cap_34",
+        "nodeRef": "areas__v0_cap_34",
+        "type": "checkbox",
+        "required": false,
+        "binding": "data.areas__v0_cap_34",
+        "label": "Direito Intelectual",
+        "stateRef": 0
+      },
+      {
+        "id": "areas__v0_field_cap_37",
+        "nodeRef": "areas__v0_cap_37",
+        "type": "checkbox",
+        "required": false,
+        "binding": "data.areas__v0_cap_37",
+        "label": "Tributário",
+        "stateRef": 0
+      },
+      {
+        "id": "areas__v0_field_cap_40",
+        "nodeRef": "areas__v0_cap_40",
+        "type": "checkbox",
+        "required": false,
+        "binding": "data.areas__v0_cap_40",
+        "label": "Trânsito",
+        "stateRef": 0
+      },
+      {
+        "id": "areas__v0_field_cap_43",
+        "nodeRef": "areas__v0_cap_43",
+        "type": "checkbox",
+        "required": false,
+        "binding": "data.areas__v0_cap_43",
+        "label": "Imobiliário",
+        "stateRef": 0
+      },
+      {
+        "id": "areas__v0_field_cap_46",
+        "nodeRef": "areas__v0_cap_46",
+        "type": "checkbox",
+        "required": false,
+        "binding": "data.areas__v0_cap_46",
+        "label": "Bancário",
+        "stateRef": 0
+      },
+      {
+        "id": "areas__v0_field_cap_49",
+        "nodeRef": "areas__v0_cap_49",
+        "type": "checkbox",
+        "required": false,
+        "binding": "data.areas__v0_cap_49",
+        "label": "Empresarial",
+        "stateRef": 0
+      },
+      {
+        "id": "areas__v0_field_cap_52",
+        "nodeRef": "areas__v0_cap_52",
+        "type": "checkbox",
+        "required": false,
+        "binding": "data.areas__v0_cap_52",
+        "label": "Não sei informar",
+        "stateRef": 0
+      },
+      {
+        "id": "public__v0_field_cap_18",
+        "nodeRef": "public__v0_cap_18",
+        "type": "multiline",
+        "required": true,
+        "binding": "data.public__v0_cap_18",
+        "label": "Biografia profissional",
+        "stateRef": 0
+      },
+      {
+        "id": "public__v0_field_cap_21",
+        "nodeRef": "public__v0_cap_21",
+        "type": "text",
+        "required": true,
+        "binding": "data.public__v0_cap_21",
+        "label": "Cidade de atendimento",
+        "stateRef": 0
+      },
+      {
+        "id": "public__v0_field_cap_24",
+        "nodeRef": "public__v0_cap_24",
+        "type": "select",
+        "required": true,
+        "binding": "data.public__v0_cap_24",
+        "label": "UF\nSelecionar\nAC\nAL\nAP\nAM\nBA\nCE\nDF\nES\nGO\nMA\nMT\nMS\nMG\nPA\nPB\nPR\nPE\nPI\nRJ\nRN\nRS\nRO\nRR\nSC\nSP\nSE\nTO",
+        "stateRef": 0
+      },
+      {
+        "id": "availability__v0_field_cap_18",
+        "nodeRef": "availability__v0_cap_18",
+        "type": "select",
+        "required": true,
+        "binding": "data.availability__v0_cap_18",
+        "label": "Forma principal de atendimento\nSelecionar\nOnline\nPresencial\nHíbrido",
+        "stateRef": 0
+      },
+      {
+        "id": "availability__v0_field_cap_21",
+        "nodeRef": "availability__v0_cap_21",
+        "type": "select",
+        "required": false,
+        "binding": "data.availability__v0_cap_21",
+        "label": "Raio para atendimento presencial\nSelecionar\n5 km\n10 km\n20 km\n30 km\n50 km\n100 km",
+        "stateRef": 0
+      },
+      {
+        "id": "availability__v0_field_cap_23",
+        "nodeRef": "availability__v0_cap_23",
+        "type": "checkbox",
+        "required": false,
+        "binding": "data.availability__v0_cap_23",
+        "label": "Receber notificações",
+        "stateRef": 0
+      },
+      {
+        "id": "availability__v0_field_cap_26",
+        "nodeRef": "availability__v0_cap_26",
+        "type": "checkbox",
+        "required": false,
+        "binding": "data.availability__v0_cap_26",
+        "label": "Disponibilidade para atendimento online",
+        "stateRef": 0
+      }
+    ],
+    "operations": [],
+    "sources": []
+  },
+  "mocks": []
+}

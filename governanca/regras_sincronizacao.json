@@ -1,0 +1,18 @@
+{
+  "schema": "advogadoja-governanca/1",
+  "ambientes": {
+    "controle": {"pasta": "controle", "responsabilidade": "Regras comuns aprovadas, perguntas, definições vigentes, revisão e evolução."},
+    "html": {"pasta": "prototipo", "responsabilidade": "Implementação HTML/JSON e referência visual vigente, até nova decisão explícita."},
+    "react": {"pasta": "prototipo_react", "responsabilidade": "Implementação React/Node independente (pasta proposta, não criada)."},
+    "flutter": {"pasta": "prototipo_flutter", "responsabilidade": "Implementação Flutter independente (pasta proposta, não criada)."}
+  },
+  "autoridade": {
+    "produto": "controle/03_Central_de_Decisoes/data.json",
+    "questionario": "controle/04_Questionario/data.json",
+    "definicao_funcional": "controle/02_Definicoes/data.json",
+    "visual_vigente": "prototipo/telas e prototipo/componentes",
+    "historico": "controle/06_Central_de_Evolucao/data.json"
+  },
+  "estados": ["pendente", "em_andamento", "implementado", "validado", "nao_aplicavel", "futuro"],
+  "politica": "Sem sobrescrita bidirecional cega. Alteração iniciada no Controle deve ser aplicada à fonte responsável antes de regenerar projeções. Só registrar validado com evidência."
+}

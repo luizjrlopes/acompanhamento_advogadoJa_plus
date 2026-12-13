@@ -1,0 +1,2 @@
+# Backend AdvogadoJá Plus
+API real independente do Mock. Estrutura Node/Express/CommonJS, Mongoose, JWT e controllers por domínio. Configure `.env` a partir de `.env.example`, com MongoDB local e segredo JWT aleatório, depois `npm install` e `npm start`. Porta 3002. Sem seed real, sem cadastro real funcional, sem integração externa nem homologação de produção. A rota `/health` verifica conexão MongoDB. Endpoints ainda não implementados retornam 503; veja `../../docs/API_DUPLA.md`. Não utilize credenciais ou bancos produtivos.

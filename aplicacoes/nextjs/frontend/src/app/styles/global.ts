@@ -1,0 +1,2 @@
+import {createGlobalStyle} from 'styled-components';
+export const GlobalStyle=createGlobalStyle`*{box-sizing:border-box}body{margin:0;background:#eef2f6;color:#10233f;font-family:Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.55}a{color:inherit}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #397ec8}h1,h2,p{margin:0} `;

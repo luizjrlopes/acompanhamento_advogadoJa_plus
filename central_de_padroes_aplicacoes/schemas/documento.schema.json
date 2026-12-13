@@ -1,0 +1,524 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "documento.schema.json",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$"
+    },
+    "titulo": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tituloMenu": {
+      "type": "string"
+    },
+    "versao": {
+      "type": "string",
+      "minLength": 1
+    },
+    "idioma": {
+      "type": "string"
+    },
+    "categoria": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "blocos": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/bloco"
+      }
+    },
+    "secoes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/secao"
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "titulo",
+    "versao",
+    "secoes"
+  ],
+  "additionalProperties": true,
+  "$defs": {
+    "inline": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/inlineNode"
+          }
+        }
+      ]
+    },
+    "inlineNode": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "tipo": {
+              "const": "texto"
+            },
+            "texto": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "tipo",
+            "texto"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tipo": {
+              "const": "codigo"
+            },
+            "texto": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "tipo",
+            "texto"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tipo": {
+              "const": "quebra"
+            }
+          },
+          "required": [
+            "tipo"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tipo": {
+              "const": "ancora"
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$"
+            }
+          },
+          "required": [
+            "tipo",
+            "id"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tipo": {
+              "const": "negrito"
+            },
+            "filhos": {
+              "$ref": "#/$defs/inline"
+            }
+          },
+          "required": [
+            "tipo",
+            "filhos"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tipo": {
+              "const": "enfase"
+            },
+            "filhos": {
+              "$ref": "#/$defs/inline"
+            }
+          },
+          "required": [
+            "tipo",
+            "filhos"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tipo": {
+              "const": "link"
+            },
+            "href": {
+              "type": "string"
+            },
+            "filhos": {
+              "$ref": "#/$defs/inline"
+            }
+          },
+          "required": [
+            "tipo",
+            "href",
+            "filhos"
+          ],
+          "additionalProperties": true
+        }
+      ]
+    },
+    "bloco": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "tipo": {
+              "const": "paragrafo"
+            },
+            "conteudo": {
+              "$ref": "#/$defs/inline"
+            },
+            "texto": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "tipo"
+          ],
+          "additionalProperties": true,
+          "anyOf": [
+            {
+              "required": [
+                "conteudo"
+              ]
+            },
+            {
+              "required": [
+                "texto"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tipo": {
+              "const": "aviso"
+            },
+            "conteudo": {
+              "$ref": "#/$defs/inline"
+            },
+            "texto": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "tipo"
+          ],
+          "additionalProperties": true,
+          "anyOf": [
+            {
+              "required": [
+                "conteudo"
+              ]
+            },
+            {
+              "required": [
+                "texto"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tipo": {
+              "const": "lista"
+            },
+            "ordenada": {
+              "type": "boolean"
+            },
+            "inicio": {
+              "type": "integer"
+            },
+            "itens": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/bloco"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "required": [
+            "tipo",
+            "itens"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tipo": {
+              "const": "checklist"
+            },
+            "ordenada": {
+              "type": "boolean"
+            },
+            "inicio": {
+              "type": "integer"
+            },
+            "itens": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/bloco"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "required": [
+            "tipo",
+            "itens"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tipo": {
+              "const": "tabela"
+            },
+            "colunas": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/inline"
+              }
+            },
+            "linhas": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/inline"
+                }
+              }
+            }
+          },
+          "required": [
+            "tipo",
+            "colunas",
+            "linhas"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tipo": {
+              "const": "codigo"
+            },
+            "texto": {
+              "type": "string"
+            },
+            "linguagem": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "tipo",
+            "texto"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tipo": {
+              "const": "arvore"
+            },
+            "texto": {
+              "type": "string"
+            },
+            "linguagem": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "tipo",
+            "texto"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tipo": {
+              "const": "diagrama"
+            },
+            "texto": {
+              "type": "string"
+            },
+            "linguagem": {
+              "type": "string"
+            },
+            "src": {
+              "type": "string",
+              "pattern": "^(data:image/(png|jpeg|gif|webp);base64,[A-Za-z0-9+/=]+|imagens/[A-Za-z0-9_.\\-/]+\\.(png|jpg|jpeg|gif|webp))$"
+            },
+            "legenda": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "tipo",
+            "texto"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tipo": {
+              "const": "imagem"
+            },
+            "src": {
+              "type": "string",
+              "pattern": "^(data:image/(png|jpeg|gif|webp);base64,[A-Za-z0-9+/=]+|imagens/[A-Za-z0-9_.\\-/]+\\.(png|jpg|jpeg|gif|webp))$"
+            },
+            "legenda": {
+              "type": "string"
+            },
+            "alt": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "tipo",
+            "src"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tipo": {
+              "const": "divisor"
+            }
+          },
+          "required": [
+            "tipo"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tipo": {
+              "const": "citacao"
+            },
+            "blocos": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/bloco"
+              }
+            }
+          },
+          "required": [
+            "tipo",
+            "blocos"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tipo": {
+              "const": "referencia"
+            },
+            "texto": {
+              "type": "string"
+            },
+            "href": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "tipo",
+            "texto",
+            "href"
+          ],
+          "additionalProperties": true
+        }
+      ]
+    },
+    "secao": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$"
+        },
+        "titulo": {
+          "type": "string"
+        },
+        "nivel": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 6
+        },
+        "blocos": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/bloco"
+          }
+        },
+        "subsecoes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/secao"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "titulo"
+      ],
+      "additionalProperties": true
+    }
+  }
+}

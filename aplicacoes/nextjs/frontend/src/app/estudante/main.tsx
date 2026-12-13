@@ -1,0 +1,2 @@
+import Link from 'next/link';import CommercialPage from '@/app/components/CommercialPage';import {Card} from '@/app/styles/forms';
+export default function Main(){return <CommercialPage area="Estudante" title="Área Estudante"><Card><h2>Seu ambiente de estudos</h2><Link href="/estudante/catalogo">Catálogo de cursos ›</Link><Link href="/estudante/meus-cursos">Meus cursos ›</Link><Link href="/planos">Minha assinatura ›</Link><p>O conteúdo dos cursos é acessado na plataforma The Members.</p></Card></CommercialPage>;}

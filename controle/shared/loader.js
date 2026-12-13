@@ -1,0 +1,11 @@
+/* Fonte canônica: index.html, style.css, app.js e data.json de cada pasta. */
+window.AJLoader=(()=>{
+ const root=new URL('../',document.currentScript.src);let pending;
+ const get=async path=>{if(location.protocol==='file:'){await offline();if(!Object.hasOwn(window.AJ_OFFLINE,path))throw Error('Arquivo ausente: '+path);return window.AJ_OFFLINE[path]}let r=await fetch(new URL(path,root));if(!r.ok)throw Error(path+' · '+r.status);return r.text()};
+ function offline(){if(window.AJ_OFFLINE)return Promise.resolve();return pending??=new Promise((resolve,reject)=>{let s=document.createElement('script');s.src=new URL('shared/offline.js',root);s.onload=resolve;s.onerror=()=>reject(Error('Cópia offline ausente. Execute gerar_offline.py.'));document.head.append(s)})}
+ const safe=s=>s.replace(/<\/script/gi,'<\\/script');const jdata=v=>JSON.stringify(v).replace(/</g,'\\u003c');
+ async function source(m){let f=m.folder+'/',[html,css,js,data,sharedCSS,tree,embedded]=await Promise.all([get(f+'index.html'),get(f+'style.css'),get(f+'app.js'),get(f+'data.json'),get('shared/module.css'),get('shared/tree-adapter.js'),get('shared/embedded.css')]);return {html,css,js,data:JSON.parse(data),sharedCSS,tree,embedded}}
+ function compose(m,x){let h=x.html.replace(/<link[^>]*data-aj-shared[^>]*>/i,()=>'<style>'+x.sharedCSS+'</style>').replace(/<link[^>]*data-aj-style[^>]*>/i,()=>'<style>'+x.css+'</style>');h=h.replace(/(<script\b[^>]*id="([^"]+)"[^>]*data-aj-json[^>]*>)(<\/script>)/gi,(_,a,id,b)=>a+jdata(x.data[id])+b);h=h.replace(/<script[^>]*data-aj-module[^>]*><\/script>/i,()=>'<script>'+safe(x.tree+'\n;\n'+x.js)+'</script>');h=h.replace('</head>','<style>'+x.embedded+'</style></head>');if(['blocos','questionario'].includes(m.key))h=h.replace(/<body([^>]*)>/i,(_,a)=>'<body'+a+'><script>document.body.classList.add("aj-central-actions")</script>');return h}
+ async function modules(){let ms=JSON.parse(await get('data.json'));return Promise.all(ms.map(async m=>({...m,html:compose(m,await source(m))})))}
+ return {get,source,modules};
+})();

@@ -1,0 +1,83 @@
+{
+  "identity": {
+    "id": "title_header",
+    "type": "component",
+    "name": "Barra de título"
+  },
+  "classification": {
+    "namespace": [
+      "components",
+      "title_header"
+    ]
+  },
+  "properties": [
+    {
+      "id": "title",
+      "type": "string",
+      "required": true
+    }
+  ],
+  "structure": {
+    "elements": {
+      "id": "title_header_root",
+      "type": "row",
+      "styleRefs": [
+        "bar"
+      ],
+      "children": [
+        {
+          "id": "title_header_text",
+          "type": "text",
+          "text": {
+            "ref": "props.title"
+          },
+          "styleRefs": [
+            "label"
+          ]
+        }
+      ]
+    },
+    "styles": {
+      "tokens": {},
+      "rules": {
+        "bar": {
+          "width": "100%",
+          "minHeight": 40,
+          "paddingTop": 9,
+          "paddingBottom": 9,
+          "paddingLeft": 18,
+          "paddingRight": 18,
+          "alignItems": "center",
+          "flexShrink": 0,
+          "backgroundColor": "#ffffff",
+          "borderBottomWidth": 1,
+          "borderBottomStyle": "solid",
+          "borderBottomColor": "#dbe3ee"
+        },
+        "label": {
+          "fontSize": 13,
+          "fontWeight": 700,
+          "color": "#10233f",
+          "lineHeight": 19,
+          "overflowWrap": "anywhere"
+        }
+      }
+    }
+  },
+  "states": [
+    {
+      "id": 0,
+      "name": "Padrão",
+      "conditions": []
+    }
+  ],
+  "interactions": [],
+  "data": {
+    "values": {},
+    "local": {},
+    "fields": [],
+    "sources": [],
+    "operations": []
+  },
+  "mocks": []
+}

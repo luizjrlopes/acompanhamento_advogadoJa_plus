@@ -1,0 +1,410 @@
+{
+  "identity": {
+    "id": "plan_detail",
+    "type": "component",
+    "name": "Detalhe de plano"
+  },
+  "classification": {
+    "namespace": [
+      "components",
+      "plan_detail"
+    ]
+  },
+  "properties": [
+    {
+      "id": "plan",
+      "type": "object",
+      "required": true
+    },
+    {
+      "id": "featuresEmpty",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "id": "benefitsEmpty",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "id": "requirementsEmpty",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "id": "status",
+      "type": "string",
+      "required": true
+    },
+    {
+      "id": "hasStatus",
+      "type": "boolean",
+      "required": true
+    }
+  ],
+  "structure": {
+    "elements": {
+      "id": "detail_root",
+      "type": "column",
+      "children": [
+        {
+          "id": "label",
+          "type": "text",
+          "styleRefs": [
+            "label"
+          ],
+          "text": {
+            "ref": "props.plan.label"
+          }
+        },
+        {
+          "id": "description",
+          "type": "text",
+          "styleRefs": [
+            "sub"
+          ],
+          "text": {
+            "ref": "props.plan.desc"
+          }
+        },
+        {
+          "id": "price",
+          "type": "text",
+          "styleRefs": [
+            "price"
+          ],
+          "text": {
+            "ref": "props.plan.price"
+          }
+        },
+        {
+          "id": "features_title",
+          "type": "text",
+          "styleRefs": [
+            "h3"
+          ],
+          "text": "Funcionalidades",
+          "properties": {
+            "role": "heading",
+            "level": 3
+          }
+        },
+        {
+          "id": "features_items",
+          "type": "column",
+          "children": [
+            {
+              "id": "features_item",
+              "type": "row",
+              "children": [
+                {
+                  "id": "features_bullet",
+                  "type": "text",
+                  "styleRefs": [
+                    "check"
+                  ],
+                  "text": "•"
+                },
+                {
+                  "id": "features_text",
+                  "type": "text",
+                  "styleRefs": [
+                    "bullet"
+                  ],
+                  "text": {
+                    "ref": "entry"
+                  }
+                }
+              ],
+              "styleRefs": [
+                "checkrow"
+              ],
+              "repeat": {
+                "source": {
+                  "ref": "props.plan.features"
+                },
+                "as": "entry"
+              }
+            }
+          ],
+          "styleRefs": [
+            "features"
+          ]
+        },
+        {
+          "id": "features_empty",
+          "type": "text",
+          "styleRefs": [
+            "sub"
+          ],
+          "text": "A definir.",
+          "visibleWhen": {
+            "ref": "props.featuresEmpty"
+          }
+        },
+        {
+          "id": "benefits_title",
+          "type": "text",
+          "styleRefs": [
+            "h3"
+          ],
+          "text": "Benefícios",
+          "properties": {
+            "role": "heading",
+            "level": 3
+          }
+        },
+        {
+          "id": "benefits_items",
+          "type": "column",
+          "children": [
+            {
+              "id": "benefits_item",
+              "type": "row",
+              "children": [
+                {
+                  "id": "benefits_bullet",
+                  "type": "text",
+                  "styleRefs": [
+                    "check"
+                  ],
+                  "text": "•"
+                },
+                {
+                  "id": "benefits_text",
+                  "type": "text",
+                  "styleRefs": [
+                    "bullet"
+                  ],
+                  "text": {
+                    "ref": "entry"
+                  }
+                }
+              ],
+              "styleRefs": [
+                "checkrow"
+              ],
+              "repeat": {
+                "source": {
+                  "ref": "props.plan.benefits"
+                },
+                "as": "entry"
+              }
+            }
+          ],
+          "styleRefs": [
+            "features"
+          ]
+        },
+        {
+          "id": "benefits_empty",
+          "type": "text",
+          "styleRefs": [
+            "sub"
+          ],
+          "text": "A definir.",
+          "visibleWhen": {
+            "ref": "props.benefitsEmpty"
+          }
+        },
+        {
+          "id": "requirements_title",
+          "type": "text",
+          "styleRefs": [
+            "h3"
+          ],
+          "text": "Requisitos e condições",
+          "properties": {
+            "role": "heading",
+            "level": 3
+          }
+        },
+        {
+          "id": "requirements_items",
+          "type": "column",
+          "children": [
+            {
+              "id": "requirements_item",
+              "type": "row",
+              "children": [
+                {
+                  "id": "requirements_bullet",
+                  "type": "text",
+                  "styleRefs": [
+                    "check"
+                  ],
+                  "text": "•"
+                },
+                {
+                  "id": "requirements_text",
+                  "type": "text",
+                  "styleRefs": [
+                    "bullet"
+                  ],
+                  "text": {
+                    "ref": "entry"
+                  }
+                }
+              ],
+              "styleRefs": [
+                "checkrow"
+              ],
+              "repeat": {
+                "source": {
+                  "ref": "props.plan.requirements"
+                },
+                "as": "entry"
+              }
+            }
+          ],
+          "styleRefs": [
+            "features"
+          ]
+        },
+        {
+          "id": "requirements_empty",
+          "type": "text",
+          "styleRefs": [
+            "sub"
+          ],
+          "text": "A definir.",
+          "visibleWhen": {
+            "ref": "props.requirementsEmpty"
+          }
+        },
+        {
+          "id": "limits_title",
+          "type": "text",
+          "styleRefs": [
+            "h3"
+          ],
+          "text": "Limites e periodicidade",
+          "properties": {
+            "role": "heading",
+            "level": 3
+          }
+        },
+        {
+          "id": "limits",
+          "type": "text",
+          "styleRefs": [
+            "sub"
+          ],
+          "text": "A definir, exceto a capacidade expressamente informada."
+        },
+        {
+          "id": "note",
+          "type": "text",
+          "styleRefs": [
+            "note"
+          ],
+          "text": {
+            "ref": "props.plan.note"
+          }
+        },
+        {
+          "id": "status",
+          "type": "text",
+          "styleRefs": [
+            "status"
+          ],
+          "text": {
+            "ref": "props.status"
+          },
+          "visibleWhen": {
+            "ref": "props.hasStatus"
+          }
+        }
+      ],
+      "styleRefs": [
+        "panel"
+      ]
+    },
+    "styles": {
+      "tokens": {},
+      "rules": {
+        "panel": {
+          "padding": 18,
+          "gap": 12,
+          "backgroundColor": "#ffffff",
+          "borderWidth": 1,
+          "borderColor": "#dce4e7",
+          "borderRadius": 14
+        },
+        "label": {
+          "fontSize": 10,
+          "fontWeight": 750,
+          "letterSpacing": ".7px",
+          "color": "#806020"
+        },
+        "sub": {
+          "fontSize": 13,
+          "color": "#60717b",
+          "margin": 0
+        },
+        "price": {
+          "fontSize": 25,
+          "fontWeight": 750,
+          "color": "#10233f",
+          "lineHeight": "1.2"
+        },
+        "h3": {
+          "fontSize": 15,
+          "fontWeight": 700,
+          "color": "#10233f",
+          "margin": 0
+        },
+        "checkrow": {
+          "gap": 9,
+          "alignItems": "start"
+        },
+        "check": {
+          "fontWeight": 700,
+          "color": "#267a62",
+          "flexShrink": 0
+        },
+        "note": {
+          "backgroundColor": "#f7efde",
+          "borderWidth": 1,
+          "borderColor": "#e5d5ae",
+          "borderRadius": 9,
+          "color": "#66501d",
+          "padding": 12,
+          "fontSize": 12
+        },
+        "status": {
+          "fontSize": 11,
+          "fontWeight": 650,
+          "color": "#267a62",
+          "backgroundColor": "#eaf5ef",
+          "borderRadius": 5,
+          "padding": 5,
+          "alignSelf": "start"
+        },
+        "features": {
+          "gap": 5
+        },
+        "bullet": {
+          "color": "#18263d",
+          "fontSize": 13
+        }
+      }
+    }
+  },
+  "states": [
+    {
+      "id": 0,
+      "name": "Padrão",
+      "conditions": []
+    }
+  ],
+  "interactions": [],
+  "data": {
+    "values": {},
+    "local": {},
+    "fields": [],
+    "sources": [],
+    "operations": []
+  },
+  "mocks": []
+}

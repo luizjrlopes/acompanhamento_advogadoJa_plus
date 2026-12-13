@@ -1,0 +1,1190 @@
+{
+  "identity": {
+    "id": "office_create_onboarding",
+    "type": "page",
+    "name": "Dados do escritório (opcional)"
+  },
+  "classification": {
+    "profileRef": "lawyer",
+    "namespace": [
+      "advogado",
+      "onboarding"
+    ],
+    "journeys": []
+  },
+  "structure": [
+    {
+      "id": 0,
+      "elements": {
+        "id": "capture_root",
+        "type": "column",
+        "children": [
+          {
+            "id": "v0_cap_0",
+            "componentRef": "header",
+            "properties": {
+              "layoutRegion": "header",
+              "subtitle": "Advogado",
+              "showMenu": false,
+              "showNotifications": false,
+              "menuNodeRef": "shared_menu",
+              "notificationsNodeRef": "shared_notifications",
+              "notificationCount": ""
+            }
+          },
+          {
+            "id": "v0_cap_1",
+            "componentRef": "title_header",
+            "properties": {
+              "layoutRegion": "title",
+              "title": "Dados do escritório (opcional)"
+            }
+          },
+          {
+            "id": "v0_cap_2",
+            "type": "container",
+            "styleRefs": [
+              "observed_2"
+            ],
+            "children": [
+              {
+                "id": "v0_cap_3",
+                "type": "container",
+                "styleRefs": [
+                  "observed_3"
+                ],
+                "children": [
+                  {
+                    "id": "v0_cap_4",
+                    "type": "text",
+                    "styleRefs": [
+                      "observed_4"
+                    ],
+                    "properties": {
+                      "role": "heading",
+                      "level": 1
+                    },
+                    "text": "Dados do escritório (opcional)"
+                  },
+                  {
+                    "id": "v0_cap_6",
+                    "type": "container",
+                    "styleRefs": [
+                      "observed_5"
+                    ],
+                    "children": [
+                      {
+                        "id": "v0_cap_7",
+                        "type": "form",
+                        "styleRefs": [
+                          "observed_6"
+                        ],
+                        "children": [
+                          {
+                            "id": "v0_cap_8",
+                            "type": "text",
+                            "styleRefs": [
+                              "observed_7"
+                            ],
+                            "properties": {
+                              "role": "label"
+                            },
+                            "children": [
+                              {
+                                "id": "v0_cap_9",
+                                "type": "text",
+                                "text": "Nome do escritório",
+                                "styleRefs": []
+                              },
+                              {
+                                "id": "v0_cap_10",
+                                "type": "input",
+                                "styleRefs": [
+                                  "observed_8"
+                                ],
+                                "value": {
+                                  "ref": "data.v0_cap_10"
+                                },
+                                "properties": {
+                                  "type": "text",
+                                  "name": "",
+                                  "placeholder": "",
+                                  "required": true,
+                                  "disabled": false,
+                                  "accessibleName": "Nome do escritório"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "v0_cap_11",
+                            "type": "text",
+                            "styleRefs": [
+                              "observed_7"
+                            ],
+                            "properties": {
+                              "role": "label"
+                            },
+                            "children": [
+                              {
+                                "id": "v0_cap_12",
+                                "type": "text",
+                                "text": "CNPJ",
+                                "styleRefs": []
+                              },
+                              {
+                                "id": "v0_cap_13",
+                                "type": "input",
+                                "styleRefs": [
+                                  "observed_8"
+                                ],
+                                "value": {
+                                  "ref": "data.v0_cap_13"
+                                },
+                                "properties": {
+                                  "type": "text",
+                                  "name": "",
+                                  "placeholder": "",
+                                  "required": true,
+                                  "disabled": false,
+                                  "accessibleName": "CNPJ"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "v0_cap_14",
+                            "type": "text",
+                            "styleRefs": [
+                              "observed_7"
+                            ],
+                            "properties": {
+                              "role": "label"
+                            },
+                            "children": [
+                              {
+                                "id": "v0_cap_15",
+                                "type": "text",
+                                "text": "E-mail",
+                                "styleRefs": []
+                              },
+                              {
+                                "id": "v0_cap_16",
+                                "type": "input",
+                                "styleRefs": [
+                                  "observed_8"
+                                ],
+                                "value": {
+                                  "ref": "data.v0_cap_16"
+                                },
+                                "properties": {
+                                  "type": "email",
+                                  "name": "",
+                                  "placeholder": "",
+                                  "required": true,
+                                  "disabled": false,
+                                  "accessibleName": "E-mail"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "v0_cap_17",
+                            "type": "text",
+                            "styleRefs": [
+                              "observed_7"
+                            ],
+                            "properties": {
+                              "role": "label"
+                            },
+                            "children": [
+                              {
+                                "id": "v0_cap_18",
+                                "type": "text",
+                                "text": "Telefone",
+                                "styleRefs": []
+                              },
+                              {
+                                "id": "v0_cap_19",
+                                "type": "input",
+                                "styleRefs": [
+                                  "observed_8"
+                                ],
+                                "value": {
+                                  "ref": "data.v0_cap_19"
+                                },
+                                "properties": {
+                                  "type": "tel",
+                                  "name": "",
+                                  "placeholder": "",
+                                  "required": true,
+                                  "disabled": false,
+                                  "accessibleName": "Telefone"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "v0_cap_20",
+                            "type": "text",
+                            "styleRefs": [
+                              "observed_7"
+                            ],
+                            "properties": {
+                              "role": "label"
+                            },
+                            "children": [
+                              {
+                                "id": "v0_cap_21",
+                                "type": "text",
+                                "text": "Logradouro",
+                                "styleRefs": []
+                              },
+                              {
+                                "id": "v0_cap_22",
+                                "type": "input",
+                                "styleRefs": [
+                                  "observed_8"
+                                ],
+                                "value": {
+                                  "ref": "data.v0_cap_22"
+                                },
+                                "properties": {
+                                  "type": "text",
+                                  "name": "",
+                                  "placeholder": "",
+                                  "required": true,
+                                  "disabled": false,
+                                  "accessibleName": "Logradouro"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "v0_cap_23",
+                            "type": "text",
+                            "styleRefs": [
+                              "observed_7"
+                            ],
+                            "properties": {
+                              "role": "label"
+                            },
+                            "children": [
+                              {
+                                "id": "v0_cap_24",
+                                "type": "text",
+                                "text": "Número",
+                                "styleRefs": []
+                              },
+                              {
+                                "id": "v0_cap_25",
+                                "type": "input",
+                                "styleRefs": [
+                                  "observed_8"
+                                ],
+                                "value": {
+                                  "ref": "data.v0_cap_25"
+                                },
+                                "properties": {
+                                  "type": "text",
+                                  "name": "",
+                                  "placeholder": "",
+                                  "required": true,
+                                  "disabled": false,
+                                  "accessibleName": "Número"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "v0_cap_26",
+                            "type": "text",
+                            "styleRefs": [
+                              "observed_7"
+                            ],
+                            "properties": {
+                              "role": "label"
+                            },
+                            "children": [
+                              {
+                                "id": "v0_cap_27",
+                                "type": "text",
+                                "text": "CEP",
+                                "styleRefs": []
+                              },
+                              {
+                                "id": "v0_cap_28",
+                                "type": "input",
+                                "styleRefs": [
+                                  "observed_8"
+                                ],
+                                "value": {
+                                  "ref": "data.v0_cap_28"
+                                },
+                                "properties": {
+                                  "type": "text",
+                                  "name": "",
+                                  "placeholder": "",
+                                  "required": true,
+                                  "disabled": false,
+                                  "accessibleName": "CEP"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "v0_cap_29",
+                            "type": "text",
+                            "styleRefs": [
+                              "observed_7"
+                            ],
+                            "properties": {
+                              "role": "label"
+                            },
+                            "children": [
+                              {
+                                "id": "v0_cap_30",
+                                "type": "text",
+                                "text": "Bairro",
+                                "styleRefs": []
+                              },
+                              {
+                                "id": "v0_cap_31",
+                                "type": "input",
+                                "styleRefs": [
+                                  "observed_8"
+                                ],
+                                "value": {
+                                  "ref": "data.v0_cap_31"
+                                },
+                                "properties": {
+                                  "type": "text",
+                                  "name": "",
+                                  "placeholder": "",
+                                  "required": true,
+                                  "disabled": false,
+                                  "accessibleName": "Bairro"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "v0_cap_32",
+                            "type": "text",
+                            "styleRefs": [
+                              "observed_7"
+                            ],
+                            "properties": {
+                              "role": "label"
+                            },
+                            "children": [
+                              {
+                                "id": "v0_cap_33",
+                                "type": "text",
+                                "text": "Distrito",
+                                "styleRefs": []
+                              },
+                              {
+                                "id": "v0_cap_34",
+                                "type": "input",
+                                "styleRefs": [
+                                  "observed_8"
+                                ],
+                                "value": {
+                                  "ref": "data.v0_cap_34"
+                                },
+                                "properties": {
+                                  "type": "text",
+                                  "name": "",
+                                  "placeholder": "",
+                                  "required": false,
+                                  "disabled": false,
+                                  "accessibleName": "Distrito"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "v0_cap_35",
+                            "type": "text",
+                            "styleRefs": [
+                              "observed_7"
+                            ],
+                            "properties": {
+                              "role": "label"
+                            },
+                            "children": [
+                              {
+                                "id": "v0_cap_36",
+                                "type": "text",
+                                "text": "Cidade",
+                                "styleRefs": []
+                              },
+                              {
+                                "id": "v0_cap_37",
+                                "type": "input",
+                                "styleRefs": [
+                                  "observed_8"
+                                ],
+                                "value": {
+                                  "ref": "data.v0_cap_37"
+                                },
+                                "properties": {
+                                  "type": "text",
+                                  "name": "",
+                                  "placeholder": "",
+                                  "required": true,
+                                  "disabled": false,
+                                  "accessibleName": "Cidade"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "v0_cap_38",
+                            "type": "text",
+                            "styleRefs": [
+                              "observed_7"
+                            ],
+                            "properties": {
+                              "role": "label"
+                            },
+                            "children": [
+                              {
+                                "id": "v0_cap_39",
+                                "type": "text",
+                                "text": "UF",
+                                "styleRefs": []
+                              },
+                              {
+                                "id": "v0_cap_40",
+                                "type": "input",
+                                "styleRefs": [
+                                  "observed_9"
+                                ],
+                                "value": {
+                                  "ref": "data.v0_cap_40"
+                                },
+                                "properties": {
+                                  "type": "select",
+                                  "name": "",
+                                  "placeholder": "",
+                                  "required": true,
+                                  "disabled": false,
+                                  "accessibleName": "UF\nSelecionar\nAC\nAL\nAP\nAM\nBA\nCE\nDF\nES\nGO\nMA\nMT\nMS\nMG\nPA\nPB\nPR\nPE\nPI\nRJ\nRN\nRS\nRO\nRR\nSC\nSP\nSE\nTO",
+                                  "options": [
+                                    {
+                                      "label": "Selecionar",
+                                      "value": "",
+                                      "disabled": false
+                                    },
+                                    {
+                                      "label": "AC",
+                                      "value": "AC",
+                                      "disabled": false
+                                    },
+                                    {
+                                      "label": "AL",
+                                      "value": "AL",
+                                      "disabled": false
+                                    },
+                                    {
+                                      "label": "AP",
+                                      "value": "AP",
+                                      "disabled": false
+                                    },
+                                    {
+                                      "label": "AM",
+                                      "value": "AM",
+                                      "disabled": false
+                                    },
+                                    {
+                                      "label": "BA",
+                                      "value": "BA",
+                                      "disabled": false
+                                    },
+                                    {
+                                      "label": "CE",
+                                      "value": "CE",
+                                      "disabled": false
+                                    },
+                                    {
+                                      "label": "DF",
+                                      "value": "DF",
+                                      "disabled": false
+                                    },
+                                    {
+                                      "label": "ES",
+                                      "value": "ES",
+                                      "disabled": false
+                                    },
+                                    {
+                                      "label": "GO",
+                                      "value": "GO",
+                                      "disabled": false
+                                    },
+                                    {
+                                      "label": "MA",
+                                      "value": "MA",
+                                      "disabled": false
+                                    },
+                                    {
+                                      "label": "MT",
+                                      "value": "MT",
+                                      "disabled": false
+                                    },
+                                    {
+                                      "label": "MS",
+                                      "value": "MS",
+                                      "disabled": false
+                                    },
+                                    {
+                                      "label": "MG",
+                                      "value": "MG",
+                                      "disabled": false
+                                    },
+                                    {
+                                      "label": "PA",
+                                      "value": "PA",
+                                      "disabled": false
+                                    },
+                                    {
+                                      "label": "PB",
+                                      "value": "PB",
+                                      "disabled": false
+                                    },
+                                    {
+                                      "label": "PR",
+                                      "value": "PR",
+                                      "disabled": false
+                                    },
+                                    {
+                                      "label": "PE",
+                                      "value": "PE",
+                                      "disabled": false
+                                    },
+                                    {
+                                      "label": "PI",
+                                      "value": "PI",
+                                      "disabled": false
+                                    },
+                                    {
+                                      "label": "RJ",
+                                      "value": "RJ",
+                                      "disabled": false
+                                    },
+                                    {
+                                      "label": "RN",
+                                      "value": "RN",
+                                      "disabled": false
+                                    },
+                                    {
+                                      "label": "RS",
+                                      "value": "RS",
+                                      "disabled": false
+                                    },
+                                    {
+                                      "label": "RO",
+                                      "value": "RO",
+                                      "disabled": false
+                                    },
+                                    {
+                                      "label": "RR",
+                                      "value": "RR",
+                                      "disabled": false
+                                    },
+                                    {
+                                      "label": "SC",
+                                      "value": "SC",
+                                      "disabled": false
+                                    },
+                                    {
+                                      "label": "SP",
+                                      "value": "SP",
+                                      "disabled": false
+                                    },
+                                    {
+                                      "label": "SE",
+                                      "value": "SE",
+                                      "disabled": false
+                                    },
+                                    {
+                                      "label": "TO",
+                                      "value": "TO",
+                                      "disabled": false
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "v0_cap_41",
+                            "type": "row",
+                            "styleRefs": [
+                              "observed_10"
+                            ],
+                            "children": [
+                              {
+                                "id": "v0_cap_42",
+                                "type": "button",
+                                "styleRefs": [
+                                  "observed_11"
+                                ],
+                                "properties": {
+                                  "disabled": false,
+                                  "accessibleName": ""
+                                },
+                                "text": "Voltar"
+                              },
+                              {
+                                "id": "v0_cap_44",
+                                "type": "button",
+                                "styleRefs": [
+                                  "observed_12"
+                                ],
+                                "properties": {
+                                  "disabled": false,
+                                  "accessibleName": ""
+                                },
+                                "text": "Criar escritório"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "properties": {
+              "layoutRegion": "main"
+            }
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {
+          "observed_0": {
+            "width": "390px",
+            "height": "64px",
+            "minHeight": "64px",
+            "paddingTop": "10px",
+            "paddingRight": "18px",
+            "paddingBottom": "10px",
+            "paddingLeft": "18px",
+            "gap": "10px",
+            "backgroundColor": "rgb(16, 35, 63)",
+            "color": "rgb(255, 255, 255)",
+            "fontFamily": "Inter, \"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "16px",
+            "fontWeight": 400,
+            "textAlign": "start",
+            "opacity": 1,
+            "position": "sticky",
+            "zIndex": 35,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap",
+            "alignItems": "center",
+            "columns": [
+              354
+            ]
+          },
+          "observed_1": {
+            "width": "390px",
+            "minHeight": "38px",
+            "paddingTop": "10px",
+            "paddingRight": "18px",
+            "paddingBottom": "10px",
+            "paddingLeft": "18px",
+            "borderBottomWidth": "1px",
+            "borderBottomColor": "rgb(219, 227, 238)",
+            "borderBottomStyle": "solid",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "color": "rgb(16, 35, 63)",
+            "fontFamily": "Inter, Arial, sans-serif",
+            "fontSize": "13px",
+            "fontWeight": 700,
+            "lineHeight": "17.55px",
+            "textAlign": "start",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 0,
+            "flexWrap": "nowrap"
+          },
+          "observed_2": {
+            "height": "717.453px",
+            "color": "rgb(23, 32, 51)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "16px",
+            "fontWeight": 400,
+            "textAlign": "start",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 1,
+            "flexShrink": 1,
+            "flexBasis": "0%",
+            "flexWrap": "nowrap"
+          },
+          "observed_3": {
+            "paddingTop": "18px",
+            "paddingRight": "16px",
+            "paddingBottom": "32px",
+            "paddingLeft": "16px",
+            "color": "rgb(23, 32, 51)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": 400,
+            "lineHeight": "20.3px",
+            "textAlign": "start",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap"
+          },
+          "observed_4": {
+            "marginTop": "8px",
+            "marginBottom": "8px",
+            "color": "rgb(16, 35, 63)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "24px",
+            "fontWeight": 700,
+            "lineHeight": "34.8px",
+            "textAlign": "start",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap"
+          },
+          "observed_5": {
+            "paddingTop": "18px",
+            "paddingRight": "18px",
+            "paddingBottom": "18px",
+            "paddingLeft": "18px",
+            "marginBottom": "12px",
+            "borderTopWidth": "1px",
+            "borderRightWidth": "1px",
+            "borderBottomWidth": "1px",
+            "borderLeftWidth": "1px",
+            "borderTopColor": "rgb(219, 227, 238)",
+            "borderRightColor": "rgb(219, 227, 238)",
+            "borderBottomColor": "rgb(219, 227, 238)",
+            "borderLeftColor": "rgb(219, 227, 238)",
+            "borderTopStyle": "solid",
+            "borderRightStyle": "solid",
+            "borderBottomStyle": "solid",
+            "borderLeftStyle": "solid",
+            "borderTopLeftRadius": "14px",
+            "borderTopRightRadius": "14px",
+            "borderBottomLeftRadius": "14px",
+            "borderBottomRightRadius": "14px",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "color": "rgb(23, 32, 51)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": 400,
+            "lineHeight": "20.3px",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap"
+          },
+          "observed_6": {
+            "gap": "12px",
+            "color": "rgb(23, 32, 51)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": 400,
+            "lineHeight": "20.3px",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap",
+            "columns": [
+              {
+                "size": "flex",
+                "value": 1
+              }
+            ]
+          },
+          "observed_7": {
+            "gap": "5px",
+            "color": "rgb(16, 35, 63)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "12px",
+            "fontWeight": 700,
+            "lineHeight": "17.4px",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap",
+            "columns": [
+              {
+                "size": "flex",
+                "value": 1
+              }
+            ]
+          },
+          "observed_8": {
+            "width": "100%",
+            "height": "48px",
+            "minHeight": "48px",
+            "paddingTop": "12px",
+            "paddingRight": "12px",
+            "paddingBottom": "12px",
+            "paddingLeft": "12px",
+            "borderTopWidth": "1px",
+            "borderRightWidth": "1px",
+            "borderBottomWidth": "1px",
+            "borderLeftWidth": "1px",
+            "borderTopColor": "rgb(219, 227, 238)",
+            "borderRightColor": "rgb(219, 227, 238)",
+            "borderBottomColor": "rgb(219, 227, 238)",
+            "borderLeftColor": "rgb(219, 227, 238)",
+            "borderTopStyle": "solid",
+            "borderRightStyle": "solid",
+            "borderBottomStyle": "solid",
+            "borderLeftStyle": "solid",
+            "borderTopLeftRadius": "12px",
+            "borderTopRightRadius": "12px",
+            "borderBottomLeftRadius": "12px",
+            "borderBottomRightRadius": "12px",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "color": "rgb(23, 32, 51)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "12px",
+            "fontWeight": 700,
+            "lineHeight": "17.4px",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "overflowX": "clip",
+            "overflowY": "clip",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap",
+            "maxWidth": "100%"
+          },
+          "observed_9": {
+            "width": "100%",
+            "height": "48px",
+            "minHeight": "48px",
+            "paddingTop": "12px",
+            "paddingRight": "12px",
+            "paddingBottom": "12px",
+            "paddingLeft": "12px",
+            "borderTopWidth": "1px",
+            "borderRightWidth": "1px",
+            "borderBottomWidth": "1px",
+            "borderLeftWidth": "1px",
+            "borderTopColor": "rgb(219, 227, 238)",
+            "borderRightColor": "rgb(219, 227, 238)",
+            "borderBottomColor": "rgb(219, 227, 238)",
+            "borderLeftColor": "rgb(219, 227, 238)",
+            "borderTopStyle": "solid",
+            "borderRightStyle": "solid",
+            "borderBottomStyle": "solid",
+            "borderLeftStyle": "solid",
+            "borderTopLeftRadius": "12px",
+            "borderTopRightRadius": "12px",
+            "borderBottomLeftRadius": "12px",
+            "borderBottomRightRadius": "12px",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "color": "rgb(23, 32, 51)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "12px",
+            "fontWeight": 700,
+            "textAlign": "start",
+            "whiteSpace": "pre",
+            "overflowWrap": "anywhere",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap",
+            "alignItems": "center",
+            "maxWidth": "100%"
+          },
+          "observed_10": {
+            "marginTop": "12px",
+            "gap": "9px",
+            "color": "rgb(23, 32, 51)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": 400,
+            "lineHeight": "20.3px",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "wrap"
+          },
+          "observed_11": {
+            "width": "148px",
+            "height": "48px",
+            "minHeight": "48px",
+            "maxWidth": "100%",
+            "paddingTop": "11px",
+            "paddingRight": "13px",
+            "paddingBottom": "11px",
+            "paddingLeft": "13px",
+            "marginTop": "4px",
+            "borderTopWidth": "1px",
+            "borderRightWidth": "1px",
+            "borderBottomWidth": "1px",
+            "borderLeftWidth": "1px",
+            "borderTopColor": "rgb(203, 213, 225)",
+            "borderRightColor": "rgb(203, 213, 225)",
+            "borderBottomColor": "rgb(203, 213, 225)",
+            "borderLeftColor": "rgb(203, 213, 225)",
+            "borderTopStyle": "solid",
+            "borderRightStyle": "solid",
+            "borderBottomStyle": "solid",
+            "borderLeftStyle": "solid",
+            "borderTopLeftRadius": "10px",
+            "borderTopRightRadius": "10px",
+            "borderBottomLeftRadius": "10px",
+            "borderBottomRightRadius": "10px",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "color": "rgb(16, 35, 63)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": 400,
+            "lineHeight": "20.3px",
+            "textAlign": "left",
+            "overflowWrap": "anywhere",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 1,
+            "flexShrink": 1,
+            "flexBasis": "0%",
+            "flexWrap": "nowrap"
+          },
+          "observed_12": {
+            "width": "148px",
+            "height": "48px",
+            "minHeight": "48px",
+            "maxWidth": "100%",
+            "paddingTop": "11px",
+            "paddingRight": "13px",
+            "paddingBottom": "11px",
+            "paddingLeft": "13px",
+            "marginTop": "4px",
+            "borderTopWidth": "1px",
+            "borderRightWidth": "1px",
+            "borderBottomWidth": "1px",
+            "borderLeftWidth": "1px",
+            "borderTopColor": "rgb(16, 35, 63)",
+            "borderRightColor": "rgb(16, 35, 63)",
+            "borderBottomColor": "rgb(16, 35, 63)",
+            "borderLeftColor": "rgb(16, 35, 63)",
+            "borderTopStyle": "solid",
+            "borderRightStyle": "solid",
+            "borderBottomStyle": "solid",
+            "borderLeftStyle": "solid",
+            "borderTopLeftRadius": "10px",
+            "borderTopRightRadius": "10px",
+            "borderBottomLeftRadius": "10px",
+            "borderBottomRightRadius": "10px",
+            "backgroundColor": "rgb(16, 35, 63)",
+            "color": "rgb(255, 255, 255)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": 400,
+            "lineHeight": "20.3px",
+            "textAlign": "center",
+            "overflowWrap": "anywhere",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 1,
+            "flexShrink": 1,
+            "flexBasis": "0%",
+            "flexWrap": "nowrap"
+          }
+        }
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": 0,
+      "name": "Advogado · Criar escritório · estado 0",
+      "conditions": [
+        {
+          "ref": "context.profile",
+          "in": [
+            "lawyer"
+          ]
+        }
+      ],
+      "structureRef": 0,
+      "navigationRef": 0,
+      "sourceState": 0,
+      "sourceRoute": "/advogado/onboarding/criar-escritorio",
+      "sourceProfile": "advogado",
+      "sourceContext": {},
+      "previewValues": {
+        "v0_cap_10": "",
+        "v0_cap_13": "",
+        "v0_cap_16": "",
+        "v0_cap_19": "",
+        "v0_cap_22": "",
+        "v0_cap_25": "",
+        "v0_cap_28": "",
+        "v0_cap_31": "",
+        "v0_cap_34": "",
+        "v0_cap_37": "",
+        "v0_cap_40": ""
+      }
+    }
+  ],
+  "navigation": [
+    {
+      "id": 0,
+      "contexts": [],
+      "routes": [],
+      "entries": [],
+      "exits": []
+    }
+  ],
+  "interactions": [],
+  "data": {
+    "values": {
+      "v0_cap_10": "",
+      "v0_cap_13": "",
+      "v0_cap_16": "",
+      "v0_cap_19": "",
+      "v0_cap_22": "",
+      "v0_cap_25": "",
+      "v0_cap_28": "",
+      "v0_cap_31": "",
+      "v0_cap_34": "",
+      "v0_cap_37": "",
+      "v0_cap_40": ""
+    },
+    "local": {},
+    "fields": [
+      {
+        "id": "v0_field_cap_10",
+        "nodeRef": "v0_cap_10",
+        "type": "text",
+        "required": true,
+        "binding": "data.v0_cap_10",
+        "label": "Nome do escritório",
+        "stateRef": 0
+      },
+      {
+        "id": "v0_field_cap_13",
+        "nodeRef": "v0_cap_13",
+        "type": "text",
+        "required": true,
+        "binding": "data.v0_cap_13",
+        "label": "CNPJ",
+        "stateRef": 0
+      },
+      {
+        "id": "v0_field_cap_16",
+        "nodeRef": "v0_cap_16",
+        "type": "email",
+        "required": true,
+        "binding": "data.v0_cap_16",
+        "label": "E-mail",
+        "stateRef": 0
+      },
+      {
+        "id": "v0_field_cap_19",
+        "nodeRef": "v0_cap_19",
+        "type": "tel",
+        "required": true,
+        "binding": "data.v0_cap_19",
+        "label": "Telefone",
+        "stateRef": 0
+      },
+      {
+        "id": "v0_field_cap_22",
+        "nodeRef": "v0_cap_22",
+        "type": "text",
+        "required": true,
+        "binding": "data.v0_cap_22",
+        "label": "Logradouro",
+        "stateRef": 0
+      },
+      {
+        "id": "v0_field_cap_25",
+        "nodeRef": "v0_cap_25",
+        "type": "text",
+        "required": true,
+        "binding": "data.v0_cap_25",
+        "label": "Número",
+        "stateRef": 0
+      },
+      {
+        "id": "v0_field_cap_28",
+        "nodeRef": "v0_cap_28",
+        "type": "text",
+        "required": true,
+        "binding": "data.v0_cap_28",
+        "label": "CEP",
+        "stateRef": 0
+      },
+      {
+        "id": "v0_field_cap_31",
+        "nodeRef": "v0_cap_31",
+        "type": "text",
+        "required": true,
+        "binding": "data.v0_cap_31",
+        "label": "Bairro",
+        "stateRef": 0
+      },
+      {
+        "id": "v0_field_cap_34",
+        "nodeRef": "v0_cap_34",
+        "type": "text",
+        "required": false,
+        "binding": "data.v0_cap_34",
+        "label": "Distrito",
+        "stateRef": 0
+      },
+      {
+        "id": "v0_field_cap_37",
+        "nodeRef": "v0_cap_37",
+        "type": "text",
+        "required": true,
+        "binding": "data.v0_cap_37",
+        "label": "Cidade",
+        "stateRef": 0
+      },
+      {
+        "id": "v0_field_cap_40",
+        "nodeRef": "v0_cap_40",
+        "type": "select",
+        "required": true,
+        "binding": "data.v0_cap_40",
+        "label": "UF\nSelecionar\nAC\nAL\nAP\nAM\nBA\nCE\nDF\nES\nGO\nMA\nMT\nMS\nMG\nPA\nPB\nPR\nPE\nPI\nRJ\nRN\nRS\nRO\nRR\nSC\nSP\nSE\nTO",
+        "stateRef": 0
+      }
+    ],
+    "sources": [],
+    "operations": []
+  },
+  "mocks": []
+}

@@ -1,0 +1,157 @@
+{
+  "identity": {
+    "id": "base",
+    "type": "layout",
+    "name": "Layout Base"
+  },
+  "structure": {
+    "elements": {
+      "id": "base",
+      "type": "column",
+      "styleRefs": [
+        "base"
+      ],
+      "children": [
+        {
+          "id": "header_region",
+          "type": "column",
+          "styleRefs": [
+            "top"
+          ],
+          "children": [
+            {
+              "id": "header_slot",
+              "type": "slot",
+              "properties": {
+                "name": "header"
+              }
+            }
+          ]
+        },
+        {
+          "id": "title_region",
+          "type": "column",
+          "styleRefs": [
+            "top"
+          ],
+          "children": [
+            {
+              "id": "title_slot",
+              "type": "slot",
+              "properties": {
+                "name": "title"
+              }
+            }
+          ]
+        },
+        {
+          "id": "main_region",
+          "type": "column",
+          "styleRefs": [
+            "main",
+            "main_full_bleed_conditional"
+          ],
+          "children": [
+            {
+              "id": "main_slot",
+              "type": "slot",
+              "properties": {
+                "name": "main"
+              }
+            }
+          ]
+        },
+        {
+          "id": "footer_region",
+          "type": "column",
+          "styleRefs": [
+            "top"
+          ],
+          "children": [
+            {
+              "id": "footer_slot",
+              "type": "slot",
+              "properties": {
+                "name": "footer"
+              }
+            }
+          ]
+        },
+        {
+          "id": "overlay_region",
+          "type": "stack",
+          "styleRefs": [
+            "overlay"
+          ],
+          "children": [
+            {
+              "id": "overlay_slot",
+              "type": "slot",
+              "properties": {
+                "name": "overlay"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "styles": {
+      "tokens": {},
+      "rules": {
+        "base": {
+          "width": "100%",
+          "height": "100%",
+          "minWidth": 0,
+          "minHeight": 0,
+          "position": "relative",
+          "backgroundColor": "#eef2f6"
+        },
+        "top": {
+          "width": "100%",
+          "minWidth": 0,
+          "flexShrink": 0
+        },
+        "main": {
+          "width": "100%",
+          "minWidth": 0,
+          "minHeight": 0,
+          "flexGrow": 1,
+          "flexBasis": "0%",
+          "overflowY": "auto",
+          "paddingTop": 20,
+          "paddingRight": 18,
+          "paddingBottom": 24,
+          "paddingLeft": 18,
+          "overflowX": "hidden",
+          "marginTop": 0,
+          "marginRight": 0,
+          "marginBottom": 0,
+          "marginLeft": 0
+        },
+        "overlay": {
+          "position": "absolute",
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0,
+          "zIndex": 100
+        },
+        "main_full_bleed_conditional": {
+          "variants": [
+            {
+              "when": {
+                "ref": "layout.fullBleed"
+              },
+              "style": {
+                "paddingTop": 0,
+                "paddingRight": 0,
+                "paddingBottom": 0,
+                "paddingLeft": 0
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

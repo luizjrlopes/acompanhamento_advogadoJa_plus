@@ -1,0 +1,286 @@
+[
+  {
+    "id": "DEC-AUTH-001",
+    "category": "identidade",
+    "title": "Intervalo de reenvio da confirmação",
+    "status": "approved",
+    "date": "2026-12-08",
+    "sourceRefs": [
+      "Q001",
+      "C01-D13"
+    ],
+    "scopes": [
+      "geral"
+    ],
+    "decision": "Intervalo mínimo de 60 segundos entre reenvios de confirmação de e-mail.",
+    "rules": [
+      "Apresentar a espera antes de disponibilizar novo reenvio.",
+      "Preservar as demais regras de confirmação existentes."
+    ],
+    "acceptance": [
+      "Verificar intervalo de 60 segundos e que a nova tentativa respeita os demais limites."
+    ],
+    "notes": "Detalhes de armazenamento do controle e contador devem ser conciliados com C01-D13; não implicam aprovação de schema."
+  },
+  {
+    "id": "DEC-AUTH-002",
+    "category": "identidade",
+    "title": "Limite de reenvios por conta",
+    "status": "approved",
+    "date": "2026-12-08",
+    "sourceRefs": [
+      "Q002",
+      "C01-D13"
+    ],
+    "scopes": [
+      "node",
+      "firebase"
+    ],
+    "decision": "Limite de 5 envios por hora por conta no Node.js, respeitando os limites nativos no Firebase.",
+    "rules": [
+      "Controle por conta no Node.",
+      "Preservar cotas e mecanismos nativos do Firebase."
+    ],
+    "acceptance": [
+      "Verificar o bloqueio da sexta tentativa no período e respeito às cotas do provedor."
+    ],
+    "notes": "A janela, atomicidade e persistência do limite são detalhes técnicos a definir."
+  },
+  {
+    "id": "DEC-AUTH-003",
+    "category": "identidade",
+    "title": "Validade do link de confirmação",
+    "status": "approved",
+    "date": "2026-12-08",
+    "sourceRefs": [
+      "Q003",
+      "C01-D10",
+      "C01-D13"
+    ],
+    "scopes": [
+      "node"
+    ],
+    "decision": "Link de confirmação de e-mail válido por 24 horas no Node.",
+    "rules": [
+      "Separar confirmação de e-mail da recuperação de senha.",
+      "Não liberar acesso protegido sem confirmação válida."
+    ],
+    "acceptance": [
+      "Conferir o tratamento de links válidos e expirados."
+    ],
+    "notes": "O prazo nativo do Firebase não é redefinido aqui."
+  },
+  {
+    "id": "DEC-AUTH-004",
+    "category": "identidade",
+    "title": "Feedback do reenvio",
+    "status": "approved",
+    "date": "2026-12-08",
+    "sourceRefs": [
+      "Q004",
+      "C01-D13"
+    ],
+    "scopes": [
+      "geral"
+    ],
+    "decision": "Informar envio aceito, orientar caixa de entrada e spam e tratar erro com nova tentativa.",
+    "rules": [
+      "Não afirmar entrega efetiva do e-mail apenas pela aceitação da solicitação.",
+      "Nova tentativa respeita intervalo e limite."
+    ],
+    "acceptance": [
+      "Simular sucesso, falha e nova tentativa."
+    ],
+    "notes": ""
+  },
+  {
+    "id": "DEC-AUTH-005",
+    "category": "identidade",
+    "title": "Links expirados, inválidos ou já confirmados",
+    "status": "approved",
+    "date": "2026-12-08",
+    "sourceRefs": [
+      "Q005",
+      "C01-D13"
+    ],
+    "scopes": [
+      "geral"
+    ],
+    "decision": "Link vencido/inválido: retornar ao Login e reenviar após credenciais válidas. E-mail já confirmado: orientar Login.",
+    "rules": [
+      "Não liberar acesso a partir de link inválido.",
+      "Reenvio condicionado a credenciais válidas e limites aplicáveis."
+    ],
+    "acceptance": [
+      "Conferir os três cenários de link."
+    ],
+    "notes": "Redação final e proteção contra enumeração de contas devem ser conciliadas com as regras de segurança."
+  },
+  {
+    "id": "DEC-AUTH-006",
+    "category": "identidade",
+    "title": "Validade da recuperação de senha",
+    "status": "approved",
+    "date": "2026-12-08",
+    "sourceRefs": [
+      "Q006",
+      "C01-D09"
+    ],
+    "scopes": [
+      "node",
+      "firebase"
+    ],
+    "decision": "Manter 60 minutos no Node e aceitar a validade nativa do Firebase, evitando Cloud Functions.",
+    "rules": [
+      "Não forçar 60 minutos no Firebase.",
+      "Preservar as regras de recuperação existentes."
+    ],
+    "acceptance": [
+      "Verificar expiração de 60 minutos no Node e comportamento nativo no Firebase."
+    ],
+    "notes": "Nenhuma ativação de serviço pago; prazo nativo exato não foi auditado."
+  },
+  {
+    "id": "DEC-ID-001",
+    "category": "identidade",
+    "title": "Identidade única e perfis simultâneos",
+    "status": "approved",
+    "date": "2026-12-08",
+    "sourceRefs": [
+      "Q007"
+    ],
+    "scopes": [
+      "geral"
+    ],
+    "decision": "Uma identidade, com perfis Cliente e Advogado simultâneos, menu dinâmico, Escritório dentro da Área Profissional e Área Estudante independente condicionada ao plano ativo.",
+    "rules": [
+      "Uma conta, uma sessão, sem duplicação de identidade ou credenciais.",
+      "Escritório é subordinado à Área Profissional; Estudante é uma área independente por direito de acesso.",
+      "Ativar outro perfil não altera a identidade."
+    ],
+    "acceptance": [
+      "Conta com Cliente, Advogado ou ambos; acesso a Escritório e Estudante conforme elegibilidade."
+    ],
+    "notes": "Não define campos obrigatórios (Q008), schema físico, autorização interna do escritório ou contratação de IA.",
+    "visual": "identity"
+  },
+  {
+    "id": "DEC-JOR-001",
+    "category": "jornadas",
+    "title": "Onboarding independente por perfil",
+    "status": "approved",
+    "date": "2026-12-08",
+    "sourceRefs": [
+      "Q007.1",
+      "Q007"
+    ],
+    "scopes": [
+      "geral"
+    ],
+    "decision": "Cadastro comum único. Ao habilitar outro perfil, realizar somente seu onboarding, reaproveitando dados comuns; as áreas já habilitadas continuam disponíveis.",
+    "rules": [
+      "Vale tanto Cliente → Advogado quanto Advogado → Cliente.",
+      "Tentativa de novo cadastro com identidade existente deve orientar acesso à conta existente, não duplicá-la.",
+      "A habilitação acontece após autenticação válida; não vincular perfil só com CPF/e-mail informado.",
+      "Interromper o onboarding adicional não bloqueia áreas concluídas."
+    ],
+    "acceptance": [
+      "Novo Cliente; novo Advogado; ativação nos dois sentidos; interrupção; tentativa de cadastro duplicado."
+    ],
+    "notes": "Retomada exata, persistência intermediária (Q020) e destino imediato após conclusão adicional não estão fechados. O fluxo opcional de escritório será conciliado com Q052.",
+    "visual": "onboard"
+  },
+  {
+    "id": "DEC-NAV-001",
+    "category": "design",
+    "title": "Configurações independentes e segregadas",
+    "status": "approved",
+    "date": "2026-12-08",
+    "sourceRefs": [
+      "Q007.2"
+    ],
+    "scopes": [
+      "geral"
+    ],
+    "decision": "Configurações como seção independente no menu. Perfis e áreas permite habilitar outro perfil; opções específicas aparecem conforme os perfis habilitados.",
+    "rules": [
+      "Configurações da conta e Perfis e áreas são permanentes.",
+      "Configurações de Cliente somente para Cliente; Configurações de Advogado somente para Advogado. Com ambos, mostrar ambas.",
+      "Retirar Configurações duplicadas das áreas. Preservar os destinos específicos existentes."
+    ],
+    "acceptance": [
+      "Simular só Cliente, só Advogado e ambos."
+    ],
+    "notes": "Conteúdo exato das configurações comuns e de Escritório, centralização de Planos/Meu perfil e novos identificadores não foram aprovados.",
+    "visual": "menu"
+  },
+  {
+    "id": "DEC-NAV-002",
+    "category": "design",
+    "title": "Home inicial pelo primeiro perfil",
+    "status": "approved",
+    "date": "2026-12-08",
+    "sourceRefs": [
+      "Discussão posterior à Q007.2"
+    ],
+    "scopes": [
+      "geral"
+    ],
+    "decision": "A Home inicial após o Login corresponde ao primeiro perfil cadastrado. Adicionar perfis, módulos ou mudar de área não altera a Home padrão.",
+    "rules": [
+      "Cliente inicial → Home Cliente; Advogado inicial → Home Advogado.",
+      "A área corrente é independente do perfil inicial."
+    ],
+    "acceptance": [
+      "Ambos os perfis: simular login com cada perfil inicial e verificar a Home correspondente."
+    ],
+    "notes": "Não define contingência para perfil inicial indisponível nem deep links.",
+    "visual": "home"
+  },
+  {
+    "id": "DEC-NAV-003",
+    "category": "design",
+    "title": "Header contextual, sem soma de perfis",
+    "status": "approved",
+    "date": "2026-12-08",
+    "sourceRefs": [
+      "Discussão posterior à Q007.2"
+    ],
+    "scopes": [
+      "geral"
+    ],
+    "decision": "O header identifica a área atual: Cliente em telas Cliente, Advogado em telas profissionais e Estudante em telas acadêmicas. Não usar Cliente + Advogado como subtítulo.",
+    "rules": [
+      "Menu representa todos os acessos autorizados; header representa a tela corrente.",
+      "Estudante não aparece no onboarding de Cliente/Advogado.",
+      "Preservar cores, fundos, marca, ícones e componentes visuais existentes."
+    ],
+    "acceptance": [
+      "Navegar pelas três áreas, mantendo a mesma conta e Home inicial; conferir a mudança do subtítulo."
+    ],
+    "notes": "Escritório e telas compartilhadas ainda não têm rótulo aprovado. A preferência discutida para onboarding é exibir somente o perfil em ativação; não promover essa preferência a regra fechada.",
+    "visual": "header"
+  },
+  {
+    "id": "DEC-SEG-001",
+    "category": "seguranca",
+    "title": "Permissões independentes por área",
+    "status": "approved",
+    "date": "2026-12-08",
+    "sourceRefs": [
+      "Discussão posterior à Q007.2"
+    ],
+    "scopes": [
+      "geral"
+    ],
+    "decision": "O acesso e as operações dependem das permissões da respectiva área; possuir um perfil não concede todos os direitos de outra área ou de administração de escritório.",
+    "rules": [
+      "Distinguir identidade, perfil inicial, contexto atual, vínculo, plano e permissão.",
+      "Menu/header não substituem autorização da operação no sistema."
+    ],
+    "acceptance": [
+      "Verificar acesso direto não autorizado e restrição de operações internas de escritório."
+    ],
+    "notes": "Não define matriz granular de permissões, endpoints ou regras físicas de banco."
+  }
+]

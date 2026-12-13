@@ -1,0 +1,211 @@
+{
+  "identity": {
+    "id": "client_location_unavailable",
+    "type": "page",
+    "name": "Localização indisponível"
+  },
+  "classification": {
+    "profileRef": "client",
+    "namespace": [
+      "client",
+      "onboarding",
+      "location_unavailable"
+    ],
+    "journeys": []
+  },
+  "structure": [
+    {
+      "id": 0,
+      "elements": {
+        "id": "regions",
+        "type": "column",
+        "children": [
+          {
+            "id": "shared_header_grid_s0_0",
+            "componentRef": "header",
+            "properties": {
+              "layoutRegion": "header",
+              "subtitle": "Cliente",
+              "showMenu": false,
+              "showNotifications": false
+            }
+          },
+          {
+            "id": "shared_title_0",
+            "componentRef": "title_header",
+            "properties": {
+              "title": "Localização indisponível",
+              "layoutRegion": "title"
+            }
+          },
+          {
+            "id": "onboard_body",
+            "type": "column",
+            "styleRefs": [
+              "root"
+            ],
+            "children": [
+              {
+                "id": "pin",
+                "type": "text",
+                "text": "⌖",
+                "styleRefs": [
+                  "icon"
+                ]
+              },
+              {
+                "id": "heading",
+                "type": "text",
+                "text": "Não conseguimos acessar sua localização",
+                "styleRefs": [
+                  "title"
+                ]
+              },
+              {
+                "id": "intro",
+                "type": "text",
+                "text": "Verifique as permissões de localização do seu dispositivo ou informe sua cidade manualmente.",
+                "styleRefs": [
+                  "body"
+                ]
+              },
+              {
+                "id": "retry_location",
+                "type": "button",
+                "text": "Tentar novamente",
+                "styleRefs": [
+                  "primary"
+                ]
+              },
+              {
+                "id": "manual_fallback",
+                "type": "button",
+                "text": "Informar cidade manualmente",
+                "styleRefs": [
+                  "secondary"
+                ]
+              },
+              {
+                "id": "back_unavailable",
+                "type": "button",
+                "text": "Voltar",
+                "styleRefs": [
+                  "secondary"
+                ]
+              }
+            ],
+            "properties": {
+              "layoutRegion": "main"
+            }
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {
+          "root": {
+            "width": "100%",
+            "gap": 14,
+            "fontFamily": "Inter, Segoe UI, Arial, sans-serif",
+            "color": "#172033",
+            "paddingBottom": 20
+          },
+          "title": {
+            "fontSize": 24,
+            "fontWeight": 800,
+            "color": "#10233f",
+            "lineHeight": "1.2"
+          },
+          "body": {
+            "fontSize": 13,
+            "lineHeight": "1.5",
+            "color": "#667085"
+          },
+          "label": {
+            "fontSize": 12,
+            "fontWeight": 700,
+            "color": "#10233f"
+          },
+          "card": {
+            "backgroundColor": "#ffffff",
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 14,
+            "padding": 16,
+            "gap": 10,
+            "width": "100%"
+          },
+          "input": {
+            "width": "100%",
+            "minHeight": 48,
+            "borderRadius": 10,
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "padding": 10,
+            "fontSize": 14,
+            "backgroundColor": "#ffffff",
+            "color": "#10233f"
+          },
+          "primary": {
+            "width": "100%",
+            "minHeight": 48,
+            "borderRadius": 11,
+            "padding": 12,
+            "backgroundColor": "#10233f",
+            "color": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": 800
+          },
+          "secondary": {
+            "width": "100%",
+            "minHeight": 46,
+            "borderRadius": 11,
+            "padding": 12,
+            "backgroundColor": "#ffffff",
+            "color": "#10233f",
+            "borderWidth": 1,
+            "borderColor": "#cbd5e1",
+            "fontSize": 13,
+            "fontWeight": 700
+          },
+          "icon": {
+            "fontSize": 34,
+            "fontWeight": 800,
+            "color": "#b88932",
+            "textAlign": "center"
+          },
+          "notice": {
+            "backgroundColor": "#f8fafc",
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 12,
+            "padding": 12,
+            "gap": 8,
+            "width": "100%"
+          }
+        }
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": 0,
+      "name": "Inicial",
+      "structureRef": 0,
+      "navigationRef": 0,
+      "conditions": []
+    }
+  ],
+  "navigation": [
+    {
+      "id": 0,
+      "exits": []
+    }
+  ],
+  "interactions": [],
+  "data": {
+    "values": {},
+    "local": {}
+  },
+  "mocks": []
+}

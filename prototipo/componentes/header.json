@@ -1,0 +1,246 @@
+{
+  "identity": {
+    "id": "header",
+    "type": "component",
+    "name": "Cabeçalho compartilhado"
+  },
+  "classification": {
+    "namespace": [
+      "components",
+      "header"
+    ]
+  },
+  "properties": [
+    {
+      "id": "subtitle",
+      "type": "string",
+      "required": false
+    },
+    {
+      "id": "showMenu",
+      "type": "boolean",
+      "required": false
+    },
+    {
+      "id": "showNotifications",
+      "type": "boolean",
+      "required": false
+    },
+    {
+      "id": "menuNodeRef",
+      "type": "string",
+      "required": false
+    },
+    {
+      "id": "notificationsNodeRef",
+      "type": "string",
+      "required": false
+    },
+    {
+      "id": "notificationIcon",
+      "type": "string",
+      "required": false
+    },
+    {
+      "id": "notificationCount",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "structure": {
+    "elements": {
+      "id": "header_root",
+      "type": "row",
+      "styleRefs": [
+        "bar"
+      ],
+      "properties": {
+        "role": "banner"
+      },
+      "children": [
+        {
+          "id": "menu_button",
+          "type": "button",
+          "styleRefs": [
+            "icon_button"
+          ],
+          "properties": {
+            "accessibleName": "Abrir menu",
+            "nodeRef": {
+              "ref": "props.menuNodeRef"
+            },
+            "action": {
+              "kind": "menu",
+              "open": true
+            }
+          },
+          "children": [
+            {
+              "id": "line_0",
+              "type": "container",
+              "styleRefs": [
+                "line"
+              ]
+            },
+            {
+              "id": "line_1",
+              "type": "container",
+              "styleRefs": [
+                "line"
+              ]
+            },
+            {
+              "id": "line_2",
+              "type": "container",
+              "styleRefs": [
+                "line"
+              ]
+            }
+          ],
+          "visibleWhen": {
+            "ref": "props.showMenu"
+          }
+        },
+        {
+          "id": "header_brand",
+          "componentRef": "brand",
+          "properties": {
+            "subtitle": {
+              "ref": "props.subtitle"
+            }
+          }
+        },
+        {
+          "id": "header_space",
+          "type": "container",
+          "styleRefs": [
+            "space"
+          ]
+        },
+        {
+          "id": "notifications_button",
+          "type": "button",
+          "styleRefs": [
+            "icon_button"
+          ],
+          "properties": {
+            "accessibleName": "Notificações",
+            "nodeRef": {
+              "ref": "props.notificationsNodeRef"
+            },
+            "action": {
+              "kind": "navigate",
+              "pageRef": "notifications"
+            }
+          },
+          "children": [
+            {
+              "id": "bell",
+              "type": "image",
+              "styleRefs": [
+                "bell"
+              ],
+              "properties": {
+                "source": {
+                  "ref": "props.notificationIcon",
+                  "default": "@AJ_ASSET:15"
+                },
+                "alt": ""
+              }
+            },
+            {
+              "id": "badge",
+              "type": "text",
+              "styleRefs": [
+                "badge"
+              ],
+              "text": {
+                "ref": "context.notificationCount"
+              },
+              "visibleWhen": {
+                "ref": "context.notificationCount"
+              }
+            }
+          ],
+          "visibleWhen": {
+            "ref": "props.showNotifications"
+          }
+        }
+      ]
+    },
+    "styles": {
+      "tokens": {},
+      "rules": {
+        "bar": {
+          "width": "100%",
+          "minHeight": 64,
+          "paddingTop": 10,
+          "paddingBottom": 10,
+          "paddingLeft": 18,
+          "paddingRight": 18,
+          "alignItems": "center",
+          "gap": 10,
+          "backgroundColor": "#10233f",
+          "color": "#ffffff",
+          "flexShrink": 0
+        },
+        "space": {
+          "flexGrow": 1,
+          "minWidth": 0
+        },
+        "icon_button": {
+          "direction": "column",
+          "alignItems": "center",
+          "justifyContent": "center",
+          "gap": 4,
+          "width": 40,
+          "height": 40,
+          "flexShrink": 0,
+          "position": "relative",
+          "borderRadius": 10,
+          "backgroundColor": "#ffffff14",
+          "color": "#ffffff"
+        },
+        "line": {
+          "width": 18,
+          "height": 2,
+          "backgroundColor": "#ffffff",
+          "borderRadius": 2
+        },
+        "bell": {
+          "width": 22,
+          "height": 22,
+          "objectFit": "contain"
+        },
+        "badge": {
+          "position": "absolute",
+          "top": 1,
+          "right": 1,
+          "fontSize": 10,
+          "fontWeight": 800,
+          "color": "#10233f",
+          "backgroundColor": "#d9b65b",
+          "borderRadius": 10,
+          "minWidth": 15,
+          "textAlign": "center"
+        }
+      }
+    }
+  },
+  "states": [
+    {
+      "id": 0,
+      "name": "Padrão",
+      "conditions": []
+    }
+  ],
+  "interactions": [],
+  "data": {
+    "values": {},
+    "local": {},
+    "fields": [],
+    "sources": [],
+    "operations": []
+  },
+  "mocks": []
+}

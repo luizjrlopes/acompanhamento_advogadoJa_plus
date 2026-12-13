@@ -1,0 +1,4 @@
+'use client';import {useEffect,useState,type ReactNode} from 'react';import Context,{type Session} from './Context';import {connectGateways,session} from '../services/gateways';
+// Instalar adaptadores antes de renderizar os consumidores, sem inventar sessão.
+connectGateways();
+export default function Provider({children}:{children:ReactNode}){const [value,setValue]=useState<Session>({status:'loading',user:null});useEffect(()=>{let active=true;const update=()=>{void session().then(v=>{if(active)setValue(v);}).catch(()=>{if(active)setValue({status:'unavailable',user:null});});};update();window.addEventListener('aj-session-changed',update);return()=>{active=false;window.removeEventListener('aj-session-changed',update);};},[]);return <Context.Provider value={value}>{children}</Context.Provider>;}

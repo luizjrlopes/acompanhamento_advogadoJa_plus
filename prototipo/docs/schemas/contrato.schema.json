@@ -1,0 +1,660 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:advogadoja:projeto16:contrato:2.0.0-visual-draft",
+  "title": "AdvogadoJá Plus — contrato canônico Projeto 16",
+  "description": "Forma estrutural do contrato agregado e modular recomposto. Referências entre documentos são verificadas semanticamente.",
+  "type": "object",
+  "required": [
+    "schema",
+    "schemaVersion",
+    "layouts",
+    "components",
+    "pages"
+  ],
+  "properties": {
+    "schema": {
+      "const": "advogadoja"
+    },
+    "schemaVersion": {
+      "const": "2.0.0-visual-draft"
+    },
+    "layouts": {
+      "type": "object",
+      "required": [
+        "base"
+      ],
+      "additionalProperties": {
+        "$ref": "#/$defs/layout"
+      }
+    },
+    "components": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/component"
+      }
+    },
+    "pages": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "#/$defs/page"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "identity": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "enum": [
+            "page",
+            "layout",
+            "component"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": true
+    },
+    "classification": {
+      "type": "object",
+      "required": [
+        "profileRef",
+        "namespace",
+        "journeys"
+      ],
+      "properties": {
+        "profileRef": {
+          "type": "string",
+          "minLength": 1
+        },
+        "namespace": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "journeys": {
+          "type": "array",
+          "items": {}
+        }
+      },
+      "additionalProperties": true
+    },
+    "componentClassification": {
+      "type": "object",
+      "required": [
+        "namespace"
+      ],
+      "properties": {
+        "namespace": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "node": {
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "enum": [
+            "column",
+            "row",
+            "grid",
+            "stack",
+            "scroll",
+            "container",
+            "box",
+            "text",
+            "image",
+            "button",
+            "link",
+            "input",
+            "form",
+            "slot"
+          ]
+        },
+        "componentRef": {
+          "type": "string",
+          "minLength": 1
+        },
+        "styleRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "properties": {
+          "type": "object"
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/node"
+          }
+        },
+        "text": {},
+        "value": {},
+        "visibleWhen": {},
+        "repeat": {
+          "type": "object",
+          "required": [
+            "source",
+            "as"
+          ],
+          "properties": {
+            "source": {},
+            "as": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true,
+      "anyOf": [
+        {
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "required": [
+            "componentRef"
+          ]
+        }
+      ]
+    },
+    "styleRule": {
+      "type": "object",
+      "required": [],
+      "properties": {
+        "variants": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "when",
+              "style"
+            ],
+            "properties": {
+              "when": {},
+              "style": {
+                "type": "object"
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "responsive": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "style"
+            ],
+            "properties": {
+              "minWidth": {
+                "type": "number",
+                "minimum": 0
+              },
+              "maxWidth": {
+                "type": "number",
+                "minimum": 0
+              },
+              "style": {
+                "type": "object"
+              }
+            },
+            "additionalProperties": true
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "styles": {
+      "type": "object",
+      "required": [
+        "tokens",
+        "rules"
+      ],
+      "properties": {
+        "tokens": {
+          "type": "object"
+        },
+        "rules": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/styleRule"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "structure": {
+      "type": "object",
+      "required": [
+        "elements",
+        "styles"
+      ],
+      "properties": {
+        "elements": {
+          "$ref": "#/$defs/node"
+        },
+        "styles": {
+          "$ref": "#/$defs/styles"
+        }
+      },
+      "additionalProperties": true,
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "html"
+            ]
+          },
+          {
+            "required": [
+              "css"
+            ]
+          }
+        ]
+      }
+    },
+    "pageStructure": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/structure"
+        },
+        {
+          "type": "object",
+          "required": [
+            "id"
+          ],
+          "properties": {
+            "id": {
+              "type": "integer"
+            },
+            "layoutVariant": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": true
+        }
+      ]
+    },
+    "pageState": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "structureRef",
+        "navigationRef"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "conditions": {
+          "type": "array",
+          "items": {}
+        },
+        "structureRef": {
+          "type": "integer"
+        },
+        "navigationRef": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": true
+    },
+    "componentState": {
+      "type": "object",
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "conditions": {
+          "type": "array",
+          "items": {}
+        }
+      },
+      "additionalProperties": true
+    },
+    "navigation": {
+      "type": "object",
+      "required": [
+        "id",
+        "exits"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "contexts": {
+          "type": "array",
+          "items": {}
+        },
+        "routes": {
+          "type": "array",
+          "items": {}
+        },
+        "entries": {
+          "type": "array",
+          "items": {}
+        },
+        "exits": {
+          "type": "array",
+          "items": {}
+        }
+      },
+      "additionalProperties": true
+    },
+    "interaction": {
+      "type": "object",
+      "required": [
+        "id",
+        "origin",
+        "actions"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "origin": {
+          "type": "object",
+          "required": [
+            "nodeRef",
+            "event"
+          ],
+          "properties": {
+            "nodeRef": {
+              "type": "string",
+              "minLength": 1
+            },
+            "event": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": true
+        },
+        "conditions": {
+          "type": "array",
+          "items": {}
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "type": {
+                "type": "string",
+                "minLength": 1
+              },
+              "targetRef": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": true
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "data": {
+      "type": "object",
+      "required": [
+        "values",
+        "local"
+      ],
+      "properties": {
+        "values": {
+          "type": "object"
+        },
+        "local": {
+          "type": "object"
+        },
+        "fields": {
+          "type": "array",
+          "items": {}
+        },
+        "sources": {
+          "type": "array",
+          "items": {}
+        },
+        "operations": {
+          "type": "array",
+          "items": {}
+        }
+      },
+      "additionalProperties": true
+    },
+    "property": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "required"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "required": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": true
+    },
+    "page": {
+      "type": "object",
+      "required": [
+        "identity",
+        "classification",
+        "structure",
+        "states",
+        "navigation",
+        "interactions",
+        "data",
+        "mocks"
+      ],
+      "properties": {
+        "identity": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/identity"
+            },
+            {
+              "properties": {
+                "type": {
+                  "const": "page"
+                }
+              }
+            }
+          ]
+        },
+        "classification": {
+          "$ref": "#/$defs/classification"
+        },
+        "structure": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pageStructure"
+          },
+          "minItems": 1
+        },
+        "states": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pageState"
+          },
+          "minItems": 1
+        },
+        "navigation": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/navigation"
+          }
+        },
+        "interactions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/interaction"
+          }
+        },
+        "data": {
+          "$ref": "#/$defs/data"
+        },
+        "mocks": {
+          "type": "array",
+          "items": {}
+        }
+      },
+      "additionalProperties": true
+    },
+    "component": {
+      "type": "object",
+      "required": [
+        "identity",
+        "classification",
+        "properties",
+        "structure",
+        "states",
+        "interactions",
+        "data",
+        "mocks"
+      ],
+      "properties": {
+        "identity": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/identity"
+            },
+            {
+              "properties": {
+                "type": {
+                  "const": "component"
+                }
+              }
+            }
+          ]
+        },
+        "classification": {
+          "$ref": "#/$defs/componentClassification"
+        },
+        "properties": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/property"
+          }
+        },
+        "structure": {
+          "$ref": "#/$defs/structure"
+        },
+        "states": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/componentState"
+          }
+        },
+        "interactions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/interaction"
+          }
+        },
+        "data": {
+          "$ref": "#/$defs/data"
+        },
+        "mocks": {
+          "type": "array",
+          "items": {}
+        }
+      },
+      "additionalProperties": true
+    },
+    "layout": {
+      "type": "object",
+      "required": [
+        "identity",
+        "structure"
+      ],
+      "properties": {
+        "identity": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/identity"
+            },
+            {
+              "properties": {
+                "type": {
+                  "const": "layout"
+                }
+              }
+            }
+          ]
+        },
+        "structure": {
+          "$ref": "#/$defs/structure"
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

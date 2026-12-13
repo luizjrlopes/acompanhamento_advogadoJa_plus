@@ -1,0 +1,593 @@
+{
+  "identity": {
+    "id": "ia_read_1",
+    "type": "page",
+    "name": "EREsp 1.493.162/DF"
+  },
+  "classification": {
+    "profileRef": "lawyer",
+    "namespace": [
+      "advogado",
+      "ia"
+    ],
+    "journeys": []
+  },
+  "structure": [
+    {
+      "id": 0,
+      "elements": {
+        "id": "capture_root",
+        "type": "column",
+        "children": [
+          {
+            "id": "v0_cap_0",
+            "componentRef": "header",
+            "properties": {
+              "layoutRegion": "header",
+              "subtitle": {
+                "ref": "context.profileLabel"
+              },
+              "showMenu": true,
+              "showNotifications": true,
+              "menuNodeRef": "shared_menu",
+              "notificationsNodeRef": "shared_notifications",
+              "notificationCount": {
+                "ref": "context.notificationCount"
+              }
+            }
+          },
+          {
+            "id": "v0_cap_1",
+            "componentRef": "title_header",
+            "properties": {
+              "layoutRegion": "title",
+              "title": "Leitura do julgado"
+            }
+          },
+          {
+            "id": "v0_cap_2",
+            "type": "container",
+            "styleRefs": [
+              "observed_2"
+            ],
+            "children": [
+              {
+                "id": "v0_cap_3",
+                "type": "container",
+                "styleRefs": [
+                  "observed_3"
+                ],
+                "children": [
+                  {
+                    "id": "v0_cap_4",
+                    "type": "text",
+                    "styleRefs": [
+                      "observed_4"
+                    ],
+                    "properties": {
+                      "role": "heading",
+                      "level": 1
+                    },
+                    "text": "Leitura do julgado"
+                  },
+                  {
+                    "id": "v0_cap_6",
+                    "type": "row",
+                    "styleRefs": [
+                      "observed_5"
+                    ],
+                    "children": [
+                      {
+                        "id": "v0_cap_7",
+                        "type": "button",
+                        "styleRefs": [
+                          "observed_6"
+                        ],
+                        "properties": {
+                          "disabled": false,
+                          "accessibleName": ""
+                        },
+                        "text": "Voltar"
+                      },
+                      {
+                        "id": "v0_cap_9",
+                        "type": "button",
+                        "styleRefs": [
+                          "observed_7"
+                        ],
+                        "properties": {
+                          "disabled": false,
+                          "accessibleName": ""
+                        },
+                        "text": "Imprimir / PDF"
+                      },
+                      {
+                        "id": "v0_cap_11",
+                        "type": "button",
+                        "styleRefs": [
+                          "observed_6"
+                        ],
+                        "properties": {
+                          "disabled": false,
+                          "accessibleName": ""
+                        },
+                        "text": "Salvar"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "v0_cap_13",
+                    "type": "container",
+                    "styleRefs": [
+                      "observed_8"
+                    ],
+                    "children": [
+                      {
+                        "id": "v0_cap_14",
+                        "type": "container",
+                        "styleRefs": [
+                          "observed_9"
+                        ],
+                        "text": "Superior Tribunal de Justiça"
+                      },
+                      {
+                        "id": "v0_cap_16",
+                        "type": "text",
+                        "styleRefs": [
+                          "observed_10"
+                        ],
+                        "properties": {
+                          "role": "heading",
+                          "level": 1
+                        },
+                        "text": "EREsp 1.493.162/DF"
+                      },
+                      {
+                        "id": "v0_cap_18",
+                        "type": "text",
+                        "styleRefs": [
+                          "observed_11"
+                        ],
+                        "children": [
+                          {
+                            "id": "v0_cap_19",
+                            "type": "text",
+                            "text": "Primeira Seção",
+                            "styleRefs": []
+                          },
+                          {
+                            "id": "v0_cap_20",
+                            "type": "text",
+                            "text": " · ",
+                            "styleRefs": []
+                          },
+                          {
+                            "id": "v0_cap_21",
+                            "type": "text",
+                            "text": "Relator não informado",
+                            "styleRefs": []
+                          },
+                          {
+                            "id": "v0_cap_22",
+                            "type": "text",
+                            "text": " ·",
+                            "styleRefs": []
+                          },
+                          {
+                            "id": "v0_cap_23",
+                            "type": "text",
+                            "text": "14/10/2020",
+                            "styleRefs": []
+                          }
+                        ]
+                      },
+                      {
+                        "id": "v0_cap_24",
+                        "type": "text",
+                        "styleRefs": [
+                          "observed_12"
+                        ],
+                        "properties": {
+                          "role": "heading",
+                          "level": 2
+                        },
+                        "text": "Síntese de referência"
+                      },
+                      {
+                        "id": "v0_cap_26",
+                        "type": "text",
+                        "styleRefs": [
+                          "observed_11"
+                        ],
+                        "text": "ITBI. Restituição de valores recolhidos após declaração judicial de nulidade da compra e venda de imóvel. Discussão sobre a insubsistência do fato gerador. Síntese de referência."
+                      },
+                      {
+                        "id": "v0_cap_28",
+                        "type": "link",
+                        "styleRefs": [
+                          "observed_13"
+                        ],
+                        "properties": {
+                          "disabled": false,
+                          "accessibleName": ""
+                        },
+                        "text": "Conferir no STJ ↗"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "properties": {
+              "layoutRegion": "main"
+            }
+          },
+          {
+            "id": "shared_drawer",
+            "componentRef": "menu_drawer",
+            "properties": {
+              "layoutRegion": "overlay",
+              "closeNodeRef": "shared_close_menu",
+              "logout": {
+                "label": "Sair",
+                "nodeRef": "shared_logout"
+              },
+              "version": "Versão: 1.0.55",
+              "emergency": {
+                "label": "Disque 190",
+                "nodeRef": "shared_emergency"
+              }
+            },
+            "visibleWhen": {
+              "ref": "local.menuOpen"
+            }
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {
+          "observed_0": {
+            "width": "390px",
+            "height": "64px",
+            "minHeight": "64px",
+            "paddingTop": "10px",
+            "paddingRight": "18px",
+            "paddingBottom": "10px",
+            "paddingLeft": "18px",
+            "gap": "10px",
+            "backgroundColor": "rgb(16, 35, 63)",
+            "color": "rgb(255, 255, 255)",
+            "fontFamily": "Inter, \"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "16px",
+            "fontWeight": 400,
+            "textAlign": "start",
+            "opacity": 1,
+            "position": "relative",
+            "zIndex": 35,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap",
+            "alignItems": "center",
+            "columns": [
+              42,
+              250,
+              42
+            ]
+          },
+          "observed_1": {
+            "width": "390px",
+            "minHeight": "38px",
+            "paddingTop": "10px",
+            "paddingRight": "18px",
+            "paddingBottom": "10px",
+            "paddingLeft": "18px",
+            "borderBottomWidth": "1px",
+            "borderBottomColor": "rgb(219, 227, 238)",
+            "borderBottomStyle": "solid",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "color": "rgb(16, 35, 63)",
+            "fontFamily": "Inter, Arial, sans-serif",
+            "fontSize": "13px",
+            "fontWeight": 700,
+            "lineHeight": "17.55px",
+            "textAlign": "start",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 0,
+            "flexWrap": "nowrap"
+          },
+          "observed_2": {
+            "height": "717.453px",
+            "color": "rgb(23, 32, 51)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "16px",
+            "fontWeight": 400,
+            "textAlign": "start",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 1,
+            "flexShrink": 1,
+            "flexBasis": "0%",
+            "flexWrap": "nowrap"
+          },
+          "observed_3": {
+            "paddingTop": "18px",
+            "paddingRight": "16px",
+            "paddingBottom": "32px",
+            "paddingLeft": "16px",
+            "color": "rgb(23, 32, 51)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": 400,
+            "lineHeight": "20.3px",
+            "textAlign": "start",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap"
+          },
+          "observed_4": {
+            "marginTop": "8px",
+            "marginBottom": "8px",
+            "color": "rgb(16, 35, 63)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "24px",
+            "fontWeight": 700,
+            "lineHeight": "34.8px",
+            "textAlign": "start",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap"
+          },
+          "observed_5": {
+            "marginTop": "12px",
+            "gap": "9px",
+            "color": "rgb(23, 32, 51)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": 400,
+            "lineHeight": "20.3px",
+            "textAlign": "start",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "wrap"
+          },
+          "observed_6": {
+            "width": "108.328px",
+            "height": "64.5938px",
+            "minHeight": "48px",
+            "maxWidth": "100%",
+            "paddingTop": "11px",
+            "paddingRight": "13px",
+            "paddingBottom": "11px",
+            "paddingLeft": "13px",
+            "borderTopWidth": "1px",
+            "borderRightWidth": "1px",
+            "borderBottomWidth": "1px",
+            "borderLeftWidth": "1px",
+            "borderTopColor": "rgb(203, 213, 225)",
+            "borderRightColor": "rgb(203, 213, 225)",
+            "borderBottomColor": "rgb(203, 213, 225)",
+            "borderLeftColor": "rgb(203, 213, 225)",
+            "borderTopStyle": "solid",
+            "borderRightStyle": "solid",
+            "borderBottomStyle": "solid",
+            "borderLeftStyle": "solid",
+            "borderTopLeftRadius": "10px",
+            "borderTopRightRadius": "10px",
+            "borderBottomLeftRadius": "10px",
+            "borderBottomRightRadius": "10px",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "color": "rgb(16, 35, 63)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": 400,
+            "lineHeight": "20.3px",
+            "textAlign": "left",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 1,
+            "flexShrink": 1,
+            "flexBasis": "0%",
+            "flexWrap": "nowrap"
+          },
+          "observed_7": {
+            "width": "108.344px",
+            "height": "64.5938px",
+            "minHeight": "48px",
+            "maxWidth": "100%",
+            "paddingTop": "11px",
+            "paddingRight": "13px",
+            "paddingBottom": "11px",
+            "paddingLeft": "13px",
+            "borderTopWidth": "1px",
+            "borderRightWidth": "1px",
+            "borderBottomWidth": "1px",
+            "borderLeftWidth": "1px",
+            "borderTopColor": "rgb(203, 213, 225)",
+            "borderRightColor": "rgb(203, 213, 225)",
+            "borderBottomColor": "rgb(203, 213, 225)",
+            "borderLeftColor": "rgb(203, 213, 225)",
+            "borderTopStyle": "solid",
+            "borderRightStyle": "solid",
+            "borderBottomStyle": "solid",
+            "borderLeftStyle": "solid",
+            "borderTopLeftRadius": "10px",
+            "borderTopRightRadius": "10px",
+            "borderBottomLeftRadius": "10px",
+            "borderBottomRightRadius": "10px",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "color": "rgb(16, 35, 63)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": 400,
+            "lineHeight": "20.3px",
+            "textAlign": "left",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 1,
+            "flexShrink": 1,
+            "flexBasis": "0%",
+            "flexWrap": "nowrap"
+          },
+          "observed_8": {
+            "paddingTop": "24px",
+            "paddingRight": "24px",
+            "paddingBottom": "24px",
+            "paddingLeft": "24px",
+            "borderTopWidth": "1px",
+            "borderRightWidth": "1px",
+            "borderBottomWidth": "1px",
+            "borderLeftWidth": "1px",
+            "borderTopColor": "rgb(219, 227, 238)",
+            "borderRightColor": "rgb(219, 227, 238)",
+            "borderBottomColor": "rgb(219, 227, 238)",
+            "borderLeftColor": "rgb(219, 227, 238)",
+            "borderTopStyle": "solid",
+            "borderRightStyle": "solid",
+            "borderBottomStyle": "solid",
+            "borderLeftStyle": "solid",
+            "borderTopLeftRadius": "4px",
+            "borderTopRightRadius": "4px",
+            "borderBottomLeftRadius": "4px",
+            "borderBottomRightRadius": "4px",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "color": "rgb(23, 32, 51)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": 400,
+            "lineHeight": "20.3px",
+            "textAlign": "start",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap"
+          },
+          "observed_9": {
+            "color": "rgb(184, 137, 50)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "11px",
+            "fontWeight": 800,
+            "lineHeight": "15.95px",
+            "letterSpacing": "0.88px",
+            "textAlign": "start",
+            "textTransform": "uppercase",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap"
+          },
+          "observed_10": {
+            "marginTop": "18.76px",
+            "marginBottom": "18.76px",
+            "color": "rgb(23, 32, 51)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "28px",
+            "fontWeight": 700,
+            "lineHeight": "40.6px",
+            "textAlign": "start",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap"
+          },
+          "observed_11": {
+            "marginTop": "15px",
+            "marginBottom": "15px",
+            "color": "rgb(23, 32, 51)",
+            "fontFamily": "Georgia, serif",
+            "fontSize": "15px",
+            "fontWeight": 400,
+            "lineHeight": "27px",
+            "textAlign": "start",
+            "whiteSpace": "pre-wrap",
+            "overflowWrap": "anywhere",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap"
+          },
+          "observed_12": {
+            "marginBottom": "8px",
+            "color": "rgb(16, 35, 63)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "22px",
+            "fontWeight": 700,
+            "lineHeight": "28.6px",
+            "textAlign": "start",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap"
+          },
+          "observed_13": {
+            "color": "rgb(0, 0, 238)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": 400,
+            "lineHeight": "20.3px",
+            "textAlign": "start",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap",
+            "inline": true
+          }
+        }
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": 0,
+      "name": "Advogado · Julgados salvos · estado 0",
+      "conditions": [
+        {
+          "ref": "context.profile",
+          "in": [
+            "lawyer"
+          ]
+        }
+      ],
+      "structureRef": 0,
+      "navigationRef": 0,
+      "sourceState": 0,
+      "sourceRoute": "/advogado/ia-juridica/julgado/eresp-1493162",
+      "sourceProfile": "advogado",
+      "sourceContext": {},
+      "previewValues": {}
+    }
+  ],
+  "navigation": [
+    {
+      "id": 0,
+      "contexts": [],
+      "routes": [],
+      "entries": [],
+      "exits": []
+    }
+  ],
+  "interactions": [],
+  "data": {
+    "values": {},
+    "local": {},
+    "fields": [],
+    "sources": [],
+    "operations": []
+  },
+  "mocks": []
+}

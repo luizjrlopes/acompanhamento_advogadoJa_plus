@@ -1,0 +1,3 @@
+'use client';
+import {ThemeProvider} from 'styled-components';import {ErrorBoundary} from 'react-error-boundary';import type {ReactNode} from 'react';import Store from '../store/Provider';import {theme} from '../styles/theme';import {GlobalStyle} from '../styles/global';import RegistrationDraftProvider from '../store/RegistrationDraft';import ErrorFallback from './ErrorFallback';
+export default function Providers({children}:{children:ReactNode}){return <ErrorBoundary FallbackComponent={ErrorFallback}><ThemeProvider theme={theme}><Store><GlobalStyle/><RegistrationDraftProvider>{children}</RegistrationDraftProvider></Store></ThemeProvider></ErrorBoundary>;}

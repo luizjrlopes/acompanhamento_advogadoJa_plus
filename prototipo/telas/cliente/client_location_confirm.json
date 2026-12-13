@@ -1,0 +1,240 @@
+{
+  "identity": {
+    "id": "client_location_confirm",
+    "type": "page",
+    "name": "Confirme sua localização"
+  },
+  "classification": {
+    "profileRef": "client",
+    "namespace": [
+      "client",
+      "onboarding",
+      "location_confirm"
+    ],
+    "journeys": []
+  },
+  "structure": [
+    {
+      "id": 0,
+      "elements": {
+        "id": "regions",
+        "type": "column",
+        "children": [
+          {
+            "id": "shared_header_grid_s0_0",
+            "componentRef": "header",
+            "properties": {
+              "layoutRegion": "header",
+              "subtitle": "Cliente",
+              "showMenu": false,
+              "showNotifications": false
+            }
+          },
+          {
+            "id": "shared_title_0",
+            "componentRef": "title_header",
+            "properties": {
+              "title": "Confirme sua localização",
+              "layoutRegion": "title"
+            }
+          },
+          {
+            "id": "onboard_body",
+            "type": "column",
+            "styleRefs": [
+              "root"
+            ],
+            "children": [
+              {
+                "id": "heading",
+                "type": "text",
+                "text": "Você está nesta região?",
+                "styleRefs": [
+                  "title"
+                ]
+              },
+              {
+                "id": "intro",
+                "type": "text",
+                "text": "Confira a cidade antes de continuar.",
+                "styleRefs": [
+                  "body"
+                ]
+              },
+              {
+                "id": "location_card",
+                "type": "column",
+                "styleRefs": [
+                  "card"
+                ],
+                "children": [
+                  {
+                    "id": "pin",
+                    "type": "text",
+                    "text": "⌖",
+                    "styleRefs": [
+                      "icon"
+                    ]
+                  },
+                  {
+                    "id": "detected_city",
+                    "type": "text",
+                    "text": {
+                      "ref": "data.detectedCity"
+                    },
+                    "styleRefs": [
+                      "title"
+                    ]
+                  },
+                  {
+                    "id": "helper",
+                    "type": "text",
+                    "text": "Usaremos sua cidade para apresentar profissionais próximos.",
+                    "styleRefs": [
+                      "body"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "confirm_auto",
+                "type": "button",
+                "text": "Confirmar localização",
+                "styleRefs": [
+                  "primary"
+                ]
+              },
+              {
+                "id": "change_city",
+                "type": "button",
+                "text": "Alterar cidade",
+                "styleRefs": [
+                  "secondary"
+                ]
+              },
+              {
+                "id": "back_confirm",
+                "type": "button",
+                "text": "Voltar",
+                "styleRefs": [
+                  "secondary"
+                ]
+              }
+            ],
+            "properties": {
+              "layoutRegion": "main"
+            }
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {
+          "root": {
+            "width": "100%",
+            "gap": 14,
+            "fontFamily": "Inter, Segoe UI, Arial, sans-serif",
+            "color": "#172033",
+            "paddingBottom": 20
+          },
+          "title": {
+            "fontSize": 24,
+            "fontWeight": 800,
+            "color": "#10233f",
+            "lineHeight": "1.2"
+          },
+          "body": {
+            "fontSize": 13,
+            "lineHeight": "1.5",
+            "color": "#667085"
+          },
+          "label": {
+            "fontSize": 12,
+            "fontWeight": 700,
+            "color": "#10233f"
+          },
+          "card": {
+            "backgroundColor": "#ffffff",
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 14,
+            "padding": 16,
+            "gap": 10,
+            "width": "100%"
+          },
+          "input": {
+            "width": "100%",
+            "minHeight": 48,
+            "borderRadius": 10,
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "padding": 10,
+            "fontSize": 14,
+            "backgroundColor": "#ffffff",
+            "color": "#10233f"
+          },
+          "primary": {
+            "width": "100%",
+            "minHeight": 48,
+            "borderRadius": 11,
+            "padding": 12,
+            "backgroundColor": "#10233f",
+            "color": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": 800
+          },
+          "secondary": {
+            "width": "100%",
+            "minHeight": 46,
+            "borderRadius": 11,
+            "padding": 12,
+            "backgroundColor": "#ffffff",
+            "color": "#10233f",
+            "borderWidth": 1,
+            "borderColor": "#cbd5e1",
+            "fontSize": 13,
+            "fontWeight": 700
+          },
+          "icon": {
+            "fontSize": 34,
+            "fontWeight": 800,
+            "color": "#b88932",
+            "textAlign": "center"
+          },
+          "notice": {
+            "backgroundColor": "#f8fafc",
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 12,
+            "padding": 12,
+            "gap": 8,
+            "width": "100%"
+          }
+        }
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": 0,
+      "name": "Inicial",
+      "structureRef": 0,
+      "navigationRef": 0,
+      "conditions": []
+    }
+  ],
+  "navigation": [
+    {
+      "id": 0,
+      "exits": []
+    }
+  ],
+  "interactions": [],
+  "data": {
+    "values": {
+      "detectedCity": "Cidade — UF (a identificar)"
+    },
+    "local": {}
+  },
+  "mocks": []
+}

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "1.0",
+  "id": "NOVO-PADRAO-001",
+  "titulo": "Novo padrão de desenvolvimento",
+  "tituloMenu": "Novo padrão",
+  "versao": "1.0",
+  "idioma": "pt-BR",
+  "blocos": [{"tipo":"paragrafo","texto":"Introdução ao padrão."}],
+  "secoes": [
+    {"id":"agentes","titulo":"1. Instruções para agentes","blocos":[{"tipo":"paragrafo","conteudo":[{"tipo":"negrito","filhos":[{"tipo":"texto","texto":"DEVE"}]},{"tipo":"texto","texto":" avaliar compatibilidade antes de implementar."}]}],"subsecoes":[{"id":"compatibilidade","titulo":"1.1. Compatibilidade","blocos":[{"tipo":"lista","ordenada":true,"itens":["Pesquisar versões estáveis","Validar o conjunto","Registrar evidências"]}]}]},
+    {"id":"arquitetura","titulo":"2. Arquitetura","blocos":[{"tipo":"tabela","colunas":["Camada","Função"],"linhas":[["Interface","Apresentação"],["Dados","Persistência"]]},{"tipo":"arvore","texto":"app/\n├── src/\n└── README.md\n"},{"tipo":"codigo","linguagem":"javascript","texto":"console.log('Exemplo');\n"}]}
+  ]
+}

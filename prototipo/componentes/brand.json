@@ -1,0 +1,155 @@
+{
+  "identity": {
+    "id": "brand",
+    "type": "component",
+    "name": "Marca AdvogadoJá"
+  },
+  "classification": {
+    "namespace": [
+      "components",
+      "brand"
+    ]
+  },
+  "properties": [
+    {
+      "id": "subtitle",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "structure": {
+    "elements": {
+      "id": "brand_root",
+      "type": "row",
+      "styleRefs": [
+        "brand"
+      ],
+      "children": [
+        {
+          "id": "brand_logo",
+          "type": "image",
+          "styleRefs": [
+            "logo"
+          ],
+          "properties": {
+            "source": "@AJ_ASSET:0",
+            "alt": "AdvogadoJá Plus"
+          }
+        },
+        {
+          "id": "brand_labels",
+          "type": "column",
+          "styleRefs": [
+            "labels"
+          ],
+          "children": [
+            {
+              "id": "brand_name",
+              "type": "row",
+              "styleRefs": [
+                "name"
+              ],
+              "children": [
+                {
+                  "id": "name",
+                  "type": "text",
+                  "styleRefs": [
+                    "word"
+                  ],
+                  "text": "AdvogadoJá"
+                },
+                {
+                  "id": "plus",
+                  "type": "text",
+                  "styleRefs": [
+                    "plus"
+                  ],
+                  "text": "Plus"
+                }
+              ]
+            },
+            {
+              "id": "subtitle",
+              "type": "text",
+              "styleRefs": [
+                "subtitle"
+              ],
+              "text": {
+                "ref": "props.subtitle"
+              },
+              "visibleWhen": {
+                "ref": "props.subtitle"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "styles": {
+      "tokens": {},
+      "rules": {
+        "brand": {
+          "gap": 9,
+          "alignItems": "center",
+          "minWidth": 0
+        },
+        "logo": {
+          "width": 28,
+          "height": 28,
+          "flexShrink": 0,
+          "objectFit": "contain"
+        },
+        "labels": {
+          "minWidth": 0,
+          "justifyContent": "center"
+        },
+        "name": {
+          "alignItems": "center",
+          "gap": 2,
+          "flexWrap": "wrap"
+        },
+        "word": {
+          "fontSize": 16,
+          "fontWeight": 800,
+          "color": "#ffffff"
+        },
+        "plus": {
+          "fontSize": 10,
+          "fontWeight": 800,
+          "color": "#d9b65b",
+          "transform": {
+            "matrix": [
+              0.961262,
+              -0.275637,
+              0.275637,
+              0.961262,
+              0,
+              -4
+            ]
+          }
+        },
+        "subtitle": {
+          "fontSize": 10,
+          "color": "#dbe3ee",
+          "fontWeight": 600
+        }
+      }
+    }
+  },
+  "states": [
+    {
+      "id": 0,
+      "name": "Padrão",
+      "conditions": []
+    }
+  ],
+  "interactions": [],
+  "data": {
+    "values": {},
+    "local": {},
+    "fields": [],
+    "sources": [],
+    "operations": []
+  },
+  "mocks": []
+}

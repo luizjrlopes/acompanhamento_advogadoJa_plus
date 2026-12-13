@@ -1,0 +1,3 @@
+'use client';
+import {useState} from 'react';import {Field,Input,LinkButton,Row} from '../styles/forms';
+export default function PasswordField({label,value,onChange,autoComplete='new-password'}:{label:string;value:string;onChange:(value:string)=>void;autoComplete?:string}){const [visible,setVisible]=useState(false);return <Field><span>{label}</span><Input type={visible?'text':'password'} value={value} onChange={e=>onChange(e.target.value)} autoComplete={autoComplete} required/><Row><LinkButton type="button" aria-pressed={visible} onClick={()=>setVisible(v=>!v)}>{visible?'Ocultar senha':'Mostrar senha'}</LinkButton></Row></Field>;}

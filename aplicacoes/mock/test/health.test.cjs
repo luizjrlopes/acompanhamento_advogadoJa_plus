@@ -1,0 +1,1 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');const {health}=require('../src/health.cjs');test('diagnóstico sem dados privados',()=>assert.deepEqual(health(),{status:'ok',service:'mock-central',mode:'technical-proof'}));

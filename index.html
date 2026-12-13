@@ -1,33 +1,132 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AdvogadoJá Plus · Projeto 14</title><link rel="stylesheet" href="estilo.css"><script defer src="configuracao.js"></script><script defer src="motor.js"></script></head><body>
-<header id="top">
-  <button id="toggle" aria-label="Mostrar ou ocultar menu" aria-controls="sidebar" aria-expanded="true" hidden>☰</button>
-  <a id="home" class="brand" href="#home">AdvogadoJá<sup>Plus</sup><small>PROJETO 14</small></a>
-  <a id="back" hidden></a>
-  <div id="trail" hidden></div>
-</header>
-<main id="landing">
-  <section id="start">
-    <h1>Onde você quer entrar?</h1>
-    <div class="cards">
-      <a href="#applications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>
-        <h2>Aplicações</h2><p>Acesse o Front ou gerencie os dados de demonstração no Mock.</p><span>Ver aplicações →</span></a>
-      <a href="#studio/sequences"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
-        <h2>Central de Engenharia</h2><p>Revise as jornadas e definições no Estúdio; consulte os componentes, o banco e o planejamento.</p><span>Abrir central →</span></a>
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>AdvogadoJá Plus · Projeto 16</title>
+    <link rel="stylesheet" href="estilo.css" />
+    <script defer src="configuracao.js"></script>
+    <script defer src="motor.js"></script>
+  </head>
+  <body>
+    <header id="top">
+      <button
+        id="toggle"
+        aria-label="Mostrar ou ocultar menu"
+        aria-controls="sidebar"
+        aria-expanded="true"
+        hidden
+      >
+        ☰
+      </button>
+      <a id="home" class="brand" href="#home"
+        >AdvogadoJá<sup>Plus</sup><small>PROJETO 16</small></a
+      >
+      <a id="back" hidden></a>
+      <div id="trail" hidden></div>
+    </header>
+    <main id="landing">
+      <section id="start">
+        <h1>Onde você quer explorar o projeto?</h1>
+        <div class="cards">
+          <a href="prototipo/index.html"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" />
+            </svg>
+            <h2>Protótipo AdvogadoJá Plus</h2>
+            <p>
+              Explore as telas, os estados e as jornadas do aplicativo.
+            </p>
+            <span>Abrir visualizador →</span></a
+          >
+          <a href="controle/index.html"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5" />
+            </svg>
+            <h2>Área de Controle</h2>
+            <p>Consulte materiais do Projeto 16.</p>
+            <span>Abrir área de controle →</span></a
+          >
+          <a href="central_padroes_visuais/index.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 8 9 10 4-2 9-5 9-10V6zM8 12l3 3 5-6"/></svg>
+            <h2>Central de Padrões Visuais</h2><p>Valide o padrão visual e consulte somente divergências.</p><span>Abrir central →</span></a>
+        </div>
+      </section>
+      <section id="apps" hidden>
+        <h1>Protótipos e ferramentas</h1>
+        <div class="cards">
+          <a href="prototipo/index.html"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="5" y="2" width="14" height="20" rx="3" />
+              <path d="M10 18h4" />
+            </svg>
+            <h2>Visualizador modular</h2>
+            <p>Explore as telas usando os arquivos e componentes do projeto.</p>
+            <span>Abrir versão modular →</span></a
+          >
+          <a href="controle/03_Central_de_Decisoes/index.html"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <ellipse cx="12" cy="5" rx="9" ry="3" />
+              <path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0" />
+            </svg>
+            <h2>Central de decisões</h2>
+            <p>
+              Consulte as decisões registradas para orientar a evolução do
+              projeto.
+            </p>
+            <span>Abrir decisões →</span></a
+          >
+        </div>
+        <p class="note">
+          O visualizador modular é acessado pelo servidor do projeto.
+        </p>
+      </section>
+    </main>
+    <div class="shell" id="workspace" hidden>
+      <aside id="sidebar">
+        <div class="label">Central do Projeto 16</div>
+        <nav id="nav" aria-label="Módulos"></nav>
+      </aside>
+      <main>
+        <iframe
+          id="app-front"
+          title="Visualizador modular — AdvogadoJá Plus"
+          hidden
+        ></iframe
+        ><iframe
+          id="app-mock"
+          title="Central de decisões — Projeto 16"
+          hidden
+        ></iframe
+        ><iframe id="completion" title="Materiais do Projeto 16" hidden></iframe
+        ><iframe
+          id="screens"
+          title="Catálogo de telas e jornadas"
+          hidden
+        ></iframe
+        ><iframe id="studio" title="Estúdio de jornadas" hidden></iframe
+        ><iframe
+          id="studio-questionario"
+          title="Questionário de decisões"
+          hidden
+        ></iframe
+        ><iframe
+          id="studio-decisoes"
+          title="Central de decisões"
+          hidden
+        ></iframe
+        ><iframe
+          id="components"
+          title="Componentes compartilhados"
+          hidden
+        ></iframe
+        ><iframe id="map" title="Mapa de definições" hidden></iframe
+        ><iframe id="database" title="Dados do projeto" hidden></iframe
+        ><iframe id="schedule" title="Cronograma do projeto" hidden></iframe
+        ><iframe id="tasks" title="Tarefas e pesquisas" hidden></iframe
+        ><iframe id="deliveries" title="Entregas do projeto" hidden></iframe
+        ><iframe id="labs" title="Laboratórios do projeto" hidden></iframe>
+      </main>
     </div>
-  </section>
-  <section id="apps" hidden>
-    <h1>Aplicações</h1>
-    <div class="cards">
-      <a href="#applications/front"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 18h4"/></svg>
-        <h2>Front</h2><p>Navegue pelo aplicativo em React e Next.js com uma conta de demonstração.</p><span>Abrir Front →</span></a>
-      <a href="#applications/mock"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/></svg>
-        <h2>Mock</h2><p>Consulte dados fictícios e simule respostas às solicitações do aplicativo.</p><span>Abrir Mock →</span></a>
-    </div>
-    <p class="note">Front e Mock compartilham os dados de teste neste navegador. Use apenas dados fictícios.</p>
-  </section>
-</main>
-<div class="shell" id="workspace" hidden>
-  <aside id="sidebar"><div class="label">Central de Engenharia</div><nav id="nav" aria-label="Módulos"></nav></aside>
-  <main><iframe id="app-front" title="Front — AdvogadoJá Plus" hidden></iframe><iframe id="app-mock" title="Mock — Dashboard" hidden></iframe><iframe id="completion" title="Central de Conclusão" hidden></iframe><iframe id="screens" title="Telas e Jornadas" hidden></iframe><iframe id="studio" title="Estúdio de Jornadas" hidden></iframe><iframe id="studio-questionario" title="Questionário · Módulo 10" hidden></iframe><iframe id="studio-decisoes" title="Central de decisões · Módulo 10" hidden></iframe><iframe id="components" title="Componentes" hidden></iframe><iframe id="map" title="Mapa de Definições" hidden></iframe><iframe id="database" title="Banco de Dados" hidden></iframe><iframe id="schedule" title="Cronograma" hidden></iframe><iframe id="tasks" title="Tarefas e Pesquisas" hidden></iframe><iframe id="deliveries" title="Entregas" hidden></iframe><iframe id="labs" title="Laboratórios" hidden></iframe></main>
-</div>
-</body></html>
+  </body>
+</html>

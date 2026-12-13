@@ -1,0 +1,396 @@
+{
+  "identity": {
+    "id": "client_location_manual",
+    "type": "page",
+    "name": "Informe sua localização"
+  },
+  "classification": {
+    "profileRef": "client",
+    "namespace": [
+      "client",
+      "onboarding",
+      "location_manual"
+    ],
+    "journeys": []
+  },
+  "structure": [
+    {
+      "id": 0,
+      "elements": {
+        "id": "regions",
+        "type": "column",
+        "children": [
+          {
+            "id": "shared_header_grid_s0_0",
+            "componentRef": "header",
+            "properties": {
+              "layoutRegion": "header",
+              "subtitle": "Cliente",
+              "showMenu": false,
+              "showNotifications": false
+            }
+          },
+          {
+            "id": "shared_title_0",
+            "componentRef": "title_header",
+            "properties": {
+              "title": "Informe sua localização",
+              "layoutRegion": "title"
+            }
+          },
+          {
+            "id": "onboard_body",
+            "type": "column",
+            "styleRefs": [
+              "root"
+            ],
+            "children": [
+              {
+                "id": "intro",
+                "type": "text",
+                "text": "Informe a cidade onde deseja buscar o profissional.",
+                "styleRefs": [
+                  "body"
+                ],
+                "children": []
+              },
+              {
+                "id": "form",
+                "type": "column",
+                "styleRefs": [
+                  "card"
+                ],
+                "children": [
+                  {
+                    "id": "uf_label",
+                    "type": "text",
+                    "text": "Estado (UF)",
+                    "styleRefs": [
+                      "label"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "uf",
+                    "type": "input",
+                    "styleRefs": [
+                      "input"
+                    ],
+                    "properties": {
+                      "type": "select",
+                      "fieldName": "uf",
+                      "required": true,
+                      "placeholder": " ",
+                      "options": [
+                        {
+                          "label": "Selecionar",
+                          "value": "",
+                          "disabled": false
+                        },
+                        {
+                          "label": "AC",
+                          "value": "AC",
+                          "disabled": false
+                        },
+                        {
+                          "label": "AL",
+                          "value": "AL",
+                          "disabled": false
+                        },
+                        {
+                          "label": "AP",
+                          "value": "AP",
+                          "disabled": false
+                        },
+                        {
+                          "label": "AM",
+                          "value": "AM",
+                          "disabled": false
+                        },
+                        {
+                          "label": "BA",
+                          "value": "BA",
+                          "disabled": false
+                        },
+                        {
+                          "label": "CE",
+                          "value": "CE",
+                          "disabled": false
+                        },
+                        {
+                          "label": "DF",
+                          "value": "DF",
+                          "disabled": false
+                        },
+                        {
+                          "label": "ES",
+                          "value": "ES",
+                          "disabled": false
+                        },
+                        {
+                          "label": "GO",
+                          "value": "GO",
+                          "disabled": false
+                        },
+                        {
+                          "label": "MA",
+                          "value": "MA",
+                          "disabled": false
+                        },
+                        {
+                          "label": "MT",
+                          "value": "MT",
+                          "disabled": false
+                        },
+                        {
+                          "label": "MS",
+                          "value": "MS",
+                          "disabled": false
+                        },
+                        {
+                          "label": "MG",
+                          "value": "MG",
+                          "disabled": false
+                        },
+                        {
+                          "label": "PA",
+                          "value": "PA",
+                          "disabled": false
+                        },
+                        {
+                          "label": "PB",
+                          "value": "PB",
+                          "disabled": false
+                        },
+                        {
+                          "label": "PR",
+                          "value": "PR",
+                          "disabled": false
+                        },
+                        {
+                          "label": "PE",
+                          "value": "PE",
+                          "disabled": false
+                        },
+                        {
+                          "label": "PI",
+                          "value": "PI",
+                          "disabled": false
+                        },
+                        {
+                          "label": "RJ",
+                          "value": "RJ",
+                          "disabled": false
+                        },
+                        {
+                          "label": "RN",
+                          "value": "RN",
+                          "disabled": false
+                        },
+                        {
+                          "label": "RS",
+                          "value": "RS",
+                          "disabled": false
+                        },
+                        {
+                          "label": "RO",
+                          "value": "RO",
+                          "disabled": false
+                        },
+                        {
+                          "label": "RR",
+                          "value": "RR",
+                          "disabled": false
+                        },
+                        {
+                          "label": "SC",
+                          "value": "SC",
+                          "disabled": false
+                        },
+                        {
+                          "label": "SP",
+                          "value": "SP",
+                          "disabled": false
+                        },
+                        {
+                          "label": "SE",
+                          "value": "SE",
+                          "disabled": false
+                        },
+                        {
+                          "label": "TO",
+                          "value": "TO",
+                          "disabled": false
+                        }
+                      ]
+                    },
+                    "value": {
+                      "ref": "data.uf"
+                    },
+                    "children": []
+                  },
+                  {
+                    "id": "city_label",
+                    "type": "text",
+                    "text": "Cidade",
+                    "styleRefs": [
+                      "label"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "city",
+                    "type": "input",
+                    "styleRefs": [
+                      "input"
+                    ],
+                    "properties": {
+                      "type": "search",
+                      "fieldName": "city",
+                      "required": true,
+                      "placeholder": "Digite o nome da cidade"
+                    },
+                    "value": {
+                      "ref": "data.city"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "confirm_manual",
+                "type": "button",
+                "text": "Confirmar localização",
+                "styleRefs": [
+                  "primary"
+                ],
+                "children": []
+              },
+              {
+                "id": "back_manual",
+                "type": "button",
+                "text": "Voltar",
+                "styleRefs": [
+                  "secondary"
+                ],
+                "children": []
+              }
+            ],
+            "properties": {
+              "layoutRegion": "main"
+            }
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {
+          "root": {
+            "width": "100%",
+            "gap": 14,
+            "fontFamily": "Inter, Segoe UI, Arial, sans-serif",
+            "color": "#172033",
+            "paddingBottom": 20
+          },
+          "title": {
+            "fontSize": 24,
+            "fontWeight": 800,
+            "color": "#10233f",
+            "lineHeight": "1.2"
+          },
+          "body": {
+            "fontSize": 13,
+            "lineHeight": "1.5",
+            "color": "#667085"
+          },
+          "label": {
+            "fontSize": 12,
+            "fontWeight": 700,
+            "color": "#10233f"
+          },
+          "card": {
+            "backgroundColor": "#ffffff",
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 14,
+            "padding": 16,
+            "gap": 10,
+            "width": "100%"
+          },
+          "input": {
+            "width": "100%",
+            "minHeight": 48,
+            "borderRadius": 10,
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "padding": 10,
+            "fontSize": 14,
+            "backgroundColor": "#ffffff",
+            "color": "#10233f"
+          },
+          "primary": {
+            "width": "100%",
+            "minHeight": 48,
+            "borderRadius": 11,
+            "padding": 12,
+            "backgroundColor": "#10233f",
+            "color": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": 800
+          },
+          "secondary": {
+            "width": "100%",
+            "minHeight": 46,
+            "borderRadius": 11,
+            "padding": 12,
+            "backgroundColor": "#ffffff",
+            "color": "#10233f",
+            "borderWidth": 1,
+            "borderColor": "#cbd5e1",
+            "fontSize": 13,
+            "fontWeight": 700
+          },
+          "icon": {
+            "fontSize": 34,
+            "fontWeight": 800,
+            "color": "#b88932",
+            "textAlign": "center"
+          },
+          "notice": {
+            "backgroundColor": "#f8fafc",
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 12,
+            "padding": 12,
+            "gap": 8,
+            "width": "100%"
+          }
+        }
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": 0,
+      "name": "Inicial",
+      "structureRef": 0,
+      "navigationRef": 0,
+      "conditions": []
+    }
+  ],
+  "navigation": [
+    {
+      "id": 0,
+      "exits": []
+    }
+  ],
+  "interactions": [],
+  "data": {
+    "values": {
+      "city": "",
+      "uf": ""
+    },
+    "local": {}
+  },
+  "mocks": []
+}

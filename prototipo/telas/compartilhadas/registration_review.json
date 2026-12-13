@@ -1,0 +1,2402 @@
+{
+  "identity": {
+    "id": "registration_review",
+    "type": "page",
+    "name": "Revisão do cadastro"
+  },
+  "classification": {
+    "profileRef": "common",
+    "namespace": [
+      "auth",
+      "registration",
+      "review"
+    ],
+    "journeys": []
+  },
+  "structure": [
+    {
+      "id": 0,
+      "elements": {
+        "id": "layout_regions_0",
+        "type": "column",
+        "children": [
+          {
+            "id": "shared_header_grid_s0_0_0",
+            "componentRef": "header",
+            "properties": {
+              "layoutRegion": "header",
+              "subtitle": "",
+              "showMenu": false,
+              "showNotifications": false
+            }
+          },
+          {
+            "id": "shared_title_0",
+            "componentRef": "title_header",
+            "properties": {
+              "title": "Revisão do cadastro",
+              "layoutRegion": "title"
+            }
+          },
+          {
+            "id": "scroll_s0",
+            "type": "scroll",
+            "styleRefs": [
+              "style_1",
+              "responsive_scroll_s0",
+              "responsive_scroll_s0_1",
+              "responsive_scroll_s0_2"
+            ],
+            "children": [
+              {
+                "id": "n0",
+                "type": "container",
+                "styleRefs": [
+                  "style_2",
+                  "responsive_n0",
+                  "responsive_n0_1"
+                ],
+                "children": [
+                  {
+                    "id": "n5",
+                    "type": "container",
+                    "styleRefs": [
+                      "style_9",
+                      "responsive_n5"
+                    ],
+                    "children": [
+                      {
+                        "id": "n6",
+                        "type": "container",
+                        "styleRefs": [
+                          "style_10",
+                          "responsive_n6",
+                          "layout_spacing_n6"
+                        ],
+                        "children": [
+                          {
+                            "id": "n13",
+                            "type": "container",
+                            "styleRefs": [
+                              "style_17",
+                              "responsive_n13"
+                            ],
+                            "children": [
+                              {
+                                "id": "review_account",
+                                "type": "container",
+                                "styleRefs": [
+                                  "style_18",
+                                  "responsive_n14"
+                                ],
+                                "children": [
+                                  {
+                                    "id": "review_account_header",
+                                    "type": "row",
+                                    "styleRefs": [
+                                      "style_19",
+                                      "responsive_n15"
+                                    ],
+                                    "children": [
+                                      {
+                                        "id": "review_account_title",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "style_20",
+                                          "responsive_n16"
+                                        ],
+                                        "text": "Conta"
+                                      },
+                                      {
+                                        "id": "n17",
+                                        "type": "button",
+                                        "styleRefs": [
+                                          "style_21",
+                                          "responsive_n17"
+                                        ],
+                                        "text": "Editar"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "id": "review_account_body",
+                                    "type": "container",
+                                    "styleRefs": [
+                                      "style_22",
+                                      "responsive_n18"
+                                    ],
+                                    "children": [
+                                      {
+                                        "id": "review_accountType_0",
+                                        "type": "grid",
+                                        "styleRefs": [
+                                          "style_23",
+                                          "responsive_n19"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "review_accountType_1",
+                                            "type": "container",
+                                            "styleRefs": [
+                                              "style_24",
+                                              "responsive_n20"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "review_accountType_2",
+                                                "type": "text",
+                                                "text": "Tipo de conta",
+                                                "styleRefs": [
+                                                  "responsive_text_s0_0_1_0_2_0_1_0_0_0"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "review_accountType_3",
+                                            "type": "container",
+                                            "styleRefs": [
+                                              "style_25",
+                                              "responsive_n21"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "review_accountType_4",
+                                                "type": "text",
+                                                "text": {
+                                                  "ref": "data.summary_accountType"
+                                                },
+                                                "styleRefs": [
+                                                  "responsive_text_s0_0_1_0_2_0_1_0_1_0"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "review_identification",
+                                "type": "container",
+                                "styleRefs": [
+                                  "style_18",
+                                  "responsive_n14"
+                                ],
+                                "children": [
+                                  {
+                                    "id": "review_identification_header",
+                                    "type": "row",
+                                    "styleRefs": [
+                                      "style_19",
+                                      "responsive_n15"
+                                    ],
+                                    "children": [
+                                      {
+                                        "id": "review_identification_title",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "style_20",
+                                          "responsive_n16"
+                                        ],
+                                        "text": "Identificação"
+                                      },
+                                      {
+                                        "id": "edit_identification",
+                                        "type": "button",
+                                        "styleRefs": [
+                                          "style_21",
+                                          "responsive_n17"
+                                        ],
+                                        "text": "Editar"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "id": "review_identification_body",
+                                    "type": "container",
+                                    "styleRefs": [
+                                      "style_22",
+                                      "responsive_n18"
+                                    ],
+                                    "children": [
+                                      {
+                                        "id": "review_name_0",
+                                        "type": "grid",
+                                        "styleRefs": [
+                                          "style_23",
+                                          "responsive_n19"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "review_name_1",
+                                            "type": "container",
+                                            "styleRefs": [
+                                              "style_24",
+                                              "responsive_n20"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "review_name_2",
+                                                "type": "text",
+                                                "text": "Nome",
+                                                "styleRefs": [
+                                                  "responsive_text_s0_0_1_0_2_0_1_0_0_0"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "review_name_3",
+                                            "type": "container",
+                                            "styleRefs": [
+                                              "style_25",
+                                              "responsive_n21"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "review_name_4",
+                                                "type": "text",
+                                                "text": {
+                                                  "ref": "data.summary_name"
+                                                },
+                                                "styleRefs": [
+                                                  "responsive_text_s0_0_1_0_2_0_1_0_1_0"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "review_username_0",
+                                        "type": "grid",
+                                        "styleRefs": [
+                                          "style_23",
+                                          "responsive_n19"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "review_username_1",
+                                            "type": "container",
+                                            "styleRefs": [
+                                              "style_24",
+                                              "responsive_n20"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "review_username_2",
+                                                "type": "text",
+                                                "text": "Nome de usuário",
+                                                "styleRefs": [
+                                                  "responsive_text_s0_0_1_0_2_0_1_0_0_0"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "review_username_3",
+                                            "type": "container",
+                                            "styleRefs": [
+                                              "style_25",
+                                              "responsive_n21"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "review_username_4",
+                                                "type": "text",
+                                                "text": {
+                                                  "ref": "data.summary_username"
+                                                },
+                                                "styleRefs": [
+                                                  "responsive_text_s0_0_1_0_2_0_1_0_1_0"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "review_cpf_0",
+                                        "type": "grid",
+                                        "styleRefs": [
+                                          "style_23",
+                                          "responsive_n19"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "review_cpf_1",
+                                            "type": "container",
+                                            "styleRefs": [
+                                              "style_24",
+                                              "responsive_n20"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "review_cpf_2",
+                                                "type": "text",
+                                                "text": "CPF",
+                                                "styleRefs": [
+                                                  "responsive_text_s0_0_1_0_2_0_1_0_0_0"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "review_cpf_3",
+                                            "type": "container",
+                                            "styleRefs": [
+                                              "style_25",
+                                              "responsive_n21"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "review_cpf_4",
+                                                "type": "text",
+                                                "text": {
+                                                  "ref": "data.summary_cpf"
+                                                },
+                                                "styleRefs": [
+                                                  "responsive_text_s0_0_1_0_2_0_1_0_1_0"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "review_birthday_0",
+                                        "type": "grid",
+                                        "styleRefs": [
+                                          "style_23",
+                                          "responsive_n19"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "review_birthday_1",
+                                            "type": "container",
+                                            "styleRefs": [
+                                              "style_24",
+                                              "responsive_n20"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "review_birthday_2",
+                                                "type": "text",
+                                                "text": "Nascimento",
+                                                "styleRefs": [
+                                                  "responsive_text_s0_0_1_0_2_0_1_0_0_0"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "review_birthday_3",
+                                            "type": "container",
+                                            "styleRefs": [
+                                              "style_25",
+                                              "responsive_n21"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "review_birthday_4",
+                                                "type": "text",
+                                                "text": {
+                                                  "ref": "data.summary_birthday"
+                                                },
+                                                "styleRefs": [
+                                                  "responsive_text_s0_0_1_0_2_0_1_0_1_0"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "review_gender_0",
+                                        "type": "grid",
+                                        "styleRefs": [
+                                          "style_23",
+                                          "responsive_n19"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "review_gender_1",
+                                            "type": "container",
+                                            "styleRefs": [
+                                              "style_24",
+                                              "responsive_n20"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "review_gender_2",
+                                                "type": "text",
+                                                "text": "Gênero",
+                                                "styleRefs": [
+                                                  "responsive_text_s0_0_1_0_2_0_1_0_0_0"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "review_gender_3",
+                                            "type": "container",
+                                            "styleRefs": [
+                                              "style_25",
+                                              "responsive_n21"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "review_gender_4",
+                                                "type": "text",
+                                                "text": {
+                                                  "ref": "data.summary_gender"
+                                                },
+                                                "styleRefs": [
+                                                  "responsive_text_s0_0_1_0_2_0_1_0_1_0"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "review_photo_0",
+                                        "type": "grid",
+                                        "styleRefs": [
+                                          "style_23",
+                                          "responsive_n19"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "review_photo_1",
+                                            "type": "container",
+                                            "styleRefs": [
+                                              "style_24",
+                                              "responsive_n20"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "review_photo_2",
+                                                "type": "text",
+                                                "text": "Foto de perfil",
+                                                "styleRefs": [
+                                                  "responsive_text_s0_0_1_0_2_0_1_0_0_0"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "review_photo_3",
+                                            "type": "container",
+                                            "styleRefs": [
+                                              "style_25",
+                                              "responsive_n21"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "review_photo_4",
+                                                "type": "text",
+                                                "text": {
+                                                  "ref": "data.summary_photo"
+                                                },
+                                                "styleRefs": [
+                                                  "responsive_text_s0_0_1_0_2_0_1_0_1_0"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "review_contact",
+                                "type": "container",
+                                "styleRefs": [
+                                  "style_18",
+                                  "responsive_n14"
+                                ],
+                                "children": [
+                                  {
+                                    "id": "review_contact_header",
+                                    "type": "row",
+                                    "styleRefs": [
+                                      "style_19",
+                                      "responsive_n15"
+                                    ],
+                                    "children": [
+                                      {
+                                        "id": "review_contact_title",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "style_20",
+                                          "responsive_n16"
+                                        ],
+                                        "text": "Contato"
+                                      },
+                                      {
+                                        "id": "n40",
+                                        "type": "button",
+                                        "styleRefs": [
+                                          "style_21",
+                                          "responsive_n17"
+                                        ],
+                                        "text": "Editar"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "id": "review_contact_body",
+                                    "type": "container",
+                                    "styleRefs": [
+                                      "style_22",
+                                      "responsive_n18"
+                                    ],
+                                    "children": [
+                                      {
+                                        "id": "review_email_0",
+                                        "type": "grid",
+                                        "styleRefs": [
+                                          "style_23",
+                                          "responsive_n19"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "review_email_1",
+                                            "type": "container",
+                                            "styleRefs": [
+                                              "style_24",
+                                              "responsive_n20"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "review_email_2",
+                                                "type": "text",
+                                                "text": "E-mail",
+                                                "styleRefs": [
+                                                  "responsive_text_s0_0_1_0_2_0_1_0_0_0"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "review_email_3",
+                                            "type": "container",
+                                            "styleRefs": [
+                                              "style_25",
+                                              "responsive_n21"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "review_email_4",
+                                                "type": "text",
+                                                "text": {
+                                                  "ref": "data.summary_email"
+                                                },
+                                                "styleRefs": [
+                                                  "responsive_text_s0_0_1_0_2_0_1_0_1_0"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "review_phoneE164_0",
+                                        "type": "grid",
+                                        "styleRefs": [
+                                          "style_23",
+                                          "responsive_n19"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "review_phoneE164_1",
+                                            "type": "container",
+                                            "styleRefs": [
+                                              "style_24",
+                                              "responsive_n20"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "review_phoneE164_2",
+                                                "type": "text",
+                                                "text": "Telefone",
+                                                "styleRefs": [
+                                                  "responsive_text_s0_0_1_0_2_0_1_0_0_0"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "review_phoneE164_3",
+                                            "type": "container",
+                                            "styleRefs": [
+                                              "style_25",
+                                              "responsive_n21"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "review_phoneE164_4",
+                                                "type": "text",
+                                                "text": {
+                                                  "ref": "data.summary_phoneE164"
+                                                },
+                                                "styleRefs": [
+                                                  "responsive_text_s0_0_1_0_2_0_1_0_1_0"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "review_address",
+                                "type": "container",
+                                "styleRefs": [
+                                  "style_18",
+                                  "responsive_n14"
+                                ],
+                                "children": [
+                                  {
+                                    "id": "review_address_header",
+                                    "type": "row",
+                                    "styleRefs": [
+                                      "style_19",
+                                      "responsive_n15"
+                                    ],
+                                    "children": [
+                                      {
+                                        "id": "review_address_title",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "style_20",
+                                          "responsive_n16"
+                                        ],
+                                        "text": "Endereço"
+                                      },
+                                      {
+                                        "id": "n51",
+                                        "type": "button",
+                                        "styleRefs": [
+                                          "style_21",
+                                          "responsive_n17"
+                                        ],
+                                        "text": "Editar"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "id": "review_address_body",
+                                    "type": "container",
+                                    "styleRefs": [
+                                      "style_22",
+                                      "responsive_n18"
+                                    ],
+                                    "children": [
+                                      {
+                                        "id": "review_zipCode_0",
+                                        "type": "grid",
+                                        "styleRefs": [
+                                          "style_23",
+                                          "responsive_n19"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "review_zipCode_1",
+                                            "type": "container",
+                                            "styleRefs": [
+                                              "style_24",
+                                              "responsive_n20"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "review_zipCode_2",
+                                                "type": "text",
+                                                "text": "CEP",
+                                                "styleRefs": [
+                                                  "responsive_text_s0_0_1_0_2_0_1_0_0_0"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "review_zipCode_3",
+                                            "type": "container",
+                                            "styleRefs": [
+                                              "style_25",
+                                              "responsive_n21"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "review_zipCode_4",
+                                                "type": "text",
+                                                "text": {
+                                                  "ref": "data.summary_zipCode"
+                                                },
+                                                "styleRefs": [
+                                                  "responsive_text_s0_0_1_0_2_0_1_0_1_0"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "review_address_0",
+                                        "type": "grid",
+                                        "styleRefs": [
+                                          "style_23",
+                                          "responsive_n19"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "review_address_1",
+                                            "type": "container",
+                                            "styleRefs": [
+                                              "style_24",
+                                              "responsive_n20"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "review_address_2",
+                                                "type": "text",
+                                                "text": "Logradouro",
+                                                "styleRefs": [
+                                                  "responsive_text_s0_0_1_0_2_0_1_0_0_0"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "review_address_3",
+                                            "type": "container",
+                                            "styleRefs": [
+                                              "style_25",
+                                              "responsive_n21"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "review_address_4",
+                                                "type": "text",
+                                                "text": {
+                                                  "ref": "data.summary_address"
+                                                },
+                                                "styleRefs": [
+                                                  "responsive_text_s0_0_1_0_2_0_1_0_1_0"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "review_addressNumber_0",
+                                        "type": "grid",
+                                        "styleRefs": [
+                                          "style_23",
+                                          "responsive_n19"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "review_addressNumber_1",
+                                            "type": "container",
+                                            "styleRefs": [
+                                              "style_24",
+                                              "responsive_n20"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "review_addressNumber_2",
+                                                "type": "text",
+                                                "text": "Número",
+                                                "styleRefs": [
+                                                  "responsive_text_s0_0_1_0_2_0_1_0_0_0"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "review_addressNumber_3",
+                                            "type": "container",
+                                            "styleRefs": [
+                                              "style_25",
+                                              "responsive_n21"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "review_addressNumber_4",
+                                                "type": "text",
+                                                "text": {
+                                                  "ref": "data.summary_addressNumber"
+                                                },
+                                                "styleRefs": [
+                                                  "responsive_text_s0_0_1_0_2_0_1_0_1_0"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "review_complement_0",
+                                        "type": "grid",
+                                        "styleRefs": [
+                                          "style_23",
+                                          "responsive_n19"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "review_complement_1",
+                                            "type": "container",
+                                            "styleRefs": [
+                                              "style_24",
+                                              "responsive_n20"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "review_complement_2",
+                                                "type": "text",
+                                                "text": "Complemento",
+                                                "styleRefs": [
+                                                  "responsive_text_s0_0_1_0_2_0_1_0_0_0"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "review_complement_3",
+                                            "type": "container",
+                                            "styleRefs": [
+                                              "style_25",
+                                              "responsive_n21"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "review_complement_4",
+                                                "type": "text",
+                                                "text": {
+                                                  "ref": "data.summary_complement"
+                                                },
+                                                "styleRefs": [
+                                                  "responsive_text_s0_0_1_0_2_0_1_0_1_0"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "review_neighborhood_0",
+                                        "type": "grid",
+                                        "styleRefs": [
+                                          "style_23",
+                                          "responsive_n19"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "review_neighborhood_1",
+                                            "type": "container",
+                                            "styleRefs": [
+                                              "style_24",
+                                              "responsive_n20"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "review_neighborhood_2",
+                                                "type": "text",
+                                                "text": "Bairro",
+                                                "styleRefs": [
+                                                  "responsive_text_s0_0_1_0_2_0_1_0_0_0"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "review_neighborhood_3",
+                                            "type": "container",
+                                            "styleRefs": [
+                                              "style_25",
+                                              "responsive_n21"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "review_neighborhood_4",
+                                                "type": "text",
+                                                "text": {
+                                                  "ref": "data.summary_neighborhood"
+                                                },
+                                                "styleRefs": [
+                                                  "responsive_text_s0_0_1_0_2_0_1_0_1_0"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "review_district_0",
+                                        "type": "grid",
+                                        "styleRefs": [
+                                          "style_23",
+                                          "responsive_n19"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "review_district_1",
+                                            "type": "container",
+                                            "styleRefs": [
+                                              "style_24",
+                                              "responsive_n20"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "review_district_2",
+                                                "type": "text",
+                                                "text": "Distrito",
+                                                "styleRefs": [
+                                                  "responsive_text_s0_0_1_0_2_0_1_0_0_0"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "review_district_3",
+                                            "type": "container",
+                                            "styleRefs": [
+                                              "style_25",
+                                              "responsive_n21"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "review_district_4",
+                                                "type": "text",
+                                                "text": {
+                                                  "ref": "data.summary_district"
+                                                },
+                                                "styleRefs": [
+                                                  "responsive_text_s0_0_1_0_2_0_1_0_1_0"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "review_city_0",
+                                        "type": "grid",
+                                        "styleRefs": [
+                                          "style_23",
+                                          "responsive_n19"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "review_city_1",
+                                            "type": "container",
+                                            "styleRefs": [
+                                              "style_24",
+                                              "responsive_n20"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "review_city_2",
+                                                "type": "text",
+                                                "text": "Cidade",
+                                                "styleRefs": [
+                                                  "responsive_text_s0_0_1_0_2_0_1_0_0_0"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "review_city_3",
+                                            "type": "container",
+                                            "styleRefs": [
+                                              "style_25",
+                                              "responsive_n21"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "review_city_4",
+                                                "type": "text",
+                                                "text": {
+                                                  "ref": "data.summary_city"
+                                                },
+                                                "styleRefs": [
+                                                  "responsive_text_s0_0_1_0_2_0_1_0_1_0"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "review_uf_0",
+                                        "type": "grid",
+                                        "styleRefs": [
+                                          "style_23",
+                                          "responsive_n19"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "review_uf_1",
+                                            "type": "container",
+                                            "styleRefs": [
+                                              "style_24",
+                                              "responsive_n20"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "review_uf_2",
+                                                "type": "text",
+                                                "text": "UF",
+                                                "styleRefs": [
+                                                  "responsive_text_s0_0_1_0_2_0_1_0_0_0"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "review_uf_3",
+                                            "type": "container",
+                                            "styleRefs": [
+                                              "style_25",
+                                              "responsive_n21"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "review_uf_4",
+                                                "type": "text",
+                                                "text": {
+                                                  "ref": "data.summary_uf"
+                                                },
+                                                "styleRefs": [
+                                                  "responsive_text_s0_0_1_0_2_0_1_0_1_0"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "review_country_0",
+                                        "type": "grid",
+                                        "styleRefs": [
+                                          "style_23",
+                                          "responsive_n19"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "review_country_1",
+                                            "type": "container",
+                                            "styleRefs": [
+                                              "style_24",
+                                              "responsive_n20"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "review_country_2",
+                                                "type": "text",
+                                                "text": "País",
+                                                "styleRefs": [
+                                                  "responsive_text_s0_0_1_0_2_0_1_0_0_0"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "review_country_3",
+                                            "type": "container",
+                                            "styleRefs": [
+                                              "style_25",
+                                              "responsive_n21"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "review_country_4",
+                                                "type": "text",
+                                                "text": {
+                                                  "ref": "data.summary_country"
+                                                },
+                                                "styleRefs": [
+                                                  "responsive_text_s0_0_1_0_2_0_1_0_1_0"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "review_security",
+                                "type": "container",
+                                "styleRefs": [
+                                  "style_18",
+                                  "responsive_n14"
+                                ],
+                                "children": [
+                                  {
+                                    "id": "review_security_header",
+                                    "type": "row",
+                                    "styleRefs": [
+                                      "style_19",
+                                      "responsive_n15"
+                                    ],
+                                    "children": [
+                                      {
+                                        "id": "review_security_title",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "style_20",
+                                          "responsive_n16"
+                                        ],
+                                        "text": "Acesso e segurança"
+                                      },
+                                      {
+                                        "id": "edit_security",
+                                        "type": "button",
+                                        "styleRefs": [
+                                          "style_21",
+                                          "responsive_n17"
+                                        ],
+                                        "text": "Editar"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "id": "review_security_body",
+                                    "type": "container",
+                                    "styleRefs": [
+                                      "style_22",
+                                      "responsive_n18"
+                                    ],
+                                    "children": [
+                                      {
+                                        "id": "review_passwordStatus_0",
+                                        "type": "grid",
+                                        "styleRefs": [
+                                          "style_23",
+                                          "responsive_n19"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "review_passwordStatus_1",
+                                            "type": "container",
+                                            "styleRefs": [
+                                              "style_24",
+                                              "responsive_n20"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "review_passwordStatus_2",
+                                                "type": "text",
+                                                "text": "Senha",
+                                                "styleRefs": [
+                                                  "responsive_text_s0_0_1_0_2_0_1_0_0_0"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "review_passwordStatus_3",
+                                            "type": "container",
+                                            "styleRefs": [
+                                              "style_25",
+                                              "responsive_n21"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "review_passwordStatus_4",
+                                                "type": "text",
+                                                "text": {
+                                                  "ref": "data.summary_passwordStatus"
+                                                },
+                                                "styleRefs": [
+                                                  "responsive_text_s0_0_1_0_2_0_1_0_1_0"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "review_legal",
+                                "type": "container",
+                                "styleRefs": [
+                                  "style_18",
+                                  "responsive_n14"
+                                ],
+                                "children": [
+                                  {
+                                    "id": "review_legal_header",
+                                    "type": "row",
+                                    "styleRefs": [
+                                      "style_19",
+                                      "responsive_n15"
+                                    ],
+                                    "children": [
+                                      {
+                                        "id": "review_legal_title",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "style_20",
+                                          "responsive_n16"
+                                        ],
+                                        "text": "Documentos legais"
+                                      },
+                                      {
+                                        "id": "n59",
+                                        "type": "button",
+                                        "styleRefs": [
+                                          "style_21",
+                                          "responsive_n17"
+                                        ],
+                                        "text": "Editar"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "id": "review_legal_body",
+                                    "type": "container",
+                                    "styleRefs": [
+                                      "style_22",
+                                      "responsive_n18"
+                                    ],
+                                    "children": [
+                                      {
+                                        "id": "review_legalStatus_0",
+                                        "type": "grid",
+                                        "styleRefs": [
+                                          "style_23",
+                                          "responsive_n19"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "review_legalStatus_1",
+                                            "type": "container",
+                                            "styleRefs": [
+                                              "style_24",
+                                              "responsive_n20"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "review_legalStatus_2",
+                                                "type": "text",
+                                                "text": "Termos e privacidade",
+                                                "styleRefs": [
+                                                  "responsive_text_s0_0_1_0_2_0_1_0_0_0"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "review_legalStatus_3",
+                                            "type": "container",
+                                            "styleRefs": [
+                                              "style_25",
+                                              "responsive_n21"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "review_legalStatus_4",
+                                                "type": "text",
+                                                "text": {
+                                                  "ref": "data.summary_legalStatus"
+                                                },
+                                                "styleRefs": [
+                                                  "responsive_text_s0_0_1_0_2_0_1_0_1_0"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "n65",
+                                "type": "button",
+                                "styleRefs": [
+                                  "style_31",
+                                  "responsive_n65"
+                                ],
+                                "text": "Criar conta"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ],
+                    "properties": {
+                      "role": "region"
+                    }
+                  }
+                ]
+              }
+            ],
+            "properties": {
+              "layoutRegion": "main"
+            }
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {
+          "style_1": {
+            "minWidth": 320.0,
+            "minHeight": "100%",
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "backgroundColor": "#eef2f6",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "overflowY": "auto",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%",
+            "height": "100%",
+            "position": "relative"
+          },
+          "style_2": {
+            "minHeight": "100%",
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "backgroundColor": "#eef2f6",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%",
+            "height": "100%"
+          },
+          "style_9": {
+            "minHeight": "100%",
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "backgroundColor": "#eef2f6",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%"
+          },
+          "style_10": {
+            "paddingTop": 24.0,
+            "paddingRight": 18.0,
+            "paddingBottom": 48.0,
+            "paddingLeft": 18.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%"
+          },
+          "style_11": {
+            "marginTop": 2.0,
+            "marginRight": 2.0,
+            "marginBottom": 18.0,
+            "marginLeft": 2.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400
+          },
+          "style_12": {
+            "marginBottom": 10.0,
+            "fontSize": 12.0,
+            "letterSpacing": 1.08,
+            "lineHeight": "normal",
+            "color": "#b88932",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "textTransform": "uppercase",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 800,
+            "block": true,
+            "width": "100%"
+          },
+          "style_13": {
+            "fontSize": 27.16,
+            "letterSpacing": -0.68,
+            "lineHeight": 30.42,
+            "color": "#10233f",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 700,
+            "block": true,
+            "width": "100%"
+          },
+          "style_14": {
+            "marginTop": 10.0,
+            "fontSize": 14.0,
+            "lineHeight": 22.12,
+            "color": "#667085",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "block": true,
+            "width": "100%"
+          },
+          "style_15": {
+            "marginRight": 2.0,
+            "marginBottom": 18.0,
+            "marginLeft": 2.0,
+            "borderTopLeftRadius": 999.0,
+            "borderTopRightRadius": 999.0,
+            "borderBottomLeftRadius": 999.0,
+            "borderBottomRightRadius": 999.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "backgroundColor": "#dce4ed",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400
+          },
+          "style_16": {
+            "borderTopLeftRadius": 999.0,
+            "borderTopRightRadius": 999.0,
+            "borderBottomLeftRadius": 999.0,
+            "borderBottomRightRadius": 999.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "backgroundColor": "#b88932",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": 348,
+            "height": 5
+          },
+          "style_17": {
+            "paddingTop": 18.0,
+            "paddingRight": 18.0,
+            "paddingBottom": 18.0,
+            "paddingLeft": 18.0,
+            "borderTopWidth": 1.0,
+            "borderRightWidth": 1.0,
+            "borderBottomWidth": 1.0,
+            "borderLeftWidth": 1.0,
+            "borderTopLeftRadius": 18.0,
+            "borderTopRightRadius": 18.0,
+            "borderBottomLeftRadius": 18.0,
+            "borderBottomRightRadius": 18.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "borderTopColor": "#dbe3ee",
+            "borderTopStyle": "solid",
+            "borderRightColor": "#dbe3ee",
+            "borderRightStyle": "solid",
+            "borderBottomColor": "#dbe3ee",
+            "borderBottomStyle": "solid",
+            "borderLeftColor": "#dbe3ee",
+            "borderLeftStyle": "solid",
+            "backgroundColor": "#ffffff",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400
+          },
+          "style_18": {
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400
+          },
+          "style_19": {
+            "marginBottom": 8.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "alignItems": "center",
+            "justifyContent": "spaceBetween",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%"
+          },
+          "style_20": {
+            "fontSize": 14.0,
+            "lineHeight": "normal",
+            "color": "#10233f",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 700,
+            "block": true
+          },
+          "style_21": {
+            "paddingTop": 5.0,
+            "paddingBottom": 5.0,
+            "fontSize": 11.0,
+            "lineHeight": "normal",
+            "color": "#173c6b",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "center",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 800,
+            "height": 22,
+            "whiteSpace": "nowrap",
+            "flexShrink": 0
+          },
+          "style_22": {
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%"
+          },
+          "style_23": {
+            "paddingTop": 8.0,
+            "paddingBottom": 8.0,
+            "gap": 10.0,
+            "rowGap": 10.0,
+            "columnGap": 10.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "columns": [
+              92.0,
+              212.0
+            ],
+            "rows": [
+              14.0
+            ],
+            "width": "100%"
+          },
+          "style_24": {
+            "fontSize": 11.0,
+            "lineHeight": "normal",
+            "color": "#667085",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400
+          },
+          "style_25": {
+            "fontSize": 12.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 700
+          },
+          "style_26": {
+            "paddingTop": 8.0,
+            "paddingBottom": 8.0,
+            "gap": 10.0,
+            "rowGap": 10.0,
+            "columnGap": 10.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "columns": [
+              92.0,
+              212.0
+            ],
+            "rows": [
+              12.0
+            ],
+            "width": "100%"
+          },
+          "style_27": {
+            "fontSize": 12.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 700,
+            "width": 212,
+            "height": 12
+          },
+          "style_28": {
+            "paddingTop": 18.0,
+            "marginTop": 18.0,
+            "borderTopWidth": 1.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "borderTopColor": "#dbe3ee",
+            "borderTopStyle": "solid",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400
+          },
+          "style_29": {
+            "paddingTop": 8.0,
+            "paddingBottom": 8.0,
+            "gap": 10.0,
+            "rowGap": 10.0,
+            "columnGap": 10.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "columns": [
+              92.0,
+              212.0
+            ],
+            "rows": [
+              24.0
+            ],
+            "width": "100%"
+          },
+          "style_30": {
+            "marginTop": 20.0,
+            "gap": 10.0,
+            "rowGap": 10.0,
+            "columnGap": 10.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "columns": [
+              314.0
+            ],
+            "rows": [
+              54.0
+            ]
+          },
+          "style_31": {
+            "paddingTop": 14.0,
+            "paddingRight": 18.0,
+            "paddingBottom": 14.0,
+            "paddingLeft": 18.0,
+            "minHeight": 54.0,
+            "borderTopLeftRadius": 13.0,
+            "borderTopRightRadius": 13.0,
+            "borderBottomLeftRadius": 13.0,
+            "borderBottomRightRadius": 13.0,
+            "fontSize": 14.0,
+            "lineHeight": "normal",
+            "backgroundColor": "#10233f",
+            "color": "#ffffff",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "center",
+            "alignItems": "center",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 800,
+            "columns": [
+              278.0
+            ],
+            "rows": [
+              26.0
+            ],
+            "layout": "grid",
+            "width": "100%",
+            "height": 54
+          },
+          "style_32": {
+            "marginTop": 10.0,
+            "minHeight": 18.0,
+            "fontSize": 11.0,
+            "lineHeight": "normal",
+            "color": "#9b2c2c",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "center",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 700,
+            "width": 314,
+            "height": 18
+          },
+          "responsive_scroll_s0": {
+            "minWidth": 0,
+            "minHeight": 0,
+            "overflowX": "hidden"
+          },
+          "responsive_n0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n5": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n6": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n7": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n8": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n9": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n10": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n11": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n12": {
+            "minWidth": 0,
+            "width": "100%",
+            "maxWidth": "100%"
+          },
+          "responsive_n13": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n14": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n15": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n16": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n17": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n18": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n19": {
+            "minWidth": 0,
+            "columns": [
+              {
+                "size": "flex",
+                "value": 92.0
+              },
+              {
+                "size": "flex",
+                "value": 212.0
+              }
+            ],
+            "rows": [
+              "auto"
+            ],
+            "maxWidth": "100%"
+          },
+          "responsive_n20": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_text_s0_0_1_0_2_0_1_0_0_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n21": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_text_s0_0_1_0_2_0_1_0_1_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n22": {
+            "minWidth": 0,
+            "columns": [
+              {
+                "size": "flex",
+                "value": 92.0
+              },
+              {
+                "size": "flex",
+                "value": 212.0
+              }
+            ],
+            "rows": [
+              "auto"
+            ],
+            "maxWidth": "100%"
+          },
+          "responsive_n23": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_text_s0_0_1_0_2_0_1_1_0_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n24": {
+            "minWidth": 0,
+            "width": "100%",
+            "maxWidth": "100%"
+          },
+          "responsive_n25": {
+            "minWidth": 0,
+            "columns": [
+              {
+                "size": "flex",
+                "value": 92.0
+              },
+              {
+                "size": "flex",
+                "value": 212.0
+              }
+            ],
+            "rows": [
+              "auto"
+            ],
+            "maxWidth": "100%"
+          },
+          "responsive_n26": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_text_s0_0_1_0_2_0_1_2_0_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n27": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_text_s0_0_1_0_2_0_1_2_1_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n28": {
+            "minWidth": 0,
+            "columns": [
+              {
+                "size": "flex",
+                "value": 92.0
+              },
+              {
+                "size": "flex",
+                "value": 212.0
+              }
+            ],
+            "rows": [
+              "auto"
+            ],
+            "maxWidth": "100%"
+          },
+          "responsive_n29": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_text_s0_0_1_0_2_0_1_3_0_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n30": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_text_s0_0_1_0_2_0_1_3_1_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n31": {
+            "minWidth": 0,
+            "columns": [
+              {
+                "size": "flex",
+                "value": 92.0
+              },
+              {
+                "size": "flex",
+                "value": 212.0
+              }
+            ],
+            "rows": [
+              "auto"
+            ],
+            "maxWidth": "100%"
+          },
+          "responsive_n32": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_text_s0_0_1_0_2_0_1_4_0_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n33": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_text_s0_0_1_0_2_0_1_4_1_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n34": {
+            "minWidth": 0,
+            "columns": [
+              {
+                "size": "flex",
+                "value": 92.0
+              },
+              {
+                "size": "flex",
+                "value": 212.0
+              }
+            ],
+            "rows": [
+              "auto"
+            ],
+            "maxWidth": "100%"
+          },
+          "responsive_n35": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_text_s0_0_1_0_2_0_1_5_0_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n36": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_text_s0_0_1_0_2_0_1_5_1_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n37": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n38": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n39": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n40": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n41": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n42": {
+            "minWidth": 0,
+            "columns": [
+              {
+                "size": "flex",
+                "value": 92.0
+              },
+              {
+                "size": "flex",
+                "value": 212.0
+              }
+            ],
+            "rows": [
+              "auto"
+            ],
+            "maxWidth": "100%"
+          },
+          "responsive_n43": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_text_s0_0_1_0_2_1_1_0_0_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n44": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_text_s0_0_1_0_2_1_1_0_1_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n45": {
+            "minWidth": 0,
+            "columns": [
+              {
+                "size": "flex",
+                "value": 92.0
+              },
+              {
+                "size": "flex",
+                "value": 212.0
+              }
+            ],
+            "rows": [
+              "auto"
+            ],
+            "maxWidth": "100%"
+          },
+          "responsive_n46": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_text_s0_0_1_0_2_1_1_1_0_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n47": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_text_s0_0_1_0_2_1_1_1_1_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n48": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n49": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n50": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n51": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n52": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n53": {
+            "minWidth": 0,
+            "columns": [
+              {
+                "size": "flex",
+                "value": 92.0
+              },
+              {
+                "size": "flex",
+                "value": 212.0
+              }
+            ],
+            "rows": [
+              "auto"
+            ],
+            "maxWidth": "100%"
+          },
+          "responsive_n54": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_text_s0_0_1_0_2_2_1_0_0_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n55": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_text_s0_0_1_0_2_2_1_0_1_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n56": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n57": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n58": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n59": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n60": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n61": {
+            "minWidth": 0,
+            "columns": [
+              {
+                "size": "flex",
+                "value": 92.0
+              },
+              {
+                "size": "flex",
+                "value": 212.0
+              }
+            ],
+            "rows": [
+              "auto"
+            ],
+            "maxWidth": "100%"
+          },
+          "responsive_n62": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_text_s0_0_1_0_2_3_1_0_0_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n63": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_text_s0_0_1_0_2_3_1_0_1_0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n64": {
+            "minWidth": 0,
+            "columns": [
+              {
+                "size": "flex",
+                "value": 314.0
+              }
+            ],
+            "rows": [
+              "auto"
+            ],
+            "maxWidth": "100%"
+          },
+          "responsive_n65": {
+            "minWidth": 0,
+            "height": "auto",
+            "minHeight": 54,
+            "columns": [
+              {
+                "size": "flex",
+                "value": 278.0
+              }
+            ],
+            "rows": [
+              "auto"
+            ],
+            "maxWidth": "100%"
+          },
+          "responsive_n66": {
+            "minWidth": 0,
+            "width": "100%",
+            "maxWidth": "100%"
+          },
+          "responsive_scroll_s0_1": {
+            "width": "100%",
+            "height": "auto",
+            "minHeight": "100%",
+            "overflowY": "visible",
+            "minWidth": 0
+          },
+          "responsive_n0_1": {
+            "height": "auto",
+            "minHeight": 0
+          },
+          "responsive_scroll_s0_2": {
+            "height": "auto",
+            "minHeight": 0,
+            "flexGrow": 1,
+            "flexBasis": "auto",
+            "overflowY": "visible"
+          },
+          "layout_spacing_n6": {
+            "paddingTop": 0,
+            "paddingRight": 0,
+            "paddingBottom": 0,
+            "paddingLeft": 0
+          }
+        }
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": 0,
+      "name": "Inicial",
+      "conditions": [],
+      "structureRef": 0,
+      "navigationRef": 0
+    }
+  ],
+  "navigation": [
+    {
+      "id": 0,
+      "contexts": [],
+      "routes": [],
+      "entries": [],
+      "exits": []
+    }
+  ],
+  "interactions": [],
+  "data": {
+    "values": {
+      "summary_accountType": "—",
+      "summary_name": "—",
+      "summary_username": "—",
+      "summary_cpf": "—",
+      "summary_birthday": "—",
+      "summary_gender": "—",
+      "summary_photo": "—",
+      "summary_email": "—",
+      "summary_phoneE164": "—",
+      "summary_zipCode": "—",
+      "summary_address": "—",
+      "summary_addressNumber": "—",
+      "summary_complement": "—",
+      "summary_neighborhood": "—",
+      "summary_district": "—",
+      "summary_city": "—",
+      "summary_uf": "—",
+      "summary_country": "—",
+      "summary_passwordStatus": "Não preenchida",
+      "summary_legalStatus": "Não aceitos"
+    },
+    "local": {},
+    "fields": [],
+    "sources": [],
+    "operations": []
+  },
+  "mocks": []
+}

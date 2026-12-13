@@ -1,0 +1,4528 @@
+{
+  "identity": {
+    "id": "identification",
+    "type": "page",
+    "name": "Dados pessoais"
+  },
+  "classification": {
+    "profileRef": "common",
+    "namespace": [
+      "auth",
+      "registration",
+      "identification"
+    ],
+    "journeys": []
+  },
+  "structure": [
+    {
+      "id": 0,
+      "elements": {
+        "id": "layout_regions_0",
+        "type": "column",
+        "children": [
+          {
+            "id": "shared_header_grid_s0_0_0",
+            "componentRef": "header",
+            "properties": {
+              "layoutRegion": "header",
+              "subtitle": "",
+              "showMenu": false,
+              "showNotifications": false
+            }
+          },
+          {
+            "id": "shared_title_0",
+            "componentRef": "title_header",
+            "properties": {
+              "title": "Dados pessoais",
+              "layoutRegion": "title"
+            }
+          },
+          {
+            "id": "scroll_s0",
+            "type": "scroll",
+            "styleRefs": [
+              "style_1",
+              "responsive_scroll_s0",
+              "responsive_scroll_s0_1",
+              "responsive_scroll_s0_2"
+            ],
+            "children": [
+              {
+                "id": "n0",
+                "type": "container",
+                "styleRefs": [
+                  "style_2",
+                  "responsive_n0",
+                  "responsive_n0_1"
+                ],
+                "children": [
+                  {
+                    "id": "n5",
+                    "type": "container",
+                    "styleRefs": [
+                      "style_9",
+                      "responsive_n5"
+                    ],
+                    "children": [
+                      {
+                        "id": "n6",
+                        "type": "container",
+                        "styleRefs": [
+                          "style_10",
+                          "responsive_n6",
+                          "layout_spacing_n6"
+                        ],
+                        "children": [
+                          {
+                            "id": "n13",
+                            "type": "form",
+                            "styleRefs": [
+                              "accordion_wrap"
+                            ],
+                            "children": [
+                              {
+                                "id": "block_identification",
+                                "type": "column",
+                                "styleRefs": [
+                                  "accordion_card"
+                                ],
+                                "children": [
+                                  {
+                                    "id": "toggle_identification",
+                                    "type": "button",
+                                    "styleRefs": [
+                                      "accordion_toggle"
+                                    ],
+                                    "text": "Identificação",
+                                    "properties": {
+                                      "accessibleName": "Identificação",
+                                      "sectionTarget": "body_identification",
+                                      "defaultExpanded": true
+                                    }
+                                  },
+                                  {
+                                    "id": "body_identification",
+                                    "type": "column",
+                                    "styleRefs": [
+                                      "accordion_body"
+                                    ],
+                                    "children": [
+                                      {
+                                        "id": "n14",
+                                        "type": "stack",
+                                        "styleRefs": [
+                                          "style_18",
+                                          "responsive_n14"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "n15",
+                                            "type": "input",
+                                            "styleRefs": [
+                                              "style_19",
+                                              "responsive_n15"
+                                            ],
+                                            "value": {
+                                              "ref": "data.n15"
+                                            },
+                                            "properties": {
+                                              "type": "text",
+                                              "name": "name",
+                                              "placeholder": " ",
+                                              "required": true,
+                                              "fieldName": "reg-name"
+                                            }
+                                          },
+                                          {
+                                            "id": "n16",
+                                            "type": "text",
+                                            "styleRefs": [
+                                              "style_20",
+                                              "responsive_n16"
+                                            ],
+                                            "text": "Nome",
+                                            "properties": {
+                                              "role": "label",
+                                              "labelFor": "reg-name"
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "n17",
+                                        "type": "stack",
+                                        "styleRefs": [
+                                          "style_18",
+                                          "responsive_n17"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "n18",
+                                            "type": "input",
+                                            "styleRefs": [
+                                              "style_19",
+                                              "responsive_n18"
+                                            ],
+                                            "value": {
+                                              "ref": "data.n18"
+                                            },
+                                            "properties": {
+                                              "type": "text",
+                                              "name": "surname",
+                                              "placeholder": " ",
+                                              "required": true,
+                                              "fieldName": "reg-surname"
+                                            }
+                                          },
+                                          {
+                                            "id": "n19",
+                                            "type": "text",
+                                            "styleRefs": [
+                                              "style_21",
+                                              "responsive_n19"
+                                            ],
+                                            "text": "Sobrenome",
+                                            "properties": {
+                                              "role": "label",
+                                              "labelFor": "reg-surname"
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "n20",
+                                        "type": "stack",
+                                        "styleRefs": [
+                                          "style_18",
+                                          "responsive_n20"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "n21",
+                                            "type": "input",
+                                            "styleRefs": [
+                                              "style_19",
+                                              "responsive_n21"
+                                            ],
+                                            "value": {
+                                              "ref": "data.n21"
+                                            },
+                                            "properties": {
+                                              "type": "text",
+                                              "name": "username",
+                                              "placeholder": " ",
+                                              "required": true,
+                                              "fieldName": "reg-username"
+                                            }
+                                          },
+                                          {
+                                            "id": "n22",
+                                            "type": "text",
+                                            "styleRefs": [
+                                              "style_22",
+                                              "responsive_n22"
+                                            ],
+                                            "text": "Nome de usuário",
+                                            "properties": {
+                                              "role": "label",
+                                              "labelFor": "reg-username"
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "n23",
+                                        "type": "stack",
+                                        "styleRefs": [
+                                          "style_18",
+                                          "responsive_n23"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "n24",
+                                            "type": "input",
+                                            "styleRefs": [
+                                              "style_19",
+                                              "responsive_n24"
+                                            ],
+                                            "value": {
+                                              "ref": "data.n24"
+                                            },
+                                            "properties": {
+                                              "type": "text",
+                                              "name": "cpf",
+                                              "placeholder": " ",
+                                              "required": true,
+                                              "fieldName": "reg-cpf"
+                                            }
+                                          },
+                                          {
+                                            "id": "n25",
+                                            "type": "text",
+                                            "styleRefs": [
+                                              "style_23",
+                                              "responsive_n25"
+                                            ],
+                                            "text": "CPF",
+                                            "properties": {
+                                              "role": "label",
+                                              "labelFor": "reg-cpf"
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "n26",
+                                        "type": "stack",
+                                        "styleRefs": [
+                                          "style_18",
+                                          "responsive_n26"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "n27",
+                                            "type": "input",
+                                            "styleRefs": [
+                                              "style_19",
+                                              "responsive_n27"
+                                            ],
+                                            "value": {
+                                              "ref": "data.n27"
+                                            },
+                                            "properties": {
+                                              "type": "date",
+                                              "name": "birthday",
+                                              "placeholder": " ",
+                                              "required": true,
+                                              "fieldName": "reg-birthday"
+                                            }
+                                          },
+                                          {
+                                            "id": "n28",
+                                            "type": "text",
+                                            "styleRefs": [
+                                              "style_24",
+                                              "responsive_n28"
+                                            ],
+                                            "text": "Data de nascimento",
+                                            "properties": {
+                                              "role": "label",
+                                              "labelFor": "reg-birthday"
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "n29",
+                                        "type": "stack",
+                                        "styleRefs": [
+                                          "style_18",
+                                          "responsive_n29"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "n30",
+                                            "type": "text",
+                                            "styleRefs": [
+                                              "style_25",
+                                              "responsive_n30"
+                                            ],
+                                            "text": "Gênero",
+                                            "properties": {
+                                              "role": "label",
+                                              "labelFor": "reg-gender"
+                                            }
+                                          },
+                                          {
+                                            "id": "n31",
+                                            "type": "input",
+                                            "styleRefs": [
+                                              "style_26",
+                                              "responsive_n31"
+                                            ],
+                                            "value": {
+                                              "ref": "data.n31"
+                                            },
+                                            "properties": {
+                                              "type": "select",
+                                              "name": "gender",
+                                              "required": true,
+                                              "options": [
+                                                {
+                                                  "label": "Selecionar",
+                                                  "value": "",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "Feminino",
+                                                  "value": "feminino",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "Masculino",
+                                                  "value": "masculino",
+                                                  "disabled": false
+                                                },
+                                                {
+                                                  "label": "Prefiro não informar",
+                                                  "value": "nao-informar",
+                                                  "disabled": false
+                                                }
+                                              ],
+                                              "fieldName": "reg-gender"
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "n36",
+                                        "type": "grid",
+                                        "styleRefs": [
+                                          "style_27",
+                                          "responsive_n36"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "n37",
+                                            "type": "container",
+                                            "styleRefs": [
+                                              "style_28",
+                                              "responsive_n37"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "n38",
+                                                "type": "text",
+                                                "styleRefs": [
+                                                  "style_29",
+                                                  "responsive_n38"
+                                                ],
+                                                "text": "Foto de perfil"
+                                              },
+                                              {
+                                                "id": "n39",
+                                                "type": "text",
+                                                "styleRefs": [
+                                                  "style_30",
+                                                  "responsive_n39"
+                                                ],
+                                                "text": "Opcional · JPG ou PNG"
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "n40",
+                                            "type": "text",
+                                            "styleRefs": [
+                                              "style_31",
+                                              "responsive_n40"
+                                            ],
+                                            "text": "Escolher foto"
+                                          },
+                                          {
+                                            "id": "n41",
+                                            "type": "input",
+                                            "styleRefs": [
+                                              "style_32"
+                                            ],
+                                            "value": {
+                                              "ref": "data.n41"
+                                            },
+                                            "properties": {
+                                              "type": "file",
+                                              "fieldName": "reg-photo"
+                                            }
+                                          },
+                                          {
+                                            "id": "n42",
+                                            "type": "text",
+                                            "styleRefs": [
+                                              "style_33",
+                                              "responsive_n42"
+                                            ],
+                                            "text": "Nenhum arquivo selecionado"
+                                          }
+                                        ],
+                                        "properties": {
+                                          "role": "label"
+                                        }
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "block_contact",
+                                "type": "column",
+                                "styleRefs": [
+                                  "accordion_card"
+                                ],
+                                "children": [
+                                  {
+                                    "id": "toggle_contact",
+                                    "type": "button",
+                                    "styleRefs": [
+                                      "accordion_toggle"
+                                    ],
+                                    "text": "Contato",
+                                    "properties": {
+                                      "accessibleName": "Contato",
+                                      "sectionTarget": "body_contact",
+                                      "defaultExpanded": false
+                                    }
+                                  },
+                                  {
+                                    "id": "body_contact",
+                                    "type": "column",
+                                    "styleRefs": [
+                                      "accordion_body"
+                                    ],
+                                    "children": [
+                                      {
+                                        "id": "contact_n14",
+                                        "type": "stack",
+                                        "styleRefs": [
+                                          "contact_style_18",
+                                          "contact_responsive_n14"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "contact_n15",
+                                            "type": "input",
+                                            "styleRefs": [
+                                              "contact_style_19",
+                                              "contact_responsive_n15"
+                                            ],
+                                            "value": {
+                                              "ref": "data.contact_n15"
+                                            },
+                                            "properties": {
+                                              "type": "email",
+                                              "name": "email",
+                                              "placeholder": " ",
+                                              "required": true,
+                                              "fieldName": "reg-email"
+                                            }
+                                          },
+                                          {
+                                            "id": "contact_n16",
+                                            "type": "text",
+                                            "styleRefs": [
+                                              "contact_style_20",
+                                              "contact_responsive_n16"
+                                            ],
+                                            "text": "E-mail",
+                                            "properties": {
+                                              "role": "label",
+                                              "labelFor": "reg-email"
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "contact_n17",
+                                        "type": "stack",
+                                        "styleRefs": [
+                                          "contact_style_18",
+                                          "contact_responsive_n17"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "contact_n18",
+                                            "type": "input",
+                                            "styleRefs": [
+                                              "contact_style_19",
+                                              "contact_responsive_n18"
+                                            ],
+                                            "value": {
+                                              "ref": "data.contact_n18"
+                                            },
+                                            "properties": {
+                                              "type": "tel",
+                                              "name": "phoneE164",
+                                              "placeholder": " ",
+                                              "required": true,
+                                              "fieldName": "reg-phone"
+                                            }
+                                          },
+                                          {
+                                            "id": "contact_n19",
+                                            "type": "text",
+                                            "styleRefs": [
+                                              "contact_style_21",
+                                              "contact_responsive_n19"
+                                            ],
+                                            "text": "Telefone com DDI",
+                                            "properties": {
+                                              "role": "label",
+                                              "labelFor": "reg-phone"
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "block_address",
+                                "type": "column",
+                                "styleRefs": [
+                                  "accordion_card"
+                                ],
+                                "children": [
+                                  {
+                                    "id": "toggle_address",
+                                    "type": "button",
+                                    "styleRefs": [
+                                      "accordion_toggle"
+                                    ],
+                                    "text": "Endereço",
+                                    "properties": {
+                                      "accessibleName": "Endereço",
+                                      "sectionTarget": "body_address",
+                                      "defaultExpanded": false
+                                    }
+                                  },
+                                  {
+                                    "id": "body_address",
+                                    "type": "column",
+                                    "styleRefs": [
+                                      "accordion_body"
+                                    ],
+                                    "children": [
+                                      {
+                                        "id": "address_n14",
+                                        "type": "stack",
+                                        "styleRefs": [
+                                          "address_style_18",
+                                          "address_responsive_n14"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "address_n15",
+                                            "type": "input",
+                                            "styleRefs": [
+                                              "address_style_19",
+                                              "address_responsive_n15"
+                                            ],
+                                            "value": {
+                                              "ref": "data.address_n15"
+                                            },
+                                            "properties": {
+                                              "type": "text",
+                                              "name": "zipCode",
+                                              "placeholder": " ",
+                                              "required": true,
+                                              "fieldName": "reg-zip"
+                                            }
+                                          },
+                                          {
+                                            "id": "address_n16",
+                                            "type": "text",
+                                            "styleRefs": [
+                                              "address_style_20",
+                                              "address_responsive_n16"
+                                            ],
+                                            "text": "CEP",
+                                            "properties": {
+                                              "role": "label",
+                                              "labelFor": "reg-zip"
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "address_n17",
+                                        "type": "stack",
+                                        "styleRefs": [
+                                          "address_style_18",
+                                          "address_responsive_n17"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "address_n18",
+                                            "type": "input",
+                                            "styleRefs": [
+                                              "address_style_19",
+                                              "address_responsive_n18"
+                                            ],
+                                            "value": {
+                                              "ref": "data.address_n18"
+                                            },
+                                            "properties": {
+                                              "type": "text",
+                                              "name": "address",
+                                              "placeholder": " ",
+                                              "required": true,
+                                              "fieldName": "reg-address"
+                                            }
+                                          },
+                                          {
+                                            "id": "address_n19",
+                                            "type": "text",
+                                            "styleRefs": [
+                                              "address_style_21",
+                                              "address_responsive_n19"
+                                            ],
+                                            "text": "Logradouro",
+                                            "properties": {
+                                              "role": "label",
+                                              "labelFor": "reg-address"
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "address_n20",
+                                        "type": "grid",
+                                        "styleRefs": [
+                                          "address_style_22",
+                                          "address_responsive_n20"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "address_n21",
+                                            "type": "stack",
+                                            "styleRefs": [
+                                              "address_style_23",
+                                              "address_responsive_n21"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "address_n22",
+                                                "type": "input",
+                                                "styleRefs": [
+                                                  "address_style_19",
+                                                  "address_responsive_n22"
+                                                ],
+                                                "value": {
+                                                  "ref": "data.address_n22"
+                                                },
+                                                "properties": {
+                                                  "type": "text",
+                                                  "name": "addressNumber",
+                                                  "placeholder": " ",
+                                                  "required": true,
+                                                  "fieldName": "reg-number"
+                                                }
+                                              },
+                                              {
+                                                "id": "address_n23",
+                                                "type": "text",
+                                                "styleRefs": [
+                                                  "address_style_24",
+                                                  "address_responsive_n23"
+                                                ],
+                                                "text": "Número",
+                                                "properties": {
+                                                  "role": "label",
+                                                  "labelFor": "reg-number"
+                                                }
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "address_n24",
+                                            "type": "stack",
+                                            "styleRefs": [
+                                              "address_style_25",
+                                              "address_responsive_n24"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "address_n25",
+                                                "type": "input",
+                                                "styleRefs": [
+                                                  "address_style_19",
+                                                  "address_responsive_n25"
+                                                ],
+                                                "value": {
+                                                  "ref": "data.address_n25"
+                                                },
+                                                "properties": {
+                                                  "type": "text",
+                                                  "name": "complement",
+                                                  "placeholder": " ",
+                                                  "fieldName": "reg-complement"
+                                                }
+                                              },
+                                              {
+                                                "id": "address_n26",
+                                                "type": "text",
+                                                "styleRefs": [
+                                                  "address_style_26",
+                                                  "address_responsive_n26"
+                                                ],
+                                                "text": "Complemento",
+                                                "properties": {
+                                                  "role": "label",
+                                                  "labelFor": "reg-complement"
+                                                }
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "address_n27",
+                                        "type": "grid",
+                                        "styleRefs": [
+                                          "address_style_22",
+                                          "address_responsive_n27"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "address_n28",
+                                            "type": "stack",
+                                            "styleRefs": [
+                                              "address_style_23",
+                                              "address_responsive_n28"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "address_n29",
+                                                "type": "input",
+                                                "styleRefs": [
+                                                  "address_style_19",
+                                                  "address_responsive_n29"
+                                                ],
+                                                "value": {
+                                                  "ref": "data.address_n29"
+                                                },
+                                                "properties": {
+                                                  "type": "text",
+                                                  "name": "neighborhood",
+                                                  "placeholder": " ",
+                                                  "required": true,
+                                                  "fieldName": "reg-neighborhood"
+                                                }
+                                              },
+                                              {
+                                                "id": "address_n30",
+                                                "type": "text",
+                                                "styleRefs": [
+                                                  "address_style_27",
+                                                  "address_responsive_n30"
+                                                ],
+                                                "text": "Bairro",
+                                                "properties": {
+                                                  "role": "label",
+                                                  "labelFor": "reg-neighborhood"
+                                                }
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "address_n31",
+                                            "type": "stack",
+                                            "styleRefs": [
+                                              "address_style_25",
+                                              "address_responsive_n31"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "address_n32",
+                                                "type": "input",
+                                                "styleRefs": [
+                                                  "address_style_19",
+                                                  "address_responsive_n32"
+                                                ],
+                                                "value": {
+                                                  "ref": "data.address_n32"
+                                                },
+                                                "properties": {
+                                                  "type": "text",
+                                                  "name": "district",
+                                                  "placeholder": " ",
+                                                  "fieldName": "reg-district"
+                                                }
+                                              },
+                                              {
+                                                "id": "address_n33",
+                                                "type": "text",
+                                                "styleRefs": [
+                                                  "address_style_28",
+                                                  "address_responsive_n33"
+                                                ],
+                                                "text": "Distrito",
+                                                "properties": {
+                                                  "role": "label",
+                                                  "labelFor": "reg-district"
+                                                }
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "address_n34",
+                                        "type": "stack",
+                                        "styleRefs": [
+                                          "address_style_18",
+                                          "address_responsive_n34"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "address_n35",
+                                            "type": "input",
+                                            "styleRefs": [
+                                              "address_style_19",
+                                              "address_responsive_n35"
+                                            ],
+                                            "value": {
+                                              "ref": "data.address_n35"
+                                            },
+                                            "properties": {
+                                              "type": "text",
+                                              "name": "city",
+                                              "placeholder": " ",
+                                              "required": true,
+                                              "fieldName": "reg-city"
+                                            }
+                                          },
+                                          {
+                                            "id": "address_n36",
+                                            "type": "text",
+                                            "styleRefs": [
+                                              "address_style_29",
+                                              "address_responsive_n36"
+                                            ],
+                                            "text": "Cidade",
+                                            "properties": {
+                                              "role": "label",
+                                              "labelFor": "reg-city"
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "address_n37",
+                                        "type": "grid",
+                                        "styleRefs": [
+                                          "address_style_30",
+                                          "address_responsive_n37"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "address_n38",
+                                            "type": "stack",
+                                            "styleRefs": [
+                                              "address_style_23",
+                                              "address_responsive_n38"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "address_n39",
+                                                "type": "text",
+                                                "styleRefs": [
+                                                  "address_style_31",
+                                                  "address_responsive_n39"
+                                                ],
+                                                "text": "UF",
+                                                "properties": {
+                                                  "role": "label",
+                                                  "labelFor": "reg-uf"
+                                                }
+                                              },
+                                              {
+                                                "id": "address_n40",
+                                                "type": "input",
+                                                "styleRefs": [
+                                                  "address_style_32",
+                                                  "address_responsive_n40"
+                                                ],
+                                                "value": {
+                                                  "ref": "data.address_n40"
+                                                },
+                                                "properties": {
+                                                  "type": "select",
+                                                  "name": "uf",
+                                                  "required": true,
+                                                  "options": [
+                                                    {
+                                                      "label": "Selecionar",
+                                                      "value": "",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "AC",
+                                                      "value": "AC",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "AL",
+                                                      "value": "AL",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "AP",
+                                                      "value": "AP",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "AM",
+                                                      "value": "AM",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "BA",
+                                                      "value": "BA",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "CE",
+                                                      "value": "CE",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "DF",
+                                                      "value": "DF",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "ES",
+                                                      "value": "ES",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "GO",
+                                                      "value": "GO",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "MA",
+                                                      "value": "MA",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "MT",
+                                                      "value": "MT",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "MS",
+                                                      "value": "MS",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "MG",
+                                                      "value": "MG",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "PA",
+                                                      "value": "PA",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "PB",
+                                                      "value": "PB",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "PR",
+                                                      "value": "PR",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "PE",
+                                                      "value": "PE",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "PI",
+                                                      "value": "PI",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "RJ",
+                                                      "value": "RJ",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "RN",
+                                                      "value": "RN",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "RS",
+                                                      "value": "RS",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "RO",
+                                                      "value": "RO",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "RR",
+                                                      "value": "RR",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "SC",
+                                                      "value": "SC",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "SP",
+                                                      "value": "SP",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "SE",
+                                                      "value": "SE",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "TO",
+                                                      "value": "TO",
+                                                      "disabled": false
+                                                    }
+                                                  ],
+                                                  "fieldName": "reg-uf"
+                                                }
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "address_n69",
+                                            "type": "stack",
+                                            "styleRefs": [
+                                              "address_style_23",
+                                              "address_responsive_n69"
+                                            ],
+                                            "children": [
+                                              {
+                                                "id": "address_n70",
+                                                "type": "text",
+                                                "styleRefs": [
+                                                  "address_style_33",
+                                                  "address_responsive_n70"
+                                                ],
+                                                "text": "País",
+                                                "properties": {
+                                                  "role": "label",
+                                                  "labelFor": "reg-country"
+                                                }
+                                              },
+                                              {
+                                                "id": "address_n71",
+                                                "type": "input",
+                                                "styleRefs": [
+                                                  "address_style_32",
+                                                  "address_responsive_n71"
+                                                ],
+                                                "value": {
+                                                  "ref": "data.address_n71"
+                                                },
+                                                "properties": {
+                                                  "type": "select",
+                                                  "name": "country",
+                                                  "options": [
+                                                    {
+                                                      "label": "Brasil",
+                                                      "value": "BR",
+                                                      "disabled": false
+                                                    }
+                                                  ],
+                                                  "fieldName": "reg-country"
+                                                }
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "block_security",
+                                "type": "column",
+                                "styleRefs": [
+                                  "accordion_card"
+                                ],
+                                "children": [
+                                  {
+                                    "id": "toggle_security",
+                                    "type": "button",
+                                    "styleRefs": [
+                                      "accordion_toggle"
+                                    ],
+                                    "text": "Acesso e segurança",
+                                    "properties": {
+                                      "accessibleName": "Acesso e segurança",
+                                      "sectionTarget": "body_security",
+                                      "defaultExpanded": false
+                                    }
+                                  },
+                                  {
+                                    "id": "body_security",
+                                    "type": "column",
+                                    "styleRefs": [
+                                      "accordion_body"
+                                    ],
+                                    "children": [
+                                      {
+                                        "id": "security_n14",
+                                        "type": "stack",
+                                        "styleRefs": [
+                                          "security_style_18",
+                                          "security_responsive_n14"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "security_n15",
+                                            "type": "input",
+                                            "styleRefs": [
+                                              "security_style_19",
+                                              "security_responsive_n15"
+                                            ],
+                                            "value": {
+                                              "ref": "data.security_n15"
+                                            },
+                                            "properties": {
+                                              "type": "password",
+                                              "name": "password",
+                                              "placeholder": " ",
+                                              "required": true,
+                                              "fieldName": "reg-password"
+                                            }
+                                          },
+                                          {
+                                            "id": "security_n16",
+                                            "type": "text",
+                                            "styleRefs": [
+                                              "security_style_20",
+                                              "security_responsive_n16"
+                                            ],
+                                            "text": "Senha",
+                                            "properties": {
+                                              "role": "label",
+                                              "labelFor": "reg-password"
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "security_n17",
+                                        "type": "stack",
+                                        "styleRefs": [
+                                          "security_style_18",
+                                          "security_responsive_n17"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "security_n18",
+                                            "type": "input",
+                                            "styleRefs": [
+                                              "security_style_19",
+                                              "security_responsive_n18"
+                                            ],
+                                            "value": {
+                                              "ref": "data.security_n18"
+                                            },
+                                            "properties": {
+                                              "type": "password",
+                                              "name": "passwordConfirmation",
+                                              "placeholder": " ",
+                                              "required": true,
+                                              "fieldName": "reg-password-confirm"
+                                            }
+                                          },
+                                          {
+                                            "id": "security_n19",
+                                            "type": "text",
+                                            "styleRefs": [
+                                              "security_style_21",
+                                              "security_responsive_n19"
+                                            ],
+                                            "text": "Confirmar senha",
+                                            "properties": {
+                                              "role": "label",
+                                              "labelFor": "reg-password-confirm"
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "data_continue",
+                                "type": "button",
+                                "styleRefs": [
+                                  "flow_btn"
+                                ],
+                                "text": "Continuar"
+                              },
+                              {
+                                "id": "data_back",
+                                "type": "button",
+                                "styleRefs": [
+                                  "flow_back"
+                                ],
+                                "text": "Voltar"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ],
+                    "properties": {
+                      "role": "region"
+                    }
+                  }
+                ]
+              }
+            ],
+            "properties": {
+              "layoutRegion": "main"
+            }
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {
+          "style_1": {
+            "minWidth": 320.0,
+            "minHeight": "100%",
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "backgroundColor": "#eef2f6",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "overflowY": "auto",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%",
+            "height": "100%",
+            "position": "relative"
+          },
+          "style_2": {
+            "minHeight": "100%",
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "backgroundColor": "#eef2f6",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%",
+            "height": "100%"
+          },
+          "style_9": {
+            "minHeight": "100%",
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "backgroundColor": "#eef2f6",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%"
+          },
+          "style_10": {
+            "paddingTop": 24.0,
+            "paddingRight": 18.0,
+            "paddingBottom": 48.0,
+            "paddingLeft": 18.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%"
+          },
+          "style_11": {
+            "marginTop": 2.0,
+            "marginRight": 2.0,
+            "marginBottom": 18.0,
+            "marginLeft": 2.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400
+          },
+          "style_12": {
+            "marginBottom": 10.0,
+            "fontSize": 12.0,
+            "letterSpacing": 1.08,
+            "lineHeight": "normal",
+            "color": "#b88932",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "textTransform": "uppercase",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 800,
+            "block": true,
+            "width": "100%"
+          },
+          "style_14": {
+            "marginTop": 10.0,
+            "fontSize": 14.0,
+            "lineHeight": 22.12,
+            "color": "#667085",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "block": true,
+            "width": "100%"
+          },
+          "style_15": {
+            "marginRight": 2.0,
+            "marginBottom": 18.0,
+            "marginLeft": 2.0,
+            "borderTopLeftRadius": 999.0,
+            "borderTopRightRadius": 999.0,
+            "borderBottomLeftRadius": 999.0,
+            "borderBottomRightRadius": 999.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "backgroundColor": "#dce4ed",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400
+          },
+          "style_16": {
+            "borderTopLeftRadius": 999.0,
+            "borderTopRightRadius": 999.0,
+            "borderBottomLeftRadius": 999.0,
+            "borderBottomRightRadius": 999.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "backgroundColor": "#b88932",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": 99.42,
+            "height": 5
+          },
+          "style_17": {
+            "paddingTop": 18.0,
+            "paddingRight": 18.0,
+            "paddingBottom": 18.0,
+            "paddingLeft": 18.0,
+            "borderTopWidth": 1.0,
+            "borderRightWidth": 1.0,
+            "borderBottomWidth": 1.0,
+            "borderLeftWidth": 1.0,
+            "borderTopLeftRadius": 18.0,
+            "borderTopRightRadius": 18.0,
+            "borderBottomLeftRadius": 18.0,
+            "borderBottomRightRadius": 18.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "borderTopColor": "#dbe3ee",
+            "borderTopStyle": "solid",
+            "borderRightColor": "#dbe3ee",
+            "borderRightStyle": "solid",
+            "borderBottomColor": "#dbe3ee",
+            "borderBottomStyle": "solid",
+            "borderLeftColor": "#dbe3ee",
+            "borderLeftStyle": "solid",
+            "backgroundColor": "#ffffff",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400
+          },
+          "style_18": {
+            "marginBottom": 14.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "position": "relative",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400
+          },
+          "style_19": {
+            "paddingTop": 22.0,
+            "paddingRight": 14.0,
+            "paddingBottom": 9.0,
+            "paddingLeft": 14.0,
+            "minHeight": 57.0,
+            "borderTopWidth": 1.0,
+            "borderRightWidth": 1.0,
+            "borderBottomWidth": 1.0,
+            "borderLeftWidth": 1.0,
+            "borderTopLeftRadius": 12.0,
+            "borderTopRightRadius": 12.0,
+            "borderBottomLeftRadius": 12.0,
+            "borderBottomRightRadius": 12.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "borderTopColor": "#dbe3ee",
+            "borderTopStyle": "solid",
+            "borderRightColor": "#dbe3ee",
+            "borderRightStyle": "solid",
+            "borderBottomColor": "#dbe3ee",
+            "borderBottomStyle": "solid",
+            "borderLeftColor": "#dbe3ee",
+            "borderLeftStyle": "solid",
+            "backgroundColor": "#ffffff",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "overflowX": "clip",
+            "overflowY": "clip",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "inline": true,
+            "width": "100%",
+            "height": 57
+          },
+          "style_20": {
+            "fontSize": 10.0,
+            "lineHeight": "normal",
+            "top": 8.0,
+            "right": 272.2,
+            "bottom": 38.0,
+            "left": 14.0,
+            "color": "#10233f",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "position": "absolute",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 800,
+            "block": true
+          },
+          "style_21": {
+            "fontSize": 10.0,
+            "lineHeight": "normal",
+            "top": 8.0,
+            "right": 244.98,
+            "bottom": 38.0,
+            "left": 14.0,
+            "color": "#10233f",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "position": "absolute",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 800,
+            "block": true
+          },
+          "style_22": {
+            "fontSize": 10.0,
+            "lineHeight": "normal",
+            "top": 8.0,
+            "right": 218.86,
+            "bottom": 38.0,
+            "left": 14.0,
+            "color": "#10233f",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "position": "absolute",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 800,
+            "block": true
+          },
+          "style_23": {
+            "fontSize": 10.0,
+            "lineHeight": "normal",
+            "top": 8.0,
+            "right": 280.0,
+            "bottom": 38.0,
+            "left": 14.0,
+            "color": "#10233f",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "position": "absolute",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 800,
+            "block": true
+          },
+          "style_24": {
+            "fontSize": 10.0,
+            "lineHeight": "normal",
+            "top": 8.0,
+            "right": 205.52,
+            "bottom": 38.0,
+            "left": 14.0,
+            "color": "#10233f",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "position": "absolute",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 800,
+            "block": true
+          },
+          "style_25": {
+            "fontSize": 10.0,
+            "lineHeight": "normal",
+            "top": 8.0,
+            "right": 264.98,
+            "bottom": 38.0,
+            "left": 14.0,
+            "color": "#10233f",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "position": "absolute",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 800,
+            "zIndex": 1,
+            "block": true
+          },
+          "style_26": {
+            "paddingTop": 22.0,
+            "paddingRight": 40.0,
+            "paddingBottom": 9.0,
+            "paddingLeft": 14.0,
+            "minHeight": 57.0,
+            "borderTopWidth": 1.0,
+            "borderRightWidth": 1.0,
+            "borderBottomWidth": 1.0,
+            "borderLeftWidth": 1.0,
+            "borderTopLeftRadius": 12.0,
+            "borderTopRightRadius": 12.0,
+            "borderBottomLeftRadius": 12.0,
+            "borderBottomRightRadius": 12.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "borderTopColor": "#dbe3ee",
+            "borderTopStyle": "solid",
+            "borderRightColor": "#dbe3ee",
+            "borderRightStyle": "solid",
+            "borderBottomColor": "#dbe3ee",
+            "borderBottomStyle": "solid",
+            "borderLeftColor": "#dbe3ee",
+            "borderLeftStyle": "solid",
+            "backgroundColor": "#ffffff",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "whiteSpace": "pre",
+            "alignItems": "center",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "inline": true,
+            "width": "100%",
+            "height": 57
+          },
+          "style_27": {
+            "paddingTop": 13.0,
+            "paddingRight": 14.0,
+            "paddingBottom": 13.0,
+            "paddingLeft": 14.0,
+            "marginTop": 4.0,
+            "marginBottom": 14.0,
+            "rowGap": 8.0,
+            "columnGap": 12.0,
+            "borderTopWidth": 1.0,
+            "borderRightWidth": 1.0,
+            "borderBottomWidth": 1.0,
+            "borderLeftWidth": 1.0,
+            "borderTopLeftRadius": 12.0,
+            "borderTopRightRadius": 12.0,
+            "borderBottomLeftRadius": 12.0,
+            "borderBottomRightRadius": 12.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "borderTopColor": "#dbe3ee",
+            "borderTopStyle": "solid",
+            "borderRightColor": "#dbe3ee",
+            "borderRightStyle": "solid",
+            "borderBottomColor": "#dbe3ee",
+            "borderBottomStyle": "solid",
+            "borderLeftColor": "#dbe3ee",
+            "borderLeftStyle": "solid",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "alignItems": "center",
+            "position": "relative",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "columns": [
+              181.7,
+              90.3
+            ],
+            "rows": [
+              30.0,
+              11.0
+            ]
+          },
+          "style_28": {
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400
+          },
+          "style_29": {
+            "fontSize": 13.0,
+            "lineHeight": "normal",
+            "color": "#10233f",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 700,
+            "block": true,
+            "width": "100%"
+          },
+          "style_30": {
+            "fontSize": 10.0,
+            "lineHeight": "normal",
+            "color": "#667085",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "block": true,
+            "width": "100%"
+          },
+          "style_31": {
+            "paddingTop": 9.0,
+            "paddingRight": 10.0,
+            "paddingBottom": 9.0,
+            "paddingLeft": 10.0,
+            "borderTopLeftRadius": 9.0,
+            "borderTopRightRadius": 9.0,
+            "borderBottomLeftRadius": 9.0,
+            "borderBottomRightRadius": 9.0,
+            "fontSize": 11.0,
+            "lineHeight": "normal",
+            "backgroundColor": "#eef3f8",
+            "color": "#10233f",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 800,
+            "block": true
+          },
+          "style_32": {
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "top": 37.0,
+            "right": 311.0,
+            "bottom": 37.0,
+            "left": 0.0,
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "whiteSpace": "pre",
+            "overflowX": "clip",
+            "overflowY": "clip",
+            "position": "absolute",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "ellipsis",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "opacity": 0,
+            "width": "100%"
+          },
+          "style_33": {
+            "fontSize": 10.0,
+            "lineHeight": "normal",
+            "color": "#667085",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "whiteSpace": "nowrap",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "ellipsis",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "block": true
+          },
+          "style_34": {
+            "marginTop": 20.0,
+            "gap": 10.0,
+            "rowGap": 10.0,
+            "columnGap": 10.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "columns": [
+              106.39,
+              197.61
+            ],
+            "rows": [
+              54.0
+            ]
+          },
+          "style_35": {
+            "paddingTop": 14.0,
+            "paddingRight": 16.0,
+            "paddingBottom": 14.0,
+            "paddingLeft": 16.0,
+            "minHeight": 54.0,
+            "borderTopWidth": 1.0,
+            "borderRightWidth": 1.0,
+            "borderBottomWidth": 1.0,
+            "borderLeftWidth": 1.0,
+            "borderTopLeftRadius": 13.0,
+            "borderTopRightRadius": 13.0,
+            "borderBottomLeftRadius": 13.0,
+            "borderBottomRightRadius": 13.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "borderTopColor": "#dbe3ee",
+            "borderTopStyle": "solid",
+            "borderRightColor": "#dbe3ee",
+            "borderRightStyle": "solid",
+            "borderBottomColor": "#dbe3ee",
+            "borderBottomStyle": "solid",
+            "borderLeftColor": "#dbe3ee",
+            "borderLeftStyle": "solid",
+            "backgroundColor": "#ffffff",
+            "color": "#10233f",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "center",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 800,
+            "width": 106.39,
+            "height": 54
+          },
+          "style_36": {
+            "paddingTop": 14.0,
+            "paddingRight": 18.0,
+            "paddingBottom": 14.0,
+            "paddingLeft": 18.0,
+            "minHeight": 54.0,
+            "borderTopLeftRadius": 13.0,
+            "borderTopRightRadius": 13.0,
+            "borderBottomLeftRadius": 13.0,
+            "borderBottomRightRadius": 13.0,
+            "fontSize": 14.0,
+            "lineHeight": "normal",
+            "backgroundColor": "#10233f",
+            "color": "#ffffff",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "center",
+            "alignItems": "center",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 800,
+            "columns": [
+              161.61
+            ],
+            "rows": [
+              26.0
+            ],
+            "layout": "grid",
+            "width": 197.61,
+            "height": 54
+          },
+          "style_37": {
+            "marginTop": 10.0,
+            "minHeight": 18.0,
+            "fontSize": 11.0,
+            "lineHeight": "normal",
+            "color": "#9b2c2c",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "center",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 700,
+            "width": 314,
+            "height": 18
+          },
+          "responsive_scroll_s0": {
+            "minWidth": 0,
+            "minHeight": 0,
+            "overflowX": "hidden"
+          },
+          "responsive_n0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n5": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n6": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n7": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n8": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n10": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n11": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n12": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n13": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n14": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n15": {
+            "minWidth": 0,
+            "width": "100%",
+            "height": "auto",
+            "minHeight": 57
+          },
+          "responsive_n16": {
+            "right": "auto",
+            "bottom": "auto",
+            "maxWidth": "calc(100% - 20px)"
+          },
+          "responsive_n17": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n18": {
+            "minWidth": 0,
+            "width": "100%",
+            "height": "auto",
+            "minHeight": 57
+          },
+          "responsive_n19": {
+            "right": "auto",
+            "bottom": "auto",
+            "maxWidth": "calc(100% - 20px)"
+          },
+          "responsive_n20": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n21": {
+            "minWidth": 0,
+            "width": "100%",
+            "height": "auto",
+            "minHeight": 57
+          },
+          "responsive_n22": {
+            "right": "auto",
+            "bottom": "auto",
+            "maxWidth": "calc(100% - 20px)"
+          },
+          "responsive_n23": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n24": {
+            "minWidth": 0,
+            "width": "100%",
+            "height": "auto",
+            "minHeight": 57
+          },
+          "responsive_n25": {
+            "right": "auto",
+            "bottom": "auto",
+            "maxWidth": "calc(100% - 20px)"
+          },
+          "responsive_n26": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n27": {
+            "minWidth": 0,
+            "width": "100%",
+            "height": "auto",
+            "minHeight": 57
+          },
+          "responsive_n28": {
+            "right": "auto",
+            "bottom": "auto",
+            "maxWidth": "calc(100% - 20px)"
+          },
+          "responsive_n29": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n30": {
+            "right": "auto",
+            "bottom": "auto",
+            "maxWidth": "calc(100% - 20px)"
+          },
+          "responsive_n31": {
+            "minWidth": 0,
+            "width": "100%",
+            "height": "auto",
+            "minHeight": 57
+          },
+          "responsive_n36": {
+            "minWidth": 0,
+            "columns": [
+              {
+                "size": "flex",
+                "value": 181.7
+              },
+              {
+                "size": "flex",
+                "value": 90.3
+              }
+            ],
+            "rows": [
+              "auto",
+              "auto"
+            ],
+            "maxWidth": "100%"
+          },
+          "responsive_n37": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n38": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n39": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n40": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n42": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "responsive_n43": {
+            "minWidth": 0,
+            "columns": [
+              {
+                "size": "flex",
+                "value": 106.39
+              },
+              {
+                "size": "flex",
+                "value": 197.61
+              }
+            ],
+            "rows": [
+              "auto"
+            ],
+            "maxWidth": "100%"
+          },
+          "responsive_n44": {
+            "minWidth": 0,
+            "width": "100%",
+            "height": "auto",
+            "minHeight": 54,
+            "maxWidth": "100%"
+          },
+          "responsive_n45": {
+            "minWidth": 0,
+            "width": "100%",
+            "height": "auto",
+            "minHeight": 54,
+            "columns": [
+              {
+                "size": "flex",
+                "value": 161.61
+              }
+            ],
+            "rows": [
+              "auto"
+            ],
+            "maxWidth": "100%"
+          },
+          "responsive_n46": {
+            "minWidth": 0,
+            "width": "100%",
+            "maxWidth": "100%"
+          },
+          "responsive_scroll_s0_1": {
+            "width": "100%",
+            "height": "auto",
+            "minHeight": "100%",
+            "overflowY": "visible",
+            "minWidth": 0
+          },
+          "responsive_n0_1": {
+            "height": "auto",
+            "minHeight": 0
+          },
+          "responsive_scroll_s0_2": {
+            "height": "auto",
+            "minHeight": 0,
+            "flexGrow": 1,
+            "flexBasis": "auto",
+            "overflowY": "visible"
+          },
+          "layout_spacing_n6": {
+            "paddingTop": 0,
+            "paddingRight": 0,
+            "paddingBottom": 0,
+            "paddingLeft": 0
+          },
+          "contact_style_1": {
+            "minWidth": 320.0,
+            "minHeight": "100%",
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "backgroundColor": "#eef2f6",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "overflowY": "auto",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%",
+            "height": "100%",
+            "position": "relative"
+          },
+          "contact_style_2": {
+            "minHeight": "100%",
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "backgroundColor": "#eef2f6",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%",
+            "height": "100%"
+          },
+          "contact_style_9": {
+            "minHeight": "100%",
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "backgroundColor": "#eef2f6",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%"
+          },
+          "contact_style_10": {
+            "paddingTop": 24.0,
+            "paddingRight": 18.0,
+            "paddingBottom": 48.0,
+            "paddingLeft": 18.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%"
+          },
+          "contact_style_11": {
+            "marginTop": 2.0,
+            "marginRight": 2.0,
+            "marginBottom": 18.0,
+            "marginLeft": 2.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400
+          },
+          "contact_style_12": {
+            "marginBottom": 10.0,
+            "fontSize": 12.0,
+            "letterSpacing": 1.08,
+            "lineHeight": "normal",
+            "color": "#b88932",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "textTransform": "uppercase",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 800,
+            "block": true,
+            "width": "100%"
+          },
+          "contact_style_14": {
+            "marginTop": 10.0,
+            "fontSize": 14.0,
+            "lineHeight": 22.12,
+            "color": "#667085",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "block": true,
+            "width": "100%"
+          },
+          "contact_style_15": {
+            "marginRight": 2.0,
+            "marginBottom": 18.0,
+            "marginLeft": 2.0,
+            "borderTopLeftRadius": 999.0,
+            "borderTopRightRadius": 999.0,
+            "borderBottomLeftRadius": 999.0,
+            "borderBottomRightRadius": 999.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "backgroundColor": "#dce4ed",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400
+          },
+          "contact_style_16": {
+            "borderTopLeftRadius": 999.0,
+            "borderTopRightRadius": 999.0,
+            "borderBottomLeftRadius": 999.0,
+            "borderBottomRightRadius": 999.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "backgroundColor": "#b88932",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": 149.12,
+            "height": 5
+          },
+          "contact_style_17": {
+            "paddingTop": 18.0,
+            "paddingRight": 18.0,
+            "paddingBottom": 18.0,
+            "paddingLeft": 18.0,
+            "borderTopWidth": 1.0,
+            "borderRightWidth": 1.0,
+            "borderBottomWidth": 1.0,
+            "borderLeftWidth": 1.0,
+            "borderTopLeftRadius": 18.0,
+            "borderTopRightRadius": 18.0,
+            "borderBottomLeftRadius": 18.0,
+            "borderBottomRightRadius": 18.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "borderTopColor": "#dbe3ee",
+            "borderTopStyle": "solid",
+            "borderRightColor": "#dbe3ee",
+            "borderRightStyle": "solid",
+            "borderBottomColor": "#dbe3ee",
+            "borderBottomStyle": "solid",
+            "borderLeftColor": "#dbe3ee",
+            "borderLeftStyle": "solid",
+            "backgroundColor": "#ffffff",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400
+          },
+          "contact_style_18": {
+            "marginBottom": 14.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "position": "relative",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400
+          },
+          "contact_style_19": {
+            "paddingTop": 22.0,
+            "paddingRight": 14.0,
+            "paddingBottom": 9.0,
+            "paddingLeft": 14.0,
+            "minHeight": 57.0,
+            "borderTopWidth": 1.0,
+            "borderRightWidth": 1.0,
+            "borderBottomWidth": 1.0,
+            "borderLeftWidth": 1.0,
+            "borderTopLeftRadius": 12.0,
+            "borderTopRightRadius": 12.0,
+            "borderBottomLeftRadius": 12.0,
+            "borderBottomRightRadius": 12.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "borderTopColor": "#dbe3ee",
+            "borderTopStyle": "solid",
+            "borderRightColor": "#dbe3ee",
+            "borderRightStyle": "solid",
+            "borderBottomColor": "#dbe3ee",
+            "borderBottomStyle": "solid",
+            "borderLeftColor": "#dbe3ee",
+            "borderLeftStyle": "solid",
+            "backgroundColor": "#ffffff",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "overflowX": "clip",
+            "overflowY": "clip",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "inline": true,
+            "width": "100%",
+            "height": 57
+          },
+          "contact_style_20": {
+            "fontSize": 10.0,
+            "lineHeight": "normal",
+            "top": 8.0,
+            "right": 269.98,
+            "bottom": 38.0,
+            "left": 14.0,
+            "color": "#10233f",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "position": "absolute",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 800,
+            "block": true
+          },
+          "contact_style_21": {
+            "fontSize": 10.0,
+            "lineHeight": "normal",
+            "top": 8.0,
+            "right": 216.28,
+            "bottom": 38.0,
+            "left": 14.0,
+            "color": "#10233f",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "position": "absolute",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 800,
+            "block": true
+          },
+          "contact_style_22": {
+            "paddingTop": 12.0,
+            "paddingRight": 13.0,
+            "paddingBottom": 12.0,
+            "paddingLeft": 13.0,
+            "marginTop": 16.0,
+            "gap": 8.0,
+            "rowGap": 8.0,
+            "columnGap": 8.0,
+            "borderTopLeftRadius": 12.0,
+            "borderTopRightRadius": 12.0,
+            "borderBottomLeftRadius": 12.0,
+            "borderBottomRightRadius": 12.0,
+            "fontSize": 11.0,
+            "lineHeight": 16.5,
+            "backgroundColor": "#f3f6fa",
+            "color": "#667085",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400
+          },
+          "contact_style_23": {
+            "fontSize": 11.0,
+            "lineHeight": 16.5,
+            "color": "#10233f",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 700,
+            "flexShrink": 0,
+            "block": true,
+            "width": 61.77,
+            "height": 33
+          },
+          "contact_style_24": {
+            "fontSize": 11.0,
+            "lineHeight": 16.5,
+            "color": "#667085",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "block": true
+          },
+          "contact_style_25": {
+            "marginTop": 20.0,
+            "gap": 10.0,
+            "rowGap": 10.0,
+            "columnGap": 10.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "columns": [
+              106.39,
+              197.61
+            ],
+            "rows": [
+              54.0
+            ]
+          },
+          "contact_style_26": {
+            "paddingTop": 14.0,
+            "paddingRight": 16.0,
+            "paddingBottom": 14.0,
+            "paddingLeft": 16.0,
+            "minHeight": 54.0,
+            "borderTopWidth": 1.0,
+            "borderRightWidth": 1.0,
+            "borderBottomWidth": 1.0,
+            "borderLeftWidth": 1.0,
+            "borderTopLeftRadius": 13.0,
+            "borderTopRightRadius": 13.0,
+            "borderBottomLeftRadius": 13.0,
+            "borderBottomRightRadius": 13.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "borderTopColor": "#dbe3ee",
+            "borderTopStyle": "solid",
+            "borderRightColor": "#dbe3ee",
+            "borderRightStyle": "solid",
+            "borderBottomColor": "#dbe3ee",
+            "borderBottomStyle": "solid",
+            "borderLeftColor": "#dbe3ee",
+            "borderLeftStyle": "solid",
+            "backgroundColor": "#ffffff",
+            "color": "#10233f",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "center",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 800,
+            "width": 106.39,
+            "height": 54
+          },
+          "contact_style_27": {
+            "paddingTop": 14.0,
+            "paddingRight": 18.0,
+            "paddingBottom": 14.0,
+            "paddingLeft": 18.0,
+            "minHeight": 54.0,
+            "borderTopLeftRadius": 13.0,
+            "borderTopRightRadius": 13.0,
+            "borderBottomLeftRadius": 13.0,
+            "borderBottomRightRadius": 13.0,
+            "fontSize": 14.0,
+            "lineHeight": "normal",
+            "backgroundColor": "#10233f",
+            "color": "#ffffff",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "center",
+            "alignItems": "center",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 800,
+            "columns": [
+              161.61
+            ],
+            "rows": [
+              26.0
+            ],
+            "layout": "grid",
+            "width": 197.61,
+            "height": 54
+          },
+          "contact_style_28": {
+            "marginTop": 10.0,
+            "minHeight": 18.0,
+            "fontSize": 11.0,
+            "lineHeight": "normal",
+            "color": "#9b2c2c",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "center",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 700,
+            "width": 314,
+            "height": 18
+          },
+          "contact_responsive_scroll_s0": {
+            "minWidth": 0,
+            "minHeight": 0,
+            "overflowX": "hidden"
+          },
+          "contact_responsive_n0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "contact_responsive_n5": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "contact_responsive_n6": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "contact_responsive_n7": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "contact_responsive_n8": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "contact_responsive_n10": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "contact_responsive_n11": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "contact_responsive_n12": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "contact_responsive_n13": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "contact_responsive_n14": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "contact_responsive_n15": {
+            "minWidth": 0,
+            "width": "100%",
+            "height": "auto",
+            "minHeight": 57
+          },
+          "contact_responsive_n16": {
+            "right": "auto",
+            "bottom": "auto",
+            "maxWidth": "calc(100% - 20px)"
+          },
+          "contact_responsive_n17": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "contact_responsive_n18": {
+            "minWidth": 0,
+            "width": "100%",
+            "height": "auto",
+            "minHeight": 57
+          },
+          "contact_responsive_n19": {
+            "right": "auto",
+            "bottom": "auto",
+            "maxWidth": "calc(100% - 20px)"
+          },
+          "contact_responsive_n20": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "contact_responsive_n21": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "contact_responsive_n22": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "contact_responsive_n23": {
+            "minWidth": 0,
+            "columns": [
+              {
+                "size": "flex",
+                "value": 106.39
+              },
+              {
+                "size": "flex",
+                "value": 197.61
+              }
+            ],
+            "rows": [
+              "auto"
+            ],
+            "maxWidth": "100%"
+          },
+          "contact_responsive_n24": {
+            "minWidth": 0,
+            "width": "100%",
+            "height": "auto",
+            "minHeight": 54,
+            "maxWidth": "100%"
+          },
+          "contact_responsive_n25": {
+            "minWidth": 0,
+            "width": "100%",
+            "height": "auto",
+            "minHeight": 54,
+            "columns": [
+              {
+                "size": "flex",
+                "value": 161.61
+              }
+            ],
+            "rows": [
+              "auto"
+            ],
+            "maxWidth": "100%"
+          },
+          "contact_responsive_n26": {
+            "minWidth": 0,
+            "width": "100%",
+            "maxWidth": "100%"
+          },
+          "contact_responsive_scroll_s0_1": {
+            "width": "100%",
+            "height": "auto",
+            "minHeight": "100%",
+            "overflowY": "visible",
+            "minWidth": 0
+          },
+          "contact_responsive_n0_1": {
+            "height": "auto",
+            "minHeight": 0
+          },
+          "contact_responsive_scroll_s0_2": {
+            "height": "auto",
+            "minHeight": 0,
+            "flexGrow": 1,
+            "flexBasis": "auto",
+            "overflowY": "visible"
+          },
+          "contact_layout_spacing_n6": {
+            "paddingTop": 0,
+            "paddingRight": 0,
+            "paddingBottom": 0,
+            "paddingLeft": 0
+          },
+          "address_style_1": {
+            "minWidth": 320.0,
+            "minHeight": "100%",
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "backgroundColor": "#eef2f6",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "overflowY": "auto",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%",
+            "height": "100%",
+            "position": "relative"
+          },
+          "address_style_2": {
+            "minHeight": "100%",
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "backgroundColor": "#eef2f6",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%",
+            "height": "100%"
+          },
+          "address_style_9": {
+            "minHeight": "100%",
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "backgroundColor": "#eef2f6",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%"
+          },
+          "address_style_10": {
+            "paddingTop": 24.0,
+            "paddingRight": 18.0,
+            "paddingBottom": 48.0,
+            "paddingLeft": 18.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%"
+          },
+          "address_style_11": {
+            "marginTop": 2.0,
+            "marginRight": 2.0,
+            "marginBottom": 18.0,
+            "marginLeft": 2.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400
+          },
+          "address_style_12": {
+            "marginBottom": 10.0,
+            "fontSize": 12.0,
+            "letterSpacing": 1.08,
+            "lineHeight": "normal",
+            "color": "#b88932",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "textTransform": "uppercase",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 800,
+            "block": true,
+            "width": "100%"
+          },
+          "address_style_14": {
+            "marginTop": 10.0,
+            "fontSize": 14.0,
+            "lineHeight": 22.12,
+            "color": "#667085",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "block": true,
+            "width": "100%"
+          },
+          "address_style_15": {
+            "marginRight": 2.0,
+            "marginBottom": 18.0,
+            "marginLeft": 2.0,
+            "borderTopLeftRadius": 999.0,
+            "borderTopRightRadius": 999.0,
+            "borderBottomLeftRadius": 999.0,
+            "borderBottomRightRadius": 999.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "backgroundColor": "#dce4ed",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400
+          },
+          "address_style_16": {
+            "borderTopLeftRadius": 999.0,
+            "borderTopRightRadius": 999.0,
+            "borderBottomLeftRadius": 999.0,
+            "borderBottomRightRadius": 999.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "backgroundColor": "#b88932",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": 198.84,
+            "height": 5
+          },
+          "address_style_17": {
+            "paddingTop": 18.0,
+            "paddingRight": 18.0,
+            "paddingBottom": 18.0,
+            "paddingLeft": 18.0,
+            "borderTopWidth": 1.0,
+            "borderRightWidth": 1.0,
+            "borderBottomWidth": 1.0,
+            "borderLeftWidth": 1.0,
+            "borderTopLeftRadius": 18.0,
+            "borderTopRightRadius": 18.0,
+            "borderBottomLeftRadius": 18.0,
+            "borderBottomRightRadius": 18.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "borderTopColor": "#dbe3ee",
+            "borderTopStyle": "solid",
+            "borderRightColor": "#dbe3ee",
+            "borderRightStyle": "solid",
+            "borderBottomColor": "#dbe3ee",
+            "borderBottomStyle": "solid",
+            "borderLeftColor": "#dbe3ee",
+            "borderLeftStyle": "solid",
+            "backgroundColor": "#ffffff",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400
+          },
+          "address_style_18": {
+            "marginBottom": 14.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "position": "relative",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400
+          },
+          "address_style_19": {
+            "paddingTop": 22.0,
+            "paddingRight": 14.0,
+            "paddingBottom": 9.0,
+            "paddingLeft": 14.0,
+            "minHeight": 57.0,
+            "borderTopWidth": 1.0,
+            "borderRightWidth": 1.0,
+            "borderBottomWidth": 1.0,
+            "borderLeftWidth": 1.0,
+            "borderTopLeftRadius": 12.0,
+            "borderTopRightRadius": 12.0,
+            "borderBottomLeftRadius": 12.0,
+            "borderBottomRightRadius": 12.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "borderTopColor": "#dbe3ee",
+            "borderTopStyle": "solid",
+            "borderRightColor": "#dbe3ee",
+            "borderRightStyle": "solid",
+            "borderBottomColor": "#dbe3ee",
+            "borderBottomStyle": "solid",
+            "borderLeftColor": "#dbe3ee",
+            "borderLeftStyle": "solid",
+            "backgroundColor": "#ffffff",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "overflowX": "clip",
+            "overflowY": "clip",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "inline": true,
+            "width": "100%",
+            "height": 57
+          },
+          "address_style_20": {
+            "fontSize": 10.0,
+            "lineHeight": "normal",
+            "top": 8.0,
+            "right": 279.44,
+            "bottom": 38.0,
+            "left": 14.0,
+            "color": "#10233f",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "position": "absolute",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 800,
+            "block": true
+          },
+          "address_style_21": {
+            "fontSize": 10.0,
+            "lineHeight": "normal",
+            "top": 8.0,
+            "right": 243.89,
+            "bottom": 38.0,
+            "left": 14.0,
+            "color": "#10233f",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "position": "absolute",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 800,
+            "block": true
+          },
+          "address_style_22": {
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "columns": [
+              314.0
+            ],
+            "rows": [
+              71.0,
+              57.0
+            ]
+          },
+          "address_style_23": {
+            "marginBottom": 14.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "position": "relative",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%"
+          },
+          "address_style_24": {
+            "fontSize": 10.0,
+            "lineHeight": "normal",
+            "top": 8.0,
+            "right": 262.2,
+            "bottom": 38.0,
+            "left": 14.0,
+            "color": "#10233f",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "position": "absolute",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 800,
+            "block": true
+          },
+          "address_style_25": {
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "position": "relative",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%"
+          },
+          "address_style_26": {
+            "fontSize": 10.0,
+            "lineHeight": "normal",
+            "top": 8.0,
+            "right": 233.33,
+            "bottom": 38.0,
+            "left": 14.0,
+            "color": "#10233f",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "position": "absolute",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 800,
+            "block": true
+          },
+          "address_style_27": {
+            "fontSize": 10.0,
+            "lineHeight": "normal",
+            "top": 8.0,
+            "right": 270.55,
+            "bottom": 38.0,
+            "left": 14.0,
+            "color": "#10233f",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "position": "absolute",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 800,
+            "block": true
+          },
+          "address_style_28": {
+            "fontSize": 10.0,
+            "lineHeight": "normal",
+            "top": 8.0,
+            "right": 265.0,
+            "bottom": 38.0,
+            "left": 14.0,
+            "color": "#10233f",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "position": "absolute",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 800,
+            "block": true
+          },
+          "address_style_29": {
+            "fontSize": 10.0,
+            "lineHeight": "normal",
+            "top": 8.0,
+            "right": 266.66,
+            "bottom": 38.0,
+            "left": 14.0,
+            "color": "#10233f",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "position": "absolute",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 800,
+            "block": true
+          },
+          "address_style_30": {
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "columns": [
+              314.0
+            ],
+            "rows": [
+              71.0,
+              71.0
+            ]
+          },
+          "address_style_31": {
+            "fontSize": 10.0,
+            "lineHeight": "normal",
+            "top": 8.0,
+            "right": 286.66,
+            "bottom": 38.0,
+            "left": 14.0,
+            "color": "#10233f",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "position": "absolute",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 800,
+            "zIndex": 1,
+            "block": true
+          },
+          "address_style_32": {
+            "paddingTop": 22.0,
+            "paddingRight": 40.0,
+            "paddingBottom": 9.0,
+            "paddingLeft": 14.0,
+            "minHeight": 57.0,
+            "borderTopWidth": 1.0,
+            "borderRightWidth": 1.0,
+            "borderBottomWidth": 1.0,
+            "borderLeftWidth": 1.0,
+            "borderTopLeftRadius": 12.0,
+            "borderTopRightRadius": 12.0,
+            "borderBottomLeftRadius": 12.0,
+            "borderBottomRightRadius": 12.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "borderTopColor": "#dbe3ee",
+            "borderTopStyle": "solid",
+            "borderRightColor": "#dbe3ee",
+            "borderRightStyle": "solid",
+            "borderBottomColor": "#dbe3ee",
+            "borderBottomStyle": "solid",
+            "borderLeftColor": "#dbe3ee",
+            "borderLeftStyle": "solid",
+            "backgroundColor": "#ffffff",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "whiteSpace": "pre",
+            "alignItems": "center",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "inline": true,
+            "width": "100%",
+            "height": 57
+          },
+          "address_style_33": {
+            "fontSize": 10.0,
+            "lineHeight": "normal",
+            "top": 8.0,
+            "right": 279.42,
+            "bottom": 38.0,
+            "left": 14.0,
+            "color": "#10233f",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "position": "absolute",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 800,
+            "zIndex": 1,
+            "block": true
+          },
+          "address_style_34": {
+            "marginTop": 20.0,
+            "gap": 10.0,
+            "rowGap": 10.0,
+            "columnGap": 10.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "columns": [
+              106.39,
+              197.61
+            ],
+            "rows": [
+              54.0
+            ]
+          },
+          "address_style_35": {
+            "paddingTop": 14.0,
+            "paddingRight": 16.0,
+            "paddingBottom": 14.0,
+            "paddingLeft": 16.0,
+            "minHeight": 54.0,
+            "borderTopWidth": 1.0,
+            "borderRightWidth": 1.0,
+            "borderBottomWidth": 1.0,
+            "borderLeftWidth": 1.0,
+            "borderTopLeftRadius": 13.0,
+            "borderTopRightRadius": 13.0,
+            "borderBottomLeftRadius": 13.0,
+            "borderBottomRightRadius": 13.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "borderTopColor": "#dbe3ee",
+            "borderTopStyle": "solid",
+            "borderRightColor": "#dbe3ee",
+            "borderRightStyle": "solid",
+            "borderBottomColor": "#dbe3ee",
+            "borderBottomStyle": "solid",
+            "borderLeftColor": "#dbe3ee",
+            "borderLeftStyle": "solid",
+            "backgroundColor": "#ffffff",
+            "color": "#10233f",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "center",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 800,
+            "width": 106.39,
+            "height": 54
+          },
+          "address_style_36": {
+            "paddingTop": 14.0,
+            "paddingRight": 18.0,
+            "paddingBottom": 14.0,
+            "paddingLeft": 18.0,
+            "minHeight": 54.0,
+            "borderTopLeftRadius": 13.0,
+            "borderTopRightRadius": 13.0,
+            "borderBottomLeftRadius": 13.0,
+            "borderBottomRightRadius": 13.0,
+            "fontSize": 14.0,
+            "lineHeight": "normal",
+            "backgroundColor": "#10233f",
+            "color": "#ffffff",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "center",
+            "alignItems": "center",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 800,
+            "columns": [
+              161.61
+            ],
+            "rows": [
+              26.0
+            ],
+            "layout": "grid",
+            "width": 197.61,
+            "height": 54
+          },
+          "address_style_37": {
+            "marginTop": 10.0,
+            "minHeight": 18.0,
+            "fontSize": 11.0,
+            "lineHeight": "normal",
+            "color": "#9b2c2c",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "center",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 700,
+            "width": 314,
+            "height": 18
+          },
+          "address_responsive_scroll_s0": {
+            "minWidth": 0,
+            "minHeight": 0,
+            "overflowX": "hidden"
+          },
+          "address_responsive_n0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "address_responsive_n5": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "address_responsive_n6": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "address_responsive_n7": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "address_responsive_n8": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "address_responsive_n10": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "address_responsive_n11": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "address_responsive_n12": {
+            "minWidth": 0,
+            "width": "100%",
+            "maxWidth": "100%"
+          },
+          "address_responsive_n13": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "address_responsive_n14": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "address_responsive_n15": {
+            "minWidth": 0,
+            "width": "100%",
+            "height": "auto",
+            "minHeight": 57
+          },
+          "address_responsive_n16": {
+            "right": "auto",
+            "bottom": "auto",
+            "maxWidth": "calc(100% - 20px)"
+          },
+          "address_responsive_n17": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "address_responsive_n18": {
+            "minWidth": 0,
+            "width": "100%",
+            "height": "auto",
+            "minHeight": 57
+          },
+          "address_responsive_n19": {
+            "right": "auto",
+            "bottom": "auto",
+            "maxWidth": "calc(100% - 20px)"
+          },
+          "address_responsive_n20": {
+            "minWidth": 0,
+            "columns": [
+              {
+                "size": "flex",
+                "value": 314.0
+              }
+            ],
+            "rows": [
+              "auto",
+              "auto"
+            ],
+            "maxWidth": "100%"
+          },
+          "address_responsive_n21": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "address_responsive_n22": {
+            "minWidth": 0,
+            "width": "100%",
+            "height": "auto",
+            "minHeight": 57
+          },
+          "address_responsive_n23": {
+            "right": "auto",
+            "bottom": "auto",
+            "maxWidth": "calc(100% - 20px)"
+          },
+          "address_responsive_n24": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "address_responsive_n25": {
+            "minWidth": 0,
+            "width": "100%",
+            "height": "auto",
+            "minHeight": 57
+          },
+          "address_responsive_n26": {
+            "right": "auto",
+            "bottom": "auto",
+            "maxWidth": "calc(100% - 20px)"
+          },
+          "address_responsive_n27": {
+            "minWidth": 0,
+            "columns": [
+              {
+                "size": "flex",
+                "value": 314.0
+              }
+            ],
+            "rows": [
+              "auto",
+              "auto"
+            ],
+            "maxWidth": "100%"
+          },
+          "address_responsive_n28": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "address_responsive_n29": {
+            "minWidth": 0,
+            "width": "100%",
+            "height": "auto",
+            "minHeight": 57
+          },
+          "address_responsive_n30": {
+            "right": "auto",
+            "bottom": "auto",
+            "maxWidth": "calc(100% - 20px)"
+          },
+          "address_responsive_n31": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "address_responsive_n32": {
+            "minWidth": 0,
+            "width": "100%",
+            "height": "auto",
+            "minHeight": 57
+          },
+          "address_responsive_n33": {
+            "right": "auto",
+            "bottom": "auto",
+            "maxWidth": "calc(100% - 20px)"
+          },
+          "address_responsive_n34": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "address_responsive_n35": {
+            "minWidth": 0,
+            "width": "100%",
+            "height": "auto",
+            "minHeight": 57
+          },
+          "address_responsive_n36": {
+            "right": "auto",
+            "bottom": "auto",
+            "maxWidth": "calc(100% - 20px)"
+          },
+          "address_responsive_n37": {
+            "minWidth": 0,
+            "columns": [
+              {
+                "size": "flex",
+                "value": 314.0
+              }
+            ],
+            "rows": [
+              "auto",
+              "auto"
+            ],
+            "maxWidth": "100%"
+          },
+          "address_responsive_n38": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "address_responsive_n39": {
+            "right": "auto",
+            "bottom": "auto",
+            "maxWidth": "calc(100% - 20px)"
+          },
+          "address_responsive_n40": {
+            "minWidth": 0,
+            "width": "100%",
+            "height": "auto",
+            "minHeight": 57
+          },
+          "address_responsive_n69": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "address_responsive_n70": {
+            "right": "auto",
+            "bottom": "auto",
+            "maxWidth": "calc(100% - 20px)"
+          },
+          "address_responsive_n71": {
+            "minWidth": 0,
+            "width": "100%",
+            "height": "auto",
+            "minHeight": 57
+          },
+          "address_responsive_n73": {
+            "minWidth": 0,
+            "columns": [
+              {
+                "size": "flex",
+                "value": 106.39
+              },
+              {
+                "size": "flex",
+                "value": 197.61
+              }
+            ],
+            "rows": [
+              "auto"
+            ],
+            "maxWidth": "100%"
+          },
+          "address_responsive_n74": {
+            "minWidth": 0,
+            "width": "100%",
+            "height": "auto",
+            "minHeight": 54,
+            "maxWidth": "100%"
+          },
+          "address_responsive_n75": {
+            "minWidth": 0,
+            "width": "100%",
+            "height": "auto",
+            "minHeight": 54,
+            "columns": [
+              {
+                "size": "flex",
+                "value": 161.61
+              }
+            ],
+            "rows": [
+              "auto"
+            ],
+            "maxWidth": "100%"
+          },
+          "address_responsive_n76": {
+            "minWidth": 0,
+            "width": "100%",
+            "maxWidth": "100%"
+          },
+          "address_responsive_scroll_s0_1": {
+            "width": "100%",
+            "height": "auto",
+            "minHeight": "100%",
+            "overflowY": "visible",
+            "minWidth": 0
+          },
+          "address_responsive_n0_1": {
+            "height": "auto",
+            "minHeight": 0
+          },
+          "address_responsive_scroll_s0_2": {
+            "height": "auto",
+            "minHeight": 0,
+            "flexGrow": 1,
+            "flexBasis": "auto",
+            "overflowY": "visible"
+          },
+          "address_layout_spacing_n6": {
+            "paddingTop": 0,
+            "paddingRight": 0,
+            "paddingBottom": 0,
+            "paddingLeft": 0
+          },
+          "security_style_1": {
+            "minWidth": 320.0,
+            "minHeight": "100%",
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "backgroundColor": "#eef2f6",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "overflowY": "auto",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%",
+            "height": "100%",
+            "position": "relative"
+          },
+          "security_style_2": {
+            "minHeight": "100%",
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "backgroundColor": "#eef2f6",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%",
+            "height": "100%"
+          },
+          "security_style_9": {
+            "minHeight": "100%",
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "backgroundColor": "#eef2f6",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%"
+          },
+          "security_style_10": {
+            "paddingTop": 24.0,
+            "paddingRight": 18.0,
+            "paddingBottom": 48.0,
+            "paddingLeft": 18.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": "100%"
+          },
+          "security_style_11": {
+            "marginTop": 2.0,
+            "marginRight": 2.0,
+            "marginBottom": 18.0,
+            "marginLeft": 2.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400
+          },
+          "security_style_12": {
+            "marginBottom": 10.0,
+            "fontSize": 12.0,
+            "letterSpacing": 1.08,
+            "lineHeight": "normal",
+            "color": "#b88932",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "textTransform": "uppercase",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 800,
+            "block": true,
+            "width": "100%"
+          },
+          "security_style_14": {
+            "marginTop": 10.0,
+            "fontSize": 14.0,
+            "lineHeight": 22.12,
+            "color": "#667085",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "block": true,
+            "width": "100%"
+          },
+          "security_style_15": {
+            "marginRight": 2.0,
+            "marginBottom": 18.0,
+            "marginLeft": 2.0,
+            "borderTopLeftRadius": 999.0,
+            "borderTopRightRadius": 999.0,
+            "borderBottomLeftRadius": 999.0,
+            "borderBottomRightRadius": 999.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "backgroundColor": "#dce4ed",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400
+          },
+          "security_style_16": {
+            "borderTopLeftRadius": 999.0,
+            "borderTopRightRadius": 999.0,
+            "borderBottomLeftRadius": 999.0,
+            "borderBottomRightRadius": 999.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "backgroundColor": "#b88932",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "width": 248.55,
+            "height": 5
+          },
+          "security_style_17": {
+            "paddingTop": 18.0,
+            "paddingRight": 18.0,
+            "paddingBottom": 18.0,
+            "paddingLeft": 18.0,
+            "borderTopWidth": 1.0,
+            "borderRightWidth": 1.0,
+            "borderBottomWidth": 1.0,
+            "borderLeftWidth": 1.0,
+            "borderTopLeftRadius": 18.0,
+            "borderTopRightRadius": 18.0,
+            "borderBottomLeftRadius": 18.0,
+            "borderBottomRightRadius": 18.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "borderTopColor": "#dbe3ee",
+            "borderTopStyle": "solid",
+            "borderRightColor": "#dbe3ee",
+            "borderRightStyle": "solid",
+            "borderBottomColor": "#dbe3ee",
+            "borderBottomStyle": "solid",
+            "borderLeftColor": "#dbe3ee",
+            "borderLeftStyle": "solid",
+            "backgroundColor": "#ffffff",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400
+          },
+          "security_style_18": {
+            "marginBottom": 14.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "position": "relative",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400
+          },
+          "security_style_19": {
+            "paddingTop": 22.0,
+            "paddingRight": 14.0,
+            "paddingBottom": 9.0,
+            "paddingLeft": 14.0,
+            "minHeight": 57.0,
+            "borderTopWidth": 1.0,
+            "borderRightWidth": 1.0,
+            "borderBottomWidth": 1.0,
+            "borderLeftWidth": 1.0,
+            "borderTopLeftRadius": 12.0,
+            "borderTopRightRadius": 12.0,
+            "borderBottomLeftRadius": 12.0,
+            "borderBottomRightRadius": 12.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "borderTopColor": "#dbe3ee",
+            "borderTopStyle": "solid",
+            "borderRightColor": "#dbe3ee",
+            "borderRightStyle": "solid",
+            "borderBottomColor": "#dbe3ee",
+            "borderBottomStyle": "solid",
+            "borderLeftColor": "#dbe3ee",
+            "borderLeftStyle": "solid",
+            "backgroundColor": "#ffffff",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "overflowX": "clip",
+            "overflowY": "clip",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "inline": true,
+            "width": "100%",
+            "height": 57
+          },
+          "security_style_20": {
+            "fontSize": 10.0,
+            "lineHeight": "normal",
+            "top": 8.0,
+            "right": 269.98,
+            "bottom": 38.0,
+            "left": 14.0,
+            "color": "#10233f",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "position": "absolute",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 800,
+            "block": true
+          },
+          "security_style_21": {
+            "fontSize": 10.0,
+            "lineHeight": "normal",
+            "top": 8.0,
+            "right": 220.53,
+            "bottom": 38.0,
+            "left": 14.0,
+            "color": "#10233f",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "position": "absolute",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 800,
+            "block": true
+          },
+          "security_style_22": {
+            "paddingTop": 12.0,
+            "paddingRight": 13.0,
+            "paddingBottom": 12.0,
+            "paddingLeft": 13.0,
+            "marginTop": 16.0,
+            "gap": 8.0,
+            "rowGap": 8.0,
+            "columnGap": 8.0,
+            "borderTopLeftRadius": 12.0,
+            "borderTopRightRadius": 12.0,
+            "borderBottomLeftRadius": 12.0,
+            "borderBottomRightRadius": 12.0,
+            "fontSize": 11.0,
+            "lineHeight": 16.5,
+            "backgroundColor": "#f3f6fa",
+            "color": "#667085",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400
+          },
+          "security_style_23": {
+            "fontSize": 11.0,
+            "lineHeight": 16.5,
+            "color": "#10233f",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 700,
+            "flexShrink": 0,
+            "block": true,
+            "width": 31.17,
+            "height": 49.5
+          },
+          "security_style_24": {
+            "fontSize": 11.0,
+            "lineHeight": 16.5,
+            "color": "#667085",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "block": true
+          },
+          "security_style_25": {
+            "marginTop": 20.0,
+            "gap": 10.0,
+            "rowGap": 10.0,
+            "columnGap": 10.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "color": "#172033",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "start",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 400,
+            "columns": [
+              106.39,
+              197.61
+            ],
+            "rows": [
+              54.0
+            ]
+          },
+          "security_style_26": {
+            "paddingTop": 14.0,
+            "paddingRight": 16.0,
+            "paddingBottom": 14.0,
+            "paddingLeft": 16.0,
+            "minHeight": 54.0,
+            "borderTopWidth": 1.0,
+            "borderRightWidth": 1.0,
+            "borderBottomWidth": 1.0,
+            "borderLeftWidth": 1.0,
+            "borderTopLeftRadius": 13.0,
+            "borderTopRightRadius": 13.0,
+            "borderBottomLeftRadius": 13.0,
+            "borderBottomRightRadius": 13.0,
+            "fontSize": 16.0,
+            "lineHeight": "normal",
+            "borderTopColor": "#dbe3ee",
+            "borderTopStyle": "solid",
+            "borderRightColor": "#dbe3ee",
+            "borderRightStyle": "solid",
+            "borderBottomColor": "#dbe3ee",
+            "borderBottomStyle": "solid",
+            "borderLeftColor": "#dbe3ee",
+            "borderLeftStyle": "solid",
+            "backgroundColor": "#ffffff",
+            "color": "#10233f",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "center",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 800,
+            "width": 106.39,
+            "height": 54
+          },
+          "security_style_27": {
+            "paddingTop": 14.0,
+            "paddingRight": 18.0,
+            "paddingBottom": 14.0,
+            "paddingLeft": 18.0,
+            "minHeight": 54.0,
+            "borderTopLeftRadius": 13.0,
+            "borderTopRightRadius": 13.0,
+            "borderBottomLeftRadius": 13.0,
+            "borderBottomRightRadius": 13.0,
+            "fontSize": 14.0,
+            "lineHeight": "normal",
+            "backgroundColor": "#10233f",
+            "color": "#ffffff",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "center",
+            "alignItems": "center",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 800,
+            "columns": [
+              161.61
+            ],
+            "rows": [
+              26.0
+            ],
+            "layout": "grid",
+            "width": 197.61,
+            "height": 54
+          },
+          "security_style_28": {
+            "marginTop": 10.0,
+            "minHeight": 18.0,
+            "fontSize": 11.0,
+            "lineHeight": "normal",
+            "color": "#9b2c2c",
+            "fontFamily": "Arial, sans-serif",
+            "textAlign": "center",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "textOverflow": "clip",
+            "listStyleType": "disc",
+            "fontWeight": 700,
+            "width": 314,
+            "height": 18
+          },
+          "security_responsive_scroll_s0": {
+            "minWidth": 0,
+            "minHeight": 0,
+            "overflowX": "hidden"
+          },
+          "security_responsive_n0": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "security_responsive_n5": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "security_responsive_n6": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "security_responsive_n7": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "security_responsive_n8": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "security_responsive_n10": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "security_responsive_n11": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "security_responsive_n12": {
+            "minWidth": 0,
+            "width": "100%",
+            "maxWidth": "100%"
+          },
+          "security_responsive_n13": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "security_responsive_n14": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "security_responsive_n15": {
+            "minWidth": 0,
+            "width": "100%",
+            "height": "auto",
+            "minHeight": 57
+          },
+          "security_responsive_n16": {
+            "right": "auto",
+            "bottom": "auto",
+            "maxWidth": "calc(100% - 20px)"
+          },
+          "security_responsive_n17": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "security_responsive_n18": {
+            "minWidth": 0,
+            "width": "100%",
+            "height": "auto",
+            "minHeight": 57
+          },
+          "security_responsive_n19": {
+            "right": "auto",
+            "bottom": "auto",
+            "maxWidth": "calc(100% - 20px)"
+          },
+          "security_responsive_n20": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "security_responsive_n21": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "security_responsive_n22": {
+            "minWidth": 0,
+            "maxWidth": "100%"
+          },
+          "security_responsive_n23": {
+            "minWidth": 0,
+            "columns": [
+              {
+                "size": "flex",
+                "value": 106.39
+              },
+              {
+                "size": "flex",
+                "value": 197.61
+              }
+            ],
+            "rows": [
+              "auto"
+            ],
+            "maxWidth": "100%"
+          },
+          "security_responsive_n24": {
+            "minWidth": 0,
+            "width": "100%",
+            "height": "auto",
+            "minHeight": 54,
+            "maxWidth": "100%"
+          },
+          "security_responsive_n25": {
+            "minWidth": 0,
+            "width": "100%",
+            "height": "auto",
+            "minHeight": 54,
+            "columns": [
+              {
+                "size": "flex",
+                "value": 161.61
+              }
+            ],
+            "rows": [
+              "auto"
+            ],
+            "maxWidth": "100%"
+          },
+          "security_responsive_n26": {
+            "minWidth": 0,
+            "width": "100%",
+            "maxWidth": "100%"
+          },
+          "security_responsive_scroll_s0_1": {
+            "width": "100%",
+            "height": "auto",
+            "minHeight": "100%",
+            "overflowY": "visible",
+            "minWidth": 0
+          },
+          "security_responsive_n0_1": {
+            "height": "auto",
+            "minHeight": 0
+          },
+          "security_responsive_scroll_s0_2": {
+            "height": "auto",
+            "minHeight": 0,
+            "flexGrow": 1,
+            "flexBasis": "auto",
+            "overflowY": "visible"
+          },
+          "security_layout_spacing_n6": {
+            "paddingTop": 0,
+            "paddingRight": 0,
+            "paddingBottom": 0,
+            "paddingLeft": 0
+          },
+          "accordion_wrap": {
+            "width": "100%",
+            "gap": 12,
+            "direction": "column"
+          },
+          "accordion_card": {
+            "width": "100%",
+            "backgroundColor": "#ffffff",
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 14,
+            "overflowX": "hidden"
+          },
+          "accordion_toggle": {
+            "width": "100%",
+            "minHeight": 56,
+            "padding": 16,
+            "textAlign": "left",
+            "backgroundColor": "#ffffff",
+            "color": "#10233f",
+            "fontSize": 16,
+            "fontWeight": 800,
+            "borderWidth": 0
+          },
+          "accordion_body": {
+            "width": "100%",
+            "padding": 14,
+            "gap": 0
+          },
+          "flow_btn": {
+            "width": "100%",
+            "minHeight": 52,
+            "borderRadius": 12,
+            "backgroundColor": "#10233f",
+            "color": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": 800,
+            "borderWidth": 0,
+            "padding": 12
+          },
+          "flow_back": {
+            "width": "100%",
+            "minHeight": 48,
+            "borderRadius": 12,
+            "backgroundColor": "#ffffff",
+            "color": "#10233f",
+            "fontSize": 14,
+            "fontWeight": 800,
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "padding": 12
+          }
+        }
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": 0,
+      "name": "Inicial",
+      "conditions": [],
+      "structureRef": 0,
+      "navigationRef": 0
+    }
+  ],
+  "navigation": [
+    {
+      "id": 0,
+      "contexts": [],
+      "routes": [],
+      "entries": [],
+      "exits": []
+    }
+  ],
+  "interactions": [],
+  "data": {
+    "values": {
+      "n15": "",
+      "n18": "",
+      "n21": "",
+      "n24": "",
+      "n27": "",
+      "n31": "",
+      "n41": "",
+      "contact_n15": "",
+      "contact_n18": "",
+      "address_n15": "",
+      "address_n18": "",
+      "address_n22": "",
+      "address_n25": "",
+      "address_n29": "",
+      "address_n32": "",
+      "address_n35": "",
+      "address_n40": "",
+      "address_n71": "BR",
+      "security_n15": "",
+      "security_n18": ""
+    },
+    "local": {},
+    "fields": [
+      {
+        "id": "field_n15",
+        "nodeRef": "n15",
+        "type": "text",
+        "required": true,
+        "retainDuringPreview": false,
+        "binding": "data.n15"
+      },
+      {
+        "id": "field_n18",
+        "nodeRef": "n18",
+        "type": "text",
+        "required": true,
+        "retainDuringPreview": false,
+        "binding": "data.n18"
+      },
+      {
+        "id": "field_n21",
+        "nodeRef": "n21",
+        "type": "text",
+        "required": true,
+        "retainDuringPreview": false,
+        "binding": "data.n21"
+      },
+      {
+        "id": "field_n24",
+        "nodeRef": "n24",
+        "type": "text",
+        "required": true,
+        "retainDuringPreview": false,
+        "binding": "data.n24"
+      },
+      {
+        "id": "field_n27",
+        "nodeRef": "n27",
+        "type": "date",
+        "required": true,
+        "retainDuringPreview": false,
+        "binding": "data.n27"
+      },
+      {
+        "id": "field_n31",
+        "nodeRef": "n31",
+        "type": "select",
+        "required": true,
+        "retainDuringPreview": false,
+        "binding": "data.n31"
+      },
+      {
+        "id": "field_n41",
+        "nodeRef": "n41",
+        "type": "file",
+        "required": false,
+        "retainDuringPreview": false,
+        "binding": "data.n41"
+      },
+      {
+        "id": "contact_field_n15",
+        "nodeRef": "contact_n15",
+        "type": "email",
+        "required": true,
+        "retainDuringPreview": false,
+        "binding": "data.contact_n15"
+      },
+      {
+        "id": "contact_field_n18",
+        "nodeRef": "contact_n18",
+        "type": "tel",
+        "required": true,
+        "retainDuringPreview": false,
+        "binding": "data.contact_n18"
+      },
+      {
+        "id": "address_field_n15",
+        "nodeRef": "address_n15",
+        "type": "text",
+        "required": true,
+        "retainDuringPreview": false,
+        "binding": "data.address_n15"
+      },
+      {
+        "id": "address_field_n18",
+        "nodeRef": "address_n18",
+        "type": "text",
+        "required": true,
+        "retainDuringPreview": false,
+        "binding": "data.address_n18"
+      },
+      {
+        "id": "address_field_n22",
+        "nodeRef": "address_n22",
+        "type": "text",
+        "required": true,
+        "retainDuringPreview": false,
+        "binding": "data.address_n22"
+      },
+      {
+        "id": "address_field_n25",
+        "nodeRef": "address_n25",
+        "type": "text",
+        "required": false,
+        "retainDuringPreview": false,
+        "binding": "data.address_n25"
+      },
+      {
+        "id": "address_field_n29",
+        "nodeRef": "address_n29",
+        "type": "text",
+        "required": true,
+        "retainDuringPreview": false,
+        "binding": "data.address_n29"
+      },
+      {
+        "id": "address_field_n32",
+        "nodeRef": "address_n32",
+        "type": "text",
+        "required": false,
+        "retainDuringPreview": false,
+        "binding": "data.address_n32"
+      },
+      {
+        "id": "address_field_n35",
+        "nodeRef": "address_n35",
+        "type": "text",
+        "required": true,
+        "retainDuringPreview": false,
+        "binding": "data.address_n35"
+      },
+      {
+        "id": "address_field_n40",
+        "nodeRef": "address_n40",
+        "type": "select",
+        "required": true,
+        "retainDuringPreview": false,
+        "binding": "data.address_n40"
+      },
+      {
+        "id": "address_field_n71",
+        "nodeRef": "address_n71",
+        "type": "select",
+        "required": false,
+        "retainDuringPreview": false,
+        "binding": "data.address_n71"
+      },
+      {
+        "id": "security_field_n15",
+        "nodeRef": "security_n15",
+        "type": "password",
+        "required": true,
+        "retainDuringPreview": false,
+        "binding": "data.security_n15"
+      },
+      {
+        "id": "security_field_n18",
+        "nodeRef": "security_n18",
+        "type": "password",
+        "required": true,
+        "retainDuringPreview": false,
+        "binding": "data.security_n18"
+      }
+    ],
+    "sources": [],
+    "operations": []
+  },
+  "mocks": []
+}

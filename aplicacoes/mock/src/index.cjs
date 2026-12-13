@@ -1,0 +1,16 @@
+require("dotenv").config();
+const express=require('express');const path=require('node:path');const crypto=require('node:crypto');const {createDomain}=require('./domain.cjs');
+if(process.env.NODE_ENV==='production')throw new Error('Mock proibido em produção');
+const admin=process.env.MOCK_ADMIN_KEY,password=process.env.MOCK_SEED_PASSWORD;
+if(!admin||admin.length<24||!password||password.length<8)throw new Error('Defina chave de operador (mínimo 24 caracteres) e senha fictícia (mínimo 8).');
+const domain=createDomain(path.join(__dirname,'../dados/runtime/base.json'),password);const app=express();app.disable('x-powered-by');app.use(express.json({limit:'256kb'}));
+const origin=process.env.FRONTEND_ORIGIN||'http://localhost:3000';
+app.use('/v1',require('cors')({origin,credentials:true}));
+const equal=(a,b)=>typeof a==='string'&&Buffer.byteLength(a)===Buffer.byteLength(b)&&crypto.timingSafeEqual(Buffer.from(a),Buffer.from(b));
+app.get('/health',(_req,res)=>res.json(require('./health.cjs').health()));
+app.get('/painel',(_req,res)=>res.sendFile(path.join(__dirname,'../public/painel/central.html')));
+app.use('/admin',(req,res,next)=>{if(!equal(req.headers['x-admin-key'],admin))return res.status(403).json({message:'Acesso negado'});next();});
+app.get('/admin/pending',(_req,res)=>res.json(domain.pending()));app.post('/admin/resolve',(req,res,next)=>{try{res.json(domain.resolve(req.body.id,req.body.result));}catch(e){next(e);}});
+app.use('/v1',(req,res,next)=>{if(req.headers.origin&&req.headers.origin!==origin)return res.status(403).json({message:'Origem não autorizada'});if(!['GET','HEAD'].includes(req.method)&&req.headers.origin!==origin)return res.status(403).json({message:'Origem obrigatória'});try{const sid=(req.headers.cookie||'').split(';').map(x=>x.trim()).find(x=>x.startsWith('aj_mock_session='))?.slice(16);const r=domain.dispatch(req.method,req.originalUrl,req.body,sid);if(r.cookie)res.cookie('aj_mock_session',r.cookie,{httpOnly:true,sameSite:'strict',path:'/',maxAge:86400000});if(r.clearCookie)res.clearCookie('aj_mock_session',{httpOnly:true,sameSite:'strict',path:'/'});res.json(r.data);}catch(e){next(e);}});
+app.use((error,_req,res,_next)=>res.status(error.status||500).json({message:error.status?error.message:'Falha interna'}));
+app.listen(3003,'127.0.0.1',()=>console.log('Mock: http://localhost:3003/painel'));

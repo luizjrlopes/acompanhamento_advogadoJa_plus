@@ -1,0 +1,188 @@
+{
+  "version": 1,
+  "pages": {
+    "login": {
+      "bindings": {
+        "n14": "email",
+        "n17": "password"
+      }
+    },
+    "account_type": {
+      "bindings": {
+        "n17": "clientSelected",
+        "n23": "lawyerSelected"
+      }
+    },
+    "identification": {
+      "bindings": {
+        "n15": "name",
+        "n18": "surname",
+        "n21": "username",
+        "n24": "cpf",
+        "n27": "birthday",
+        "n31": "gender",
+        "contact_n15": "email",
+        "contact_n18": "phone",
+        "address_n15": "zip",
+        "address_n18": "address",
+        "address_n22": "number",
+        "address_n25": "complement",
+        "address_n29": "neighborhood",
+        "address_n32": "district",
+        "address_n35": "city",
+        "address_n40": "uf",
+        "address_n71": "country",
+        "security_n15": "password",
+        "security_n18": "passwordConfirmation"
+      },
+      "toggles": {
+        "toggle_identification": "body_identification",
+        "toggle_contact": "body_contact",
+        "toggle_address": "body_address",
+        "toggle_security": "body_security"
+      }
+    },
+    "consents": {
+      "bindings": {
+        "n26": "legalAccepted"
+      }
+    },
+    "registration_review": {
+      "bindings": {
+        "summary_accountType": "accountLabel",
+        "summary_name": "fullName",
+        "summary_username": "username",
+        "summary_cpf": "cpf",
+        "summary_birthday": "birthday",
+        "summary_gender": "gender",
+        "summary_photo": "photoLabel",
+        "summary_email": "email",
+        "summary_phoneE164": "phone",
+        "summary_zipCode": "zip",
+        "summary_address": "address",
+        "summary_addressNumber": "number",
+        "summary_complement": "complement",
+        "summary_neighborhood": "neighborhood",
+        "summary_district": "district",
+        "summary_city": "city",
+        "summary_uf": "uf",
+        "summary_country": "country",
+        "summary_passwordStatus": "passwordStatus",
+        "summary_legalStatus": "legalStatus"
+      }
+    },
+    "client_location_manual": {
+      "bindings": {
+        "city": "locationCity",
+        "uf": "locationUf"
+      },
+      "cityPicker": {
+        "ufNode": "uf",
+        "cityNode": "city",
+        "cities": {
+          "SP": [
+            "São Paulo",
+            "Campinas",
+            "Santos"
+          ],
+          "SE": [
+            "Aracaju",
+            "Lagarto"
+          ],
+          "PB": [
+            "João Pessoa",
+            "Campina Grande"
+          ],
+          "BA": [
+            "Salvador",
+            "Feira de Santana"
+          ]
+        }
+      }
+    },
+    "client_location_confirm": {
+      "bindings": {
+        "detectedCity": "detectedCity"
+      }
+    },
+    "client_contact_preferences": {
+      "bindings": {
+        "input_s0_1_0_1_1_0": "bestTime"
+      },
+      "multiSelect": {
+        "field": "contactMethods",
+        "nodes": {
+          "whatsapp_s0_1_0_1_0_0": "WhatsApp",
+          "ligacao_s0_1_0_1_0_1": "Ligação",
+          "e_mail_s0_1_0_1_0_2": "E-mail"
+        }
+      }
+    },
+    "password_recovery": {
+      "bindings": {
+        "n11": "recoveryEmail"
+      }
+    },
+    "password_reset": {
+      "bindings": {
+        "n11": "newPassword",
+        "n14": "newPasswordConfirmation"
+      }
+    },
+    "lawyer_professional": {
+      "toggles": {
+        "toggle_academic": "body_academic",
+        "toggle_professional": "body_professional",
+        "toggle_oab": "body_oab",
+        "toggle_areas": "body_areas",
+        "toggle_public": "body_public",
+        "toggle_availability": "body_availability"
+      }
+    }
+  },
+  "note": "Execução sequencial declarativa. Ações de laboratório são propostas de simulação, não comprovação de implementação nem aprovação de regra. Cada caminho usa as mesmas páginas; a sequência determina o próximo destino. C01-D10: o avanço de Cadastro concluído representa a confirmação fictícia externa nos quatro caminhos positivos; não verifica links reais. Casos negativos de confirmação aguardam definição de estados e reenvio. C01-D11: checks existentes nos retornos ao Login usam mensagens aprovadas; reenvio, rede, formato e carregamento não homologados neste executor. C01-D13: caminhos sintéticos cobrem sucesso/falha e intervalo com autoMs=60000; a mensagem exibe o período de espera, mas o executor não decrementa contador numérico visual. Não homologar o contador dinâmico sem evolução técnica autorizada do motor.",
+  "session": {
+    "initial": {
+      "profile": "client",
+      "initialProfile": null,
+      "enabledProfiles": [],
+      "oab": "valid",
+      "online": true,
+      "studentPlan": "none",
+      "officeLink": "none",
+      "entities": {
+        "demo_ana_souza": {
+          "status": "not_requested"
+        },
+        "AJ-1038": {
+          "status": "accepted"
+        },
+        "AJ-1032": {
+          "status": "refused"
+        }
+      }
+    },
+    "notifications": [
+      {
+        "id": "AJ-1038",
+        "unread": true,
+        "pageRef": "client_requests",
+        "entityRef": "AJ-1038"
+      },
+      {
+        "id": "AJ-1032",
+        "unread": true,
+        "pageRef": "client_requests",
+        "entityRef": "AJ-1032"
+      },
+      {
+        "id": "account_preferences",
+        "unread": false,
+        "destinations": {
+          "client": "client_settings",
+          "lawyer": "lawyer_configuracoes"
+        }
+      }
+    ]
+  }
+}
