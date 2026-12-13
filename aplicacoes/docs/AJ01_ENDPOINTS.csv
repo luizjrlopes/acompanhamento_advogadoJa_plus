@@ -1,0 +1,39 @@
+﻿método;caminho;autorização esperada;entrada;saída esperada;Mock código;backend código;item
+GET;/v1/session;opcional;cookie;Session;parcial;parcial;AJ-04
+POST;/v1/login;público;email,password;LoginResult;parcial;parcial;AJ-03
+POST;/v1/register;público;"data,password; foto bloqueada";{};parcial;503;AJ-02
+POST;/v1/resend;público;email;{};parcial;503;AJ-03
+POST;/v1/recover;público;email;{};parcial;503;AJ-03
+POST;/v1/reset;público;token,password;{};parcial;503;AJ-03
+POST;/v1/logout;sessão;{};{};parcial;parcial;AJ-04
+GET;/v1/profile;sessão;—;Profile;parcial;parcial;AJ-14
+PATCH;/v1/profile;sessão;name (demais campos pendentes);Profile;parcial;503;AJ-14
+GET;/v1/preferences;sessão;—;Preferences;parcial;parcial;AJ-23
+PATCH;/v1/preferences;sessão;Partial<Preferences>;Preferences;parcial;parcial;AJ-23
+GET;/v1/agenda;Advogado;—;Day[];parcial;parcial;AJ-10
+PATCH;/v1/agenda;Advogado;days:Day[7];Day[];parcial;parcial;AJ-10
+GET;/v1/availability;Advogado;—;"GET: flags; PATCH: {}";parcial;parcial;AJ-10
+PATCH;/v1/availability;Advogado;online,priority,consultation;"GET: flags; PATCH: {}";parcial;parcial;AJ-10
+GET;/v1/office;Advogado;—;Office ou null;parcial;parcial;AJ-18
+PATCH;/v1/office;Advogado;name,modality,distribution;Office ou null;parcial;parcial;AJ-18
+GET;/v1/notifications;sessão;—;Notification[];parcial;parcial;AJ-23
+POST;/v1/notifications/read;sessão;ids[];{};parcial;parcial;AJ-23
+POST;/v1/support;sessão;subject,message;protocol;parcial;503;AJ-24
+GET;/v1/professionals;Cliente;radius,areas,type,online;Professional[];parcial;parcial;AJ-06
+GET;/v1/professionals/:id;Cliente;id;Professional;parcial;parcial;AJ-07
+GET;/v1/requests;sessão/titular;role;Request[];parcial;parcial;AJ-11
+GET;/v1/requests/:id;sessão/titular;id;Request;parcial;parcial;AJ-12
+POST;/v1/requests;Cliente;lawyerId,area,type,description,channels;Request;parcial;parcial;AJ-11
+POST;/v1/requests/:id/:action;sessão/titular;"action accept/refuse/cancel/close; channels/reason";Request;parcial;parcial;AJ-12
+GET;/v1/subscriptions;sessão;—;Subscription[];parcial;parcial;AJ-17
+POST;/v1/checkout;sessão/elegibilidade;plan,method;id,url opcional;parcial;503;AJ-16
+GET;/v1/courses;sessão;—;Course[];parcial;parcial;AJ-22
+GET;/v1/courses/:id;sessão;id;Course;parcial;parcial;AJ-22
+POST;/v1/courses/:id/access;sessão;id;url;503;503;AJ-22
+POST;/v1/office/invite;Advogado/permissão;email,oab,uf;{};parcial;parcial;AJ-19
+GET;/v1/verification/:kind;perfil conforme kind;oab/academic;validated,pending;parcial;parcial;AJ-09
+POST;/v1/verification/:kind;perfil conforme kind;"oab:number,uf,areas; academic:institution,course,period,enrollment";id;parcial;parcial;AJ-09
+PATCH;/v1/location;sessão;lat,lon;{};parcial;parcial;AJ-05
+POST;/v1/subscriptions/:id/cancel;titular;id;{};parcial;parcial;AJ-17
+POST;/v1/ratings;Cliente/titular;requestId,score,comment;{};parcial;parcial;AJ-13
+POST;/v1/office/create;Advogado/elegível;name,modality;Office;parcial;parcial;AJ-18

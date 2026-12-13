@@ -3,7 +3,7 @@ const express=require('express');const path=require('node:path');const crypto=re
 if(process.env.NODE_ENV==='production')throw new Error('Mock proibido em produção');
 const admin=process.env.MOCK_ADMIN_KEY,password=process.env.MOCK_SEED_PASSWORD;
 if(!admin||admin.length<24||!password||password.length<8)throw new Error('Defina chave de operador (mínimo 24 caracteres) e senha fictícia (mínimo 8).');
-const domain=createDomain(path.join(__dirname,'../dados/runtime/base.json'),password);const app=express();app.disable('x-powered-by');app.use(express.json({limit:'256kb'}));
+const domain=createDomain(path.join(__dirname,'../dados/runtime/base.json'),password);const app=express();app.disable('x-powered-by');app.use(express.json({limit:'2mb'}));
 const origin=process.env.FRONTEND_ORIGIN||'http://localhost:3000';
 app.use('/v1',require('cors')({origin,credentials:true}));
 const equal=(a,b)=>typeof a==='string'&&Buffer.byteLength(a)===Buffer.byteLength(b)&&crypto.timingSafeEqual(Buffer.from(a),Buffer.from(b));

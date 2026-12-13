@@ -10,6 +10,11 @@ const schema = new Schema(
       enum: ["Cliente", "Advogado", "Estudante"],
       required: true,
     },
+    details: { type: Schema.Types.Mixed, select: false },
+    photo: { type: String, select: false },
+    consents: { type: Schema.Types.Mixed, select: false },
+    confirmation: { type: Schema.Types.Mixed, select: false },
+    recovery: { type: Schema.Types.Mixed, select: false },
     confirmed: { type: Boolean, default: false },
     phone: { type: String, default: "" },
     preferences: {

@@ -1,6 +1,6 @@
 # AdvogadoJá Plus — aplicações
 
-Extraia a pasta `aplicacoes/` dentro de `projeto_16/` após fazer backup. Esta versão mantém as 33 rotas nativas do incremento anterior e separa duas APIs independentes. Não inclui builds, dependências instaladas, credenciais ou dados runtime.
+Extraia a pasta `aplicacoes/` dentro de `projeto_16/` após fazer backup. Esta versão mantém as 37 rotas nativas da base de endpoints e separa duas APIs independentes. Não inclui builds, dependências instaladas, credenciais ou dados runtime.
 
 ## Modo inicial: Mock (dois terminais PowerShell)
 
@@ -37,3 +37,9 @@ Leia `docs/API_DUPLA.md` para cobertura e decisões. Contrato HTTP candidato `/v
 
 ## Incremento de endpoints
 Consulte [INCREMENTO_ENDPOINTS.md](docs/INCREMENTO_ENDPOINTS.md) para cobertura e pendências atuais.
+
+## Checklist vigente
+Consulte [CHECKLIST_CONCLUSAO.md](docs/CHECKLIST_CONCLUSAO.md) e [inventário AJ-01](docs/AJ01_INVENTARIO.md). A topologia vigente é API dupla; matrizes registram código parcial, não homologação.
+
+### Incremento AJ-01–04
+Consulte `docs/AJ01_AJ04_EVIDENCIAS.md`. O Mock entrega links fictícios de confirmação/recuperação pelo painel após aprovação; a conta somente é confirmada ao utilizar o link. Para o backend, configure textos/versões oficiais e relay HTTPS conforme `.env.example`. Sem homologação de serviços reais.

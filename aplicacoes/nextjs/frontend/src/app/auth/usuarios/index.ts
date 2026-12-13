@@ -2,10 +2,10 @@
 export type LoginResult = {kind:'authenticated';destination:string}|{kind:'unconfirmed';email:string}|{kind:'invalid'};
 export interface IdentityGateway {
  login(email:string,password:string):Promise<LoginResult>;
- resendConfirmation(email:string):Promise<void>;
+ resendConfirmation(email:string,password:string):Promise<void>;
  recoverPassword(email:string):Promise<void>;
  resetPassword(token:string,password:string):Promise<void>;
- register(data:Readonly<Record<string,string>>,password:string,photo:File|null):Promise<void>;
+ register(data:Readonly<Record<string,string>>,password:string,photo:File|null):Promise<{confirmationQueued:boolean}>;
 }
 let gateway:IdentityGateway|undefined;
 export function configureIdentityGateway(value:IdentityGateway){gateway=value;}

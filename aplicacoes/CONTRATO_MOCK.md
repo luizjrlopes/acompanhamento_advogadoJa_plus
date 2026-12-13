@@ -60,3 +60,6 @@ Cada teste registra versão, cenário, entrada, resultado esperado/obtido, IDs, 
 
 ## 9. Entregas e decisões técnicas
 Primeiro: contrato e planejamento do painel autocontido. Segundo: adequação visual do protótipo sem duplicar backend. Terceiro: servidor Mock central e painel com base viva, contratos versionados e testes. Quarto: Next.js e Flutter nativos consumindo a API; quinto: integrações reais graduais, homologação e publicação conforme política vigente. A sequência é orientação de implementação, não autorização para publicar ou contratar. Banco de persistência, transporte de eventos, autenticação técnica do operador, versões de frameworks, biblioteca cartográfica, infraestrutura Replit, parâmetros operacionais e protocolo detalhado de API exigem especificação antes da implementação. Não marcar funcionalidades como implementadas por existir este contrato.
+
+## Adendo de topologia — AJ-01
+A orientação posterior do responsável estabelece acesso direto do Next.js à API Mock (padrão) ou à API backend real independente, por configuração explícita, sem fallback. Para essa topologia prevalece docs/API_DUPLA.md sobre trechos históricos de proxy. As demais regras do contrato permanecem. Registro na governança principal ainda pendente.

@@ -1,0 +1,4 @@
+const {need}=require('./http');
+// Adapter HTTP to an authorized mail relay. No provider chosen or activated.
+async function send(email,purpose,token){const url=process.env.MAIL_RELAY_URL,key=process.env.MAIL_RELAY_KEY,base=process.env.FRONTEND_ORIGIN||'http://localhost:3000';need(url&&key,'Provedor de e-mail não configurado',503);need(new URL(url).protocol==='https:','Relay deve usar HTTPS',503);const link=new URL(purpose==='confirmation'?'/confirmar-email':'/redefinir-senha',base);link.searchParams.set('token',token);let r;try{r=await fetch(url,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+key},body:JSON.stringify({email,purpose,link:link.toString()}),signal:AbortSignal.timeout(10000)});}catch{need(false,'Envio temporariamente indisponível',503);}need(r.ok,'Envio temporariamente indisponível',503);}
+module.exports={send};
