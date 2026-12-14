@@ -1,2 +1,7 @@
-# Regras do frontend
-Leia docs/Padrao_Generico_NextJS_Node_MongoDB_v1.1.md e os contratos originais do Projeto 16. Cada página tem page.tsx servidor e main.tsx para conteúdo. Estados React, componentes semânticos, Styled Components, Context e Axios. Não copiar o runtime do protótipo nem gerar StateN.tsx. Não simular identidade ou confirmações externas. Preservar a versão congelada. Build e homologação local foram adiados pelo usuário. Não declarar funcionalidades completas sem evidência.
+# Frontend Next.js — instruções locais
+
+Leia [../../../AGENTS.md](../../../AGENTS.md) e README.md local. As 19 decisões da raiz prevalecem sobre referências históricas conflitantes.
+
+Preservar App Router, page.tsx servidor, main.tsx, TypeScript, Styled Components, Context e Axios. Não copiar runtime HTML nem gerar StateN.tsx. Integrar exclusivamente ao Mock direto; não simular identidade ou confirmação externa no cliente. Preservar versões congeladas/COMP. Validar fluxos e responsividade; serviços externos são simulados no Mock.
+
+Registrar evidências e pendências em `../../../central_execucao/JORNADAS.json` quando aplicável. Não declarar conclusão sem critérios da fase atual.

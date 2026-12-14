@@ -1,2 +1,7 @@
-# Central de Execução — regras locais
-Esta pasta orienta a execução; não substitui AGENTS.md da raiz nem os AGENTS de aplicações. Ler EXECUTAR.md e a tarefa corrente. Priorizar código e testes, não relatos. A fonte normativa é o projeto vigente e as decisões aprovadas; os algoritmos e caminhos desta central são especificações técnicas propostas. Em conflito, não alterar regras protegidas. Não ler todas as referências de uma vez. Não inventar resultados, não desativar gates, não marcar tarefas completas por documentação. Não versionar segredos, runtime, dependências ou builds. Sem deploy, gastos ou novas integrações reais sem autorização. Preservar Flutter e IA futura neste ciclo. Registrar mudanças na governança conforme scripts da raiz. Não modificar a baseline visual para fazer testes passar. A entrega via Git substitui ZIPs por incremento nesta rotina conforme preferência do responsável; ZIP de entrega final se solicitado.
+# Central de Execução — instruções locais
+
+Leia [../AGENTS.md](../AGENTS.md) e README.md local. As 19 decisões da raiz prevalecem sobre referências históricas conflitantes.
+
+Acompanhar J01–J11 e H01, telas únicas, evidências e pendências em JORNADAS.json. Preservar FILA.json e tarefas AJ como detalhamento, sem impor ordem antiga. Conclusão da fase Mock não exige backend real nem Flutter; não declarar teste ou aprovação fictícios. Suspender desenvolvimento em caso de regra de negócio indefinida.
+
+Registrar evidências e pendências em `JORNADAS.json` quando aplicável. Não declarar conclusão sem critérios da fase atual.

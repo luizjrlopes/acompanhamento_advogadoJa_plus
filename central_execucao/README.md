@@ -1,5 +1,17 @@
 # Central de Execução — AdvogadoJá Plus
 
+## Responsabilidade vigente
+Acompanhar J01–J11 e H01, telas únicas, evidências e pendências em JORNADAS.json. Preservar FILA.json e tarefas AJ como detalhamento, sem impor ordem antiga. Conclusão da fase Mock não exige backend real nem Flutter; não declarar teste ou aprovação fictícios. Suspender desenvolvimento em caso de regra de negócio indefinida.
+
+## Fase atual
+Consultar [AGENTS.md](AGENTS.md) e [regras gerais](../AGENTS.md). Trabalho por tela ou jornada; homologação com Protótipo e Frontend + Mock. Backend opcional e integração real futura; Flutter suspenso. Acompanhar em `JORNADAS.json`.
+
+## Referência anterior — histórica, não normativa
+Os comandos e detalhes abaixo são preservados para consulta; instruções de integração real, sequência, governança e estados anteriores não autorizam execução nesta fase.
+O texto abaixo é preservado para consulta. Afirmações sobre governança obrigatória, aprovação na Central de Padrões Visuais e status de implementação são históricas, não substituem a responsabilidade vigente.
+
+# Central de Execução — AdvogadoJá Plus
+
 Extraia `central_execucao/` na raiz do repositório, ao lado de `aplicacoes/`. Nenhum código é substituído. Comece por [EXECUTAR.md](EXECUTAR.md).
 
 Base: ZIP AJ01–AJ04 (215 arquivos) e questionário do projeto_16 (hash `242ee959d0df52858fa845119dad0b6ba63d651d0a21262727bb41cad4e75005`), commit 26fc3e68 informado na sincronização anterior. Os 29 itens permanecem abertos; os 4 primeiros têm implementação parcial. A central não executa nem homologa código.
@@ -37,3 +49,11 @@ Base: ZIP AJ01–AJ04 (215 arquivos) e questionário do projeto_16 (hash `242ee9
 | AJ-29 | [Homologação local e entrega](tasks/AJ29_Homologacao.md) | 0 | 4 |
 
 Os estados são destinos candidatos da matriz AJ01, não aprovação de agrupamentos nem cobertura comprovada. Divergência 27/108 vs 29/110 deve ser reconciliada. `referencias/` inclui decisões exatas filtradas por item, com provisoriedade intacta; IA Q079–084 fora do ciclo. Arquivos alvo conferidos no ZIP; novos contratos/algoritmos são propostas técnicas a reconciliar. Não contém patches de código nem testes executáveis de domínio novos.
+
+
+## Instruções locais antigas — histórico não normativo
+
+Trecho histórico abaixo; em conflito com o ciclo atual, prevalecem as regras acima e da raiz. Restrições técnicas e de segurança continuam aplicáveis.
+
+# Central de Execução — regras locais
+Esta pasta orienta a execução; não substitui AGENTS.md da raiz nem os AGENTS de aplicações. Ler EXECUTAR.md e a tarefa corrente. Priorizar código e testes, não relatos. A fonte normativa é o projeto vigente e as decisões aprovadas; os algoritmos e caminhos desta central são especificações técnicas propostas. Em conflito, não alterar regras protegidas. Não ler todas as referências de uma vez. Não inventar resultados, não desativar gates, não marcar tarefas completas por documentação. Não versionar segredos, runtime, dependências ou builds. Sem deploy, gastos ou novas integrações reais sem autorização. Preservar Flutter e IA futura neste ciclo. Registrar mudanças na governança conforme scripts da raiz. Não modificar a baseline visual para fazer testes passar. A entrega via Git substitui ZIPs por incremento nesta rotina conforme preferência do responsável; ZIP de entrega final se solicitado.

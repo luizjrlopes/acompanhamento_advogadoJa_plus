@@ -1,5 +1,7 @@
-# Entrada obrigatória — aplicações
-Leia CONTRATO_MOCK.md, os dois manuais em docs/, a matriz COMP e os AGENTS da raiz do Projeto 16. Preserve Q001–Q097, IDs e referência visual. O escopo vigente é conclusão incremental comercial por docs/CHECKLIST_CONCLUSAO.md; não declarar código parcial como concluído. Não criar fixtures operacionais em Next.js/Flutter, nem executar HTML como UI comercial. Não instalar versões sem COMP-001/002/003. Não promover o painel local a API ou expor dados administrativos. Não alterar contrato, seeds, testes ou referências para ocultar regressões. Divergência de autoridade: ver docs/FRONTEIRAS.md. Validar e registrar cada incremento na governança principal; nenhuma aprovação automática.
+# Aplicações — instruções locais
 
-## Atualização de topologia
-A orientação vigente do responsável é API Mock direta por padrão ou API backend real por configuração explícita. Não recriar o proxy anterior; ver docs/API_DUPLA.md. Preservar contrato comum, isolar cookies e dados, não expor chave administrativa ao frontend, não fabricar sucesso. COMP e conciliação formal permanecem pendentes.
+Leia [../AGENTS.md](../AGENTS.md) e README.md local. As 19 decisões da raiz prevalecem sobre referências históricas conflitantes.
+
+Preservar CONTRATO_MOCK.md, docs/API_DUPLA.md, matriz COMP e fronteiras. Frontend usa API Mock direta exclusivamente nesta fase; backend por configuração explícita somente em fase futura. Sem proxy/fallback, fixtures operacionais no cliente ou dados administrativos expostos.
+
+Registrar evidências e pendências em `../central_execucao/JORNADAS.json` quando aplicável. Não declarar conclusão sem critérios da fase atual.

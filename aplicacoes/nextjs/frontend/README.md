@@ -1,3 +1,15 @@
+# Frontend Next.js — AdvogadoJá Plus
+
+## Responsabilidade vigente
+Preservar App Router, page.tsx servidor, main.tsx, TypeScript, Styled Components, Context e Axios. Não copiar runtime HTML nem gerar StateN.tsx. Integrar exclusivamente ao Mock direto; não simular identidade ou confirmação externa no cliente. Preservar versões congeladas/COMP. Validar fluxos e responsividade; serviços externos são simulados no Mock.
+
+## Fase atual
+Consultar [AGENTS.md](AGENTS.md) e [regras gerais](../../../AGENTS.md). Trabalho por tela ou jornada; homologação com Protótipo e Frontend + Mock. Backend opcional e integração real futura; Flutter suspenso. Acompanhar em `../../../central_execucao/JORNADAS.json`.
+
+## Referência anterior — histórica, não normativa
+Os comandos e detalhes abaixo são preservados para consulta; instruções de integração real, sequência, governança e estados anteriores não autorizam execução nesta fase.
+O texto abaixo é preservado para consulta. Afirmações sobre governança obrigatória, aprovação na Central de Padrões Visuais e status de implementação são históricas, não substituem a responsabilidade vigente.
+
 > Atualização: a topologia vigente e a cobertura deste incremento estão em `aplicacoes/docs/API_DUPLA.md`. Instruções anteriores de proxy e NEXT_PUBLIC_API_URL são históricas e não devem ser usadas.
 
 # AdvogadoJá Plus — Next.js nativo
@@ -14,3 +26,11 @@ Incremento funcional **parcial**, derivado da base compilada enviada pelo respon
 Contas fictícias e painel: veja `../../README.md`. A camada `auth/` contém interfaces de domínio; `services/gateways.ts` conecta as operações implementadas à API comercial de desenvolvimento. O servidor é a autoridade; nenhum dado operacional é fabricado pelo React.
 
 Consulte `docs/VALIDACAO.md` e `../../docs/INCREMENTO_NEXT_MOCK.md` para cobertura e limitações. A IA permanece futura. Não usar em produção.
+
+
+## Instruções locais antigas — histórico não normativo
+
+Trecho histórico abaixo; em conflito com o ciclo atual, prevalecem as regras acima e da raiz. Restrições técnicas e de segurança continuam aplicáveis.
+
+# Regras do frontend
+Leia docs/Padrao_Generico_NextJS_Node_MongoDB_v1.1.md e os contratos originais do Projeto 16. Cada página tem page.tsx servidor e main.tsx para conteúdo. Estados React, componentes semânticos, Styled Components, Context e Axios. Não copiar o runtime do protótipo nem gerar StateN.tsx. Não simular identidade ou confirmações externas. Preservar a versão congelada. Build e homologação local foram adiados pelo usuário. Não declarar funcionalidades completas sem evidência.

@@ -1,3 +1,15 @@
+# Padrões das Aplicações — AdvogadoJá Plus
+
+## Responsabilidade vigente
+Manter documentação técnica de frontend, backend, dados, contratos e Mock no mesmo ciclo das respectivas implementações. Distinguir preparação de backend de integração real homologada; Flutter suspenso. Não duplicar padrões compartilhados.
+
+## Fase atual
+Consultar [AGENTS.md](AGENTS.md) e [regras gerais](../AGENTS.md). Trabalho por tela ou jornada; homologação com Protótipo e Frontend + Mock. Backend opcional e integração real futura; Flutter suspenso. Acompanhar em `../central_execucao/JORNADAS.json`.
+
+## Referência anterior — histórica, não normativa
+Os comandos e detalhes abaixo são preservados para consulta; instruções de integração real, sequência, governança e estados anteriores não autorizam execução nesta fase.
+O texto abaixo é preservado para consulta. Afirmações sobre governança obrigatória, aprovação na Central de Padrões Visuais e status de implementação são históricas, não substituem a responsabilidade vigente.
+
 # Central de Padrões — v1.0
 
 Visualizador estático, sem backend ou banco remoto. O conteúdo canônico dos módulos é **JSON estruturado**, não Markdown ou HTML. O motor HTML/CSS/JS é independente dos documentos. Os dois módulos iniciais foram convertidos integralmente dos manuais Next.js/Node/MongoDB v1.1 e Flutter/Dart v1.0 enviados. Os textos, títulos, tabelas, listas, código e fontes foram mantidos; a apresentação foi reconstruída. Seis fluxogramas Mermaid têm código original e prévia PNG incorporada, gerada por Graphviz. Markdown exportado é reconstruído, não byte a byte idêntico ao MD de origem.

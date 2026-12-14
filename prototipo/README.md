@@ -1,3 +1,15 @@
+# Protótipo — AdvogadoJá Plus
+
+## Responsabilidade vigente
+Editar fontes modulares HTML/JSON/JS, preservar oito blocos, IDs, componentes e motores independentes. Executar python testes/validar.py e python exportar.py quando aplicável; não editar só dist/Visualizador_Autocontido.html. Atualizar index.html se HTML publicado mudar. Validar navegação, estados e responsividade; propagar alterações a todas as jornadas consumidoras.
+
+## Fase atual
+Consultar [AGENTS.md](AGENTS.md) e [regras gerais](../AGENTS.md). Trabalho por tela ou jornada; homologação com Protótipo e Frontend + Mock. Backend opcional e integração real futura; Flutter suspenso. Acompanhar em `../central_execucao/JORNADAS.json`.
+
+## Referência anterior — histórica, não normativa
+Os comandos e detalhes abaixo são preservados para consulta; instruções de integração real, sequência, governança e estados anteriores não autorizam execução nesta fase.
+O texto abaixo é preservado para consulta. Afirmações sobre governança obrigatória, aprovação na Central de Padrões Visuais e status de implementação são históricas, não substituem a responsabilidade vigente.
+
 # AdvogadoJá Plus — Projeto 16
 
 Visualizador modular das telas do aplicativo, da abertura às funcionalidades pós-Home de Cliente, Advogado, Escritório, Estudante e IA Jurídica. Uma tela por vez, catálogo por área, roteiros opcionais, formatos selecionáveis e inspeção técnica. O aplicativo é renderizado pelo contrato canônico, isolado da interface do visualizador.
@@ -60,3 +72,22 @@ Agentes devem começar por `AGENTS.md` e consultar somente os documentos pertine
 ## Sessão compartilhada e navegação funcional
 
 Os menus e notificações internos funcionam na própria prévia. Use **Estados e cenários** para mudar perfil, OAB, disponibilidade, plano Estudante, vínculo e notificações. As condições são compartilhadas durante a sessão; o catálogo pode preparar um cenário explícito. **Restaurar tela** limpa apenas a apresentação local, enquanto **Reiniciar sessão simulada** reinicia as condições. Consulte `IMPLEMENTACAO_INTERACOES.md` para a descrição da implementação e os testes reproduzíveis.
+
+
+## Instruções locais antigas — histórico não normativo
+
+Trecho histórico abaixo; em conflito com o ciclo atual, prevalecem as regras acima e da raiz. Restrições técnicas e de segurança continuam aplicáveis.
+
+# Instruções locais — Projeto 16
+
+Este diretório contém exclusivamente o AdvogadoJá Plus. Edite fontes e documentos apenas aqui; não altere outros projetos nem o catálogo raiz salvo pedido explícito.
+
+- Preserve os oito blocos do JSON canônico, identificadores existentes e os dois motores independentes.
+- Não incorpore estruturas legadas, não duplique componentes compartilhados e não altere regras de negócio sem autorização.
+- Os JSONs modulares são a fonte de verdade; ao alterar fontes, regenere `dist/Visualizador_Autocontido.html` com `python exportar.py`.
+- Ao adicionar/remover HTML publicado, atualize `index.html` no mesmo conjunto de alterações.
+- Use links relativos e não inclua segredos ou dados pessoais reais.
+- Execute `python testes/validar.py` para a validação estrutural. Registre explicitamente verificações visuais não executadas.
+
+## Governança interambientes
+Aplicam-se também as instruções de `../AGENTS.md`. Mudanças de telas, estados, componentes, serviços simulados e jornadas devem seguir o ciclo de sincronização, validação e registro em `../governanca/README.md`. Não manter um histórico paralelo no Protótipo. Não atualizar somente o HTML exportado: as fontes modulares permanecem a autoridade visual vigente.

@@ -1,3 +1,15 @@
+# Aplicações — AdvogadoJá Plus
+
+## Responsabilidade vigente
+Preservar CONTRATO_MOCK.md, docs/API_DUPLA.md, matriz COMP e fronteiras. Frontend usa API Mock direta exclusivamente nesta fase; backend por configuração explícita somente em fase futura. Sem proxy/fallback, fixtures operacionais no cliente ou dados administrativos expostos.
+
+## Fase atual
+Consultar [AGENTS.md](AGENTS.md) e [regras gerais](../AGENTS.md). Trabalho por tela ou jornada; homologação com Protótipo e Frontend + Mock. Backend opcional e integração real futura; Flutter suspenso. Acompanhar em `../central_execucao/JORNADAS.json`.
+
+## Referência anterior — histórica, não normativa
+Os comandos e detalhes abaixo são preservados para consulta; instruções de integração real, sequência, governança e estados anteriores não autorizam execução nesta fase.
+O texto abaixo é preservado para consulta. Afirmações sobre governança obrigatória, aprovação na Central de Padrões Visuais e status de implementação são históricas, não substituem a responsabilidade vigente.
+
 # AdvogadoJá Plus — aplicações
 
 Extraia a pasta `aplicacoes/` dentro de `projeto_16/` após fazer backup. Esta versão mantém as 37 rotas nativas da base de endpoints e separa duas APIs independentes. Não inclui builds, dependências instaladas, credenciais ou dados runtime.
@@ -43,3 +55,14 @@ Consulte [CHECKLIST_CONCLUSAO.md](docs/CHECKLIST_CONCLUSAO.md) e [inventário AJ
 
 ### Incremento AJ-01–04
 Consulte `docs/AJ01_AJ04_EVIDENCIAS.md`. O Mock entrega links fictícios de confirmação/recuperação pelo painel após aprovação; a conta somente é confirmada ao utilizar o link. Para o backend, configure textos/versões oficiais e relay HTTPS conforme `.env.example`. Sem homologação de serviços reais.
+
+
+## Instruções locais antigas — histórico não normativo
+
+Trecho histórico abaixo; em conflito com o ciclo atual, prevalecem as regras acima e da raiz. Restrições técnicas e de segurança continuam aplicáveis.
+
+# Entrada obrigatória — aplicações
+Leia CONTRATO_MOCK.md, os dois manuais em docs/, a matriz COMP e os AGENTS da raiz do Projeto 16. Preserve Q001–Q097, IDs e referência visual. O escopo vigente é conclusão incremental comercial por docs/CHECKLIST_CONCLUSAO.md; não declarar código parcial como concluído. Não criar fixtures operacionais em Next.js/Flutter, nem executar HTML como UI comercial. Não instalar versões sem COMP-001/002/003. Não promover o painel local a API ou expor dados administrativos. Não alterar contrato, seeds, testes ou referências para ocultar regressões. Divergência de autoridade: ver docs/FRONTEIRAS.md. Validar e registrar cada incremento na governança principal; nenhuma aprovação automática.
+
+## Atualização de topologia
+A orientação vigente do responsável é API Mock direta por padrão ou API backend real por configuração explícita. Não recriar o proxy anterior; ver docs/API_DUPLA.md. Preservar contrato comum, isolar cookies e dados, não expor chave administrativa ao frontend, não fabricar sucesso. COMP e conciliação formal permanecem pendentes.

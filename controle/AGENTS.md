@@ -1,0 +1,7 @@
+# Controle — instruções locais
+
+Leia [../AGENTS.md](../AGENTS.md) e README.md local. As 19 decisões da raiz prevalecem sobre referências históricas conflitantes.
+
+Atualizar decisões aprovadas, jornadas, estados e todas as ocorrências dos IDs; regenerar offline com gerar_offline.py e verificar sincronizar_documentacao.py --check quando compatível. Preservar motor independente. Registrar lacunas reais e suspender desenvolvimento se regra de negócio indefinida.
+
+Registrar evidências e pendências em `../central_execucao/JORNADAS.json` quando aplicável. Não declarar conclusão sem critérios da fase atual.
