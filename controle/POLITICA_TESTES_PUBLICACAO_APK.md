@@ -99,3 +99,9 @@ Casos a executar nos três ambientes, conforme aplicabilidade; nenhum caso novo 
 - DEC-ARQ-006 (095): Testar cliente envia e advogado específico aceita/recusa, pagamento, validações, convites, rastreabilidade, troca de adaptador e bloqueio em produção.
 - DEC-ARQ-007 (096): Testar cenário multiator, paridade, troca de repositório, cache e bloqueio em produção.
 - DEC-ARQ-008 (097): Comparar IDs, resultados funcionais, capturas e evidências; falha de paridade impede homologação.
+
+## Conciliação vigente — EVO-000008
+Testes de suporte: envio, protocolo, confirmação e respostas por e-mail; não exigir Meus Chamados, estados de chamado ou detalhe interno. Testar cotas provisórias de 100 e 200, capacidade de cinco e vigência por ciclo conforme DEC-PLA-007; valores comerciais e homologação ainda pendentes. Mock multiator e equivalência: DEC-ARQ-005 a 008. Consultar critérios vigentes na Central; capturas anteriores não comprovam aprovação funcional.
+
+## Cobertura J01–J11
+Executar os roteiros independentes e verificar entradas, saídas, retorno ao menu, permissões e eventos externos. H01 testa efeitos cruzados. Comparar resultados dos três ambientes; avanço guiado não é teste funcional. A cobertura do catálogo não comprova todos os estados ou transições.

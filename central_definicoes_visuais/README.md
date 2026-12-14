@@ -1,0 +1,9 @@
+# Central de definições visuais
+
+Central independente de consulta das 11 telas iniciais de abertura, entrada, cadastro e recuperação, selecionadas por ID no catálogo existente. A inclusão no catálogo de consulta não define permissões de acesso: algumas telas também participam de jornadas autenticadas.
+
+Execute `python central_definicoes_visuais/gerar.py` na raiz para gerar `data/index.json` e uma ficha por tela a partir dos JSONs modulares e metadados existentes. A central possui HTML, CSS e JavaScript próprios e lê somente as fichas geradas em execução; use um servidor local e abra `central_definicoes_visuais/index.html`.
+
+As fichas são projeções técnicas, não uma nova fonte de verdade ou aprovação. Consulte a Central de decisões para regras aprovadas, o Questionário para pendências e a Central de Padrões Visuais para revisão e aprovação. A fonte responsável continua em `prototipo/`; preserve IDs, componentes, contrato e motores independentes. A situação de implementação e a aprovação visual não são inferidas dos metadados.
+
+A ficha incorpora o hash da tela de origem, mas não garante atualização dos metadados ou componentes compartilhados. Regere após alterações e siga a sincronização de governança. A central oferece árvore, inspeção por elemento, estados, larguras e consulta ou download do contrato. A prévia é de inspeção, sem navegação funcional. O JSON pode ser alterado temporariamente na sessão, aplicado à prévia, restaurado, importado ou exportado como rascunho; nada é gravado na fonte oficial. Ao gerar, uma cópia do renderizador e dos estilos é materializada localmente na pasta da central; em execução ela não carrega o motor nem arquivos do Protótipo. A cópia gerada deve ser atualizada quando suas fontes mudarem. A comparação oficial e a aprovação visual permanecem na Central de Padrões Visuais.

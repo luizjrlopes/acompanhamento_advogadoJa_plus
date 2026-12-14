@@ -42,3 +42,6 @@ Para cada tela/estado, registre largura e altura, escala, visibilidade das regi�
 
 ## Qualidade visual em diferentes formatos
 Em larguras e alturas representativas, examine a tela em escala real e verifique equilíbrio entre regiões, agrupamento de textos e ações, largura de leitura, alinhamento, espaços vazios, enquadramento da imagem e acesso ao conteúdo. Uma ação não deve ficar afastada de seu contexto por um espaçador expansível sem justificativa visual. Reorganize apenas quando necessário, mantendo a hierarquia, os componentes e a identidade aprovados; não imponha uma única composição ou breakpoint a todas as telas. Teste conteúdo longo, alturas reduzidas, rolagem, acessibilidade e ausência de cortes.
+## Composição de Boas-vindas
+
+Na tela `welcome`, abaixo de 768 px a imagem precede o conteúdo na composição vertical. A partir de 768 px, a imagem fica à esquerda e o conteúdo à direita, com marca, título, descrição e ação agrupados e centralizados verticalmente. Preservar a identidade, o conteúdo e o destino de Continuar; permitir rolagem quando a altura disponível exigir.

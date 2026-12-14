@@ -14,7 +14,7 @@ Cada pasta possui `index.html` (estrutura), `style.css` (visual), `app.js` (comp
 As regras aprovadas estão na Central de decisões; telas e prévias não foram alteradas nesta atualização.
 
 ## Revisão visual sincronizada
-O módulo 05 (Todas as telas) contém 130 telas e 344 estados do Protótipo vigente no momento da atualização. São prévias HTML independentes, armazenadas no `05_Revisao_Visual/data.json`. A exportação individual incorpora o CSS e o código de revisão local, sem acessar arquivos do Protótipo. As larguras são reais; as quatro faixas responsivas derivam das regras atuais da referência. O catálogo permite abrir menus, seções e navegar por destinos explícitos; não compartilha a sessão simulada do Protótipo. Os demais módulos possuem definições independentes conciliadas com o mesmo inventário visual.
+O módulo 05 (Todas as telas) contém 130 telas e 332 estados do Protótipo vigente no momento da atualização. São prévias HTML independentes, armazenadas no `05_Revisao_Visual/data.json`. A exportação individual incorpora o CSS e o código de revisão local, sem acessar arquivos do Protótipo. As larguras são reais; as quatro faixas responsivas derivam das regras atuais da referência. O catálogo permite abrir menus, seções e navegar por destinos explícitos; não compartilha a sessão simulada do Protótipo. Os demais módulos possuem definições independentes conciliadas com o mesmo inventário visual. Meus Chamados e Detalhe do Chamado são históricos, fora dos roteiros ativos.
 
 O relatório `VALIDACAO_REVISAO_VISUAL.json` registra as capturas de referência usadas na geração. A geração offline do Controle continua sendo feita com `python gerar_offline.py`.
 
@@ -22,14 +22,17 @@ O relatório `VALIDACAO_REVISAO_VISUAL.json` registra as capturas de referência
 A Central de decisões possui uma base comum (produto, identidade visual, estados e permissões) e três macroseções técnicas: HTML/JSON/JS, React/Node/MongoDB e Flutter/Firebase. Um registro aprovado conserva seu ID e pode ter mais de um escopo. As futuras implementações não precisam reproduzir os motores ou o formato físico do protótipo HTML. Consulte `ARQUITETURA_TRES_PROTOTIPOS.md`.
 
 ## Documentação conciliada
-- Componentes: seis componentes e um macro layout; consumidores diretos e transitivos atualizados.
-- Definições: 130 telas, 344 estados, 15 blocos e 29 jornadas documentais (incluem acesso e recuperação do Cliente).
-- Central: 65 registros aprovados, separados por escopo.
-- Questionário: 97 questões, 57 cobertas por aprovações e 40 pendentes. Próxima questão: Q039. Q038 e Q040 conciliadas por decisões já aprovadas. Q094–Q097 permanecem abertas quanto a detalhes técnicos.
+- Componentes: sete componentes e um macro layout; consumidores diretos e transitivos atualizados.
+- Definições: 130 telas, 332 estados, 15 blocos e 11 jornadas oficiais + H01 transversal.
+- Central: 107 registros aprovados, separados por escopo.
+- Questionário: 97 questões respondidas; oito aprovações provisórias. Detalhes pendentes são discriminados por questão e na Central de Evolução. Q094–Q097 aprovadas quanto à estratégia; ferramentas e parâmetros técnicos ainda pendentes.
 - A base oficial não depende de respostas locais. Registro aprovado permanece somente leitura.
-- O módulo 05 permanece exatamente como na atualização visual anterior.
+- O módulo 05 preserva as capturas anteriores e indica referências legadas ou pendentes de adequação.
 
 Ver `ATUALIZACAO_DOCUMENTAL.md` e `VALIDACAO_DOCUMENTAL.json` para o escopo da atualização e testes.
 
 ## Governança e evolução
-A Central de evolução registra mudanças efetivamente realizadas, validações e pendências por ambiente. Use os procedimentos de `../governanca/README.md`. A Central de decisões continua sendo a autoridade de aprovação; o módulo 06 é a linha do tempo única das mudanças.
+A Central de evolução registra mudanças efetivamente realizadas, validações e pendências por ambiente. No projeto completo, use os procedimentos de `../governanca/README.md`. Para este Controle independente, execute `python sincronizar_documentacao.py` após curadoria e `python sincronizar_documentacao.py --check` para verificar projeções e cópia offline. A Central de decisões continua sendo a autoridade de aprovação; o módulo 06 é a linha do tempo única das mudanças.
+
+## Jornadas oficiais
+J01–J11 são a organização principal. Os roteiros são cenários independentes; o catálogo por bloco permanece disponível. H01 é homologação transversal. A correspondência histórica está em `study.journeyOrganization.mapping`. A migração não comprova transições reais.

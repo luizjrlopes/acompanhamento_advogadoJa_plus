@@ -947,6 +947,1116 @@
           "telas": 130,
           "estados": 332
         }
+      },
+      {
+        "id": "EVO-000008",
+        "data": "2026-12-14T00:00:00-03:00",
+        "titulo": "Conciliação documental após Q097",
+        "motivo": "Eliminar divergências entre Central, Questionário, blocos, telas e jornadas sem alterar aprovações.",
+        "descricao": "38 associações questão/tela conciliadas; 15 blocos regenerados; 97 respostas preservadas; roteiros de suporte ajustados. Capturas mantidas como referência anterior.",
+        "decisoes": [
+          "DEC-ID-001",
+          "DEC-SEG-001",
+          "DEC-ESC-003",
+          "DEC-ESC-004",
+          "DEC-BUS-007",
+          "DEC-ARQ-002",
+          "DEC-ARQ-004",
+          "DEC-PLA-001",
+          "DEC-PLA-007",
+          "DEC-SUP-001",
+          "DEC-SUP-002",
+          "DEC-ARQ-005",
+          "DEC-ARQ-006",
+          "DEC-ARQ-007",
+          "DEC-ARQ-008"
+        ],
+        "entidades": [
+          "client_support",
+          "law_support",
+          "lawyer_assinatura",
+          "plans",
+          "student_plan",
+          "support_contact",
+          "support_help",
+          "support_tickets",
+          "ticket_detail",
+          "ticket_sent"
+        ],
+        "ambientes": {
+          "controle": {
+            "status": "validado",
+            "nota": "Consistência estática verificada; seis módulos renderizados isoladamente sem erros. Carregador central por navegação real não testado.",
+            "evidencia": "sincronizar_documentacao.py --check; VALIDACAO_DOCUMENTAL.json"
+          },
+          "html": {
+            "status": "pendente",
+            "nota": "Sincronizar contratos, navegação e capturas a partir do Protótipo."
+          },
+          "react": {
+            "status": "futuro",
+            "nota": "Implementação e homologação pendentes."
+          },
+          "flutter": {
+            "status": "futuro",
+            "nota": "Implementação e homologação pendentes."
+          }
+        },
+        "validacao": [
+          "Verificação estrutural de referências e igualdade das projeções; arquivos visuais preservados.",
+          "Seis módulos renderizados em memória no Chromium sem erros de JavaScript; Q061 e rótulos legados conferidos.",
+          "Navegação real bloqueada pelo ambiente; não equivale à homologação do índice central ou do Protótipo."
+        ],
+        "pendencias": [
+          "Q042: Revisão jurídica da divulgação pública e moderação detalhada.",
+          "Q061: Preço/validade dos adicionais, contagem do responsável nos cinco integrantes, limites técnicos e homologação comercial.",
+          "Q062: Taxas, regras das lojas e homologação Stripe.",
+          "Q064: Reembolsos e contestações.",
+          "Q065: Antecedência do lembrete de vencimento.",
+          "Q066: Retenção e emissão fiscal.",
+          "Q070: Homologação API, autenticação integrada e progresso The Members.",
+          "Q071: Recuperação de progresso dependente da integração.",
+          "Q076: Desempates e algoritmo detalhado de distribuição.",
+          "Q078: Homologação da verificação de CNPJ.",
+          "Q079: Provedor, fontes, custo real e homologação IA.",
+          "Q081: Formatos/recursos de exportação e metadados disponíveis conforme fonte.",
+          "Q083: Limites técnicos por consulta e preço/validade de créditos adicionais.",
+          "Q086: Matriz de eventos por canal.",
+          "Q087: Prazo de retenção das notificações.",
+          "Q088: Matriz de finalidades e bases legais.",
+          "Q090: Homologação do e-mail e capacidade operacional.",
+          "Q091: Invalidação individual de sessões, especialmente no Firebase.",
+          "Q092: Critérios jurídicos de retenção.",
+          "Q093: Revisão jurídica, sucessão, vínculos e retenção.",
+          "Q094: Formato e versão do cenário JSON.",
+          "Q096: Biblioteca de estado Flutter.",
+          "Q097: Ferramentas e tolerâncias visuais.",
+          "Q002: Janela, atomicidade e persistência do limite de reenvio (detalhe técnico).",
+          "Adequar telas e motores do Protótipo; retirar rotas e atalhos obsoletos; regenerar capturas.",
+          "Conferir correspondência das fontes históricas sem referência direta; nenhuma nova decisão criada."
+        ],
+        "arquivos": [
+          {
+            "arquivo": "controle/02_Definicoes/data.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/03_Central_de_Decisoes/data.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/04_Questionario/app.js",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/04_Questionario/data.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/05_Revisao_Visual/data.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/05_Revisao_Visual/index.html",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/06_Central_de_Evolucao/app.js",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/06_Central_de_Evolucao/data.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/ARQUITETURA_TRES_PROTOTIPOS.md",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/ATUALIZACAO_DOCUMENTAL.md",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/LEIA-ME.md",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/POLITICA_TESTES_PUBLICACAO_APK.md",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/VALIDACAO_DOCUMENTAL.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/shared/offline.js",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/sincronizar_documentacao.py",
+            "operacao": "adicionado"
+          }
+        ],
+        "inventario": {
+          "telas": 130,
+          "estados": 332,
+          "roteirosVigentes": 107
+        },
+        "historico": {
+          "notasAnteriores": {
+            "DEC-ID-001": "Campos obrigatórios definidos em DEC-CAD-001 a DEC-CAD-010. Autorização interna de escritório e contratação de IA não definidas.",
+            "DEC-SEG-001": "Matriz sem OAB em DEC-OAB-002; vínculo exclusivo em DEC-ESC-003. Endpoints, regras físicas e gestão interna Q075 ainda não definidos.",
+            "DEC-ESC-003": "Matriz granular, saída do proprietário e transferência não aprovadas (Q075).",
+            "DEC-ESC-004": "Permissões detalhadas de envio e gestão de integrantes permanecem para Q075. Como proteção técnica a validar, ingresso deve exigir identidade autenticada e vínculo inequívoco com inscrição validada; não confiar no e-mail ou número isolado.",
+            "DEC-BUS-007": "Não altera obrigatoriedade de preenchimento anterior. A política detalhada de avaliações permanece Q042; Q036 define reciprocidade dos canais.",
+            "DEC-ARQ-002": "Não constitui aprovação de biblioteca de estado, fornecedor de mapas ou estrutura específica de integração. Q094–Q097 permanecem abertas quanto aos detalhes técnicos.",
+            "DEC-ARQ-004": "A aprovação de parâmetros não equivale a comprovação de custo/desempenho. Questões técnicas já abertas continuam abertas até decisão própria."
+          },
+          "registrosC01": [
+            {
+              "id": "C01-D01",
+              "title": "Sessão, perfil e entrada",
+              "text": "Substituída/conciliada pelas decisões vigentes abaixo (texto anterior preservado no ZIP de origem).\n\n- DEC-ID-001: Uma identidade, com perfis Cliente e Advogado simultâneos, menu dinâmico, Escritório dentro da Área Profissional e Área Estudante independente condicionada ao plano ativo. Uma conta, uma sessão, sem duplicação de identidade ou credenciais. Escritório é subordinado à Área Profissional; Estudante é uma área independente por direito de acesso. Ativar outro perfil não altera a identidade.\n- DEC-JOR-001: Cadastro comum único. Ao habilitar outro perfil, realizar somente seu onboarding, reaproveitando dados comuns; as áreas já habilitadas continuam disponíveis. Vale tanto Cliente → Advogado quanto Advogado → Cliente. Tentativa de novo cadastro com identidade existente deve orientar acesso à conta existente, não duplicá-la. A habilitação acontece após autenticação válida; não vincular perfil só com CPF/e-mail informado. Interromper o onboarding adicional não bloqueia áreas concluídas.\n- DEC-NAV-002: A Home inicial após o Login corresponde ao primeiro perfil cadastrado. Adicionar perfis, módulos ou mudar de área não altera a Home padrão. Cliente inicial → Home Cliente; Advogado inicial → Home Advogado. A área corrente é independente do perfil inicial.\n- DEC-SEG-001: O acesso e as operações dependem das permissões da respectiva área; possuir um perfil não concede todos os direitos de outra área ou de administração de escritório. Distinguir identidade, perfil inicial, contexto atual, vínculo, plano e permissão. Menu/header não substituem autorização da operação no sistema.",
+              "status": "approved"
+            },
+            {
+              "id": "C01-D02",
+              "title": "Persistência do onboarding",
+              "text": "Substituída/conciliada pelas decisões vigentes abaixo (texto anterior preservado no ZIP de origem).\n\n- DEC-JOR-002: Salvar somente etapas concluídas e retomar a primeira etapa incompleta, sem autosave de rascunho adicional. Etapa incompleta pode precisar ser preenchida novamente. Outro perfil já habilitado continua utilizável.",
+              "status": "approved"
+            },
+            {
+              "id": "C01-D03",
+              "title": "Componentes e títulos",
+              "text": "**Aprovada:** reutilizar os headers oficiais do projeto; não introduzir outra implementação de marca/header a partir do HTML auxiliar. Corrigir a apresentação do Plus conforme o componente oficial. Manter Splash e Boas-vindas sem header de navegação. Para as telas de onboarding, usar a variante autenticada de onboarding do Cliente, sem menu/notificações, e sua faixa de título, conforme o padrão existente. Não repetir o título da faixa no conteúdo de localização manual e de conclusão. Preservar texto útil e ações."
+            },
+            {
+              "id": "C01-D04",
+              "title": "Localização",
+              "text": "Substituída/conciliada pelas decisões vigentes abaixo (texto anterior preservado no ZIP de origem).\n\n- DEC-LOC-001: Para concluir o onboarding Cliente, escolher referência de busca por GPS, endereço residencial confirmado ou outro endereço manual. Não exigir GPS; se negado ou indisponível, usar uma opção manual.\n- DEC-LOC-002: Utilizar coordenadas do GPS ou geocodificação de endereço completo; não adotar o centro do município como referência padrão. ViaCEP para apoio ao endereço brasileiro e Geoapify na camada de geocodificação, com prioridade ao plano gratuito. Reutilizar coordenadas até alteração do endereço; permitir ajuste do ponto no mapa se impreciso.",
+              "status": "approved"
+            },
+            {
+              "id": "C01-D05",
+              "title": "Informe sua localização",
+              "text": "Substituída/conciliada pelas decisões vigentes abaixo (texto anterior preservado no ZIP de origem).\n\n- DEC-LOC-002: Utilizar coordenadas do GPS ou geocodificação de endereço completo; não adotar o centro do município como referência padrão. ViaCEP para apoio ao endereço brasileiro e Geoapify na camada de geocodificação, com prioridade ao plano gratuito. Reutilizar coordenadas até alteração do endereço; permitir ajuste do ponto no mapa se impreciso.",
+              "status": "approved"
+            },
+            {
+              "id": "C01-D06",
+              "title": "Confirme sua localização",
+              "text": "Substituída/conciliada pelas decisões vigentes abaixo (texto anterior preservado no ZIP de origem).\n\n- DEC-LOC-002: Utilizar coordenadas do GPS ou geocodificação de endereço completo; não adotar o centro do município como referência padrão. ViaCEP para apoio ao endereço brasileiro e Geoapify na camada de geocodificação, com prioridade ao plano gratuito. Reutilizar coordenadas até alteração do endereço; permitir ajuste do ponto no mapa se impreciso.",
+              "status": "approved"
+            },
+            {
+              "id": "C01-D07",
+              "title": "Preferências de contato (opcional)",
+              "text": "Substituída/conciliada pelas decisões vigentes abaixo (texto anterior preservado no ZIP de origem).\n\n- DEC-CLI-001: WhatsApp, ligação e e-mail opcionais, múltipla escolha, sem canal selecionado por padrão. Não autoriza marketing nem exposição automática do contato.",
+              "status": "approved"
+            },
+            {
+              "id": "C01-D08",
+              "title": "Onboarding concluído",
+              "text": "Substituída/conciliada pelas decisões vigentes abaixo (texto anterior preservado no ZIP de origem).\n\n- DEC-JOR-002: Salvar somente etapas concluídas e retomar a primeira etapa incompleta, sem autosave de rascunho adicional. Etapa incompleta pode precisar ser preenchida novamente. Outro perfil já habilitado continua utilizável.",
+              "status": "approved"
+            },
+            {
+              "id": "C01-P01",
+              "title": "Negou localização automática: deve informar município obrigatoriamente ou pode seguir sem localização?",
+              "text": "Substituída/conciliada pelas decisões vigentes abaixo (texto anterior preservado no ZIP de origem).\n\n- DEC-LOC-001: Para concluir o onboarding Cliente, escolher referência de busca por GPS, endereço residencial confirmado ou outro endereço manual. Não exigir GPS; se negado ou indisponível, usar uma opção manual.",
+              "status": "approved"
+            },
+            {
+              "id": "C01-P02",
+              "title": "Referência espacial para escolha manual: usar centro do município para raio inicial ou outra referência?",
+              "text": "Substituída/conciliada pelas decisões vigentes abaixo (texto anterior preservado no ZIP de origem).\n\n- DEC-LOC-002: Utilizar coordenadas do GPS ou geocodificação de endereço completo; não adotar o centro do município como referência padrão. ViaCEP para apoio ao endereço brasileiro e Geoapify na camada de geocodificação, com prioridade ao plano gratuito. Reutilizar coordenadas até alteração do endereço; permitir ajuste do ponto no mapa se impreciso.",
+              "status": "approved"
+            },
+            {
+              "id": "C01-P03",
+              "title": "Preferências de contato: iniciar com WhatsApp marcado, outro canal ou nenhum?",
+              "text": "Substituída/conciliada pelas decisões vigentes abaixo (texto anterior preservado no ZIP de origem).\n\n- DEC-CLI-001: WhatsApp, ligação e e-mail opcionais, múltipla escolha, sem canal selecionado por padrão. Não autoriza marketing nem exposição automática do contato.",
+              "status": "approved"
+            },
+            {
+              "id": "C01-P04",
+              "title": "Mesmo navegador e onboarding incompleto: retomar a última etapa ou iniciar a primeira aproveitando o rascunho?",
+              "text": "Substituída/conciliada pelas decisões vigentes abaixo (texto anterior preservado no ZIP de origem).\n\n- DEC-JOR-001: Cadastro comum único. Ao habilitar outro perfil, realizar somente seu onboarding, reaproveitando dados comuns; as áreas já habilitadas continuam disponíveis. Vale tanto Cliente → Advogado quanto Advogado → Cliente. Tentativa de novo cadastro com identidade existente deve orientar acesso à conta existente, não duplicá-la. A habilitação acontece após autenticação válida; não vincular perfil só com CPF/e-mail informado. Interromper o onboarding adicional não bloqueia áreas concluídas.\n- DEC-JOR-002: Salvar somente etapas concluídas e retomar a primeira etapa incompleta, sem autosave de rascunho adicional. Etapa incompleta pode precisar ser preenchida novamente. Outro perfil já habilitado continua utilizável.",
+              "status": "approved"
+            },
+            {
+              "id": "C01-P05",
+              "title": "Cadastro comum, documentos legais e tratamento de links inválidos/reutilizados",
+              "text": "Substituída/conciliada pelas decisões vigentes abaixo (texto anterior preservado no ZIP de origem).\n\n- DEC-CAD-001: Nome, sobrenome, CPF e nascimento obrigatórios; nome do meio, nome social, gênero, foto, nacionalidade e estado civil opcionais. Nome e sobrenome aceitam termos compostos. Nome completo é derivado, sem campo independente. RG não é solicitado no cadastro comum.\n- DEC-CAD-002: Remover nome de usuário do cadastro; utilizar e-mail para login e ID interno para referência da conta. \n- DEC-CAD-003: CPF único por identidade, normalizado e validado por dígitos verificadores, sem consulta oficial paga nem prova de titularidade na V1. Compartilhar CPF entre os perfis de uma conta. Validação matemática não comprova titularidade; tratar duplicidade sem vincular contas automaticamente.\n- DEC-CAD-004: Na V1, todos os perfis exigem idade mínima de 18 anos. \n- DEC-CAD-005: Celular obrigatório, Brasil como padrão, formato internacional E.164; sem autenticação ou verificação por SMS na V1. Validação de formato por biblioteca gratuita; permitir outros DDIs. Confirmação de e-mail permanece independente.\n- DEC-CAD-006: Endereço residencial obrigatório e privado, com estrutura internacional; reutilização de endereço em outros contextos depende de confirmação e gera cópia independente. País, CEP/código postal, logradouro, número ou S/N, complemento, bairro/distrito, região/UF e cidade conforme contexto do país. ViaCEP no Brasil com preenchimento manual quando indisponível. Endereço residencial não é automaticamente localização de busca, profissional, escritório ou fiscal.\n- DEC-CAD-007: Foto pessoal opcional e compartilhada entre áreas; iniciais quando ausente. Imagem institucional do escritório independente. \n- DEC-CAD-008: Mínimo de oito caracteres, sem exigências de composição e sem troca periódica obrigatória; 2FA fora da V1. Permitir colar, mostrar/ocultar, usar gerenciadores e confirmar a senha. Manter recuperação por e-mail conforme decisões de autenticação.\n- DEC-CAD-009: Termos e Política de Privacidade obrigatórios; exibir cada documento em modal e registrar aceites separadamente. Botão de aceite disponível sem exigir rolagem; marcar checkbox ao aceitar. Registrar versão, data/hora e conta para cada documento. Sem marketing, notícias ou ofertas na V1.\n- DEC-CAD-010: Dispensar uma definição funcional adicional para autoria/publicação de documentos legais: o responsável pelo produto escreverá e alterará os textos. A aplicação exibe os documentos e registra os aceites conforme DEC-CAD-009.\n- DEC-CAD-011: Abrir a tela original do bloco escolhido na revisão; ao continuar com dados válidos, retornar diretamente à revisão. Preservar os demais blocos. Aplicar também na revisão profissional.\n- DEC-CAD-012: Preservar dados preenchidos em falha e permitir nova tentativa segura, sem duplicar conta. Erros de campo retornam ao bloco afetado; duplicidade orienta login ou recuperação. Bloquear envios concorrentes e permitir continuidade segura.\n- DEC-AUTH-005: Link vencido/inválido: retornar ao Login e reenviar após credenciais válidas. E-mail já confirmado: orientar Login. Não liberar acesso a partir de link inválido. Reenvio condicionado a credenciais válidas e limites aplicáveis.",
+              "status": "approved"
+            },
+            {
+              "id": "C01-D09",
+              "title": "Recuperação de senha — padrão Cloud Expert e paralelo multiplataforma",
+              "status": "approved",
+              "text": "Substituída/conciliada pelas decisões vigentes abaixo (texto anterior preservado no ZIP de origem).\n\n- DEC-AUTH-006: Manter 60 minutos no Node e aceitar a validade nativa do Firebase, evitando Cloud Functions. Não forçar 60 minutos no Firebase. Preservar as regras de recuperação existentes."
+            },
+            {
+              "id": "C01-P06",
+              "title": "Recuperação Firebase: validade nativa versus prazo de 60 minutos",
+              "status": "approved",
+              "text": "Substituída/conciliada pelas decisões vigentes abaixo (texto anterior preservado no ZIP de origem).\n\n- DEC-AUTH-006: Manter 60 minutos no Node e aceitar a validade nativa do Firebase, evitando Cloud Functions. Não forçar 60 minutos no Firebase. Preservar as regras de recuperação existentes."
+            },
+            {
+              "id": "C01-D10",
+              "title": "Confirmação obrigatória do e-mail antes do primeiro acesso",
+              "status": "approved",
+              "text": "## Regra aprovada — confirmação antes do primeiro acesso\nA conta é criada pelo cadastro comum, mas seu e-mail deve ser confirmado antes de liberar o primeiro acesso à aplicação, inclusive onboarding e Home. Conta criada não equivale a conta verificada. Após confirmar o e-mail pelo link recebido, João retorna ao Login e utiliza suas credenciais, sem login automático. A checagem de confirmação integra a autenticação comum; não acrescentar escolha de perfil. A regra vale para o cadastro por e-mail; o tratamento de identidades Google/Apple permanece em C01-P05. Não alterar o fluxo de recuperação C01-D09 nem decidir a exceção de validade do Firebase C01-P06.\n\n## Proposta técnica para consolidação (não homologada)\nPreservar `registration_complete` e `login`, header/título oficiais. Informar na conclusão que é necessário confirmar o e-mail. Propor reenvio com proteção contra abuso, mensagens sem expor existência de contas, tratamento de link inválido/expirado e falha de envio; texto, prazo, tela/estado de confirmação e mecanismo de reenvio ainda não definidos. Não permitir acesso protegido somente porque o cadastro retornou sucesso. Verificação deve ser vinculada à identidade e ao e-mail atual, com autoridade na camada confiável. Não criar sessão de produto para conta não verificada.\n\n## Paralelo das três estruturas\n**HTML/JS:** usar o contrato visual existente e estado fictício `emailVerified`. Os quatro cenários positivos simulam o evento externo de confirmação ao avançar da conclusão ao Login; a passagem é uma ponte declarativa, não comprovação de envio ou abertura de link real. O Login simulado exige o estado verdadeiro. Cenários de reenvio e falha definidos em C01-D13; simulação declarativa não comprova envio real e o contador regressivo dinâmico não é suportado pelo motor atual.\n\n**Next.js / Node.js / MongoDB:** aproveitar infraestrutura de e-mail do C01-D09 (Nodemailer/SMTP Gmail, sujeita a cotas). Propor verificador aleatório de uso único, armazenado como hash e associado à identidade/e-mail, validade conferida na consulta ao banco, confirmação atômica e estado de e-mail verificado na camada de autenticação. Separar finalidade dos tokens de recuperação e de confirmação. API nega sessão protegida antes da verificação; sem cron, fila, Function ou serviço pago adicional. Validade do link de confirmação definida por plataforma em C01-D13; não confundir com C01-D09/C01-P06, que tratam de recuperação de senha. Rotas/payloads e persistência física serão consolidados posteriormente.\n\n**Flutter / Firebase:** priorizar `firebase_auth`, `sendEmailVerification()`, `emailVerified`, atualização do usuário (`reload`) e do ID token quando necessário. Usar confirmação nativa por link, com manipulação visual a definir, sem Cloud Functions nem duplicação de tokens ou status no Firestore. O Firebase Auth pode autenticar tecnicamente uma conta ainda não verificada: bloquear o acesso de produto e aplicar regras de segurança/autorizações confiáveis que exijam o claim `email_verified` nas operações protegidas; não confiar apenas na interface. Tratar reenvio e limites nativos. Sem ativar Blaze ou contratar serviços sem aprovação. Integração e paridade visual serão testadas na fase de implementação.\n\n## Matriz de impacto preliminar\nM01 ATUALIZAR estados e transições de cadastro concluído e Login; eventual destino do link a definir. M02 PRESERVAR header/título e padrões oficiais. M04 COMPLEMENTAR estado lógico de verificação do e-mail da identidade (ex.: `emailVerified` booleano inicialmente falso, metadados necessários de confirmação a avaliar); `users.email` existe e não há campo explícito de verificação no modelo atual; Firebase Auth é fonte do estado em sua plataforma. M10 ATUALIZAR blocos auth/signup, metadados e caminhos positivos por esta decisão. Front ATUALIZAR futuramente `aplicacoes/front/src/app/hooks/useScreen.ts`, rotas `/cadastro/concluido` e `/entrar` e serviços/guards afetados; Mock ATUALIZAR futuramente `aplicacoes/mock/runtime.mjs` e operações de autenticação/cadastro relacionadas, simulando verificação por conta. M05–M07/M09 COMPLEMENTAR rastreabilidade pelo ID C01-D10. M03 e M08 PRESERVAR. Não presumir novas rotas ou schema físico aprovados.\n\n## Critérios de aceite futuros\nCadastro cria conta não verificada; login com credenciais corretas mas e-mail não confirmado não libera área protegida; após confirmação válida, Login normal direciona ao onboarding ou Home conforme estado; links inválidos, expirados e reutilizados não concedem acesso; recuperação de senha continua independente; validar reenvio, cotas, regras de autorização e paridade visual. Sem serviço pago novo. Estado: definido, não consolidado, implementado ou homologado."
+            },
+            {
+              "id": "C01-D11",
+              "title": "Login — validações, mensagens e estados de autenticação",
+              "status": "approved",
+              "text": "## Definição funcional aprovada\nPreservar o formulário existente. E-mail vazio: “Informe seu e-mail.” E-mail inválido: “Informe um e-mail válido.” Senha vazia: “Informe sua senha.” E-mail ou senha incorretos (inclusive conta inexistente): “E-mail ou senha incorretos.” Credenciais corretas com e-mail não confirmado: “Confirme seu e-mail para acessar sua conta.” Disponibilizar ação de reenvio de confirmação nessa situação. Falha de conexão: “Não foi possível conectar. Tente novamente.” Autenticação em andamento: exibir carregamento e impedir cliques repetidos. Não revelar separadamente a inexistência da conta. Preservar C01-D01, D09 e D10. Reenvio disponível após credenciais válidas e e-mail não confirmado; detalhes operacionais aprovados em C01-D13. O tratamento de link inválido/reutilizado segue pendente em C01-P05. Login social e cadastro comum continuam em C01-P05.\n\n## Paralelo técnico — propostas para consolidação\n**HTML/JS:** preservar contrato e executor. Nos quatro retornos positivos ao Login, utilizar mensagem genérica nos checks de credenciais e mensagem aprovada de e-mail não confirmado; não modificar os avanços do Login inicial, que conduzem ao cadastro. Validações de formato, loading, falha de rede e ação de reenvio não são comprovadas pelo executor sequencial; registrar para futura homologação, sem alterar motor.\n\n**Next.js / Node.js / MongoDB:** validação de presença/formato no Front e API; não aplicar política de criação de senha ao Login. A API autentica antes de informar estado de confirmação; resposta genérica para conta inexistente/senha errada, sem divergência reveladora. Reenvio vinculado a prova de credenciais válidas, sem liberar sessão de produto; reaproveitar infraestrutura Nodemailer/SMTP e regras de proteção contra abuso. Mapear falhas de transporte e estado de carregamento no Front, sem novas dependências pagas. A política operacional do reenvio está definida em C01-D13; consolidação e testes permanecem futuros.\n\n**Flutter / Firebase:** usar validação local de presença/formato, `firebase_auth` e `signInWithEmailAndPassword`; mapear erros de credencial, inclusive conta inexistente, à mensagem genérica, e falhas de rede à mensagem aprovada. Após autenticação técnica válida, verificar `emailVerified`; bloquear área protegida e disponibilizar reenvio nativo `sendEmailVerification()` sem Cloud Functions, sem Firestore redundante e sem acesso de produto até confirmação, conforme C01-D10. Manter proteção por regras confiáveis e atualizar estado/token quando necessário. Respeitar cotas e limites nativos, não ativar Blaze. Loading no estado local da interface. Aplicar intervalo visual e limites nativos do provedor conforme C01-D13.\n\n## Curadoria e impactos\nM01 COMPLEMENTAR estados de erro/carregamento e reenvio de login; M02 PRESERVAR componentes compartilhados (avaliar variantes existentes antes de criar novas); M04 PRESERVAR modelagem atual nesta decisão, sem persistir estados efêmeros de formulário; ver C01-D10 para verificação. M10 ATUALIZAR metadados, bloco auth e mensagens dos checks existentes. Front/Mock ATUALIZAR posteriormente autenticação, tratamento de erros, estados e reenvio; M05–M07/M09 COMPLEMENTAR rastreabilidade e testes; M03/M08 PRESERVAR. Não criar tela, rota ou serviço pago por antecipação.\n\n## Critérios de aceite futuros\nVerificar cada mensagem aprovada, credenciais incorretas sem enumeração de conta, bloqueio de conta não verificada, reenvio sem acesso protegido, falha de conexão com nova tentativa, loading e bloqueio de cliques repetidos; preservar encaminhamento por perfil e onboarding. Validar nas três estruturas conforme suas capacidades. Estado definido, não consolidado, implementado ou homologado."
+            },
+            {
+              "id": "C01-D12",
+              "title": "Login social — adiado, botões visíveis e desabilitados",
+              "status": "approved",
+              "text": "## Decisão aprovada\nVersão inicial somente e-mail e senha. Preservar os dois botões Google e Apple, separador, textos e layout; ambos desabilitados, sem clique, autenticação ou chamada externa. Não remover os elementos nem contratar serviços. Implementação futura permanece pendente (P14-001/P14-002); roteiro abaixo é proposta técnica, não implementação autorizada.\n\n# Guia de implementação futura — Login Google e Apple\n\n**AdvogadoJá Plus · C01-D12 · P14-001 / P14-002**\n\nEstado: adiamento definido; implementação futura proposta, não autorizada nem homologada. A versão inicial utiliza exclusivamente e-mail e senha. Os botões Google e Apple e o separador continuam visíveis no Login, desabilitados e sem ações. Este roteiro é o detalhamento técnico da decisão C01-D12, não uma autorização de ativação. Revalidar SDKs, preços e regras das lojas quando a implementação for autorizada.\n\n## 1. Regras comuns e pré-requisitos\n\n1. Preservar a identidade visual, o header, a faixa de título e a composição do Login. Respeitar os requisitos de marca e acessibilidade de cada provedor ao ativar os botões; eventuais diferenças visuais exigem curadoria.\n2. Definir previamente o comportamento do primeiro acesso social, o vínculo com conta existente, a verificação do e-mail do provedor, os campos obrigatórios faltantes e a recuperação de acesso de contas sem senha. Não decidir essas questões silenciosamente. O perfil e o onboarding continuam sendo determinados pelo contexto da conta, nunca escolhidos no Login de uma conta existente.\n3. Usar a identidade estável do provedor (issuer + subject, ou UID do Firebase com vínculo nativo), não apenas e-mail. Evitar contas duplicadas. Para vincular uma conta existente, exigir prova confiável de posse das identidades conforme política aprovada; não mesclar automaticamente só por coincidência de e-mail. Considerar o comportamento automático de vínculo do Firebase com provedores confiáveis antes de escolher a política.\n4. Não usar a autenticação social para contornar confirmação de e-mail, cadastro comum, termos ou autorização do perfil. Tratar o e-mail privado da Apple (relay) e atributos ausentes; não presumir que nome/e-mail sejam sempre retornados.\n5. Usar HTTPS, validar credenciais na camada confiável e manter chaves privadas fora do cliente e do repositório. Separar ambientes de teste e produção. Não habilitar serviços pagos, Blaze ou adesão à Apple sem autorização.\n\n## 2. HTML / CSS / JavaScript — Estúdio e laboratório\n\n1. Preservar `pages.login`, nós `n22` (Google) e `n23` (Apple), `properties.disabled: true`, e o separador existente. O motor já interpreta a propriedade como botão nativo desabilitado e não conecta handlers de clique a esses nós.\n2. Somente após aprovação do fluxo social, declarar cenários de sucesso, cancelamento, falha, primeiro acesso, vínculo e retorno por referências de tela, estados e eventos fictícios. Não usar SDK real, credenciais, redirecionamentos externos ou banco remoto no laboratório.\n3. Avaliar se o executor sequencial suporta os novos cenários; registrar eventual extensão necessária separadamente, sem código executável dentro do JSON. Homologar navegação e paridade visual.\n\n## 3. Next.js / Node.js / MongoDB — Google\n\n1. No Google Cloud Console, configurar a tela de consentimento e o cliente OAuth para Web; cadastrar origens HTTPS autorizadas e redirecionamentos exatos conforme o modo escolhido. Usar apenas escopos de identidade necessários. Configurar usuários de teste e requisitos de publicação.\n2. No Next.js, integrar Google Identity Services (`https://accounts.google.com/gsi/client`), inicializar com o Client ID público e renderizar o botão oficial ou solução compatível com a marca. Tratar cancelamento e carregamento. Não usar o antigo Google Sign-In JS como padrão novo.\n3. Enviar a credencial ID token à API Node por HTTPS, com proteção CSRF/nonce conforme o fluxo. Proposta: instalar `google-auth-library` e utilizar `OAuth2Client.verifyIdToken({idToken, audience: GOOGLE_CLIENT_ID})`; verificar assinatura, emissor, audiência, validade e nonce quando aplicável. Não confiar em e-mail/nome enviados isoladamente pelo Front.\n4. Resolver a identidade por `sub` e emissor, aplicar as políticas aprovadas de vínculo, verificação e cadastro. Em MongoDB, avaliar uma relação de identidades externas com índice único por provedor/emissor e subject; criar somente na consolidação do M04. Não armazenar tokens de acesso se não houver necessidade.\n5. Reaproveitar a emissão de sessão, guards e roteamento por perfil/onboarding existentes; erros genéricos e proteção contra abuso. Testar antes de habilitar o botão.\n\n## 4. Next.js / Node.js / MongoDB — Apple\n\n1. Confirmar autorização de custo e pré-requisitos Apple Developer Program. Criar/associar App ID principal com Sign in with Apple, Services ID para Web, domínios e URLs de retorno. Gerar chave privada e guardar Team ID, Key ID, Services ID e chave exclusivamente em configuração segura do servidor (identificadores públicos conforme necessidade).\n2. Integrar Sign in with Apple JS no Next.js ou fluxo oficial de autorização; gerar `state` e `nonce` seguros, correlacionados à tentativa. Usar callback HTTPS compatível com a resposta Apple (`form_post` quando aplicável), com validação de state.\n3. Na API Node, trocar authorization code pelo endpoint de token da Apple usando client secret JWT assinado ES256 no servidor, conforme documentação vigente. Validar ID token usando chaves públicas oficiais, assinatura, issuer, audience, expiração e nonce; biblioteca JWT/JWKS como `jose` é candidata, não dependência instalada agora. Não logar tokens ou chaves.\n4. Identificar pelo subject Apple; tratar retorno inicial de nome, e-mail oculto/relay, conflitos e vínculo conforme política aprovada. Registrar remetentes do relay se forem necessários e tratar revogação/remoção de conta conforme requisitos aplicáveis.\n5. Reutilizar sessão, guards e regras de produto. Validar callback, expiração, replay, cancelamento e erros; habilitar apenas após aprovação e testes.\n\n## 5. Flutter / Firebase — Google\n\n1. Configurar projeto Firebase existente e apps Android/iOS/Web conforme alvos, com FlutterFire CLI/configuração gerada, identificadores corretos e arquivos de configuração oficiais. Confirmar que Spark atende ao caso; não habilitar faturamento.\n2. Habilitar Google em Authentication > Sign-in method somente na fase autorizada; cadastrar SHA-1/SHA-256 dos certificados Android pertinentes, incluindo assinatura de distribuição, e configurações OAuth/URL schemes no iOS quando necessárias.\n3. Integrar `firebase_auth` e `google_sign_in` nas versões compatíveis do projeto. Nas plataformas nativas, obter credencial Google e entregar ao Firebase com `GoogleAuthProvider.credential` e `signInWithCredential`; no Flutter Web, utilizar `GoogleAuthProvider` com popup ou redirect conforme SDK e ambiente. Usar a documentação da versão efetivamente instalada.\n4. Para vínculo explícito, usar mecanismos nativos de linking (`linkWithCredential` ou equivalentes suportados), com autenticação prévia e tratamento de conflito; verificar comportamentos automáticos do Auth. Usar UID como identidade de autenticação e reaproveitar perfil existente. Firestore apenas para dados de domínio necessários, nunca para duplicar senhas ou tokens do Auth.\n5. Aplicar regras de segurança confiáveis para dados protegidos, verificação de e-mail e autorização conforme decisões consolidadas; não confiar em flags locais. Testar estados e só então habilitar o botão.\n\n## 6. Flutter / Firebase — Apple\n\n1. Após autorização, configurar Apple Developer (App ID, capability Sign in with Apple no iOS/Xcode, Services ID/domínios/retorno e chave quando exigidos pelo alvo). Configurar provedor Apple no Firebase Auth; seguir o callback indicado pelo console para Web/Android. Não embutir chave privada no Flutter.\n2. Usar `firebase_auth` com `AppleAuthProvider` e `signInWithProvider` em plataformas nativas compatíveis, ou popup/redirect no Web, conforme documentação vigente. Se o SDK/alvo exigir fluxo nativo separado, avaliar `sign_in_with_apple` com nonce aleatório, hash e credencial Apple entregue ao Auth; não criar Cloud Function por padrão.\n3. Resolver UID e vínculo via mecanismos do Firebase Auth. Tratar relay, dados retornados só na primeira autorização, cancelamento, revogação e conflitos. Aplicar regras de cadastro, verificação e autorização de produto; não persistir tokens/senhas no Firestore.\n4. Testar em dispositivo e ambientes de distribuição pertinentes; conferir requisitos atuais da App Store, inclusive autenticação equivalente quando aplicável, e habilitar apenas com aceite.\n\n## 7. Custos, impactos e critérios de aceite\n\n- HTML: custo externo zero na simulação. Node: reaproveitar API e banco; bibliotecas candidatas gratuitas, infraestrutura sujeita a custos. Firebase: priorizar Auth nativo no Spark, sem Cloud Functions, sem duplicações no Firestore; confirmar cotas e condições antes de ativar. Apple Developer Program atualmente indica US$ 99/ano (ou valor local; possíveis isenções elegíveis). Nenhum custo ou contratação foi autorizado.\n- M01/M02: preservar catálogo e componentes atuais, documentar estado desabilitado; variantes de marca somente se necessárias. M04: preservar modelagem atual, analisar identidade/vínculo futuro. M10: decisão e roteiro. M05–M07/M09: acompanhar pendências P14-001/P14-002 e testes futuros. Front/Mock: preservados agora; atualização seletiva posterior. M03/M08: preservar.\n- Agora: botões e separador visíveis, botões sem clique ou foco de ativação, sem chamada externa, e-mail/senha e recuperação intactos. Futuro: testar sucesso, cancelamento, credencial inválida, replay, conta existente, e-mail privado, cadastro incompleto, autorização, erros de rede, regressão e custo. Só habilitar o provedor que estiver autorizado e homologado.\n\n## 8. Referências oficiais para a implementação\n\n- Google Identity Services — validação de token: https://developers.google.com/identity/gsi/web/guides/verify-google-id-token\n- Google — boas práticas: https://developers.google.com/identity/siwg/best-practices\n- Apple — configuração Web: https://developer.apple.com/help/account/capabilities/configure-sign-in-with-apple-for-the-web/\n- Apple — configuração do ambiente: https://developer.apple.com/documentation/signinwithapple/configuring-your-environment-for-sign-in-with-apple\n- Apple — programa e custos: https://developer.apple.com/help/account/membership/program-enrollment/\n- Firebase Flutter — identidade federada: https://firebase.google.com/docs/auth/flutter/federated-auth\n- Firebase Flutter — vínculo de contas: https://firebase.google.com/docs/auth/flutter/account-linking\n- Firebase Flutter — configuração: https://firebase.google.com/docs/auth/flutter/start\n"
+            },
+            {
+              "id": "C01-D13",
+              "title": "Reenvio e validade do link de confirmação de e-mail",
+              "status": "approved",
+              "text": "Substituída/conciliada pelas decisões vigentes abaixo (texto anterior preservado no ZIP de origem).\n\n- DEC-AUTH-001: Intervalo mínimo de 60 segundos entre reenvios de confirmação de e-mail. Apresentar a espera antes de disponibilizar novo reenvio. Preservar as demais regras de confirmação existentes.\n- DEC-AUTH-002: Limite de 5 envios por hora por conta no Node.js, respeitando os limites nativos no Firebase. Controle por conta no Node. Preservar cotas e mecanismos nativos do Firebase.\n- DEC-AUTH-003: Link de confirmação de e-mail válido por 24 horas no Node. Separar confirmação de e-mail da recuperação de senha. Não liberar acesso protegido sem confirmação válida.\n- DEC-AUTH-004: Informar envio aceito, orientar caixa de entrada e spam e tratar erro com nova tentativa. Não afirmar entrega efetiva do e-mail apenas pela aceitação da solicitação. Nova tentativa respeita intervalo e limite.\n- DEC-AUTH-005: Link vencido/inválido: retornar ao Login e reenviar após credenciais válidas. E-mail já confirmado: orientar Login. Não liberar acesso a partir de link inválido. Reenvio condicionado a credenciais válidas e limites aplicáveis."
+            }
+          ],
+          "roteirosAnteriores": [
+            {
+              "id": "C12.04",
+              "title": "Central de suporte",
+              "description": "Sequência existente no M5, derivada do catálogo M1. Os passos de ligação entre cenários são identificados; avanço guiado não comprova a transição funcional.",
+              "steps": [
+                {
+                  "id": "C12.04.01",
+                  "pageRef": "client_settings",
+                  "stateRef": 0,
+                  "title": "Configurações",
+                  "context": {
+                    "profile": "client",
+                    "profileLabel": "Cliente"
+                  },
+                  "route": "/cliente/configuracoes",
+                  "sourceRef": [
+                    0,
+                    5,
+                    3,
+                    0
+                  ],
+                  "sourceScenario": "Central de suporte",
+                  "sourceState": 0,
+                  "bridge": false,
+                  "data": {
+                    "v0_cap_14": true,
+                    "v0_cap_17": false,
+                    "v0_cap_20": false,
+                    "v0_cap_23": "18h às 21h",
+                    "v0_cap_39": true,
+                    "v0_cap_42": false
+                  },
+                  "lab": {
+                    "guided": true
+                  }
+                },
+                {
+                  "id": "C12.04.02",
+                  "pageRef": "client_support",
+                  "stateRef": 0,
+                  "title": "Suporte",
+                  "context": {
+                    "profile": "client",
+                    "profileLabel": "Cliente"
+                  },
+                  "route": "/cliente/configuracoes/suporte",
+                  "sourceRef": [
+                    0,
+                    5,
+                    3,
+                    1
+                  ],
+                  "sourceScenario": "Central de suporte",
+                  "sourceState": 0,
+                  "bridge": false,
+                  "data": {},
+                  "lab": {
+                    "guided": true
+                  }
+                },
+                {
+                  "id": "C12.04.03",
+                  "pageRef": "support_contact",
+                  "stateRef": 0,
+                  "title": "Falar com o suporte",
+                  "context": {
+                    "profile": "client",
+                    "profileLabel": "Cliente"
+                  },
+                  "route": "/cliente/configuracoes/suporte/contato",
+                  "sourceRef": [
+                    0,
+                    5,
+                    3,
+                    2
+                  ],
+                  "sourceScenario": "Central de suporte",
+                  "sourceState": 0,
+                  "bridge": false,
+                  "data": {
+                    "v0_cap_12": "Acesso e conta",
+                    "v0_cap_15": ""
+                  },
+                  "lab": {
+                    "guided": true
+                  }
+                },
+                {
+                  "id": "C12.04.04",
+                  "pageRef": "support_tickets",
+                  "stateRef": 0,
+                  "title": "Meus chamados",
+                  "context": {
+                    "profile": "client",
+                    "profileLabel": "Cliente"
+                  },
+                  "route": "/cliente/configuracoes/suporte/chamados",
+                  "sourceRef": [
+                    0,
+                    5,
+                    3,
+                    3
+                  ],
+                  "sourceScenario": "Central de suporte",
+                  "sourceState": 0,
+                  "bridge": false,
+                  "data": {},
+                  "lab": {
+                    "guided": true
+                  }
+                }
+              ],
+              "source": "dados/modulo_5/cronograma.json#review.lines/C12"
+            },
+            {
+              "id": "C12.05",
+              "title": "Meus chamados",
+              "description": "Sequência existente no M5, derivada do catálogo M1. Os passos de ligação entre cenários são identificados; avanço guiado não comprova a transição funcional.",
+              "steps": [
+                {
+                  "id": "C12.05.01",
+                  "pageRef": "client_support",
+                  "stateRef": 0,
+                  "title": "Suporte",
+                  "context": {
+                    "profile": "client",
+                    "profileLabel": "Cliente"
+                  },
+                  "route": "/cliente/configuracoes/suporte",
+                  "sourceRef": [
+                    0,
+                    5,
+                    4,
+                    0
+                  ],
+                  "sourceScenario": "Meus chamados",
+                  "sourceState": 0,
+                  "bridge": false,
+                  "data": {},
+                  "lab": {
+                    "guided": true
+                  }
+                },
+                {
+                  "id": "C12.05.02",
+                  "pageRef": "support_tickets",
+                  "stateRef": 0,
+                  "title": "Meus chamados",
+                  "context": {
+                    "profile": "client",
+                    "profileLabel": "Cliente"
+                  },
+                  "route": "/cliente/configuracoes/suporte/chamados",
+                  "sourceRef": [
+                    0,
+                    5,
+                    4,
+                    1
+                  ],
+                  "sourceScenario": "Meus chamados",
+                  "sourceState": 0,
+                  "bridge": false,
+                  "data": {},
+                  "lab": {
+                    "guided": true
+                  }
+                }
+              ],
+              "source": "dados/modulo_5/cronograma.json#review.lines/C12"
+            },
+            {
+              "id": "C12.06",
+              "title": "Central de ajuda",
+              "description": "Sequência existente no M5, derivada do catálogo M1. Os passos de ligação entre cenários são identificados; avanço guiado não comprova a transição funcional.",
+              "steps": [
+                {
+                  "id": "C12.06.01",
+                  "pageRef": "client_support",
+                  "stateRef": 0,
+                  "title": "Suporte",
+                  "context": {
+                    "profile": "client",
+                    "profileLabel": "Cliente"
+                  },
+                  "route": "/cliente/configuracoes/suporte",
+                  "sourceRef": [
+                    0,
+                    5,
+                    5,
+                    0
+                  ],
+                  "sourceScenario": "Central de ajuda",
+                  "sourceState": 0,
+                  "bridge": false,
+                  "data": {},
+                  "lab": {
+                    "guided": true
+                  }
+                },
+                {
+                  "id": "C12.06.02",
+                  "pageRef": "support_help",
+                  "stateRef": 0,
+                  "title": "Central de ajuda",
+                  "context": {
+                    "profile": "client",
+                    "profileLabel": "Cliente"
+                  },
+                  "route": "/cliente/configuracoes/suporte/ajuda",
+                  "sourceRef": [
+                    0,
+                    5,
+                    5,
+                    1
+                  ],
+                  "sourceScenario": "Central de ajuda",
+                  "sourceState": 0,
+                  "bridge": false,
+                  "data": {},
+                  "lab": {
+                    "guided": true
+                  }
+                }
+              ],
+              "source": "dados/modulo_5/cronograma.json#review.lines/C12"
+            },
+            {
+              "id": "C12.10",
+              "title": "Protocolo SUP-1042",
+              "description": "Sequência existente no M5, derivada do catálogo M1. Os passos de ligação entre cenários são identificados; avanço guiado não comprova a transição funcional.",
+              "steps": [
+                {
+                  "id": "C12.10.01",
+                  "pageRef": "ticket_detail",
+                  "stateRef": 0,
+                  "title": "Protocolo SUP-1042",
+                  "context": {
+                    "profile": "client",
+                    "profileLabel": "Cliente"
+                  },
+                  "route": "/cliente/suporte/protocolo-sup-1042",
+                  "sourceRef": [
+                    0,
+                    9,
+                    1,
+                    0
+                  ],
+                  "sourceScenario": "Protocolo SUP-1042",
+                  "sourceState": 0,
+                  "bridge": false,
+                  "data": {},
+                  "lab": {
+                    "guided": true
+                  }
+                }
+              ],
+              "source": "dados/modulo_5/cronograma.json#review.lines/C12"
+            },
+            {
+              "id": "C12.11",
+              "title": "Chamado enviado",
+              "description": "Sequência existente no M5, derivada do catálogo M1. Os passos de ligação entre cenários são identificados; avanço guiado não comprova a transição funcional.",
+              "steps": [
+                {
+                  "id": "C12.11.01",
+                  "pageRef": "ticket_sent",
+                  "stateRef": 0,
+                  "title": "Chamado enviado",
+                  "context": {
+                    "profile": "client",
+                    "profileLabel": "Cliente"
+                  },
+                  "route": "/cliente/suporte/chamado-enviado",
+                  "sourceRef": [
+                    0,
+                    9,
+                    2,
+                    0
+                  ],
+                  "sourceScenario": "Chamado enviado",
+                  "sourceState": 0,
+                  "bridge": false,
+                  "data": {},
+                  "lab": {
+                    "guided": true
+                  }
+                }
+              ],
+              "source": "dados/modulo_5/cronograma.json#review.lines/C12"
+            },
+            {
+              "id": "A14.04",
+              "title": "Suporte",
+              "description": "Sequência existente no M5, derivada do catálogo M1. Os passos de ligação entre cenários são identificados; avanço guiado não comprova a transição funcional.",
+              "steps": [
+                {
+                  "id": "A14.04.01",
+                  "pageRef": "lawyer_configuracoes",
+                  "stateRef": 0,
+                  "title": "Configurações",
+                  "context": {
+                    "profile": "lawyer",
+                    "profileLabel": "Advogado"
+                  },
+                  "route": "/advogado/configuracoes/configuracoes",
+                  "sourceRef": [
+                    1,
+                    6,
+                    3,
+                    0
+                  ],
+                  "sourceScenario": "Suporte",
+                  "sourceState": 0,
+                  "bridge": false,
+                  "data": {},
+                  "lab": {
+                    "guided": true
+                  }
+                },
+                {
+                  "id": "A14.04.02",
+                  "pageRef": "law_support",
+                  "stateRef": 0,
+                  "title": "Central de suporte",
+                  "context": {
+                    "profile": "lawyer",
+                    "profileLabel": "Advogado"
+                  },
+                  "route": "/advogado/configuracoes/central-de-suporte",
+                  "sourceRef": [
+                    1,
+                    6,
+                    3,
+                    1
+                  ],
+                  "sourceScenario": "Suporte",
+                  "sourceState": 0,
+                  "bridge": false,
+                  "data": {},
+                  "lab": {
+                    "guided": true
+                  }
+                },
+                {
+                  "id": "A14.04.03",
+                  "pageRef": "support_help",
+                  "stateRef": 0,
+                  "title": "Central de ajuda",
+                  "context": {
+                    "profile": "lawyer",
+                    "profileLabel": "Advogado"
+                  },
+                  "route": "/advogado/suporte/central-de-ajuda",
+                  "sourceRef": [
+                    1,
+                    6,
+                    3,
+                    2
+                  ],
+                  "sourceScenario": "Suporte",
+                  "sourceState": 0,
+                  "bridge": false,
+                  "data": {},
+                  "lab": {
+                    "guided": true
+                  }
+                },
+                {
+                  "id": "A14.04.04",
+                  "pageRef": "support_contact",
+                  "stateRef": 0,
+                  "title": "Falar com o suporte",
+                  "context": {
+                    "profile": "lawyer",
+                    "profileLabel": "Advogado"
+                  },
+                  "route": "/advogado/suporte/falar-com-o-suporte",
+                  "sourceRef": [
+                    1,
+                    6,
+                    3,
+                    3
+                  ],
+                  "sourceScenario": "Suporte",
+                  "sourceState": 0,
+                  "bridge": false,
+                  "data": {
+                    "v100_cap_10": "",
+                    "v100_cap_13": ""
+                  },
+                  "lab": {
+                    "guided": true
+                  }
+                },
+                {
+                  "id": "A14.04.05",
+                  "pageRef": "ticket_sent",
+                  "stateRef": 100,
+                  "title": "Chamado enviado",
+                  "context": {
+                    "profile": "lawyer",
+                    "profileLabel": "Advogado"
+                  },
+                  "route": "/advogado/suporte/chamado-enviado",
+                  "sourceRef": [
+                    1,
+                    6,
+                    3,
+                    4
+                  ],
+                  "sourceScenario": "Suporte",
+                  "sourceState": 0,
+                  "bridge": false,
+                  "data": {},
+                  "lab": {
+                    "guided": true
+                  }
+                }
+              ],
+              "source": "dados/modulo_5/cronograma.json#review.lines/A14"
+            },
+            {
+              "id": "A14.05",
+              "title": "Meus chamados",
+              "description": "Sequência existente no M5, derivada do catálogo M1. Os passos de ligação entre cenários são identificados; avanço guiado não comprova a transição funcional.",
+              "steps": [
+                {
+                  "id": "A14.05.01",
+                  "pageRef": "law_support",
+                  "stateRef": 0,
+                  "title": "Central de suporte",
+                  "context": {
+                    "profile": "lawyer",
+                    "profileLabel": "Advogado"
+                  },
+                  "route": "/advogado/configuracoes/central-de-suporte",
+                  "sourceRef": [
+                    1,
+                    6,
+                    4,
+                    0
+                  ],
+                  "sourceScenario": "Meus chamados",
+                  "sourceState": 0,
+                  "bridge": false,
+                  "data": {},
+                  "lab": {
+                    "guided": true
+                  }
+                },
+                {
+                  "id": "A14.05.02",
+                  "pageRef": "support_tickets",
+                  "stateRef": 0,
+                  "title": "Meus chamados",
+                  "context": {
+                    "profile": "lawyer",
+                    "profileLabel": "Advogado"
+                  },
+                  "route": "/advogado/suporte/meus-chamados",
+                  "sourceRef": [
+                    1,
+                    6,
+                    4,
+                    1
+                  ],
+                  "sourceScenario": "Meus chamados",
+                  "sourceState": 0,
+                  "bridge": false,
+                  "data": {},
+                  "lab": {
+                    "guided": true
+                  }
+                },
+                {
+                  "id": "A14.05.03",
+                  "pageRef": "ticket_detail",
+                  "stateRef": 100,
+                  "title": "Protocolo SUP-1042",
+                  "context": {
+                    "profile": "lawyer",
+                    "profileLabel": "Advogado"
+                  },
+                  "route": "/advogado/suporte/protocolo-sup-1042",
+                  "sourceRef": [
+                    1,
+                    6,
+                    4,
+                    2
+                  ],
+                  "sourceScenario": "Meus chamados",
+                  "sourceState": 0,
+                  "bridge": false,
+                  "data": {},
+                  "lab": {
+                    "guided": true
+                  }
+                }
+              ],
+              "source": "dados/modulo_5/cronograma.json#review.lines/A14"
+            }
+          ],
+          "observacoesAnteriores": {
+            "plans": [
+              {
+                "route": "/cliente/planos",
+                "profile": "cliente",
+                "state": 0,
+                "stateRef": 0,
+                "context": {},
+                "sourceVariant": "Plano Estudante",
+                "text": "AdvogadoJáPlus\nCLIENTE\n2\nPlanos e benefícios\nPagamento\nPlano Estudante\n\nR$ 19,90 · 08/12/2026\n\nPendente\n\nAguardando confirmação do pagamento.\n\nMinha assinatura ›\nVer planos ›"
+              },
+              {
+                "route": "/advogado/planos",
+                "profile": "advogado",
+                "state": 0,
+                "stateRef": 100,
+                "context": {},
+                "sourceVariant": "Contratar acesso à IA",
+                "text": "AdvogadoJáPlus\nADVOGADO\nPlanos e benefícios\nPlanos e benefícios\nPlanos e benefícios\nAdvogado Essencial\nR$ 49,90 / 30 dias\n\nRecursos da área Advogado.\n\nContratar\nOuro / Executivo\nR$ 79,90 / 30 dias\n\nRecursos da área Advogado.\n\nContratar\nAdvogado Plus\nR$ 99,90 / 30 dias\n\nRecursos da área Advogado.\n\nContratar\nOuro / Sociedade\nR$ 149,90 / 30 dias\n\nRecursos da área Advogado.\n\nContratar\nSociedade Plus\nR$ 199,90 / 30 dias\n\nRecursos da área Advogado.\n\nContratar\nPlano Estudante\nR$ 19,90 / 30 dias\n\nAcesso à Área Estudante após validação acadêmica.\n\nContratar\nCursos especializados\nR$ 19,90 / 30 dias\n\nRecurso adicional da assinatura.\n\nContratar\nCréditos de inteligência artificial\nR$ 19,90 / 30 dias\n\nRecurso adicional da assinatura.\n\nContratar\nPesquisa de jurisprudências\nR$ 24,90 / 30 dias\n\nPesquisa e leitura de jurisprudências.\n\nContratar\nDocumentos e contratos\nR$ 19,90 / 30 dias\n\nRecurso adicional da assinatura.\n\nContratar\nBiblioteca jurídica premium\nR$ 29,90 / 30 dias\n\nRecurso adicional da assinatura.\n\nContratar\nAdvogados adicionais\nR$ 39,90 / 30 dias\n\nRecurso adicional da assinatura.\n\nContratar\nBenefícios e seguros\nR$ 29,90 / 30 dias\n\nRecurso adicional da assinatura.\n\nContratar"
+              }
+            ],
+            "student_plan": [
+              {
+                "route": "/cliente/estudante/assinatura/planos-estudante",
+                "profile": "cliente",
+                "state": 0,
+                "stateRef": 0,
+                "context": {},
+                "sourceVariant": "Acesso restrito",
+                "text": "AdvogadoJáPlus\nCLIENTE\n2\nPlanos Estudante\nPlanos Estudante\nPlanos e benefícios\nPlano Estudante\nR$ 19,90 / 30 dias\n\nAcesso à Área Estudante após validação acadêmica.\n\nContratar"
+              },
+              {
+                "route": "/advogado/estudante/assinatura/planos-estudante",
+                "profile": "advogado",
+                "state": 0,
+                "stateRef": 100,
+                "context": {},
+                "sourceVariant": "Acesso restrito",
+                "text": "AdvogadoJáPlus\nADVOGADO\nPlanos Estudante\nPlanos Estudante\nPlanos e benefícios\nPlano Estudante\nR$ 19,90 / 30 dias\n\nAcesso à Área Estudante após validação acadêmica.\n\nContratar"
+              }
+            ],
+            "client_support": [
+              {
+                "route": "/cliente/configuracoes/suporte",
+                "profile": "cliente",
+                "state": 0,
+                "stateRef": 0,
+                "context": {},
+                "sourceVariant": "Central de ajuda",
+                "text": "AdvogadoJáPlus\nCLIENTE\n2\nSuporte\nSuporte\n\nAjuda e contato com a plataforma.\n\n← Configurações\nCentral de ajuda ›\n\nPerguntas frequentes e orientações.\n\nFalar com o suporte ›\n\nEnvie uma dúvida, problema ou relato.\n\nMeus chamados ›\n\nAcompanhe solicitações já enviadas."
+              }
+            ],
+            "support_contact": [
+              {
+                "route": "/cliente/configuracoes/suporte/contato",
+                "profile": "cliente",
+                "state": 0,
+                "stateRef": 0,
+                "context": {},
+                "sourceVariant": "Central de suporte",
+                "text": "AdvogadoJáPlus\nCLIENTE\n2\nFalar com o suporte\nFalar com o suporte\n← Suporte\nAssunto\nAcesso e conta\nBusca de profissionais\nSolicitações e contatos\nAvaliação\nDenúncia de conduta\nOutro\nMensagem\n\nVocê poderá acompanhar a resposta em Meus chamados.\n\nEnviar chamado\nCancelar"
+              },
+              {
+                "route": "/advogado/suporte/falar-com-o-suporte",
+                "profile": "advogado",
+                "state": 0,
+                "stateRef": 100,
+                "context": {},
+                "sourceVariant": "Suporte",
+                "text": "AdvogadoJáPlus\nADVOGADO\nFalar com o suporte\nFalar com o suporte\nAssunto\nMensagem\nEnviar chamado"
+              }
+            ],
+            "support_tickets": [
+              {
+                "route": "/cliente/configuracoes/suporte/chamados",
+                "profile": "cliente",
+                "state": 0,
+                "stateRef": 0,
+                "context": {},
+                "sourceVariant": "Meus chamados",
+                "text": "AdvogadoJáPlus\nCLIENTE\n2\nMeus chamados\nMeus chamados\n← Suporte\nNovo chamado\nSolicitações e contatos · Em análise\nAcesso e conta · Respondido"
+              },
+              {
+                "route": "/advogado/suporte/meus-chamados",
+                "profile": "advogado",
+                "state": 0,
+                "stateRef": 100,
+                "context": {},
+                "sourceVariant": "Meus chamados",
+                "text": "AdvogadoJáPlus\nADVOGADO\nMeus chamados\nMeus chamados\n\nNenhum chamado registrado.\n\nFalar com suporte ›"
+              }
+            ],
+            "support_help": [
+              {
+                "route": "/cliente/configuracoes/suporte/ajuda",
+                "profile": "cliente",
+                "state": 0,
+                "stateRef": 0,
+                "context": {},
+                "sourceVariant": "Central de ajuda",
+                "text": "AdvogadoJáPlus\nCLIENTE\n2\nCentral de ajuda\nCentral de ajuda\n← Suporte\nComo encontro um advogado?\nComo envio uma solicitação?\nQuando o contato é liberado?\nOnde acompanho minhas solicitações?\nComo encerro ou avalio uma experiência?\nComo atualizo meus dados?"
+              },
+              {
+                "route": "/advogado/suporte/central-de-ajuda",
+                "profile": "advogado",
+                "state": 0,
+                "stateRef": 100,
+                "context": {},
+                "sourceVariant": "Suporte",
+                "text": "AdvogadoJáPlus\nADVOGADO\nCentral de ajuda\nCentral de ajuda\nComo validar minha OAB?\nComo gerenciar meu plano?\nComo acompanhar uma solicitação?\nFalar com suporte ›"
+              }
+            ],
+            "ticket_detail": [
+              {
+                "route": "/cliente/suporte/protocolo-sup-1042",
+                "profile": "cliente",
+                "state": 0,
+                "stateRef": 0,
+                "context": {},
+                "sourceVariant": "Protocolo SUP-1042",
+                "text": "AdvogadoJáPlus\nCLIENTE\n2\nDetalhe do chamado\nProtocolo SUP-1042\n\nNenhum chamado registrado.\n\nFalar com suporte ›"
+              },
+              {
+                "route": "/advogado/suporte/protocolo-sup-1042",
+                "profile": "advogado",
+                "state": 0,
+                "stateRef": 100,
+                "context": {},
+                "sourceVariant": "Meus chamados",
+                "text": "AdvogadoJáPlus\nADVOGADO\nDetalhe do chamado\nProtocolo SUP-1042\n\nNenhum chamado registrado.\n\nFalar com suporte ›"
+              }
+            ],
+            "ticket_sent": [
+              {
+                "route": "/cliente/suporte/chamado-enviado",
+                "profile": "cliente",
+                "state": 0,
+                "stateRef": 0,
+                "context": {},
+                "sourceVariant": "Chamado enviado",
+                "text": "AdvogadoJáPlus\nCLIENTE\n2\nSuporte\nChamado enviado\n\nNenhum chamado registrado.\n\nFalar com suporte ›"
+              },
+              {
+                "route": "/advogado/suporte/chamado-enviado",
+                "profile": "advogado",
+                "state": 0,
+                "stateRef": 100,
+                "context": {},
+                "sourceVariant": "Suporte",
+                "text": "AdvogadoJáPlus\nADVOGADO\nSuporte\nChamado enviado\nAcesso à conta\n\nSolicito orientação sobre o acesso.\n\nSUP-1042 · Em análiseVer chamado ›\nFalar com suporte ›"
+              }
+            ],
+            "lawyer_assinatura": [
+              {
+                "route": "/advogado/assinatura/assinatura",
+                "profile": "advogado",
+                "state": 0,
+                "stateRef": 0,
+                "context": {},
+                "sourceVariant": "Contratar acesso à IA",
+                "text": "AdvogadoJáPlus\nADVOGADO\nAssinatura\nAssinatura\nAssinatura\n\nAtivo · Vigência até 07/01/2027\n\nCancelar assinatura\nVer planos ›Histórico ›"
+              }
+            ],
+            "law_support": [
+              {
+                "route": "/advogado/configuracoes/central-de-suporte",
+                "profile": "advogado",
+                "state": 0,
+                "stateRef": 0,
+                "context": {},
+                "sourceVariant": "Meus chamados",
+                "text": "AdvogadoJáPlus\nADVOGADO\nSuporte\nCentral de suporte\nCentral de ajuda ›\nFalar com suporte ›\nMeus chamados ›"
+              }
+            ]
+          },
+          "contextosQuestionarioAnteriores": {
+            "Q001": "",
+            "Q002": "",
+            "Q003": "",
+            "Q004": "",
+            "Q005": "",
+            "Q006": "",
+            "Q007": "",
+            "Q008": "",
+            "Q009": "",
+            "Q010": "",
+            "Q011": "",
+            "Q012": "",
+            "Q013": "",
+            "Q014": "",
+            "Q015": "",
+            "Q016": "",
+            "Q017": "",
+            "Q018": "",
+            "Q019": "",
+            "Q020": "",
+            "Q021": "",
+            "Q022": "",
+            "Q023": "",
+            "Q024": "A Home vigente apresenta título, filtros, mapa e lista por proximidade, nessa ordem. A localização já tem regra aprovada (DEC-LOC-001/002). Não se discute novamente a composição visual.",
+            "Q025": "A tela inicia com Todos, Todas as áreas e raio padrão. Possui seleção múltipla de áreas, Aplicar filtro e Limpar filtros; mapa e lista usam o mesmo recorte. Não é necessário exigir filtro para mostrar resultados.",
+            "Q026": "O controle atual apresenta essas três opções; a decisão DEC-DISP-003 define o raio presencial do advogado livre e o atendimento online sem limite de distância. Não confundir o filtro do Cliente com o raio configurado pelo profissional.",
+            "Q027": "Disponibilidade profissional manual/agenda (DEC-DISP-001), independente de conectividade; Q027 aprovada. OAB e modalidades seguem DEC-OAB-002/DEC-DISP-003.",
+            "Q028": "A referência obrigatória já pode vir de GPS ou endereço completo confirmado (DEC-LOC-001/002). A atualização de resultados da Home é distinta da mudança da referência geográfica. Regra aprovada em 11/12/2026; consultar decisões vinculadas e critérios de teste. A implementação continua sujeita à validação.",
+            "Q029": "O estado map_empty já apresenta mensagem de ausência de resultados e Alterar filtros. A busca online pode ter alcance diferente do presencial, conforme DEC-DISP-003. Regra aprovada em 11/12/2026; consultar decisões vinculadas e critérios de teste. A implementação continua sujeita à validação.",
+            "Q030": "O perfil mostra nome profissional, OAB validada, áreas, disponibilidade, resumo, formação/experiência e avaliações; WhatsApp e telefone ficam ocultos antes do aceite. A foto pessoal e a apresentação profissional seguem DEC-CAD-007 e DEC-PRO-002. Regra aprovada em 11/12/2026; consultar decisões vinculadas e critérios de teste. A implementação continua sujeita à validação.",
+            "Q031": "Os tipos já aparecem na Home e nas listas. A análise profissional informa que relato detalhado não é exigido antes do aceite. O fluxo atual libera a conversa profissional posteriormente; não inferir cobrança de honorários pelo app. Regra aprovada em 11/12/2026; consultar decisões vinculadas e critérios de teste. A implementação continua sujeita à validação.",
+            "Q032": "O perfil público já mostra a situação do contato (não solicitado, aguardando e aceito) e permite acompanhar/cancelar conforme estado. Regra aprovada em 11/12/2026; consultar decisões vinculadas e critérios de teste. A implementação continua sujeita à validação.",
+            "Q033": "Ciclo único aprovado em Q033 e complementado por Q034: seis estados, incluindo Expirada. A classificação visual Em andamento corresponde a Aceita.",
+            "Q034": "Q034 aprovada com expiração 30 minutos/24 horas, sem lembretes periódicos; não confundir com convite de escritório.",
+            "Q035": "A Home já é caixa de entrada de novas solicitações e mostra tempo decorrido e rótulos de tipo. A agenda e os limites OAB estão aprovados (DEC-DISP-001 e DEC-OAB-002). Regra aprovada em 11/12/2026; consultar decisões vinculadas e critérios de teste. A implementação continua sujeita à validação.",
+            "Q036": "Preferências opcionais no cadastro (DEC-CLI-001); Q036 aprovada exige interseção explícita para cada atendimento.",
+            "Q037": "Existem ações WhatsApp/ligação, aviso de saída e retorno. O aviso informa que honorários, documentos e condições são tratados entre as partes. O e-mail é uma preferência já prevista, mas sua ação precisa ser definida. Regra aprovada em 11/12/2026; consultar decisões vinculadas e critérios de teste. A implementação continua sujeita à validação.",
+            "Q038": "A interface já permite Continuar atendimento e Encerrar atendimento; a saída do aplicativo não comprova conversa realizada. Regra aprovada em 11/12/2026; consultar decisões vinculadas e critérios de teste. A implementação continua sujeita à validação. Conciliada por equivalência direta à Q037 (sem mudança de estado e sem registro de cada clique).",
+            "Q039": "A tela Recusar solicitação contém um seletor Motivo marcado obrigatório no JSON. A tela de recusa mostra status, mas não define a regra de exposição. A reprovação de OAB tem regra distinta (DEC-OAB-003).",
+            "Q040": "O perfil em espera permite cancelar; depois do aceite o fluxo possui Encerrar solicitação. Existe confirmação de cancelamento. Regra aprovada em 11/12/2026; consultar decisões vinculadas e critérios de teste. A implementação continua sujeita à validação. Conciliada pelas aprovações Q033/Q034: cancelamento somente pendente, encerramento após aceite; prazo respeitado.",
+            "Q041": "Cliente e Advogado têm ações de encerramento. No Cliente há motivos selecionáveis e observação opcional; o Advogado tem confirmação. As duas áreas precisam refletir o mesmo registro. Q033 já aprovou encerramento por qualquer parte; definir somente motivos e notificação.",
+            "Q042": "A tela vigente tem nota geral obrigatória para enviar, clareza e tempo de resposta, comentário opcional até 600 caracteres e Avaliar depois. O perfil público mostra médias e comentários. A avaliação não representa resultado jurídico.",
+            "Q043": "Aceite, recusa, cancelamento e encerramento existem nas duas áreas; uma sessão compartilhada de simulação não substitui controle de concorrência no backend.",
+            "Q044": "Há edição pessoal, acadêmica e profissional. Identidade única, CPF, foto e endereço seguem DEC-CAD-001/003/006/007; mudanças de OAB seguem DEC-OAB-004. Não reabrir esses requisitos.",
+            "Q045": "A edição do perfil contém e-mail; a autenticação usa e-mail sem username (DEC-CAD-002) e confirmação é obrigatória.",
+            "Q046": "O perfil profissional possui edição acadêmica e profissional; dados acadêmicos opcionais (DEC-PRO-001) e revalidação de OAB (DEC-OAB-004) permanecem inalterados.",
+            "Q047": "",
+            "Q048": "",
+            "Q049": "",
+            "Q050": "",
+            "Q051": "",
+            "Q052": "",
+            "Q053": "",
+            "Q054": "",
+            "Q055": "",
+            "Q056": "",
+            "Q057": "",
+            "Q058": "",
+            "Q059": "",
+            "Q060": "",
+            "Q061": "Catálogo aprovado; limites iniciais provisórios. Consultar DEC-PLA-001 e DEC-PLA-007.",
+            "Q062": "A tela lawyer_pagamento menciona Checkout Session e webhook assinado do Stripe; contratação Estudante é simulada. Nenhuma contratação real é presumida.",
+            "Q063": "Há estados de plano sem assinatura, pendente, ativo e vencido. A tela profissional prevê webhook assinado, enquanto Estudante pendente mantém conteúdo protegido. A Área Estudante exige plano ativo.",
+            "Q064": "A assinatura Estudante mostra estado, histórico e ações de contratar/reativar/gerenciar; condições comerciais ainda não aprovadas.",
+            "Q065": "Há estados pendente, ativo e vencido; acesso Estudante depende de plano ativo, mantendo consulta ao catálogo como fluxo demonstrado. Conta e perfis não se confundem com assinatura.",
+            "Q066": "Já existem históricos profissional e Estudante, com estados vazio e exemplos de registros. Valores e periodicidades dependem de Q061.",
+            "Q067": "Área Estudante independente dos perfis Cliente e Advogado, condicionada ao plano ativo. Dados acadêmicos, matrícula e modalidades de contratação continuam em suas questões específicas.",
+            "Q068": "A tela acadêmica Estudante possui instituição, curso, período, comprovante e estados de análise/recusa. Essa verificação é distinta dos dados acadêmicos opcionais do advogado (DEC-PRO-001).",
+            "Q069": "Catálogo e módulos podem ser consultados sem assinatura no fluxo atual; conteúdo protegido e Meus cursos dependem de autorização. DEC-ID-001 define acesso à Área Estudante pelo plano ativo; catálogo de apresentação não é acesso à área protegida.",
+            "Q070": "As telas Curso/Meus cursos indicam acesso externo à The Members, sem hospedar aulas. Há uma prévia de progresso; ela não comprova sincronização real.",
+            "Q071": "O estado restrito impede acesso a módulos; catálogo permanece disponível no fluxo de apresentação. Área Estudante exige plano ativo.",
+            "Q072": "",
+            "Q073": "",
+            "Q074": "",
+            "Q075": "DEC-ESC-003 fixa vínculo ativo único e papéis proprietário, administrador e integrante com OAB validada. Equipe jurídica e dados do integrante já têm telas.",
+            "Q076": "A tela possui seletor Estratégia com Distribuição manual como valor inicial. O escritório é parte da área profissional e não altera a identidade do advogado.",
+            "Q077": "Há gestão de distribuição e análise profissional. Permissões independentes por área estão aprovadas (DEC-SEG-001); possuir perfil ou vínculo não concede acesso geral.",
+            "Q078": "Proposta em conversa ainda não aprovada: permissões por campo, reautenticação e verificações de CNPJ/e-mail/telefone; não registrar como decisão.\nDecisão vigente: DEC-ESC-008. Consulte a Central; opções originais são históricas.",
+            "Q079": "IA Jurídica já possui consulta por texto, resultados, histórico, salvos e créditos. A interface alerta contra dados pessoais/sigilosos e não implica serviço de IA contratado.\nDecisão vigente: DEC-IA-001 (provisória). Consulte a Central; opções originais são históricas.",
+            "Q080": "A tela já esclarece que ausência na base não significa inexistência de jurisprudência. A navegação prevê nova pesquisa.\nDecisão vigente: DEC-IA-002 (provisória). Consulte a Central; opções originais são históricas.",
+            "Q081": "A leitura vigente mostra tribunal, identificação, data/relator quando disponível, síntese de referência, conferir fonte oficial, salvar e imprimir/PDF. Exemplos não são validação jurídica.\nDecisão vigente: DEC-IA-003 (provisória). Consulte a Central; opções originais são históricas.",
+            "Q082": "As telas Histórico e Salvos já existem. Consultas podem conter dados sensíveis; preferir minimização e evitar conteúdo sigiloso.\nDecisão vigente: DEC-IA-004 (provisória). Consulte a Central; opções originais são históricas.",
+            "Q083": "A tela Créditos exibe saldo demonstrativo de 100/100. Isso não aprova cota, preço ou reposição. O histórico registra consultas.\nDecisão vigente: DEC-IA-005 (provisória). Consulte a Central; opções originais são históricas.",
+            "Q084": "O catálogo possui tela Limite atingido e Créditos; o saldo é ilustrativo. O modelo comercial depende de Q061 e Q083.\nDecisão vigente: DEC-IA-006 (provisória). Consulte a Central; opções originais são históricas.",
+            "Q085": "Cliente tem Salvar preferências; profissional possui preferências operacionais. Configurações independentes e conta única seguem DEC-NAV-001/DEC-ID-001; retomada de onboarding por etapas não é política de preferências.\nDecisão vigente: DEC-CFG-001. Consulte a Central; opções originais são históricas.",
+            "Q086": "A central já possui notificações de solicitação e conta. DEC-OAB-003/004 exige notificar resultado/revogação; os demais eventos e canais devem ser definidos sem reabrir essas notificações obrigatórias.\nDecisão vigente: DEC-NOT-001. Consulte a Central; opções originais são históricas.",
+            "Q087": "O protótipo HTML já tem Todas/Não lidas, Marcar como lida, abertura e navegação para destinos mapeados; o contador acompanha a sessão. A decisão é sobre semântica e persistência comuns, não sobre reimplementar a abertura visual.\nDecisão vigente: DEC-NOT-002. Consulte a Central; opções originais são históricas.",
+            "Q088": "Consentimentos distingue registros de Termos/Privacidade de notificações operacionais e uso de localização. DEC-CAD-009 já define aceites obrigatórios separados. Não tratar ciência da política como consentimento genérico.\nDecisão vigente: DEC-CFG-002. Consulte a Central; opções originais são históricas.",
+            "Q089": "Cliente e Advogado já possuem Central de ajuda, Falar com suporte e Meus chamados. Não há necessidade de escolher novamente se existirão essas telas.\nDecisão vigente: DEC-SUP-001. Consulte a Central; opções originais são históricas.",
+            "Q090": "Falar com suporte possui Assunto e Mensagem obrigatórios; Meus chamados mostra protocolo e exemplos Em análise/Respondido. Há detalhe e confirmação de envio.\nDecisão vigente: DEC-SUP-002. Consulte a Central; opções originais são históricas.",
+            "Q091": "Existe confirmação de saída. DEC-JOR-002 determina persistir somente etapas concluídas, sem autosave adicional de rascunho. Não reabrir essa decisão nem manter dados sensíveis no dispositivo.\nDecisão vigente: DEC-AUTH-007. Consulte a Central; opções originais são históricas.",
+            "Q092": "O fluxo possui confirmação e registro de pedido, com acompanhamento pelo suporte. A política de identidade única permanece vigente.\nDecisão vigente: DEC-ACC-001. Consulte a Central; opções originais são históricas.",
+            "Q093": "A mesma conta pode ter Cliente/Advogado, assinatura Estudante e vínculo de escritório. Não confundir desativação de área com exclusão da identidade. A solicitação de exclusão já tem fluxo visual.\nDecisão vigente: DEC-ACC-002 (provisória). Consulte a Central; opções originais são históricas.",
+            "Q094": "O HTML já mantém estado compartilhado entre telas e permite reiniciar sessão. O Controle conserva prévias independentes. Cenários são dados fictícios, não dados reais. Diretrizes vigentes: DEC-ARQ-001/002/003 e DEC-INF-001/002. A tecnologia-base já foi aprovada; permanece aberta a estratégia técnica específica desta pergunta.\nDecisão vigente: DEC-ARQ-005. Consulte a Central; opções originais são históricas.",
+            "Q095": "A referência de acompanhamento usa Next.js/React e TypeScript com Mock. A base comum de design, estados e regras será preservada; integração real ainda não foi definida. Diretrizes vigentes: DEC-ARQ-001/002/003 e DEC-INF-001/002. A tecnologia-base já foi aprovada; permanece aberta a estratégia técnica específica desta pergunta.\nDecisão vigente: DEC-ARQ-006. Consulte a Central; opções originais são históricas.",
+            "Q096": "Flutter terá o mesmo design, permissões e estados comuns, com construção própria por widgets e serviços. Não presumir integração Firebase real nesta etapa. Diretrizes vigentes: DEC-ARQ-001/002/003 e DEC-INF-001/002. A tecnologia-base já foi aprovada; permanece aberta a estratégia técnica específica desta pergunta.\nDecisão vigente: DEC-ARQ-007. Consulte a Central; opções originais são históricas.",
+            "Q097": "A governança já separa ambientes, exige atualização de dependências, validação e registro central. O Controle e o HTML permanecem independentes; React/Node e Flutter são futuros. A decisão restante é a forma técnica dos testes. Diretrizes vigentes: DEC-ARQ-001/002/003 e DEC-INF-001/002. A tecnologia-base já foi aprovada; permanece aberta a estratégia técnica específica desta pergunta.\nDecisão vigente: DEC-ARQ-008. Consulte a Central; opções originais são históricas."
+          }
+        }
+      },
+      {
+        "id": "EVO-000009",
+        "data": "2026-12-14T00:00:00-03:00",
+        "titulo": "Adoção das 11 jornadas oficiais",
+        "motivo": "Aprovação expressa da reorganização sequencial",
+        "descricao": "11 jornadas oficiais + H01; 128 roteiros e 385 etapas. Origem mapeada; 128 telas vigentes cobertas, duas legadas preservadas.",
+        "decisoes": [
+          "DEC-JOR-003",
+          "DEC-ARQ-008"
+        ],
+        "entidades": [
+          "J01",
+          "J02",
+          "J03",
+          "J04",
+          "J05",
+          "J06",
+          "J07",
+          "J08",
+          "J09",
+          "J10",
+          "J11",
+          "H01"
+        ],
+        "ambientes": {
+          "controle": {
+            "status": "validado",
+            "nota": "Validação estrutural e projeções; navegação funcional não homologada."
+          },
+          "html": {
+            "status": "pendente",
+            "nota": "Aplicar ao protótipo real."
+          },
+          "react": {
+            "status": "futuro",
+            "nota": "Aplicar organização e testar."
+          },
+          "flutter": {
+            "status": "futuro",
+            "nota": "Aplicar organização e testar."
+          }
+        },
+        "validacao": [
+          "Preservação dos 152 pares tela/estado antes referenciados; 128 telas vigentes."
+        ],
+        "pendencias": [
+          "Validar transições reais, retornos ao menu e mudanças de contexto.",
+          "J06: homologar cenários compartilhados no contexto restrito; não conceder acesso indevido.",
+          "J10: verificar entrada efetiva no menu.",
+          "Mock multiator e paridade nos três ambientes ainda pendentes."
+        ]
       }
     ]
   }

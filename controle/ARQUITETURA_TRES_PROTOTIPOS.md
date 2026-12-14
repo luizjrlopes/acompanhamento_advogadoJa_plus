@@ -12,15 +12,15 @@ As decisões sobre identidade, perfis, permissões, jornadas, macro layout, apar
 | Serviços | Mesma regra de produto; implementação e recursos próprios de cada plataforma. |
 
 ## 01 — HTML/JSON
-Estrutura vigente do protótipo declarativo: contrato modular JSON, componentes, layout, motor de telas e motor do visualizador. Condições de sessão em memória são projetadas nas telas. A exportação autocontida não constitui segunda fonte de edição. O Controle é independente e possui suas próprias prévias, dados e código; a equivalência é validada por comparação.
+Estrutura vigente do protótipo declarativo: contrato modular JSON, componentes, layout, motor de telas e motor do visualizador. Condições de sessão em memória são projetadas nas telas. Importação/exportação manual de cenários fictícios versionados e reinício de sessão (DEC-ARQ-005); formato pendente. A exportação autocontida não constitui segunda fonte de edição. O Controle é independente e possui suas próprias prévias, dados e código; a equivalência é validada por comparação.
 
 ## 02 — React / Node / MongoDB
 Implementação futura tomando como referência a pasta de acompanhamento. O `aplicacoes/front/package.json` do ZIP de acompanhamento examinado declara Next.js 14, React 18, TypeScript, styled-components, Axios e scripts de Mock. Esses dados descrevem a referência existente, não uma aprovação automática de versões, bibliotecas ou serviços para o novo protótipo.
 
-Componentes React, navegação, estado, Mock, API Node, persistência e integrações são assuntos técnicos próprios. Escopos existentes `next`, `node` e `mongo` são associados a esta macroseção. Uma decisão que também alcance Firebase será visível na seção Flutter pelo mesmo ID.
+Aplicação única, Mock/API Node por configuração, contratos TypeScript comuns e migração por módulo (DEC-ARQ-006). Mock simula ações de terceiros, eventos, regras e notificações; painel central de testes identifica ator, registro e evento e não é disponibilizado em produção. Escopos existentes `next`, `node` e `mongo` são associados a esta macroseção. Uma decisão que também alcance Firebase será visível na seção Flutter pelo mesmo ID.
 
 ## 03 — Flutter / Firebase
-Implementação futura em Flutter, com composição por widgets e mecanismos próprios de navegação e estado. A semântica de tela, design e permissões é a mesma. Firebase é a tecnologia-base aprovada. Os escopos `flutter` e `firebase` pertencem a esta macroseção; a escolha de biblioteca de estado, estratégias de Mock e integração permanece sujeita a decisão. Não ativar serviços faturáveis sem autorização.
+Implementação futura em Flutter, com composição por widgets e mecanismos próprios de navegação e estado. A semântica de tela, design e permissões é a mesma. Firebase é a tecnologia-base aprovada. Os escopos `flutter` e `firebase` pertencem a esta macroseção; a biblioteca de estado permanece sujeita a decisão; Mock e integração progressiva foram aprovados em DEC-ARQ-007. Repositórios simulados/reais, painel multiator e integração progressiva por módulo (DEC-ARQ-007). Não ativar serviços faturáveis sem autorização.
 
 ## Regras de manutenção e homologação
 1. Separar decisões comuns de decisões específicas e não duplicar o registro aprovado.
@@ -37,6 +37,9 @@ Consultar DEC-ARQ-001 a 004: otimização de custos sem perda de qualidade, defi
 A regra DEC-ARQ-004 exige valores iniciais, fronteiras e comportamentos definidos antes de encerrar cada questão. Não confundir aprovação documental com testes de implementação.
 
 
-## Complemento aprovado — Q094–Q097
 
-Consultar DEC-ARQ-005 a 008 na Central de Decisões. Cenários fictícios importáveis/exportáveis no HTML; Mock multiator e painel de simulação nos ambientes React e Flutter, exclusivos de desenvolvimento/testes. Contratos comuns, adaptadores independentes, migração progressiva e evidências centralizadas. A implementação ainda é futura.
+## Equivalência e homologação (DEC-ARQ-008)
+IDs, contratos, cenários fictícios, resultados funcionais e capturas nas mesmas resoluções; motores independentes e evidências centralizadas. Ferramentas e tolerâncias pendentes. Implementação futura, não homologada.
+
+## Organização oficial das jornadas
+J01–J11 constituem a estrutura comum aos três ambientes. H01 permanece transversal. Roteiros, condições e estados são independentes da plataforma; eventos externos devem ser simuláveis pelo Mock multiator. Implementação e homologação pendentes.

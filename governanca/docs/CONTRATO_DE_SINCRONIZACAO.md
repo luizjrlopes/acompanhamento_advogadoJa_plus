@@ -12,3 +12,7 @@ A chave de tela, componente, jornada e estado é seu ID estável. As referência
 | Corrigir motor específico | Somente implementação/documentação técnica afetada; regenerar derivados e validar equivalência se houver impacto visual. |
 
 `sincronizar.py` calcula o impacto estrutural e aplica projeções mecânicas a partir das fontes. A regeneração da revisão é local e independente em execução. Não há sobrescrita bidirecional cega. Se uma questão ou jornada perder sua referência, corrija o vínculo com o significado vigente antes de aplicar. Remoção de fonte exige remoção das referências; ausência de arquivo não autoriza apagar histórico de decisão. Questões de produto pendentes continuam pendentes. Textos e destinos semânticos, variantes específicas e implementações futuras exigem revisão humana/Codex.
+
+## Central de definições visuais
+
+A central de consulta em `central_definicoes_visuais/` mantém fichas e uma cópia local de prévia para as 11 telas iniciais. Quando as telas, os metadados, layouts, componentes, assets, estilos ou o renderizador de origem mudarem, execute `python central_definicoes_visuais/gerar.py` para atualizar essa projeção e verifique sua correspondência. A geração é manual e não registra aprovação nem substitui a sincronização ou validação visual da governança. A execução da central usa somente seus arquivos locais; ela não consulta o motor do Protótipo em tempo de execução.
