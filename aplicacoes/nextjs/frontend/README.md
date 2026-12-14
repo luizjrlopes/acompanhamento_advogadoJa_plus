@@ -6,6 +6,10 @@ Preservar App Router, page.tsx servidor, main.tsx, TypeScript, Styled Components
 ## Fase atual
 Consultar [AGENTS.md](AGENTS.md) e [regras gerais](../../../AGENTS.md). Trabalho por tela ou jornada; homologação com Protótipo e Frontend + Mock. Backend opcional e integração real futura; Flutter suspenso. Acompanhar em `../../../central_execucao/JORNADAS.json`.
 
+## Operação independente nesta fase
+
+Instale com `npm ci`, copie `.env.example` para `.env.local`, configure `NEXT_PUBLIC_MOCK_API_URL` e inicie com `npm run dev`. Testes disponíveis: `npm run typecheck` e `npm run lint`; build nativo: `npm run build`, execução do build: `npm start`. O frontend usa somente o Mock; backend e MongoDB não são necessários. Para deploy independente no Netlify, selecione a pasta `aplicacoes/nextjs/frontend` como base, execute `npm run build` e use a integração nativa Next.js. Configure `NEXT_PUBLIC_API_MODE=mock` e `NEXT_PUBLIC_MOCK_API_URL` com a URL HTTPS do Mock de homologação antes do build: variáveis `NEXT_PUBLIC_` são incorporadas durante a compilação. Não coloque segredos nelas. O tempo de espera da API contempla o despertar do Render Free. A publicação e a integração remota ainda exigem validação.
+
 ## Referência anterior — histórica, não normativa
 Os comandos e detalhes abaixo são preservados para consulta; instruções de integração real, sequência, governança e estados anteriores não autorizam execução nesta fase.
 O texto abaixo é preservado para consulta. Afirmações sobre governança obrigatória, aprovação na Central de Padrões Visuais e status de implementação são históricas, não substituem a responsabilidade vigente.
