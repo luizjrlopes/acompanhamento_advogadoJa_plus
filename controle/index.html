@@ -1,2 +1,58 @@
-<!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>AdvogadoJá Plus · Controle central</title><link href="style.css" rel="stylesheet"/></head><body><header><button aria-expanded="true" aria-label="Alternar menu lateral" id="toggle">☰ Menu</button><div><div class="brand">AdvogadoJá <span>Plus</span></div><div class="sub">Controle central · revisão e documentação</div></div><div class="current" id="current">Visão geral</div></header><div class="layout"><aside aria-label="Menu central"><div class="tools"><strong>Navegação central</strong><input aria-label="Buscar na árvore" id="search" placeholder="Buscar módulos, telas, decisões…" type="search"/><div class="actions"><button id="expand">Expandir tudo</button><button id="collapse">Recolher tudo</button></div></div><div class="tree" id="tree"></div></aside><button aria-label="Fechar menu" class="backdrop"></button><main id="content"><section class="welcome" id="welcome"><h1>Controle do AdvogadoJá Plus</h1><p>Escolha um módulo ou um subitem no menu lateral. O conteúdo selecionado será exibido nesta área, sem repetir menus. As prévias das telas da aplicação permanecem separadas dos controles de revisão.</p><div class="quick" id="quick"></div></section></main></div><script src="shared/loader.js"></script><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <title>AdvogadoJá Plus · Controle central</title>
+    <link href="style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <header>
+      <button
+        aria-expanded="true"
+        aria-label="Alternar menu lateral"
+        id="toggle"
+      >
+        ☰ Menu
+      </button>
+      <div>
+        <div class="brand">AdvogadoJá <span>Plus</span></div>
+        <div class="sub">Controle central · revisão e documentação</div>
+      </div>
+      <div class="current" id="current">Visão geral</div>
+    </header>
+    <div class="layout">
+      <aside aria-label="Menu central">
+        <div class="tools">
+          <strong>Navegação central</strong
+          ><input
+            aria-label="Buscar na árvore"
+            id="search"
+            placeholder="Buscar módulos, telas, decisões…"
+            type="search"
+          />
+          <div class="actions">
+            <button id="expand">Expandir tudo</button
+            ><button id="collapse">Recolher tudo</button>
+          </div>
+        </div>
+        <div class="tree" id="tree"></div>
+      </aside>
+      <button aria-label="Fechar menu" class="backdrop"></button>
+      <main id="content">
+        <section class="welcome" id="welcome">
+          <h1>Controle do AdvogadoJá Plus</h1>
+          <p>
+            Escolha um módulo ou um subitem no menu lateral. O conteúdo
+            selecionado será exibido nesta área, sem repetir menus. As prévias
+            das telas da aplicação permanecem separadas dos controles de
+            revisão.
+          </p>
+          <div class="quick" id="quick"></div>
+        </section>
+      </main>
+    </div>
+    <script src="shared/loader.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

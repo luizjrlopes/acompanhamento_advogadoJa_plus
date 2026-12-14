@@ -1,5 +1,128 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Catálogo de telas</title><link rel="stylesheet" href="../shared/module.css" data-aj-shared>
-<link rel="stylesheet" href="style.css" data-aj-style>
-</head><body><header><h1>AdvogadoJá Plus · Controle visual</h1><p>Índice de telas e acesso às quatro áreas de controle</p></header><nav class="controle-nav" aria-label="Áreas do pacote"><a aria-current="page" href="index.html">05 · Índice das telas</a><a href="../01_Componentes/index.html">01 · Componentes</a><a href="../02_Definicoes/index.html">02 · Definições por bloco</a><a href="../03_Central_de_Decisoes/index.html">03 · Central de decisões</a><a href="../04_Questionario/index.html">04 · Questionário</a></nav><div id="controle-erro" class="controle-aviso controle-erro" role="alert" hidden></div><noscript><div class="controle-aviso">O catálogo está visível, mas as prévias e exportações precisam de JavaScript. Extraia o ZIP e abra este arquivo no navegador completo, não na prévia do compactador ou do aplicativo de arquivos.</div></noscript><div class="aj-index-shell"><aside id="aj-index-nav" aria-label="Telas por perfil e bloco"></aside><main><nav><a href="jornadas.html">Consultar jornadas e caminhos</a><a href="LEIA-ME.md">Instruções</a><a href="00_controle/dependencias.json">Mapa de dependências</a></nav><div class="stats"><div class="stat"><b>21</b>Compartilhadas · telas</div><div class="stat"><b>26</b>Cliente · telas</div><div class="stat"><b>43</b>Advogado · telas</div><div class="stat"><b>19</b>Escritório · telas</div><div class="stat"><b>12</b>Estudante · telas</div><div class="stat"><b>9</b>IA Jurídica · telas</div><div class="stat"><b>130</b>Telas distintas</div><div class="stat"><b>332</b>Estados</div></div><p class="muted">Prévias independentes da última captura disponível (não homologadas nesta atualização). Telas legadas e prévias pendentes de adequação estão identificadas no catálogo. Selecione uma tela, estado e formato; exporte o HTML individual sem depender do Protótipo.</p><div class="controls"><input id="search" placeholder="Buscar tela, ID, estado ou componente" aria-label="Buscar"><select id="profile"><option value="">Todas as áreas</option><option value="compartilhadas">Compartilhadas</option><option value="cliente">Cliente</option><option value="advogado">Advogado</option><option value="escritorio">Escritório</option><option value="estudante">Estudante</option><option value="ia_juridica">IA Jurídica</option></select><select id="comp"><option value="">Todos os componentes</option><option>brand</option><option>header</option><option>legal_draft</option><option>menu_drawer</option><option>plan_card</option><option>plan_detail</option><option>title_header</option></select></div><p id="count" class="muted"></p><div id="catalog"></div></main></div><dialog id="viewer"><div class="viewerbar"><strong id="viewtitle"></strong><label id="formatLabel">Largura <select id="reviewWidth" aria-label="Largura da prévia"><option value="320">320 px</option><option value="360">360 px</option><option value="390" selected>390 px</option><option value="540">540 px</option><option value="720">720 px</option><option value="1024">1024 px</option><option value="1280">1280 px</option><option value="auto">Adaptável</option></select></label><label id="heightLabel">Altura <select id="reviewHeight" aria-label="Altura da prévia"><option value="640">640 px</option><option value="780">780 px</option><option value="844" selected>844 px</option><option value="900">900 px</option></select></label><button id="backjourney" hidden>Voltar à jornada</button><button id="exporthtml">Exportar arquivo</button><button id="newtab">Abrir em nova aba</button><button id="closeviewer">Fechar ×</button></div><div class="viewerbody"><iframe id="viewframe" title="Prévia de tela" sandbox="allow-scripts allow-same-origin"></iframe><pre id="viewtext" hidden></pre></div></dialog><script type="application/json" id="index-data" data-aj-json></script>
-<script src="../shared/module-loader.js" data-aj-module="index"></script>
-</body></html>
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Catálogo de telas</title>
+    <link rel="stylesheet" href="../shared/module.css" data-aj-shared />
+    <link rel="stylesheet" href="style.css" data-aj-style />
+  </head>
+  <body>
+    <header>
+      <h1>AdvogadoJá Plus · Controle visual</h1>
+      <p>Índice de telas e acesso às quatro áreas de controle</p>
+    </header>
+    <nav class="controle-nav" aria-label="Áreas do pacote">
+      <a aria-current="page" href="index.html">05 · Índice das telas</a
+      ><a href="../01_Componentes/index.html">01 · Componentes</a
+      ><a href="../02_Definicoes/index.html">02 · Definições por bloco</a
+      ><a href="../03_Central_de_Decisoes/index.html"
+        >03 · Central de decisões</a
+      ><a href="../04_Questionario/index.html">04 · Questionário</a>
+    </nav>
+    <div
+      id="controle-erro"
+      class="controle-aviso controle-erro"
+      role="alert"
+      hidden
+    ></div>
+    <noscript
+      ><div class="controle-aviso">
+        O catálogo está visível, mas as prévias e exportações precisam de
+        JavaScript. Extraia o ZIP e abra este arquivo no navegador completo, não
+        na prévia do compactador ou do aplicativo de arquivos.
+      </div></noscript
+    >
+    <div class="aj-index-shell">
+      <aside id="aj-index-nav" aria-label="Telas por perfil e bloco"></aside>
+      <main>
+        <nav>
+          <a href="jornadas.html">Consultar jornadas e caminhos</a
+          ><a href="LEIA-ME.md">Instruções</a
+          ><a href="00_controle/dependencias.json">Mapa de dependências</a>
+        </nav>
+        <div class="stats">
+          <div class="stat"><b>21</b>Compartilhadas · telas</div>
+          <div class="stat"><b>26</b>Cliente · telas</div>
+          <div class="stat"><b>43</b>Advogado · telas</div>
+          <div class="stat"><b>19</b>Escritório · telas</div>
+          <div class="stat"><b>12</b>Estudante · telas</div>
+          <div class="stat"><b>9</b>IA Jurídica · telas</div>
+          <div class="stat"><b>130</b>Telas distintas</div>
+          <div class="stat"><b>332</b>Estados</div>
+        </div>
+        <p class="muted">
+          Prévias independentes da última captura disponível (não homologadas
+          nesta atualização). Telas legadas e prévias pendentes de adequação
+          estão identificadas no catálogo. Selecione uma tela, estado e formato;
+          exporte o HTML individual sem depender do Protótipo.
+        </p>
+        <div class="controls">
+          <input
+            id="search"
+            placeholder="Buscar tela, ID, estado ou componente"
+            aria-label="Buscar"
+          /><select id="profile">
+            <option value="">Todas as áreas</option>
+            <option value="compartilhadas">Compartilhadas</option>
+            <option value="cliente">Cliente</option>
+            <option value="advogado">Advogado</option>
+            <option value="escritorio">Escritório</option>
+            <option value="estudante">Estudante</option>
+            <option value="ia_juridica">IA Jurídica</option></select
+          ><select id="comp">
+            <option value="">Todos os componentes</option>
+            <option>brand</option>
+            <option>header</option>
+            <option>legal_draft</option>
+            <option>menu_drawer</option>
+            <option>plan_card</option>
+            <option>plan_detail</option>
+            <option>title_header</option>
+          </select>
+        </div>
+        <p id="count" class="muted"></p>
+        <div id="catalog"></div>
+      </main>
+    </div>
+    <dialog id="viewer">
+      <div class="viewerbar">
+        <strong id="viewtitle"></strong
+        ><label id="formatLabel"
+          >Largura
+          <select id="reviewWidth" aria-label="Largura da prévia">
+            <option value="320">320 px</option>
+            <option value="360">360 px</option>
+            <option value="390" selected>390 px</option>
+            <option value="540">540 px</option>
+            <option value="720">720 px</option>
+            <option value="1024">1024 px</option>
+            <option value="1280">1280 px</option>
+            <option value="auto">Adaptável</option>
+          </select></label
+        ><label id="heightLabel"
+          >Altura
+          <select id="reviewHeight" aria-label="Altura da prévia">
+            <option value="640">640 px</option>
+            <option value="780">780 px</option>
+            <option value="844" selected>844 px</option>
+            <option value="900">900 px</option>
+          </select></label
+        ><button id="backjourney" hidden>Voltar à jornada</button
+        ><button id="exporthtml">Exportar arquivo</button
+        ><button id="newtab">Abrir em nova aba</button
+        ><button id="closeviewer">Fechar ×</button>
+      </div>
+      <div class="viewerbody">
+        <iframe
+          id="viewframe"
+          title="Prévia de tela"
+          sandbox="allow-scripts allow-same-origin"
+        ></iframe>
+        <pre id="viewtext" hidden></pre>
+      </div>
+    </dialog>
+    <script type="application/json" id="index-data" data-aj-json></script>
+    <script src="../shared/module-loader.js" data-aj-module="index"></script>
+  </body>
+</html>
