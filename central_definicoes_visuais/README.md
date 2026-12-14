@@ -6,6 +6,9 @@ Segunda etapa visual. Manter contratos, elementos, propriedades e estados por ID
 ## Fase atual
 Consultar [AGENTS.md](AGENTS.md) e [regras gerais](../AGENTS.md). Trabalho por tela ou jornada; homologação com Protótipo e Frontend + Mock. Backend opcional e integração real futura; Flutter suspenso. Acompanhar em `../central_execucao/JORNADAS.json`.
 
+## Catálogo e prévia dirigidos por JSON
+`data/index.json` contém `telas` (cada item possui `id`, `nome` e `area`) e `areas` (ID para rótulo). Cadastre a ficha `data/<id>.json`, preservando `id` e os oito blocos em `tela`, e inclua-a no índice. `data/padroes_compartilhados.json` conserva a documentação estruturada das referências; `data/compartilhados.json` contém o schema, layouts e componentes usados pelo motor de prévia. Execute `python central_definicoes_visuais/gerar.py` na raiz para reconstruir `data/preview.json` a partir das fichas selecionadas; o comando valida IDs, preserva fichas e utiliza layouts e componentes de `data/compartilhados.json`, e resolve assets do catálogo modular na construção. A central não carrega o motor do Protótipo em execução. Uma ficha nova depende de componentes existentes em `data/compartilhados.json` e de referências válidas; modificações de componentes compartilhados exigem conciliação explícita. A consolidação identificada não é homologação visual.
+
 ## Referência anterior — histórica, não normativa
 Os comandos e detalhes abaixo são preservados para consulta; instruções de integração real, sequência, governança e estados anteriores não autorizam execução nesta fase.
 O texto abaixo é preservado para consulta. Afirmações sobre governança obrigatória, aprovação na Central de Padrões Visuais e status de implementação são históricas, não substituem a responsabilidade vigente.

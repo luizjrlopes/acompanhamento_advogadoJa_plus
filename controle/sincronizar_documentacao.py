@@ -45,7 +45,7 @@ def sync():
  if newhash!=q['hash']:q['previousHashes']=uniq(q.get('previousHashes',[])+[q['hash']]);q['hash']=newhash
  v['__catalog']['blocks']=copy.deepcopy(q['blocks']);
  if s.get('journeyOrganization'):
-  assert [j['id'] for j in s['journeys']]==[f'J{i:02}' for i in range(1,12)]+['H01']
+  assert [j['id'] for j in s['journeys']]==[row[1] for row in read('05_Revisao_Visual/visualizador_jornadas/data/index.json')['menu']], 'Índices de jornadas divergentes'
   v['__catalog']['journeys']=[{k:copy.deepcopy(j[k]) for k in ('id','title','group','paths')} for j in s['journeys']]
   assert {st['pageRef'] for j in s['journeys'] for pa in j['paths'] for st in pa['steps']}==set(b['pages'])-retired
 

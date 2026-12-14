@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Central de Execução · AdvogadoJá Plus</title>
   <link rel="stylesheet" href="../estilo.css" />
+  <link rel="stylesheet" href="estilo.css" />
+  <script defer src="app.js"></script>
 </head>
 <body>
   <header id="top"><a class="brand" href="../index.html">AdvogadoJá<sup>Plus</sup><small>PROJETO 16</small></a></header>
@@ -18,6 +20,11 @@
         <a href="FILA.json"><h2>Fila de tarefas</h2><p>Consulte o estado registrado dos itens.</p><span>Abrir fila →</span></a>
         <a href="evidencias/"><h2>Evidências</h2><p>Consulte os registros de execução.</p><span>Abrir evidências →</span></a>
       </div>
+      <section class="acompanhamento" aria-labelledby="acompanhamento-titulo">
+        <h2 id="acompanhamento-titulo">Acompanhamento por jornada</h2>
+        <p id="situacao" role="status">Carregando jornadas…</p>
+        <div id="jornadas"></div>
+      </section>
     </section>
   </main>
 </body>

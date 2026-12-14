@@ -1,0 +1,414 @@
+{
+  "id": "client_location_confirm",
+  "nome": "Confirme sua localização",
+  "fonte": "prototipo/telas/cliente/client_location_confirm.json",
+  "fonte_sha256": "8623516a11447890d87354419ba7c624ce2043ec7e1d7b86b28c7056fcf4ef91",
+  "rota": "/cliente/onboarding/confirme-sua-localizacao",
+  "situacao": "Definida · implementar",
+  "descricao": "Exibe cidade de query ou perfil e UF do perfil; pode misturar origens.",
+  "regra": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-LOC-001: Para concluir o onboarding Cliente, escolher referência de busca por GPS, endereço residencial confirmado ou outro endereço manual.\n- DEC-LOC-002: Utilizar coordenadas do GPS ou geocodificação de endereço completo; não adotar o centro do município como referência padrão.\n- DEC-JOR-002: Salvar somente etapas concluídas e retomar a primeira etapa incompleta, sem autosave de rascunho adicional.",
+  "proximo": "Preferências de contato",
+  "tela": {
+    "identity": {
+      "id": "client_location_confirm",
+      "type": "page",
+      "name": "Confirme sua localização"
+    },
+    "classification": {
+      "profileRef": "client",
+      "namespace": [
+        "client",
+        "onboarding",
+        "location_confirm"
+      ],
+      "journeys": []
+    },
+    "structure": [
+      {
+        "id": 0,
+        "elements": {
+          "id": "regions",
+          "type": "column",
+          "children": [
+            {
+              "id": "shared_header_grid_s0_0",
+              "componentRef": "header",
+              "properties": {
+                "layoutRegion": "header",
+                "subtitle": "Cliente",
+                "showMenu": false,
+                "showNotifications": false
+              }
+            },
+            {
+              "id": "shared_title_0",
+              "componentRef": "title_header",
+              "properties": {
+                "title": "Confirme sua localização",
+                "layoutRegion": "title"
+              }
+            },
+            {
+              "id": "onboard_body",
+              "type": "column",
+              "styleRefs": [
+                "root"
+              ],
+              "children": [
+                {
+                  "id": "heading",
+                  "type": "text",
+                  "text": "Você está nesta região?",
+                  "styleRefs": [
+                    "title"
+                  ]
+                },
+                {
+                  "id": "intro",
+                  "type": "text",
+                  "text": "Confira a cidade antes de continuar.",
+                  "styleRefs": [
+                    "body"
+                  ]
+                },
+                {
+                  "id": "location_card",
+                  "type": "column",
+                  "styleRefs": [
+                    "card"
+                  ],
+                  "children": [
+                    {
+                      "id": "pin",
+                      "type": "text",
+                      "text": "⌖",
+                      "styleRefs": [
+                        "icon"
+                      ]
+                    },
+                    {
+                      "id": "detected_city",
+                      "type": "text",
+                      "text": {
+                        "ref": "data.detectedCity"
+                      },
+                      "styleRefs": [
+                        "title"
+                      ]
+                    },
+                    {
+                      "id": "helper",
+                      "type": "text",
+                      "text": "Usaremos sua cidade para apresentar profissionais próximos.",
+                      "styleRefs": [
+                        "body"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "confirm_auto",
+                  "type": "button",
+                  "text": "Confirmar localização",
+                  "styleRefs": [
+                    "primary"
+                  ]
+                },
+                {
+                  "id": "change_city",
+                  "type": "button",
+                  "text": "Alterar cidade",
+                  "styleRefs": [
+                    "secondary"
+                  ]
+                },
+                {
+                  "id": "back_confirm",
+                  "type": "button",
+                  "text": "Voltar",
+                  "styleRefs": [
+                    "secondary"
+                  ]
+                }
+              ],
+              "properties": {
+                "layoutRegion": "main"
+              }
+            }
+          ]
+        },
+        "styles": {
+          "tokens": {},
+          "rules": {
+            "root": {
+              "width": "100%",
+              "gap": 14,
+              "fontFamily": "Inter, Segoe UI, Arial, sans-serif",
+              "color": "#172033",
+              "paddingBottom": 20
+            },
+            "title": {
+              "fontSize": 24,
+              "fontWeight": 800,
+              "color": "#10233f",
+              "lineHeight": "1.2"
+            },
+            "body": {
+              "fontSize": 13,
+              "lineHeight": "1.5",
+              "color": "#667085"
+            },
+            "label": {
+              "fontSize": 12,
+              "fontWeight": 700,
+              "color": "#10233f"
+            },
+            "card": {
+              "backgroundColor": "#ffffff",
+              "borderWidth": 1,
+              "borderColor": "#dbe3ee",
+              "borderRadius": 14,
+              "padding": 16,
+              "gap": 10,
+              "width": "100%"
+            },
+            "input": {
+              "width": "100%",
+              "minHeight": 48,
+              "borderRadius": 10,
+              "borderWidth": 1,
+              "borderColor": "#dbe3ee",
+              "padding": 10,
+              "fontSize": 14,
+              "backgroundColor": "#ffffff",
+              "color": "#10233f"
+            },
+            "primary": {
+              "width": "100%",
+              "minHeight": 48,
+              "borderRadius": 11,
+              "padding": 12,
+              "backgroundColor": "#10233f",
+              "color": "#ffffff",
+              "fontSize": 14,
+              "fontWeight": 800
+            },
+            "secondary": {
+              "width": "100%",
+              "minHeight": 46,
+              "borderRadius": 11,
+              "padding": 12,
+              "backgroundColor": "#ffffff",
+              "color": "#10233f",
+              "borderWidth": 1,
+              "borderColor": "#cbd5e1",
+              "fontSize": 13,
+              "fontWeight": 700
+            },
+            "icon": {
+              "fontSize": 34,
+              "fontWeight": 800,
+              "color": "#b88932",
+              "textAlign": "center"
+            },
+            "notice": {
+              "backgroundColor": "#f8fafc",
+              "borderWidth": 1,
+              "borderColor": "#dbe3ee",
+              "borderRadius": 12,
+              "padding": 12,
+              "gap": 8,
+              "width": "100%"
+            }
+          }
+        }
+      }
+    ],
+    "states": [
+      {
+        "id": 0,
+        "name": "Inicial",
+        "structureRef": 0,
+        "navigationRef": 0,
+        "conditions": []
+      }
+    ],
+    "navigation": [
+      {
+        "id": 0,
+        "exits": []
+      }
+    ],
+    "interactions": [],
+    "data": {
+      "values": {
+        "detectedCity": "Cidade — UF (a identificar)"
+      },
+      "local": {}
+    },
+    "mocks": []
+  },
+  "consolidacao_visual": {
+    "fontes": [
+      "controle/05_Revisao_Visual/visualizador_jornadas/data/",
+      "controle/02_Definicoes/data.json#/embedded-study/pages/client_location_confirm",
+      "controle/03_Central_de_Decisoes/data.json",
+      "controle/04_Questionario/data.json",
+      "prototipo/telas/cliente/client_location_confirm.json"
+    ],
+    "situacao": "identificado_na_referencia",
+    "jornadas": {
+      "J03": [
+        {
+          "estado": 0,
+          "nome": "Inicial",
+          "chave": "client_location_confirm:0",
+          "roteiro": "principal-onb",
+          "passo": "principal-11"
+        },
+        {
+          "estado": 0,
+          "nome": "Inicial",
+          "chave": "client_location_confirm:0",
+          "roteiro": "manual-onb",
+          "passo": "manual-12"
+        },
+        {
+          "estado": 0,
+          "nome": "Inicial",
+          "chave": "client_location_confirm:0",
+          "roteiro": "negada-onb",
+          "passo": "negada-13"
+        },
+        {
+          "estado": 0,
+          "nome": "Inicial",
+          "chave": "client_location_confirm:0",
+          "roteiro": "alterar-onb",
+          "passo": "alterar-11"
+        },
+        {
+          "estado": 0,
+          "nome": "Inicial",
+          "chave": "client_location_confirm:0",
+          "roteiro": "alterar-onb",
+          "passo": "alterar-13"
+        }
+      ]
+    },
+    "padroes_compartilhados": [
+      "base",
+      "header",
+      "title_header"
+    ],
+    "estados_controle": [
+      {
+        "id": 0,
+        "name": "Inicial",
+        "structureRef": 0,
+        "navigationRef": 0,
+        "conditions": []
+      }
+    ],
+    "capturas_controle": [
+      {
+        "estado": 0,
+        "nome": "Inicial",
+        "sha256_html": "7515cc627f57b19d898dcf820b22b41acf89053cef651dfe319b792535f8d2a5",
+        "regioes": [
+          {
+            "elemento": "div",
+            "id": "base",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: 100%; min-width: 0px; min-height: 0px; position: relative; background-color: rgb(238, 242, 246);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 64px; padding: 10px 18px; align-items: center; gap: 10px; background-color: rgb(16, 35, 63); color: rgb(255, 255, 255); flex-shrink: 0;",
+            "papel": "banner",
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 40px; padding: 9px 18px; align-items: center; flex-shrink: 0; background-color: rgb(255, 255, 255); border-bottom: 1px solid rgb(219, 227, 238);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "main_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; min-height: 0px; flex-grow: 1; flex-basis: 0%; overflow: hidden auto; padding: 20px 18px 24px; margin: 0px;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "footer_region",
+            "estilo_inline": "box-sizing: border-box; display: none; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "overlay_region",
+            "estilo_inline": "box-sizing: border-box; position: absolute; inset: 0px; z-index: 100; pointer-events: none;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          }
+        ],
+        "textos_encontrados": [
+          "AdvogadoJá",
+          "Plus",
+          "Cliente",
+          "Confirme sua localização",
+          "Você está nesta região?",
+          "Confira a cidade antes de continuar.",
+          "⌖",
+          "Cidade — UF (a identificar)",
+          "Usaremos sua cidade para apresentar profissionais próximos.",
+          "Confirmar localização",
+          "Alterar cidade",
+          "Voltar"
+        ],
+        "fonte": "controle/05_Revisao_Visual/visualizador_jornadas/data/J03.json",
+        "chave": "client_location_confirm:0"
+      }
+    ],
+    "responsividade_declarada_controle": [],
+    "decisoes_aprovadas": [
+      "DEC-JOR-002",
+      "DEC-LOC-002"
+    ],
+    "divergencia_contrato_controle_prototipo": false,
+    "divergencia_nota": null,
+    "validacao_visual": "pendente",
+    "validacao_funcional": "pendente",
+    "observacao": "Estilos das capturas são observações na prévia; não são regras universais. Conteúdo da main foi conservado; refinamento futuro.",
+    "campos_divergentes_controle_prototipo": []
+  }
+}

@@ -562,5 +562,144 @@
       "operations": []
     },
     "mocks": []
+  },
+  "consolidacao_visual": {
+    "fontes": [
+      "controle/05_Revisao_Visual/visualizador_jornadas/data/",
+      "controle/02_Definicoes/data.json#/embedded-study/pages/welcome",
+      "controle/03_Central_de_Decisoes/data.json",
+      "controle/04_Questionario/data.json",
+      "prototipo/telas/compartilhadas/welcome.json"
+    ],
+    "situacao": "identificado_na_referencia",
+    "jornadas": {
+      "J01": [
+        {
+          "estado": 0,
+          "nome": "Inicial",
+          "chave": "welcome:0",
+          "roteiro": "principal-cad",
+          "passo": "principal-02"
+        },
+        {
+          "estado": 0,
+          "nome": "Inicial",
+          "chave": "welcome:0",
+          "roteiro": "A01.01-cad",
+          "passo": "A01.01.02"
+        }
+      ],
+      "J04": [
+        {
+          "estado": 0,
+          "nome": "Inicial",
+          "chave": "welcome:0",
+          "roteiro": "C02.01",
+          "passo": "C02.01.02"
+        }
+      ],
+      "J07": [
+        {
+          "estado": 0,
+          "nome": "Inicial",
+          "chave": "welcome:0",
+          "roteiro": "A03.01",
+          "passo": "A03.01.02"
+        }
+      ]
+    },
+    "padroes_compartilhados": [
+      "base"
+    ],
+    "estados_controle": [
+      {
+        "id": 0,
+        "name": "Inicial",
+        "conditions": [],
+        "structureRef": 0,
+        "navigationRef": 0
+      }
+    ],
+    "capturas_controle": [
+      {
+        "estado": 0,
+        "nome": "Inicial",
+        "sha256_html": "d6313e464ae0b7540b218995ddda9863c912127ddabd6cf3306cadb70d5e4536",
+        "regioes": [
+          {
+            "elemento": "div",
+            "id": "base",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: 100%; min-width: 0px; min-height: 0px; position: relative; background-color: rgb(238, 242, 246);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_region",
+            "estilo_inline": "box-sizing: border-box; display: none; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_region",
+            "estilo_inline": "box-sizing: border-box; display: none; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "main_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; min-height: 0px; flex-grow: 1; flex-basis: 0%; overflow: hidden auto; padding: 0px; margin: 0px;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "footer_region",
+            "estilo_inline": "box-sizing: border-box; display: none; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "overlay_region",
+            "estilo_inline": "box-sizing: border-box; position: absolute; inset: 0px; z-index: 100; pointer-events: none;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          }
+        ],
+        "textos_encontrados": [
+          "AdvogadoJá",
+          "Plus",
+          "Olá! Bem-vindo ao AdvogadoJáPlus",
+          "Conectamos pessoas e profissionais da advocacia de forma simples e segura.",
+          "Continuar"
+        ],
+        "fonte": "controle/05_Revisao_Visual/visualizador_jornadas/data/J01.json",
+        "chave": "welcome:0"
+      }
+    ],
+    "responsividade_declarada_controle": [],
+    "decisoes_aprovadas": [],
+    "divergencia_contrato_controle_prototipo": true,
+    "divergencia_nota": "6 campos diferentes; caminhos JSON registrados para revisão; a diferença não comprova impacto visual.",
+    "validacao_visual": "pendente",
+    "validacao_funcional": "pendente",
+    "observacao": "Estilos das capturas são observações na prévia; não são regras universais. Conteúdo da main foi conservado; refinamento futuro.",
+    "campos_divergentes_controle_prototipo": [
+      "/structure/0/elements/children/0/children/0/children/0/children/0/children/0/properties/source",
+      "/structure/0/styles/rules/responsive_n11/responsive",
+      "/structure/0/styles/rules/responsive_n2/responsive",
+      "/structure/0/styles/rules/responsive_n3/responsive",
+      "/structure/0/styles/rules/responsive_n4/responsive",
+      "/structure/0/styles/rules/responsive_n5/responsive"
+    ]
   }
 }

@@ -2057,6 +2057,77 @@
           "J10: verificar entrada efetiva no menu.",
           "Mock multiator e paridade nos três ambientes ainda pendentes."
         ]
+      },
+      {
+        "id": "EVO-000010",
+        "data": "2026-12-14T04:32:30-03:00",
+        "titulo": "Adequação inicial dos motores orientados por JSON",
+        "motivo": "Permitir evolução de catálogos, jornadas, fichas e situações pelos dados existentes.",
+        "descricao": "Controle lê jornadas, ferramentas e filtros dos JSONs; Central de Definições reconstrói prévia a partir do catálogo e fichas; Central de Execução apresenta jornadas e situações por dados. Consolidada referência inicial de 128 telas nas centrais visuais, sem homologação.",
+        "decisoes": [],
+        "entidades": [],
+        "ambientes": {
+          "controle": {
+            "status": "em_andamento",
+            "nota": "Navegação e offline regenerados; teste offline no navegador pendente."
+          },
+          "html": {
+            "status": "em_andamento",
+            "nota": "Centrais visuais possuem catálogo de 128 telas; motor do Protótipo ainda tem comportamentos específicos por ID."
+          },
+          "react": {
+            "status": "nao_aplicavel",
+            "nota": "Aplicações dispensadas desta adequação estrutural."
+          },
+          "flutter": {
+            "status": "futuro",
+            "nota": "Suspenso nesta fase."
+          }
+        },
+        "validacao": [
+          "Teste sintático JS e Python; navegação em navegador nas centrais; teste isolado com dados inéditos; conferência da cópia offline e das referências das 128 fichas."
+        ],
+        "pendencias": [
+          "Migrar e testar comportamentos específicos por tela no Protótipo; conferir demais ambientes e propagação.",
+          "Revisar divergências identificadas entre Controle e Protótipo e homologar visualmente as telas.",
+          "Validar uso offline no navegador e responsividade em todas as faixas."
+        ]
+      },
+      {
+        "id": "EVO-000011",
+        "data": "2026-12-14T04:42:06-03:00",
+        "titulo": "Configuração JSON da inspeção do protótipo",
+        "motivo": "Permitir evolução de roteiros em destaque e associações de inspeção pelos dados.",
+        "descricao": "Critérios de decisões, serviços de inspeção e roteiros em destaque migrados para dados/interacoes.json; a escolha inicial utiliza o catálogo. Fontes das telas e estilos preservados.",
+        "decisoes": [],
+        "entidades": [],
+        "ambientes": {
+          "controle": {
+            "status": "nao_aplicavel",
+            "nota": "Dados do motor do protótipo; histórico registrado nesta central."
+          },
+          "html": {
+            "status": "em_andamento",
+            "nota": "Associações equivalentes; conferência visual completa pendente."
+          },
+          "react": {
+            "status": "nao_aplicavel",
+            "nota": "Não afetado."
+          },
+          "flutter": {
+            "status": "futuro",
+            "nota": "Suspenso."
+          }
+        },
+        "validacao": [
+          "Validador estrutural: 130 telas, 108 roteiros, 7 componentes e 17 assets.",
+          "Comparação das associações de decisões antes/depois nas 130 telas.",
+          "Contrato equivalente às fontes; navegação Boas-vindas para Login conferida no navegador."
+        ],
+        "pendencias": [
+          "Capturas pontuais em 1024 px apresentaram deslocamento; condições de captura precisam ser igualadas antes de declarar equivalência visual.",
+          "Demais comportamentos condicionados a IDs permanecem no motor."
+        ]
       }
     ]
   }

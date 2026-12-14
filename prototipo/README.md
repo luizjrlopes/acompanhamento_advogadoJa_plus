@@ -23,6 +23,10 @@ Visualizador modular das telas do aplicativo, da abertura às funcionalidades p�
 - **Validar contrato gerado e equivalência:** `python docs/gerar_contrato.py --check --schema` (instale a dependência de desenvolvimento com `python -m pip install jsonschema`).
 - **Gerar HTML:** `python exportar.py`.
 
+## Configuração do motor de inspeção
+
+`dados/interacoes.json` contém `roteiros_destaque`, `inspecao_decisoes` e `servicos_inspecao`, além das configurações locais das telas. Os critérios são avaliados em ordem: `telas` ou `prefixo_tela` selecionam uma regra; a última usa `padrao`. Nela, `categorias`, `ids` e `prefixos_id` selecionam decisões registradas. Os serviços descritos são metadados de inspeção e não executam chamadas. Atualize o JSON e execute `python testes/validar.py`; a atualização não aprova novas regras nem altera a aparência. Outros comportamentos específicos por tela ainda estão no motor e exigem migração cuidadosa.
+
 ## Organização
 
 ```text

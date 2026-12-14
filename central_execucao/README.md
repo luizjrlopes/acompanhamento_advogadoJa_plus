@@ -6,6 +6,9 @@ Acompanhar J01–J11 e H01, telas únicas, evidências e pendências em JORNADAS
 ## Fase atual
 Consultar [AGENTS.md](AGENTS.md) e [regras gerais](../AGENTS.md). Trabalho por tela ou jornada; homologação com Protótipo e Frontend + Mock. Backend opcional e integração real futura; Flutter suspenso. Acompanhar em `JORNADAS.json`.
 
+## Acompanhamento dirigido por JSON
+`JORNADAS.json` fornece `jornadas` (com `id`, `titulo`, `grupo`, `estado` e referências em `telas`) e o objeto `telas` (registros por ID, com situações por ambiente). A interface carrega essas estruturas em tempo de execução e mostra propriedades adicionais de forma recursiva. Novas jornadas e situações aparecem após atualizar o JSON, sem editar o motor. Não inferir aprovação ou validação de uma implementação existente. `FILA.json` mantém o detalhamento anterior. Para uso da interface, abra por servidor HTTP local.
+
 ## Referência anterior — histórica, não normativa
 Os comandos e detalhes abaixo são preservados para consulta; instruções de integração real, sequência, governança e estados anteriores não autorizam execução nesta fase.
 O texto abaixo é preservado para consulta. Afirmações sobre governança obrigatória, aprovação na Central de Padrões Visuais e status de implementação são históricas, não substituem a responsabilidade vigente.

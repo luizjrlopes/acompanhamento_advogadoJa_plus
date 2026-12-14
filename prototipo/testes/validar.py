@@ -22,6 +22,15 @@ for i,a in enumerate(read('assets/manifesto.json')):
     if hashlib.sha256(raw).hexdigest()!=a['sha256']:print('Aviso: asset alterado desde a origem:',a['arquivo'])
 for match in re.finditer(r'@AJ_ASSET:(\d+)',json.dumps(c)):
     assert int(match[1])<len(m['assets'])
+# Configuração do laboratório: IDs e metadados vêm de JSON, sem valores duplicados no motor.
+lab=m['lab'];services=lab.get('servicos_inspecao');rules=lab.get('inspecao_decisoes');highlights=lab.get('roteiros_destaque')
+assert isinstance(services,dict) and all(isinstance(v,dict) and all(isinstance(v.get(k),str) and v[k] for k in ('fn','method','url','source')) for v in services.values()), 'Serviços de inspeção inválidos'
+used=set(re.findall(r'\bS\.([A-Za-z_][A-Za-z0-9_]*)', (root/'motores/motor_visualizador.js').read_text(encoding='utf-8')))
+assert used<=services.keys(), ('Serviços referenciados ausentes',used-services.keys())
+assert isinstance(rules,list) and rules and rules[-1].get('padrao') is True, 'Critério padrão de decisões ausente'
+assert all(set(rule.get('telas',[]))<=set(ids) for rule in rules), 'Tela ausente em critérios de decisão'
+journey_ids={j['id'] for j in m['journeys']}
+assert isinstance(highlights,list) and all(isinstance(h.get('descricao'),str) and h.get('jornada') in journey_ids for h in highlights), 'Roteiro em destaque inválido'
 assert len(m['lab']['pages']['identification']['toggles'])==4
 assert len(m['lab']['pages']['lawyer_professional']['toggles'])==6
 print(f"OK: {len(pages)} telas, {sum(len(j['paths']) for j in m['journeys'])} roteiros, {len(c['components'])} componentes, {len(m['assets'])} assets.")

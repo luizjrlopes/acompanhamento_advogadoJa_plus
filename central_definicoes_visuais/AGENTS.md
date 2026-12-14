@@ -5,3 +5,5 @@ Leia [../AGENTS.md](../AGENTS.md) e README.md local. As 19 decisões da raiz pre
 Segunda etapa visual. Manter contratos, elementos, propriedades e estados por ID coerentes com padrão textual aprovado. Regenerar fichas com gerar.py quando aplicável; rascunho não é aprovação. Preservar motor independente.
 
 Registrar evidências e pendências em `../central_execucao/JORNADAS.json` quando aplicável. Não declarar conclusão sem critérios da fase atual.
+
+O conteúdo de telas, jornadas, categorias e situações deve evoluir nos JSONs descritos no README local; preserve o motor genérico e atualize derivados pelo procedimento documentado.

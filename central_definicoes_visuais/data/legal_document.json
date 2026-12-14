@@ -1,0 +1,4537 @@
+{
+  "id": "legal_document",
+  "nome": "Documento legal",
+  "fonte": "prototipo/telas/compartilhadas/legal_document.json",
+  "fonte_sha256": "597e2d7c33bb00ed6b9e412684dc79c8a76ea42185b93867d64c5de2989fcaea",
+  "rota": "/cliente/configuracoes/legal/documento",
+  "situacao": "Referência existente",
+  "descricao": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+  "regra": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-CFG-002: Usuário controla permissões opcionais e comunicações promocionais; avisos essenciais permanecem.\n- DEC-CAD-009: Termos e Política de Privacidade obrigatórios; exibir cada documento em modal e registrar aceites separadamente.",
+  "proximo": "Consultar a sequência selecionada.",
+  "tela": {
+    "identity": {
+      "id": "legal_document",
+      "type": "page",
+      "name": "Documento legal"
+    },
+    "classification": {
+      "profileRef": "common",
+      "namespace": [
+        "common",
+        "legal_document"
+      ],
+      "journeys": []
+    },
+    "structure": [
+      {
+        "id": 0,
+        "elements": {
+          "id": "column_s0",
+          "type": "column",
+          "styleRefs": [
+            "style_1",
+            "responsive_column_s0"
+          ],
+          "children": [
+            {
+              "id": "shared_header_grid_s0_0",
+              "componentRef": "header",
+              "properties": {
+                "layoutRegion": "header",
+                "subtitle": {
+                  "ref": "context.profileLabel"
+                },
+                "showMenu": true,
+                "showNotifications": true,
+                "menuNodeRef": "abrir_menu_s0_0_0",
+                "notificationsNodeRef": "notificacoes_s0_0_2",
+                "notificationIcon": "@AJ_ASSET:15",
+                "notificationCount": {
+                  "ref": "context.notificationCount"
+                }
+              }
+            },
+            {
+              "id": "shared_title_0",
+              "componentRef": "title_header",
+              "properties": {
+                "title": "Termos de uso",
+                "layoutRegion": "title"
+              }
+            },
+            {
+              "id": "scroll_s0_2",
+              "type": "scroll",
+              "styleRefs": [
+                "style_16",
+                "responsive_scroll_s0_2",
+                "responsive_scroll_s0_2_1"
+              ],
+              "children": [
+                {
+                  "id": "base",
+                  "type": "container",
+                  "styleRefs": [
+                    "style_17",
+                    "responsive_base"
+                  ],
+                  "children": [
+                    {
+                      "id": "page_content",
+                      "type": "container",
+                      "styleRefs": [
+                        "style_17",
+                        "responsive_page_content"
+                      ],
+                      "children": [
+                        {
+                          "id": "page_root",
+                          "type": "stack",
+                          "styleRefs": [
+                            "style_18",
+                            "responsive_page_root"
+                          ],
+                          "children": [
+                            {
+                              "id": "page_scroll",
+                              "type": "scroll",
+                              "styleRefs": [
+                                "style_19",
+                                "responsive_page_scroll"
+                              ],
+                              "children": [
+                                {
+                                  "id": "n2",
+                                  "type": "container",
+                                  "styleRefs": [
+                                    "style_20",
+                                    "responsive_n2"
+                                  ]
+                                },
+                                {
+                                  "id": "main",
+                                  "type": "container",
+                                  "styleRefs": [
+                                    "style_21",
+                                    "responsive_main",
+                                    "layout_spacing_main"
+                                  ],
+                                  "children": [
+                                    {
+                                      "id": "main_title",
+                                      "type": "text",
+                                      "styleRefs": [
+                                        "style_22",
+                                        "responsive_main_title"
+                                      ],
+                                      "text": "Documento legal",
+                                      "properties": {
+                                        "role": "heading",
+                                        "level": 2
+                                      }
+                                    },
+                                    {
+                                      "id": "main_intro",
+                                      "type": "text",
+                                      "styleRefs": [
+                                        "style_23",
+                                        "responsive_main_intro"
+                                      ],
+                                      "text": "Consulta de texto de referência."
+                                    },
+                                    {
+                                      "id": "back",
+                                      "type": "button",
+                                      "styleRefs": [
+                                        "style_24",
+                                        "responsive_back"
+                                      ],
+                                      "text": "← Configurações"
+                                    },
+                                    {
+                                      "id": "document",
+                                      "type": "container",
+                                      "styleRefs": [
+                                        "style_25",
+                                        "responsive_document"
+                                      ],
+                                      "children": [
+                                        {
+                                          "id": "draft",
+                                          "type": "container",
+                                          "styleRefs": [
+                                            "style_26",
+                                            "responsive_draft"
+                                          ],
+                                          "children": [
+                                            {
+                                              "id": "text_s0_2_0_0_0_0_1_3_0_0",
+                                              "type": "text",
+                                              "text": "Texto legado de referência · não é documento jurídico vigente.",
+                                              "styleRefs": [
+                                                "responsive_text_s0_2_0_0_0_0_1_3_0_0"
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "id": "doc_block",
+                                          "type": "container",
+                                          "styleRefs": [
+                                            "style_27",
+                                            "responsive_doc_block"
+                                          ],
+                                          "children": []
+                                        },
+                                        {
+                                          "id": "doc_block_s0_2_0_0_0_0_1_3_2",
+                                          "type": "container",
+                                          "styleRefs": [
+                                            "style_27",
+                                            "responsive_doc_block_s0_2_0_0_0_0_1_3_2"
+                                          ],
+                                          "children": [
+                                            {
+                                              "id": "paragraph",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_29",
+                                                "responsive_paragraph"
+                                              ],
+                                              "text": "Condições relacionadas à conta de cliente."
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "id": "doc_block_s0_2_0_0_0_0_1_3_3",
+                                          "type": "container",
+                                          "styleRefs": [
+                                            "style_27",
+                                            "responsive_doc_block_s0_2_0_0_0_0_1_3_3"
+                                          ],
+                                          "children": [
+                                            {
+                                              "id": "heading_s0_2_0_0_0_0_1_3_3_0",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_28",
+                                                "responsive_heading_s0_2_0_0_0_0_1_3_3_0"
+                                              ],
+                                              "text": "Termos de Uso — Cliente",
+                                              "properties": {
+                                                "role": "heading",
+                                                "level": 3
+                                              }
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "id": "doc_block_s0_2_0_0_0_0_1_3_4",
+                                          "type": "container",
+                                          "styleRefs": [
+                                            "style_27",
+                                            "responsive_doc_block_s0_2_0_0_0_0_1_3_4"
+                                          ],
+                                          "children": [
+                                            {
+                                              "id": "heading_s0_2_0_0_0_0_1_3_4_0",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_28",
+                                                "responsive_heading_s0_2_0_0_0_0_1_3_4_0"
+                                              ],
+                                              "text": "1. Natureza da plataforma",
+                                              "properties": {
+                                                "role": "heading",
+                                                "level": 3
+                                              }
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "id": "doc_block_s0_2_0_0_0_0_1_3_5",
+                                          "type": "container",
+                                          "styleRefs": [
+                                            "style_27",
+                                            "responsive_doc_block_s0_2_0_0_0_0_1_3_5"
+                                          ],
+                                          "children": [
+                                            {
+                                              "id": "paragraph_s0_2_0_0_0_0_1_3_5_0",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_29",
+                                                "responsive_paragraph_s0_2_0_0_0_0_1_3_5_0"
+                                              ],
+                                              "text": "O AdvogadoJá+ é uma plataforma tecnológica de conexão entre clientes e profissionais da advocacia."
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "id": "doc_block_s0_2_0_0_0_0_1_3_6",
+                                          "type": "container",
+                                          "styleRefs": [
+                                            "style_27",
+                                            "responsive_doc_block_s0_2_0_0_0_0_1_3_6"
+                                          ],
+                                          "children": [
+                                            {
+                                              "id": "heading_s0_2_0_0_0_0_1_3_6_0",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_28",
+                                                "responsive_heading_s0_2_0_0_0_0_1_3_6_0"
+                                              ],
+                                              "text": "2. Solicitações",
+                                              "properties": {
+                                                "role": "heading",
+                                                "level": 3
+                                              }
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "id": "doc_block_s0_2_0_0_0_0_1_3_7",
+                                          "type": "container",
+                                          "styleRefs": [
+                                            "style_27",
+                                            "responsive_doc_block_s0_2_0_0_0_0_1_3_7"
+                                          ],
+                                          "children": [
+                                            {
+                                              "id": "paragraph_s0_2_0_0_0_0_1_3_7_0",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_29",
+                                                "responsive_paragraph_s0_2_0_0_0_0_1_3_7_0"
+                                              ],
+                                              "text": "O cliente pode localizar profissionais e enviar solicitações de contato conforme os recursos disponíveis na plataforma."
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "id": "doc_block_s0_2_0_0_0_0_1_3_8",
+                                          "type": "container",
+                                          "styleRefs": [
+                                            "style_27",
+                                            "responsive_doc_block_s0_2_0_0_0_0_1_3_8"
+                                          ],
+                                          "children": [
+                                            {
+                                              "id": "heading_s0_2_0_0_0_0_1_3_8_0",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_28",
+                                                "responsive_heading_s0_2_0_0_0_0_1_3_8_0"
+                                              ],
+                                              "text": "3. Serviços jurídicos",
+                                              "properties": {
+                                                "role": "heading",
+                                                "level": 3
+                                              }
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "id": "doc_block_s0_2_0_0_0_0_1_3_9",
+                                          "type": "container",
+                                          "styleRefs": [
+                                            "style_27",
+                                            "responsive_doc_block_s0_2_0_0_0_0_1_3_9"
+                                          ],
+                                          "children": [
+                                            {
+                                              "id": "paragraph_s0_2_0_0_0_0_1_3_9_0",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_29",
+                                                "responsive_paragraph_s0_2_0_0_0_0_1_3_9_0"
+                                              ],
+                                              "text": "A plataforma não presta serviços jurídicos e não substitui a relação profissional entre cliente e advogado."
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "id": "doc_block_s0_2_0_0_0_0_1_3_10",
+                                          "type": "container",
+                                          "styleRefs": [
+                                            "style_27",
+                                            "responsive_doc_block_s0_2_0_0_0_0_1_3_10"
+                                          ],
+                                          "children": [
+                                            {
+                                              "id": "heading_s0_2_0_0_0_0_1_3_10_0",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_28",
+                                                "responsive_heading_s0_2_0_0_0_0_1_3_10_0"
+                                              ],
+                                              "text": "4. Honorários",
+                                              "properties": {
+                                                "role": "heading",
+                                                "level": 3
+                                              }
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "id": "doc_block_s0_2_0_0_0_0_1_3_11",
+                                          "type": "container",
+                                          "styleRefs": [
+                                            "style_27",
+                                            "responsive_doc_block_s0_2_0_0_0_0_1_3_11"
+                                          ],
+                                          "children": [
+                                            {
+                                              "id": "paragraph_s0_2_0_0_0_0_1_3_11_0",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_29",
+                                                "responsive_paragraph_s0_2_0_0_0_0_1_3_11_0"
+                                              ],
+                                              "text": "Honorários e condições da contratação jurídica são definidos diretamente entre cliente e advogado."
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "id": "doc_block_s0_2_0_0_0_0_1_3_12",
+                                          "type": "container",
+                                          "styleRefs": [
+                                            "style_27",
+                                            "responsive_doc_block_s0_2_0_0_0_0_1_3_12"
+                                          ],
+                                          "children": [
+                                            {
+                                              "id": "heading_s0_2_0_0_0_0_1_3_12_0",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_28",
+                                                "responsive_heading_s0_2_0_0_0_0_1_3_12_0"
+                                              ],
+                                              "text": "5. Contato liberado",
+                                              "properties": {
+                                                "role": "heading",
+                                                "level": 3
+                                              }
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "id": "doc_block_s0_2_0_0_0_0_1_3_13",
+                                          "type": "container",
+                                          "styleRefs": [
+                                            "style_27",
+                                            "responsive_doc_block_s0_2_0_0_0_0_1_3_13"
+                                          ],
+                                          "children": [
+                                            {
+                                              "id": "paragraph_s0_2_0_0_0_0_1_3_13_0",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_29",
+                                                "responsive_paragraph_s0_2_0_0_0_0_1_3_13_0"
+                                              ],
+                                              "text": "Dados de contato do profissional podem ser liberados após o aceite da solicitação, conforme o fluxo da plataforma."
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "id": "doc_block_s0_2_0_0_0_0_1_3_14",
+                                          "type": "container",
+                                          "styleRefs": [
+                                            "style_27",
+                                            "responsive_doc_block_s0_2_0_0_0_0_1_3_14"
+                                          ],
+                                          "children": [
+                                            {
+                                              "id": "heading_s0_2_0_0_0_0_1_3_14_0",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_28",
+                                                "responsive_heading_s0_2_0_0_0_0_1_3_14_0"
+                                              ],
+                                              "text": "6. Comunicação externa",
+                                              "properties": {
+                                                "role": "heading",
+                                                "level": 3
+                                              }
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "id": "doc_block_s0_2_0_0_0_0_1_3_15",
+                                          "type": "container",
+                                          "styleRefs": [
+                                            "style_27",
+                                            "responsive_doc_block_s0_2_0_0_0_0_1_3_15"
+                                          ],
+                                          "children": [
+                                            {
+                                              "id": "paragraph_s0_2_0_0_0_0_1_3_15_0",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_29",
+                                                "responsive_paragraph_s0_2_0_0_0_0_1_3_15_0"
+                                              ],
+                                              "text": "Conversas realizadas por WhatsApp, telefone ou outros canais externos não são lidas nem monitoradas pela plataforma."
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "id": "doc_block_s0_2_0_0_0_0_1_3_16",
+                                          "type": "container",
+                                          "styleRefs": [
+                                            "style_27",
+                                            "responsive_doc_block_s0_2_0_0_0_0_1_3_16"
+                                          ],
+                                          "children": [
+                                            {
+                                              "id": "heading_s0_2_0_0_0_0_1_3_16_0",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_28",
+                                                "responsive_heading_s0_2_0_0_0_0_1_3_16_0"
+                                              ],
+                                              "text": "7. Resultados",
+                                              "properties": {
+                                                "role": "heading",
+                                                "level": 3
+                                              }
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "id": "doc_block_s0_2_0_0_0_0_1_3_17",
+                                          "type": "container",
+                                          "styleRefs": [
+                                            "style_27",
+                                            "responsive_doc_block_s0_2_0_0_0_0_1_3_17"
+                                          ],
+                                          "children": [
+                                            {
+                                              "id": "paragraph_s0_2_0_0_0_0_1_3_17_0",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_29",
+                                                "responsive_paragraph_s0_2_0_0_0_0_1_3_17_0"
+                                              ],
+                                              "text": "A plataforma não promete nem garante resultados jurídicos."
+                                            }
+                                          ]
+                                        }
+                                      ],
+                                      "properties": {
+                                        "role": "region"
+                                      }
+                                    }
+                                  ],
+                                  "properties": {
+                                    "role": "main"
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "id": "n4",
+                              "type": "container",
+                              "styleRefs": [
+                                "style_30",
+                                "responsive_n4"
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "properties": {
+                "layoutRegion": "main"
+              }
+            },
+            {
+              "id": "row_s0_menu",
+              "componentRef": "menu_drawer",
+              "properties": {
+                "layoutRegion": "overlay",
+                "closeNodeRef": "fechar_menu_s0_menu_0",
+                "logout": {
+                  "label": "Sair",
+                  "nodeRef": "sair_s0_menu_1_2_0_0"
+                },
+                "version": "Versão: 1.0.55",
+                "emergency": {
+                  "label": "Disque 190",
+                  "nodeRef": "disque_190_s0_menu_1_2_1"
+                }
+              },
+              "visibleWhen": {
+                "ref": "local.menuOpen"
+              }
+            }
+          ]
+        },
+        "styles": {
+          "tokens": {},
+          "rules": {
+            "style_1": {
+              "maxWidth": "100%",
+              "fontSize": 14.0,
+              "lineHeight": 20.3,
+              "backgroundColor": "#eef2f6",
+              "color": "#17283e",
+              "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "start",
+              "overflowX": "hidden",
+              "overflowY": "hidden",
+              "position": "relative",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 400,
+              "flexShrink": 0,
+              "width": "100%",
+              "minHeight": "100%",
+              "height": "100%"
+            },
+            "style_16": {
+              "backgroundColor": "#eef2f6",
+              "overflowY": "auto",
+              "flexGrow": 1,
+              "direction": "column",
+              "width": "100%",
+              "minHeight": 0
+            },
+            "style_17": {
+              "fontSize": 16.0,
+              "lineHeight": "normal",
+              "color": "#000000",
+              "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "start",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 400,
+              "width": "100%"
+            },
+            "style_18": {
+              "fontSize": 16.0,
+              "lineHeight": "normal",
+              "backgroundColor": "#eef2f6",
+              "color": "#172033",
+              "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "start",
+              "overflowX": "hidden",
+              "overflowY": "hidden",
+              "position": "relative",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 400,
+              "width": "100%"
+            },
+            "style_19": {
+              "fontSize": 16.0,
+              "lineHeight": "normal",
+              "color": "#172033",
+              "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "start",
+              "overflowY": "auto",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 400,
+              "width": "100%"
+            },
+            "style_20": {
+              "fontSize": 16.0,
+              "lineHeight": "normal",
+              "color": "#172033",
+              "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "start",
+              "position": "sticky",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 400,
+              "zIndex": 10,
+              "width": 388,
+              "height": 0
+            },
+            "style_21": {
+              "paddingTop": 18.0,
+              "paddingRight": 16.0,
+              "paddingBottom": 32.0,
+              "paddingLeft": 16.0,
+              "fontSize": 14.0,
+              "lineHeight": 20.3,
+              "color": "#172033",
+              "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "start",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 400,
+              "width": "100%"
+            },
+            "style_22": {
+              "marginBottom": 8.0,
+              "fontSize": 22.0,
+              "lineHeight": 28.6,
+              "color": "#10233f",
+              "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "start",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 700,
+              "block": true
+            },
+            "style_23": {
+              "marginTop": 5.0,
+              "marginBottom": 12.0,
+              "fontSize": 13.0,
+              "lineHeight": 18.85,
+              "color": "#667085",
+              "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "start",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 400,
+              "block": true
+            },
+            "style_24": {
+              "paddingTop": 11.0,
+              "paddingRight": 13.0,
+              "paddingBottom": 11.0,
+              "paddingLeft": 13.0,
+              "maxWidth": "100%",
+              "borderTopWidth": 1.0,
+              "borderRightWidth": 1.0,
+              "borderBottomWidth": 1.0,
+              "borderLeftWidth": 1.0,
+              "borderTopLeftRadius": 10.0,
+              "borderTopRightRadius": 10.0,
+              "borderBottomLeftRadius": 10.0,
+              "borderBottomRightRadius": 10.0,
+              "fontSize": 14.0,
+              "lineHeight": 20.3,
+              "borderTopColor": "#cbd5e1",
+              "borderTopStyle": "solid",
+              "borderRightColor": "#cbd5e1",
+              "borderRightStyle": "solid",
+              "borderBottomColor": "#cbd5e1",
+              "borderBottomStyle": "solid",
+              "borderLeftColor": "#cbd5e1",
+              "borderLeftStyle": "solid",
+              "backgroundColor": "#ffffff",
+              "color": "#10233f",
+              "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "left",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 650,
+              "inline": true,
+              "width": 143.91,
+              "height": 44.3
+            },
+            "style_25": {
+              "paddingTop": 16.0,
+              "paddingRight": 16.0,
+              "paddingBottom": 16.0,
+              "paddingLeft": 16.0,
+              "marginBottom": 12.0,
+              "borderTopWidth": 1.0,
+              "borderRightWidth": 1.0,
+              "borderBottomWidth": 1.0,
+              "borderLeftWidth": 1.0,
+              "borderTopLeftRadius": 14.0,
+              "borderTopRightRadius": 14.0,
+              "borderBottomLeftRadius": 14.0,
+              "borderBottomRightRadius": 14.0,
+              "fontSize": 14.0,
+              "lineHeight": 20.3,
+              "borderTopColor": "#dbe3ee",
+              "borderTopStyle": "solid",
+              "borderRightColor": "#dbe3ee",
+              "borderRightStyle": "solid",
+              "borderBottomColor": "#dbe3ee",
+              "borderBottomStyle": "solid",
+              "borderLeftColor": "#dbe3ee",
+              "borderLeftStyle": "solid",
+              "backgroundColor": "#ffffff",
+              "color": "#172033",
+              "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "start",
+              "overflowWrap": "anywhere",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 400
+            },
+            "style_26": {
+              "paddingTop": 12.0,
+              "paddingRight": 12.0,
+              "paddingBottom": 12.0,
+              "paddingLeft": 12.0,
+              "marginTop": 10.0,
+              "marginBottom": 10.0,
+              "borderTopLeftRadius": 10.0,
+              "borderTopRightRadius": 10.0,
+              "borderBottomLeftRadius": 10.0,
+              "borderBottomRightRadius": 10.0,
+              "fontSize": 12.0,
+              "lineHeight": 17.4,
+              "backgroundColor": "#eef4fa",
+              "color": "#284e7d",
+              "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "start",
+              "overflowWrap": "anywhere",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 400
+            },
+            "style_27": {
+              "fontSize": 14.0,
+              "lineHeight": 20.3,
+              "color": "#172033",
+              "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "start",
+              "overflowWrap": "anywhere",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 400
+            },
+            "style_28": {
+              "marginTop": 18.0,
+              "marginBottom": 8.0,
+              "fontSize": 16.0,
+              "lineHeight": 20.8,
+              "color": "#10233f",
+              "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "start",
+              "overflowWrap": "anywhere",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 700,
+              "block": true,
+              "width": "100%"
+            },
+            "style_29": {
+              "marginTop": 14.0,
+              "marginBottom": 14.0,
+              "fontSize": 14.0,
+              "lineHeight": 22.4,
+              "color": "#172033",
+              "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "start",
+              "whiteSpace": "pre-wrap",
+              "overflowWrap": "anywhere",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 400,
+              "block": true,
+              "width": "100%"
+            },
+            "style_30": {
+              "fontSize": 16.0,
+              "lineHeight": "normal",
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0,
+              "color": "#172033",
+              "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "start",
+              "position": "absolute",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 400
+            },
+            "responsive_column_s0": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_scroll_s0_2": {
+              "minWidth": 0,
+              "minHeight": 0,
+              "overflowX": "hidden"
+            },
+            "responsive_base": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_page_content": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_page_root": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_page_scroll": {
+              "minWidth": 0,
+              "minHeight": 0,
+              "overflowX": "hidden"
+            },
+            "responsive_n2": {
+              "minWidth": 0,
+              "width": "100%",
+              "maxWidth": "100%"
+            },
+            "responsive_main": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_main_title": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_main_intro": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_back": {
+              "minWidth": 0,
+              "height": "auto",
+              "minHeight": 44.3,
+              "maxWidth": "100%"
+            },
+            "responsive_document": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_draft": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_text_s0_2_0_0_0_0_1_3_0_0": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_doc_block": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_doc_block_s0_2_0_0_0_0_1_3_2": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_paragraph": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_doc_block_s0_2_0_0_0_0_1_3_3": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_heading_s0_2_0_0_0_0_1_3_3_0": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_doc_block_s0_2_0_0_0_0_1_3_4": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_heading_s0_2_0_0_0_0_1_3_4_0": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_doc_block_s0_2_0_0_0_0_1_3_5": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_paragraph_s0_2_0_0_0_0_1_3_5_0": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_doc_block_s0_2_0_0_0_0_1_3_6": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_heading_s0_2_0_0_0_0_1_3_6_0": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_doc_block_s0_2_0_0_0_0_1_3_7": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_paragraph_s0_2_0_0_0_0_1_3_7_0": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_doc_block_s0_2_0_0_0_0_1_3_8": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_heading_s0_2_0_0_0_0_1_3_8_0": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_doc_block_s0_2_0_0_0_0_1_3_9": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_paragraph_s0_2_0_0_0_0_1_3_9_0": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_doc_block_s0_2_0_0_0_0_1_3_10": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_heading_s0_2_0_0_0_0_1_3_10_0": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_doc_block_s0_2_0_0_0_0_1_3_11": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_paragraph_s0_2_0_0_0_0_1_3_11_0": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_doc_block_s0_2_0_0_0_0_1_3_12": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_heading_s0_2_0_0_0_0_1_3_12_0": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_doc_block_s0_2_0_0_0_0_1_3_13": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_paragraph_s0_2_0_0_0_0_1_3_13_0": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_doc_block_s0_2_0_0_0_0_1_3_14": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_heading_s0_2_0_0_0_0_1_3_14_0": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_doc_block_s0_2_0_0_0_0_1_3_15": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_paragraph_s0_2_0_0_0_0_1_3_15_0": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_doc_block_s0_2_0_0_0_0_1_3_16": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_heading_s0_2_0_0_0_0_1_3_16_0": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_doc_block_s0_2_0_0_0_0_1_3_17": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_paragraph_s0_2_0_0_0_0_1_3_17_0": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_n4": {
+              "width": "auto",
+              "height": "auto"
+            },
+            "responsive_scroll_s0_2_1": {
+              "height": "auto",
+              "minHeight": 0,
+              "flexGrow": 1,
+              "flexBasis": "auto",
+              "overflowY": "visible"
+            },
+            "layout_spacing_main": {
+              "paddingTop": 0,
+              "paddingRight": 0,
+              "paddingBottom": 0,
+              "paddingLeft": 0
+            }
+          }
+        }
+      },
+      {
+        "id": 1,
+        "elements": {
+          "id": "column_s1",
+          "type": "column",
+          "styleRefs": [
+            "style_1",
+            "responsive_column_s1"
+          ],
+          "children": [
+            {
+              "id": "shared_header_grid_s1_0",
+              "componentRef": "header",
+              "properties": {
+                "layoutRegion": "header",
+                "subtitle": {
+                  "ref": "context.profileLabel"
+                },
+                "showMenu": true,
+                "showNotifications": true,
+                "menuNodeRef": "abrir_menu_s1_0_0",
+                "notificationsNodeRef": "notificacoes_s1_0_2",
+                "notificationIcon": "@AJ_ASSET:15",
+                "notificationCount": {
+                  "ref": "context.notificationCount"
+                }
+              }
+            },
+            {
+              "id": "shared_title_1",
+              "componentRef": "title_header",
+              "properties": {
+                "title": "Política de privacidade",
+                "layoutRegion": "title"
+              }
+            },
+            {
+              "id": "scroll_s1_2",
+              "type": "scroll",
+              "styleRefs": [
+                "style_16",
+                "responsive_scroll_s1_2",
+                "responsive_scroll_s1_2_1"
+              ],
+              "children": [
+                {
+                  "id": "base",
+                  "type": "container",
+                  "styleRefs": [
+                    "style_17",
+                    "responsive_base"
+                  ],
+                  "children": [
+                    {
+                      "id": "page_content",
+                      "type": "container",
+                      "styleRefs": [
+                        "style_17",
+                        "responsive_page_content"
+                      ],
+                      "children": [
+                        {
+                          "id": "page_root",
+                          "type": "stack",
+                          "styleRefs": [
+                            "style_18",
+                            "responsive_page_root"
+                          ],
+                          "children": [
+                            {
+                              "id": "page_scroll",
+                              "type": "scroll",
+                              "styleRefs": [
+                                "style_19",
+                                "responsive_page_scroll"
+                              ],
+                              "children": [
+                                {
+                                  "id": "n2",
+                                  "type": "container",
+                                  "styleRefs": [
+                                    "style_20",
+                                    "responsive_n2"
+                                  ]
+                                },
+                                {
+                                  "id": "main",
+                                  "type": "container",
+                                  "styleRefs": [
+                                    "style_21",
+                                    "responsive_main",
+                                    "layout_spacing_main"
+                                  ],
+                                  "children": [
+                                    {
+                                      "id": "main_title",
+                                      "type": "text",
+                                      "styleRefs": [
+                                        "style_22",
+                                        "responsive_main_title"
+                                      ],
+                                      "text": "Documento legal",
+                                      "properties": {
+                                        "role": "heading",
+                                        "level": 2
+                                      }
+                                    },
+                                    {
+                                      "id": "main_intro",
+                                      "type": "text",
+                                      "styleRefs": [
+                                        "style_23",
+                                        "responsive_main_intro"
+                                      ],
+                                      "text": "Consulta de texto de referência."
+                                    },
+                                    {
+                                      "id": "back",
+                                      "type": "button",
+                                      "styleRefs": [
+                                        "style_24",
+                                        "responsive_back"
+                                      ],
+                                      "text": "← Configurações"
+                                    },
+                                    {
+                                      "id": "document",
+                                      "type": "container",
+                                      "styleRefs": [
+                                        "style_25",
+                                        "responsive_document"
+                                      ],
+                                      "children": [
+                                        {
+                                          "id": "draft",
+                                          "type": "container",
+                                          "styleRefs": [
+                                            "style_26",
+                                            "responsive_draft"
+                                          ],
+                                          "children": [
+                                            {
+                                              "id": "text_s1_2_0_0_0_0_1_3_0_0",
+                                              "type": "text",
+                                              "text": "Texto legado de referência · não é documento jurídico vigente.",
+                                              "styleRefs": [
+                                                "responsive_text_s1_2_0_0_0_0_1_3_0_0"
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "id": "doc_block",
+                                          "type": "container",
+                                          "styleRefs": [
+                                            "style_27",
+                                            "responsive_doc_block"
+                                          ],
+                                          "children": []
+                                        },
+                                        {
+                                          "id": "doc_block_s1_2_0_0_0_0_1_3_2",
+                                          "type": "container",
+                                          "styleRefs": [
+                                            "style_27",
+                                            "responsive_doc_block_s1_2_0_0_0_0_1_3_2"
+                                          ],
+                                          "children": [
+                                            {
+                                              "id": "paragraph",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_29",
+                                                "responsive_paragraph"
+                                              ],
+                                              "text": "Tratamento de dados da conta de cliente."
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "id": "doc_block_s1_2_0_0_0_0_1_3_3",
+                                          "type": "container",
+                                          "styleRefs": [
+                                            "style_27",
+                                            "responsive_doc_block_s1_2_0_0_0_0_1_3_3"
+                                          ],
+                                          "children": [
+                                            {
+                                              "id": "heading_s1_2_0_0_0_0_1_3_3_0",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_28",
+                                                "responsive_heading_s1_2_0_0_0_0_1_3_3_0"
+                                              ],
+                                              "text": "Privacidade — Cliente",
+                                              "properties": {
+                                                "role": "heading",
+                                                "level": 3
+                                              }
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "id": "doc_block_s1_2_0_0_0_0_1_3_4",
+                                          "type": "container",
+                                          "styleRefs": [
+                                            "style_27",
+                                            "responsive_doc_block_s1_2_0_0_0_0_1_3_4"
+                                          ],
+                                          "children": [
+                                            {
+                                              "id": "heading_s1_2_0_0_0_0_1_3_4_0",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_28",
+                                                "responsive_heading_s1_2_0_0_0_0_1_3_4_0"
+                                              ],
+                                              "text": "Dados da conta",
+                                              "properties": {
+                                                "role": "heading",
+                                                "level": 3
+                                              }
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "id": "doc_block_s1_2_0_0_0_0_1_3_5",
+                                          "type": "container",
+                                          "styleRefs": [
+                                            "style_27",
+                                            "responsive_doc_block_s1_2_0_0_0_0_1_3_5"
+                                          ],
+                                          "children": [
+                                            {
+                                              "id": "paragraph_s1_2_0_0_0_0_1_3_5_0",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_29",
+                                                "responsive_paragraph_s1_2_0_0_0_0_1_3_5_0"
+                                              ],
+                                              "text": "Dados como nome, e-mail e telefone são utilizados para cadastro, autenticação e operação da conta."
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "id": "doc_block_s1_2_0_0_0_0_1_3_6",
+                                          "type": "container",
+                                          "styleRefs": [
+                                            "style_27",
+                                            "responsive_doc_block_s1_2_0_0_0_0_1_3_6"
+                                          ],
+                                          "children": [
+                                            {
+                                              "id": "heading_s1_2_0_0_0_0_1_3_6_0",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_28",
+                                                "responsive_heading_s1_2_0_0_0_0_1_3_6_0"
+                                              ],
+                                              "text": "Localização",
+                                              "properties": {
+                                                "role": "heading",
+                                                "level": 3
+                                              }
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "id": "doc_block_s1_2_0_0_0_0_1_3_7",
+                                          "type": "container",
+                                          "styleRefs": [
+                                            "style_27",
+                                            "responsive_doc_block_s1_2_0_0_0_0_1_3_7"
+                                          ],
+                                          "children": [
+                                            {
+                                              "id": "paragraph_s1_2_0_0_0_0_1_3_7_0",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_29",
+                                                "responsive_paragraph_s1_2_0_0_0_0_1_3_7_0"
+                                              ],
+                                              "text": "Cidade, UF e, quando autorizado, localização pontual podem ser usadas para apresentar profissionais e resultados relevantes."
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "id": "doc_block_s1_2_0_0_0_0_1_3_8",
+                                          "type": "container",
+                                          "styleRefs": [
+                                            "style_27",
+                                            "responsive_doc_block_s1_2_0_0_0_0_1_3_8"
+                                          ],
+                                          "children": [
+                                            {
+                                              "id": "heading_s1_2_0_0_0_0_1_3_8_0",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_28",
+                                                "responsive_heading_s1_2_0_0_0_0_1_3_8_0"
+                                              ],
+                                              "text": "Solicitações",
+                                              "properties": {
+                                                "role": "heading",
+                                                "level": 3
+                                              }
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "id": "doc_block_s1_2_0_0_0_0_1_3_9",
+                                          "type": "container",
+                                          "styleRefs": [
+                                            "style_27",
+                                            "responsive_doc_block_s1_2_0_0_0_0_1_3_9"
+                                          ],
+                                          "children": [
+                                            {
+                                              "id": "paragraph_s1_2_0_0_0_0_1_3_9_0",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_29",
+                                                "responsive_paragraph_s1_2_0_0_0_0_1_3_9_0"
+                                              ],
+                                              "text": "A plataforma registra os dados necessários para criar, acompanhar e encerrar solicitações de contato."
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "id": "doc_block_s1_2_0_0_0_0_1_3_10",
+                                          "type": "container",
+                                          "styleRefs": [
+                                            "style_27",
+                                            "responsive_doc_block_s1_2_0_0_0_0_1_3_10"
+                                          ],
+                                          "children": [
+                                            {
+                                              "id": "heading_s1_2_0_0_0_0_1_3_10_0",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_28",
+                                                "responsive_heading_s1_2_0_0_0_0_1_3_10_0"
+                                              ],
+                                              "text": "Contato liberado",
+                                              "properties": {
+                                                "role": "heading",
+                                                "level": 3
+                                              }
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "id": "doc_block_s1_2_0_0_0_0_1_3_11",
+                                          "type": "container",
+                                          "styleRefs": [
+                                            "style_27",
+                                            "responsive_doc_block_s1_2_0_0_0_0_1_3_11"
+                                          ],
+                                          "children": [
+                                            {
+                                              "id": "paragraph_s1_2_0_0_0_0_1_3_11_0",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_29",
+                                                "responsive_paragraph_s1_2_0_0_0_0_1_3_11_0"
+                                              ],
+                                              "text": "A liberação de contato é registrada pela plataforma; conversas externas por WhatsApp ou ligação não são monitoradas."
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "id": "doc_block_s1_2_0_0_0_0_1_3_12",
+                                          "type": "container",
+                                          "styleRefs": [
+                                            "style_27",
+                                            "responsive_doc_block_s1_2_0_0_0_0_1_3_12"
+                                          ],
+                                          "children": [
+                                            {
+                                              "id": "heading_s1_2_0_0_0_0_1_3_12_0",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_28",
+                                                "responsive_heading_s1_2_0_0_0_0_1_3_12_0"
+                                              ],
+                                              "text": "Avaliações",
+                                              "properties": {
+                                                "role": "heading",
+                                                "level": 3
+                                              }
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "id": "doc_block_s1_2_0_0_0_0_1_3_13",
+                                          "type": "container",
+                                          "styleRefs": [
+                                            "style_27",
+                                            "responsive_doc_block_s1_2_0_0_0_0_1_3_13"
+                                          ],
+                                          "children": [
+                                            {
+                                              "id": "paragraph_s1_2_0_0_0_0_1_3_13_0",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_29",
+                                                "responsive_paragraph_s1_2_0_0_0_0_1_3_13_0"
+                                              ],
+                                              "text": "Dados fornecidos em avaliações podem ser associados à experiência de atendimento conforme as regras da plataforma."
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "id": "doc_block_s1_2_0_0_0_0_1_3_14",
+                                          "type": "container",
+                                          "styleRefs": [
+                                            "style_27",
+                                            "responsive_doc_block_s1_2_0_0_0_0_1_3_14"
+                                          ],
+                                          "children": [
+                                            {
+                                              "id": "heading_s1_2_0_0_0_0_1_3_14_0",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_28",
+                                                "responsive_heading_s1_2_0_0_0_0_1_3_14_0"
+                                              ],
+                                              "text": "Notificações",
+                                              "properties": {
+                                                "role": "heading",
+                                                "level": 3
+                                              }
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "id": "doc_block_s1_2_0_0_0_0_1_3_15",
+                                          "type": "container",
+                                          "styleRefs": [
+                                            "style_27",
+                                            "responsive_doc_block_s1_2_0_0_0_0_1_3_15"
+                                          ],
+                                          "children": [
+                                            {
+                                              "id": "paragraph_s1_2_0_0_0_0_1_3_15_0",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_29",
+                                                "responsive_paragraph_s1_2_0_0_0_0_1_3_15_0"
+                                              ],
+                                              "text": "Tokens de notificação podem ser vinculados à conta para envio de avisos operacionais."
+                                            }
+                                          ]
+                                        }
+                                      ],
+                                      "properties": {
+                                        "role": "region"
+                                      }
+                                    }
+                                  ],
+                                  "properties": {
+                                    "role": "main"
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "id": "n4",
+                              "type": "container",
+                              "styleRefs": [
+                                "style_30",
+                                "responsive_n4"
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "properties": {
+                "layoutRegion": "main"
+              }
+            },
+            {
+              "id": "row_s1_menu",
+              "componentRef": "menu_drawer",
+              "properties": {
+                "layoutRegion": "overlay",
+                "closeNodeRef": "fechar_menu_s1_menu_0",
+                "logout": {
+                  "label": "Sair",
+                  "nodeRef": "sair_s1_menu_1_2_0_0"
+                },
+                "version": "Versão: 1.0.55",
+                "emergency": {
+                  "label": "Disque 190",
+                  "nodeRef": "disque_190_s1_menu_1_2_1"
+                }
+              },
+              "visibleWhen": {
+                "ref": "local.menuOpen"
+              }
+            }
+          ]
+        },
+        "styles": {
+          "tokens": {},
+          "rules": {
+            "style_1": {
+              "maxWidth": "100%",
+              "fontSize": 14.0,
+              "lineHeight": 20.3,
+              "backgroundColor": "#eef2f6",
+              "color": "#17283e",
+              "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "start",
+              "overflowX": "hidden",
+              "overflowY": "hidden",
+              "position": "relative",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 400,
+              "flexShrink": 0,
+              "width": "100%",
+              "minHeight": "100%",
+              "height": "100%"
+            },
+            "style_16": {
+              "backgroundColor": "#eef2f6",
+              "overflowY": "auto",
+              "flexGrow": 1,
+              "direction": "column",
+              "width": "100%",
+              "minHeight": 0
+            },
+            "style_17": {
+              "fontSize": 16.0,
+              "lineHeight": "normal",
+              "color": "#000000",
+              "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "start",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 400,
+              "width": "100%"
+            },
+            "style_18": {
+              "fontSize": 16.0,
+              "lineHeight": "normal",
+              "backgroundColor": "#eef2f6",
+              "color": "#172033",
+              "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "start",
+              "overflowX": "hidden",
+              "overflowY": "hidden",
+              "position": "relative",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 400,
+              "width": "100%"
+            },
+            "style_19": {
+              "fontSize": 16.0,
+              "lineHeight": "normal",
+              "color": "#172033",
+              "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "start",
+              "overflowY": "auto",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 400,
+              "width": "100%"
+            },
+            "style_20": {
+              "fontSize": 16.0,
+              "lineHeight": "normal",
+              "color": "#172033",
+              "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "start",
+              "position": "sticky",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 400,
+              "zIndex": 10,
+              "width": 388,
+              "height": 0
+            },
+            "style_21": {
+              "paddingTop": 18.0,
+              "paddingRight": 16.0,
+              "paddingBottom": 32.0,
+              "paddingLeft": 16.0,
+              "fontSize": 14.0,
+              "lineHeight": 20.3,
+              "color": "#172033",
+              "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "start",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 400,
+              "width": "100%"
+            },
+            "style_22": {
+              "marginBottom": 8.0,
+              "fontSize": 22.0,
+              "lineHeight": 28.6,
+              "color": "#10233f",
+              "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "start",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 700,
+              "block": true
+            },
+            "style_23": {
+              "marginTop": 5.0,
+              "marginBottom": 12.0,
+              "fontSize": 13.0,
+              "lineHeight": 18.85,
+              "color": "#667085",
+              "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "start",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 400,
+              "block": true
+            },
+            "style_24": {
+              "paddingTop": 11.0,
+              "paddingRight": 13.0,
+              "paddingBottom": 11.0,
+              "paddingLeft": 13.0,
+              "maxWidth": "100%",
+              "borderTopWidth": 1.0,
+              "borderRightWidth": 1.0,
+              "borderBottomWidth": 1.0,
+              "borderLeftWidth": 1.0,
+              "borderTopLeftRadius": 10.0,
+              "borderTopRightRadius": 10.0,
+              "borderBottomLeftRadius": 10.0,
+              "borderBottomRightRadius": 10.0,
+              "fontSize": 14.0,
+              "lineHeight": 20.3,
+              "borderTopColor": "#cbd5e1",
+              "borderTopStyle": "solid",
+              "borderRightColor": "#cbd5e1",
+              "borderRightStyle": "solid",
+              "borderBottomColor": "#cbd5e1",
+              "borderBottomStyle": "solid",
+              "borderLeftColor": "#cbd5e1",
+              "borderLeftStyle": "solid",
+              "backgroundColor": "#ffffff",
+              "color": "#10233f",
+              "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "left",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 650,
+              "inline": true,
+              "width": 143.91,
+              "height": 44.3
+            },
+            "style_25": {
+              "paddingTop": 16.0,
+              "paddingRight": 16.0,
+              "paddingBottom": 16.0,
+              "paddingLeft": 16.0,
+              "marginBottom": 12.0,
+              "borderTopWidth": 1.0,
+              "borderRightWidth": 1.0,
+              "borderBottomWidth": 1.0,
+              "borderLeftWidth": 1.0,
+              "borderTopLeftRadius": 14.0,
+              "borderTopRightRadius": 14.0,
+              "borderBottomLeftRadius": 14.0,
+              "borderBottomRightRadius": 14.0,
+              "fontSize": 14.0,
+              "lineHeight": 20.3,
+              "borderTopColor": "#dbe3ee",
+              "borderTopStyle": "solid",
+              "borderRightColor": "#dbe3ee",
+              "borderRightStyle": "solid",
+              "borderBottomColor": "#dbe3ee",
+              "borderBottomStyle": "solid",
+              "borderLeftColor": "#dbe3ee",
+              "borderLeftStyle": "solid",
+              "backgroundColor": "#ffffff",
+              "color": "#172033",
+              "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "start",
+              "overflowWrap": "anywhere",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 400
+            },
+            "style_26": {
+              "paddingTop": 12.0,
+              "paddingRight": 12.0,
+              "paddingBottom": 12.0,
+              "paddingLeft": 12.0,
+              "marginTop": 10.0,
+              "marginBottom": 10.0,
+              "borderTopLeftRadius": 10.0,
+              "borderTopRightRadius": 10.0,
+              "borderBottomLeftRadius": 10.0,
+              "borderBottomRightRadius": 10.0,
+              "fontSize": 12.0,
+              "lineHeight": 17.4,
+              "backgroundColor": "#eef4fa",
+              "color": "#284e7d",
+              "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "start",
+              "overflowWrap": "anywhere",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 400
+            },
+            "style_27": {
+              "fontSize": 14.0,
+              "lineHeight": 20.3,
+              "color": "#172033",
+              "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "start",
+              "overflowWrap": "anywhere",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 400
+            },
+            "style_28": {
+              "marginTop": 18.0,
+              "marginBottom": 8.0,
+              "fontSize": 16.0,
+              "lineHeight": 20.8,
+              "color": "#10233f",
+              "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "start",
+              "overflowWrap": "anywhere",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 700,
+              "block": true,
+              "width": "100%"
+            },
+            "style_29": {
+              "marginTop": 14.0,
+              "marginBottom": 14.0,
+              "fontSize": 14.0,
+              "lineHeight": 22.4,
+              "color": "#172033",
+              "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "start",
+              "whiteSpace": "pre-wrap",
+              "overflowWrap": "anywhere",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 400,
+              "block": true,
+              "width": "100%"
+            },
+            "style_30": {
+              "fontSize": 16.0,
+              "lineHeight": "normal",
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0,
+              "color": "#172033",
+              "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "start",
+              "position": "absolute",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 400
+            },
+            "responsive_column_s1": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_scroll_s1_2": {
+              "minWidth": 0,
+              "minHeight": 0,
+              "overflowX": "hidden"
+            },
+            "responsive_base": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_page_content": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_page_root": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_page_scroll": {
+              "minWidth": 0,
+              "minHeight": 0,
+              "overflowX": "hidden"
+            },
+            "responsive_n2": {
+              "minWidth": 0,
+              "width": "100%",
+              "maxWidth": "100%"
+            },
+            "responsive_main": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_main_title": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_main_intro": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_back": {
+              "minWidth": 0,
+              "height": "auto",
+              "minHeight": 44.3,
+              "maxWidth": "100%"
+            },
+            "responsive_document": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_draft": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_text_s1_2_0_0_0_0_1_3_0_0": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_doc_block": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_doc_block_s1_2_0_0_0_0_1_3_2": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_paragraph": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_doc_block_s1_2_0_0_0_0_1_3_3": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_heading_s1_2_0_0_0_0_1_3_3_0": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_doc_block_s1_2_0_0_0_0_1_3_4": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_heading_s1_2_0_0_0_0_1_3_4_0": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_doc_block_s1_2_0_0_0_0_1_3_5": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_paragraph_s1_2_0_0_0_0_1_3_5_0": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_doc_block_s1_2_0_0_0_0_1_3_6": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_heading_s1_2_0_0_0_0_1_3_6_0": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_doc_block_s1_2_0_0_0_0_1_3_7": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_paragraph_s1_2_0_0_0_0_1_3_7_0": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_doc_block_s1_2_0_0_0_0_1_3_8": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_heading_s1_2_0_0_0_0_1_3_8_0": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_doc_block_s1_2_0_0_0_0_1_3_9": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_paragraph_s1_2_0_0_0_0_1_3_9_0": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_doc_block_s1_2_0_0_0_0_1_3_10": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_heading_s1_2_0_0_0_0_1_3_10_0": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_doc_block_s1_2_0_0_0_0_1_3_11": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_paragraph_s1_2_0_0_0_0_1_3_11_0": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_doc_block_s1_2_0_0_0_0_1_3_12": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_heading_s1_2_0_0_0_0_1_3_12_0": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_doc_block_s1_2_0_0_0_0_1_3_13": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_paragraph_s1_2_0_0_0_0_1_3_13_0": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_doc_block_s1_2_0_0_0_0_1_3_14": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_heading_s1_2_0_0_0_0_1_3_14_0": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_doc_block_s1_2_0_0_0_0_1_3_15": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_paragraph_s1_2_0_0_0_0_1_3_15_0": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_n4": {
+              "width": "auto",
+              "height": "auto"
+            },
+            "responsive_scroll_s1_2_1": {
+              "height": "auto",
+              "minHeight": 0,
+              "flexGrow": 1,
+              "flexBasis": "auto",
+              "overflowY": "visible"
+            },
+            "layout_spacing_main": {
+              "paddingTop": 0,
+              "paddingRight": 0,
+              "paddingBottom": 0,
+              "paddingLeft": 0
+            }
+          }
+        }
+      },
+      {
+        "id": 2,
+        "elements": {
+          "id": "column_s2",
+          "type": "column",
+          "styleRefs": [
+            "style_1",
+            "responsive_column_s2"
+          ],
+          "children": [
+            {
+              "id": "shared_header_grid_s2_0",
+              "componentRef": "header",
+              "properties": {
+                "layoutRegion": "header",
+                "subtitle": {
+                  "ref": "context.profileLabel"
+                },
+                "showMenu": true,
+                "showNotifications": true,
+                "menuNodeRef": "abrir_menu_s2_0_0",
+                "notificationsNodeRef": "notificacoes_s2_0_2",
+                "notificationIcon": "@AJ_ASSET:15",
+                "notificationCount": {
+                  "ref": "context.notificationCount"
+                }
+              }
+            },
+            {
+              "id": "shared_title_2",
+              "componentRef": "title_header",
+              "properties": {
+                "title": "Termos de uso",
+                "layoutRegion": "title"
+              }
+            },
+            {
+              "id": "scroll_s2_2",
+              "type": "scroll",
+              "styleRefs": [
+                "style_15",
+                "responsive_scroll_s2_2",
+                "responsive_scroll_s2_2_1"
+              ],
+              "children": [
+                {
+                  "id": "container_s2_2_0",
+                  "type": "container",
+                  "styleRefs": [
+                    "style_16",
+                    "responsive_container_s2_2_0"
+                  ],
+                  "children": [
+                    {
+                      "id": "container_s2_2_0_0",
+                      "type": "container",
+                      "styleRefs": [
+                        "style_17",
+                        "responsive_container_s2_2_0_0"
+                      ],
+                      "children": [
+                        {
+                          "id": "container_s2_2_0_0_0",
+                          "type": "container",
+                          "styleRefs": [
+                            "style_16",
+                            "responsive_container_s2_2_0_0_0"
+                          ],
+                          "children": [
+                            {
+                              "id": "container_s2_2_0_0_0_0",
+                              "type": "container",
+                              "styleRefs": [
+                                "style_18",
+                                "responsive_container_s2_2_0_0_0_0"
+                              ],
+                              "children": [
+                                {
+                                  "id": "container_s2_2_0_0_0_0_0",
+                                  "type": "container",
+                                  "styleRefs": [
+                                    "style_18",
+                                    "responsive_container_s2_2_0_0_0_0_0"
+                                  ],
+                                  "children": [
+                                    {
+                                      "id": "container_s2_2_0_0_0_0_0_0",
+                                      "type": "container",
+                                      "styleRefs": [
+                                        "style_19",
+                                        "responsive_container_s2_2_0_0_0_0_0_0",
+                                        "layout_spacing_container_s2_2_0_0_0_0_0_0"
+                                      ],
+                                      "children": [
+                                        {
+                                          "id": "termos_e_privacidade_s2_2_0_0_0_0_0_0_0",
+                                          "type": "button",
+                                          "styleRefs": [
+                                            "style_20",
+                                            "responsive_termos_e_privacidade_s2_2_0_0_0_0_0_0_0"
+                                          ],
+                                          "text": "← Termos e privacidade"
+                                        },
+                                        {
+                                          "id": "container_s2_2_0_0_0_0_0_0_1",
+                                          "type": "container",
+                                          "styleRefs": [
+                                            "style_21",
+                                            "responsive_container_s2_2_0_0_0_0_0_0_1"
+                                          ],
+                                          "children": [
+                                            {
+                                              "id": "text_s2_2_0_0_0_0_0_0_1_1",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_23",
+                                                "responsive_text_s2_2_0_0_0_0_0_0_1_1"
+                                              ],
+                                              "text": "Condições relacionadas à conta profissional."
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "id": "container_s2_2_0_0_0_0_0_0_2",
+                                          "type": "container",
+                                          "styleRefs": [
+                                            "style_24",
+                                            "responsive_container_s2_2_0_0_0_0_0_0_2"
+                                          ],
+                                          "children": [
+                                            {
+                                              "id": "text_s2_2_0_0_0_0_0_0_2_0",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_25",
+                                                "responsive_text_s2_2_0_0_0_0_0_0_2_0"
+                                              ],
+                                              "text": "Termos de Uso — Profissional",
+                                              "properties": {
+                                                "role": "heading",
+                                                "level": 2
+                                              }
+                                            },
+                                            {
+                                              "id": "text_s2_2_0_0_0_0_0_0_2_1",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_26",
+                                                "responsive_text_s2_2_0_0_0_0_0_0_2_1"
+                                              ],
+                                              "text": "1. Natureza da plataforma",
+                                              "properties": {
+                                                "role": "heading",
+                                                "level": 3
+                                              }
+                                            },
+                                            {
+                                              "id": "text_s2_2_0_0_0_0_0_0_2_2",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_27",
+                                                "responsive_text_s2_2_0_0_0_0_0_0_2_2"
+                                              ],
+                                              "text": "O AdvogadoJá+ é uma plataforma tecnológica de conexão entre clientes e profissionais da advocacia."
+                                            },
+                                            {
+                                              "id": "text_s2_2_0_0_0_0_0_0_2_3",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_26",
+                                                "responsive_text_s2_2_0_0_0_0_0_0_2_3"
+                                              ],
+                                              "text": "2. Conta profissional e validação",
+                                              "properties": {
+                                                "role": "heading",
+                                                "level": 3
+                                              }
+                                            },
+                                            {
+                                              "id": "text_s2_2_0_0_0_0_0_0_2_4",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_27",
+                                                "responsive_text_s2_2_0_0_0_0_0_0_2_4"
+                                              ],
+                                              "text": "O uso da área profissional depende dos dados cadastrais e das validações previstas pela plataforma, incluindo a validação da OAB quando aplicável."
+                                            },
+                                            {
+                                              "id": "text_s2_2_0_0_0_0_0_0_2_5",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_26",
+                                                "responsive_text_s2_2_0_0_0_0_0_0_2_5"
+                                              ],
+                                              "text": "3. Solicitações e atendimento",
+                                              "properties": {
+                                                "role": "heading",
+                                                "level": 3
+                                              }
+                                            },
+                                            {
+                                              "id": "text_s2_2_0_0_0_0_0_0_2_6",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_27",
+                                                "responsive_text_s2_2_0_0_0_0_0_0_2_6"
+                                              ],
+                                              "text": "O profissional decide se aceita ou recusa solicitações recebidas e configura suas preferências de atendimento."
+                                            },
+                                            {
+                                              "id": "text_s2_2_0_0_0_0_0_0_2_7",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_26",
+                                                "responsive_text_s2_2_0_0_0_0_0_0_2_7"
+                                              ],
+                                              "text": "4. Honorários",
+                                              "properties": {
+                                                "role": "heading",
+                                                "level": 3
+                                              }
+                                            },
+                                            {
+                                              "id": "text_s2_2_0_0_0_0_0_0_2_8",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_27",
+                                                "responsive_text_s2_2_0_0_0_0_0_0_2_8"
+                                              ],
+                                              "text": "Honorários e condições do serviço jurídico são tratados diretamente entre cliente e advogado. A assinatura da plataforma não corresponde a honorários advocatícios."
+                                            },
+                                            {
+                                              "id": "text_s2_2_0_0_0_0_0_0_2_9",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_26",
+                                                "responsive_text_s2_2_0_0_0_0_0_0_2_9"
+                                              ],
+                                              "text": "5. Comunicação externa",
+                                              "properties": {
+                                                "role": "heading",
+                                                "level": 3
+                                              }
+                                            },
+                                            {
+                                              "id": "text_s2_2_0_0_0_0_0_0_2_10",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_27",
+                                                "responsive_text_s2_2_0_0_0_0_0_0_2_10"
+                                              ],
+                                              "text": "Conversas por WhatsApp, telefone ou outros canais externos não são lidas nem monitoradas pela plataforma."
+                                            },
+                                            {
+                                              "id": "text_s2_2_0_0_0_0_0_0_2_11",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_26",
+                                                "responsive_text_s2_2_0_0_0_0_0_0_2_11"
+                                              ],
+                                              "text": "6. Planos e recursos",
+                                              "properties": {
+                                                "role": "heading",
+                                                "level": 3
+                                              }
+                                            },
+                                            {
+                                              "id": "text_s2_2_0_0_0_0_0_0_2_12",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_27",
+                                                "responsive_text_s2_2_0_0_0_0_0_0_2_12"
+                                              ],
+                                              "text": "Planos podem liberar recursos tecnológicos e operacionais, sem garantir clientes, solicitações ou resultados jurídicos."
+                                            },
+                                            {
+                                              "id": "text_s2_2_0_0_0_0_0_0_2_13",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_26",
+                                                "responsive_text_s2_2_0_0_0_0_0_0_2_13"
+                                              ],
+                                              "text": "7. Responsabilidade profissional",
+                                              "properties": {
+                                                "role": "heading",
+                                                "level": 3
+                                              }
+                                            },
+                                            {
+                                              "id": "text_s2_2_0_0_0_0_0_0_2_14",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_27",
+                                                "responsive_text_s2_2_0_0_0_0_0_0_2_14"
+                                              ],
+                                              "text": "O profissional é responsável pelas informações do perfil, pela regularidade de sua atuação e pelo atendimento prestado ao cliente."
+                                            },
+                                            {
+                                              "id": "container_s2_2_0_0_0_0_0_0_2_15",
+                                              "type": "container",
+                                              "styleRefs": [
+                                                "style_28",
+                                                "responsive_container_s2_2_0_0_0_0_0_0_2_15"
+                                              ],
+                                              "children": [
+                                                {
+                                                  "id": "text_s2_2_0_0_0_0_0_0_2_15_0",
+                                                  "type": "text",
+                                                  "text": "Texto de referência para a interface. O conteúdo jurídico final deve ser validado na fonte legal canônica.",
+                                                  "styleRefs": [
+                                                    "responsive_text_s2_2_0_0_0_0_0_0_2_15_0"
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ],
+                                          "properties": {
+                                            "role": "region"
+                                          }
+                                        }
+                                      ],
+                                      "properties": {
+                                        "role": "main"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "id": "container_s2_2_0_0_0_1",
+                              "type": "container",
+                              "styleRefs": [
+                                "style_29",
+                                "responsive_container_s2_2_0_0_0_1"
+                              ]
+                            },
+                            {
+                              "id": "container_s2_2_0_0_0_2",
+                              "type": "container",
+                              "styleRefs": [
+                                "style_29",
+                                "responsive_container_s2_2_0_0_0_2"
+                              ]
+                            }
+                          ],
+                          "properties": {
+                            "role": "region"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "properties": {
+                "layoutRegion": "main"
+              }
+            },
+            {
+              "id": "row_s2_menu",
+              "componentRef": "menu_drawer",
+              "properties": {
+                "layoutRegion": "overlay",
+                "closeNodeRef": "fechar_menu_s2_menu_0",
+                "logout": {
+                  "label": "Sair",
+                  "nodeRef": "sair_s2_menu_1_3_0_0"
+                },
+                "version": "Versão: 1.0.55",
+                "emergency": {
+                  "label": "Disque 190",
+                  "nodeRef": "disque_190_s2_menu_1_3_1"
+                }
+              },
+              "visibleWhen": {
+                "ref": "local.menuOpen"
+              }
+            }
+          ]
+        },
+        "styles": {
+          "tokens": {},
+          "rules": {
+            "style_1": {
+              "maxWidth": "100%",
+              "fontSize": 14.0,
+              "lineHeight": 20.3,
+              "backgroundColor": "#eef2f6",
+              "color": "#17283e",
+              "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "start",
+              "overflowX": "hidden",
+              "overflowY": "hidden",
+              "position": "relative",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 400,
+              "flexShrink": 0,
+              "width": "100%",
+              "minHeight": "100%",
+              "height": "100%"
+            },
+            "style_15": {
+              "backgroundColor": "#eef2f6",
+              "overflowY": "auto",
+              "flexGrow": 1,
+              "direction": "column",
+              "width": "100%",
+              "minHeight": 0
+            },
+            "style_16": {
+              "minHeight": "100%",
+              "fontSize": 16.0,
+              "lineHeight": "normal",
+              "color": "#172033",
+              "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "start",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 400,
+              "width": "100%"
+            },
+            "style_17": {
+              "minHeight": "100%",
+              "fontSize": 16.0,
+              "lineHeight": "normal",
+              "color": "#172033",
+              "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "start",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 400,
+              "width": "100%",
+              "height": "100%"
+            },
+            "style_18": {
+              "fontSize": 16.0,
+              "lineHeight": "normal",
+              "color": "#172033",
+              "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "start",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 400,
+              "contents": true
+            },
+            "style_19": {
+              "paddingTop": 28.0,
+              "paddingRight": 13.0,
+              "paddingBottom": 40.0,
+              "paddingLeft": 13.0,
+              "fontSize": 16.0,
+              "lineHeight": "normal",
+              "color": "#172033",
+              "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "start",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 400,
+              "width": "100%"
+            },
+            "style_20": {
+              "marginBottom": 14.0,
+              "gap": 6.0,
+              "rowGap": 6.0,
+              "columnGap": 6.0,
+              "fontSize": 12.0,
+              "lineHeight": "normal",
+              "color": "#10233f",
+              "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "center",
+              "alignItems": "center",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 800,
+              "inline": true,
+              "width": 141.98,
+              "height": 15
+            },
+            "style_21": {
+              "marginRight": 2.0,
+              "marginBottom": 14.0,
+              "marginLeft": 2.0,
+              "fontSize": 16.0,
+              "lineHeight": "normal",
+              "color": "#172033",
+              "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "start",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 400
+            },
+            "style_23": {
+              "marginTop": 6.0,
+              "fontSize": 12.0,
+              "lineHeight": 18.0,
+              "color": "#667085",
+              "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "start",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 400,
+              "block": true,
+              "width": "100%"
+            },
+            "style_24": {
+              "paddingTop": 15.0,
+              "paddingRight": 15.0,
+              "paddingBottom": 15.0,
+              "paddingLeft": 15.0,
+              "marginTop": 12.0,
+              "borderTopWidth": 1.0,
+              "borderRightWidth": 1.0,
+              "borderBottomWidth": 1.0,
+              "borderLeftWidth": 1.0,
+              "borderTopLeftRadius": 15.0,
+              "borderTopRightRadius": 15.0,
+              "borderBottomLeftRadius": 15.0,
+              "borderBottomRightRadius": 15.0,
+              "fontSize": 16.0,
+              "lineHeight": "normal",
+              "borderTopColor": "#dbe3ee",
+              "borderTopStyle": "solid",
+              "borderRightColor": "#dbe3ee",
+              "borderRightStyle": "solid",
+              "borderBottomColor": "#dbe3ee",
+              "borderBottomStyle": "solid",
+              "borderLeftColor": "#dbe3ee",
+              "borderLeftStyle": "solid",
+              "backgroundColor": "#ffffff",
+              "color": "#172033",
+              "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "start",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 400,
+              "shadow": [
+                {
+                  "color": "#10233f09",
+                  "offsetX": 0.0,
+                  "offsetY": 3.0,
+                  "blur": 10.0,
+                  "spread": 0.0,
+                  "inset": false
+                }
+              ]
+            },
+            "style_25": {
+              "fontSize": 16.0,
+              "lineHeight": "normal",
+              "color": "#10233f",
+              "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "start",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 700,
+              "block": true
+            },
+            "style_26": {
+              "marginTop": 14.0,
+              "fontSize": 13.0,
+              "lineHeight": "normal",
+              "color": "#10233f",
+              "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "start",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 700,
+              "block": true
+            },
+            "style_27": {
+              "marginTop": 11.0,
+              "marginBottom": 11.0,
+              "fontSize": 11.0,
+              "lineHeight": 17.6,
+              "color": "#667085",
+              "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "start",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 400,
+              "block": true
+            },
+            "style_28": {
+              "paddingTop": 10.0,
+              "paddingRight": 11.0,
+              "paddingBottom": 10.0,
+              "paddingLeft": 11.0,
+              "marginTop": 12.0,
+              "borderTopWidth": 1.0,
+              "borderRightWidth": 1.0,
+              "borderBottomWidth": 1.0,
+              "borderLeftWidth": 1.0,
+              "borderTopLeftRadius": 11.0,
+              "borderTopRightRadius": 11.0,
+              "borderBottomLeftRadius": 11.0,
+              "borderBottomRightRadius": 11.0,
+              "fontSize": 9.0,
+              "lineHeight": 13.5,
+              "borderTopColor": "#d9e4f0",
+              "borderTopStyle": "solid",
+              "borderRightColor": "#d9e4f0",
+              "borderRightStyle": "solid",
+              "borderBottomColor": "#d9e4f0",
+              "borderBottomStyle": "solid",
+              "borderLeftColor": "#d9e4f0",
+              "borderLeftStyle": "solid",
+              "backgroundColor": "#f8fbff",
+              "color": "#516273",
+              "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "start",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 400
+            },
+            "style_29": {
+              "fontSize": 16.0,
+              "lineHeight": "normal",
+              "color": "#172033",
+              "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "start",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 400,
+              "contents": true,
+              "width": 0,
+              "height": 0
+            },
+            "responsive_column_s2": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_scroll_s2_2": {
+              "minWidth": 0,
+              "minHeight": 0,
+              "overflowX": "hidden"
+            },
+            "responsive_container_s2_2_0": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_container_s2_2_0_0": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_container_s2_2_0_0_0": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_container_s2_2_0_0_0_0": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_container_s2_2_0_0_0_0_0": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_container_s2_2_0_0_0_0_0_0": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_termos_e_privacidade_s2_2_0_0_0_0_0_0_0": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_container_s2_2_0_0_0_0_0_0_1": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_text_s2_2_0_0_0_0_0_0_1_1": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_container_s2_2_0_0_0_0_0_0_2": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_text_s2_2_0_0_0_0_0_0_2_0": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_text_s2_2_0_0_0_0_0_0_2_1": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_text_s2_2_0_0_0_0_0_0_2_2": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_text_s2_2_0_0_0_0_0_0_2_3": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_text_s2_2_0_0_0_0_0_0_2_4": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_text_s2_2_0_0_0_0_0_0_2_5": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_text_s2_2_0_0_0_0_0_0_2_6": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_text_s2_2_0_0_0_0_0_0_2_7": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_text_s2_2_0_0_0_0_0_0_2_8": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_text_s2_2_0_0_0_0_0_0_2_9": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_text_s2_2_0_0_0_0_0_0_2_10": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_text_s2_2_0_0_0_0_0_0_2_11": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_text_s2_2_0_0_0_0_0_0_2_12": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_text_s2_2_0_0_0_0_0_0_2_13": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_text_s2_2_0_0_0_0_0_0_2_14": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_container_s2_2_0_0_0_0_0_0_2_15": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_text_s2_2_0_0_0_0_0_0_2_15_0": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_container_s2_2_0_0_0_1": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_container_s2_2_0_0_0_2": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_scroll_s2_2_1": {
+              "height": "auto",
+              "minHeight": 0,
+              "flexGrow": 1,
+              "flexBasis": "auto",
+              "overflowY": "visible"
+            },
+            "layout_spacing_container_s2_2_0_0_0_0_0_0": {
+              "paddingTop": 0,
+              "paddingRight": 0,
+              "paddingBottom": 0,
+              "paddingLeft": 0
+            }
+          }
+        }
+      },
+      {
+        "id": 3,
+        "elements": {
+          "id": "column_s3",
+          "type": "column",
+          "styleRefs": [
+            "style_1",
+            "responsive_column_s3"
+          ],
+          "children": [
+            {
+              "id": "shared_header_grid_s3_0",
+              "componentRef": "header",
+              "properties": {
+                "layoutRegion": "header",
+                "subtitle": {
+                  "ref": "context.profileLabel"
+                },
+                "showMenu": true,
+                "showNotifications": true,
+                "menuNodeRef": "abrir_menu_s3_0_0",
+                "notificationsNodeRef": "notificacoes_s3_0_2",
+                "notificationIcon": "@AJ_ASSET:15",
+                "notificationCount": {
+                  "ref": "context.notificationCount"
+                }
+              }
+            },
+            {
+              "id": "shared_title_3",
+              "componentRef": "title_header",
+              "properties": {
+                "title": "Política de privacidade",
+                "layoutRegion": "title"
+              }
+            },
+            {
+              "id": "scroll_s3_2",
+              "type": "scroll",
+              "styleRefs": [
+                "style_15",
+                "responsive_scroll_s3_2",
+                "responsive_scroll_s3_2_1"
+              ],
+              "children": [
+                {
+                  "id": "container_s3_2_0",
+                  "type": "container",
+                  "styleRefs": [
+                    "style_16",
+                    "responsive_container_s3_2_0"
+                  ],
+                  "children": [
+                    {
+                      "id": "container_s3_2_0_0",
+                      "type": "container",
+                      "styleRefs": [
+                        "style_17",
+                        "responsive_container_s3_2_0_0"
+                      ],
+                      "children": [
+                        {
+                          "id": "container_s3_2_0_0_0",
+                          "type": "container",
+                          "styleRefs": [
+                            "style_16",
+                            "responsive_container_s3_2_0_0_0"
+                          ],
+                          "children": [
+                            {
+                              "id": "container_s3_2_0_0_0_0",
+                              "type": "container",
+                              "styleRefs": [
+                                "style_18",
+                                "responsive_container_s3_2_0_0_0_0"
+                              ],
+                              "children": [
+                                {
+                                  "id": "container_s3_2_0_0_0_0_0",
+                                  "type": "container",
+                                  "styleRefs": [
+                                    "style_18",
+                                    "responsive_container_s3_2_0_0_0_0_0"
+                                  ],
+                                  "children": [
+                                    {
+                                      "id": "container_s3_2_0_0_0_0_0_0",
+                                      "type": "container",
+                                      "styleRefs": [
+                                        "style_19",
+                                        "responsive_container_s3_2_0_0_0_0_0_0",
+                                        "layout_spacing_container_s3_2_0_0_0_0_0_0"
+                                      ],
+                                      "children": [
+                                        {
+                                          "id": "termos_e_privacidade_s3_2_0_0_0_0_0_0_0",
+                                          "type": "button",
+                                          "styleRefs": [
+                                            "style_20",
+                                            "responsive_termos_e_privacidade_s3_2_0_0_0_0_0_0_0"
+                                          ],
+                                          "text": "← Termos e privacidade"
+                                        },
+                                        {
+                                          "id": "container_s3_2_0_0_0_0_0_0_1",
+                                          "type": "container",
+                                          "styleRefs": [
+                                            "style_21",
+                                            "responsive_container_s3_2_0_0_0_0_0_0_1"
+                                          ],
+                                          "children": [
+                                            {
+                                              "id": "text_s3_2_0_0_0_0_0_0_1_1",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_23",
+                                                "responsive_text_s3_2_0_0_0_0_0_0_1_1"
+                                              ],
+                                              "text": "Tratamento de dados da conta profissional."
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "id": "container_s3_2_0_0_0_0_0_0_2",
+                                          "type": "container",
+                                          "styleRefs": [
+                                            "style_24",
+                                            "responsive_container_s3_2_0_0_0_0_0_0_2"
+                                          ],
+                                          "children": [
+                                            {
+                                              "id": "text_s3_2_0_0_0_0_0_0_2_0",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_25",
+                                                "responsive_text_s3_2_0_0_0_0_0_0_2_0"
+                                              ],
+                                              "text": "Privacidade — Profissional",
+                                              "properties": {
+                                                "role": "heading",
+                                                "level": 2
+                                              }
+                                            },
+                                            {
+                                              "id": "text_s3_2_0_0_0_0_0_0_2_1",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_26",
+                                                "responsive_text_s3_2_0_0_0_0_0_0_2_1"
+                                              ],
+                                              "text": "Dados da conta",
+                                              "properties": {
+                                                "role": "heading",
+                                                "level": 3
+                                              }
+                                            },
+                                            {
+                                              "id": "text_s3_2_0_0_0_0_0_0_2_2",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_27",
+                                                "responsive_text_s3_2_0_0_0_0_0_0_2_2"
+                                              ],
+                                              "text": "São utilizados os dados necessários para cadastro, autenticação, perfil e operação da conta profissional."
+                                            },
+                                            {
+                                              "id": "text_s3_2_0_0_0_0_0_0_2_3",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_26",
+                                                "responsive_text_s3_2_0_0_0_0_0_0_2_3"
+                                              ],
+                                              "text": "Validação profissional",
+                                              "properties": {
+                                                "role": "heading",
+                                                "level": 3
+                                              }
+                                            },
+                                            {
+                                              "id": "text_s3_2_0_0_0_0_0_0_2_4",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_27",
+                                                "responsive_text_s3_2_0_0_0_0_0_0_2_4"
+                                              ],
+                                              "text": "Dados e documentos relacionados à OAB são tratados separadamente dos dados públicos do perfil e usados para os processos de validação previstos."
+                                            },
+                                            {
+                                              "id": "text_s3_2_0_0_0_0_0_0_2_5",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_26",
+                                                "responsive_text_s3_2_0_0_0_0_0_0_2_5"
+                                              ],
+                                              "text": "Perfil público",
+                                              "properties": {
+                                                "role": "heading",
+                                                "level": 3
+                                              }
+                                            },
+                                            {
+                                              "id": "text_s3_2_0_0_0_0_0_0_2_6",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_27",
+                                                "responsive_text_s3_2_0_0_0_0_0_0_2_6"
+                                              ],
+                                              "text": "Informações profissionais destinadas à apresentação ao cliente podem ser exibidas publicamente conforme as configurações da plataforma."
+                                            },
+                                            {
+                                              "id": "text_s3_2_0_0_0_0_0_0_2_7",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_26",
+                                                "responsive_text_s3_2_0_0_0_0_0_0_2_7"
+                                              ],
+                                              "text": "Região e disponibilidade",
+                                              "properties": {
+                                                "role": "heading",
+                                                "level": 3
+                                              }
+                                            },
+                                            {
+                                              "id": "text_s3_2_0_0_0_0_0_0_2_8",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_27",
+                                                "responsive_text_s3_2_0_0_0_0_0_0_2_8"
+                                              ],
+                                              "text": "Cidade, região, modalidades e raio podem ser usados para operar filtros e compatibilidade de solicitações."
+                                            },
+                                            {
+                                              "id": "text_s3_2_0_0_0_0_0_0_2_9",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_26",
+                                                "responsive_text_s3_2_0_0_0_0_0_0_2_9"
+                                              ],
+                                              "text": "Solicitações e contato",
+                                              "properties": {
+                                                "role": "heading",
+                                                "level": 3
+                                              }
+                                            },
+                                            {
+                                              "id": "text_s3_2_0_0_0_0_0_0_2_10",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_27",
+                                                "responsive_text_s3_2_0_0_0_0_0_0_2_10"
+                                              ],
+                                              "text": "A plataforma registra eventos necessários ao recebimento, aceite, recusa e liberação de contato."
+                                            },
+                                            {
+                                              "id": "text_s3_2_0_0_0_0_0_0_2_11",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_26",
+                                                "responsive_text_s3_2_0_0_0_0_0_0_2_11"
+                                              ],
+                                              "text": "Assinatura e notificações",
+                                              "properties": {
+                                                "role": "heading",
+                                                "level": 3
+                                              }
+                                            },
+                                            {
+                                              "id": "text_s3_2_0_0_0_0_0_0_2_12",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_27",
+                                                "responsive_text_s3_2_0_0_0_0_0_0_2_12"
+                                              ],
+                                              "text": "Dados operacionais da assinatura e tokens de notificação podem ser vinculados à conta para disponibilizar recursos e avisos."
+                                            },
+                                            {
+                                              "id": "container_s3_2_0_0_0_0_0_0_2_13",
+                                              "type": "container",
+                                              "styleRefs": [
+                                                "style_28",
+                                                "responsive_container_s3_2_0_0_0_0_0_0_2_13"
+                                              ],
+                                              "children": [
+                                                {
+                                                  "id": "text_s3_2_0_0_0_0_0_0_2_13_0",
+                                                  "type": "text",
+                                                  "text": "Texto de referência para a interface. A política final deve vir da fonte legal canônica.",
+                                                  "styleRefs": [
+                                                    "responsive_text_s3_2_0_0_0_0_0_0_2_13_0"
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ],
+                                          "properties": {
+                                            "role": "region"
+                                          }
+                                        }
+                                      ],
+                                      "properties": {
+                                        "role": "main"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "id": "container_s3_2_0_0_0_1",
+                              "type": "container",
+                              "styleRefs": [
+                                "style_29",
+                                "responsive_container_s3_2_0_0_0_1"
+                              ]
+                            },
+                            {
+                              "id": "container_s3_2_0_0_0_2",
+                              "type": "container",
+                              "styleRefs": [
+                                "style_29",
+                                "responsive_container_s3_2_0_0_0_2"
+                              ]
+                            }
+                          ],
+                          "properties": {
+                            "role": "region"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "properties": {
+                "layoutRegion": "main"
+              }
+            },
+            {
+              "id": "row_s3_menu",
+              "componentRef": "menu_drawer",
+              "properties": {
+                "layoutRegion": "overlay",
+                "closeNodeRef": "fechar_menu_s3_menu_0",
+                "logout": {
+                  "label": "Sair",
+                  "nodeRef": "sair_s3_menu_1_3_0_0"
+                },
+                "version": "Versão: 1.0.55",
+                "emergency": {
+                  "label": "Disque 190",
+                  "nodeRef": "disque_190_s3_menu_1_3_1"
+                }
+              },
+              "visibleWhen": {
+                "ref": "local.menuOpen"
+              }
+            }
+          ]
+        },
+        "styles": {
+          "tokens": {},
+          "rules": {
+            "style_1": {
+              "maxWidth": "100%",
+              "fontSize": 14.0,
+              "lineHeight": 20.3,
+              "backgroundColor": "#eef2f6",
+              "color": "#17283e",
+              "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "start",
+              "overflowX": "hidden",
+              "overflowY": "hidden",
+              "position": "relative",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 400,
+              "flexShrink": 0,
+              "width": "100%",
+              "minHeight": "100%",
+              "height": "100%"
+            },
+            "style_15": {
+              "backgroundColor": "#eef2f6",
+              "overflowY": "auto",
+              "flexGrow": 1,
+              "direction": "column",
+              "width": "100%",
+              "minHeight": 0
+            },
+            "style_16": {
+              "minHeight": "100%",
+              "fontSize": 16.0,
+              "lineHeight": "normal",
+              "color": "#172033",
+              "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "start",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 400,
+              "width": "100%"
+            },
+            "style_17": {
+              "minHeight": "100%",
+              "fontSize": 16.0,
+              "lineHeight": "normal",
+              "color": "#172033",
+              "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "start",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 400,
+              "width": "100%",
+              "height": "100%"
+            },
+            "style_18": {
+              "fontSize": 16.0,
+              "lineHeight": "normal",
+              "color": "#172033",
+              "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "start",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 400,
+              "contents": true
+            },
+            "style_19": {
+              "paddingTop": 28.0,
+              "paddingRight": 13.0,
+              "paddingBottom": 40.0,
+              "paddingLeft": 13.0,
+              "fontSize": 16.0,
+              "lineHeight": "normal",
+              "color": "#172033",
+              "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "start",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 400,
+              "width": "100%"
+            },
+            "style_20": {
+              "marginBottom": 14.0,
+              "gap": 6.0,
+              "rowGap": 6.0,
+              "columnGap": 6.0,
+              "fontSize": 12.0,
+              "lineHeight": "normal",
+              "color": "#10233f",
+              "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "center",
+              "alignItems": "center",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 800,
+              "inline": true,
+              "width": 141.98,
+              "height": 15
+            },
+            "style_21": {
+              "marginRight": 2.0,
+              "marginBottom": 14.0,
+              "marginLeft": 2.0,
+              "fontSize": 16.0,
+              "lineHeight": "normal",
+              "color": "#172033",
+              "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "start",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 400
+            },
+            "style_23": {
+              "marginTop": 6.0,
+              "fontSize": 12.0,
+              "lineHeight": 18.0,
+              "color": "#667085",
+              "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "start",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 400,
+              "block": true,
+              "width": "100%"
+            },
+            "style_24": {
+              "paddingTop": 15.0,
+              "paddingRight": 15.0,
+              "paddingBottom": 15.0,
+              "paddingLeft": 15.0,
+              "marginTop": 12.0,
+              "borderTopWidth": 1.0,
+              "borderRightWidth": 1.0,
+              "borderBottomWidth": 1.0,
+              "borderLeftWidth": 1.0,
+              "borderTopLeftRadius": 15.0,
+              "borderTopRightRadius": 15.0,
+              "borderBottomLeftRadius": 15.0,
+              "borderBottomRightRadius": 15.0,
+              "fontSize": 16.0,
+              "lineHeight": "normal",
+              "borderTopColor": "#dbe3ee",
+              "borderTopStyle": "solid",
+              "borderRightColor": "#dbe3ee",
+              "borderRightStyle": "solid",
+              "borderBottomColor": "#dbe3ee",
+              "borderBottomStyle": "solid",
+              "borderLeftColor": "#dbe3ee",
+              "borderLeftStyle": "solid",
+              "backgroundColor": "#ffffff",
+              "color": "#172033",
+              "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "start",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 400,
+              "shadow": [
+                {
+                  "color": "#10233f09",
+                  "offsetX": 0.0,
+                  "offsetY": 3.0,
+                  "blur": 10.0,
+                  "spread": 0.0,
+                  "inset": false
+                }
+              ]
+            },
+            "style_25": {
+              "fontSize": 16.0,
+              "lineHeight": "normal",
+              "color": "#10233f",
+              "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "start",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 700,
+              "block": true
+            },
+            "style_26": {
+              "marginTop": 14.0,
+              "fontSize": 13.0,
+              "lineHeight": "normal",
+              "color": "#10233f",
+              "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "start",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 700,
+              "block": true
+            },
+            "style_27": {
+              "marginTop": 11.0,
+              "marginBottom": 11.0,
+              "fontSize": 11.0,
+              "lineHeight": 17.6,
+              "color": "#667085",
+              "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "start",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 400,
+              "block": true
+            },
+            "style_28": {
+              "paddingTop": 10.0,
+              "paddingRight": 11.0,
+              "paddingBottom": 10.0,
+              "paddingLeft": 11.0,
+              "marginTop": 12.0,
+              "borderTopWidth": 1.0,
+              "borderRightWidth": 1.0,
+              "borderBottomWidth": 1.0,
+              "borderLeftWidth": 1.0,
+              "borderTopLeftRadius": 11.0,
+              "borderTopRightRadius": 11.0,
+              "borderBottomLeftRadius": 11.0,
+              "borderBottomRightRadius": 11.0,
+              "fontSize": 9.0,
+              "lineHeight": 13.5,
+              "borderTopColor": "#d9e4f0",
+              "borderTopStyle": "solid",
+              "borderRightColor": "#d9e4f0",
+              "borderRightStyle": "solid",
+              "borderBottomColor": "#d9e4f0",
+              "borderBottomStyle": "solid",
+              "borderLeftColor": "#d9e4f0",
+              "borderLeftStyle": "solid",
+              "backgroundColor": "#f8fbff",
+              "color": "#516273",
+              "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "start",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 400
+            },
+            "style_29": {
+              "fontSize": 16.0,
+              "lineHeight": "normal",
+              "color": "#172033",
+              "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+              "textAlign": "start",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "textOverflow": "clip",
+              "listStyleType": "disc",
+              "fontWeight": 400,
+              "contents": true,
+              "width": 0,
+              "height": 0
+            },
+            "responsive_column_s3": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_scroll_s3_2": {
+              "minWidth": 0,
+              "minHeight": 0,
+              "overflowX": "hidden"
+            },
+            "responsive_container_s3_2_0": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_container_s3_2_0_0": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_container_s3_2_0_0_0": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_container_s3_2_0_0_0_0": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_container_s3_2_0_0_0_0_0": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_container_s3_2_0_0_0_0_0_0": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_termos_e_privacidade_s3_2_0_0_0_0_0_0_0": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_container_s3_2_0_0_0_0_0_0_1": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_text_s3_2_0_0_0_0_0_0_1_1": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_container_s3_2_0_0_0_0_0_0_2": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_text_s3_2_0_0_0_0_0_0_2_0": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_text_s3_2_0_0_0_0_0_0_2_1": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_text_s3_2_0_0_0_0_0_0_2_2": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_text_s3_2_0_0_0_0_0_0_2_3": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_text_s3_2_0_0_0_0_0_0_2_4": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_text_s3_2_0_0_0_0_0_0_2_5": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_text_s3_2_0_0_0_0_0_0_2_6": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_text_s3_2_0_0_0_0_0_0_2_7": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_text_s3_2_0_0_0_0_0_0_2_8": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_text_s3_2_0_0_0_0_0_0_2_9": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_text_s3_2_0_0_0_0_0_0_2_10": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_text_s3_2_0_0_0_0_0_0_2_11": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_text_s3_2_0_0_0_0_0_0_2_12": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_container_s3_2_0_0_0_0_0_0_2_13": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_text_s3_2_0_0_0_0_0_0_2_13_0": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_container_s3_2_0_0_0_1": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_container_s3_2_0_0_0_2": {
+              "minWidth": 0,
+              "maxWidth": "100%"
+            },
+            "responsive_scroll_s3_2_1": {
+              "height": "auto",
+              "minHeight": 0,
+              "flexGrow": 1,
+              "flexBasis": "auto",
+              "overflowY": "visible"
+            },
+            "layout_spacing_container_s3_2_0_0_0_0_0_0": {
+              "paddingTop": 0,
+              "paddingRight": 0,
+              "paddingBottom": 0,
+              "paddingLeft": 0
+            }
+          }
+        }
+      }
+    ],
+    "states": [
+      {
+        "id": 0,
+        "name": "Documento legal · Termos de uso",
+        "conditions": [],
+        "structureRef": 0,
+        "navigationRef": 0
+      },
+      {
+        "id": 1,
+        "name": "Documento legal · Política de privacidade",
+        "conditions": [],
+        "structureRef": 1,
+        "navigationRef": 1
+      },
+      {
+        "id": 2,
+        "name": "Termos de uso",
+        "conditions": [],
+        "structureRef": 2,
+        "navigationRef": 2
+      },
+      {
+        "id": 3,
+        "name": "Política de privacidade",
+        "conditions": [],
+        "structureRef": 3,
+        "navigationRef": 3
+      }
+    ],
+    "navigation": [
+      {
+        "id": 0,
+        "contexts": [],
+        "routes": [],
+        "entries": [],
+        "exits": [
+          {
+            "id": "back_to_client_settings",
+            "pageRef": "client_settings",
+            "stateRef": 0
+          }
+        ]
+      },
+      {
+        "id": 1,
+        "contexts": [],
+        "routes": [],
+        "entries": [],
+        "exits": [
+          {
+            "id": "back_to_client_settings",
+            "pageRef": "client_settings",
+            "stateRef": 0
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "contexts": [],
+        "routes": [],
+        "entries": [],
+        "exits": [
+          {
+            "id": "back_to_lawyer_legal_2",
+            "pageRef": "lawyer_termos_e_privacidade",
+            "stateRef": 0
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "contexts": [],
+        "routes": [],
+        "entries": [],
+        "exits": [
+          {
+            "id": "back_to_lawyer_legal_3",
+            "pageRef": "lawyer_termos_e_privacidade",
+            "stateRef": 0
+          }
+        ]
+      }
+    ],
+    "interactions": [
+      {
+        "id": "action_s0_abrir_menu_s0_0_0",
+        "origin": {
+          "nodeRef": "abrir_menu_s0_0_0",
+          "event": "click"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "id": 0,
+            "type": "set",
+            "targetRef": "local.menuOpen",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "action_s0_fechar_menu_s0_menu_0",
+        "origin": {
+          "nodeRef": "fechar_menu_s0_menu_0",
+          "event": "click"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "id": 0,
+            "type": "set",
+            "targetRef": "local.menuOpen",
+            "value": false
+          }
+        ]
+      },
+      {
+        "id": "action_s1_abrir_menu_s1_0_0",
+        "origin": {
+          "nodeRef": "abrir_menu_s1_0_0",
+          "event": "click"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "id": 0,
+            "type": "set",
+            "targetRef": "local.menuOpen",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "action_s1_fechar_menu_s1_menu_0",
+        "origin": {
+          "nodeRef": "fechar_menu_s1_menu_0",
+          "event": "click"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "id": 0,
+            "type": "set",
+            "targetRef": "local.menuOpen",
+            "value": false
+          }
+        ]
+      },
+      {
+        "id": "action_s2_abrir_menu_s2_0_0",
+        "origin": {
+          "nodeRef": "abrir_menu_s2_0_0",
+          "event": "click"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "id": 0,
+            "type": "set",
+            "targetRef": "local.menuOpen",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "action_s2_fechar_menu_s2_menu_0",
+        "origin": {
+          "nodeRef": "fechar_menu_s2_menu_0",
+          "event": "click"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "id": 0,
+            "type": "set",
+            "targetRef": "local.menuOpen",
+            "value": false
+          }
+        ]
+      },
+      {
+        "id": "action_s3_abrir_menu_s3_0_0",
+        "origin": {
+          "nodeRef": "abrir_menu_s3_0_0",
+          "event": "click"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "id": 0,
+            "type": "set",
+            "targetRef": "local.menuOpen",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "action_s3_fechar_menu_s3_menu_0",
+        "origin": {
+          "nodeRef": "fechar_menu_s3_menu_0",
+          "event": "click"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "id": 0,
+            "type": "set",
+            "targetRef": "local.menuOpen",
+            "value": false
+          }
+        ]
+      },
+      {
+        "id": "back_to_client_settings",
+        "origin": {
+          "nodeRef": "back",
+          "event": "click"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "id": 0,
+            "type": "navigate",
+            "targetRef": "back_to_client_settings"
+          }
+        ]
+      },
+      {
+        "id": "back_to_lawyer_legal_2",
+        "origin": {
+          "nodeRef": "termos_e_privacidade_s2_2_0_0_0_0_0_0_0",
+          "event": "click"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "id": 0,
+            "type": "navigate",
+            "targetRef": "back_to_lawyer_legal_2"
+          }
+        ]
+      },
+      {
+        "id": "back_to_lawyer_legal_3",
+        "origin": {
+          "nodeRef": "termos_e_privacidade_s3_2_0_0_0_0_0_0_0",
+          "event": "click"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "id": 0,
+            "type": "navigate",
+            "targetRef": "back_to_lawyer_legal_3"
+          }
+        ]
+      }
+    ],
+    "data": {
+      "values": {
+        "menuContext": {
+          "studentPlan": "none",
+          "officeLink": "none",
+          "oab": "valid",
+          "online": true,
+          "availabilityLabel": "Online",
+          "availabilityDescription": "Recebendo novas solicitações",
+          "profile": "client",
+          "profileLabel": "Cliente",
+          "initials": "CL",
+          "accountName": "Cliente",
+          "accountRole": "MINHA CONTA"
+        }
+      },
+      "local": {
+        "menuOpen": false
+      },
+      "fields": [],
+      "sources": [],
+      "operations": []
+    },
+    "mocks": []
+  },
+  "consolidacao_visual": {
+    "fontes": [
+      "controle/05_Revisao_Visual/visualizador_jornadas/data/",
+      "controle/02_Definicoes/data.json#/embedded-study/pages/legal_document",
+      "controle/03_Central_de_Decisoes/data.json",
+      "controle/04_Questionario/data.json",
+      "prototipo/telas/compartilhadas/legal_document.json"
+    ],
+    "situacao": "identificado_na_referencia",
+    "jornadas": {
+      "J04": [
+        {
+          "estado": 0,
+          "nome": "Documento legal · Termos de uso",
+          "chave": "legal_document:0",
+          "roteiro": "C12.02",
+          "passo": "C12.02.02"
+        },
+        {
+          "estado": 1,
+          "nome": "Documento legal · Política de privacidade",
+          "chave": "legal_document:1",
+          "roteiro": "C12.03",
+          "passo": "C12.03.02"
+        },
+        {
+          "estado": 2,
+          "nome": "Termos de uso",
+          "chave": "legal_document:2",
+          "roteiro": "estados-complementares",
+          "passo": "extra-157"
+        },
+        {
+          "estado": 3,
+          "nome": "Política de privacidade",
+          "chave": "legal_document:3",
+          "roteiro": "estados-complementares",
+          "passo": "extra-158"
+        }
+      ],
+      "J06": [
+        {
+          "estado": 2,
+          "nome": "Termos de uso",
+          "chave": "legal_document:2",
+          "roteiro": "A14.02-restrito",
+          "passo": "A14.02.03"
+        },
+        {
+          "estado": 3,
+          "nome": "Política de privacidade",
+          "chave": "legal_document:3",
+          "roteiro": "A14.03-restrito",
+          "passo": "A14.03.03"
+        },
+        {
+          "estado": 0,
+          "nome": "Documento legal · Termos de uso",
+          "chave": "legal_document:0",
+          "roteiro": "estados-complementares",
+          "passo": "extra-140"
+        },
+        {
+          "estado": 1,
+          "nome": "Documento legal · Política de privacidade",
+          "chave": "legal_document:1",
+          "roteiro": "estados-complementares",
+          "passo": "extra-141"
+        }
+      ],
+      "J07": [
+        {
+          "estado": 2,
+          "nome": "Termos de uso",
+          "chave": "legal_document:2",
+          "roteiro": "A14.02",
+          "passo": "A14.02.03"
+        },
+        {
+          "estado": 3,
+          "nome": "Política de privacidade",
+          "chave": "legal_document:3",
+          "roteiro": "A14.03",
+          "passo": "A14.03.03"
+        },
+        {
+          "estado": 0,
+          "nome": "Documento legal · Termos de uso",
+          "chave": "legal_document:0",
+          "roteiro": "estados-complementares",
+          "passo": "extra-144"
+        },
+        {
+          "estado": 1,
+          "nome": "Documento legal · Política de privacidade",
+          "chave": "legal_document:1",
+          "roteiro": "estados-complementares",
+          "passo": "extra-145"
+        }
+      ]
+    },
+    "padroes_compartilhados": [
+      "base",
+      "header",
+      "menu_drawer",
+      "title_header"
+    ],
+    "estados_controle": [
+      {
+        "id": 0,
+        "name": "Documento legal · Termos de uso",
+        "conditions": [],
+        "structureRef": 0,
+        "navigationRef": 0
+      },
+      {
+        "id": 1,
+        "name": "Documento legal · Política de privacidade",
+        "conditions": [],
+        "structureRef": 1,
+        "navigationRef": 1
+      },
+      {
+        "id": 2,
+        "name": "Termos de uso",
+        "conditions": [],
+        "structureRef": 2,
+        "navigationRef": 2
+      },
+      {
+        "id": 3,
+        "name": "Política de privacidade",
+        "conditions": [],
+        "structureRef": 3,
+        "navigationRef": 3
+      }
+    ],
+    "capturas_controle": [
+      {
+        "estado": 0,
+        "nome": "Documento legal · Termos de uso",
+        "sha256_html": "b697d69798c6006bca47b4e2849b4573e36e84160b627dcda5691822d0866cd3",
+        "regioes": [
+          {
+            "elemento": "div",
+            "id": "base",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: 100%; min-width: 0px; min-height: 0px; position: relative; background-color: rgb(238, 242, 246);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 64px; padding: 10px 18px; align-items: center; gap: 10px; background-color: rgb(16, 35, 63); color: rgb(255, 255, 255); flex-shrink: 0;",
+            "papel": "banner",
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "button",
+            "id": "abrir_menu_s0_0_0",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 40px; height: 40px; flex-shrink: 0; position: relative; border-radius: 10px; background-color: rgba(255, 255, 255, 0.08); color: rgb(255, 255, 255); cursor: pointer;",
+            "papel": null,
+            "rotulo": "Abrir menu",
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 40px; padding: 9px 18px; align-items: center; flex-shrink: 0; background-color: rgb(255, 255, 255); border-bottom: 1px solid rgb(219, 227, 238);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "main_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; min-height: 0px; flex-grow: 1; flex-basis: 0%; overflow: hidden auto; padding: 20px 18px 24px; margin: 0px;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "base",
+            "estilo_inline": "box-sizing: border-box; font-size: 16px; line-height: normal; color: rgb(0, 0, 0); font-family: Inter, \"Segoe UI\", Arial, sans-serif; text-align: start; object-fit: fill; object-position: 50% 50%; text-overflow: clip; list-style-type: disc; font-weight: 400; width: 100%; min-width: 0px; max-width: 100%;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "footer_region",
+            "estilo_inline": "box-sizing: border-box; display: none; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "overlay_region",
+            "estilo_inline": "box-sizing: border-box; position: absolute; inset: 0px; z-index: 100; pointer-events: none;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          }
+        ],
+        "textos_encontrados": [
+          "AdvogadoJá",
+          "Plus",
+          "Cliente",
+          "2",
+          "Termos de uso",
+          "Documento legal",
+          "Consulta de texto de referência.",
+          "← Configurações",
+          "Texto legado de referência · não é documento jurídico vigente.",
+          "Condições relacionadas à conta de cliente.",
+          "Termos de Uso — Cliente",
+          "1. Natureza da plataforma",
+          "O AdvogadoJá+ é uma plataforma tecnológica de conexão entre clientes e profissionais da advocacia.",
+          "2. Solicitações",
+          "O cliente pode localizar profissionais e enviar solicitações de contato conforme os recursos disponíveis na plataforma.",
+          "3. Serviços jurídicos",
+          "A plataforma não presta serviços jurídicos e não substitui a relação profissional entre cliente e advogado.",
+          "4. Honorários",
+          "Honorários e condições da contratação jurídica são definidos diretamente entre cliente e advogado.",
+          "5. Contato liberado",
+          "Dados de contato do profissional podem ser liberados após o aceite da solicitação, conforme o fluxo da plataforma.",
+          "6. Comunicação externa",
+          "Conversas realizadas por WhatsApp, telefone ou outros canais externos não são lidas nem monitoradas pela plataforma.",
+          "7. Resultados",
+          "A plataforma não promete nem garante resultados jurídicos."
+        ],
+        "fonte": "controle/05_Revisao_Visual/visualizador_jornadas/data/J04.json",
+        "chave": "legal_document:0"
+      },
+      {
+        "estado": 1,
+        "nome": "Documento legal · Política de privacidade",
+        "sha256_html": "71c2828301118bbfac2e808183dc946096558c9b7ea3f5becc5ecfe542c7a939",
+        "regioes": [
+          {
+            "elemento": "div",
+            "id": "base",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: 100%; min-width: 0px; min-height: 0px; position: relative; background-color: rgb(238, 242, 246);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 64px; padding: 10px 18px; align-items: center; gap: 10px; background-color: rgb(16, 35, 63); color: rgb(255, 255, 255); flex-shrink: 0;",
+            "papel": "banner",
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "button",
+            "id": "abrir_menu_s1_0_0",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 40px; height: 40px; flex-shrink: 0; position: relative; border-radius: 10px; background-color: rgba(255, 255, 255, 0.08); color: rgb(255, 255, 255); cursor: pointer;",
+            "papel": null,
+            "rotulo": "Abrir menu",
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 40px; padding: 9px 18px; align-items: center; flex-shrink: 0; background-color: rgb(255, 255, 255); border-bottom: 1px solid rgb(219, 227, 238);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "main_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; min-height: 0px; flex-grow: 1; flex-basis: 0%; overflow: hidden auto; padding: 20px 18px 24px; margin: 0px;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "base",
+            "estilo_inline": "box-sizing: border-box; font-size: 16px; line-height: normal; color: rgb(0, 0, 0); font-family: Inter, \"Segoe UI\", Arial, sans-serif; text-align: start; object-fit: fill; object-position: 50% 50%; text-overflow: clip; list-style-type: disc; font-weight: 400; width: 100%; min-width: 0px; max-width: 100%;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "footer_region",
+            "estilo_inline": "box-sizing: border-box; display: none; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "overlay_region",
+            "estilo_inline": "box-sizing: border-box; position: absolute; inset: 0px; z-index: 100; pointer-events: none;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          }
+        ],
+        "textos_encontrados": [
+          "AdvogadoJá",
+          "Plus",
+          "Cliente",
+          "2",
+          "Política de privacidade",
+          "Documento legal",
+          "Consulta de texto de referência.",
+          "← Configurações",
+          "Texto legado de referência · não é documento jurídico vigente.",
+          "Tratamento de dados da conta de cliente.",
+          "Privacidade — Cliente",
+          "Dados da conta",
+          "Dados como nome, e-mail e telefone são utilizados para cadastro, autenticação e operação da conta.",
+          "Localização",
+          "Cidade, UF e, quando autorizado, localização pontual podem ser usadas para apresentar profissionais e resultados relevantes.",
+          "Solicitações",
+          "A plataforma registra os dados necessários para criar, acompanhar e encerrar solicitações de contato.",
+          "Contato liberado",
+          "A liberação de contato é registrada pela plataforma; conversas externas por WhatsApp ou ligação não são monitoradas.",
+          "Avaliações",
+          "Dados fornecidos em avaliações podem ser associados à experiência de atendimento conforme as regras da plataforma.",
+          "Notificações",
+          "Tokens de notificação podem ser vinculados à conta para envio de avisos operacionais."
+        ],
+        "fonte": "controle/05_Revisao_Visual/visualizador_jornadas/data/J04.json",
+        "chave": "legal_document:1"
+      },
+      {
+        "estado": 2,
+        "nome": "Termos de uso",
+        "sha256_html": "99961dbbef60071bb7dd1a92ee9d46caba353c0f5c2bd1926a4d618565a764a7",
+        "regioes": [
+          {
+            "elemento": "div",
+            "id": "base",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: 100%; min-width: 0px; min-height: 0px; position: relative; background-color: rgb(238, 242, 246);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 64px; padding: 10px 18px; align-items: center; gap: 10px; background-color: rgb(16, 35, 63); color: rgb(255, 255, 255); flex-shrink: 0;",
+            "papel": "banner",
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "button",
+            "id": "abrir_menu_s2_0_0",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 40px; height: 40px; flex-shrink: 0; position: relative; border-radius: 10px; background-color: rgba(255, 255, 255, 0.08); color: rgb(255, 255, 255); cursor: pointer;",
+            "papel": null,
+            "rotulo": "Abrir menu",
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 40px; padding: 9px 18px; align-items: center; flex-shrink: 0; background-color: rgb(255, 255, 255); border-bottom: 1px solid rgb(219, 227, 238);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "main_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; min-height: 0px; flex-grow: 1; flex-basis: 0%; overflow: hidden auto; padding: 20px 18px 24px; margin: 0px;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "footer_region",
+            "estilo_inline": "box-sizing: border-box; display: none; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "overlay_region",
+            "estilo_inline": "box-sizing: border-box; position: absolute; inset: 0px; z-index: 100; pointer-events: none;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          }
+        ],
+        "textos_encontrados": [
+          "AdvogadoJá",
+          "Plus",
+          "Cliente",
+          "2",
+          "Termos de uso",
+          "← Termos e privacidade",
+          "Condições relacionadas à conta profissional.",
+          "Termos de Uso — Profissional",
+          "1. Natureza da plataforma",
+          "O AdvogadoJá+ é uma plataforma tecnológica de conexão entre clientes e profissionais da advocacia.",
+          "2. Conta profissional e validação",
+          "O uso da área profissional depende dos dados cadastrais e das validações previstas pela plataforma, incluindo a validação da OAB quando aplicável.",
+          "3. Solicitações e atendimento",
+          "O profissional decide se aceita ou recusa solicitações recebidas e configura suas preferências de atendimento.",
+          "4. Honorários",
+          "Honorários e condições do serviço jurídico são tratados diretamente entre cliente e advogado. A assinatura da plataforma não corresponde a honorários advocatícios.",
+          "5. Comunicação externa",
+          "Conversas por WhatsApp, telefone ou outros canais externos não são lidas nem monitoradas pela plataforma.",
+          "6. Planos e recursos",
+          "Planos podem liberar recursos tecnológicos e operacionais, sem garantir clientes, solicitações ou resultados jurídicos.",
+          "7. Responsabilidade profissional",
+          "O profissional é responsável pelas informações do perfil, pela regularidade de sua atuação e pelo atendimento prestado ao cliente.",
+          "Texto de referência para a interface. O conteúdo jurídico final deve ser validado na fonte legal canônica."
+        ],
+        "fonte": "controle/05_Revisao_Visual/visualizador_jornadas/data/J04.json",
+        "chave": "legal_document:2"
+      },
+      {
+        "estado": 3,
+        "nome": "Política de privacidade",
+        "sha256_html": "ee443183968bc70d33f2b8e9405313d37351e7cdbdfca0cb46e9680fa3279362",
+        "regioes": [
+          {
+            "elemento": "div",
+            "id": "base",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: 100%; min-width: 0px; min-height: 0px; position: relative; background-color: rgb(238, 242, 246);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 64px; padding: 10px 18px; align-items: center; gap: 10px; background-color: rgb(16, 35, 63); color: rgb(255, 255, 255); flex-shrink: 0;",
+            "papel": "banner",
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "button",
+            "id": "abrir_menu_s3_0_0",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 40px; height: 40px; flex-shrink: 0; position: relative; border-radius: 10px; background-color: rgba(255, 255, 255, 0.08); color: rgb(255, 255, 255); cursor: pointer;",
+            "papel": null,
+            "rotulo": "Abrir menu",
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 40px; padding: 9px 18px; align-items: center; flex-shrink: 0; background-color: rgb(255, 255, 255); border-bottom: 1px solid rgb(219, 227, 238);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "main_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; min-height: 0px; flex-grow: 1; flex-basis: 0%; overflow: hidden auto; padding: 20px 18px 24px; margin: 0px;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "footer_region",
+            "estilo_inline": "box-sizing: border-box; display: none; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "overlay_region",
+            "estilo_inline": "box-sizing: border-box; position: absolute; inset: 0px; z-index: 100; pointer-events: none;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          }
+        ],
+        "textos_encontrados": [
+          "AdvogadoJá",
+          "Plus",
+          "Cliente",
+          "2",
+          "Política de privacidade",
+          "← Termos e privacidade",
+          "Tratamento de dados da conta profissional.",
+          "Privacidade — Profissional",
+          "Dados da conta",
+          "São utilizados os dados necessários para cadastro, autenticação, perfil e operação da conta profissional.",
+          "Validação profissional",
+          "Dados e documentos relacionados à OAB são tratados separadamente dos dados públicos do perfil e usados para os processos de validação previstos.",
+          "Perfil público",
+          "Informações profissionais destinadas à apresentação ao cliente podem ser exibidas publicamente conforme as configurações da plataforma.",
+          "Região e disponibilidade",
+          "Cidade, região, modalidades e raio podem ser usados para operar filtros e compatibilidade de solicitações.",
+          "Solicitações e contato",
+          "A plataforma registra eventos necessários ao recebimento, aceite, recusa e liberação de contato.",
+          "Assinatura e notificações",
+          "Dados operacionais da assinatura e tokens de notificação podem ser vinculados à conta para disponibilizar recursos e avisos.",
+          "Texto de referência para a interface. A política final deve vir da fonte legal canônica."
+        ],
+        "fonte": "controle/05_Revisao_Visual/visualizador_jornadas/data/J04.json",
+        "chave": "legal_document:3"
+      }
+    ],
+    "responsividade_declarada_controle": [],
+    "decisoes_aprovadas": [
+      "DEC-CAD-009",
+      "DEC-CFG-002"
+    ],
+    "divergencia_contrato_controle_prototipo": true,
+    "divergencia_nota": "4 campos diferentes; caminhos JSON registrados para revisão; a diferença não comprova impacto visual.",
+    "validacao_visual": "pendente",
+    "validacao_funcional": "pendente",
+    "observacao": "Estilos das capturas são observações na prévia; não são regras universais. Conteúdo da main foi conservado; refinamento futuro.",
+    "campos_divergentes_controle_prototipo": [
+      "/structure/0/elements/children/0/properties/notificationIcon",
+      "/structure/1/elements/children/0/properties/notificationIcon",
+      "/structure/2/elements/children/0/properties/notificationIcon",
+      "/structure/3/elements/children/0/properties/notificationIcon"
+    ]
+  }
+}
