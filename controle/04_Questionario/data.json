@@ -482,10 +482,11 @@
         ],
         "question": "Como registrar aceite obrigatório de Termos e ciência da Política de Privacidade?",
         "options": [
-          "DEC-CAD-009: Termos e Política de Privacidade obrigatórios; exibir cada documento em modal e registrar aceites separadamente."
+          "DEC-CAD-009: Os Termos de Uso e a ciência da Política de Privacidade são obrigatórios no onboarding especializado (J03 Cliente e J05 Advogado), após autenticação e antes de concluir o onboarding. O cadastro comum J01 não exige esses aceites. Exibir os documentos específicos do perfil e registrar os aceites separadamente."
         ],
         "journeys": [
-          "J01",
+          "J03",
+          "J05",
           "J04",
           "J06",
           "J07"
@@ -497,7 +498,8 @@
         "approvalStatus": "approved",
         "specificationStatus": "approved_scope",
         "pendingDetails": "",
-        "contextNote": "Decisão vigente: DEC-CAD-009. Aprovação registrada. Opções originais são históricas; aprovação não comprova implementação."
+        "contextNote": "Alteração expressa do usuário em 2026-12-14: os aceites foram transferidos do cadastro comum para o onboarding especializado. Preservados versionamento, registro individual e ausência de marketing na V1. Aviso de tratamento inicial de dados no cadastro permanece a detalhar; não pressupõe aceite obrigatório dos documentos. Minutas jurídicas não vigentes; implementação funcional ainda pendente.",
+        "group_original": "signup"
       },
       {
         "id": "Q017",
@@ -24360,7 +24362,7 @@
         "id": "DEC-CAD-009",
         "title": "Aceites obrigatórios e versionados",
         "status": "approved",
-        "text": "Termos e Política de Privacidade obrigatórios; exibir cada documento em modal e registrar aceites separadamente.\n\n- Botão de aceite disponível sem exigir rolagem; marcar checkbox ao aceitar.\n- Registrar versão, data/hora e conta para cada documento.\n- Sem marketing, notícias ou ofertas na V1.\n\n## Critérios de aceite\n- Impedir conclusão sem ambos os aceites; verificar versões e registros separados.\n\n"
+        "text": "Os Termos de Uso e a ciência da Política de Privacidade são obrigatórios no onboarding especializado (J03 Cliente e J05 Advogado), após autenticação e antes de concluir o onboarding. O cadastro comum J01 não exige esses aceites. Exibir os documentos específicos do perfil e registrar os aceites separadamente.\n\n- Botão de aceite disponível sem exigir rolagem; marcar checkbox ao aceitar.\n- Registrar versão, data/hora e conta de cada documento.\n- Sem marketing, notícias ou ofertas na V1.\n\n## Critérios de aceite\n- Permitir criar a conta sem aceites dos documentos do onboarding.\n- Impedir conclusão do onboarding sem ambos os aceites do perfil; verificar versões e registros separados.\n\nAlteração expressa do usuário em 2026-12-14: os aceites foram transferidos do cadastro comum para o onboarding especializado. Preservados versionamento, registro individual e ausência de marketing na V1. Aviso de tratamento inicial de dados no cadastro permanece a detalhar; não pressupõe aceite obrigatório dos documentos. Minutas jurídicas não vigentes; implementação funcional ainda pendente."
       },
       {
         "id": "DEC-CAD-010",
@@ -25971,7 +25973,7 @@
           "category": "seguranca",
           "title": "Aceites obrigatórios e versionados",
           "status": "approved",
-          "date": "2026-12-08",
+          "date": "2026-12-14",
           "sourceRefs": [
             "Q016",
             "C01-P05"
@@ -25979,16 +25981,31 @@
           "scopes": [
             "geral"
           ],
-          "decision": "Termos e Política de Privacidade obrigatórios; exibir cada documento em modal e registrar aceites separadamente.",
+          "decision": "Os Termos de Uso e a ciência da Política de Privacidade são obrigatórios no onboarding especializado (J03 Cliente e J05 Advogado), após autenticação e antes de concluir o onboarding. O cadastro comum J01 não exige esses aceites. Exibir os documentos específicos do perfil e registrar os aceites separadamente.",
           "rules": [
             "Botão de aceite disponível sem exigir rolagem; marcar checkbox ao aceitar.",
             "Registrar versão, data/hora e conta para cada documento.",
-            "Sem marketing, notícias ou ofertas na V1."
+            "Sem marketing, notícias ou ofertas na V1.",
+            "Aplicar após login, no onboarding correspondente ao perfil; não bloquear criação da conta."
           ],
           "acceptance": [
-            "Impedir conclusão sem ambos os aceites; verificar versões e registros separados."
+            "Permitir criar a conta sem aceites dos documentos do onboarding.",
+            "Impedir conclusão do onboarding sem ambos os aceites do perfil; verificar versões e registros separados."
           ],
-          "notes": ""
+          "notes": "Alteração expressa do usuário em 2026-12-14: os aceites foram transferidos do cadastro comum para o onboarding especializado. Preservados versionamento, registro individual e ausência de marketing na V1. Aviso de tratamento inicial de dados no cadastro permanece a detalhar; não pressupõe aceite obrigatório dos documentos. Minutas jurídicas não vigentes; implementação funcional ainda pendente.",
+          "historico_anterior": {
+            "date": "2026-12-08",
+            "decision": "Termos e Política de Privacidade obrigatórios; exibir cada documento em modal e registrar aceites separadamente.",
+            "rules": [
+              "Botão de aceite disponível sem exigir rolagem; marcar checkbox ao aceitar.",
+              "Registrar versão, data/hora e conta para cada documento.",
+              "Sem marketing, notícias ou ofertas na V1."
+            ],
+            "acceptance": [
+              "Impedir conclusão sem ambos os aceites; verificar versões e registros separados."
+            ],
+            "notes": ""
+          }
         }
       ],
       "Q017": [

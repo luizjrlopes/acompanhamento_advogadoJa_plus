@@ -12276,10 +12276,13 @@
           "profileRef": "common",
           "namespace": [
             "auth",
-            "registration",
+            "onboarding",
             "consents"
           ],
-          "journeys": []
+          "journeys": [
+            "J03",
+            "J05"
+          ]
         },
         "structure": [
           {
@@ -12293,7 +12296,7 @@
                   "componentRef": "header",
                   "properties": {
                     "layoutRegion": "header",
-                    "subtitle": "",
+                    "subtitle": "Cliente",
                     "showMenu": false,
                     "showNotifications": false
                   }
@@ -12474,7 +12477,7 @@
                                           },
                                           "properties": {
                                             "type": "checkbox",
-                                            "name": "legalAccepted",
+                                            "name": "termsAccepted",
                                             "required": true
                                           }
                                         },
@@ -12485,7 +12488,45 @@
                                             "style_26",
                                             "responsive_n27"
                                           ],
-                                          "text": "Li e aceito os Termos de Uso e a Política de Privacidade."
+                                          "text": "Li e aceito os Termos de Uso."
+                                        }
+                                      ],
+                                      "properties": {
+                                        "role": "label"
+                                      }
+                                    },
+                                    {
+                                      "id": "privacy_accept_row",
+                                      "type": "grid",
+                                      "styleRefs": [
+                                        "style_24",
+                                        "responsive_n25"
+                                      ],
+                                      "children": [
+                                        {
+                                          "id": "privacyAccepted",
+                                          "type": "input",
+                                          "styleRefs": [
+                                            "style_25",
+                                            "responsive_n26"
+                                          ],
+                                          "value": {
+                                            "ref": "data.privacyAccepted"
+                                          },
+                                          "properties": {
+                                            "type": "checkbox",
+                                            "name": "privacyAccepted",
+                                            "required": true
+                                          }
+                                        },
+                                        {
+                                          "id": "privacy_accept_text",
+                                          "type": "text",
+                                          "styleRefs": [
+                                            "style_26",
+                                            "responsive_n27"
+                                          ],
+                                          "text": "Li e estou ciente da Política de Privacidade."
                                         }
                                       ],
                                       "properties": {
@@ -12516,7 +12557,1035 @@
                                             "style_32",
                                             "responsive_n33"
                                           ],
-                                          "text": "Revisar cadastro"
+                                          "text": "Continuar onboarding"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "id": "n34",
+                                      "type": "container",
+                                      "styleRefs": [
+                                        "style_33",
+                                        "responsive_n34"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "properties": {
+                            "role": "region"
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "properties": {
+                    "layoutRegion": "main"
+                  }
+                }
+              ]
+            },
+            "styles": {
+              "tokens": {},
+              "rules": {
+                "style_1": {
+                  "minWidth": 320.0,
+                  "minHeight": "100%",
+                  "fontSize": 16.0,
+                  "lineHeight": "normal",
+                  "backgroundColor": "#eef2f6",
+                  "color": "#172033",
+                  "fontFamily": "Arial, sans-serif",
+                  "textAlign": "start",
+                  "overflowY": "auto",
+                  "objectFit": "fill",
+                  "objectPosition": "50% 50%",
+                  "textOverflow": "clip",
+                  "listStyleType": "disc",
+                  "fontWeight": 400,
+                  "width": "100%",
+                  "height": "100%",
+                  "position": "relative"
+                },
+                "style_2": {
+                  "minHeight": "100%",
+                  "fontSize": 16.0,
+                  "lineHeight": "normal",
+                  "backgroundColor": "#eef2f6",
+                  "color": "#172033",
+                  "fontFamily": "Arial, sans-serif",
+                  "textAlign": "start",
+                  "objectFit": "fill",
+                  "objectPosition": "50% 50%",
+                  "textOverflow": "clip",
+                  "listStyleType": "disc",
+                  "fontWeight": 400,
+                  "width": "100%",
+                  "height": "100%"
+                },
+                "style_9": {
+                  "minHeight": "100%",
+                  "fontSize": 16.0,
+                  "lineHeight": "normal",
+                  "backgroundColor": "#eef2f6",
+                  "color": "#172033",
+                  "fontFamily": "Arial, sans-serif",
+                  "textAlign": "start",
+                  "objectFit": "fill",
+                  "objectPosition": "50% 50%",
+                  "textOverflow": "clip",
+                  "listStyleType": "disc",
+                  "fontWeight": 400,
+                  "width": "100%"
+                },
+                "style_10": {
+                  "paddingTop": 24.0,
+                  "paddingRight": 18.0,
+                  "paddingBottom": 48.0,
+                  "paddingLeft": 18.0,
+                  "fontSize": 16.0,
+                  "lineHeight": "normal",
+                  "color": "#172033",
+                  "fontFamily": "Arial, sans-serif",
+                  "textAlign": "start",
+                  "objectFit": "fill",
+                  "objectPosition": "50% 50%",
+                  "textOverflow": "clip",
+                  "listStyleType": "disc",
+                  "fontWeight": 400,
+                  "width": "100%"
+                },
+                "style_11": {
+                  "marginTop": 2.0,
+                  "marginRight": 2.0,
+                  "marginBottom": 18.0,
+                  "marginLeft": 2.0,
+                  "fontSize": 16.0,
+                  "lineHeight": "normal",
+                  "color": "#172033",
+                  "fontFamily": "Arial, sans-serif",
+                  "textAlign": "start",
+                  "objectFit": "fill",
+                  "objectPosition": "50% 50%",
+                  "textOverflow": "clip",
+                  "listStyleType": "disc",
+                  "fontWeight": 400
+                },
+                "style_12": {
+                  "marginBottom": 10.0,
+                  "fontSize": 12.0,
+                  "letterSpacing": 1.08,
+                  "lineHeight": "normal",
+                  "color": "#b88932",
+                  "fontFamily": "Arial, sans-serif",
+                  "textAlign": "start",
+                  "textTransform": "uppercase",
+                  "objectFit": "fill",
+                  "objectPosition": "50% 50%",
+                  "textOverflow": "clip",
+                  "listStyleType": "disc",
+                  "fontWeight": 800,
+                  "block": true,
+                  "width": "100%"
+                },
+                "style_14": {
+                  "marginTop": 10.0,
+                  "fontSize": 14.0,
+                  "lineHeight": 22.12,
+                  "color": "#667085",
+                  "fontFamily": "Arial, sans-serif",
+                  "textAlign": "start",
+                  "objectFit": "fill",
+                  "objectPosition": "50% 50%",
+                  "textOverflow": "clip",
+                  "listStyleType": "disc",
+                  "fontWeight": 400,
+                  "block": true,
+                  "width": "100%"
+                },
+                "style_15": {
+                  "marginRight": 2.0,
+                  "marginBottom": 18.0,
+                  "marginLeft": 2.0,
+                  "borderTopLeftRadius": 999.0,
+                  "borderTopRightRadius": 999.0,
+                  "borderBottomLeftRadius": 999.0,
+                  "borderBottomRightRadius": 999.0,
+                  "fontSize": 16.0,
+                  "lineHeight": "normal",
+                  "backgroundColor": "#dce4ed",
+                  "color": "#172033",
+                  "fontFamily": "Arial, sans-serif",
+                  "textAlign": "start",
+                  "overflowX": "hidden",
+                  "overflowY": "hidden",
+                  "objectFit": "fill",
+                  "objectPosition": "50% 50%",
+                  "textOverflow": "clip",
+                  "listStyleType": "disc",
+                  "fontWeight": 400
+                },
+                "style_16": {
+                  "borderTopLeftRadius": 999.0,
+                  "borderTopRightRadius": 999.0,
+                  "borderBottomLeftRadius": 999.0,
+                  "borderBottomRightRadius": 999.0,
+                  "fontSize": 16.0,
+                  "lineHeight": "normal",
+                  "backgroundColor": "#b88932",
+                  "color": "#172033",
+                  "fontFamily": "Arial, sans-serif",
+                  "textAlign": "start",
+                  "objectFit": "fill",
+                  "objectPosition": "50% 50%",
+                  "textOverflow": "clip",
+                  "listStyleType": "disc",
+                  "fontWeight": 400,
+                  "width": 298.27,
+                  "height": 5
+                },
+                "style_17": {
+                  "paddingTop": 18.0,
+                  "paddingRight": 18.0,
+                  "paddingBottom": 18.0,
+                  "paddingLeft": 18.0,
+                  "borderTopWidth": 1.0,
+                  "borderRightWidth": 1.0,
+                  "borderBottomWidth": 1.0,
+                  "borderLeftWidth": 1.0,
+                  "borderTopLeftRadius": 18.0,
+                  "borderTopRightRadius": 18.0,
+                  "borderBottomLeftRadius": 18.0,
+                  "borderBottomRightRadius": 18.0,
+                  "fontSize": 16.0,
+                  "lineHeight": "normal",
+                  "borderTopColor": "#dbe3ee",
+                  "borderTopStyle": "solid",
+                  "borderRightColor": "#dbe3ee",
+                  "borderRightStyle": "solid",
+                  "borderBottomColor": "#dbe3ee",
+                  "borderBottomStyle": "solid",
+                  "borderLeftColor": "#dbe3ee",
+                  "borderLeftStyle": "solid",
+                  "backgroundColor": "#ffffff",
+                  "color": "#172033",
+                  "fontFamily": "Arial, sans-serif",
+                  "textAlign": "start",
+                  "objectFit": "fill",
+                  "objectPosition": "50% 50%",
+                  "textOverflow": "clip",
+                  "listStyleType": "disc",
+                  "fontWeight": 400
+                },
+                "style_18": {
+                  "marginBottom": 14.0,
+                  "gap": 8.0,
+                  "rowGap": 8.0,
+                  "columnGap": 8.0,
+                  "fontSize": 16.0,
+                  "lineHeight": "normal",
+                  "color": "#172033",
+                  "fontFamily": "Arial, sans-serif",
+                  "textAlign": "start",
+                  "objectFit": "fill",
+                  "objectPosition": "50% 50%",
+                  "textOverflow": "clip",
+                  "listStyleType": "disc",
+                  "fontWeight": 400,
+                  "columns": [
+                    314.0
+                  ],
+                  "rows": [
+                    60.0,
+                    60.0
+                  ]
+                },
+                "style_19": {
+                  "paddingTop": 13.0,
+                  "paddingRight": 14.0,
+                  "paddingBottom": 13.0,
+                  "paddingLeft": 14.0,
+                  "borderTopWidth": 1.0,
+                  "borderRightWidth": 1.0,
+                  "borderBottomWidth": 1.0,
+                  "borderLeftWidth": 1.0,
+                  "borderTopLeftRadius": 12.0,
+                  "borderTopRightRadius": 12.0,
+                  "borderBottomLeftRadius": 12.0,
+                  "borderBottomRightRadius": 12.0,
+                  "fontSize": 16.0,
+                  "lineHeight": "normal",
+                  "borderTopColor": "#dbe3ee",
+                  "borderTopStyle": "solid",
+                  "borderRightColor": "#dbe3ee",
+                  "borderRightStyle": "solid",
+                  "borderBottomColor": "#dbe3ee",
+                  "borderBottomStyle": "solid",
+                  "borderLeftColor": "#dbe3ee",
+                  "borderLeftStyle": "solid",
+                  "backgroundColor": "#ffffff",
+                  "color": "#10233f",
+                  "fontFamily": "Arial, sans-serif",
+                  "textAlign": "left",
+                  "alignItems": "center",
+                  "justifyContent": "spaceBetween",
+                  "objectFit": "fill",
+                  "objectPosition": "50% 50%",
+                  "textOverflow": "clip",
+                  "listStyleType": "disc",
+                  "fontWeight": 400,
+                  "direction": "row",
+                  "width": "100%",
+                  "height": 60
+                },
+                "style_20": {
+                  "fontSize": 16.0,
+                  "lineHeight": "normal",
+                  "color": "#10233f",
+                  "fontFamily": "Arial, sans-serif",
+                  "textAlign": "left",
+                  "objectFit": "fill",
+                  "objectPosition": "50% 50%",
+                  "textOverflow": "clip",
+                  "listStyleType": "disc",
+                  "fontWeight": 400
+                },
+                "style_21": {
+                  "fontSize": 16.0,
+                  "lineHeight": "normal",
+                  "color": "#10233f",
+                  "fontFamily": "Arial, sans-serif",
+                  "textAlign": "left",
+                  "objectFit": "fill",
+                  "objectPosition": "50% 50%",
+                  "textOverflow": "clip",
+                  "listStyleType": "disc",
+                  "fontWeight": 700,
+                  "block": true,
+                  "width": "100%"
+                },
+                "style_22": {
+                  "marginTop": 3.0,
+                  "fontSize": 10.0,
+                  "lineHeight": "normal",
+                  "color": "#667085",
+                  "fontFamily": "Arial, sans-serif",
+                  "textAlign": "left",
+                  "objectFit": "fill",
+                  "objectPosition": "50% 50%",
+                  "textOverflow": "clip",
+                  "listStyleType": "disc",
+                  "fontWeight": 500,
+                  "block": true,
+                  "width": "100%"
+                },
+                "style_23": {
+                  "fontSize": 22.0,
+                  "lineHeight": "normal",
+                  "color": "#10233f",
+                  "fontFamily": "Arial, sans-serif",
+                  "textAlign": "left",
+                  "objectFit": "fill",
+                  "objectPosition": "50% 50%",
+                  "textOverflow": "clip",
+                  "listStyleType": "disc",
+                  "fontWeight": 500,
+                  "block": true
+                },
+                "style_24": {
+                  "gap": 10.0,
+                  "rowGap": 10.0,
+                  "columnGap": 10.0,
+                  "fontSize": 12.0,
+                  "lineHeight": 18.0,
+                  "color": "#172033",
+                  "fontFamily": "Arial, sans-serif",
+                  "textAlign": "start",
+                  "alignItems": "start",
+                  "objectFit": "fill",
+                  "objectPosition": "50% 50%",
+                  "textOverflow": "clip",
+                  "listStyleType": "disc",
+                  "fontWeight": 400,
+                  "columns": [
+                    18.0,
+                    286.0
+                  ],
+                  "rows": [
+                    36.0
+                  ]
+                },
+                "style_25": {
+                  "marginTop": 1.0,
+                  "fontSize": 12.0,
+                  "lineHeight": 18.0,
+                  "color": "#000000",
+                  "fontFamily": "Arial, sans-serif",
+                  "textAlign": "start",
+                  "objectFit": "fill",
+                  "objectPosition": "50% 50%",
+                  "textOverflow": "clip",
+                  "listStyleType": "disc",
+                  "fontWeight": 400,
+                  "height": 18
+                },
+                "style_26": {
+                  "fontSize": 12.0,
+                  "lineHeight": 18.0,
+                  "color": "#172033",
+                  "fontFamily": "Arial, sans-serif",
+                  "textAlign": "start",
+                  "objectFit": "fill",
+                  "objectPosition": "50% 50%",
+                  "textOverflow": "clip",
+                  "listStyleType": "disc",
+                  "fontWeight": 400,
+                  "block": true
+                },
+                "style_27": {
+                  "paddingTop": 12.0,
+                  "paddingRight": 13.0,
+                  "paddingBottom": 12.0,
+                  "paddingLeft": 13.0,
+                  "marginTop": 16.0,
+                  "gap": 8.0,
+                  "rowGap": 8.0,
+                  "columnGap": 8.0,
+                  "borderTopLeftRadius": 12.0,
+                  "borderTopRightRadius": 12.0,
+                  "borderBottomLeftRadius": 12.0,
+                  "borderBottomRightRadius": 12.0,
+                  "fontSize": 11.0,
+                  "lineHeight": 16.5,
+                  "backgroundColor": "#f3f6fa",
+                  "color": "#667085",
+                  "fontFamily": "Arial, sans-serif",
+                  "textAlign": "start",
+                  "objectFit": "fill",
+                  "objectPosition": "50% 50%",
+                  "textOverflow": "clip",
+                  "listStyleType": "disc",
+                  "fontWeight": 400
+                },
+                "style_28": {
+                  "fontSize": 11.0,
+                  "lineHeight": 16.5,
+                  "color": "#10233f",
+                  "fontFamily": "Arial, sans-serif",
+                  "textAlign": "start",
+                  "objectFit": "fill",
+                  "objectPosition": "50% 50%",
+                  "textOverflow": "clip",
+                  "listStyleType": "disc",
+                  "fontWeight": 700,
+                  "flexShrink": 0,
+                  "block": true,
+                  "width": 94.77,
+                  "height": 99
+                },
+                "style_29": {
+                  "fontSize": 11.0,
+                  "lineHeight": 16.5,
+                  "color": "#667085",
+                  "fontFamily": "Arial, sans-serif",
+                  "textAlign": "start",
+                  "objectFit": "fill",
+                  "objectPosition": "50% 50%",
+                  "textOverflow": "clip",
+                  "listStyleType": "disc",
+                  "fontWeight": 400,
+                  "block": true
+                },
+                "style_30": {
+                  "marginTop": 20.0,
+                  "gap": 10.0,
+                  "rowGap": 10.0,
+                  "columnGap": 10.0,
+                  "fontSize": 16.0,
+                  "lineHeight": "normal",
+                  "color": "#172033",
+                  "fontFamily": "Arial, sans-serif",
+                  "textAlign": "start",
+                  "objectFit": "fill",
+                  "objectPosition": "50% 50%",
+                  "textOverflow": "clip",
+                  "listStyleType": "disc",
+                  "fontWeight": 400,
+                  "columns": [
+                    106.39,
+                    197.61
+                  ],
+                  "rows": [
+                    54.0
+                  ]
+                },
+                "style_31": {
+                  "paddingTop": 14.0,
+                  "paddingRight": 16.0,
+                  "paddingBottom": 14.0,
+                  "paddingLeft": 16.0,
+                  "minHeight": 54.0,
+                  "borderTopWidth": 1.0,
+                  "borderRightWidth": 1.0,
+                  "borderBottomWidth": 1.0,
+                  "borderLeftWidth": 1.0,
+                  "borderTopLeftRadius": 13.0,
+                  "borderTopRightRadius": 13.0,
+                  "borderBottomLeftRadius": 13.0,
+                  "borderBottomRightRadius": 13.0,
+                  "fontSize": 16.0,
+                  "lineHeight": "normal",
+                  "borderTopColor": "#dbe3ee",
+                  "borderTopStyle": "solid",
+                  "borderRightColor": "#dbe3ee",
+                  "borderRightStyle": "solid",
+                  "borderBottomColor": "#dbe3ee",
+                  "borderBottomStyle": "solid",
+                  "borderLeftColor": "#dbe3ee",
+                  "borderLeftStyle": "solid",
+                  "backgroundColor": "#ffffff",
+                  "color": "#10233f",
+                  "fontFamily": "Arial, sans-serif",
+                  "textAlign": "center",
+                  "objectFit": "fill",
+                  "objectPosition": "50% 50%",
+                  "textOverflow": "clip",
+                  "listStyleType": "disc",
+                  "fontWeight": 800,
+                  "width": 106.39,
+                  "height": 54
+                },
+                "style_32": {
+                  "paddingTop": 14.0,
+                  "paddingRight": 18.0,
+                  "paddingBottom": 14.0,
+                  "paddingLeft": 18.0,
+                  "minHeight": 54.0,
+                  "borderTopLeftRadius": 13.0,
+                  "borderTopRightRadius": 13.0,
+                  "borderBottomLeftRadius": 13.0,
+                  "borderBottomRightRadius": 13.0,
+                  "fontSize": 14.0,
+                  "lineHeight": "normal",
+                  "backgroundColor": "#10233f",
+                  "color": "#ffffff",
+                  "fontFamily": "Arial, sans-serif",
+                  "textAlign": "center",
+                  "alignItems": "center",
+                  "objectFit": "fill",
+                  "objectPosition": "50% 50%",
+                  "textOverflow": "clip",
+                  "listStyleType": "disc",
+                  "fontWeight": 800,
+                  "columns": [
+                    161.61
+                  ],
+                  "rows": [
+                    26.0
+                  ],
+                  "layout": "grid",
+                  "width": 197.61,
+                  "height": 54
+                },
+                "style_33": {
+                  "marginTop": 10.0,
+                  "minHeight": 18.0,
+                  "fontSize": 11.0,
+                  "lineHeight": "normal",
+                  "color": "#9b2c2c",
+                  "fontFamily": "Arial, sans-serif",
+                  "textAlign": "center",
+                  "objectFit": "fill",
+                  "objectPosition": "50% 50%",
+                  "textOverflow": "clip",
+                  "listStyleType": "disc",
+                  "fontWeight": 700,
+                  "width": 314,
+                  "height": 18
+                },
+                "responsive_scroll_s0": {
+                  "minWidth": 0,
+                  "minHeight": 0,
+                  "overflowX": "hidden"
+                },
+                "responsive_n0": {
+                  "minWidth": 0,
+                  "maxWidth": "100%"
+                },
+                "responsive_n5": {
+                  "minWidth": 0,
+                  "maxWidth": "100%"
+                },
+                "responsive_n6": {
+                  "minWidth": 0,
+                  "maxWidth": "100%"
+                },
+                "responsive_n7": {
+                  "minWidth": 0,
+                  "maxWidth": "100%"
+                },
+                "responsive_n8": {
+                  "minWidth": 0,
+                  "maxWidth": "100%"
+                },
+                "responsive_n10": {
+                  "minWidth": 0,
+                  "maxWidth": "100%"
+                },
+                "responsive_n11": {
+                  "minWidth": 0,
+                  "maxWidth": "100%"
+                },
+                "responsive_n12": {
+                  "minWidth": 0,
+                  "width": "100%",
+                  "maxWidth": "100%"
+                },
+                "responsive_n13": {
+                  "minWidth": 0,
+                  "maxWidth": "100%"
+                },
+                "responsive_n14": {
+                  "minWidth": 0,
+                  "columns": [
+                    {
+                      "size": "flex",
+                      "value": 314.0
+                    }
+                  ],
+                  "rows": [
+                    "auto",
+                    "auto"
+                  ],
+                  "maxWidth": "100%"
+                },
+                "responsive_n15": {
+                  "minWidth": 0,
+                  "height": "auto",
+                  "minHeight": 60,
+                  "maxWidth": "100%"
+                },
+                "responsive_n16": {
+                  "minWidth": 0,
+                  "maxWidth": "100%"
+                },
+                "responsive_n17": {
+                  "minWidth": 0,
+                  "maxWidth": "100%"
+                },
+                "responsive_n18": {
+                  "minWidth": 0,
+                  "maxWidth": "100%"
+                },
+                "responsive_n19": {
+                  "minWidth": 0,
+                  "maxWidth": "100%"
+                },
+                "responsive_n20": {
+                  "minWidth": 0,
+                  "height": "auto",
+                  "minHeight": 60,
+                  "maxWidth": "100%"
+                },
+                "responsive_n21": {
+                  "minWidth": 0,
+                  "maxWidth": "100%"
+                },
+                "responsive_n22": {
+                  "minWidth": 0,
+                  "maxWidth": "100%"
+                },
+                "responsive_n23": {
+                  "minWidth": 0,
+                  "maxWidth": "100%"
+                },
+                "responsive_n24": {
+                  "minWidth": 0,
+                  "maxWidth": "100%"
+                },
+                "responsive_n25": {
+                  "minWidth": 0,
+                  "columns": [
+                    {
+                      "size": "fixed",
+                      "value": 18.0
+                    },
+                    {
+                      "size": "flex",
+                      "value": 286.0
+                    }
+                  ],
+                  "rows": [
+                    "auto"
+                  ],
+                  "maxWidth": "100%"
+                },
+                "responsive_n26": {
+                  "minWidth": 0
+                },
+                "responsive_n27": {
+                  "minWidth": 0,
+                  "maxWidth": "100%"
+                },
+                "responsive_n28": {
+                  "minWidth": 0,
+                  "maxWidth": "100%"
+                },
+                "responsive_n29": {
+                  "minWidth": 0,
+                  "maxWidth": "100%"
+                },
+                "responsive_n30": {
+                  "minWidth": 0,
+                  "maxWidth": "100%"
+                },
+                "responsive_n31": {
+                  "minWidth": 0,
+                  "columns": [
+                    {
+                      "size": "flex",
+                      "value": 106.39
+                    },
+                    {
+                      "size": "flex",
+                      "value": 197.61
+                    }
+                  ],
+                  "rows": [
+                    "auto"
+                  ],
+                  "maxWidth": "100%"
+                },
+                "responsive_n32": {
+                  "minWidth": 0,
+                  "width": "100%",
+                  "height": "auto",
+                  "minHeight": 54,
+                  "maxWidth": "100%"
+                },
+                "responsive_n33": {
+                  "minWidth": 0,
+                  "width": "100%",
+                  "height": "auto",
+                  "minHeight": 54,
+                  "columns": [
+                    {
+                      "size": "flex",
+                      "value": 161.61
+                    }
+                  ],
+                  "rows": [
+                    "auto"
+                  ],
+                  "maxWidth": "100%"
+                },
+                "responsive_n34": {
+                  "minWidth": 0,
+                  "width": "100%",
+                  "maxWidth": "100%"
+                },
+                "responsive_scroll_s0_1": {
+                  "width": "100%",
+                  "height": "auto",
+                  "minHeight": "100%",
+                  "overflowY": "visible",
+                  "minWidth": 0
+                },
+                "responsive_n0_1": {
+                  "height": "auto",
+                  "minHeight": 0
+                },
+                "responsive_scroll_s0_2": {
+                  "height": "auto",
+                  "minHeight": 0,
+                  "flexGrow": 1,
+                  "flexBasis": "auto",
+                  "overflowY": "visible"
+                },
+                "layout_spacing_n6": {
+                  "paddingTop": 0,
+                  "paddingRight": 0,
+                  "paddingBottom": 0,
+                  "paddingLeft": 0
+                }
+              }
+            }
+          },
+          {
+            "id": 1,
+            "elements": {
+              "id": "layout_regions_0",
+              "type": "column",
+              "children": [
+                {
+                  "id": "shared_header_grid_s0_0_0",
+                  "componentRef": "header",
+                  "properties": {
+                    "layoutRegion": "header",
+                    "subtitle": "Advogado",
+                    "showMenu": false,
+                    "showNotifications": false
+                  }
+                },
+                {
+                  "id": "shared_title_0",
+                  "componentRef": "title_header",
+                  "properties": {
+                    "title": "Termos e privacidade",
+                    "layoutRegion": "title"
+                  }
+                },
+                {
+                  "id": "scroll_s0",
+                  "type": "scroll",
+                  "styleRefs": [
+                    "style_1",
+                    "responsive_scroll_s0",
+                    "responsive_scroll_s0_1",
+                    "responsive_scroll_s0_2"
+                  ],
+                  "children": [
+                    {
+                      "id": "n0",
+                      "type": "container",
+                      "styleRefs": [
+                        "style_2",
+                        "responsive_n0",
+                        "responsive_n0_1"
+                      ],
+                      "children": [
+                        {
+                          "id": "n5",
+                          "type": "container",
+                          "styleRefs": [
+                            "style_9",
+                            "responsive_n5"
+                          ],
+                          "children": [
+                            {
+                              "id": "n6",
+                              "type": "container",
+                              "styleRefs": [
+                                "style_10",
+                                "responsive_n6",
+                                "layout_spacing_n6"
+                              ],
+                              "children": [
+                                {
+                                  "id": "n13",
+                                  "type": "form",
+                                  "styleRefs": [
+                                    "style_17",
+                                    "responsive_n13"
+                                  ],
+                                  "children": [
+                                    {
+                                      "id": "n14",
+                                      "type": "grid",
+                                      "styleRefs": [
+                                        "style_18",
+                                        "responsive_n14"
+                                      ],
+                                      "children": [
+                                        {
+                                          "id": "n15",
+                                          "type": "button",
+                                          "styleRefs": [
+                                            "style_19",
+                                            "responsive_n15"
+                                          ],
+                                          "children": [
+                                            {
+                                              "id": "n16",
+                                              "type": "container",
+                                              "styleRefs": [
+                                                "style_20",
+                                                "responsive_n16"
+                                              ],
+                                              "children": [
+                                                {
+                                                  "id": "n17",
+                                                  "type": "text",
+                                                  "styleRefs": [
+                                                    "style_21",
+                                                    "responsive_n17"
+                                                  ],
+                                                  "text": "Termos de Uso"
+                                                },
+                                                {
+                                                  "id": "n18",
+                                                  "type": "text",
+                                                  "styleRefs": [
+                                                    "style_22",
+                                                    "responsive_n18"
+                                                  ],
+                                                  "text": "Consultar documento"
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "id": "n19",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_23",
+                                                "responsive_n19"
+                                              ],
+                                              "text": "›"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "id": "n20",
+                                          "type": "button",
+                                          "styleRefs": [
+                                            "style_19",
+                                            "responsive_n20"
+                                          ],
+                                          "children": [
+                                            {
+                                              "id": "n21",
+                                              "type": "container",
+                                              "styleRefs": [
+                                                "style_20",
+                                                "responsive_n21"
+                                              ],
+                                              "children": [
+                                                {
+                                                  "id": "n22",
+                                                  "type": "text",
+                                                  "styleRefs": [
+                                                    "style_21",
+                                                    "responsive_n22"
+                                                  ],
+                                                  "text": "Política de Privacidade"
+                                                },
+                                                {
+                                                  "id": "n23",
+                                                  "type": "text",
+                                                  "styleRefs": [
+                                                    "style_22",
+                                                    "responsive_n23"
+                                                  ],
+                                                  "text": "Consultar documento"
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "id": "n24",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "style_23",
+                                                "responsive_n24"
+                                              ],
+                                              "text": "›"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "id": "n25",
+                                      "type": "grid",
+                                      "styleRefs": [
+                                        "style_24",
+                                        "responsive_n25"
+                                      ],
+                                      "children": [
+                                        {
+                                          "id": "n26",
+                                          "type": "input",
+                                          "styleRefs": [
+                                            "style_25",
+                                            "responsive_n26"
+                                          ],
+                                          "value": {
+                                            "ref": "data.n26"
+                                          },
+                                          "properties": {
+                                            "type": "checkbox",
+                                            "name": "termsAccepted",
+                                            "required": true
+                                          }
+                                        },
+                                        {
+                                          "id": "n27",
+                                          "type": "text",
+                                          "styleRefs": [
+                                            "style_26",
+                                            "responsive_n27"
+                                          ],
+                                          "text": "Li e aceito os Termos de Uso."
+                                        }
+                                      ],
+                                      "properties": {
+                                        "role": "label"
+                                      }
+                                    },
+                                    {
+                                      "id": "privacy_accept_row",
+                                      "type": "grid",
+                                      "styleRefs": [
+                                        "style_24",
+                                        "responsive_n25"
+                                      ],
+                                      "children": [
+                                        {
+                                          "id": "privacyAccepted",
+                                          "type": "input",
+                                          "styleRefs": [
+                                            "style_25",
+                                            "responsive_n26"
+                                          ],
+                                          "value": {
+                                            "ref": "data.privacyAccepted"
+                                          },
+                                          "properties": {
+                                            "type": "checkbox",
+                                            "name": "privacyAccepted",
+                                            "required": true
+                                          }
+                                        },
+                                        {
+                                          "id": "privacy_accept_text",
+                                          "type": "text",
+                                          "styleRefs": [
+                                            "style_26",
+                                            "responsive_n27"
+                                          ],
+                                          "text": "Li e estou ciente da Política de Privacidade."
+                                        }
+                                      ],
+                                      "properties": {
+                                        "role": "label"
+                                      }
+                                    },
+                                    {
+                                      "id": "n31",
+                                      "type": "grid",
+                                      "styleRefs": [
+                                        "style_30",
+                                        "responsive_n31"
+                                      ],
+                                      "children": [
+                                        {
+                                          "id": "n32",
+                                          "type": "button",
+                                          "styleRefs": [
+                                            "style_31",
+                                            "responsive_n32"
+                                          ],
+                                          "text": "Voltar"
+                                        },
+                                        {
+                                          "id": "n33",
+                                          "type": "button",
+                                          "styleRefs": [
+                                            "style_32",
+                                            "responsive_n33"
+                                          ],
+                                          "text": "Continuar onboarding"
                                         }
                                       ]
                                     },
@@ -13276,10 +14345,17 @@
         "states": [
           {
             "id": 0,
-            "name": "Inicial",
+            "name": "Cliente · Aceites do onboarding",
             "conditions": [],
             "structureRef": 0,
             "navigationRef": 0
+          },
+          {
+            "id": 1,
+            "name": "Advogado · Aceites do onboarding",
+            "conditions": [],
+            "structureRef": 1,
+            "navigationRef": 1
           }
         ],
         "navigation": [
@@ -13289,12 +14365,20 @@
             "routes": [],
             "entries": [],
             "exits": []
+          },
+          {
+            "id": 1,
+            "contexts": [],
+            "routes": [],
+            "entries": [],
+            "exits": []
           }
         ],
         "interactions": [],
         "data": {
           "values": {
-            "n26": false
+            "n26": false,
+            "privacyAccepted": false
           },
           "local": {},
           "fields": [
@@ -13305,6 +14389,14 @@
               "required": true,
               "retainDuringPreview": false,
               "binding": "data.n26"
+            },
+            {
+              "id": "field_privacyAccepted",
+              "nodeRef": "privacyAccepted",
+              "type": "checkbox",
+              "required": true,
+              "retainDuringPreview": false,
+              "binding": "data.privacyAccepted"
             }
           ],
           "sources": [],
@@ -13322,10 +14414,13 @@
           "profileRef": "common",
           "namespace": [
             "auth",
-            "registration",
-            "legal_document"
+            "onboarding",
+            "legal"
           ],
-          "journeys": []
+          "journeys": [
+            "J03",
+            "J05"
+          ]
         },
         "structure": [
           {
@@ -13339,7 +14434,7 @@
                   "componentRef": "header",
                   "properties": {
                     "layoutRegion": "header",
-                    "subtitle": "",
+                    "subtitle": "Cliente",
                     "showMenu": false,
                     "showNotifications": false,
                     "menuNodeRef": "shared_menu",
@@ -13450,7 +14545,7 @@
                   "componentRef": "header",
                   "properties": {
                     "layoutRegion": "header",
-                    "subtitle": "",
+                    "subtitle": "Cliente",
                     "showMenu": false,
                     "showNotifications": false,
                     "menuNodeRef": "shared_menu",
@@ -13534,7 +14629,7 @@
                   "componentRef": "header",
                   "properties": {
                     "layoutRegion": "header",
-                    "subtitle": "",
+                    "subtitle": "Advogado",
                     "showMenu": false,
                     "showNotifications": false,
                     "menuNodeRef": "shared_menu",
@@ -13618,7 +14713,7 @@
                   "componentRef": "header",
                   "properties": {
                     "layoutRegion": "header",
-                    "subtitle": "",
+                    "subtitle": "Advogado",
                     "showMenu": false,
                     "showNotifications": false,
                     "menuNodeRef": "shared_menu",
@@ -13711,7 +14806,7 @@
             "name": "Cliente · Termos de Uso",
             "conditions": [],
             "structureRef": 1,
-            "navigationRef": 0
+            "navigationRef": 1
           },
           {
             "sourceRoute": "/cadastro/documento-legal",
@@ -13719,7 +14814,7 @@
             "name": "Advogado · Termos de Uso",
             "conditions": [],
             "structureRef": 2,
-            "navigationRef": 0
+            "navigationRef": 2
           },
           {
             "sourceRoute": "/cadastro/documento-legal",
@@ -13727,7 +14822,7 @@
             "name": "Advogado · Política de Privacidade",
             "conditions": [],
             "structureRef": 3,
-            "navigationRef": 0
+            "navigationRef": 3
           }
         ],
         "navigation": [
@@ -13741,6 +14836,45 @@
                 "id": "back_to_consents",
                 "pageRef": "consents",
                 "stateRef": 0
+              }
+            ]
+          },
+          {
+            "id": 1,
+            "contexts": [],
+            "routes": [],
+            "entries": [],
+            "exits": [
+              {
+                "id": "back_to_consents",
+                "pageRef": "consents",
+                "stateRef": 0
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "contexts": [],
+            "routes": [],
+            "entries": [],
+            "exits": [
+              {
+                "id": "back_to_consents",
+                "pageRef": "consents",
+                "stateRef": 1
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "contexts": [],
+            "routes": [],
+            "entries": [],
+            "exits": [
+              {
+                "id": "back_to_consents",
+                "pageRef": "consents",
+                "stateRef": 1
               }
             ]
           }
@@ -15008,102 +16142,6 @@
                                       ]
                                     },
                                     {
-                                      "id": "review_legal",
-                                      "type": "container",
-                                      "styleRefs": [
-                                        "style_18",
-                                        "responsive_n14"
-                                      ],
-                                      "children": [
-                                        {
-                                          "id": "review_legal_header",
-                                          "type": "row",
-                                          "styleRefs": [
-                                            "style_19",
-                                            "responsive_n15"
-                                          ],
-                                          "children": [
-                                            {
-                                              "id": "review_legal_title",
-                                              "type": "text",
-                                              "styleRefs": [
-                                                "style_20",
-                                                "responsive_n16"
-                                              ],
-                                              "text": "Documentos legais"
-                                            },
-                                            {
-                                              "id": "n59",
-                                              "type": "button",
-                                              "styleRefs": [
-                                                "style_21",
-                                                "responsive_n17"
-                                              ],
-                                              "text": "Editar"
-                                            }
-                                          ]
-                                        },
-                                        {
-                                          "id": "review_legal_body",
-                                          "type": "container",
-                                          "styleRefs": [
-                                            "style_22",
-                                            "responsive_n18"
-                                          ],
-                                          "children": [
-                                            {
-                                              "id": "review_legalStatus_0",
-                                              "type": "grid",
-                                              "styleRefs": [
-                                                "style_23",
-                                                "responsive_n19"
-                                              ],
-                                              "children": [
-                                                {
-                                                  "id": "review_legalStatus_1",
-                                                  "type": "container",
-                                                  "styleRefs": [
-                                                    "style_24",
-                                                    "responsive_n20"
-                                                  ],
-                                                  "children": [
-                                                    {
-                                                      "id": "review_legalStatus_2",
-                                                      "type": "text",
-                                                      "text": "Termos e privacidade",
-                                                      "styleRefs": [
-                                                        "responsive_text_s0_0_1_0_2_0_1_0_0_0"
-                                                      ]
-                                                    }
-                                                  ]
-                                                },
-                                                {
-                                                  "id": "review_legalStatus_3",
-                                                  "type": "container",
-                                                  "styleRefs": [
-                                                    "style_25",
-                                                    "responsive_n21"
-                                                  ],
-                                                  "children": [
-                                                    {
-                                                      "id": "review_legalStatus_4",
-                                                      "type": "text",
-                                                      "text": {
-                                                        "ref": "data.summary_legalStatus"
-                                                      },
-                                                      "styleRefs": [
-                                                        "responsive_text_s0_0_1_0_2_0_1_0_1_0"
-                                                      ]
-                                                    }
-                                                  ]
-                                                }
-                                              ]
-                                            }
-                                          ]
-                                        }
-                                      ]
-                                    },
-                                    {
                                       "id": "n65",
                                       "type": "button",
                                       "styleRefs": [
@@ -16163,8 +17201,7 @@
             "summary_city": "—",
             "summary_uf": "—",
             "summary_country": "—",
-            "summary_passwordStatus": "Não preenchida",
-            "summary_legalStatus": "Não aceitos"
+            "summary_passwordStatus": "Não preenchida"
           },
           "local": {},
           "fields": [],
@@ -285398,7 +286435,7 @@
           "profile": "Público",
           "person": "Público",
           "title": "Inicialização e cadastro",
-          "scope": "Splash → Boas-vindas → Login → Criar conta → Dados pessoais → Termos e privacidade → Revisão → Cadastro concluído. Ordem de exploração; os roteiros são cenários independentes, não transições consecutivas comprovadas.",
+          "scope": "Splash → Boas-vindas → Login → Criar conta → Dados pessoais → Revisão → Cadastro concluído. Ordem de exploração; os roteiros são cenários independentes, não transições consecutivas comprovadas.",
           "initial": {
             "condition": "Sem sessão; cadastro pendente"
           },
@@ -285482,22 +286519,6 @@
                   "pageRef": "identification",
                   "stateRef": 0,
                   "title": "Dados pessoais",
-                  "context": {
-                    "accountType": "cliente",
-                    "registered": false,
-                    "authenticated": false,
-                    "onboardingComplete": false,
-                    "emailVerified": false
-                  },
-                  "lab": {
-                    "guided": true
-                  }
-                },
-                {
-                  "id": "principal-06",
-                  "pageRef": "consents",
-                  "stateRef": 0,
-                  "title": "Termos e privacidade",
                   "context": {
                     "accountType": "cliente",
                     "registered": false,
@@ -285614,244 +286635,6 @@
               },
               "profileContext": "Cliente",
               "section": "Cadastro"
-            },
-            {
-              "id": "C01.04",
-              "title": "Termos de uso",
-              "description": "Sequência existente no M5, derivada do catálogo M1. Os passos de ligação entre cenários são identificados; avanço guiado não comprova a transição funcional. | Cenário independente; origem C01/C01.04.",
-              "steps": [
-                {
-                  "id": "C01.04.01",
-                  "pageRef": "consents",
-                  "stateRef": 0,
-                  "title": "Termos e privacidade",
-                  "context": {
-                    "profile": "cliente"
-                  },
-                  "route": "/cadastro/termos-privacidade",
-                  "sourceRef": [
-                    3,
-                    1,
-                    1,
-                    0
-                  ],
-                  "sourceScenario": "Termos de uso",
-                  "sourceState": 0,
-                  "bridge": false,
-                  "data": {},
-                  "lab": {
-                    "guided": true
-                  }
-                },
-                {
-                  "id": "C01.04.02",
-                  "pageRef": "registration_legal_document",
-                  "stateRef": 1,
-                  "title": "Leitura de documentos legais",
-                  "context": {
-                    "profile": "cliente"
-                  },
-                  "route": "/cadastro/documento-legal",
-                  "sourceRef": [
-                    3,
-                    1,
-                    1,
-                    1
-                  ],
-                  "sourceScenario": "Termos de uso",
-                  "sourceState": 0,
-                  "bridge": false,
-                  "data": {},
-                  "lab": {
-                    "guided": true
-                  }
-                }
-              ],
-              "source": "dados/modulo_5/cronograma.json#review.lines/C01",
-              "originJourney": "C01",
-              "originPath": "C01.04",
-              "initial": {
-                "registered": false,
-                "authenticated": false,
-                "onboardingComplete": false,
-                "emailVerified": false
-              },
-              "exit": {
-                "registered": true,
-                "authenticated": true,
-                "accountType": "cliente",
-                "onboardingComplete": true,
-                "emailVerified": true
-              },
-              "lab": {
-                "fixture": {
-                  "name": "João",
-                  "surname": "Exemplo",
-                  "username": "joao.exemplo",
-                  "cpf": "000.000.000-00",
-                  "birthday": "1995-05-15",
-                  "gender": "masculino",
-                  "email": "joao@example.test",
-                  "phone": "(00) 00000-0000",
-                  "zip": "00000-000",
-                  "address": "Rua de Exemplo",
-                  "number": "100",
-                  "complement": "",
-                  "neighborhood": "Bairro Exemplo",
-                  "district": "",
-                  "city": "São Paulo",
-                  "uf": "SP",
-                  "country": "BR",
-                  "password": "Demo-AJ-123!",
-                  "passwordConfirmation": "Demo-AJ-123!",
-                  "clientSelected": true,
-                  "lawyerSelected": false,
-                  "legalAccepted": false,
-                  "accountLabel": "Cliente",
-                  "photoLabel": "Não enviada",
-                  "passwordStatus": "Preenchida (simulação)",
-                  "legalStatus": "Não aceitos",
-                  "locationCity": "São Paulo",
-                  "locationUf": "SP",
-                  "detectedCity": "São Paulo — SP",
-                  "bestTime": "18h às 21h",
-                  "contactMethods": [
-                    "WhatsApp"
-                  ],
-                  "fullName": "João Exemplo",
-                  "authEmail": "joao@example.test",
-                  "authPassword": "Demo-AJ-123!",
-                  "recoveryEmail": "joao@example.test",
-                  "newPassword": "",
-                  "newPasswordConfirmation": "",
-                  "emailVerified": false,
-                  "credentialsValid": true,
-                  "emailResendStatus": "idle",
-                  "resendCooldownSeconds": 60
-                },
-                "note": "Dados inteiramente fictícios; CPF, telefone e CEP não são válidos para produção. Cidades disponíveis são apenas uma amostra para simulação. Nenhum serviço, GPS, API ou banco real é acionado."
-              },
-              "profileContext": "Cliente",
-              "section": "Cadastro e onboarding"
-            },
-            {
-              "id": "C01.05",
-              "title": "Política de privacidade",
-              "description": "Sequência existente no M5, derivada do catálogo M1. Os passos de ligação entre cenários são identificados; avanço guiado não comprova a transição funcional. | Cenário independente; origem C01/C01.05.",
-              "steps": [
-                {
-                  "id": "C01.05.01",
-                  "pageRef": "consents",
-                  "stateRef": 0,
-                  "title": "Termos e privacidade",
-                  "context": {
-                    "profile": "cliente"
-                  },
-                  "route": "/cadastro/termos-privacidade",
-                  "sourceRef": [
-                    3,
-                    1,
-                    2,
-                    0
-                  ],
-                  "sourceScenario": "Política de privacidade",
-                  "sourceState": 0,
-                  "bridge": false,
-                  "data": {},
-                  "lab": {
-                    "guided": true
-                  }
-                },
-                {
-                  "id": "C01.05.02",
-                  "pageRef": "registration_legal_document",
-                  "stateRef": 0,
-                  "title": "Leitura de documentos legais",
-                  "context": {
-                    "profile": "cliente"
-                  },
-                  "route": "/cadastro/documento-legal",
-                  "sourceRef": [
-                    3,
-                    1,
-                    2,
-                    1
-                  ],
-                  "sourceScenario": "Política de privacidade",
-                  "sourceState": 0,
-                  "bridge": false,
-                  "data": {},
-                  "lab": {
-                    "guided": true
-                  }
-                }
-              ],
-              "source": "dados/modulo_5/cronograma.json#review.lines/C01",
-              "originJourney": "C01",
-              "originPath": "C01.05",
-              "initial": {
-                "registered": false,
-                "authenticated": false,
-                "onboardingComplete": false,
-                "emailVerified": false
-              },
-              "exit": {
-                "registered": true,
-                "authenticated": true,
-                "accountType": "cliente",
-                "onboardingComplete": true,
-                "emailVerified": true
-              },
-              "lab": {
-                "fixture": {
-                  "name": "João",
-                  "surname": "Exemplo",
-                  "username": "joao.exemplo",
-                  "cpf": "000.000.000-00",
-                  "birthday": "1995-05-15",
-                  "gender": "masculino",
-                  "email": "joao@example.test",
-                  "phone": "(00) 00000-0000",
-                  "zip": "00000-000",
-                  "address": "Rua de Exemplo",
-                  "number": "100",
-                  "complement": "",
-                  "neighborhood": "Bairro Exemplo",
-                  "district": "",
-                  "city": "São Paulo",
-                  "uf": "SP",
-                  "country": "BR",
-                  "password": "Demo-AJ-123!",
-                  "passwordConfirmation": "Demo-AJ-123!",
-                  "clientSelected": true,
-                  "lawyerSelected": false,
-                  "legalAccepted": false,
-                  "accountLabel": "Cliente",
-                  "photoLabel": "Não enviada",
-                  "passwordStatus": "Preenchida (simulação)",
-                  "legalStatus": "Não aceitos",
-                  "locationCity": "São Paulo",
-                  "locationUf": "SP",
-                  "detectedCity": "São Paulo — SP",
-                  "bestTime": "18h às 21h",
-                  "contactMethods": [
-                    "WhatsApp"
-                  ],
-                  "fullName": "João Exemplo",
-                  "authEmail": "joao@example.test",
-                  "authPassword": "Demo-AJ-123!",
-                  "recoveryEmail": "joao@example.test",
-                  "newPassword": "",
-                  "newPasswordConfirmation": "",
-                  "emailVerified": false,
-                  "credentialsValid": true,
-                  "emailResendStatus": "idle",
-                  "resendCooldownSeconds": 60
-                },
-                "note": "Dados inteiramente fictícios; CPF, telefone e CEP não são válidos para produção. Cidades disponíveis são apenas uma amostra para simulação. Nenhum serviço, GPS, API ou banco real é acionado."
-              },
-              "profileContext": "Cliente",
-              "section": "Cadastro e onboarding"
             },
             {
               "id": "reenvio-confirmacao-sucesso",
@@ -286243,31 +287026,6 @@
                   }
                 },
                 {
-                  "id": "A01.01.06",
-                  "pageRef": "consents",
-                  "stateRef": 0,
-                  "title": "Termos e privacidade",
-                  "context": {
-                    "profile": "advogado"
-                  },
-                  "route": "/cadastro/termos-privacidade",
-                  "sourceRef": [
-                    3,
-                    2,
-                    0,
-                    2
-                  ],
-                  "sourceScenario": "Criar conta",
-                  "sourceState": 0,
-                  "bridge": false,
-                  "data": {
-                    "v100_cap_31": true
-                  },
-                  "lab": {
-                    "guided": true
-                  }
-                },
-                {
                   "id": "A01.01.07",
                   "pageRef": "registration_review",
                   "stateRef": 0,
@@ -286349,7 +287107,8 @@
             "A01"
           ],
           "official": true,
-          "sequence": "Splash → Boas-vindas → Login → Criar conta → Dados pessoais → Termos e privacidade → Revisão → Cadastro concluído"
+          "sequence": "Splash → Boas-vindas → Login → Criar conta → Dados pessoais → Termos e privacidade → Revisão → Cadastro concluído",
+          "alteracao_aceites_20261214": "Alteração expressa do usuário em 2026-12-14: os aceites foram transferidos do cadastro comum para o onboarding especializado. Preservados versionamento, registro individual e ausência de marketing na V1. Aviso de tratamento inicial de dados no cadastro permanece a detalhar; não pressupõe aceite obrigatório dos documentos. Minutas jurídicas não vigentes; implementação funcional ainda pendente."
         },
         {
           "id": "J02",
@@ -286646,7 +287405,7 @@
           "profile": "Cliente",
           "person": "Cliente",
           "title": "Onboarding até Home",
-          "scope": "Entrar → localização → preferências de contato → conclusão → Home. Ordem de exploração; os roteiros são cenários independentes, não transições consecutivas comprovadas.",
+          "scope": "Entrar → Termos e privacidade → localização → preferências de contato → conclusão → Home. Ordem de exploração; os roteiros são cenários independentes, não transições consecutivas comprovadas.",
           "initial": {
             "condition": "Cadastro confirmado; onboarding pendente"
           },
@@ -286671,6 +287430,22 @@
                     "authenticated": false,
                     "onboardingComplete": false,
                     "emailVerified": true
+                  },
+                  "lab": {
+                    "guided": true
+                  }
+                },
+                {
+                  "id": "principal-onb-aceites",
+                  "pageRef": "consents",
+                  "stateRef": 0,
+                  "title": "Termos e privacidade — Cliente",
+                  "context": {
+                    "accountType": "cliente",
+                    "registered": true,
+                    "authenticated": true,
+                    "emailVerified": true,
+                    "onboardingComplete": false
                   },
                   "lab": {
                     "guided": true
@@ -286847,6 +287622,22 @@
                     "authenticated": false,
                     "onboardingComplete": false,
                     "emailVerified": true
+                  },
+                  "lab": {
+                    "guided": true
+                  }
+                },
+                {
+                  "id": "manual-onb-aceites",
+                  "pageRef": "consents",
+                  "stateRef": 0,
+                  "title": "Termos e privacidade — Cliente",
+                  "context": {
+                    "accountType": "cliente",
+                    "registered": true,
+                    "authenticated": true,
+                    "emailVerified": true,
+                    "onboardingComplete": false
                   },
                   "lab": {
                     "guided": true
@@ -287039,6 +287830,22 @@
                     "authenticated": false,
                     "onboardingComplete": false,
                     "emailVerified": true
+                  },
+                  "lab": {
+                    "guided": true
+                  }
+                },
+                {
+                  "id": "negada-onb-aceites",
+                  "pageRef": "consents",
+                  "stateRef": 0,
+                  "title": "Termos e privacidade — Cliente",
+                  "context": {
+                    "accountType": "cliente",
+                    "registered": true,
+                    "authenticated": true,
+                    "emailVerified": true,
+                    "onboardingComplete": false
                   },
                   "lab": {
                     "guided": true
@@ -287253,6 +288060,22 @@
                   }
                 },
                 {
+                  "id": "alterar-onb-aceites",
+                  "pageRef": "consents",
+                  "stateRef": 0,
+                  "title": "Termos e privacidade — Cliente",
+                  "context": {
+                    "accountType": "cliente",
+                    "registered": true,
+                    "authenticated": true,
+                    "emailVerified": true,
+                    "onboardingComplete": false
+                  },
+                  "lab": {
+                    "guided": true
+                  }
+                },
+                {
                   "id": "alterar-10",
                   "pageRef": "client_onboarding_location",
                   "stateRef": 0,
@@ -287437,6 +288260,118 @@
               },
               "profileContext": "Cliente",
               "section": "Onboarding"
+            },
+            {
+              "id": "onb-legal-1",
+              "title": "Termos de Uso — Cliente",
+              "description": "Subfluxo de consulta; retornar aos aceites do onboarding.",
+              "status": "proposed",
+              "steps": [
+                {
+                  "id": "onb-legal-1-01",
+                  "pageRef": "consents",
+                  "stateRef": 0,
+                  "title": "Termos e privacidade — Cliente",
+                  "context": {
+                    "accountType": "cliente",
+                    "registered": true,
+                    "authenticated": true,
+                    "emailVerified": true,
+                    "onboardingComplete": false
+                  },
+                  "lab": {
+                    "guided": true
+                  }
+                },
+                {
+                  "id": "onb-legal-1-02",
+                  "pageRef": "registration_legal_document",
+                  "stateRef": 1,
+                  "title": "Termos de Uso",
+                  "context": {
+                    "accountType": "cliente",
+                    "registered": true,
+                    "authenticated": true,
+                    "emailVerified": true,
+                    "onboardingComplete": false
+                  },
+                  "lab": {
+                    "guided": true
+                  }
+                },
+                {
+                  "id": "onb-legal-1-03",
+                  "pageRef": "consents",
+                  "stateRef": 0,
+                  "title": "Retorno aos aceites",
+                  "context": {
+                    "accountType": "cliente",
+                    "registered": true,
+                    "authenticated": true,
+                    "emailVerified": true,
+                    "onboardingComplete": false
+                  },
+                  "lab": {
+                    "guided": true
+                  }
+                }
+              ]
+            },
+            {
+              "id": "onb-legal-2",
+              "title": "Política de Privacidade — Cliente",
+              "description": "Subfluxo de consulta; retornar aos aceites do onboarding.",
+              "status": "proposed",
+              "steps": [
+                {
+                  "id": "onb-legal-2-01",
+                  "pageRef": "consents",
+                  "stateRef": 0,
+                  "title": "Termos e privacidade — Cliente",
+                  "context": {
+                    "accountType": "cliente",
+                    "registered": true,
+                    "authenticated": true,
+                    "emailVerified": true,
+                    "onboardingComplete": false
+                  },
+                  "lab": {
+                    "guided": true
+                  }
+                },
+                {
+                  "id": "onb-legal-2-02",
+                  "pageRef": "registration_legal_document",
+                  "stateRef": 0,
+                  "title": "Política de Privacidade",
+                  "context": {
+                    "accountType": "cliente",
+                    "registered": true,
+                    "authenticated": true,
+                    "emailVerified": true,
+                    "onboardingComplete": false
+                  },
+                  "lab": {
+                    "guided": true
+                  }
+                },
+                {
+                  "id": "onb-legal-2-03",
+                  "pageRef": "consents",
+                  "stateRef": 0,
+                  "title": "Retorno aos aceites",
+                  "context": {
+                    "accountType": "cliente",
+                    "registered": true,
+                    "authenticated": true,
+                    "emailVerified": true,
+                    "onboardingComplete": false
+                  },
+                  "lab": {
+                    "guided": true
+                  }
+                }
+              ]
             }
           ],
           "excluded": [
@@ -287450,7 +288385,8 @@
             "C01"
           ],
           "official": true,
-          "sequence": "Entrar → localização → preferências de contato → conclusão → Home"
+          "sequence": "Entrar → localização → preferências de contato → conclusão → Home",
+          "alteracao_aceites_20261214": "Alteração expressa do usuário em 2026-12-14: os aceites foram transferidos do cadastro comum para o onboarding especializado. Preservados versionamento, registro individual e ausência de marketing na V1. Aviso de tratamento inicial de dados no cadastro permanece a detalhar; não pressupõe aceite obrigatório dos documentos. Minutas jurídicas não vigentes; implementação funcional ainda pendente."
         },
         {
           "id": "J04",
@@ -289835,7 +290771,7 @@
           "profile": "Advogado",
           "person": "Advogado",
           "title": "Onboarding até Home",
-          "scope": "Entrar → onboarding profissional → primeira Home. Ordem de exploração; os roteiros são cenários independentes, não transições consecutivas comprovadas.",
+          "scope": "Entrar → Termos e privacidade → onboarding profissional → primeira Home. Ordem de exploração; os roteiros são cenários independentes, não transições consecutivas comprovadas.",
           "initial": {
             "condition": "Cadastro confirmado; onboarding profissional pendente"
           },
@@ -289867,6 +290803,22 @@
                   "sourceState": 0,
                   "bridge": true,
                   "data": {},
+                  "lab": {
+                    "guided": true
+                  }
+                },
+                {
+                  "id": "A01.01-onb-aceites",
+                  "pageRef": "consents",
+                  "stateRef": 1,
+                  "title": "Termos e privacidade — Advogado",
+                  "context": {
+                    "accountType": "advogado",
+                    "registered": true,
+                    "authenticated": true,
+                    "emailVerified": true,
+                    "onboardingComplete": false
+                  },
                   "lab": {
                     "guided": true
                   }
@@ -290023,6 +290975,22 @@
               "description": "Sequência existente no M5, derivada do catálogo M1. Os passos de ligação entre cenários são identificados; avanço guiado não comprova a transição funcional. | Cenário independente; origem A01/A01.02.",
               "steps": [
                 {
+                  "id": "A01.02-aceites",
+                  "pageRef": "consents",
+                  "stateRef": 1,
+                  "title": "Termos e privacidade — Advogado",
+                  "context": {
+                    "accountType": "advogado",
+                    "registered": true,
+                    "authenticated": true,
+                    "emailVerified": true,
+                    "onboardingComplete": false
+                  },
+                  "lab": {
+                    "guided": true
+                  }
+                },
+                {
                   "id": "A01.02.01",
                   "pageRef": "lawyer_professional",
                   "stateRef": 0,
@@ -290171,6 +291139,118 @@
               },
               "profileContext": "Advogado",
               "section": "Cadastro e onboarding profissional"
+            },
+            {
+              "id": "onb-legal-1",
+              "title": "Termos de Uso — Advogado",
+              "description": "Subfluxo de consulta; retornar aos aceites do onboarding.",
+              "status": "proposed",
+              "steps": [
+                {
+                  "id": "onb-legal-1-01",
+                  "pageRef": "consents",
+                  "stateRef": 1,
+                  "title": "Termos e privacidade — Advogado",
+                  "context": {
+                    "accountType": "advogado",
+                    "registered": true,
+                    "authenticated": true,
+                    "emailVerified": true,
+                    "onboardingComplete": false
+                  },
+                  "lab": {
+                    "guided": true
+                  }
+                },
+                {
+                  "id": "onb-legal-1-02",
+                  "pageRef": "registration_legal_document",
+                  "stateRef": 2,
+                  "title": "Termos de Uso",
+                  "context": {
+                    "accountType": "advogado",
+                    "registered": true,
+                    "authenticated": true,
+                    "emailVerified": true,
+                    "onboardingComplete": false
+                  },
+                  "lab": {
+                    "guided": true
+                  }
+                },
+                {
+                  "id": "onb-legal-1-03",
+                  "pageRef": "consents",
+                  "stateRef": 1,
+                  "title": "Retorno aos aceites",
+                  "context": {
+                    "accountType": "advogado",
+                    "registered": true,
+                    "authenticated": true,
+                    "emailVerified": true,
+                    "onboardingComplete": false
+                  },
+                  "lab": {
+                    "guided": true
+                  }
+                }
+              ]
+            },
+            {
+              "id": "onb-legal-2",
+              "title": "Política de Privacidade — Advogado",
+              "description": "Subfluxo de consulta; retornar aos aceites do onboarding.",
+              "status": "proposed",
+              "steps": [
+                {
+                  "id": "onb-legal-2-01",
+                  "pageRef": "consents",
+                  "stateRef": 1,
+                  "title": "Termos e privacidade — Advogado",
+                  "context": {
+                    "accountType": "advogado",
+                    "registered": true,
+                    "authenticated": true,
+                    "emailVerified": true,
+                    "onboardingComplete": false
+                  },
+                  "lab": {
+                    "guided": true
+                  }
+                },
+                {
+                  "id": "onb-legal-2-02",
+                  "pageRef": "registration_legal_document",
+                  "stateRef": 3,
+                  "title": "Política de Privacidade",
+                  "context": {
+                    "accountType": "advogado",
+                    "registered": true,
+                    "authenticated": true,
+                    "emailVerified": true,
+                    "onboardingComplete": false
+                  },
+                  "lab": {
+                    "guided": true
+                  }
+                },
+                {
+                  "id": "onb-legal-2-03",
+                  "pageRef": "consents",
+                  "stateRef": 1,
+                  "title": "Retorno aos aceites",
+                  "context": {
+                    "accountType": "advogado",
+                    "registered": true,
+                    "authenticated": true,
+                    "emailVerified": true,
+                    "onboardingComplete": false
+                  },
+                  "lab": {
+                    "guided": true
+                  }
+                }
+              ]
             }
           ],
           "excluded": [
@@ -290184,7 +291264,8 @@
             "A01"
           ],
           "official": true,
-          "sequence": "Entrar → onboarding profissional → primeira Home"
+          "sequence": "Entrar → onboarding profissional → primeira Home",
+          "alteracao_aceites_20261214": "Alteração expressa do usuário em 2026-12-14: os aceites foram transferidos do cadastro comum para o onboarding especializado. Preservados versionamento, registro individual e ausência de marketing na V1. Aviso de tratamento inicial de dados no cadastro permanece a detalhar; não pressupõe aceite obrigatório dos documentos. Minutas jurídicas não vigentes; implementação funcional ainda pendente."
         },
         {
           "id": "J06",
@@ -298601,7 +299682,7 @@
           "current": "Uma tela com blocos Identificação, Contato, Endereço e Acesso e segurança. O código possui restrições de teste para e-mail e senha.",
           "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-CAD-001: Nome, sobrenome, CPF e nascimento obrigatórios; nome do meio, nome social, gênero, foto, nacionalidade e estado civil opcionais.\n- DEC-CAD-002: Remover nome de usuário do cadastro; utilizar e-mail para login e ID interno para referência da conta.\n- DEC-CAD-003: CPF único por identidade, normalizado e validado por dígitos verificadores, sem consulta oficial paga nem prova de titularidade na V1.\n- DEC-CAD-004: Na V1, todos os perfis exigem idade mínima de 18 anos.\n- DEC-CAD-005: Celular obrigatório, Brasil como padrão, formato internacional E.164; sem autenticação ou verificação por SMS na V1.\n- DEC-CAD-006: Endereço residencial obrigatório e privado, com estrutura internacional; reutilização de endereço em outros contextos depende de confirmação e gera cópia independente.\n- DEC-CAD-007: Foto pessoal opcional e compartilhada entre áreas; iniciais quando ausente. Imagem institucional do escritório independente.\n- DEC-CAD-008: Mínimo de oito caracteres, sem exigências de composição e sem troca periódica obrigatória; 2FA fora da V1.\n- DEC-CAD-012: Preservar dados preenchidos em falha e permitir nova tentativa segura, sem duplicar conta.\n- DEC-CAD-011: Abrir a tela original do bloco escolhido na revisão; ao continuar com dados válidos, retornar diretamente à revisão.",
           "vars": "Rascunho do cadastro comum",
-          "next": "Termos e privacidade",
+          "next": "Revisão do cadastro",
           "status": "A revisar",
           "heading": "Dados pessoais — EM REVISÃO",
           "notes": "Aprovação documental não implica implementação. Consultar critérios de aceite das decisões vinculadas; prévia e contrato visual podem exigir adequação.",
@@ -298644,13 +299725,13 @@
           ]
         },
         "consents": {
-          "current": "Aceite dos documentos legais; links abrem leitura. Cadastro depende da configuração dos documentos oficiais.",
-          "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-CAD-009: Termos e Política de Privacidade obrigatórios; exibir cada documento em modal e registrar aceites separadamente.\n- DEC-CAD-010: Dispensar uma definição funcional adicional para autoria/publicação de documentos legais: o responsável pelo produto escreverá e alterará os textos.\n- DEC-CAD-011: Abrir a tela original do bloco escolhido na revisão; ao continuar com dados válidos, retornar diretamente à revisão.",
-          "vars": "legalAccepted, legalVersion",
-          "next": "Revisão do cadastro",
-          "status": "A revisar",
+          "current": "Aceites separados dos documentos específicos do perfil no onboarding.",
+          "rule": "Os Termos de Uso e a ciência da Política de Privacidade são obrigatórios no onboarding especializado (J03 Cliente e J05 Advogado), após autenticação e antes de concluir o onboarding. O cadastro comum J01 não exige esses aceites. Exibir os documentos específicos do perfil e registrar os aceites separadamente.",
+          "vars": "termsAccepted, privacyAccepted, versão, data/hora e conta",
+          "next": "Prosseguir com o onboarding do perfil após ambos os aceites.",
+          "status": "Definição atualizada; implementação a sincronizar",
           "heading": "Termos e privacidade — EM REVISÃO",
-          "notes": "Aprovação documental não implica implementação. Consultar critérios de aceite das decisões vinculadas; prévia e contrato visual podem exigir adequação.",
+          "notes": "Alteração expressa do usuário em 2026-12-14: os aceites foram transferidos do cadastro comum para o onboarding especializado. Preservados versionamento, registro individual e ausência de marketing na V1. Aviso de tratamento inicial de dados no cadastro permanece a detalhar; não pressupõe aceite obrigatório dos documentos. Minutas jurídicas não vigentes; implementação funcional ainda pendente.",
           "route": "/cadastro/termos-privacidade",
           "title": "Termos e privacidade",
           "visualSource": "Controle · contrato visual vigente",
@@ -298691,13 +299772,13 @@
         "registration_legal_document": {
           "title": "Leitura de documentos legais",
           "route": "/cadastro/documento-legal",
-          "current": "Minutas de Termos de Uso e Política de Privacidade, com trechos compartilhados e complementos para Cliente e Advogado.",
-          "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-CAD-009: Termos e Política de Privacidade obrigatórios; exibir cada documento em modal e registrar aceites separadamente.\n- DEC-CAD-010: Dispensar uma definição funcional adicional para autoria/publicação de documentos legais: o responsável pelo produto escreverá e alterará os textos.",
-          "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
-          "next": "Retornar aos termos e privacidade do cadastro.",
-          "status": "Minutas ilustrativas",
+          "current": "Minutas ilustrativas dos documentos específicos do perfil; leitura a partir do onboarding.",
+          "rule": "Os Termos de Uso e a ciência da Política de Privacidade são obrigatórios no onboarding especializado (J03 Cliente e J05 Advogado), após autenticação e antes de concluir o onboarding. O cadastro comum J01 não exige esses aceites. Exibir os documentos específicos do perfil e registrar os aceites separadamente.",
+          "vars": "Documento e perfil",
+          "next": "Retornar à tela de aceites do onboarding do perfil.",
+          "status": "Definição atualizada; implementação a sincronizar",
           "heading": "Leitura de documentos legais",
-          "notes": "Aprovação documental não implica implementação. Consultar critérios de aceite das decisões vinculadas; prévia e contrato visual podem exigir adequação.",
+          "notes": "Alteração expressa do usuário em 2026-12-14: os aceites foram transferidos do cadastro comum para o onboarding especializado. Preservados versionamento, registro individual e ausência de marketing na V1. Aviso de tratamento inicial de dados no cadastro permanece a detalhar; não pressupõe aceite obrigatório dos documentos. Minutas jurídicas não vigentes; implementação funcional ainda pendente.",
           "visualSource": "Controle · contrato visual vigente",
           "visualStatus": "Definição visual vigente, independente do Protótipo em execução.",
           "transitions": [
@@ -298721,8 +299802,8 @@
           ]
         },
         "registration_review": {
-          "current": "Resume conta, contato, endereço, documentos legais e acesso. Criar conta envia cadastro comum.",
-          "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-CAD-011: Abrir a tela original do bloco escolhido na revisão; ao continuar com dados válidos, retornar diretamente à revisão.\n- DEC-CAD-012: Preservar dados preenchidos em falha e permitir nova tentativa segura, sem duplicar conta.\n- DEC-CAD-009: Termos e Política de Privacidade obrigatórios; exibir cada documento em modal e registrar aceites separadamente.\n- DEC-JOR-002: Salvar somente etapas concluídas e retomar a primeira etapa incompleta, sem autosave de rascunho adicional.",
+          "current": "Resume conta, identificação, contato, endereço e acesso. Criar conta envia cadastro comum, sem aceites do onboarding.",
+          "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-CAD-011: Abrir a tela original do bloco escolhido na revisão; ao continuar com dados válidos, retornar diretamente à revisão.\n- DEC-CAD-012: Preservar dados preenchidos em falha e permitir nova tentativa segura, sem duplicar conta.\n- DEC-JOR-002: Salvar somente etapas concluídas e retomar a primeira etapa incompleta, sem autosave de rascunho adicional.",
           "vars": "Rascunho comum → conta persistida; emailVerified inicialmente falso",
           "next": "Cadastro concluído",
           "status": "A revisar",
@@ -303396,7 +304477,7 @@
           "id": "DEC-CAD-009",
           "title": "Aceites obrigatórios e versionados",
           "status": "approved",
-          "text": "Termos e Política de Privacidade obrigatórios; exibir cada documento em modal e registrar aceites separadamente.\n\n- Botão de aceite disponível sem exigir rolagem; marcar checkbox ao aceitar.\n- Registrar versão, data/hora e conta para cada documento.\n- Sem marketing, notícias ou ofertas na V1.\n\n## Critérios de aceite\n- Impedir conclusão sem ambos os aceites; verificar versões e registros separados.\n\n"
+          "text": "Os Termos de Uso e a ciência da Política de Privacidade são obrigatórios no onboarding especializado (J03 Cliente e J05 Advogado), após autenticação e antes de concluir o onboarding. O cadastro comum J01 não exige esses aceites. Exibir os documentos específicos do perfil e registrar os aceites separadamente.\n\n- Botão de aceite disponível sem exigir rolagem; marcar checkbox ao aceitar.\n- Registrar versão, data/hora e conta de cada documento.\n- Sem marketing, notícias ou ofertas na V1.\n\n## Critérios de aceite\n- Permitir criar a conta sem aceites dos documentos do onboarding.\n- Impedir conclusão do onboarding sem ambos os aceites do perfil; verificar versões e registros separados.\n\nAlteração expressa do usuário em 2026-12-14: os aceites foram transferidos do cadastro comum para o onboarding especializado. Preservados versionamento, registro individual e ausência de marketing na V1. Aviso de tratamento inicial de dados no cadastro permanece a detalhar; não pressupõe aceite obrigatório dos documentos. Minutas jurídicas não vigentes; implementação funcional ainda pendente."
         },
         {
           "id": "DEC-CAD-010",
@@ -303988,10 +305069,8 @@
           "pageRefs": [
             "account_type",
             "identification",
-            "consents",
             "registration_review",
-            "registration_complete",
-            "registration_legal_document"
+            "registration_complete"
           ],
           "decisionRefs": [
             "DEC-ID-001",
@@ -304006,7 +305085,6 @@
             "DEC-CAD-007",
             "DEC-CAD-008",
             "DEC-CAD-012",
-            "DEC-CAD-009",
             "DEC-CAD-010",
             "DEC-CAD-011",
             "DEC-JOR-002",
@@ -304027,7 +305105,9 @@
             "client_location_confirm",
             "client_location_unavailable",
             "client_contact_preferences",
-            "client_onboarding_complete"
+            "client_onboarding_complete",
+            "consents",
+            "registration_legal_document"
           ],
           "decisionRefs": [
             "DEC-LOC-001",
@@ -304037,7 +305117,8 @@
             "DEC-JOR-002",
             "DEC-JOR-001",
             "DEC-SOL-006",
-            "DEC-NAV-003"
+            "DEC-NAV-003",
+            "DEC-CAD-009"
           ],
           "definition": "## Regras vigentes no recorte\n- DEC-LOC-001: Para concluir o onboarding Cliente, escolher referência de busca por GPS, endereço residencial confirmado ou outro endereço manual.\n- DEC-LOC-002: Utilizar coordenadas do GPS ou geocodificação de endereço completo; não adotar o centro do município como referência padrão.\n- DEC-CAD-006: Endereço residencial obrigatório e privado, com estrutura internacional; reutilização de endereço em outros contextos depende de confirmação e gera cópia independente.\n- DEC-CLI-001: WhatsApp, ligação e e-mail opcionais, múltipla escolha, sem canal selecionado por padrão.\n- DEC-JOR-002: Salvar somente etapas concluídas e retomar a primeira etapa incompleta, sem autosave de rascunho adicional.\n- DEC-JOR-001: Cadastro comum único. Ao habilitar outro perfil, realizar somente seu onboarding, reaproveitando dados comuns; as áreas já habilitadas continuam disponíveis.\n- DEC-SOL-006: Somente liberar canais mutuamente autorizados após aceite. Exigir pelo menos um canal em comum tanto no envio quanto no aceite; nunca selecionar automaticamente.\n- DEC-NAV-003: O header identifica a área atual: Cliente em telas Cliente, Advogado em telas profissionais e Estudante em telas acadêmicas. Não usar Cliente + Advogado como subtítulo.\n\nOs detalhes, regras, critérios de aceite e pendências são consultados na seção Decisões vinculadas. Implementação e homologação são estados independentes."
         },
@@ -304284,7 +305365,8 @@
             "lawyer_review",
             "lawyer_onboarding_complete",
             "lawyer_home",
-            "office_create_onboarding"
+            "office_create_onboarding",
+            "registration_legal_document"
           ],
           "decisionRefs": [
             "DEC-NAV-002",
@@ -304629,7 +305711,7 @@
         "source": "Contrato local e roteiros reconciliados",
         "note": "11 jornadas oficiais + H01 transversal. 130 telas no inventário, duas legadas fora dos roteiros. Cobertura de tela não equivale a cobertura de todos os estados ou transições.",
         "catalogRoutes": 130,
-        "catalogOccurrences": 385,
+        "catalogOccurrences": 397,
         "H02": {
           "id": "H02",
           "title": "Paridade e homologação",

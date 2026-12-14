@@ -308,7 +308,7 @@
       "sections": [
         {
           "title": "Identificação",
-          "content": "ID: identification. Área: common. Finalidade nos metadados do Controle: Uma tela com blocos Identificação, Contato, Endereço e Acesso e segurança. O código possui restrições de teste para e-mail e senha.\nJornadas e estados: J01: 0 (Inicial).\nFonte: controle/05_Revisao_Visual/visualizador_jornadas/data/.\nTodos os estados declarados no Controle (a ocorrência nas jornadas está discriminada acima): [{\"id\": 0, \"nome\": \"Inicial\"}].",
+          "content": "ID: identification. Uma tela com blocos Identificação, Contato, Endereço e Acesso e segurança. O código possui restrições de teste para e-mail e senha. Próximo: Revisão do cadastro Jornada: J01.",
           "children": []
         },
         {
@@ -351,12 +351,12 @@
         },
         {
           "title": "Main, conteúdo e interações",
-          "content": "Composição interna mantida nos contratos de tela; refinamento reservado para etapa posterior. Textos capturados, inclusive conteúdo potencialmente oculto: [\"AdvogadoJá\", \"Plus\", \"Dados pessoais\", \"Identificação\", \"⌃\", \"Nome\", \"Sobrenome\", \"Nome de usuário\", \"CPF\", \"Data de nascimento\", \"Gênero\", \"Selecionar\", \"Feminino\", \"Masculino\", \"Prefiro não informar\", \"Foto de perfil\", \"Opcional · JPG ou PNG\", \"Escolher foto\", \"Nenhum arquivo selecionado\", \"Contato\", \"⌄\", \"E-mail\", \"Telefone com DDI\", \"Endereço\", \"CEP\", \"Logradouro\", \"Número\", \"Complemento\", \"Bairro\", \"Distrito\", \"Cidade\", \"UF\", \"AC\", \"AL\", \"AP\", \"AM\", \"BA\", \"CE\", \"DF\", \"ES\", \"GO\", \"MA\", \"MT\", \"MS\", \"MG\", \"PA\", \"PB\", \"PR\", \"PE\", \"PI\", \"RJ\", \"RN\", \"RS\", \"RO\", \"RR\", \"SC\", \"SP\", \"SE\", \"TO\", \"País\", \"Brasil\", \"Acesso e segurança\", \"Senha\", \"Confirmar senha\", \"Continuar\", \"Voltar\"].\nInterações e navegação da fonte Controle: {\"interactions\": [], \"navigation\": [{\"id\": 0, \"contexts\": [], \"routes\": [], \"entries\": [], \"exits\": []}]}.",
+          "content": "Uma tela com blocos Identificação, Contato, Endereço e Acesso e segurança. O código possui restrições de teste para e-mail e senha. Revisão do cadastro",
           "children": []
         },
         {
           "title": "Decisões, situação e pendências",
-          "content": "Decisões aprovadas associadas por perguntas: DEC-CAD-001, DEC-CAD-002, DEC-CAD-003, DEC-CAD-004, DEC-CAD-005, DEC-CAD-006, DEC-CAD-007, DEC-CAD-008, DEC-CAD-011. Nenhuma diferença integral detectada entre contratos Controle e protótipo. Inspeção visual por resolução, propriedades efetivas e homologação permanecem pendentes. Fonte de decisão: controle/03_Central_de_Decisoes/data.json; rastreio: controle/04_Questionario/data.json.",
+          "content": "Cadastro comum sem aceite de termos do onboarding. Implementação funcional e homologação pendentes.",
           "children": []
         }
       ]
@@ -368,19 +368,13 @@
       "sections": [
         {
           "title": "Identificação",
-          "content": "ID: consents. Área: common. Finalidade nos metadados do Controle: Aceite dos documentos legais; links abrem leitura. Cadastro depende da configuração dos documentos oficiais.\nJornadas e estados: J01: 0 (Inicial).\nFonte: controle/05_Revisao_Visual/visualizador_jornadas/data/.\nTodos os estados declarados no Controle (a ocorrência nas jornadas está discriminada acima): [{\"id\": 0, \"nome\": \"Inicial\"}].",
+          "content": "ID: consents. Aceites separados dos documentos específicos do perfil no onboarding. Próximo: Prosseguir com o onboarding do perfil após ambos os aceites. Jornadas: J03 e J05.",
           "children": []
         },
         {
           "title": "Header e title header",
-          "content": "Componentes referenciados: header, title_header. Configuração e visibilidade observadas por estado constam em Estrutura observada. DEC-NAV-003 somente se aplica conforme seu texto aprovado.\nPadrão normativo: DEC-NAV-003; prototipo/docs/04_Macro_Layout_e_Componentes.md.",
-          "children": [
-            {
-              "title": "Estado 0 — Inicial",
-              "content": "Header: [{\"id\": \"shared_header_grid_s0_0_0\", \"properties\": {\"layoutRegion\": \"header\", \"subtitle\": \"\", \"showMenu\": false, \"showNotifications\": false}, \"conditions\": []}]\nTitle header: [{\"id\": \"shared_title_0\", \"properties\": {\"title\": \"Termos e privacidade\", \"layoutRegion\": \"title\"}, \"conditions\": []}]",
-              "children": []
-            }
-          ]
+          "content": "Header H2 — subtítulo Cliente ou Advogado, sem menu e sem sino; Title Header Termos e privacidade.",
+          "children": []
         },
         {
           "title": "Menu e contexto",
@@ -411,12 +405,12 @@
         },
         {
           "title": "Main, conteúdo e interações",
-          "content": "Composição interna mantida nos contratos de tela; refinamento reservado para etapa posterior. Textos capturados, inclusive conteúdo potencialmente oculto: [\"AdvogadoJá\", \"Plus\", \"Termos e privacidade\", \"Termos de Uso\", \"Consultar documento\", \"›\", \"Política de Privacidade\", \"Li e aceito os Termos de Uso e a Política de Privacidade.\", \"Voltar\", \"Revisar cadastro\"].\nInterações e navegação da fonte Controle: {\"interactions\": [], \"navigation\": [{\"id\": 0, \"contexts\": [], \"routes\": [], \"entries\": [], \"exits\": []}]}.",
+          "content": "Aceites separados dos documentos específicos do perfil no onboarding. Prosseguir com o onboarding do perfil após ambos os aceites.",
           "children": []
         },
         {
           "title": "Decisões, situação e pendências",
-          "content": "Decisões aprovadas associadas por perguntas: DEC-CAD-009, DEC-CAD-010, DEC-CAD-011. Nenhuma diferença integral detectada entre contratos Controle e protótipo. Inspeção visual por resolução, propriedades efetivas e homologação permanecem pendentes. Fonte de decisão: controle/03_Central_de_Decisoes/data.json; rastreio: controle/04_Questionario/data.json.",
+          "content": "Alteração expressa do usuário em 2026-12-14: os aceites foram transferidos do cadastro comum para o onboarding especializado. Preservados versionamento, registro individual e ausência de marketing na V1. Aviso de tratamento inicial de dados no cadastro permanece a detalhar; não pressupõe aceite obrigatório dos documentos. Minutas jurídicas não vigentes; implementação funcional ainda pendente.",
           "children": []
         }
       ]
@@ -428,7 +422,7 @@
       "sections": [
         {
           "title": "Identificação",
-          "content": "ID: registration_review. Área: common. Finalidade nos metadados do Controle: Resume conta, contato, endereço, documentos legais e acesso. Criar conta envia cadastro comum.\nJornadas e estados: J01: 0 (Inicial).\nFonte: controle/05_Revisao_Visual/visualizador_jornadas/data/.\nTodos os estados declarados no Controle (a ocorrência nas jornadas está discriminada acima): [{\"id\": 0, \"nome\": \"Inicial\"}].",
+          "content": "ID: registration_review. Resume conta, identificação, contato, endereço e acesso. Criar conta envia cadastro comum, sem aceites do onboarding. Próximo: Cadastro concluído Jornada: J01.",
           "children": []
         },
         {
@@ -471,12 +465,12 @@
         },
         {
           "title": "Main, conteúdo e interações",
-          "content": "Composição interna mantida nos contratos de tela; refinamento reservado para etapa posterior. Textos capturados, inclusive conteúdo potencialmente oculto: [\"AdvogadoJá\", \"Plus\", \"Revisão do cadastro\", \"Conta\", \"Editar\", \"Tipo de conta\", \"—\", \"Identificação\", \"Nome\", \"Nome de usuário\", \"CPF\", \"Nascimento\", \"Gênero\", \"Foto de perfil\", \"Contato\", \"E-mail\", \"Telefone\", \"Endereço\", \"CEP\", \"Logradouro\", \"Número\", \"Complemento\", \"Bairro\", \"Distrito\", \"Cidade\", \"UF\", \"País\", \"Acesso e segurança\", \"Senha\", \"Não preenchida\", \"Documentos legais\", \"Termos e privacidade\", \"Não aceitos\", \"Criar conta\"].\nInterações e navegação da fonte Controle: {\"interactions\": [], \"navigation\": [{\"id\": 0, \"contexts\": [], \"routes\": [], \"entries\": [], \"exits\": []}]}.",
+          "content": "Resume conta, identificação, contato, endereço e acesso. Criar conta envia cadastro comum, sem aceites do onboarding. Cadastro concluído",
           "children": []
         },
         {
           "title": "Decisões, situação e pendências",
-          "content": "Decisões aprovadas associadas por perguntas: DEC-CAD-011, DEC-CAD-012. Nenhuma diferença integral detectada entre contratos Controle e protótipo. Inspeção visual por resolução, propriedades efetivas e homologação permanecem pendentes. Fonte de decisão: controle/03_Central_de_Decisoes/data.json; rastreio: controle/04_Questionario/data.json.",
+          "content": "Cadastro comum sem aceite de termos do onboarding. Implementação funcional e homologação pendentes.",
           "children": []
         }
       ]
@@ -548,34 +542,13 @@
       "sections": [
         {
           "title": "Identificação",
-          "content": "ID: registration_legal_document. Área: common. Finalidade nos metadados do Controle: Minutas de Termos de Uso e Política de Privacidade, com trechos compartilhados e complementos para Cliente e Advogado.\nJornadas e estados: J01: 0 (Cliente · Política de Privacidade), 1 (Cliente · Termos de Uso), 2 (Advogado · Termos de Uso), 3 (Advogado · Política de Privacidade).\nFonte: controle/05_Revisao_Visual/visualizador_jornadas/data/.\nTodos os estados declarados no Controle (a ocorrência nas jornadas está discriminada acima): [{\"id\": 0, \"nome\": \"Cliente · Política de Privacidade\"}, {\"id\": 1, \"nome\": \"Cliente · Termos de Uso\"}, {\"id\": 2, \"nome\": \"Advogado · Termos de Uso\"}, {\"id\": 3, \"nome\": \"Advogado · Política de Privacidade\"}].",
+          "content": "ID: registration_legal_document. Minutas ilustrativas dos documentos específicos do perfil; leitura a partir do onboarding. Próximo: Retornar à tela de aceites do onboarding do perfil. Jornadas: J03 e J05.",
           "children": []
         },
         {
           "title": "Header e title header",
-          "content": "Componentes referenciados: header, title_header. Configuração e visibilidade observadas por estado constam em Estrutura observada. DEC-NAV-003 somente se aplica conforme seu texto aprovado.\nPadrão normativo: DEC-NAV-003; prototipo/docs/04_Macro_Layout_e_Componentes.md.",
-          "children": [
-            {
-              "title": "Estado 0 — Cliente · Política de Privacidade",
-              "content": "Header: [{\"id\": \"v0_cap_0\", \"properties\": {\"layoutRegion\": \"header\", \"subtitle\": \"\", \"showMenu\": false, \"showNotifications\": false, \"menuNodeRef\": \"shared_menu\", \"notificationsNodeRef\": \"shared_notifications\", \"notificationCount\": \"\"}, \"conditions\": []}]\nTitle header: [{\"id\": \"legal_title_bar\", \"properties\": {\"layoutRegion\": \"title\", \"title\": \"Termos e privacidade\"}, \"conditions\": []}]",
-              "children": []
-            },
-            {
-              "title": "Estado 1 — Cliente · Termos de Uso",
-              "content": "Header: [{\"id\": \"v0_cap_0\", \"properties\": {\"layoutRegion\": \"header\", \"subtitle\": \"\", \"showMenu\": false, \"showNotifications\": false, \"menuNodeRef\": \"shared_menu\", \"notificationsNodeRef\": \"shared_notifications\", \"notificationCount\": \"\"}, \"conditions\": []}]\nTitle header: [{\"id\": \"legal_title_bar\", \"properties\": {\"layoutRegion\": \"title\", \"title\": \"Termos e privacidade\"}, \"conditions\": []}]",
-              "children": []
-            },
-            {
-              "title": "Estado 2 — Advogado · Termos de Uso",
-              "content": "Header: [{\"id\": \"v0_cap_0\", \"properties\": {\"layoutRegion\": \"header\", \"subtitle\": \"\", \"showMenu\": false, \"showNotifications\": false, \"menuNodeRef\": \"shared_menu\", \"notificationsNodeRef\": \"shared_notifications\", \"notificationCount\": \"\"}, \"conditions\": []}]\nTitle header: [{\"id\": \"legal_title_bar\", \"properties\": {\"layoutRegion\": \"title\", \"title\": \"Termos e privacidade\"}, \"conditions\": []}]",
-              "children": []
-            },
-            {
-              "title": "Estado 3 — Advogado · Política de Privacidade",
-              "content": "Header: [{\"id\": \"v0_cap_0\", \"properties\": {\"layoutRegion\": \"header\", \"subtitle\": \"\", \"showMenu\": false, \"showNotifications\": false, \"menuNodeRef\": \"shared_menu\", \"notificationsNodeRef\": \"shared_notifications\", \"notificationCount\": \"\"}, \"conditions\": []}]\nTitle header: [{\"id\": \"legal_title_bar\", \"properties\": {\"layoutRegion\": \"title\", \"title\": \"Termos e privacidade\"}, \"conditions\": []}]",
-              "children": []
-            }
-          ]
+          "content": "Header H2 — subtítulo Cliente ou Advogado, sem menu e sem sino; Title Header Termos e privacidade.",
+          "children": []
         },
         {
           "title": "Menu e contexto",
@@ -636,12 +609,12 @@
         },
         {
           "title": "Main, conteúdo e interações",
-          "content": "Composição interna mantida nos contratos de tela; refinamento reservado para etapa posterior. Textos capturados, inclusive conteúdo potencialmente oculto: [\"AdvogadoJá\", \"Plus\", \"Termos e privacidade\", \"← Voltar aos termos e privacidade\", \"Termos de Uso\", \"Cliente\", \"Minuta ilustrativa · v0.1 · não vigente. Sujeita à revisão jurídica e validação das práticas reais.\", \"1. Finalidade\", \"O AdvogadoJá Plus é uma plataforma de aproximação entre clientes e profissionais da advocacia. O uso da plataforma não garante contratação, resultado jurídico ou disponibilidade de atendimento.\", \"O Cliente usa a plataforma para consultar perfis e solicitar contato. Uma solicitação não equivale a uma contratação.\", \"2. Conta e acesso\", \"Forneça informações corretas e mantenha suas credenciais em segurança. Não utilize a conta de terceiros nem compartilhe senhas.\", \"3. Uso responsável\", \"Não publique conteúdo ilícito, fraudulento, discriminatório ou que viole direitos de terceiros. Respeite a confidencialidade das comunicações.\", \"Não inclua peças processuais, dados sensíveis ou informações de terceiros em buscas ou solicitações quando não forem necessários. Combine um canal adequado com o profissional para compartilhar documentos do caso.\", \"4. Relação profissional\", \"A contratação, os honorários e as condições do atendimento devem ser acordados entre cliente e profissional. A plataforma não substitui a orientação jurídica individual.\", \"Antes de contratar, confirme com o profissional o escopo, os valores e as condições do serviço.\", \"5. Alterações e encerramento\", \"A versão final deverá detalhar as hipóteses de suspensão, encerramento, alterações dos termos e canais de atendimento.\", \"Política de Privacidade\", \"1. Dados tratados\", \"O cadastro solicita dados de identificação, contato, endereço e acesso. Outros dados poderão ser solicitados conforme o perfil e as funcionalidades utilizadas.\", \"No perfil Cliente, o fluxo pode envolver cidade ou região informada, preferências de contato, solicitações e avaliações. A localização pontual depende da autorização do dispositivo, quando o recurso for usado.\", \"2. Finalidades\", \"Os dados destinam-se à criação e segurança da conta, comunicação, funcionamento da plataforma e prestação dos serviços solicitados.\", \"Os dados do fluxo do Cliente servem para apresentar profissionais, administrar solicitações e permitir o contato quando liberado no aplicativo.\", \"3. Compartilhamento\", \"A versão final deve identificar as situações de compartilhamento, fornecedores, destinatários e eventuais transferências de dados.\", \"Quando um contato é liberado, os dados necessários ao atendimento podem ser exibidos às partes conforme a etapa do fluxo. Antes de usar um canal externo, consulte as regras de privacidade do serviço escolhido.\", \"4. Proteção e retenção\", \"As credenciais devem ser protegidas e o acesso aos dados limitado às finalidades necessárias. Os prazos de retenção e descarte serão definidos na política final.\", \"5. Direitos e contato\", \"A política definitiva deverá indicar o responsável pelo tratamento, o canal de atendimento e os procedimentos para solicitações relacionadas a dados pessoais.\", \"Nos casos previstos na LGPD, o titular pode solicitar confirmação do tratamento, acesso e correção dos seus dados, entre outros direitos. A identificação do controlador, os canais de atendimento e as bases legais por finalidade precisam ser confirmados na versão oficial.\", \"Advogado\", \"O Advogado usa a área profissional para manter seu perfil, indicar disponibilidade e avaliar solicitações. A inscrição profissional deve estar regular e pode passar por validação no cadastro.\", \"Mantenha as informações do perfil objetivas e atualizadas. Observe o sigilo profissional e as normas da OAB sobre publicidade, incluindo as restrições à captação indevida de clientela.\", \"Cabe ao Advogado avaliar conflitos de interesses e definir com o Cliente o escopo, os honorários e as condições do atendimento. A assinatura da plataforma é distinta dos honorários advocatícios.\", \"No perfil Advogado, o fluxo pode envolver registro e documentos de validação da OAB, dados de atuação, área atendida, agenda e disponibilidade.\", \"Os dados da área profissional servem para validar o cadastro, compor o perfil apresentado aos clientes, aplicar preferências de atendimento e administrar solicitações.\", \"A versão final deve distinguir os campos exibidos no perfil público dos documentos da OAB usados para validação. Na liberação de contato, deve indicar quais dados são exibidos e para quem.\", \"Nos casos previstos na LGPD, o titular pode solicitar confirmação do tratamento, acesso e correção dos seus dados, entre outros direitos. A versão oficial deve esclarecer o papel da plataforma e do profissional no tratamento dos dados de atendimento, além das bases legais e dos canais de contato.\"].\nInterações e navegação da fonte Controle: {\"interactions\": [{\"id\": \"back_to_consents\", \"origin\": {\"nodeRef\": \"legal_back\", \"event\": \"click\"}, \"conditions\": [], \"actions\": [{\"id\": 0, \"type\": \"navigate\", \"targetRef\": \"back_to_consents\"}]}], \"navigation\": [{\"id\": 0, \"contexts\": [], \"routes\": [], \"entries\": [], \"exits\": [{\"id\": \"back_to_consents\", \"pageRef\": \"consents\", \"stateRef\": 0}]}]}.",
+          "content": "Minutas ilustrativas dos documentos específicos do perfil; leitura a partir do onboarding. Retornar à tela de aceites do onboarding do perfil.",
           "children": []
         },
         {
           "title": "Decisões, situação e pendências",
-          "content": "Decisões aprovadas associadas por perguntas: DEC-CAD-009, DEC-CAD-010. Nenhuma diferença integral detectada entre contratos Controle e protótipo. Inspeção visual por resolução, propriedades efetivas e homologação permanecem pendentes. Fonte de decisão: controle/03_Central_de_Decisoes/data.json; rastreio: controle/04_Questionario/data.json.",
+          "content": "Alteração expressa do usuário em 2026-12-14: os aceites foram transferidos do cadastro comum para o onboarding especializado. Preservados versionamento, registro individual e ausência de marketing na V1. Aviso de tratamento inicial de dados no cadastro permanece a detalhar; não pressupõe aceite obrigatório dos documentos. Minutas jurídicas não vigentes; implementação funcional ainda pendente.",
           "children": []
         }
       ]

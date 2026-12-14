@@ -4,10 +4,10 @@
   "fonte": "prototipo/telas/compartilhadas/registration_legal_document.json",
   "fonte_sha256": "241d9860108dbe7f50e1aa6461514634a089d58ada4f540d396ff215faecece9",
   "rota": "/cadastro/documento-legal",
-  "situacao": "Minutas ilustrativas",
-  "descricao": "Minutas de Termos de Uso e Política de Privacidade, com trechos compartilhados e complementos para Cliente e Advogado.",
-  "regra": "Abrir o documento escolhido para o perfil do cadastro e retornar à seleção. A leitura é apenas ilustrativa.",
-  "proximo": "Retornar aos termos e privacidade do cadastro.",
+  "situacao": "Definição de fluxo atualizada; homologação visual e funcional pendentes",
+  "descricao": "Minutas ilustrativas dos documentos específicos do perfil; leitura a partir do onboarding.",
+  "regra": "Os Termos de Uso e a ciência da Política de Privacidade são obrigatórios no onboarding especializado (J03 Cliente e J05 Advogado), após autenticação e antes de concluir o onboarding. O cadastro comum J01 não exige esses aceites. Exibir os documentos específicos do perfil e registrar os aceites separadamente.",
+  "proximo": "Retornar à tela de aceites do onboarding do perfil.",
   "tela": {
     "identity": {
       "id": "registration_legal_document",
@@ -18,10 +18,13 @@
       "profileRef": "common",
       "namespace": [
         "auth",
-        "registration",
-        "legal_document"
+        "onboarding",
+        "legal"
       ],
-      "journeys": []
+      "journeys": [
+        "J03",
+        "J05"
+      ]
     },
     "structure": [
       {
@@ -35,7 +38,7 @@
               "componentRef": "header",
               "properties": {
                 "layoutRegion": "header",
-                "subtitle": "",
+                "subtitle": "Cliente",
                 "showMenu": false,
                 "showNotifications": false,
                 "menuNodeRef": "shared_menu",
@@ -146,7 +149,7 @@
               "componentRef": "header",
               "properties": {
                 "layoutRegion": "header",
-                "subtitle": "",
+                "subtitle": "Cliente",
                 "showMenu": false,
                 "showNotifications": false,
                 "menuNodeRef": "shared_menu",
@@ -230,7 +233,7 @@
               "componentRef": "header",
               "properties": {
                 "layoutRegion": "header",
-                "subtitle": "",
+                "subtitle": "Advogado",
                 "showMenu": false,
                 "showNotifications": false,
                 "menuNodeRef": "shared_menu",
@@ -314,7 +317,7 @@
               "componentRef": "header",
               "properties": {
                 "layoutRegion": "header",
-                "subtitle": "",
+                "subtitle": "Advogado",
                 "showMenu": false,
                 "showNotifications": false,
                 "menuNodeRef": "shared_menu",
@@ -407,7 +410,7 @@
         "name": "Cliente · Termos de Uso",
         "conditions": [],
         "structureRef": 1,
-        "navigationRef": 0
+        "navigationRef": 1
       },
       {
         "sourceRoute": "/cadastro/documento-legal",
@@ -415,7 +418,7 @@
         "name": "Advogado · Termos de Uso",
         "conditions": [],
         "structureRef": 2,
-        "navigationRef": 0
+        "navigationRef": 2
       },
       {
         "sourceRoute": "/cadastro/documento-legal",
@@ -423,7 +426,7 @@
         "name": "Advogado · Política de Privacidade",
         "conditions": [],
         "structureRef": 3,
-        "navigationRef": 0
+        "navigationRef": 3
       }
     ],
     "navigation": [
@@ -437,6 +440,45 @@
             "id": "back_to_consents",
             "pageRef": "consents",
             "stateRef": 0
+          }
+        ]
+      },
+      {
+        "id": 1,
+        "contexts": [],
+        "routes": [],
+        "entries": [],
+        "exits": [
+          {
+            "id": "back_to_consents",
+            "pageRef": "consents",
+            "stateRef": 0
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "contexts": [],
+        "routes": [],
+        "entries": [],
+        "exits": [
+          {
+            "id": "back_to_consents",
+            "pageRef": "consents",
+            "stateRef": 1
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "contexts": [],
+        "routes": [],
+        "entries": [],
+        "exits": [
+          {
+            "id": "back_to_consents",
+            "pageRef": "consents",
+            "stateRef": 1
           }
         ]
       }
@@ -475,39 +517,11 @@
       "controle/04_Questionario/data.json",
       "prototipo/telas/compartilhadas/registration_legal_document.json"
     ],
-    "situacao": "identificado_na_referencia",
-    "jornadas": {
-      "J01": [
-        {
-          "estado": 1,
-          "nome": "Cliente · Termos de Uso",
-          "chave": "registration_legal_document:1",
-          "roteiro": "C01.04",
-          "passo": "C01.04.02"
-        },
-        {
-          "estado": 0,
-          "nome": "Cliente · Política de Privacidade",
-          "chave": "registration_legal_document:0",
-          "roteiro": "C01.05",
-          "passo": "C01.05.02"
-        },
-        {
-          "estado": 2,
-          "nome": "Advogado · Termos de Uso",
-          "chave": "registration_legal_document:2",
-          "roteiro": "estados-complementares",
-          "passo": "extra-1"
-        },
-        {
-          "estado": 3,
-          "nome": "Advogado · Política de Privacidade",
-          "chave": "registration_legal_document:3",
-          "roteiro": "estados-complementares",
-          "passo": "extra-2"
-        }
-      ]
-    },
+    "situacao": "atualizado_documentalmente",
+    "jornadas": [
+      "J03",
+      "J05"
+    ],
     "padroes_compartilhados": [
       "base",
       "header",
@@ -533,7 +547,7 @@
         "name": "Cliente · Termos de Uso",
         "conditions": [],
         "structureRef": 1,
-        "navigationRef": 0
+        "navigationRef": 1
       },
       {
         "sourceRoute": "/cadastro/documento-legal",
@@ -541,7 +555,7 @@
         "name": "Advogado · Termos de Uso",
         "conditions": [],
         "structureRef": 2,
-        "navigationRef": 0
+        "navigationRef": 2
       },
       {
         "sourceRoute": "/cadastro/documento-legal",
@@ -549,400 +563,17 @@
         "name": "Advogado · Política de Privacidade",
         "conditions": [],
         "structureRef": 3,
-        "navigationRef": 0
+        "navigationRef": 3
       }
     ],
-    "capturas_controle": [
-      {
-        "estado": 1,
-        "nome": "Cliente · Termos de Uso",
-        "sha256_html": "0f8d2a0219c70c5e5f1d038956a5109530c35973aa0be77f2aab6f78082cd3cb",
-        "regioes": [
-          {
-            "elemento": "div",
-            "id": "base",
-            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: 100%; min-width: 0px; min-height: 0px; position: relative; background-color: rgb(238, 242, 246);",
-            "papel": null,
-            "rotulo": null,
-            "oculto": false
-          },
-          {
-            "elemento": "div",
-            "id": "header_region",
-            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
-            "papel": null,
-            "rotulo": null,
-            "oculto": false
-          },
-          {
-            "elemento": "div",
-            "id": "header_root",
-            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 64px; padding: 10px 18px; align-items: center; gap: 10px; background-color: rgb(16, 35, 63); color: rgb(255, 255, 255); flex-shrink: 0;",
-            "papel": "banner",
-            "rotulo": null,
-            "oculto": false
-          },
-          {
-            "elemento": "div",
-            "id": "title_region",
-            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
-            "papel": null,
-            "rotulo": null,
-            "oculto": false
-          },
-          {
-            "elemento": "div",
-            "id": "title_header_root",
-            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 40px; padding: 9px 18px; align-items: center; flex-shrink: 0; background-color: rgb(255, 255, 255); border-bottom: 1px solid rgb(219, 227, 238);",
-            "papel": null,
-            "rotulo": null,
-            "oculto": false
-          },
-          {
-            "elemento": "div",
-            "id": "main_region",
-            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; min-height: 0px; flex-grow: 1; flex-basis: 0%; overflow: hidden auto; padding: 20px 18px 24px; margin: 0px;",
-            "papel": null,
-            "rotulo": null,
-            "oculto": false
-          },
-          {
-            "elemento": "div",
-            "id": "footer_region",
-            "estilo_inline": "box-sizing: border-box; display: none; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
-            "papel": null,
-            "rotulo": null,
-            "oculto": false
-          },
-          {
-            "elemento": "div",
-            "id": "overlay_region",
-            "estilo_inline": "box-sizing: border-box; position: absolute; inset: 0px; z-index: 100; pointer-events: none;",
-            "papel": null,
-            "rotulo": null,
-            "oculto": false
-          }
-        ],
-        "textos_encontrados": [
-          "AdvogadoJá",
-          "Plus",
-          "Termos e privacidade",
-          "← Voltar aos termos e privacidade",
-          "Termos de Uso",
-          "Cliente",
-          "Minuta ilustrativa · v0.1 · não vigente. Sujeita à revisão jurídica e validação das práticas reais.",
-          "1. Finalidade",
-          "O AdvogadoJá Plus é uma plataforma de aproximação entre clientes e profissionais da advocacia. O uso da plataforma não garante contratação, resultado jurídico ou disponibilidade de atendimento.",
-          "O Cliente usa a plataforma para consultar perfis e solicitar contato. Uma solicitação não equivale a uma contratação.",
-          "2. Conta e acesso",
-          "Forneça informações corretas e mantenha suas credenciais em segurança. Não utilize a conta de terceiros nem compartilhe senhas.",
-          "3. Uso responsável",
-          "Não publique conteúdo ilícito, fraudulento, discriminatório ou que viole direitos de terceiros. Respeite a confidencialidade das comunicações.",
-          "Não inclua peças processuais, dados sensíveis ou informações de terceiros em buscas ou solicitações quando não forem necessários. Combine um canal adequado com o profissional para compartilhar documentos do caso.",
-          "4. Relação profissional",
-          "A contratação, os honorários e as condições do atendimento devem ser acordados entre cliente e profissional. A plataforma não substitui a orientação jurídica individual.",
-          "Antes de contratar, confirme com o profissional o escopo, os valores e as condições do serviço.",
-          "5. Alterações e encerramento",
-          "A versão final deverá detalhar as hipóteses de suspensão, encerramento, alterações dos termos e canais de atendimento."
-        ],
-        "fonte": "controle/05_Revisao_Visual/visualizador_jornadas/data/J01.json",
-        "chave": "registration_legal_document:1"
-      },
-      {
-        "estado": 0,
-        "nome": "Cliente · Política de Privacidade",
-        "sha256_html": "4fb1a1bac76ac0386dd2bdb5e8ef4b1d62cd4c600be952909188bc162dd6d57a",
-        "regioes": [
-          {
-            "elemento": "div",
-            "id": "base",
-            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: 100%; min-width: 0px; min-height: 0px; position: relative; background-color: rgb(238, 242, 246);",
-            "papel": null,
-            "rotulo": null,
-            "oculto": false
-          },
-          {
-            "elemento": "div",
-            "id": "header_region",
-            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
-            "papel": null,
-            "rotulo": null,
-            "oculto": false
-          },
-          {
-            "elemento": "div",
-            "id": "header_root",
-            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 64px; padding: 10px 18px; align-items: center; gap: 10px; background-color: rgb(16, 35, 63); color: rgb(255, 255, 255); flex-shrink: 0;",
-            "papel": "banner",
-            "rotulo": null,
-            "oculto": false
-          },
-          {
-            "elemento": "div",
-            "id": "title_region",
-            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
-            "papel": null,
-            "rotulo": null,
-            "oculto": false
-          },
-          {
-            "elemento": "div",
-            "id": "title_header_root",
-            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 40px; padding: 9px 18px; align-items: center; flex-shrink: 0; background-color: rgb(255, 255, 255); border-bottom: 1px solid rgb(219, 227, 238);",
-            "papel": null,
-            "rotulo": null,
-            "oculto": false
-          },
-          {
-            "elemento": "div",
-            "id": "main_region",
-            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; min-height: 0px; flex-grow: 1; flex-basis: 0%; overflow: hidden auto; padding: 20px 18px 24px; margin: 0px;",
-            "papel": null,
-            "rotulo": null,
-            "oculto": false
-          },
-          {
-            "elemento": "div",
-            "id": "footer_region",
-            "estilo_inline": "box-sizing: border-box; display: none; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
-            "papel": null,
-            "rotulo": null,
-            "oculto": false
-          },
-          {
-            "elemento": "div",
-            "id": "overlay_region",
-            "estilo_inline": "box-sizing: border-box; position: absolute; inset: 0px; z-index: 100; pointer-events: none;",
-            "papel": null,
-            "rotulo": null,
-            "oculto": false
-          }
-        ],
-        "textos_encontrados": [
-          "AdvogadoJá",
-          "Plus",
-          "Termos e privacidade",
-          "← Voltar aos termos e privacidade",
-          "Política de Privacidade",
-          "Cliente",
-          "Minuta ilustrativa · v0.1 · não vigente. Sujeita à revisão jurídica e validação das práticas reais.",
-          "1. Dados tratados",
-          "O cadastro solicita dados de identificação, contato, endereço e acesso. Outros dados poderão ser solicitados conforme o perfil e as funcionalidades utilizadas.",
-          "No perfil Cliente, o fluxo pode envolver cidade ou região informada, preferências de contato, solicitações e avaliações. A localização pontual depende da autorização do dispositivo, quando o recurso for usado.",
-          "2. Finalidades",
-          "Os dados destinam-se à criação e segurança da conta, comunicação, funcionamento da plataforma e prestação dos serviços solicitados.",
-          "Os dados do fluxo do Cliente servem para apresentar profissionais, administrar solicitações e permitir o contato quando liberado no aplicativo.",
-          "3. Compartilhamento",
-          "A versão final deve identificar as situações de compartilhamento, fornecedores, destinatários e eventuais transferências de dados.",
-          "Quando um contato é liberado, os dados necessários ao atendimento podem ser exibidos às partes conforme a etapa do fluxo. Antes de usar um canal externo, consulte as regras de privacidade do serviço escolhido.",
-          "4. Proteção e retenção",
-          "As credenciais devem ser protegidas e o acesso aos dados limitado às finalidades necessárias. Os prazos de retenção e descarte serão definidos na política final.",
-          "5. Direitos e contato",
-          "A política definitiva deverá indicar o responsável pelo tratamento, o canal de atendimento e os procedimentos para solicitações relacionadas a dados pessoais.",
-          "Nos casos previstos na LGPD, o titular pode solicitar confirmação do tratamento, acesso e correção dos seus dados, entre outros direitos. A identificação do controlador, os canais de atendimento e as bases legais por finalidade precisam ser confirmados na versão oficial."
-        ],
-        "fonte": "controle/05_Revisao_Visual/visualizador_jornadas/data/J01.json",
-        "chave": "registration_legal_document:0"
-      },
-      {
-        "estado": 2,
-        "nome": "Advogado · Termos de Uso",
-        "sha256_html": "4911faf33003ccea9435952921d55efa3d846f7fde934d579dc9b4668550ddf3",
-        "regioes": [
-          {
-            "elemento": "div",
-            "id": "base",
-            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: 100%; min-width: 0px; min-height: 0px; position: relative; background-color: rgb(238, 242, 246);",
-            "papel": null,
-            "rotulo": null,
-            "oculto": false
-          },
-          {
-            "elemento": "div",
-            "id": "header_region",
-            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
-            "papel": null,
-            "rotulo": null,
-            "oculto": false
-          },
-          {
-            "elemento": "div",
-            "id": "header_root",
-            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 64px; padding: 10px 18px; align-items: center; gap: 10px; background-color: rgb(16, 35, 63); color: rgb(255, 255, 255); flex-shrink: 0;",
-            "papel": "banner",
-            "rotulo": null,
-            "oculto": false
-          },
-          {
-            "elemento": "div",
-            "id": "title_region",
-            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
-            "papel": null,
-            "rotulo": null,
-            "oculto": false
-          },
-          {
-            "elemento": "div",
-            "id": "title_header_root",
-            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 40px; padding: 9px 18px; align-items: center; flex-shrink: 0; background-color: rgb(255, 255, 255); border-bottom: 1px solid rgb(219, 227, 238);",
-            "papel": null,
-            "rotulo": null,
-            "oculto": false
-          },
-          {
-            "elemento": "div",
-            "id": "main_region",
-            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; min-height: 0px; flex-grow: 1; flex-basis: 0%; overflow: hidden auto; padding: 20px 18px 24px; margin: 0px;",
-            "papel": null,
-            "rotulo": null,
-            "oculto": false
-          },
-          {
-            "elemento": "div",
-            "id": "footer_region",
-            "estilo_inline": "box-sizing: border-box; display: none; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
-            "papel": null,
-            "rotulo": null,
-            "oculto": false
-          },
-          {
-            "elemento": "div",
-            "id": "overlay_region",
-            "estilo_inline": "box-sizing: border-box; position: absolute; inset: 0px; z-index: 100; pointer-events: none;",
-            "papel": null,
-            "rotulo": null,
-            "oculto": false
-          }
-        ],
-        "textos_encontrados": [
-          "AdvogadoJá",
-          "Plus",
-          "Termos e privacidade",
-          "← Voltar aos termos e privacidade",
-          "Termos de Uso",
-          "Advogado",
-          "Minuta ilustrativa · v0.1 · não vigente. Sujeita à revisão jurídica e validação das práticas reais.",
-          "1. Finalidade",
-          "O AdvogadoJá Plus é uma plataforma de aproximação entre clientes e profissionais da advocacia. O uso da plataforma não garante contratação, resultado jurídico ou disponibilidade de atendimento.",
-          "O Advogado usa a área profissional para manter seu perfil, indicar disponibilidade e avaliar solicitações. A inscrição profissional deve estar regular e pode passar por validação no cadastro.",
-          "2. Conta e acesso",
-          "Forneça informações corretas e mantenha suas credenciais em segurança. Não utilize a conta de terceiros nem compartilhe senhas.",
-          "3. Uso responsável",
-          "Não publique conteúdo ilícito, fraudulento, discriminatório ou que viole direitos de terceiros. Respeite a confidencialidade das comunicações.",
-          "Mantenha as informações do perfil objetivas e atualizadas. Observe o sigilo profissional e as normas da OAB sobre publicidade, incluindo as restrições à captação indevida de clientela.",
-          "4. Relação profissional",
-          "A contratação, os honorários e as condições do atendimento devem ser acordados entre cliente e profissional. A plataforma não substitui a orientação jurídica individual.",
-          "Cabe ao Advogado avaliar conflitos de interesses e definir com o Cliente o escopo, os honorários e as condições do atendimento. A assinatura da plataforma é distinta dos honorários advocatícios.",
-          "5. Alterações e encerramento",
-          "A versão final deverá detalhar as hipóteses de suspensão, encerramento, alterações dos termos e canais de atendimento."
-        ],
-        "fonte": "controle/05_Revisao_Visual/visualizador_jornadas/data/J01.json",
-        "chave": "registration_legal_document:2"
-      },
-      {
-        "estado": 3,
-        "nome": "Advogado · Política de Privacidade",
-        "sha256_html": "37a20afeab5085ddddf8102813bdb309767eff23e689b24f82ae35015f520d98",
-        "regioes": [
-          {
-            "elemento": "div",
-            "id": "base",
-            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: 100%; min-width: 0px; min-height: 0px; position: relative; background-color: rgb(238, 242, 246);",
-            "papel": null,
-            "rotulo": null,
-            "oculto": false
-          },
-          {
-            "elemento": "div",
-            "id": "header_region",
-            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
-            "papel": null,
-            "rotulo": null,
-            "oculto": false
-          },
-          {
-            "elemento": "div",
-            "id": "header_root",
-            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 64px; padding: 10px 18px; align-items: center; gap: 10px; background-color: rgb(16, 35, 63); color: rgb(255, 255, 255); flex-shrink: 0;",
-            "papel": "banner",
-            "rotulo": null,
-            "oculto": false
-          },
-          {
-            "elemento": "div",
-            "id": "title_region",
-            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
-            "papel": null,
-            "rotulo": null,
-            "oculto": false
-          },
-          {
-            "elemento": "div",
-            "id": "title_header_root",
-            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 40px; padding: 9px 18px; align-items: center; flex-shrink: 0; background-color: rgb(255, 255, 255); border-bottom: 1px solid rgb(219, 227, 238);",
-            "papel": null,
-            "rotulo": null,
-            "oculto": false
-          },
-          {
-            "elemento": "div",
-            "id": "main_region",
-            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; min-height: 0px; flex-grow: 1; flex-basis: 0%; overflow: hidden auto; padding: 20px 18px 24px; margin: 0px;",
-            "papel": null,
-            "rotulo": null,
-            "oculto": false
-          },
-          {
-            "elemento": "div",
-            "id": "footer_region",
-            "estilo_inline": "box-sizing: border-box; display: none; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
-            "papel": null,
-            "rotulo": null,
-            "oculto": false
-          },
-          {
-            "elemento": "div",
-            "id": "overlay_region",
-            "estilo_inline": "box-sizing: border-box; position: absolute; inset: 0px; z-index: 100; pointer-events: none;",
-            "papel": null,
-            "rotulo": null,
-            "oculto": false
-          }
-        ],
-        "textos_encontrados": [
-          "AdvogadoJá",
-          "Plus",
-          "Termos e privacidade",
-          "← Voltar aos termos e privacidade",
-          "Política de Privacidade",
-          "Advogado",
-          "Minuta ilustrativa · v0.1 · não vigente. Sujeita à revisão jurídica e validação das práticas reais.",
-          "1. Dados tratados",
-          "O cadastro solicita dados de identificação, contato, endereço e acesso. Outros dados poderão ser solicitados conforme o perfil e as funcionalidades utilizadas.",
-          "No perfil Advogado, o fluxo pode envolver registro e documentos de validação da OAB, dados de atuação, área atendida, agenda e disponibilidade.",
-          "2. Finalidades",
-          "Os dados destinam-se à criação e segurança da conta, comunicação, funcionamento da plataforma e prestação dos serviços solicitados.",
-          "Os dados da área profissional servem para validar o cadastro, compor o perfil apresentado aos clientes, aplicar preferências de atendimento e administrar solicitações.",
-          "3. Compartilhamento",
-          "A versão final deve identificar as situações de compartilhamento, fornecedores, destinatários e eventuais transferências de dados.",
-          "A versão final deve distinguir os campos exibidos no perfil público dos documentos da OAB usados para validação. Na liberação de contato, deve indicar quais dados são exibidos e para quem.",
-          "4. Proteção e retenção",
-          "As credenciais devem ser protegidas e o acesso aos dados limitado às finalidades necessárias. Os prazos de retenção e descarte serão definidos na política final.",
-          "5. Direitos e contato",
-          "A política definitiva deverá indicar o responsável pelo tratamento, o canal de atendimento e os procedimentos para solicitações relacionadas a dados pessoais.",
-          "Nos casos previstos na LGPD, o titular pode solicitar confirmação do tratamento, acesso e correção dos seus dados, entre outros direitos. A versão oficial deve esclarecer o papel da plataforma e do profissional no tratamento dos dados de atendimento, além das bases legais e dos canais de contato."
-        ],
-        "fonte": "controle/05_Revisao_Visual/visualizador_jornadas/data/J01.json",
-        "chave": "registration_legal_document:3"
-      }
-    ],
+    "capturas_controle": [],
     "responsividade_declarada_controle": [],
     "decisoes_aprovadas": [
       "DEC-CAD-009",
       "DEC-CAD-010"
     ],
-    "divergencia_contrato_controle_prototipo": false,
-    "divergencia_nota": null,
+    "divergencia_contrato_controle_prototipo": true,
+    "divergencia_nota": "Mudança aprovada de localização dos aceites; protótipo de execução ainda não sincronizado.",
     "validacao_visual": "pendente",
     "validacao_funcional": "pendente",
     "observacao": "Estilos das capturas são observações na prévia; não são regras universais. Conteúdo da main foi conservado; refinamento futuro.",
@@ -957,7 +588,7 @@
               "id": "v0_cap_0",
               "properties": {
                 "layoutRegion": "header",
-                "subtitle": "",
+                "subtitle": "Cliente",
                 "showMenu": false,
                 "showNotifications": false,
                 "menuNodeRef": "shared_menu",
@@ -991,7 +622,7 @@
               "id": "v0_cap_0",
               "properties": {
                 "layoutRegion": "header",
-                "subtitle": "",
+                "subtitle": "Cliente",
                 "showMenu": false,
                 "showNotifications": false,
                 "menuNodeRef": "shared_menu",
@@ -1025,7 +656,7 @@
               "id": "v0_cap_0",
               "properties": {
                 "layoutRegion": "header",
-                "subtitle": "",
+                "subtitle": "Advogado",
                 "showMenu": false,
                 "showNotifications": false,
                 "menuNodeRef": "shared_menu",
@@ -1059,7 +690,7 @@
               "id": "v0_cap_0",
               "properties": {
                 "layoutRegion": "header",
-                "subtitle": "",
+                "subtitle": "Advogado",
                 "showMenu": false,
                 "showNotifications": false,
                 "menuNodeRef": "shared_menu",
@@ -1093,6 +724,7 @@
         "DEC-NAV-003"
       ],
       "situacao": "definidos; aplicação individual conforme contexto"
-    }
+    },
+    "alteracao_aceites_20261214": "Alteração expressa do usuário em 2026-12-14: os aceites foram transferidos do cadastro comum para o onboarding especializado. Preservados versionamento, registro individual e ausência de marketing na V1. Aviso de tratamento inicial de dados no cadastro permanece a detalhar; não pressupõe aceite obrigatório dos documentos. Minutas jurídicas não vigentes; implementação funcional ainda pendente."
   }
 }

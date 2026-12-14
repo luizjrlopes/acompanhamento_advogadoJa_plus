@@ -22,19 +22,18 @@
         "login",
         "account_type",
         "identification",
-        "consents",
         "registration_review",
-        "registration_complete",
-        "registration_legal_document"
+        "registration_complete"
       ],
       "estado": "a_verificar",
       "consolidacao_visual_20261214": {
-        "telas": 9,
-        "documentadas": 9,
-        "contratos": 9,
+        "telas": 7,
+        "documentadas": 7,
+        "contratos": 7,
         "validacao_visual": "pendente",
         "validacao_funcional": "pendente"
-      }
+      },
+      "alteracao_aceites_20261214": "Alteração expressa do usuário em 2026-12-14: os aceites foram transferidos do cadastro comum para o onboarding especializado. Preservados versionamento, registro individual e ausência de marketing na V1. Aviso de tratamento inicial de dados no cadastro permanece a detalhar; não pressupõe aceite obrigatório dos documentos. Minutas jurídicas não vigentes; implementação funcional ainda pendente."
     },
     {
       "id": "J02",
@@ -60,6 +59,8 @@
       "titulo": "Onboarding até Home",
       "telas": [
         "login",
+        "consents",
+        "registration_legal_document",
         "client_onboarding_location",
         "client_location_confirm",
         "client_contact_preferences",
@@ -70,12 +71,13 @@
       ],
       "estado": "a_verificar",
       "consolidacao_visual_20261214": {
-        "telas": 8,
-        "documentadas": 8,
-        "contratos": 8,
+        "telas": 10,
+        "documentadas": 10,
+        "contratos": 10,
         "validacao_visual": "pendente",
         "validacao_funcional": "pendente"
-      }
+      },
+      "alteracao_aceites_20261214": "Alteração expressa do usuário em 2026-12-14: os aceites foram transferidos do cadastro comum para o onboarding especializado. Preservados versionamento, registro individual e ausência de marketing na V1. Aviso de tratamento inicial de dados no cadastro permanece a detalhar; não pressupõe aceite obrigatório dos documentos. Minutas jurídicas não vigentes; implementação funcional ainda pendente."
     },
     {
       "id": "J04",
@@ -133,6 +135,8 @@
       "titulo": "Onboarding até Home",
       "telas": [
         "login",
+        "consents",
+        "registration_legal_document",
         "lawyer_professional",
         "office_intent",
         "lawyer_review",
@@ -142,12 +146,13 @@
       ],
       "estado": "a_verificar",
       "consolidacao_visual_20261214": {
-        "telas": 7,
-        "documentadas": 7,
-        "contratos": 7,
+        "telas": 9,
+        "documentadas": 9,
+        "contratos": 9,
         "validacao_visual": "pendente",
         "validacao_funcional": "pendente"
-      }
+      },
+      "alteracao_aceites_20261214": "Alteração expressa do usuário em 2026-12-14: os aceites foram transferidos do cadastro comum para o onboarding especializado. Preservados versionamento, registro individual e ausência de marketing na V1. Aviso de tratamento inicial de dados no cadastro permanece a detalhar; não pressupõe aceite obrigatório dos documentos. Minutas jurídicas não vigentes; implementação funcional ainda pendente."
     },
     {
       "id": "J06",
@@ -980,12 +985,22 @@
           "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
           "aprovacao_visual_individual": "pendente"
         }
+      },
+      "alteracao_aceites_20261214": {
+        "definicao": "aprovada",
+        "documentacao": "atualizada",
+        "controle": "atualizado",
+        "prototipo": "a_sincronizar",
+        "frontend_mock": "a_sincronizar",
+        "validacao": "pendente",
+        "observacao": "Alteração expressa do usuário em 2026-12-14: os aceites foram transferidos do cadastro comum para o onboarding especializado. Preservados versionamento, registro individual e ausência de marketing na V1. Aviso de tratamento inicial de dados no cadastro permanece a detalhar; não pressupõe aceite obrigatório dos documentos. Minutas jurídicas não vigentes; implementação funcional ainda pendente."
       }
     },
     "consents": {
       "titulo": "Termos e privacidade",
       "jornadas": [
-        "J01"
+        "J03",
+        "J05"
       ],
       "ambientes": {
         "controle": {
@@ -1092,6 +1107,15 @@
           "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
           "aprovacao_visual_individual": "pendente"
         }
+      },
+      "alteracao_aceites_20261214": {
+        "definicao": "aprovada",
+        "documentacao": "atualizada",
+        "controle": "atualizado",
+        "prototipo": "a_sincronizar",
+        "frontend_mock": "a_sincronizar",
+        "validacao": "pendente",
+        "observacao": "Alteração expressa do usuário em 2026-12-14: os aceites foram transferidos do cadastro comum para o onboarding especializado. Preservados versionamento, registro individual e ausência de marketing na V1. Aviso de tratamento inicial de dados no cadastro permanece a detalhar; não pressupõe aceite obrigatório dos documentos. Minutas jurídicas não vigentes; implementação funcional ainda pendente."
       }
     },
     "registration_review": {
@@ -1203,6 +1227,15 @@
           "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
           "aprovacao_visual_individual": "pendente"
         }
+      },
+      "alteracao_aceites_20261214": {
+        "definicao": "aprovada",
+        "documentacao": "atualizada",
+        "controle": "atualizado",
+        "prototipo": "a_sincronizar",
+        "frontend_mock": "a_sincronizar",
+        "validacao": "pendente",
+        "observacao": "Alteração expressa do usuário em 2026-12-14: os aceites foram transferidos do cadastro comum para o onboarding especializado. Preservados versionamento, registro individual e ausência de marketing na V1. Aviso de tratamento inicial de dados no cadastro permanece a detalhar; não pressupõe aceite obrigatório dos documentos. Minutas jurídicas não vigentes; implementação funcional ainda pendente."
       }
     },
     "registration_complete": {
@@ -1321,7 +1354,8 @@
     "registration_legal_document": {
       "titulo": "Leitura de documentos legais",
       "jornadas": [
-        "J01"
+        "J03",
+        "J05"
       ],
       "ambientes": {
         "controle": {
@@ -1427,6 +1461,15 @@
           "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
           "aprovacao_visual_individual": "pendente"
         }
+      },
+      "alteracao_aceites_20261214": {
+        "definicao": "aprovada",
+        "documentacao": "atualizada",
+        "controle": "atualizado",
+        "prototipo": "a_sincronizar",
+        "frontend_mock": "a_sincronizar",
+        "validacao": "pendente",
+        "observacao": "Alteração expressa do usuário em 2026-12-14: os aceites foram transferidos do cadastro comum para o onboarding especializado. Preservados versionamento, registro individual e ausência de marketing na V1. Aviso de tratamento inicial de dados no cadastro permanece a detalhar; não pressupõe aceite obrigatório dos documentos. Minutas jurídicas não vigentes; implementação funcional ainda pendente."
       }
     },
     "password_recovery": {

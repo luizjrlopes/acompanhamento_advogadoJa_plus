@@ -4,9 +4,9 @@
   "fonte": "prototipo/telas/compartilhadas/registration_review.json",
   "fonte_sha256": "d89889d3dd49feadcc96dbfa2b8583d2edf3445ce7941d78b3b18cbc489f3228",
   "rota": "/cadastro/revisao",
-  "situacao": "A revisar",
-  "descricao": "Resume conta, contato, endereço, documentos legais e acesso. Criar conta envia cadastro comum.",
-  "regra": "Confirmar que apenas dados do cadastro comum são gravados neste momento; onboardingComplete inicia falso.",
+  "situacao": "Definição de fluxo atualizada; homologação visual e funcional pendentes",
+  "descricao": "Resume conta, identificação, contato, endereço e acesso. Criar conta envia cadastro comum, sem aceites do onboarding.",
+  "regra": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-CAD-011: Abrir a tela original do bloco escolhido na revisão; ao continuar com dados válidos, retornar diretamente à revisão.\n- DEC-CAD-012: Preservar dados preenchidos em falha e permitir nova tentativa segura, sem duplicar conta.\n- DEC-JOR-002: Salvar somente etapas concluídas e retomar a primeira etapa incompleta, sem autosave de rascunho adicional.",
   "proximo": "Cadastro concluído",
   "tela": {
     "identity": {
@@ -1245,102 +1245,6 @@
                                   ]
                                 },
                                 {
-                                  "id": "review_legal",
-                                  "type": "container",
-                                  "styleRefs": [
-                                    "style_18",
-                                    "responsive_n14"
-                                  ],
-                                  "children": [
-                                    {
-                                      "id": "review_legal_header",
-                                      "type": "row",
-                                      "styleRefs": [
-                                        "style_19",
-                                        "responsive_n15"
-                                      ],
-                                      "children": [
-                                        {
-                                          "id": "review_legal_title",
-                                          "type": "text",
-                                          "styleRefs": [
-                                            "style_20",
-                                            "responsive_n16"
-                                          ],
-                                          "text": "Documentos legais"
-                                        },
-                                        {
-                                          "id": "n59",
-                                          "type": "button",
-                                          "styleRefs": [
-                                            "style_21",
-                                            "responsive_n17"
-                                          ],
-                                          "text": "Editar"
-                                        }
-                                      ]
-                                    },
-                                    {
-                                      "id": "review_legal_body",
-                                      "type": "container",
-                                      "styleRefs": [
-                                        "style_22",
-                                        "responsive_n18"
-                                      ],
-                                      "children": [
-                                        {
-                                          "id": "review_legalStatus_0",
-                                          "type": "grid",
-                                          "styleRefs": [
-                                            "style_23",
-                                            "responsive_n19"
-                                          ],
-                                          "children": [
-                                            {
-                                              "id": "review_legalStatus_1",
-                                              "type": "container",
-                                              "styleRefs": [
-                                                "style_24",
-                                                "responsive_n20"
-                                              ],
-                                              "children": [
-                                                {
-                                                  "id": "review_legalStatus_2",
-                                                  "type": "text",
-                                                  "text": "Termos e privacidade",
-                                                  "styleRefs": [
-                                                    "responsive_text_s0_0_1_0_2_0_1_0_0_0"
-                                                  ]
-                                                }
-                                              ]
-                                            },
-                                            {
-                                              "id": "review_legalStatus_3",
-                                              "type": "container",
-                                              "styleRefs": [
-                                                "style_25",
-                                                "responsive_n21"
-                                              ],
-                                              "children": [
-                                                {
-                                                  "id": "review_legalStatus_4",
-                                                  "type": "text",
-                                                  "text": {
-                                                    "ref": "data.summary_legalStatus"
-                                                  },
-                                                  "styleRefs": [
-                                                    "responsive_text_s0_0_1_0_2_0_1_0_1_0"
-                                                  ]
-                                                }
-                                              ]
-                                            }
-                                          ]
-                                        }
-                                      ]
-                                    }
-                                  ]
-                                },
-                                {
                                   "id": "n65",
                                   "type": "button",
                                   "styleRefs": [
@@ -2400,8 +2304,7 @@
         "summary_city": "—",
         "summary_uf": "—",
         "summary_country": "—",
-        "summary_passwordStatus": "Não preenchida",
-        "summary_legalStatus": "Não aceitos"
+        "summary_passwordStatus": "Não preenchida"
       },
       "local": {},
       "fields": [],
@@ -2418,7 +2321,7 @@
       "controle/04_Questionario/data.json",
       "prototipo/telas/compartilhadas/registration_review.json"
     ],
-    "situacao": "identificado_na_referencia",
+    "situacao": "atualizado_documentalmente",
     "jornadas": {
       "J01": [
         {
@@ -2567,8 +2470,8 @@
       "DEC-CAD-011",
       "DEC-CAD-012"
     ],
-    "divergencia_contrato_controle_prototipo": false,
-    "divergencia_nota": null,
+    "divergencia_contrato_controle_prototipo": true,
+    "divergencia_nota": "Mudança aprovada de localização dos aceites; protótipo de execução ainda não sincronizado.",
     "validacao_visual": "pendente",
     "validacao_funcional": "pendente",
     "observacao": "Estilos das capturas são observações na prévia; não são regras universais. Conteúdo da main foi conservado; refinamento futuro.",
@@ -2614,6 +2517,7 @@
         "DEC-NAV-003"
       ],
       "situacao": "definidos; aplicação individual conforme contexto"
-    }
+    },
+    "alteracao_aceites_20261214": "Alteração expressa do usuário em 2026-12-14: os aceites foram transferidos do cadastro comum para o onboarding especializado. Preservados versionamento, registro individual e ausência de marketing na V1. Aviso de tratamento inicial de dados no cadastro permanece a detalhar; não pressupõe aceite obrigatório dos documentos. Minutas jurídicas não vigentes; implementação funcional ainda pendente."
   }
 }

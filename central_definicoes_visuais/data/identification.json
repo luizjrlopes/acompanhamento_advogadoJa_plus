@@ -4,10 +4,10 @@
   "fonte": "prototipo/telas/compartilhadas/identification.json",
   "fonte_sha256": "be5efece88f7b8efdfd094dcd1564fbbc1fe1679cae7448e0ee4b970d9656b45",
   "rota": "/cadastro/dados-pessoais/identificacao",
-  "situacao": "A revisar",
+  "situacao": "Definição de fluxo atualizada; homologação visual e funcional pendentes",
   "descricao": "Uma tela com blocos Identificação, Contato, Endereço e Acesso e segurança. O código possui restrições de teste para e-mail e senha.",
-  "regra": "Revisar campos, obrigatoriedade, validação e eliminar restrições de teste na produção. Não separar em quatro telas sem decisão.",
-  "proximo": "Termos e privacidade",
+  "regra": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-CAD-001: Nome, sobrenome, CPF e nascimento obrigatórios; nome do meio, nome social, gênero, foto, nacionalidade e estado civil opcionais.\n- DEC-CAD-002: Remover nome de usuário do cadastro; utilizar e-mail para login e ID interno para referência da conta.\n- DEC-CAD-003: CPF único por identidade, normalizado e validado por dígitos verificadores, sem consulta oficial paga nem prova de titularidade na V1.\n- DEC-CAD-004: Na V1, todos os perfis exigem idade mínima de 18 anos.\n- DEC-CAD-005: Celular obrigatório, Brasil como padrão, formato internacional E.164; sem autenticação ou verificação por SMS na V1.\n- DEC-CAD-006: Endereço residencial obrigatório e privado, com estrutura internacional; reutilização de endereço em outros contextos depende de confirmação e gera cópia independente.\n- DEC-CAD-007: Foto pessoal opcional e compartilhada entre áreas; iniciais quando ausente. Imagem institucional do escritório independente.\n- DEC-CAD-008: Mínimo de oito caracteres, sem exigências de composição e sem troca periódica obrigatória; 2FA fora da V1.\n- DEC-CAD-012: Preservar dados preenchidos em falha e permitir nova tentativa segura, sem duplicar conta.\n- DEC-CAD-011: Abrir a tela original do bloco escolhido na revisão; ao continuar com dados válidos, retornar diretamente à revisão.",
+  "proximo": "Revisão do cadastro",
   "tela": {
     "identity": {
       "id": "identification",
@@ -4544,7 +4544,7 @@
       "controle/04_Questionario/data.json",
       "prototipo/telas/compartilhadas/identification.json"
     ],
-    "situacao": "identificado_na_referencia",
+    "situacao": "atualizado_documentalmente",
     "jornadas": {
       "J01": [
         {
@@ -4732,8 +4732,8 @@
       "DEC-CAD-008",
       "DEC-CAD-011"
     ],
-    "divergencia_contrato_controle_prototipo": false,
-    "divergencia_nota": null,
+    "divergencia_contrato_controle_prototipo": true,
+    "divergencia_nota": "Mudança aprovada de localização dos aceites; protótipo de execução ainda não sincronizado.",
     "validacao_visual": "pendente",
     "validacao_funcional": "pendente",
     "observacao": "Estilos das capturas são observações na prévia; não são regras universais. Conteúdo da main foi conservado; refinamento futuro.",
@@ -4779,6 +4779,7 @@
         "DEC-NAV-003"
       ],
       "situacao": "definidos; aplicação individual conforme contexto"
-    }
+    },
+    "alteracao_aceites_20261214": "Alteração expressa do usuário em 2026-12-14: os aceites foram transferidos do cadastro comum para o onboarding especializado. Preservados versionamento, registro individual e ausência de marketing na V1. Aviso de tratamento inicial de dados no cadastro permanece a detalhar; não pressupõe aceite obrigatório dos documentos. Minutas jurídicas não vigentes; implementação funcional ainda pendente."
   }
 }
