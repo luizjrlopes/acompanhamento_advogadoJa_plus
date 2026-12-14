@@ -1,0 +1,327 @@
+{
+  "item": "AJ-09",
+  "fonte": "controle/04_Questionario/data.json",
+  "hash_questionario": "242ee959d0df52858fa845119dad0b6ba63d651d0a21262727bb41cad4e75005",
+  "decisoes": {
+    "Q044": [
+      {
+        "id": "DEC-PER-001",
+        "category": "produto",
+        "title": "Edição de identidade e perfil",
+        "status": "approved",
+        "date": "2026-12-12",
+        "sourceRefs": [
+          "Q044",
+          "Aprovação em conversa de 2026-12-12"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Validação inicial da OAB manual e revalidação quando necessária; demais alterações ordinárias automatizadas.",
+        "rules": [
+          "CPF não editável diretamente, suporte excepcional; nome civil com reautenticação e revisão somente se divergente da OAB validada; nascimento com reautenticação e validação.",
+          "Telefone/e-mail com confirmação; demais campos automáticos; identidade compartilhada; sem revalidação periódica ou fila administrativa ordinária.",
+          "Paridade: HTML/JSON/JS simulação local; React/Node/MongoDB validação autoritativa e operações atômicas quando necessárias; Flutter/Firebase validação confiável e cache seguro. Preservar visual, evitar polling e duplicação. Aplicar DEC-ARQ-001/002/003/004 e testes de publicação; implementação e testes funcionais pendentes."
+        ],
+        "acceptance": [
+          "CPF bloqueado; divergência OAB; confirmação de contato; propagação entre perfis."
+        ],
+        "notes": ""
+      }
+    ],
+    "Q049": [
+      {
+        "id": "DEC-PRO-003",
+        "category": "seguranca",
+        "title": "Inscrições OAB principal e suplementares",
+        "status": "approved",
+        "date": "2026-12-08",
+        "sourceRefs": [
+          "Q049",
+          "A01/A02"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "A inscrição principal é necessária para validar e habilitar operações profissionais, mas pode ser informada após onboarding. Inscrições suplementares são opcionais, múltiplas e validadas individualmente.",
+        "rules": [
+          "Número e UF identificam a inscrição; impedir duplicidade; status controlado pelo sistema.",
+          "Comprovação adicional quando necessária; sem inscrição principal validada não criar nem receber atendimentos."
+        ],
+        "acceptance": [
+          "Onboarding sem OAB; validação independente de suplementares; impedir inscrição duplicada."
+        ],
+        "notes": ""
+      }
+    ],
+    "Q053": [
+      {
+        "id": "DEC-OAB-001",
+        "category": "seguranca",
+        "title": "Validação manual da OAB na V1",
+        "status": "approved",
+        "date": "2026-12-08",
+        "sourceRefs": [
+          "Q053",
+          "A02"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Administração realiza validação manual por fonte oficial gratuita, sem contratação de serviços pagos na V1.",
+        "rules": [
+          "Conferir dados e situação da inscrição; solicitar comprovação adicional quando necessária.",
+          "Consulta cadastral isolada não comprova titularidade."
+        ],
+        "acceptance": [
+          "Registrar análise e resultado manual; verificar comprovação quando exigida."
+        ],
+        "notes": "Referência discutida: Cadastro Nacional dos Advogados (https://cna.oab.org.br/); sem integração automática."
+      }
+    ],
+    "Q054": [
+      {
+        "id": "DEC-OAB-002",
+        "category": "seguranca",
+        "title": "Matriz de acesso sem OAB validada",
+        "status": "approved",
+        "date": "2026-12-08",
+        "sourceRefs": [
+          "Q054",
+          "A02/A03"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Permitir Home Advogado, edição do perfil, validação/correção, configurações, contratação de planos e Área Estudante com plano ativo; bloquear visibilidade na busca, Online, criação/recebimento de atendimentos e criação/ingresso em escritório.",
+        "rules": [
+          "Perfil Cliente permanece independente.",
+          "Aplicar autorização real, não somente ocultação na interface."
+        ],
+        "acceptance": [
+          "Testar acessos diretos e interface para OAB não informada, em análise ou não aprovada."
+        ],
+        "notes": ""
+      }
+    ],
+    "Q055": [
+      {
+        "id": "DEC-OAB-003",
+        "category": "jornadas",
+        "title": "Resultado, correção e reenvio da OAB",
+        "status": "approved",
+        "date": "2026-12-08",
+        "sourceRefs": [
+          "Q055",
+          "A02"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Notificar aprovação ou reprovação; motivo da reprovação é opcional para a administração e exibido quando informado.",
+        "rules": [
+          "Notificação direciona à validação; preservar dados, permitir correção e reenvio sem novo onboarding.",
+          "Manter restrições até aprovação."
+        ],
+        "acceptance": [
+          "Testar aprovação, reprovação com e sem motivo e reenvio."
+        ],
+        "notes": ""
+      }
+    ],
+    "Q056": [
+      {
+        "id": "DEC-OAB-004",
+        "category": "seguranca",
+        "title": "Revalidação e revogação da OAB",
+        "status": "approved",
+        "date": "2026-12-08",
+        "sourceRefs": [
+          "Q056",
+          "A02/A08"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Alteração de número/UF principal exige revalidação; alteração suplementar revalida somente essa inscrição. Administração pode revogar validação manualmente, com notificação.",
+        "rules": [
+          "Alterar foto/biografia não exige revalidação.",
+          "Irregularidade da principal suspende permissões profissionais; nova aprovação restabelece permissões aplicáveis.",
+          "Sem consulta automática periódica na V1."
+        ],
+        "acceptance": [
+          "Testar alterações, suspensão, notificação e restabelecimento."
+        ],
+        "notes": ""
+      }
+    ]
+  },
+  "perguntas": [
+    {
+      "id": "Q044",
+      "question": "Quais campos editáveis exigem validação adicional ou reautenticação depois do cadastro?",
+      "approvedRefs": [
+        "DEC-PER-001"
+      ],
+      "pages": [
+        "client_profile",
+        "profile_edit",
+        "profile_saved",
+        "lawyer_meu_perfil",
+        "academic_edit",
+        "professional_edit",
+        "profile_ok"
+      ],
+      "journeys": [
+        "C09",
+        "C13",
+        "A08"
+      ]
+    },
+    {
+      "id": "Q049",
+      "question": "Como tratar inscrição principal e inscrições suplementares da OAB?",
+      "approvedRefs": [
+        "DEC-PRO-003"
+      ],
+      "pages": [
+        "lawyer_professional",
+        "lawyer_validacao_da_oab",
+        "oab_review"
+      ],
+      "journeys": [
+        "A01",
+        "A02"
+      ]
+    },
+    {
+      "id": "Q053",
+      "question": "Qual processo de validação profissional adotar inicialmente?",
+      "approvedRefs": [
+        "DEC-OAB-001"
+      ],
+      "pages": [
+        "lawyer_validacao_da_oab",
+        "oab_review",
+        "oab_fix",
+        "oab_ok"
+      ],
+      "journeys": [
+        "A02"
+      ]
+    },
+    {
+      "id": "Q054",
+      "question": "Quais funções ficam disponíveis enquanto OAB não está validada?",
+      "approvedRefs": [
+        "DEC-OAB-002"
+      ],
+      "pages": [
+        "oab_review",
+        "oab_fix",
+        "oab_ok",
+        "lawyer_home",
+        "lawyer_atendimentos"
+      ],
+      "journeys": [
+        "A01",
+        "A03",
+        "A02",
+        "A05",
+        "A07",
+        "H01"
+      ]
+    },
+    {
+      "id": "Q055",
+      "question": "Como comunicar resultado, correção e reenvio da validação da OAB?",
+      "approvedRefs": [
+        "DEC-OAB-003"
+      ],
+      "pages": [
+        "oab_fix",
+        "lawyer_validacao_da_oab",
+        "oab_review"
+      ],
+      "journeys": [
+        "A02"
+      ]
+    },
+    {
+      "id": "Q056",
+      "question": "Mudanças ou perda da situação regular da OAB exigem revalidação?",
+      "approvedRefs": [
+        "DEC-OAB-004"
+      ],
+      "pages": [
+        "oab_ok",
+        "professional_edit",
+        "lawyer_meu_perfil"
+      ],
+      "journeys": [
+        "A02",
+        "A08"
+      ]
+    }
+  ],
+  "telas_estados_candidatos": [
+    {
+      "tela": "lawyer_validacao_da_oab",
+      "estado": "0",
+      "nome": "Validação da OAB",
+      "grupo": "Advogado · pós-Home",
+      "destino candidato": "/advogado/dados-profissionais",
+      "forma": "página/estado",
+      "item": "AJ-09",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "oab_review",
+      "estado": "0",
+      "nome": "Advogado · Corrigir documentação · estado 0",
+      "grupo": "Advogado · pós-Home",
+      "destino candidato": "/advogado/dados-profissionais",
+      "forma": "página/estado",
+      "item": "AJ-09",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "oab_fix",
+      "estado": "0",
+      "nome": "Advogado · Corrigir documentação · estado 0",
+      "grupo": "Advogado · pós-Home",
+      "destino candidato": "/advogado/dados-profissionais",
+      "forma": "página/estado",
+      "item": "AJ-09",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "oab_ok",
+      "estado": "0",
+      "nome": "Advogado · OAB validada · estado 0",
+      "grupo": "Advogado · pós-Home",
+      "destino candidato": "/advogado/dados-profissionais",
+      "forma": "página/estado",
+      "item": "AJ-09",
+      "cobertura": "destino existente; comportamento não homologado"
+    }
+  ],
+  "jornadas_relacionadas": [
+    {
+      "id": "A02",
+      "caminho": "A02.01"
+    },
+    {
+      "id": "A02",
+      "caminho": "A02.02"
+    },
+    {
+      "id": "A02",
+      "caminho": "A02.03"
+    },
+    {
+      "id": "A02",
+      "caminho": "A02.04"
+    }
+  ]
+}

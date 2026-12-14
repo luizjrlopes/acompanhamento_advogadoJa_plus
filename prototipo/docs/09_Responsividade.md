@@ -39,3 +39,6 @@ Fragmento de `styles.rules`, baseado no padrão existente de largura e padding d
 ## 4. Aceite
 
 Para cada tela/estado, registre largura e altura, escala, visibilidade das regiões, overflow, rolagem, espaçamento, ações, estados e componentes. Comparações devem usar os mesmos dados e viewport. Mudanças compartilhadas requerem cobertura de todas as páginas dependentes. Não considerar a tela responsiva apenas porque o iframe consegue reduzir sua escala.
+
+## Qualidade visual em diferentes formatos
+Em larguras e alturas representativas, examine a tela em escala real e verifique equilíbrio entre regiões, agrupamento de textos e ações, largura de leitura, alinhamento, espaços vazios, enquadramento da imagem e acesso ao conteúdo. Uma ação não deve ficar afastada de seu contexto por um espaçador expansível sem justificativa visual. Reorganize apenas quando necessário, mantendo a hierarquia, os componentes e a identidade aprovados; não imponha uma única composição ou breakpoint a todas as telas. Teste conteúdo longo, alturas reduzidas, rolagem, acessibilidade e ausência de cortes.

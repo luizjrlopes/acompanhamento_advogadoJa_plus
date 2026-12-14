@@ -1,0 +1,336 @@
+{
+  "item": "AJ-22",
+  "fonte": "controle/04_Questionario/data.json",
+  "hash_questionario": "242ee959d0df52858fa845119dad0b6ba63d651d0a21262727bb41cad4e75005",
+  "decisoes": {
+    "Q069": [
+      {
+        "id": "DEC-EDU-002",
+        "category": "produto",
+        "title": "Direitos de acesso a cursos",
+        "status": "approved",
+        "date": "2026-12-12",
+        "sourceRefs": [
+          "Q069",
+          "Aprovação em conversa de 2026-12-12"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Acesso automático a todos os cursos incluídos no plano ativo, sem matrícula individual obrigatória ou limite de quantidade.",
+        "rules": [
+          "Catálogo consultável sem assinatura; Meus Cursos contém iniciados; Meus Acessos contém disponibilizados; vencimento bloqueia conteúdo, preserva histórico/progresso; renovar restaura.",
+          "Paridade: HTML/JSON/JS simulação local; React/Node/MongoDB validação autoritativa e operações atômicas quando necessárias; Flutter/Firebase validação confiável e cache seguro. Preservar visual, evitar polling e duplicação. Aplicar DEC-ARQ-001/002/003/004 e testes de publicação; implementação e testes funcionais pendentes."
+        ],
+        "acceptance": [
+          "Catálogo sem assinatura; acesso ativo, vencido e renovado; sem aprovação por curso."
+        ],
+        "notes": ""
+      }
+    ],
+    "Q070": [
+      {
+        "id": "DEC-EDU-003",
+        "category": "produto",
+        "title": "Integração The Members",
+        "status": "approved",
+        "date": "2026-12-12",
+        "sourceRefs": [
+          "Q070",
+          "Aprovação em conversa de 2026-12-12"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "AdvogadoJá Plus controla assinatura, validação, catálogo e direitos; The Members hospeda aulas e materiais.",
+        "rules": [
+          "Ativar/suspender/restaurar por eventos de assinatura; priorizar autenticação integrada quando suportada; preservar progresso; evitar duplicar conteúdos.",
+          "Paridade: HTML/JSON/JS simulação local; React/Node/MongoDB validação autoritativa e operações atômicas quando necessárias; Flutter/Firebase validação confiável e cache seguro. Preservar visual, evitar polling e duplicação. Aplicar DEC-ARQ-001/002/003/004 e testes de publicação; implementação e testes funcionais pendentes."
+        ],
+        "acceptance": [
+          "Homologar concessão/revogação, autenticação, sincronização, falha e repetição de eventos."
+        ],
+        "notes": "API, SSO e progresso dependem de homologação; não comprovados."
+      }
+    ],
+    "Q071": [
+      {
+        "id": "DEC-EDU-004",
+        "category": "produto",
+        "title": "Preservação de registros acadêmicos",
+        "status": "approved",
+        "date": "2026-12-12",
+        "sourceRefs": [
+          "Q071",
+          "Aprovação em conversa de 2026-12-12"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Preservar histórico e progresso após cancelamento/vencimento; reativação sem nova comprovação.",
+        "rules": [
+          "Catálogo disponível; restringir funcionalidades exclusivas e aulas após vigência; respeitar direitos independentes contratualmente previstos; sem exclusão automática por cancelamento.",
+          "Paridade: HTML/JSON/JS simulação local; React/Node/MongoDB validação autoritativa e operações atômicas quando necessárias; Flutter/Firebase validação confiável e cache seguro. Preservar visual, evitar polling e duplicação. Aplicar DEC-ARQ-001/002/003/004 e testes de publicação; implementação e testes funcionais pendentes."
+        ],
+        "acceptance": [
+          "Cancelar, vencer, reativar, recuperar progresso e respeitar acesso independente."
+        ],
+        "notes": "Recuperação depende da integração."
+      }
+    ]
+  },
+  "perguntas": [
+    {
+      "id": "Q069",
+      "question": "Como conceder direito de acesso por curso e matrícula, além da exigência de plano ativo?",
+      "approvedRefs": [
+        "DEC-EDU-002"
+      ],
+      "pages": [
+        "student_catalog",
+        "student_course",
+        "student_courses"
+      ],
+      "journeys": [
+        "C11",
+        "A12"
+      ]
+    },
+    {
+      "id": "Q070",
+      "question": "Como autenticar e autorizar o acesso externo à The Members e sincronizar informações?",
+      "approvedRefs": [
+        "DEC-EDU-003"
+      ],
+      "pages": [
+        "course_external",
+        "student_course",
+        "student_courses"
+      ],
+      "journeys": [
+        "C11",
+        "A12"
+      ]
+    },
+    {
+      "id": "Q071",
+      "question": "Quais registros acadêmicos permanecem acessíveis após vencimento ou cancelamento do plano?",
+      "approvedRefs": [
+        "DEC-EDU-004"
+      ],
+      "pages": [
+        "student_access",
+        "student_home",
+        "student_courses"
+      ],
+      "journeys": [
+        "C11",
+        "A12"
+      ]
+    }
+  ],
+  "telas_estados_candidatos": [
+    {
+      "tela": "student_home",
+      "estado": "0",
+      "nome": "Sem plano",
+      "grupo": "Estudante",
+      "destino candidato": "/estudante",
+      "forma": "página",
+      "item": "AJ-22",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "student_home",
+      "estado": "1",
+      "nome": "Pagamento pendente",
+      "grupo": "Estudante",
+      "destino candidato": "/estudante",
+      "forma": "página",
+      "item": "AJ-22",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "student_home",
+      "estado": "2",
+      "nome": "Plano ativo",
+      "grupo": "Estudante",
+      "destino candidato": "/estudante",
+      "forma": "página",
+      "item": "AJ-22",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "student_home",
+      "estado": "3",
+      "nome": "Plano vencido",
+      "grupo": "Estudante",
+      "destino candidato": "/estudante",
+      "forma": "página",
+      "item": "AJ-22",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "student_catalog",
+      "estado": "0",
+      "nome": "Catálogo · Sem plano",
+      "grupo": "Estudante",
+      "destino candidato": "/estudante/catalogo",
+      "forma": "página",
+      "item": "AJ-22",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "student_catalog",
+      "estado": "1",
+      "nome": "Catálogo · Plano ativo",
+      "grupo": "Estudante",
+      "destino candidato": "/estudante/catalogo",
+      "forma": "página",
+      "item": "AJ-22",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "student_course",
+      "estado": "0",
+      "nome": "Sem plano · Lista visível, conteúdo protegido",
+      "grupo": "Estudante",
+      "destino candidato": "/estudante/curso",
+      "forma": "página/modal",
+      "item": "AJ-22",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "student_course",
+      "estado": "1",
+      "nome": "Plano ativo · Curso autorizado",
+      "grupo": "Estudante",
+      "destino candidato": "/estudante/curso",
+      "forma": "página/modal",
+      "item": "AJ-22",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "course_external",
+      "estado": "0",
+      "nome": "Cliente · Início e catálogo · estado 0",
+      "grupo": "Estudante",
+      "destino candidato": "/estudante/curso",
+      "forma": "página/modal",
+      "item": "AJ-22",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "course_external",
+      "estado": "100",
+      "nome": "Advogado · Início e catálogo · estado 0",
+      "grupo": "Estudante",
+      "destino candidato": "/estudante/curso",
+      "forma": "página/modal",
+      "item": "AJ-22",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "student_courses",
+      "estado": "0",
+      "nome": "Plano ativo · Cursos autorizados",
+      "grupo": "Estudante",
+      "destino candidato": "/estudante/meus-cursos",
+      "forma": "página/aba",
+      "item": "AJ-22",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "student_courses",
+      "estado": "1",
+      "nome": "Plano ativo · Nenhum curso liberado",
+      "grupo": "Estudante",
+      "destino candidato": "/estudante/meus-cursos",
+      "forma": "página/aba",
+      "item": "AJ-22",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "student_courses",
+      "estado": "2",
+      "nome": "Sem plano · Acesso restrito",
+      "grupo": "Estudante",
+      "destino candidato": "/estudante/meus-cursos",
+      "forma": "página/aba",
+      "item": "AJ-22",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "student_history",
+      "estado": "0",
+      "nome": "Histórico vazio",
+      "grupo": "Estudante",
+      "destino candidato": "/estudante/meus-cursos",
+      "forma": "página/aba",
+      "item": "AJ-22",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "student_history",
+      "estado": "1",
+      "nome": "Histórico · Exemplo",
+      "grupo": "Estudante",
+      "destino candidato": "/estudante/meus-cursos",
+      "forma": "página/aba",
+      "item": "AJ-22",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "student_access",
+      "estado": "0",
+      "nome": "Aviso de acesso restrito",
+      "grupo": "Estudante",
+      "destino candidato": "/estudante/meus-cursos",
+      "forma": "página/aba",
+      "item": "AJ-22",
+      "cobertura": "destino existente; comportamento não homologado"
+    }
+  ],
+  "jornadas_relacionadas": [
+    {
+      "id": "A12",
+      "caminho": "A12.01"
+    },
+    {
+      "id": "A12",
+      "caminho": "A12.02"
+    },
+    {
+      "id": "A12",
+      "caminho": "A12.03"
+    },
+    {
+      "id": "A12",
+      "caminho": "A12.04"
+    },
+    {
+      "id": "A12",
+      "caminho": "A12.05"
+    },
+    {
+      "id": "C11",
+      "caminho": "C11.01"
+    },
+    {
+      "id": "C11",
+      "caminho": "C11.02"
+    },
+    {
+      "id": "C11",
+      "caminho": "C11.03"
+    },
+    {
+      "id": "C11",
+      "caminho": "C11.04"
+    },
+    {
+      "id": "C11",
+      "caminho": "C11.05"
+    }
+  ]
+}

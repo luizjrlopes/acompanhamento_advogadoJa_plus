@@ -1,0 +1,44 @@
+# AJ-19 — Convites e equipe
+
+**Estado inicial:** aberto; reaproveitar código presente.
+
+Leia `central_execucao/EXECUTAR.md` e as regras AGENTS aplicáveis. Especificação técnica proposta sobre a base 26fc3e68, não aprovação de novas regras.
+
+## Arquivos de entrada (existentes)
+- `aplicacoes/nextjs/frontend/src/app/escritorio/convidar/main.tsx`
+- `aplicacoes/nextjs/frontend/src/app/escritorio/main.tsx`
+- `aplicacoes/nextjs/frontend/src/app/auth/comercial/index.ts`
+- `aplicacoes/nextjs/backend/src/controller/comercial/extended.js`
+- `aplicacoes/nextjs/backend/src/model/comercial/index.js`
+- `aplicacoes/nextjs/backend/src/routes/index.js`
+- `aplicacoes/mock/src/domain.cjs`
+- `aplicacoes/mock/src/index.cjs`
+- `aplicacoes/mock/public/painel/central.html`
+
+Abra somente os arquivos relevantes dentro dos padrões `**`. Se necessário criar arquivo novo, use o padrão do manual; não criar segundo runtime.
+
+## Implementação, na ordem
+1. Convite por OAB+UF validada e email, validade 72h, correlação e correspondência de identidade; ingresso automático quando elegível dentro do prazo.
+2. Aceite/recusa conforme jornada sem duplicar vínculo; limite provisório Q061 não cristalizar sem aprovação.
+3. Admin delegação, saída/remoção, transferência de proprietário elegível ou encerramento; revogar acesso e auditar.
+
+## Contratos
+Inventário anterior (não é prova de implementação nem schema atual; conferir handlers/gateways citados antes de editar):
+
+| Método e caminho | Entrada inventariada | Saída inventariada | Autorização esperada |
+|---|---|---|---|
+| POST | /v1/office/invite | email,oab,uf | {} | Advogado/permissão |
+
+Toda mutação: validar entrada, autorização, titularidade, pré-condição e concorrência no servidor; documentar resposta e erros realmente retornados. Atualizar ambas as APIs e consumidores juntos.
+
+## Referência visual e rastreabilidade
+IDs: office_adicionar_advogado, office_equipe_juridica, office_invitation, office_invited, office_invites, office_member, office_overview_team, office_rejected, office_team_full. Estados e caminhos em `referencias/AJ-19.json`. Consultar somente os IDs necessários em `prototipo/` e o mapeamento candidato existente; não converter HTML.
+
+## Regras vinculadas
+`referencias/AJ-19.json` contém os registros integrais das decisões Q073, Q074, Q075, Q077 (incluindo notas/provisoriedade), extraídos do questionário. Q094–096 têm adendo de topologia em API_DUPLA.md; não restaurar arquitetura antiga. Conflitos: consultar a fonte normativa e registrar, não improvisar.
+
+## Testes e aceite
+- [ ] AJ-19-T01: Convite expirado, email/OAB divergente, corrida entre escritórios, saída/remoção e transferência.
+- [ ] AJ-19-T02: membro não gerencia equipe sem permissão.
+
+Execute os gates específicos em `testes/GATES.md`; registre esperado/obtido, comando, resultado e artefato. Atualize `FILA.json`, `aplicacoes/docs/CHECKLIST_CONCLUSAO.md` e `evidencias/AJ-19.md`. Faça commit pequeno; não marcar concluído se faltar código.

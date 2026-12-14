@@ -1,0 +1,122 @@
+{
+  "item": "AJ-25",
+  "fonte": "controle/04_Questionario/data.json",
+  "hash_questionario": "242ee959d0df52858fa845119dad0b6ba63d651d0a21262727bb41cad4e75005",
+  "decisoes": {
+    "Q092": [
+      {
+        "id": "DEC-ACC-001",
+        "category": "produto",
+        "title": "Exclusão de conta",
+        "status": "approved",
+        "date": "2026-12-12",
+        "sourceRefs": [
+          "Q092",
+          "Aprovação em conversa de 2026-12-12"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Reautenticação e confirmação; sete dias de desistência; exclusão automatizada quando elegível, abrangendo todos os perfis.",
+        "rules": [
+          "Impedir novas cobranças e cancelar renovações; confirmação por e-mail no pedido e conclusão; retenção legal mínima; suporte excepcional. Critérios jurídicos pendentes.",
+          "Aplicar DEC-ARQ-001/002/003/004 e política de testes; preservar padrão visual; HTML simulado, React/Node/MongoDB e Flutter/Firebase com validação autoritativa e economia de operações."
+        ],
+        "acceptance": [
+          "Testar desistência, prazo, cobranças, perfis e conclusão."
+        ],
+        "notes": "Implementação e testes funcionais pendentes.",
+        "provisional": false
+      }
+    ],
+    "Q093": [
+      {
+        "id": "DEC-ACC-002",
+        "category": "produto",
+        "title": "Vínculos na exclusão (provisória)",
+        "status": "approved",
+        "date": "2026-12-12",
+        "sourceRefs": [
+          "Q093",
+          "Aprovação em conversa de 2026-12-12"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Cancelar solicitações pendentes, retirar advogado das buscas, notificar partes de atendimentos ativos, preservar registros necessários.",
+        "rules": [
+          "Cancelar assinatura e acesso estudante; encerrar vínculo de integrante; proprietário pode transferir titularidade ou encerrar escritório sem impedir indevidamente exclusão; excluir/anonimizar dados sem base legal; não apagar dados de terceiros. Revisão jurídica e casos de sucessão pendentes.",
+          "Aplicar DEC-ARQ-001/002/003/004 e política de testes; preservar padrão visual; HTML simulado, React/Node/MongoDB e Flutter/Firebase com validação autoritativa e economia de operações."
+        ],
+        "acceptance": [
+          "Testar cada perfil, atendimento em curso, titularidade, retenção e terceiros."
+        ],
+        "notes": "Aprovação provisória, revisável. Implementação e testes funcionais pendentes.",
+        "provisional": true
+      }
+    ]
+  },
+  "perguntas": [
+    {
+      "id": "Q092",
+      "question": "Como autenticar e processar o pedido de exclusão de conta exibido no perfil?",
+      "approvedRefs": [
+        "DEC-ACC-001"
+      ],
+      "pages": [
+        "delete_confirm",
+        "delete_done"
+      ],
+      "journeys": [
+        "C13"
+      ]
+    },
+    {
+      "id": "Q093",
+      "question": "Como tratar direitos, vínculos, solicitações e dados na exclusão de uma identidade com múltiplos perfis?",
+      "approvedRefs": [
+        "DEC-ACC-002"
+      ],
+      "pages": [
+        "delete_confirm",
+        "delete_done",
+        "lawyer_assinatura",
+        "office_member"
+      ],
+      "journeys": [
+        "C13",
+        "A09",
+        "A10",
+        "H01"
+      ]
+    }
+  ],
+  "telas_estados_candidatos": [
+    {
+      "tela": "delete_confirm",
+      "estado": "0",
+      "nome": "Cliente · Excluir conta · estado 0",
+      "grupo": "Cliente · pós-Home",
+      "destino candidato": "/conta/configuracoes",
+      "forma": "modal/estado",
+      "item": "AJ-25",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "delete_done",
+      "estado": "0",
+      "nome": "Cliente · Excluir conta · estado 0",
+      "grupo": "Cliente · pós-Home",
+      "destino candidato": "/conta/configuracoes",
+      "forma": "modal/estado",
+      "item": "AJ-25",
+      "cobertura": "destino existente; comportamento não homologado"
+    }
+  ],
+  "jornadas_relacionadas": [
+    {
+      "id": "C13",
+      "caminho": "C13.02"
+    }
+  ]
+}

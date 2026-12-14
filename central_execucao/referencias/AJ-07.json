@@ -1,0 +1,245 @@
+{
+  "item": "AJ-07",
+  "fonte": "controle/04_Questionario/data.json",
+  "hash_questionario": "242ee959d0df52858fa845119dad0b6ba63d651d0a21262727bb41cad4e75005",
+  "decisoes": {
+    "Q030": [
+      {
+        "id": "DEC-BUS-007",
+        "category": "seguranca",
+        "title": "Visibilidade do perfil profissional",
+        "status": "approved",
+        "date": "2026-12-11",
+        "sourceRefs": [
+          "Q030"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Separar dados públicos obrigatórios, públicos opcionais e privados; nunca expor contato antes de aceite e autorização bilateral.",
+        "rules": [
+          "Públicos obrigatórios: nome profissional, OAB validada, áreas, modalidades, disponibilidade e localização aproximada. OAB não validada não entra na busca.",
+          "Públicos opcionais, conforme escolha do advogado: foto, biografia, formação e experiência. Avaliações seguem Q042. Cadastro e apresentação continuam conforme DEC-CAD-007 e DEC-PRO-002.",
+          "Privados: CPF, endereço residencial, coordenadas exatas, telefone, WhatsApp, e-mail pessoal e documentos de validação. Site e redes sociais restritos até aceite; contatos somente conforme DEC-SOL-006.",
+          "HTML/JSON/JS: dados fictícios separados, permissões simuladas. React/Node/MongoDB: API retorna somente campos autorizados. Flutter/Firebase: documentos públicos e privados separados, regras específicas e cache apenas para dados públicos conforme validade."
+        ],
+        "acceptance": [
+          "Testar perfil mínimo e sem opcionais, alterações de visibilidade, tentativa direta de obter campos privados antes do aceite e por terceiros, acesso autorizado após aceite e revogação quando aplicável; inspecionar payloads e regras, não apenas UI."
+        ],
+        "notes": "Não altera obrigatoriedade de preenchimento anterior. A política detalhada de avaliações permanece Q042; Q036 define reciprocidade dos canais."
+      }
+    ],
+    "Q031": [
+      {
+        "id": "DEC-SOL-001",
+        "category": "produto",
+        "title": "Contato prioritário e Consultoria",
+        "status": "approved",
+        "date": "2026-12-11",
+        "sourceRefs": [
+          "Q031"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Contato prioritário busca contato mais rápido, com prioridade na lista de pendências; Consultoria segue ordem cronológica normal no seu grupo. Nenhum tipo garante resposta imediata.",
+        "rules": [
+          "Notificar imediatamente; prazos de expiração conforme DEC-SOL-004. Dados obrigatórios: profissional escolhido, área jurídica, tipo. Descrição opcional até 500 caracteres, sem exigir relato sensível ou detalhado.",
+          "Canais liberados apenas após aceite e autorização bilateral. Não cobrar honorários pelo aplicativo nesse fluxo.",
+          "HTML/JSON/JS: simular solicitação, notificações e ordenação. React/Node/MongoDB: registro, consultas indexadas e eventos. Flutter/Firebase: FCM, ordenar em Dart dados disponíveis e validar criação/permissões em ambiente confiável."
+        ],
+        "acceptance": [
+          "Testar ambos os tipos, campos mínimos, descrição vazia/500/501 caracteres, prioridade e ausência de cobrança, sigilo e envio de notificação sem duplicidade."
+        ],
+        "notes": ""
+      }
+    ],
+    "Q036": [
+      {
+        "id": "DEC-SOL-006",
+        "category": "seguranca",
+        "title": "Autorização bilateral por canal",
+        "status": "approved",
+        "date": "2026-12-11",
+        "sourceRefs": [
+          "Q036"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Somente liberar canais mutuamente autorizados após aceite. Exigir pelo menos um canal em comum tanto no envio quanto no aceite; nunca selecionar automaticamente.",
+        "rules": [
+          "WhatsApp, ligação e e-mail permanecem opcionais no cadastro (DEC-CLI-001). Antes do envio, exibir somente os tipos disponibilizados pelo advogado, nunca os dados de contato.",
+          "Sem interseção, informar incompatibilidade e permitir autorização explícita de canal compatível. Revalidar interseção no aceite; disponibilizar às duas partes exclusivamente os dados dos canais em comum.",
+          "HTML/JSON/JS: calcular interseção localmente. React/Node/MongoDB: calcular no React e validar no backend. Flutter/Firebase: calcular em Dart a partir dos dados disponíveis sem leitura por seleção; validar no ambiente confiável antes da liberação, proteger documentos privados.",
+          "Não expor CPF/endereço residencial. A plataforma controla liberação dos dados, não o uso externo de número já conhecido."
+        ],
+        "acceptance": [
+          "Testar todas as combinações de subconjuntos de WhatsApp/ligação/e-mail para ambas as partes (8 × 8); somente interseção não vazia permite envio/aceite. Testar mudança de autorização antes do aceite, acesso direto por terceiros, ausência de pré-seleção e nenhum dado antes do aceite."
+        ],
+        "notes": "Preferências de cadastro não equivalem a autorização automática de atendimento. Não confundir site/redes sociais com os três canais de contato aprovados."
+      }
+    ]
+  },
+  "perguntas": [
+    {
+      "id": "Q030",
+      "question": "Quais informações do perfil público vigente são publicáveis e quais dependem de autorização ou validação?",
+      "approvedRefs": [
+        "DEC-BUS-007"
+      ],
+      "pages": [
+        "professional_profile"
+      ],
+      "journeys": [
+        "C04",
+        "C06",
+        "H01"
+      ]
+    },
+    {
+      "id": "Q031",
+      "question": "Qual é a diferença funcional entre Contato prioritário e Consultoria e quais dados são necessários ao enviar cada solicitação?",
+      "approvedRefs": [
+        "DEC-SOL-001"
+      ],
+      "pages": [
+        "contact_confirm",
+        "client_request_detail",
+        "professional_profile",
+        "lawyer_analise_da_solicitacao"
+      ],
+      "journeys": [
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "A05",
+        "A06",
+        "A07",
+        "A14",
+        "H01"
+      ]
+    },
+    {
+      "id": "Q036",
+      "question": "Após o aceite, quais canais e dados de contato devem ser liberados para cada parte?",
+      "approvedRefs": [
+        "DEC-SOL-006"
+      ],
+      "pages": [
+        "lawyer_aceitar_contato",
+        "accepted",
+        "lawyer_contato_liberado",
+        "client_contacts",
+        "client_request_detail"
+      ],
+      "journeys": [
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "A05",
+        "H01"
+      ]
+    }
+  ],
+  "telas_estados_candidatos": [
+    {
+      "tela": "professional_profile",
+      "estado": "0",
+      "nome": "Perfil público do profissional · Não solicitado",
+      "grupo": "Cliente · pós-Home",
+      "destino candidato": "/cliente/profissional",
+      "forma": "página/modal",
+      "item": "AJ-07",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "professional_profile",
+      "estado": "1",
+      "nome": "Perfil público do profissional · Pendente",
+      "grupo": "Cliente · pós-Home",
+      "destino candidato": "/cliente/profissional",
+      "forma": "página/modal",
+      "item": "AJ-07",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "professional_profile",
+      "estado": "2",
+      "nome": "Perfil público do profissional · Aceita",
+      "grupo": "Cliente · pós-Home",
+      "destino candidato": "/cliente/profissional",
+      "forma": "página/modal",
+      "item": "AJ-07",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "professional_profile",
+      "estado": "3",
+      "nome": "Perfil público do profissional · Recusada",
+      "grupo": "Cliente · pós-Home",
+      "destino candidato": "/cliente/profissional",
+      "forma": "página/modal",
+      "item": "AJ-07",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "professional_profile",
+      "estado": "4",
+      "nome": "Perfil público do profissional · Cancelada",
+      "grupo": "Cliente · pós-Home",
+      "destino candidato": "/cliente/profissional",
+      "forma": "página/modal",
+      "item": "AJ-07",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "professional_profile",
+      "estado": "5",
+      "nome": "Perfil público do profissional · Encerrada",
+      "grupo": "Cliente · pós-Home",
+      "destino candidato": "/cliente/profissional",
+      "forma": "página/modal",
+      "item": "AJ-07",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "professional_profile",
+      "estado": "6",
+      "nome": "Perfil público do profissional · Avaliada",
+      "grupo": "Cliente · pós-Home",
+      "destino candidato": "/cliente/profissional",
+      "forma": "página/modal",
+      "item": "AJ-07",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "contact_confirm",
+      "estado": "0",
+      "nome": "Cliente · Buscar profissional · estado 0",
+      "grupo": "Cliente · pós-Home",
+      "destino candidato": "/cliente/profissional",
+      "forma": "página/modal",
+      "item": "AJ-07",
+      "cobertura": "destino existente; comportamento não homologado"
+    }
+  ],
+  "jornadas_relacionadas": [
+    {
+      "id": "C04",
+      "caminho": "C04.01"
+    },
+    {
+      "id": "C06",
+      "caminho": "C06.01"
+    },
+    {
+      "id": "H01",
+      "caminho": "H01.01"
+    }
+  ]
+}

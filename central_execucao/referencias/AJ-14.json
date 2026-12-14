@@ -1,0 +1,237 @@
+{
+  "item": "AJ-14",
+  "fonte": "controle/04_Questionario/data.json",
+  "hash_questionario": "242ee959d0df52858fa845119dad0b6ba63d651d0a21262727bb41cad4e75005",
+  "decisoes": {
+    "Q044": [
+      {
+        "id": "DEC-PER-001",
+        "category": "produto",
+        "title": "Edição de identidade e perfil",
+        "status": "approved",
+        "date": "2026-12-12",
+        "sourceRefs": [
+          "Q044",
+          "Aprovação em conversa de 2026-12-12"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Validação inicial da OAB manual e revalidação quando necessária; demais alterações ordinárias automatizadas.",
+        "rules": [
+          "CPF não editável diretamente, suporte excepcional; nome civil com reautenticação e revisão somente se divergente da OAB validada; nascimento com reautenticação e validação.",
+          "Telefone/e-mail com confirmação; demais campos automáticos; identidade compartilhada; sem revalidação periódica ou fila administrativa ordinária.",
+          "Paridade: HTML/JSON/JS simulação local; React/Node/MongoDB validação autoritativa e operações atômicas quando necessárias; Flutter/Firebase validação confiável e cache seguro. Preservar visual, evitar polling e duplicação. Aplicar DEC-ARQ-001/002/003/004 e testes de publicação; implementação e testes funcionais pendentes."
+        ],
+        "acceptance": [
+          "CPF bloqueado; divergência OAB; confirmação de contato; propagação entre perfis."
+        ],
+        "notes": ""
+      }
+    ],
+    "Q045": [
+      {
+        "id": "DEC-PER-002",
+        "category": "produto",
+        "title": "Troca segura de e-mail",
+        "status": "approved",
+        "date": "2026-12-12",
+        "sourceRefs": [
+          "Q045",
+          "Aprovação em conversa de 2026-12-12"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Manter login antigo até novo e-mail confirmado e disponível.",
+        "rules": [
+          "Reautenticação e unicidade; link de uso único, 24h no Node, reenvio 60s e cinco/hora; Firebase respeita limites nativos.",
+          "Notificar endereço antigo; revogar outras sessões; expiração preserva endereço antigo; ID, CPF, perfis, permissões, assinaturas e histórico inalterados.",
+          "Paridade: HTML/JSON/JS simulação local; React/Node/MongoDB validação autoritativa e operações atômicas quando necessárias; Flutter/Firebase validação confiável e cache seguro. Preservar visual, evitar polling e duplicação. Aplicar DEC-ARQ-001/002/003/004 e testes de publicação; implementação e testes funcionais pendentes."
+        ],
+        "acceptance": [
+          "Duplicidade, token expirado/reutilizado, concorrência, sessão revogada, identidade preservada."
+        ],
+        "notes": ""
+      }
+    ],
+    "Q046": [
+      {
+        "id": "DEC-PER-003",
+        "category": "produto",
+        "title": "Publicação de perfil",
+        "status": "approved",
+        "date": "2026-12-12",
+        "sourceRefs": [
+          "Q046",
+          "Aprovação em conversa de 2026-12-12"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Publicar automaticamente campos públicos autorizados após salvar; campos validados somente após aprovação.",
+        "rules": [
+          "Preservar privacidade Q030; OAB/UF exige revalidação; dados acadêmicos opcionais; atualizar parcialmente e invalidar cache seletivamente.",
+          "Paridade: HTML/JSON/JS simulação local; React/Node/MongoDB validação autoritativa e operações atômicas quando necessárias; Flutter/Firebase validação confiável e cache seguro. Preservar visual, evitar polling e duplicação. Aplicar DEC-ARQ-001/002/003/004 e testes de publicação; implementação e testes funcionais pendentes."
+        ],
+        "acceptance": [
+          "Alteração pública imediata; campo privado não exposto; OAB pendente não publicada."
+        ],
+        "notes": ""
+      }
+    ]
+  },
+  "perguntas": [
+    {
+      "id": "Q044",
+      "question": "Quais campos editáveis exigem validação adicional ou reautenticação depois do cadastro?",
+      "approvedRefs": [
+        "DEC-PER-001"
+      ],
+      "pages": [
+        "client_profile",
+        "profile_edit",
+        "profile_saved",
+        "lawyer_meu_perfil",
+        "academic_edit",
+        "professional_edit",
+        "profile_ok"
+      ],
+      "journeys": [
+        "C09",
+        "C13",
+        "A08"
+      ]
+    },
+    {
+      "id": "Q045",
+      "question": "Qual fluxo de troca de e-mail mantém a identidade única e a confirmação obrigatória?",
+      "approvedRefs": [
+        "DEC-PER-002"
+      ],
+      "pages": [
+        "profile_edit",
+        "professional_edit"
+      ],
+      "journeys": [
+        "C09",
+        "A08"
+      ]
+    },
+    {
+      "id": "Q046",
+      "question": "Quando alterações de formação e apresentação profissional passam a aparecer no perfil público?",
+      "approvedRefs": [
+        "DEC-PER-003"
+      ],
+      "pages": [
+        "academic_edit",
+        "professional_edit",
+        "lawyer_meu_perfil"
+      ],
+      "journeys": [
+        "A08"
+      ]
+    }
+  ],
+  "telas_estados_candidatos": [
+    {
+      "tela": "client_profile",
+      "estado": "0",
+      "nome": "Meu perfil",
+      "grupo": "Cliente · pós-Home",
+      "destino candidato": "/conta/perfil",
+      "forma": "página/estado",
+      "item": "AJ-14",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "client_profile",
+      "estado": "1",
+      "nome": "Meu perfil · Menu aberto",
+      "grupo": "Cliente · pós-Home",
+      "destino candidato": "/conta/perfil",
+      "forma": "página/estado",
+      "item": "AJ-14",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "profile_edit",
+      "estado": "0",
+      "nome": "Cliente · Editar perfil · estado 0",
+      "grupo": "Cliente · pós-Home",
+      "destino candidato": "/conta/perfil",
+      "forma": "página/estado",
+      "item": "AJ-14",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "profile_saved",
+      "estado": "0",
+      "nome": "Cliente · Editar perfil · estado 0",
+      "grupo": "Cliente · pós-Home",
+      "destino candidato": "/conta/perfil",
+      "forma": "página/estado",
+      "item": "AJ-14",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "lawyer_meu_perfil",
+      "estado": "0",
+      "nome": "Meu perfil",
+      "grupo": "Advogado · pós-Home",
+      "destino candidato": "/conta/perfil",
+      "forma": "página/estado",
+      "item": "AJ-14",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "academic_edit",
+      "estado": "0",
+      "nome": "Advogado · Dados acadêmicos · estado 0",
+      "grupo": "Advogado · pós-Home",
+      "destino candidato": "/conta/perfil",
+      "forma": "página/estado",
+      "item": "AJ-14",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "profile_ok",
+      "estado": "0",
+      "nome": "Advogado · Dados profissionais · estado 0",
+      "grupo": "Advogado · pós-Home",
+      "destino candidato": "/conta/perfil",
+      "forma": "página/estado",
+      "item": "AJ-14",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "professional_edit",
+      "estado": "0",
+      "nome": "Advogado · Dados profissionais · estado 0",
+      "grupo": "Advogado · pós-Home",
+      "destino candidato": "/conta/perfil",
+      "forma": "página/estado",
+      "item": "AJ-14",
+      "cobertura": "destino existente; comportamento não homologado"
+    }
+  ],
+  "jornadas_relacionadas": [
+    {
+      "id": "A08",
+      "caminho": "A08.01"
+    },
+    {
+      "id": "A08",
+      "caminho": "A08.02"
+    },
+    {
+      "id": "C09",
+      "caminho": "C09.01"
+    },
+    {
+      "id": "C13",
+      "caminho": "C13.02"
+    }
+  ]
+}

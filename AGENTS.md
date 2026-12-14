@@ -26,3 +26,9 @@ Documentação por assunto: `governanca/docs/`; especificações técnicas HTML/
 ## Proteção visual obrigatória
 - Consulte `central_padroes_visuais/README.md`. Antes de editar, confira a integridade estrutural; após alterações, execute `python central_padroes_visuais/validar.py --visual --relatorio` com caminho externo ao projeto. Em caso de fonte inalterada, selecione as telas pertinentes com `--tela`.
 - Não exporte oficialmente alterações de produto com divergência não autorizada ou teste visual pendente. Aprovação explícita do responsável vinculada ao relatório é necessária para promover referência; o agente não deve aprovar em seu nome. Registre na governança. Mudança funcional não autoriza redesenho, textos extras ou alteração de componentes compartilhados.
+
+## Qualidade visual para agentes
+- Antes de mudar uma tela, identifique os padrões e decisões aplicáveis. Avalie a composição em larguras e alturas representativas, incluindo hierarquia, alinhamento, agrupamento, espaços vazios, legibilidade, imagem e acesso às ações.
+- Use o navegador integrado quando disponível para inspecionar o resultado real; siga também a validação visual automatizada e o processo de aprovação da Central de Padrões Visuais. Registre o que foi efetivamente observado e eventuais bloqueios.
+- Preserve identidade, cores, tipografia, marca, headers, menus, componentes, conteúdo, jornadas e regras aprovados. Ajuste apenas o necessário dentro da autorização; proposta que altere padrão aprovado requer decisão e aprovação pertinentes.
+- Aplique os critérios de `prototipo/docs/03_Padrao_Visual_e_Design_System.md`, `09_Responsividade.md` e `10_Auditoria_e_Prevencao_de_Regressoes.md` aos ambientes aplicáveis, respeitando suas implementações independentes.

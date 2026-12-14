@@ -1,0 +1,41 @@
+# AJ-21 — Onboarding e verificação estudante
+
+**Estado inicial:** aberto; reaproveitar código presente.
+
+Leia `central_execucao/EXECUTAR.md` e as regras AGENTS aplicáveis. Especificação técnica proposta sobre a base 26fc3e68, não aprovação de novas regras.
+
+## Arquivos de entrada (existentes)
+- `aplicacoes/nextjs/frontend/src/app/estudante/dados-academicos/main.tsx`
+- `aplicacoes/nextjs/frontend/src/app/estudante/main.tsx`
+- `aplicacoes/nextjs/frontend/src/app/auth/comercial/extended.ts`
+- `aplicacoes/nextjs/backend/src/controller/comercial/extended.js`
+- `aplicacoes/nextjs/backend/src/model/usuarios/index.js`
+- `aplicacoes/nextjs/backend/src/model/comercial/index.js`
+- `aplicacoes/mock/src/domain.cjs`
+- `aplicacoes/mock/src/index.cjs`
+- `aplicacoes/mock/public/painel/central.html`
+
+Abra somente os arquivos relevantes dentro dos padrões `**`. Se necessário criar arquivo novo, use o padrão do manual; não criar segundo runtime.
+
+## Implementação, na ordem
+1. Habilitar candidatura estudante mesma identidade; instituição/curso/período/matrícula e comprovante privado conforme fonte.
+2. Operador valida inicial, correção/reprovação notificadas; primeira contratação só após aprovação.
+3. Sem revalidação periódica; área plena depende de plano, fluxo de verificação/contratação permitido antes.
+
+## Contratos
+Usar operações existentes das áreas citadas; formalizar contratos faltantes no registro do item, sem inventar requisitos nem criar endpoints genéricos.
+
+Toda mutação: validar entrada, autorização, titularidade, pré-condição e concorrência no servidor; documentar resposta e erros realmente retornados. Atualizar ambas as APIs e consumidores juntos.
+
+## Referência visual e rastreabilidade
+IDs: student_academic, student_complete. Estados e caminhos em `referencias/AJ-21.json`. Consultar somente os IDs necessários em `prototipo/` e o mapeamento candidato existente; não converter HTML.
+
+## Regras vinculadas
+`referencias/AJ-21.json` contém os registros integrais das decisões Q067, Q068 (incluindo notas/provisoriedade), extraídos do questionário. Q094–096 têm adendo de topologia em API_DUPLA.md; não restaurar arquitetura antiga. Conflitos: consultar a fonte normativa e registrar, não improvisar.
+
+## Testes e aceite
+- [ ] AJ-21-T01: Comprovante ausente, pendência/reprovação impede checkout.
+- [ ] AJ-21-T02: aprovação habilita contratação, não conteúdo.
+- [ ] AJ-21-T03: reativação preserva aprovação.
+
+Execute os gates específicos em `testes/GATES.md`; registre esperado/obtido, comando, resultado e artefato. Atualize `FILA.json`, `aplicacoes/docs/CHECKLIST_CONCLUSAO.md` e `evidencias/AJ-21.md`. Faça commit pequeno; não marcar concluído se faltar código.

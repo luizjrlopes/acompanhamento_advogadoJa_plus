@@ -1,0 +1,223 @@
+{
+  "item": "AJ-04",
+  "fonte": "controle/04_Questionario/data.json",
+  "hash_questionario": "242ee959d0df52858fa845119dad0b6ba63d651d0a21262727bb41cad4e75005",
+  "decisoes": {
+    "Q007": [
+      {
+        "id": "DEC-ID-001",
+        "category": "identidade",
+        "title": "Identidade única e perfis simultâneos",
+        "status": "approved",
+        "date": "2026-12-08",
+        "sourceRefs": [
+          "Q007"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Uma identidade, com perfis Cliente e Advogado simultâneos, menu dinâmico, Escritório dentro da Área Profissional e Área Estudante independente condicionada ao plano ativo.",
+        "rules": [
+          "Uma conta, uma sessão, sem duplicação de identidade ou credenciais.",
+          "Escritório é subordinado à Área Profissional; Estudante é uma área independente por direito de acesso.",
+          "Ativar outro perfil não altera a identidade."
+        ],
+        "acceptance": [
+          "Conta com Cliente, Advogado ou ambos; acesso a Escritório e Estudante conforme elegibilidade."
+        ],
+        "notes": "Campos obrigatórios definidos em DEC-CAD-001 a DEC-CAD-010. Autorização interna de escritório e contratação de IA não definidas.",
+        "visual": "identity"
+      },
+      {
+        "id": "DEC-JOR-001",
+        "category": "jornadas",
+        "title": "Onboarding independente por perfil",
+        "status": "approved",
+        "date": "2026-12-08",
+        "sourceRefs": [
+          "Q007.1",
+          "Q007"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Cadastro comum único. Ao habilitar outro perfil, realizar somente seu onboarding, reaproveitando dados comuns; as áreas já habilitadas continuam disponíveis.",
+        "rules": [
+          "Vale tanto Cliente → Advogado quanto Advogado → Cliente.",
+          "Tentativa de novo cadastro com identidade existente deve orientar acesso à conta existente, não duplicá-la.",
+          "A habilitação acontece após autenticação válida; não vincular perfil só com CPF/e-mail informado.",
+          "Interromper o onboarding adicional não bloqueia áreas concluídas."
+        ],
+        "acceptance": [
+          "Novo Cliente; novo Advogado; ativação nos dois sentidos; interrupção; tentativa de cadastro duplicado."
+        ],
+        "notes": "Retomada definida em DEC-JOR-002; escritório opcional em DEC-ESC-001. Destino imediato após conclusão adicional ainda não fechado.",
+        "visual": "onboard"
+      },
+      {
+        "id": "DEC-NAV-001",
+        "category": "design",
+        "title": "Configurações independentes e segregadas",
+        "status": "approved",
+        "date": "2026-12-08",
+        "sourceRefs": [
+          "Q007.2"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Configurações como seção independente no menu. Perfis e áreas permite habilitar outro perfil; opções específicas aparecem conforme os perfis habilitados.",
+        "rules": [
+          "Configurações da conta e Perfis e áreas são permanentes.",
+          "Configurações de Cliente somente para Cliente; Configurações de Advogado somente para Advogado. Com ambos, mostrar ambas.",
+          "Retirar Configurações duplicadas das áreas. Preservar os destinos específicos existentes."
+        ],
+        "acceptance": [
+          "Simular só Cliente, só Advogado e ambos."
+        ],
+        "notes": "Conteúdo exato das configurações comuns e de Escritório, centralização de Planos/Meu perfil e novos identificadores não foram aprovados.",
+        "visual": "menu"
+      }
+    ],
+    "Q067": [
+      {
+        "id": "DEC-ID-001",
+        "category": "identidade",
+        "title": "Identidade única e perfis simultâneos",
+        "status": "approved",
+        "date": "2026-12-08",
+        "sourceRefs": [
+          "Q007"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Uma identidade, com perfis Cliente e Advogado simultâneos, menu dinâmico, Escritório dentro da Área Profissional e Área Estudante independente condicionada ao plano ativo.",
+        "rules": [
+          "Uma conta, uma sessão, sem duplicação de identidade ou credenciais.",
+          "Escritório é subordinado à Área Profissional; Estudante é uma área independente por direito de acesso.",
+          "Ativar outro perfil não altera a identidade."
+        ],
+        "acceptance": [
+          "Conta com Cliente, Advogado ou ambos; acesso a Escritório e Estudante conforme elegibilidade."
+        ],
+        "notes": "Campos obrigatórios definidos em DEC-CAD-001 a DEC-CAD-010. Autorização interna de escritório e contratação de IA não definidas.",
+        "visual": "identity"
+      }
+    ],
+    "Q091": [
+      {
+        "id": "DEC-AUTH-007",
+        "category": "produto",
+        "title": "Encerramento seguro de sessão",
+        "status": "approved",
+        "date": "2026-12-12",
+        "sourceRefs": [
+          "Q091",
+          "Aprovação em conversa de 2026-12-12"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Sair apenas do dispositivo atual; invalidar credenciais renováveis conforme tecnologia; limpar dados sensíveis locais e manter cache público.",
+        "rules": [
+          "Avisar alterações não salvas; preservar dados persistidos e outras sessões; opção separada sair de todos; evitar gravações e consultas desnecessárias. Revogação individual Firebase exige validação.",
+          "Aplicar DEC-ARQ-001/002/003/004 e política de testes; preservar padrão visual; HTML simulado, React/Node/MongoDB e Flutter/Firebase com validação autoritativa e economia de operações."
+        ],
+        "acceptance": [
+          "Testar logout, cache, múltiplos dispositivos e acesso com credencial antiga."
+        ],
+        "notes": "Implementação e testes funcionais pendentes.",
+        "provisional": false
+      }
+    ]
+  },
+  "perguntas": [
+    {
+      "id": "Q007",
+      "question": "Como a identidade única habilita perfis Cliente e Advogado, com onboarding e configurações independentes?",
+      "approvedRefs": [
+        "DEC-ID-001",
+        "DEC-JOR-001",
+        "DEC-NAV-001"
+      ],
+      "pages": [
+        "account_type"
+      ],
+      "journeys": [
+        "C01",
+        "A01"
+      ]
+    },
+    {
+      "id": "Q067",
+      "question": "Qual condição aprovada habilita a Área Estudante independentemente dos perfis?",
+      "approvedRefs": [
+        "DEC-ID-001"
+      ],
+      "pages": [
+        "student_home",
+        "student_academic",
+        "student_access",
+        "student_plan"
+      ],
+      "journeys": [
+        "C10",
+        "C11",
+        "A09",
+        "A12"
+      ]
+    },
+    {
+      "id": "Q091",
+      "question": "Ao sair da conta, quais dados temporários da sessão devem ser eliminados e quais etapas concluídas permanecem no backend?",
+      "approvedRefs": [
+        "DEC-AUTH-007"
+      ],
+      "pages": [
+        "exit_confirm",
+        "client_profile",
+        "lawyer_configuracoes"
+      ],
+      "journeys": [
+        "C09",
+        "C13",
+        "A11",
+        "A14",
+        "A15"
+      ]
+    }
+  ],
+  "telas_estados_candidatos": [
+    {
+      "tela": "exit_confirm",
+      "estado": "0",
+      "nome": "Cliente · Encerrar sessão · estado 0",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/conta/configuracoes",
+      "forma": "modal compartilhado",
+      "item": "AJ-04",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "exit_confirm",
+      "estado": "100",
+      "nome": "Advogado · Encerrar sessão · estado 0",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/conta/configuracoes",
+      "forma": "modal compartilhado",
+      "item": "AJ-04",
+      "cobertura": "destino existente; comportamento não homologado"
+    }
+  ],
+  "jornadas_relacionadas": [
+    {
+      "id": "A15",
+      "caminho": "A15.01"
+    },
+    {
+      "id": "C13",
+      "caminho": "C13.01"
+    }
+  ]
+}

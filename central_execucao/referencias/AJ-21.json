@@ -1,0 +1,173 @@
+{
+  "item": "AJ-21",
+  "fonte": "controle/04_Questionario/data.json",
+  "hash_questionario": "242ee959d0df52858fa845119dad0b6ba63d651d0a21262727bb41cad4e75005",
+  "decisoes": {
+    "Q067": [
+      {
+        "id": "DEC-ID-001",
+        "category": "identidade",
+        "title": "Identidade única e perfis simultâneos",
+        "status": "approved",
+        "date": "2026-12-08",
+        "sourceRefs": [
+          "Q007"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Uma identidade, com perfis Cliente e Advogado simultâneos, menu dinâmico, Escritório dentro da Área Profissional e Área Estudante independente condicionada ao plano ativo.",
+        "rules": [
+          "Uma conta, uma sessão, sem duplicação de identidade ou credenciais.",
+          "Escritório é subordinado à Área Profissional; Estudante é uma área independente por direito de acesso.",
+          "Ativar outro perfil não altera a identidade."
+        ],
+        "acceptance": [
+          "Conta com Cliente, Advogado ou ambos; acesso a Escritório e Estudante conforme elegibilidade."
+        ],
+        "notes": "Campos obrigatórios definidos em DEC-CAD-001 a DEC-CAD-010. Autorização interna de escritório e contratação de IA não definidas.",
+        "visual": "identity"
+      }
+    ],
+    "Q068": [
+      {
+        "id": "DEC-EDU-001",
+        "category": "produto",
+        "title": "Comprovação estudantil inicial",
+        "status": "approved",
+        "date": "2026-12-12",
+        "sourceRefs": [
+          "Q068",
+          "Aprovação em conversa de 2026-12-12"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Exigir vínculo estudantil comprovado somente antes da primeira contratação; sem revalidação periódica.",
+        "rules": [
+          "Instituição, curso, período e comprovante; validação manual inicial antes de cobrar; liberar automaticamente após aprovação e pagamento.",
+          "Paridade: HTML/JSON/JS simulação local; React/Node/MongoDB validação autoritativa e operações atômicas quando necessárias; Flutter/Firebase validação confiável e cache seguro. Preservar visual, evitar polling e duplicação. Aplicar DEC-ARQ-001/002/003/004 e testes de publicação; implementação e testes funcionais pendentes."
+        ],
+        "acceptance": [
+          "Sem comprovante, análise, recusa, aprovação, renovação sem nova análise."
+        ],
+        "notes": ""
+      }
+    ]
+  },
+  "perguntas": [
+    {
+      "id": "Q067",
+      "question": "Qual condição aprovada habilita a Área Estudante independentemente dos perfis?",
+      "approvedRefs": [
+        "DEC-ID-001"
+      ],
+      "pages": [
+        "student_home",
+        "student_academic",
+        "student_access",
+        "student_plan"
+      ],
+      "journeys": [
+        "C10",
+        "C11",
+        "A09",
+        "A12"
+      ]
+    },
+    {
+      "id": "Q068",
+      "question": "A validação de vínculo estudantil será exigida para contratar o Plano Estudante, e em qual etapa?",
+      "approvedRefs": [
+        "DEC-EDU-001"
+      ],
+      "pages": [
+        "student_academic"
+      ],
+      "journeys": [
+        "C10",
+        "C11",
+        "A09",
+        "A12"
+      ]
+    }
+  ],
+  "telas_estados_candidatos": [
+    {
+      "tela": "student_academic",
+      "estado": "0",
+      "nome": "Documentação não enviada",
+      "grupo": "Estudante",
+      "destino candidato": "/estudante/dados-academicos",
+      "forma": "página/estado",
+      "item": "AJ-21",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "student_academic",
+      "estado": "1",
+      "nome": "Em análise",
+      "grupo": "Estudante",
+      "destino candidato": "/estudante/dados-academicos",
+      "forma": "página/estado",
+      "item": "AJ-21",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "student_academic",
+      "estado": "2",
+      "nome": "Documentação recusada",
+      "grupo": "Estudante",
+      "destino candidato": "/estudante/dados-academicos",
+      "forma": "página/estado",
+      "item": "AJ-21",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "student_academic",
+      "estado": "3",
+      "nome": "Documentação aprovada",
+      "grupo": "Estudante",
+      "destino candidato": "/estudante/dados-academicos",
+      "forma": "página/estado",
+      "item": "AJ-21",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "student_complete",
+      "estado": "0",
+      "nome": "Plano ativo · Confirmação",
+      "grupo": "Estudante",
+      "destino candidato": "/estudante/dados-academicos",
+      "forma": "página/estado",
+      "item": "AJ-21",
+      "cobertura": "destino existente; comportamento não homologado"
+    }
+  ],
+  "jornadas_relacionadas": [
+    {
+      "id": "A09",
+      "caminho": "A09.04"
+    },
+    {
+      "id": "A09",
+      "caminho": "A09.07"
+    },
+    {
+      "id": "A12",
+      "caminho": "A12.03"
+    },
+    {
+      "id": "C10",
+      "caminho": "C10.04"
+    },
+    {
+      "id": "C10",
+      "caminho": "C10.05"
+    },
+    {
+      "id": "C11",
+      "caminho": "C11.03"
+    }
+  ]
+}

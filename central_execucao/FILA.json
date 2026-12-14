@@ -1,0 +1,389 @@
+{
+  "versao": 1,
+  "base_commit": "26fc3e68b34b26bd7e51da5179b9c16f96232ac1",
+  "proximo": "AJ-02",
+  "estados": [
+    "aberto",
+    "em_execucao",
+    "codigo_implementado_homologacao_pendente",
+    "bloqueado",
+    "homologado"
+  ],
+  "tarefas": [
+    {
+      "id": "AJ-01",
+      "titulo": "Inventário, contratos e navegação",
+      "spec": "tasks/AJ01_Inventario.md",
+      "referencias": "referencias/AJ-01.json",
+      "estado": "em_execucao",
+      "ordem": 1,
+      "evidencia": "evidencias/AJ-01.md",
+      "depende_de": [],
+      "observacao": "Inventário pontual atualizado; lacunas remanescentes de contratos, menus, jornadas e governança serão retomadas no AJ-28."
+    },
+    {
+      "id": "AJ-02",
+      "titulo": "Cadastro comum completo",
+      "spec": "tasks/AJ02_Cadastro.md",
+      "referencias": "referencias/AJ-02.json",
+      "estado": "em_execucao",
+      "ordem": 2,
+      "evidencia": "evidencias/AJ-02.md",
+      "depende_de": [
+        "AJ-01"
+      ],
+      "observacao": "Dependência de ordem de execução; bloqueio externo não impede código independente, registrar antes de avançar."
+    },
+    {
+      "id": "AJ-03",
+      "titulo": "Confirmação, login e recuperação",
+      "spec": "tasks/AJ03_Autenticacao.md",
+      "referencias": "referencias/AJ-03.json",
+      "estado": "em_execucao",
+      "ordem": 3,
+      "evidencia": "evidencias/AJ-03.md",
+      "depende_de": [
+        "AJ-02"
+      ],
+      "observacao": "Dependência de ordem de execução; bloqueio externo não impede código independente, registrar antes de avançar."
+    },
+    {
+      "id": "AJ-04",
+      "titulo": "Perfis, sessão e proteção de rotas",
+      "spec": "tasks/AJ04_Perfis.md",
+      "referencias": "referencias/AJ-04.json",
+      "estado": "em_execucao",
+      "ordem": 4,
+      "evidencia": "evidencias/AJ-04.md",
+      "depende_de": [
+        "AJ-03"
+      ],
+      "observacao": "Dependência de ordem de execução; bloqueio externo não impede código independente, registrar antes de avançar."
+    },
+    {
+      "id": "AJ-05",
+      "titulo": "Onboarding Cliente",
+      "spec": "tasks/AJ05_Onboarding_Cliente.md",
+      "referencias": "referencias/AJ-05.json",
+      "estado": "aberto",
+      "ordem": 5,
+      "evidencia": "evidencias/AJ-05.md",
+      "depende_de": [
+        "AJ-04"
+      ],
+      "observacao": "Dependência de ordem de execução; bloqueio externo não impede código independente, registrar antes de avançar."
+    },
+    {
+      "id": "AJ-06",
+      "titulo": "Home, mapa e busca sincronizados",
+      "spec": "tasks/AJ06_Mapa_Busca.md",
+      "referencias": "referencias/AJ-06.json",
+      "estado": "aberto",
+      "ordem": 6,
+      "evidencia": "evidencias/AJ-06.md",
+      "depende_de": [
+        "AJ-05"
+      ],
+      "observacao": "Dependência de ordem de execução; bloqueio externo não impede código independente, registrar antes de avançar."
+    },
+    {
+      "id": "AJ-07",
+      "titulo": "Perfil público do advogado e contato inicial",
+      "spec": "tasks/AJ07_Perfil_Publico.md",
+      "referencias": "referencias/AJ-07.json",
+      "estado": "aberto",
+      "ordem": 7,
+      "evidencia": "evidencias/AJ-07.md",
+      "depende_de": [
+        "AJ-06"
+      ],
+      "observacao": "Dependência de ordem de execução; bloqueio externo não impede código independente, registrar antes de avançar."
+    },
+    {
+      "id": "AJ-08",
+      "titulo": "Onboarding Advogado",
+      "spec": "tasks/AJ08_Onboarding_Advogado.md",
+      "referencias": "referencias/AJ-08.json",
+      "estado": "aberto",
+      "ordem": 8,
+      "evidencia": "evidencias/AJ-08.md",
+      "depende_de": [
+        "AJ-07"
+      ],
+      "observacao": "Dependência de ordem de execução; bloqueio externo não impede código independente, registrar antes de avançar."
+    },
+    {
+      "id": "AJ-09",
+      "titulo": "Validação OAB",
+      "spec": "tasks/AJ09_Validacao_OAB.md",
+      "referencias": "referencias/AJ-09.json",
+      "estado": "aberto",
+      "ordem": 9,
+      "evidencia": "evidencias/AJ-09.md",
+      "depende_de": [
+        "AJ-08"
+      ],
+      "observacao": "Dependência de ordem de execução; bloqueio externo não impede código independente, registrar antes de avançar."
+    },
+    {
+      "id": "AJ-10",
+      "titulo": "Disponibilidade e agenda",
+      "spec": "tasks/AJ10_Disponibilidade.md",
+      "referencias": "referencias/AJ-10.json",
+      "estado": "aberto",
+      "ordem": 10,
+      "evidencia": "evidencias/AJ-10.md",
+      "depende_de": [
+        "AJ-09"
+      ],
+      "observacao": "Dependência de ordem de execução; bloqueio externo não impede código independente, registrar antes de avançar."
+    },
+    {
+      "id": "AJ-11",
+      "titulo": "Solicitação e fila compartilhada",
+      "spec": "tasks/AJ11_Solicitacoes.md",
+      "referencias": "referencias/AJ-11.json",
+      "estado": "aberto",
+      "ordem": 11,
+      "evidencia": "evidencias/AJ-11.md",
+      "depende_de": [
+        "AJ-10"
+      ],
+      "observacao": "Dependência de ordem de execução; bloqueio externo não impede código independente, registrar antes de avançar."
+    },
+    {
+      "id": "AJ-12",
+      "titulo": "Aceitar, recusar, cancelar e encerrar",
+      "spec": "tasks/AJ12_Transicoes.md",
+      "referencias": "referencias/AJ-12.json",
+      "estado": "aberto",
+      "ordem": 12,
+      "evidencia": "evidencias/AJ-12.md",
+      "depende_de": [
+        "AJ-11"
+      ],
+      "observacao": "Dependência de ordem de execução; bloqueio externo não impede código independente, registrar antes de avançar."
+    },
+    {
+      "id": "AJ-13",
+      "titulo": "Contatos liberados e avaliação",
+      "spec": "tasks/AJ13_Contatos_Avaliacao.md",
+      "referencias": "referencias/AJ-13.json",
+      "estado": "aberto",
+      "ordem": 13,
+      "evidencia": "evidencias/AJ-13.md",
+      "depende_de": [
+        "AJ-12"
+      ],
+      "observacao": "Dependência de ordem de execução; bloqueio externo não impede código independente, registrar antes de avançar."
+    },
+    {
+      "id": "AJ-14",
+      "titulo": "Perfil privado e edição",
+      "spec": "tasks/AJ14_Perfil_Privado.md",
+      "referencias": "referencias/AJ-14.json",
+      "estado": "aberto",
+      "ordem": 14,
+      "evidencia": "evidencias/AJ-14.md",
+      "depende_de": [
+        "AJ-13"
+      ],
+      "observacao": "Dependência de ordem de execução; bloqueio externo não impede código independente, registrar antes de avançar."
+    },
+    {
+      "id": "AJ-15",
+      "titulo": "Catálogo de planos",
+      "spec": "tasks/AJ15_Catalogo_Planos.md",
+      "referencias": "referencias/AJ-15.json",
+      "estado": "aberto",
+      "ordem": 15,
+      "evidencia": "evidencias/AJ-15.md",
+      "depende_de": [
+        "AJ-14"
+      ],
+      "observacao": "Dependência de ordem de execução; bloqueio externo não impede código independente, registrar antes de avançar."
+    },
+    {
+      "id": "AJ-16",
+      "titulo": "Checkout, pagamentos e benefícios",
+      "spec": "tasks/AJ16_Checkout.md",
+      "referencias": "referencias/AJ-16.json",
+      "estado": "aberto",
+      "ordem": 16,
+      "evidencia": "evidencias/AJ-16.md",
+      "depende_de": [
+        "AJ-15"
+      ],
+      "observacao": "Dependência de ordem de execução; bloqueio externo não impede código independente, registrar antes de avançar."
+    },
+    {
+      "id": "AJ-17",
+      "titulo": "Ciclo de assinatura e histórico financeiro",
+      "spec": "tasks/AJ17_Assinaturas.md",
+      "referencias": "referencias/AJ-17.json",
+      "estado": "aberto",
+      "ordem": 17,
+      "evidencia": "evidencias/AJ-17.md",
+      "depende_de": [
+        "AJ-16"
+      ],
+      "observacao": "Dependência de ordem de execução; bloqueio externo não impede código independente, registrar antes de avançar."
+    },
+    {
+      "id": "AJ-18",
+      "titulo": "Escritório, dados e permissões",
+      "spec": "tasks/AJ18_Escritorio.md",
+      "referencias": "referencias/AJ-18.json",
+      "estado": "aberto",
+      "ordem": 18,
+      "evidencia": "evidencias/AJ-18.md",
+      "depende_de": [
+        "AJ-17"
+      ],
+      "observacao": "Dependência de ordem de execução; bloqueio externo não impede código independente, registrar antes de avançar."
+    },
+    {
+      "id": "AJ-19",
+      "titulo": "Convites e equipe",
+      "spec": "tasks/AJ19_Equipe_Convites.md",
+      "referencias": "referencias/AJ-19.json",
+      "estado": "aberto",
+      "ordem": 19,
+      "evidencia": "evidencias/AJ-19.md",
+      "depende_de": [
+        "AJ-18"
+      ],
+      "observacao": "Dependência de ordem de execução; bloqueio externo não impede código independente, registrar antes de avançar."
+    },
+    {
+      "id": "AJ-20",
+      "titulo": "Distribuição interna",
+      "spec": "tasks/AJ20_Distribuicao.md",
+      "referencias": "referencias/AJ-20.json",
+      "estado": "aberto",
+      "ordem": 20,
+      "evidencia": "evidencias/AJ-20.md",
+      "depende_de": [
+        "AJ-19"
+      ],
+      "observacao": "Dependência de ordem de execução; bloqueio externo não impede código independente, registrar antes de avançar."
+    },
+    {
+      "id": "AJ-21",
+      "titulo": "Onboarding e verificação estudante",
+      "spec": "tasks/AJ21_Estudante.md",
+      "referencias": "referencias/AJ-21.json",
+      "estado": "aberto",
+      "ordem": 21,
+      "evidencia": "evidencias/AJ-21.md",
+      "depende_de": [
+        "AJ-20"
+      ],
+      "observacao": "Dependência de ordem de execução; bloqueio externo não impede código independente, registrar antes de avançar."
+    },
+    {
+      "id": "AJ-22",
+      "titulo": "Cursos e The Members",
+      "spec": "tasks/AJ22_Cursos.md",
+      "referencias": "referencias/AJ-22.json",
+      "estado": "aberto",
+      "ordem": 22,
+      "evidencia": "evidencias/AJ-22.md",
+      "depende_de": [
+        "AJ-21"
+      ],
+      "observacao": "Dependência de ordem de execução; bloqueio externo não impede código independente, registrar antes de avançar."
+    },
+    {
+      "id": "AJ-23",
+      "titulo": "Preferências, consentimentos e notificações",
+      "spec": "tasks/AJ23_Preferencias.md",
+      "referencias": "referencias/AJ-23.json",
+      "estado": "aberto",
+      "ordem": 23,
+      "evidencia": "evidencias/AJ-23.md",
+      "depende_de": [
+        "AJ-22"
+      ],
+      "observacao": "Dependência de ordem de execução; bloqueio externo não impede código independente, registrar antes de avançar."
+    },
+    {
+      "id": "AJ-24",
+      "titulo": "Ajuda, documentos e suporte",
+      "spec": "tasks/AJ24_Suporte.md",
+      "referencias": "referencias/AJ-24.json",
+      "estado": "aberto",
+      "ordem": 24,
+      "evidencia": "evidencias/AJ-24.md",
+      "depende_de": [
+        "AJ-23"
+      ],
+      "observacao": "Dependência de ordem de execução; bloqueio externo não impede código independente, registrar antes de avançar."
+    },
+    {
+      "id": "AJ-25",
+      "titulo": "Exclusão de conta",
+      "spec": "tasks/AJ25_Exclusao_Conta.md",
+      "referencias": "referencias/AJ-25.json",
+      "estado": "aberto",
+      "ordem": 25,
+      "evidencia": "evidencias/AJ-25.md",
+      "depende_de": [
+        "AJ-24"
+      ],
+      "observacao": "Dependência de ordem de execução; bloqueio externo não impede código independente, registrar antes de avançar."
+    },
+    {
+      "id": "AJ-26",
+      "titulo": "Painel Mock central completo",
+      "spec": "tasks/AJ26_Painel_Mock.md",
+      "referencias": "referencias/AJ-26.json",
+      "estado": "aberto",
+      "ordem": 26,
+      "evidencia": "evidencias/AJ-26.md",
+      "depende_de": [
+        "AJ-25"
+      ],
+      "observacao": "Dependência de ordem de execução; bloqueio externo não impede código independente, registrar antes de avançar."
+    },
+    {
+      "id": "AJ-27",
+      "titulo": "Paridade de APIs e segurança transversal",
+      "spec": "tasks/AJ27_Paridade_Seguranca.md",
+      "referencias": "referencias/AJ-27.json",
+      "estado": "aberto",
+      "ordem": 27,
+      "evidencia": "evidencias/AJ-27.md",
+      "depende_de": [
+        "AJ-26"
+      ],
+      "observacao": "Dependência de ordem de execução; bloqueio externo não impede código independente, registrar antes de avançar."
+    },
+    {
+      "id": "AJ-28",
+      "titulo": "Fidelidade visual, cobertura e documentação",
+      "spec": "tasks/AJ28_Fidelidade_Visual.md",
+      "referencias": "referencias/AJ-28.json",
+      "estado": "aberto",
+      "ordem": 28,
+      "evidencia": "evidencias/AJ-28.md",
+      "depende_de": [
+        "AJ-27"
+      ],
+      "observacao": "Dependência de ordem de execução; bloqueio externo não impede código independente, registrar antes de avançar."
+    },
+    {
+      "id": "AJ-29",
+      "titulo": "Homologação local e entrega",
+      "spec": "tasks/AJ29_Homologacao.md",
+      "referencias": "referencias/AJ-29.json",
+      "estado": "aberto",
+      "ordem": 29,
+      "evidencia": "evidencias/AJ-29.md",
+      "depende_de": [
+        "AJ-28"
+      ],
+      "observacao": "Dependência de ordem de execução; bloqueio externo não impede código independente, registrar antes de avançar."
+    }
+  ]
+}

@@ -1,0 +1,361 @@
+{
+  "item": "AJ-10",
+  "fonte": "controle/04_Questionario/data.json",
+  "hash_questionario": "242ee959d0df52858fa845119dad0b6ba63d651d0a21262727bb41cad4e75005",
+  "decisoes": {
+    "Q027": [
+      {
+        "id": "DEC-BUS-004",
+        "category": "produto",
+        "title": "Disponibilidade para novas solicitações e notificações por evento",
+        "status": "approved",
+        "date": "2026-12-11",
+        "sourceRefs": [
+          "Q027"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Online representa disponibilidade profissional, não conexão do aplicativo. Exibir profissionais elegíveis Online e Offline; Offline impede novas solicitações, mas não interrompe atendimentos iniciados.",
+        "rules": [
+          "Aplicar DEC-DISP-001/002 e DEC-OAB-002: agenda semanal alterna estados; ação manual prevalece até próxima transição programada; OAB não validada impede Online e busca. Segundo plano, aplicativo fechado ou perda de conexão não tornam o profissional Offline.",
+          "Notificar solicitações reais por evento, com push (FCM como canal principal quando suportado), notificação interna e e-mail conforme preferências. Envio seguro pelo servidor; entrega não garantida. Não exigir app em execução nem heartbeat de presença.",
+          "HTML/JSON/JS: simular agenda, controle manual e avisos localmente. React/Node/MongoDB: persistir agenda/preferências, calcular disponibilidade sob demanda e disparar eventos. Flutter/Firebase: calcular agenda em Dart para exibição, usar cache e FCM; validar disponibilidade efetiva no ambiente confiável antes de criar solicitação.",
+          "Não gravar estados no banco a cada transição horária, nem fazer polling para detectar conexão do advogado. A atualização leve da Home em DEC-BUS-001 permanece aplicável aos clientes se não houver eventos."
+        ],
+        "acceptance": [
+          "Testar início/fim de intervalos, fuso, comando manual até próxima transição, OAB inválida, app fechado/em segundo plano, perda de rede, push desativado; verificar elegibilidade da busca e bloqueio de novo pedido Offline sem afetar atendimento existente.",
+          "Verificar que nenhuma escrita periódica ou heartbeat é necessário; medir leituras, execução do disparo e entrega por canal."
+        ],
+        "notes": "FCM não cobra por mensagem; funções, banco, infraestrutura e e-mail podem gerar custos. Não confundir disponibilidade declarada com presença técnica."
+      }
+    ],
+    "Q057": [
+      {
+        "id": "DEC-DISP-001",
+        "category": "produto",
+        "title": "Disponibilidade automática e manual",
+        "status": "approved",
+        "date": "2026-12-08",
+        "sourceRefs": [
+          "Q057",
+          "A04"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Agenda semanal alterna Online no início e Offline no fim; advogado pode mudar manualmente para qualquer estado a qualquer momento, inclusive fora da agenda, até a próxima transição programada.",
+        "rules": [
+          "Alteração manual não muda a agenda.",
+          "Sem OAB validada, não fica Online.",
+          "Atendimentos já iniciados continuam; Offline impede novas solicitações."
+        ],
+        "acceptance": [
+          "Testar mudança manual nos dois sentidos, próxima transição, ausência de validação e atendimento existente."
+        ],
+        "notes": ""
+      }
+    ],
+    "Q058": [
+      {
+        "id": "DEC-DISP-002",
+        "category": "produto",
+        "title": "Agenda semanal por intervalos e fuso",
+        "status": "approved",
+        "date": "2026-12-08",
+        "sourceRefs": [
+          "Q058",
+          "A04"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Configurar dias, múltiplos intervalos por dia, horários diferentes, cópia para outros dias e fuso horário.",
+        "rules": [
+          "Impedir sobreposição."
+        ],
+        "acceptance": [
+          "Testar dois turnos, cópia, conflito e transição no fuso configurado."
+        ],
+        "notes": "Tratamento técnico de virada do dia e horário de verão a especificar."
+      }
+    ],
+    "Q059": [
+      {
+        "id": "DEC-DISP-003",
+        "category": "produto",
+        "title": "Modalidades e raio presencial livre",
+        "status": "approved",
+        "date": "2026-12-08",
+        "sourceRefs": [
+          "Q059",
+          "A04"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Na V1, raio presencial definido livremente pelo advogado, sem teto de produto; online sem restrição de distância; híbrido aplica raio apenas ao presencial.",
+        "rules": [
+          "Preferências editáveis posteriormente."
+        ],
+        "acceptance": [
+          "Testar raio configurável e busca online sem limitação geográfica."
+        ],
+        "notes": ""
+      }
+    ],
+    "Q060": [
+      {
+        "id": "DEC-DISP-004",
+        "category": "produto",
+        "title": "Referência de localização profissional",
+        "status": "approved",
+        "date": "2026-12-08",
+        "sourceRefs": [
+          "Q060",
+          "A04"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Utilizar endereço profissional cadastrado, GPS ou outro endereço manual como referência do raio presencial.",
+        "rules": [
+          "Não expor publicamente coordenadas exatas."
+        ],
+        "acceptance": [
+          "Testar três origens de localização e cálculo do raio."
+        ],
+        "notes": ""
+      }
+    ]
+  },
+  "perguntas": [
+    {
+      "id": "Q027",
+      "question": "Com a lista ordenada por proximidade, em quais condições profissionais Offline e modalidades online entram nos resultados?",
+      "approvedRefs": [
+        "DEC-BUS-004"
+      ],
+      "pages": [
+        "client_home",
+        "professional_profile"
+      ],
+      "journeys": [
+        "C01",
+        "C04",
+        "C06",
+        "H01",
+        "C02"
+      ]
+    },
+    {
+      "id": "Q057",
+      "question": "Como a agenda e as alterações manuais determinam a disponibilidade profissional?",
+      "approvedRefs": [
+        "DEC-DISP-001"
+      ],
+      "pages": [
+        "lawyer_disponibilidade",
+        "lawyer_agenda_semanal",
+        "lawyer_preferencias_de_atendimento",
+        "availability_ok"
+      ],
+      "journeys": [
+        "A04"
+      ]
+    },
+    {
+      "id": "Q058",
+      "question": "Como representar a agenda semanal?",
+      "approvedRefs": [
+        "DEC-DISP-002"
+      ],
+      "pages": [
+        "lawyer_agenda_semanal"
+      ],
+      "journeys": [
+        "A04"
+      ]
+    },
+    {
+      "id": "Q059",
+      "question": "Quais modalidades e regras de raio presencial e online o profissional configura?",
+      "approvedRefs": [
+        "DEC-DISP-003"
+      ],
+      "pages": [
+        "lawyer_preferencias_de_atendimento",
+        "radius"
+      ],
+      "journeys": [
+        "A04"
+      ]
+    },
+    {
+      "id": "Q060",
+      "question": "Quais referências de localização são aceitas para o raio presencial profissional?",
+      "approvedRefs": [
+        "DEC-DISP-004"
+      ],
+      "pages": [
+        "radius",
+        "lawyer_disponibilidade",
+        "client_home"
+      ],
+      "journeys": [
+        "C01",
+        "C04",
+        "C06",
+        "A04",
+        "H01",
+        "C02"
+      ]
+    }
+  ],
+  "telas_estados_candidatos": [
+    {
+      "tela": "lawyer_home",
+      "estado": "0",
+      "nome": "OAB validada · Online",
+      "grupo": "Jornada Advogado",
+      "destino candidato": "/advogado",
+      "forma": "página/estado",
+      "item": "AJ-10",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "lawyer_home",
+      "estado": "1",
+      "nome": "OAB validada · Offline",
+      "grupo": "Jornada Advogado",
+      "destino candidato": "/advogado",
+      "forma": "página/estado",
+      "item": "AJ-10",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "lawyer_home",
+      "estado": "2",
+      "nome": "OAB pendente · Acesso restrito",
+      "grupo": "Jornada Advogado",
+      "destino candidato": "/advogado",
+      "forma": "página/estado",
+      "item": "AJ-10",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "lawyer_home",
+      "estado": "3",
+      "nome": "Sem notificações não lidas",
+      "grupo": "Jornada Advogado",
+      "destino candidato": "/advogado",
+      "forma": "página/estado",
+      "item": "AJ-10",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "home_empty",
+      "estado": "0",
+      "nome": "Advogado · Nenhuma solicitação · estado 0",
+      "grupo": "Advogado · pós-Home",
+      "destino candidato": "/advogado",
+      "forma": "página/estado",
+      "item": "AJ-10",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "lawyer_disponibilidade",
+      "estado": "0",
+      "nome": "Disponibilidade",
+      "grupo": "Advogado · pós-Home",
+      "destino candidato": "/advogado/disponibilidade",
+      "forma": "página/estado",
+      "item": "AJ-10",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "lawyer_agenda_semanal",
+      "estado": "0",
+      "nome": "Agenda semanal",
+      "grupo": "Advogado · pós-Home",
+      "destino candidato": "/advogado/agenda",
+      "forma": "página",
+      "item": "AJ-10",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "lawyer_agenda_semanal",
+      "estado": "1",
+      "nome": "Advogado · Agenda semanal · estado 1",
+      "grupo": "Advogado · pós-Home",
+      "destino candidato": "/advogado/agenda",
+      "forma": "página",
+      "item": "AJ-10",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "lawyer_preferencias_de_atendimento",
+      "estado": "0",
+      "nome": "Preferências de atendimento",
+      "grupo": "Advogado · pós-Home",
+      "destino candidato": "/advogado/disponibilidade",
+      "forma": "página/estado",
+      "item": "AJ-10",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "availability_ok",
+      "estado": "0",
+      "nome": "Advogado · Atendimento presencial · estado 0",
+      "grupo": "Advogado · pós-Home",
+      "destino candidato": "/advogado/disponibilidade",
+      "forma": "página/estado",
+      "item": "AJ-10",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "radius",
+      "estado": "0",
+      "nome": "Advogado · Atendimento presencial · estado 0",
+      "grupo": "Advogado · pós-Home",
+      "destino candidato": "/advogado/disponibilidade",
+      "forma": "página/estado",
+      "item": "AJ-10",
+      "cobertura": "destino existente; comportamento não homologado"
+    }
+  ],
+  "jornadas_relacionadas": [
+    {
+      "id": "A01",
+      "caminho": "A01.01"
+    },
+    {
+      "id": "A02",
+      "caminho": "A02.04"
+    },
+    {
+      "id": "A03",
+      "caminho": "A03.01"
+    },
+    {
+      "id": "A03",
+      "caminho": "A03.02"
+    },
+    {
+      "id": "A03",
+      "caminho": "A03.04"
+    },
+    {
+      "id": "A04",
+      "caminho": "A04.01"
+    },
+    {
+      "id": "A04",
+      "caminho": "A04.02"
+    },
+    {
+      "id": "A04",
+      "caminho": "A04.03"
+    }
+  ]
+}

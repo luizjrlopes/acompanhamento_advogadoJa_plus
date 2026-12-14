@@ -47,3 +47,6 @@ Cada cadastro é uma página, com cabeçalhos e corpos de seção na própria á
 ## 5. Alterações
 
 Corrigir a região responsável antes do conteúdo de uma tela. Não aplicar padding duplicado entre macro layout e Main; não deslocar header/título para Main; não forçar alturas que eliminem a rolagem. Após alteração de componente, verificar todas as páginas que o referenciam e as referências transitivas (por exemplo `header` → `brand`).
+
+## Proteção de componentes na composição
+A avaliação da composição de uma tela deve respeitar as regiões e variantes aprovadas de header, título e menu, inclusive sua presença ou ausência por contexto. Reutilize as definições compartilhadas e não altere sua estrutura, identidade ou comportamento para corrigir uma tela isolada. Se houver necessidade de mudança compartilhada, identifique seus consumidores, impactos e decisão necessária antes de alterá-la; valide as telas e estados afetados.

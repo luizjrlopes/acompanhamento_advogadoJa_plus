@@ -1,0 +1,347 @@
+{
+  "item": "AJ-08",
+  "fonte": "controle/04_Questionario/data.json",
+  "hash_questionario": "242ee959d0df52858fa845119dad0b6ba63d651d0a21262727bb41cad4e75005",
+  "decisoes": {
+    "Q020": [
+      {
+        "id": "DEC-JOR-002",
+        "category": "jornadas",
+        "title": "Retomada por etapas concluídas",
+        "status": "approved",
+        "date": "2026-12-08",
+        "sourceRefs": [
+          "Q020",
+          "C01-P04"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Salvar somente etapas concluídas e retomar a primeira etapa incompleta, sem autosave de rascunho adicional.",
+        "rules": [
+          "Etapa incompleta pode precisar ser preenchida novamente.",
+          "Outro perfil já habilitado continua utilizável."
+        ],
+        "acceptance": [
+          "Interromper uma etapa e retomar; verificar que perfil concluído permanece acessível."
+        ],
+        "notes": "Substitui a premissa anterior de rascunho local e gravação apenas ao final; persistência física e mecanismo de retomada a conciliar com C01-D02/D08."
+      }
+    ],
+    "Q047": [
+      {
+        "id": "DEC-PRO-001",
+        "category": "jornadas",
+        "title": "Formação acadêmica opcional no onboarding",
+        "status": "approved",
+        "date": "2026-12-08",
+        "sourceRefs": [
+          "Q047",
+          "A01"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Todos os dados acadêmicos do advogado são opcionais na V1; podem ser preenchidos posteriormente.",
+        "rules": [],
+        "acceptance": [
+          "Concluir onboarding sem formação preenchida."
+        ],
+        "notes": "Não define obrigatoriedade interna de campos de uma formação adicionada."
+      }
+    ],
+    "Q048": [
+      {
+        "id": "DEC-PRO-002",
+        "category": "produto",
+        "title": "Dados e apresentação profissional",
+        "status": "approved",
+        "date": "2026-12-08",
+        "sourceRefs": [
+          "Q048",
+          "A01"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Reutilizar nome cadastrado com personalização profissional e foto da conta; exigir localização profissional, pelo menos uma área e modalidade de atendimento.",
+        "rules": [
+          "Descrição, biografia, experiência, ano inicial, site, LinkedIn e Instagram opcionais."
+        ],
+        "acceptance": [
+          "Concluir com os mínimos e sem foto ou biografia."
+        ],
+        "notes": "Seleção e catálogo de áreas permanecem conforme implementação existente (DEC-PRO-004)."
+      }
+    ],
+    "Q049": [
+      {
+        "id": "DEC-PRO-003",
+        "category": "seguranca",
+        "title": "Inscrições OAB principal e suplementares",
+        "status": "approved",
+        "date": "2026-12-08",
+        "sourceRefs": [
+          "Q049",
+          "A01/A02"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "A inscrição principal é necessária para validar e habilitar operações profissionais, mas pode ser informada após onboarding. Inscrições suplementares são opcionais, múltiplas e validadas individualmente.",
+        "rules": [
+          "Número e UF identificam a inscrição; impedir duplicidade; status controlado pelo sistema.",
+          "Comprovação adicional quando necessária; sem inscrição principal validada não criar nem receber atendimentos."
+        ],
+        "acceptance": [
+          "Onboarding sem OAB; validação independente de suplementares; impedir inscrição duplicada."
+        ],
+        "notes": ""
+      }
+    ],
+    "Q050": [
+      {
+        "id": "DEC-PRO-004",
+        "category": "produto",
+        "title": "Preservar áreas e especialidades implementadas",
+        "status": "approved",
+        "date": "2026-12-08",
+        "sourceRefs": [
+          "Q050",
+          "A01"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Preservar o catálogo, a seleção de áreas de atuação e as especialidades já implementadas; não substituir por catálogo do HTML cadastral auxiliar.",
+        "rules": [],
+        "acceptance": [
+          "Comparar catálogo e regras existentes antes e depois da futura implementação."
+        ],
+        "notes": "Não aprova novos limites, área principal ou subáreas; implementação existente não foi auditada neste lote."
+      }
+    ],
+    "Q051": [
+      {
+        "id": "DEC-PRO-005",
+        "category": "jornadas",
+        "title": "Conclusão profissional independente da OAB",
+        "status": "approved",
+        "date": "2026-12-08",
+        "sourceRefs": [
+          "Q051",
+          "A01"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Permitir concluir onboarding e acessar Home Advogado sem OAB validada, com acesso profissional restrito.",
+        "rules": [
+          "Editar dados e acompanhar validação; revisão conforme DEC-CAD-011.",
+          "Criar ou ingressar em escritório somente com OAB validada."
+        ],
+        "acceptance": [
+          "Concluir sem OAB e verificar bloqueios, mantendo perfil Cliente utilizável."
+        ],
+        "notes": ""
+      }
+    ],
+    "Q052": [
+      {
+        "id": "DEC-ESC-001",
+        "category": "jornadas",
+        "title": "Escritório opcional e ingresso somente por convite",
+        "status": "approved",
+        "date": "2026-12-08",
+        "sourceRefs": [
+          "Q052",
+          "A01/A10/A11"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "No onboarding, opções Criar meu escritório (se OAB validada) ou Agora não; depois, permitir criação ou ingresso exclusivamente mediante convite.",
+        "rules": [
+          "Sem solicitação espontânea de ingresso.",
+          "Mostrar módulo Escritório apenas após criação ou vínculo efetivo.",
+          "OAB validada obrigatória para ambos."
+        ],
+        "acceptance": [
+          "Pular etapa, bloquear criação sem validação, liberar módulo após vínculo."
+        ],
+        "notes": ""
+      }
+    ]
+  },
+  "perguntas": [
+    {
+      "id": "Q020",
+      "question": "Como retomar o onboarding após interrupção, a partir das etapas concluídas?",
+      "approvedRefs": [
+        "DEC-JOR-002"
+      ],
+      "pages": [
+        "client_onboarding_location",
+        "client_location_manual",
+        "client_location_confirm",
+        "client_contact_preferences",
+        "client_onboarding_complete",
+        "login"
+      ],
+      "journeys": [
+        "C01",
+        "A01",
+        "A03",
+        "C02",
+        "C03"
+      ]
+    },
+    {
+      "id": "Q047",
+      "question": "Qual é a obrigatoriedade dos dados acadêmicos no cadastro profissional?",
+      "approvedRefs": [
+        "DEC-PRO-001"
+      ],
+      "pages": [
+        "lawyer_professional"
+      ],
+      "journeys": [
+        "A01"
+      ]
+    },
+    {
+      "id": "Q048",
+      "question": "Quais dados profissionais e apresentação são obrigatórios antes de publicar perfil?",
+      "approvedRefs": [
+        "DEC-PRO-002"
+      ],
+      "pages": [
+        "lawyer_professional"
+      ],
+      "journeys": [
+        "A01"
+      ]
+    },
+    {
+      "id": "Q049",
+      "question": "Como tratar inscrição principal e inscrições suplementares da OAB?",
+      "approvedRefs": [
+        "DEC-PRO-003"
+      ],
+      "pages": [
+        "lawyer_professional",
+        "lawyer_validacao_da_oab",
+        "oab_review"
+      ],
+      "journeys": [
+        "A01",
+        "A02"
+      ]
+    },
+    {
+      "id": "Q050",
+      "question": "Quantas áreas de atuação selecionar e como escolher?",
+      "approvedRefs": [
+        "DEC-PRO-004"
+      ],
+      "pages": [
+        "lawyer_professional"
+      ],
+      "journeys": [
+        "A01"
+      ]
+    },
+    {
+      "id": "Q051",
+      "question": "Em que condições o onboarding profissional é concluído antes da validação da OAB?",
+      "approvedRefs": [
+        "DEC-PRO-005"
+      ],
+      "pages": [
+        "lawyer_professional",
+        "lawyer_review",
+        "lawyer_onboarding_complete"
+      ],
+      "journeys": [
+        "A01"
+      ]
+    },
+    {
+      "id": "Q052",
+      "question": "Como oferecer a criação opcional de escritório no onboarding e ingresso posterior?",
+      "approvedRefs": [
+        "DEC-ESC-001"
+      ],
+      "pages": [
+        "office_intent",
+        "office_create_onboarding",
+        "lawyer_review"
+      ],
+      "journeys": [
+        "A01"
+      ]
+    }
+  ],
+  "telas_estados_candidatos": [
+    {
+      "tela": "lawyer_professional",
+      "estado": "0",
+      "nome": "Inicial",
+      "grupo": "Jornada Advogado",
+      "destino candidato": "/advogado/dados-profissionais",
+      "forma": "etapa proposta",
+      "item": "AJ-08",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "office_intent",
+      "estado": "0",
+      "nome": "Advogado · Criar escritório · estado 0",
+      "grupo": "Jornada Advogado",
+      "destino candidato": "/advogado/dados-profissionais",
+      "forma": "etapa proposta",
+      "item": "AJ-08",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "office_create_onboarding",
+      "estado": "0",
+      "nome": "Advogado · Criar escritório · estado 0",
+      "grupo": "Jornada Advogado",
+      "destino candidato": "/escritorio/criar",
+      "forma": "página",
+      "item": "AJ-08",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "lawyer_review",
+      "estado": "0",
+      "nome": "Advogado · Criar escritório · estado 0",
+      "grupo": "Jornada Advogado",
+      "destino candidato": "/advogado/dados-profissionais",
+      "forma": "etapa proposta",
+      "item": "AJ-08",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "lawyer_onboarding_complete",
+      "estado": "0",
+      "nome": "Advogado · Criar escritório · estado 0",
+      "grupo": "Jornada Advogado",
+      "destino candidato": "/advogado/dados-profissionais",
+      "forma": "etapa proposta",
+      "item": "AJ-08",
+      "cobertura": "destino existente; comportamento não homologado"
+    }
+  ],
+  "jornadas_relacionadas": [
+    {
+      "id": "A01",
+      "caminho": "A01.01"
+    },
+    {
+      "id": "A01",
+      "caminho": "A01.02"
+    }
+  ]
+}

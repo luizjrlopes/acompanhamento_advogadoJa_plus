@@ -39,3 +39,8 @@ Use elementos semânticos, rótulos associados, `accessibleName`, foco visível,
 ## 4. Aprovação visual
 
 Compare capturas nas mesmas larguras, estados e dados fictícios. Revise especialmente regiões compartilhadas, seções colapsáveis, formulário, imagens e composição responsiva. A decisão de mudar design deve ser explícita; a decisão de corrigir uma inconsistência conserva a identidade vigente.
+
+## Qualidade da composição visual
+Em cada tela e estado afetado, avalie a hierarquia entre título, conteúdo e ação, o alinhamento, a distribuição de peso visual, a legibilidade, a proporção da imagem e o agrupamento de elementos relacionados. Espaço vazio pode ser intencional; identifique e corrija vazios desproporcionais que afastem conteúdo e ação ou prejudiquem o equilíbrio. Ajuste largura de leitura e espaçamentos ao conteúdo e à viewport, sem transformar uma medida em regra universal.
+
+Preserve as cores, tipografia, marca, componentes e suas variantes aprovadas, bem como conteúdo e regras de produto. Ajustes locais de composição não autorizam alterar header, menu ou outros componentes compartilhados. Caso a solução exija alterar um padrão aprovado, registre a proposta e obtenha a decisão pertinente antes de implementá-la. Estes critérios orientam Controle, HTML/JSON, React/Node e Flutter, respeitando a implementação própria de cada ambiente.

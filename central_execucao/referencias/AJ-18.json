@@ -1,0 +1,426 @@
+{
+  "item": "AJ-18",
+  "fonte": "controle/04_Questionario/data.json",
+  "hash_questionario": "242ee959d0df52858fa845119dad0b6ba63d651d0a21262727bb41cad4e75005",
+  "decisoes": {
+    "Q052": [
+      {
+        "id": "DEC-ESC-001",
+        "category": "jornadas",
+        "title": "Escritório opcional e ingresso somente por convite",
+        "status": "approved",
+        "date": "2026-12-08",
+        "sourceRefs": [
+          "Q052",
+          "A01/A10/A11"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "No onboarding, opções Criar meu escritório (se OAB validada) ou Agora não; depois, permitir criação ou ingresso exclusivamente mediante convite.",
+        "rules": [
+          "Sem solicitação espontânea de ingresso.",
+          "Mostrar módulo Escritório apenas após criação ou vínculo efetivo.",
+          "OAB validada obrigatória para ambos."
+        ],
+        "acceptance": [
+          "Pular etapa, bloquear criação sem validação, liberar módulo após vínculo."
+        ],
+        "notes": ""
+      }
+    ],
+    "Q072": [
+      {
+        "id": "DEC-ESC-002",
+        "category": "produto",
+        "title": "Escritório individual, coletivo, físico ou digital",
+        "status": "approved",
+        "date": "2026-12-08",
+        "sourceRefs": [
+          "Q072",
+          "A10/A11"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Advogado com OAB validada pode criar escritório individual ou coletivo, físico ou exclusivamente digital; criação na plataforma não constitui sociedade formal.",
+        "rules": [
+          "Nome e advogado responsável obrigatórios; outros advogados opcionais.",
+          "Endereço de atendimento obrigatório apenas se houver presencial; telefone, e-mail, WhatsApp institucionais opcionais, com possibilidade de reutilizar contatos profissionais.",
+          "CNPJ opcional no cadastro; registro da sociedade na OAB exigido quando cadastrado como sociedade formal; logo e descrição opcionais."
+        ],
+        "acceptance": [
+          "Criar escritório digital individual sem telefone institucional; exigir endereço para presencial e registro quando sociedade formal."
+        ],
+        "notes": "Requisitos jurídicos de uma sociedade formal devem ser verificados antes da implementação."
+      }
+    ],
+    "Q073": [
+      {
+        "id": "DEC-ESC-003",
+        "category": "seguranca",
+        "title": "Vínculo exclusivo e papéis do escritório",
+        "status": "approved",
+        "date": "2026-12-08",
+        "sourceRefs": [
+          "Q073",
+          "A10/A11"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Cada advogado pode ter somente um vínculo ativo de escritório por vez, como proprietário, administrador ou integrante; todos com OAB validada.",
+        "rules": [
+          "Encerrar vínculo anterior antes de ingressar em outro."
+        ],
+        "acceptance": [
+          "Impedir segundo vínculo ativo inclusive em concorrência."
+        ],
+        "notes": "Matriz granular, saída do proprietário e transferência não aprovadas (Q075)."
+      }
+    ],
+    "Q075": [
+      {
+        "id": "DEC-ESC-005",
+        "category": "produto",
+        "title": "Hierarquia de escritório",
+        "status": "approved",
+        "date": "2026-12-12",
+        "sourceRefs": [
+          "Q075",
+          "Aprovação em conversa de 2026-12-12"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Proprietário controla gestão e define administradores; administrador autorizado gerencia equipe, convites e distribuição; integrante gerencia próprios atendimentos e pode sair.",
+        "rules": [
+          "Proprietário só sai após transferência para advogado elegível ou encerramento; preservar histórico; operações auditáveis e automatizadas.",
+          "Paridade: HTML/JSON/JS simulação local; React/Node/MongoDB validação autoritativa e operações atômicas quando necessárias; Flutter/Firebase validação confiável e cache seguro. Preservar visual, evitar polling e duplicação. Aplicar DEC-ARQ-001/002/003/004 e testes de publicação; implementação e testes funcionais pendentes."
+        ],
+        "acceptance": [
+          "Permissões por papel, saída, transferência e encerramento."
+        ],
+        "notes": ""
+      }
+    ],
+    "Q077": [
+      {
+        "id": "DEC-ESC-007",
+        "category": "produto",
+        "title": "Permissões de solicitações",
+        "status": "approved",
+        "date": "2026-12-12",
+        "sourceRefs": [
+          "Q077",
+          "Aprovação em conversa de 2026-12-12"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Acesso mínimo por função e responsabilidade, com autorização no backend.",
+        "rules": [
+          "Proprietário e administrador autorizado só dados necessários à gestão; integrantes somente próprias solicitações; designado analisa dados necessários; contatos após aceite e autorização bilateral.",
+          "Redistribuição/desligamento revogam permissões correspondentes; preservar histórico pertinente; auditoria de acessos e alterações relevantes.",
+          "Paridade: HTML/JSON/JS simulação local; React/Node/MongoDB validação autoritativa e operações atômicas quando necessárias; Flutter/Firebase validação confiável e cache seguro. Preservar visual, evitar polling e duplicação. Aplicar DEC-ARQ-001/002/003/004 e testes de publicação; implementação e testes funcionais pendentes."
+        ],
+        "acceptance": [
+          "Acesso direto indevido, antes/depois do aceite, redistribuição, desligamento e auditoria."
+        ],
+        "notes": ""
+      }
+    ],
+    "Q078": [
+      {
+        "id": "DEC-ESC-008",
+        "category": "produto",
+        "title": "Edição cadastral do escritório",
+        "status": "approved",
+        "date": "2026-12-12",
+        "sourceRefs": [
+          "Q078",
+          "Aprovação em conversa de 2026-12-12"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Nome, modalidade física/digital e CNPJ opcional: proprietário; contato e endereço: proprietário ou administrador autorizado.",
+        "rules": [
+          "Confirmar novo e-mail/telefone; verificar CNPJ quando aplicável, condicionado à homologação; reautenticar alterações sensíveis; autorização backend, auditoria e suporte excepcional.",
+          "Aplicar DEC-ARQ-001/002/003/004 e política de testes; preservar padrão visual; HTML simulado, React/Node/MongoDB e Flutter/Firebase com validação autoritativa e economia de operações."
+        ],
+        "acceptance": [
+          "Testar autorização por campo, confirmação, falha e auditoria."
+        ],
+        "notes": "Implementação e testes funcionais pendentes.",
+        "provisional": false
+      }
+    ]
+  },
+  "perguntas": [
+    {
+      "id": "Q052",
+      "question": "Como oferecer a criação opcional de escritório no onboarding e ingresso posterior?",
+      "approvedRefs": [
+        "DEC-ESC-001"
+      ],
+      "pages": [
+        "office_intent",
+        "office_create_onboarding",
+        "lawyer_review"
+      ],
+      "journeys": [
+        "A01"
+      ]
+    },
+    {
+      "id": "Q072",
+      "question": "Quais condições habilitam a criação de escritório e quais tipos são admitidos?",
+      "approvedRefs": [
+        "DEC-ESC-002"
+      ],
+      "pages": [
+        "office_link",
+        "office_create",
+        "office_created",
+        "office_home",
+        "office_data"
+      ],
+      "journeys": [
+        "A10",
+        "A11"
+      ]
+    },
+    {
+      "id": "Q073",
+      "question": "Quantos vínculos ativos de escritório e quais papéis são permitidos?",
+      "approvedRefs": [
+        "DEC-ESC-003"
+      ],
+      "pages": [
+        "office_link",
+        "office_home",
+        "office_equipe_juridica",
+        "office_member",
+        "office_team_full",
+        "office_overview_team"
+      ],
+      "journeys": [
+        "A10",
+        "A11"
+      ]
+    },
+    {
+      "id": "Q075",
+      "question": "Quais operações cada papel do escritório pode executar, incluindo saída e último responsável?",
+      "approvedRefs": [
+        "DEC-ESC-005"
+      ],
+      "pages": [
+        "office_member",
+        "office_equipe_juridica",
+        "office_team_full",
+        "office_overview_team"
+      ],
+      "journeys": [
+        "A10"
+      ]
+    },
+    {
+      "id": "Q077",
+      "question": "Quem pode acessar os dados de uma solicitação vinculada ao escritório antes e depois de sua atribuição?",
+      "approvedRefs": [
+        "DEC-ESC-007"
+      ],
+      "pages": [
+        "office_home",
+        "office_overview_distribution",
+        "lawyer_analise_da_solicitacao"
+      ],
+      "journeys": [
+        "A05",
+        "A06",
+        "A07",
+        "A10",
+        "A11",
+        "A14",
+        "H01"
+      ]
+    },
+    {
+      "id": "Q078",
+      "question": "Quais dados do escritório podem ser alterados e quais exigem verificação ou autorização do proprietário?",
+      "approvedRefs": [
+        "DEC-ESC-008"
+      ],
+      "pages": [
+        "office_data",
+        "office_edit",
+        "office_saved"
+      ],
+      "journeys": [
+        "A10"
+      ]
+    }
+  ],
+  "telas_estados_candidatos": [
+    {
+      "tela": "office_link",
+      "estado": "0",
+      "nome": "Vínculo com escritório",
+      "grupo": "Escritório",
+      "destino candidato": "/escritorio",
+      "forma": "página/estado",
+      "item": "AJ-18",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "office_create",
+      "estado": "1",
+      "nome": "Área profissional · Criar escritório",
+      "grupo": "Escritório",
+      "destino candidato": "/escritorio/criar",
+      "forma": "página/estado",
+      "item": "AJ-18",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "office_created",
+      "estado": "0",
+      "nome": "Advogado · Criar escritório · estado 0",
+      "grupo": "Escritório",
+      "destino candidato": "/escritorio/criar",
+      "forma": "página/estado",
+      "item": "AJ-18",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "office_home",
+      "estado": "0",
+      "nome": "Sem escritório",
+      "grupo": "Escritório",
+      "destino candidato": "/escritorio",
+      "forma": "página/estado",
+      "item": "AJ-18",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "office_home",
+      "estado": "1",
+      "nome": "Convite pendente",
+      "grupo": "Escritório",
+      "destino candidato": "/escritorio",
+      "forma": "página/estado",
+      "item": "AJ-18",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "office_home",
+      "estado": "2",
+      "nome": "Vínculo ativo",
+      "grupo": "Escritório",
+      "destino candidato": "/escritorio",
+      "forma": "página/estado",
+      "item": "AJ-18",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "office_home",
+      "estado": "3",
+      "nome": "Vínculo suspenso",
+      "grupo": "Escritório",
+      "destino candidato": "/escritorio",
+      "forma": "página/estado",
+      "item": "AJ-18",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "office_home",
+      "estado": "8",
+      "nome": "Escritório · apresentação alternativa",
+      "grupo": "Escritório",
+      "destino candidato": "/escritorio",
+      "forma": "página/estado",
+      "item": "AJ-18",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "office_data",
+      "estado": "0",
+      "nome": "Dados do escritório",
+      "grupo": "Escritório",
+      "destino candidato": "/escritorio",
+      "forma": "página/estado",
+      "item": "AJ-18",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "office_data",
+      "estado": "1",
+      "nome": "Dados do escritório · menu aberto",
+      "grupo": "Escritório",
+      "destino candidato": "/escritorio",
+      "forma": "página/estado",
+      "item": "AJ-18",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "office_edit",
+      "estado": "0",
+      "nome": "Advogado · Editar escritório · estado 0",
+      "grupo": "Escritório",
+      "destino candidato": "/escritorio",
+      "forma": "página/estado",
+      "item": "AJ-18",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "office_saved",
+      "estado": "0",
+      "nome": "Advogado · Editar escritório · estado 0",
+      "grupo": "Escritório",
+      "destino candidato": "/escritorio",
+      "forma": "página/estado",
+      "item": "AJ-18",
+      "cobertura": "destino existente; comportamento não homologado"
+    }
+  ],
+  "jornadas_relacionadas": [
+    {
+      "id": "A10",
+      "caminho": "A10.01"
+    },
+    {
+      "id": "A10",
+      "caminho": "A10.02"
+    },
+    {
+      "id": "A10",
+      "caminho": "A10.03"
+    },
+    {
+      "id": "A10",
+      "caminho": "A10.04"
+    },
+    {
+      "id": "A10",
+      "caminho": "A10.05"
+    },
+    {
+      "id": "A10",
+      "caminho": "A10.06"
+    },
+    {
+      "id": "A11",
+      "caminho": "A11.01"
+    },
+    {
+      "id": "A11",
+      "caminho": "A11.02"
+    },
+    {
+      "id": "A11",
+      "caminho": "A11.03"
+    }
+  ]
+}

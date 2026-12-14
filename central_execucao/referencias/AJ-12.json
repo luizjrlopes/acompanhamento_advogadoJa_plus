@@ -1,0 +1,595 @@
+{
+  "item": "AJ-12",
+  "fonte": "controle/04_Questionario/data.json",
+  "hash_questionario": "242ee959d0df52858fa845119dad0b6ba63d651d0a21262727bb41cad4e75005",
+  "decisoes": {
+    "Q033": [
+      {
+        "id": "DEC-SOL-003",
+        "category": "produto",
+        "title": "Ciclo único de solicitação e atendimento",
+        "status": "approved",
+        "date": "2026-12-11",
+        "sourceRefs": [
+          "Q033",
+          "Q040"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Um registro compartilhado com seis estados: Pendente, Aceita, Recusada, Cancelada, Encerrada e Expirada. Aceita equivale a atendimento em andamento, sem segunda ação.",
+        "rules": [
+          "Pendente → Aceita ou Recusada por advogado; Pendente → Cancelada por cliente; Pendente → Expirada ao atingir prazo. Aceita → Encerrada por cliente ou advogado. Estados finais não reabrem; nova solicitação tem novo ID.",
+          "Cancelar somente antes do aceite e dentro do prazo; após aceite utilizar encerramento. Registrar data, horário e responsável de cada mudança (sistema na expiração). Encerrar na plataforma não encerra necessariamente relação jurídica externa.",
+          "HTML/JSON/JS: máquina de estados local e permissões simuladas. React/Node/MongoDB: registro único, atualizações atômicas e índices. Flutter/Firebase: documento único por solicitação, UI em Dart, validação confiável de transições e FCM por evento.",
+          "Expiração complementa Q033 por aprovação da Q034; não criar segundo registro de atendimento nem reabrir estado final. A regra detalhada de motivo/notificação de encerramento segue Q041; conflitos concorrentes seguem Q043."
+        ],
+        "acceptance": [
+          "Testar matriz completa de transições permitidas/proibidas, papéis, ações concorrentes, contato após aceite, estado final e novo ID; verificar expiração e histórico nas duas áreas."
+        ],
+        "notes": ""
+      },
+      {
+        "id": "DEC-SOL-004",
+        "category": "produto",
+        "title": "Expiração de solicitações sem resposta",
+        "status": "approved",
+        "date": "2026-12-11",
+        "sourceRefs": [
+          "Q034",
+          "Q033",
+          "Q040"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Contato prioritário expira em 30 minutos; Consultoria em 24 horas. Sem aceite dentro do prazo, a solicitação pendente fica Expirada e permite novo envio.",
+        "rules": [
+          "Enviar notificação imediata, sem lembretes periódicos. Armazenar horário de expiração a partir da criação confiável. No instante em que agora >= expiresAt, a pendente é efetivamente Expirada; bloquear aceite fora do prazo.",
+          "Contagem regressiva no dispositivo, sem consultas contínuas. Não exigir tarefa a cada minuto; calcular estado efetivo sob demanda e materializar quando necessário, preservando histórico e instante efetivo de expiração. Liberar atomicamente a chave ativa para novo pedido.",
+          "HTML/JSON/JS: relógio simulado e cálculo local. React/Node/MongoDB: React calcula exibição; Node valida prazo pela hora confiável. Flutter/Firebase: Dart calcula exibição; regra/serviço confiável valida prazo e transição, sem confiar no relógio do aparelho."
+        ],
+        "acceptance": [
+          "Testar 29min59s/30min/30min01s e 23h59min59s/24h/24h01s; tentativa de aceite no limite e depois, app fechado, relógio local alterado e nova criação após expiração; histórico permanece e nenhuma leitura por segundo."
+        ],
+        "notes": "Substitui a proposta rejeitada de lembretes sem expiração. Não implica notificação de expiração por tarefa agendada, que não foi aprovada."
+      }
+    ],
+    "Q036": [
+      {
+        "id": "DEC-SOL-006",
+        "category": "seguranca",
+        "title": "Autorização bilateral por canal",
+        "status": "approved",
+        "date": "2026-12-11",
+        "sourceRefs": [
+          "Q036"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Somente liberar canais mutuamente autorizados após aceite. Exigir pelo menos um canal em comum tanto no envio quanto no aceite; nunca selecionar automaticamente.",
+        "rules": [
+          "WhatsApp, ligação e e-mail permanecem opcionais no cadastro (DEC-CLI-001). Antes do envio, exibir somente os tipos disponibilizados pelo advogado, nunca os dados de contato.",
+          "Sem interseção, informar incompatibilidade e permitir autorização explícita de canal compatível. Revalidar interseção no aceite; disponibilizar às duas partes exclusivamente os dados dos canais em comum.",
+          "HTML/JSON/JS: calcular interseção localmente. React/Node/MongoDB: calcular no React e validar no backend. Flutter/Firebase: calcular em Dart a partir dos dados disponíveis sem leitura por seleção; validar no ambiente confiável antes da liberação, proteger documentos privados.",
+          "Não expor CPF/endereço residencial. A plataforma controla liberação dos dados, não o uso externo de número já conhecido."
+        ],
+        "acceptance": [
+          "Testar todas as combinações de subconjuntos de WhatsApp/ligação/e-mail para ambas as partes (8 × 8); somente interseção não vazia permite envio/aceite. Testar mudança de autorização antes do aceite, acesso direto por terceiros, ausência de pré-seleção e nenhum dado antes do aceite."
+        ],
+        "notes": "Preferências de cadastro não equivalem a autorização automática de atendimento. Não confundir site/redes sociais com os três canais de contato aprovados."
+      }
+    ],
+    "Q039": [
+      {
+        "id": "DEC-SOL-008",
+        "category": "produto",
+        "title": "Recusa privada",
+        "status": "approved",
+        "date": "2026-12-12",
+        "sourceRefs": [
+          "Q039",
+          "Aprovação em conversa de 2026-12-12"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Motivo obrigatório e privado ao advogado responsável; cliente recebe aviso genérico e pode buscar outro profissional.",
+        "rules": [
+          "Opções: Não atuo nesta matéria; Indisponibilidade de agenda; Conflito de interesse; Outro motivo.",
+          "Recusa final distinta da expiração; impedir recusar solicitação expirada.",
+          "Paridade: HTML/JSON/JS simulação local; React/Node/MongoDB validação autoritativa e operações atômicas quando necessárias; Flutter/Firebase validação confiável e cache seguro. Preservar visual, evitar polling e duplicação. Aplicar DEC-ARQ-001/002/003/004 e testes de publicação; implementação e testes funcionais pendentes."
+        ],
+        "acceptance": [
+          "Recusa sem motivo bloqueada; motivo invisível ao cliente; aviso único; expirada não pode ser recusada."
+        ],
+        "notes": ""
+      }
+    ],
+    "Q040": [
+      {
+        "id": "DEC-SOL-003",
+        "category": "produto",
+        "title": "Ciclo único de solicitação e atendimento",
+        "status": "approved",
+        "date": "2026-12-11",
+        "sourceRefs": [
+          "Q033",
+          "Q040"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Um registro compartilhado com seis estados: Pendente, Aceita, Recusada, Cancelada, Encerrada e Expirada. Aceita equivale a atendimento em andamento, sem segunda ação.",
+        "rules": [
+          "Pendente → Aceita ou Recusada por advogado; Pendente → Cancelada por cliente; Pendente → Expirada ao atingir prazo. Aceita → Encerrada por cliente ou advogado. Estados finais não reabrem; nova solicitação tem novo ID.",
+          "Cancelar somente antes do aceite e dentro do prazo; após aceite utilizar encerramento. Registrar data, horário e responsável de cada mudança (sistema na expiração). Encerrar na plataforma não encerra necessariamente relação jurídica externa.",
+          "HTML/JSON/JS: máquina de estados local e permissões simuladas. React/Node/MongoDB: registro único, atualizações atômicas e índices. Flutter/Firebase: documento único por solicitação, UI em Dart, validação confiável de transições e FCM por evento.",
+          "Expiração complementa Q033 por aprovação da Q034; não criar segundo registro de atendimento nem reabrir estado final. A regra detalhada de motivo/notificação de encerramento segue Q041; conflitos concorrentes seguem Q043."
+        ],
+        "acceptance": [
+          "Testar matriz completa de transições permitidas/proibidas, papéis, ações concorrentes, contato após aceite, estado final e novo ID; verificar expiração e histórico nas duas áreas."
+        ],
+        "notes": ""
+      },
+      {
+        "id": "DEC-SOL-004",
+        "category": "produto",
+        "title": "Expiração de solicitações sem resposta",
+        "status": "approved",
+        "date": "2026-12-11",
+        "sourceRefs": [
+          "Q034",
+          "Q033",
+          "Q040"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Contato prioritário expira em 30 minutos; Consultoria em 24 horas. Sem aceite dentro do prazo, a solicitação pendente fica Expirada e permite novo envio.",
+        "rules": [
+          "Enviar notificação imediata, sem lembretes periódicos. Armazenar horário de expiração a partir da criação confiável. No instante em que agora >= expiresAt, a pendente é efetivamente Expirada; bloquear aceite fora do prazo.",
+          "Contagem regressiva no dispositivo, sem consultas contínuas. Não exigir tarefa a cada minuto; calcular estado efetivo sob demanda e materializar quando necessário, preservando histórico e instante efetivo de expiração. Liberar atomicamente a chave ativa para novo pedido.",
+          "HTML/JSON/JS: relógio simulado e cálculo local. React/Node/MongoDB: React calcula exibição; Node valida prazo pela hora confiável. Flutter/Firebase: Dart calcula exibição; regra/serviço confiável valida prazo e transição, sem confiar no relógio do aparelho."
+        ],
+        "acceptance": [
+          "Testar 29min59s/30min/30min01s e 23h59min59s/24h/24h01s; tentativa de aceite no limite e depois, app fechado, relógio local alterado e nova criação após expiração; histórico permanece e nenhuma leitura por segundo."
+        ],
+        "notes": "Substitui a proposta rejeitada de lembretes sem expiração. Não implica notificação de expiração por tarefa agendada, que não foi aprovada."
+      }
+    ],
+    "Q041": [
+      {
+        "id": "DEC-SOL-009",
+        "category": "produto",
+        "title": "Encerramento bilateral independente",
+        "status": "approved",
+        "date": "2026-12-12",
+        "sourceRefs": [
+          "Q041",
+          "Aprovação em conversa de 2026-12-12"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Qualquer parte encerra atendimento aceito de forma independente, com motivo e observação opcionais e privados.",
+        "rules": [
+          "Notificação genérica única à outra parte; mesmo ID e histórico de ambas; encerramento na plataforma não encerra necessariamente contrato jurídico.",
+          "Reutilizar cinco motivos existentes do cliente; no advogado preservar confirmação, seletor opcional com componentes existentes.",
+          "Paridade: HTML/JSON/JS simulação local; React/Node/MongoDB validação autoritativa e operações atômicas quando necessárias; Flutter/Firebase validação confiável e cache seguro. Preservar visual, evitar polling e duplicação. Aplicar DEC-ARQ-001/002/003/004 e testes de publicação; implementação e testes funcionais pendentes."
+        ],
+        "acceptance": [
+          "Encerramento por cada parte e concorrente; privacidade; histórico único e aviso único."
+        ],
+        "notes": ""
+      }
+    ],
+    "Q043": [
+      {
+        "id": "DEC-SOL-011",
+        "category": "produto",
+        "title": "Concorrência de transições",
+        "status": "approved",
+        "date": "2026-12-12",
+        "sourceRefs": [
+          "Q043",
+          "Aprovação em conversa de 2026-12-12"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Primeira operação válida confirmada pelo servidor prevalece.",
+        "rules": [
+          "Controle otimista de versão; validar prazo/estado no servidor; atualizar interface em conflito com alertas existentes.",
+          "Paridade: HTML/JSON/JS simulação local; React/Node/MongoDB validação autoritativa e operações atômicas quando necessárias; Flutter/Firebase validação confiável e cache seguro. Preservar visual, evitar polling e duplicação. Aplicar DEC-ARQ-001/002/003/004 e testes de publicação; implementação e testes funcionais pendentes."
+        ],
+        "acceptance": [
+          "Aceite versus cancelamento, expiração no limite e encerramentos concorrentes."
+        ],
+        "notes": ""
+      }
+    ]
+  },
+  "perguntas": [
+    {
+      "id": "Q033",
+      "question": "Como mapear os estados de uma solicitação única entre Cliente e Advogado e distinguir solicitação de atendimento?",
+      "approvedRefs": [
+        "DEC-SOL-003",
+        "DEC-SOL-004"
+      ],
+      "pages": [
+        "client_requests",
+        "client_request_detail",
+        "lawyer_atendimentos",
+        "lawyer_solicitacoes_recebidas",
+        "requests_accepted",
+        "ongoing",
+        "requests_refused"
+      ],
+      "journeys": [
+        "A03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "A05",
+        "A06",
+        "A07",
+        "H01"
+      ]
+    },
+    {
+      "id": "Q036",
+      "question": "Após o aceite, quais canais e dados de contato devem ser liberados para cada parte?",
+      "approvedRefs": [
+        "DEC-SOL-006"
+      ],
+      "pages": [
+        "lawyer_aceitar_contato",
+        "accepted",
+        "lawyer_contato_liberado",
+        "client_contacts",
+        "client_request_detail"
+      ],
+      "journeys": [
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "A05",
+        "H01"
+      ]
+    },
+    {
+      "id": "Q039",
+      "question": "O motivo da recusa deve ser obrigatório e qual parte dele pode ser exibida ao Cliente?",
+      "approvedRefs": [
+        "DEC-SOL-008"
+      ],
+      "pages": [
+        "lawyer_recusar_solicitacao",
+        "refused",
+        "requests_refused",
+        "client_request_detail"
+      ],
+      "journeys": [
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "A07",
+        "H01"
+      ]
+    },
+    {
+      "id": "Q040",
+      "question": "Em quais estados Cancelar solicitação deve estar disponível, e o que ocorre depois do aceite?",
+      "approvedRefs": [
+        "DEC-SOL-003",
+        "DEC-SOL-004"
+      ],
+      "pages": [
+        "cancel_confirm",
+        "client_requests",
+        "client_request_detail",
+        "lawyer_analise_da_solicitacao"
+      ],
+      "journeys": [
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "A05",
+        "A06",
+        "A07",
+        "A14",
+        "H01"
+      ]
+    },
+    {
+      "id": "Q041",
+      "question": "Como registrar motivo de encerramento e notificar a outra parte, mantendo o direito de ambas encerrarem?",
+      "approvedRefs": [
+        "DEC-SOL-009"
+      ],
+      "pages": [
+        "request_close",
+        "close_lawyer",
+        "closed_lawyer",
+        "ongoing",
+        "client_request_detail"
+      ],
+      "journeys": [
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "A06",
+        "H01"
+      ]
+    },
+    {
+      "id": "Q043",
+      "question": "Como resolver transições concorrentes entre Cliente e Advogado?",
+      "approvedRefs": [
+        "DEC-SOL-011"
+      ],
+      "pages": [
+        "client_request_detail",
+        "lawyer_analise_da_solicitacao",
+        "accepted",
+        "refused",
+        "closed_lawyer"
+      ],
+      "journeys": [
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "A05",
+        "A06",
+        "A07",
+        "A14",
+        "H01"
+      ]
+    }
+  ],
+  "telas_estados_candidatos": [
+    {
+      "tela": "client_request_detail",
+      "estado": "0",
+      "nome": "Detalhe da solicitação · Pendente",
+      "grupo": "Cliente · pós-Home",
+      "destino candidato": "/cliente/solicitacoes/detalhe",
+      "forma": "página/modal/estado",
+      "item": "AJ-12",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "client_request_detail",
+      "estado": "1",
+      "nome": "Detalhe da solicitação · Aceita",
+      "grupo": "Cliente · pós-Home",
+      "destino candidato": "/cliente/solicitacoes/detalhe",
+      "forma": "página/modal/estado",
+      "item": "AJ-12",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "client_request_detail",
+      "estado": "2",
+      "nome": "Detalhe da solicitação · Recusada",
+      "grupo": "Cliente · pós-Home",
+      "destino candidato": "/cliente/solicitacoes/detalhe",
+      "forma": "página/modal/estado",
+      "item": "AJ-12",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "client_request_detail",
+      "estado": "3",
+      "nome": "Detalhe da solicitação · Cancelada",
+      "grupo": "Cliente · pós-Home",
+      "destino candidato": "/cliente/solicitacoes/detalhe",
+      "forma": "página/modal/estado",
+      "item": "AJ-12",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "client_request_detail",
+      "estado": "4",
+      "nome": "Detalhe da solicitação · Encerrada",
+      "grupo": "Cliente · pós-Home",
+      "destino candidato": "/cliente/solicitacoes/detalhe",
+      "forma": "página/modal/estado",
+      "item": "AJ-12",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "client_request_detail",
+      "estado": "5",
+      "nome": "Detalhe da solicitação · Avaliada",
+      "grupo": "Cliente · pós-Home",
+      "destino candidato": "/cliente/solicitacoes/detalhe",
+      "forma": "página/modal/estado",
+      "item": "AJ-12",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "client_request_detail",
+      "estado": "6",
+      "nome": "Detalhe da solicitação · Sem seleção",
+      "grupo": "Cliente · pós-Home",
+      "destino candidato": "/cliente/solicitacoes/detalhe",
+      "forma": "página/modal/estado",
+      "item": "AJ-12",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "cancel_confirm",
+      "estado": "0",
+      "nome": "Cliente · Cancelar solicitação · estado 0",
+      "grupo": "Cliente · pós-Home",
+      "destino candidato": "/cliente/solicitacoes/detalhe",
+      "forma": "página/modal/estado",
+      "item": "AJ-12",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "request_close",
+      "estado": "0",
+      "nome": "Encerrar solicitação · Solicitação aceita · exemplo",
+      "grupo": "Cliente · pós-Home",
+      "destino candidato": "/cliente/solicitacoes/detalhe",
+      "forma": "página/modal/estado",
+      "item": "AJ-12",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "lawyer_analise_da_solicitacao",
+      "estado": "0",
+      "nome": "Análise da solicitação",
+      "grupo": "Advogado · pós-Home",
+      "destino candidato": "/advogado/atendimentos/detalhe",
+      "forma": "página/modal/estado",
+      "item": "AJ-12",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "lawyer_aceitar_contato",
+      "estado": "0",
+      "nome": "Aceitar contato",
+      "grupo": "Advogado · pós-Home",
+      "destino candidato": "/advogado/atendimentos/detalhe",
+      "forma": "página/modal/estado",
+      "item": "AJ-12",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "accepted",
+      "estado": "0",
+      "nome": "Advogado · Aceitar solicitação · estado 0",
+      "grupo": "Advogado · pós-Home",
+      "destino candidato": "/advogado/atendimentos/detalhe",
+      "forma": "página/modal/estado",
+      "item": "AJ-12",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "close_lawyer",
+      "estado": "0",
+      "nome": "Advogado · Encerrar atendimento · estado 0",
+      "grupo": "Advogado · pós-Home",
+      "destino candidato": "/advogado/atendimentos/detalhe",
+      "forma": "página/modal/estado",
+      "item": "AJ-12",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "closed_lawyer",
+      "estado": "0",
+      "nome": "Advogado · Encerrar atendimento · estado 0",
+      "grupo": "Advogado · pós-Home",
+      "destino candidato": "/advogado/atendimentos/detalhe",
+      "forma": "página/modal/estado",
+      "item": "AJ-12",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "ongoing",
+      "estado": "0",
+      "nome": "Advogado · Em andamento · estado 0",
+      "grupo": "Advogado · pós-Home",
+      "destino candidato": "/advogado/atendimentos/detalhe",
+      "forma": "página/modal/estado",
+      "item": "AJ-12",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "lawyer_recusar_solicitacao",
+      "estado": "0",
+      "nome": "Recusar solicitação",
+      "grupo": "Advogado · pós-Home",
+      "destino candidato": "/advogado/atendimentos/detalhe",
+      "forma": "página/modal/estado",
+      "item": "AJ-12",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "refused",
+      "estado": "0",
+      "nome": "Advogado · Recusar solicitação · estado 0",
+      "grupo": "Advogado · pós-Home",
+      "destino candidato": "/advogado/atendimentos/detalhe",
+      "forma": "página/modal/estado",
+      "item": "AJ-12",
+      "cobertura": "destino existente; comportamento não homologado"
+    }
+  ],
+  "jornadas_relacionadas": [
+    {
+      "id": "A05",
+      "caminho": "A05.01"
+    },
+    {
+      "id": "A06",
+      "caminho": "A06.01"
+    },
+    {
+      "id": "A06",
+      "caminho": "A06.03"
+    },
+    {
+      "id": "A07",
+      "caminho": "A07.01"
+    },
+    {
+      "id": "A14",
+      "caminho": "A14.06"
+    },
+    {
+      "id": "C04",
+      "caminho": "C04.01"
+    },
+    {
+      "id": "C05",
+      "caminho": "C05.01"
+    },
+    {
+      "id": "C06",
+      "caminho": "C06.02"
+    },
+    {
+      "id": "C06",
+      "caminho": "C06.03"
+    },
+    {
+      "id": "C07",
+      "caminho": "C07.01"
+    },
+    {
+      "id": "C07",
+      "caminho": "C07.02"
+    },
+    {
+      "id": "C08",
+      "caminho": "C08.01"
+    },
+    {
+      "id": "H01",
+      "caminho": "H01.01"
+    },
+    {
+      "id": "H01",
+      "caminho": "H01.02"
+    }
+  ]
+}

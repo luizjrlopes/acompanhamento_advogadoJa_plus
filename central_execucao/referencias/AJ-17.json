@@ -1,0 +1,277 @@
+{
+  "item": "AJ-17",
+  "fonte": "controle/04_Questionario/data.json",
+  "hash_questionario": "242ee959d0df52858fa845119dad0b6ba63d651d0a21262727bb41cad4e75005",
+  "decisoes": {
+    "Q064": [
+      {
+        "id": "DEC-PLA-004",
+        "category": "produto",
+        "title": "Renovação e cancelamento",
+        "status": "approved",
+        "date": "2026-12-12",
+        "sourceRefs": [
+          "Q064",
+          "Aprovação em conversa de 2026-12-12"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Cancelamento comum a qualquer momento, sem suporte; manter benefícios até fim do período pago.",
+        "rules": [
+          "Cartão automático autorizado; Pix manual; reativar após novo pagamento se vencido; preservar dados; estudante e profissional independentes.",
+          "Paridade: HTML/JSON/JS simulação local; React/Node/MongoDB validação autoritativa e operações atômicas quando necessárias; Flutter/Firebase validação confiável e cache seguro. Preservar visual, evitar polling e duplicação. Aplicar DEC-ARQ-001/002/003/004 e testes de publicação; implementação e testes funcionais pendentes."
+        ],
+        "acceptance": [
+          "Cancelar, renovar, reativar e manter outra assinatura; fim do período."
+        ],
+        "notes": "Reembolsos e contestações ainda não definidos."
+      }
+    ],
+    "Q065": [
+      {
+        "id": "DEC-PLA-005",
+        "category": "produto",
+        "title": "Vencimento e falha de cobrança",
+        "status": "approved",
+        "date": "2026-12-12",
+        "sourceRefs": [
+          "Q065",
+          "Aprovação em conversa de 2026-12-12"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Sem tolerância após vencimento; suspender benefícios pagos automaticamente.",
+        "rules": [
+          "Notificar antes do vencimento e na falha; permitir regularizar; sem outro direito válido suspender visibilidade profissional e novas solicitações; preservar atendimentos aceitos e histórico.",
+          "Estudante mantém catálogo/progresso e perde conteúdo protegido; pagamento confirmado restaura; preservar OAB, conta e demais assinaturas.",
+          "Paridade: HTML/JSON/JS simulação local; React/Node/MongoDB validação autoritativa e operações atômicas quando necessárias; Flutter/Firebase validação confiável e cache seguro. Preservar visual, evitar polling e duplicação. Aplicar DEC-ARQ-001/002/003/004 e testes de publicação; implementação e testes funcionais pendentes."
+        ],
+        "acceptance": [
+          "Vencimento exato, falha, outra assinatura válida, continuidade de atendimento, restauração."
+        ],
+        "notes": "Antecedência do lembrete não definida na conversa; definir antes de implementar."
+      }
+    ],
+    "Q066": [
+      {
+        "id": "DEC-PLA-006",
+        "category": "produto",
+        "title": "Histórico financeiro",
+        "status": "approved",
+        "date": "2026-12-12",
+        "sourceRefs": [
+          "Q066",
+          "Aprovação em conversa de 2026-12-12"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Histórico automático acessível mesmo após vencimento.",
+        "rules": [
+          "Plano, valor, forma, data, vigência, status, comprovante do provedor quando disponível, cancelamentos e reembolsos; guardar dados essenciais e referências, sem duplicar documentos.",
+          "Paridade: HTML/JSON/JS simulação local; React/Node/MongoDB validação autoritativa e operações atômicas quando necessárias; Flutter/Firebase validação confiável e cache seguro. Preservar visual, evitar polling e duplicação. Aplicar DEC-ARQ-001/002/003/004 e testes de publicação; implementação e testes funcionais pendentes."
+        ],
+        "acceptance": [
+          "Histórico após vencimento, comprovante indisponível, acesso de terceiros bloqueado."
+        ],
+        "notes": "Retenção e emissão fiscal pendentes."
+      }
+    ],
+    "Q071": [
+      {
+        "id": "DEC-EDU-004",
+        "category": "produto",
+        "title": "Preservação de registros acadêmicos",
+        "status": "approved",
+        "date": "2026-12-12",
+        "sourceRefs": [
+          "Q071",
+          "Aprovação em conversa de 2026-12-12"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Preservar histórico e progresso após cancelamento/vencimento; reativação sem nova comprovação.",
+        "rules": [
+          "Catálogo disponível; restringir funcionalidades exclusivas e aulas após vigência; respeitar direitos independentes contratualmente previstos; sem exclusão automática por cancelamento.",
+          "Paridade: HTML/JSON/JS simulação local; React/Node/MongoDB validação autoritativa e operações atômicas quando necessárias; Flutter/Firebase validação confiável e cache seguro. Preservar visual, evitar polling e duplicação. Aplicar DEC-ARQ-001/002/003/004 e testes de publicação; implementação e testes funcionais pendentes."
+        ],
+        "acceptance": [
+          "Cancelar, vencer, reativar, recuperar progresso e respeitar acesso independente."
+        ],
+        "notes": "Recuperação depende da integração."
+      }
+    ]
+  },
+  "perguntas": [
+    {
+      "id": "Q064",
+      "question": "Quais regras de renovação, cancelamento e reativação governam os planos contratados?",
+      "approvedRefs": [
+        "DEC-PLA-004"
+      ],
+      "pages": [
+        "student_subscription",
+        "lawyer_assinatura",
+        "student_history",
+        "lawyer_historico_de_assinatura"
+      ],
+      "journeys": [
+        "C10",
+        "C11",
+        "A09",
+        "A12",
+        "H01"
+      ]
+    },
+    {
+      "id": "Q065",
+      "question": "Como tratar vencimento, falha de cobrança e eventual tolerância nos benefícios pagos?",
+      "approvedRefs": [
+        "DEC-PLA-005"
+      ],
+      "pages": [
+        "lawyer_assinatura",
+        "student_subscription",
+        "student_access"
+      ],
+      "journeys": [
+        "C10",
+        "C11",
+        "A09",
+        "A12",
+        "H01"
+      ]
+    },
+    {
+      "id": "Q066",
+      "question": "Quais informações e documentos o histórico de assinatura deve conservar e disponibilizar?",
+      "approvedRefs": [
+        "DEC-PLA-006"
+      ],
+      "pages": [
+        "lawyer_historico_de_assinatura",
+        "student_history"
+      ],
+      "journeys": [
+        "C11",
+        "A09",
+        "A12"
+      ]
+    },
+    {
+      "id": "Q071",
+      "question": "Quais registros acadêmicos permanecem acessíveis após vencimento ou cancelamento do plano?",
+      "approvedRefs": [
+        "DEC-EDU-004"
+      ],
+      "pages": [
+        "student_access",
+        "student_home",
+        "student_courses"
+      ],
+      "journeys": [
+        "C11",
+        "A12"
+      ]
+    }
+  ],
+  "telas_estados_candidatos": [
+    {
+      "tela": "student_subscription",
+      "estado": "0",
+      "nome": "Sem plano",
+      "grupo": "Estudante",
+      "destino candidato": "/planos",
+      "forma": "aba",
+      "item": "AJ-17",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "student_subscription",
+      "estado": "1",
+      "nome": "Pagamento pendente",
+      "grupo": "Estudante",
+      "destino candidato": "/planos",
+      "forma": "aba",
+      "item": "AJ-17",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "student_subscription",
+      "estado": "2",
+      "nome": "Plano ativo",
+      "grupo": "Estudante",
+      "destino candidato": "/planos",
+      "forma": "aba",
+      "item": "AJ-17",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "student_subscription",
+      "estado": "3",
+      "nome": "Plano vencido",
+      "grupo": "Estudante",
+      "destino candidato": "/planos",
+      "forma": "aba",
+      "item": "AJ-17",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "lawyer_assinatura",
+      "estado": "0",
+      "nome": "Assinatura",
+      "grupo": "Advogado · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "aba",
+      "item": "AJ-17",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "lawyer_historico_de_assinatura",
+      "estado": "0",
+      "nome": "Histórico de assinatura",
+      "grupo": "Advogado · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "aba",
+      "item": "AJ-17",
+      "cobertura": "destino existente; comportamento não homologado"
+    }
+  ],
+  "jornadas_relacionadas": [
+    {
+      "id": "A09",
+      "caminho": "A09.03"
+    },
+    {
+      "id": "A09",
+      "caminho": "A09.04"
+    },
+    {
+      "id": "A09",
+      "caminho": "A09.05"
+    },
+    {
+      "id": "A09",
+      "caminho": "A09.06"
+    },
+    {
+      "id": "A12",
+      "caminho": "A12.04"
+    },
+    {
+      "id": "C10",
+      "caminho": "C10.04"
+    },
+    {
+      "id": "C11",
+      "caminho": "C11.04"
+    },
+    {
+      "id": "H01",
+      "caminho": "H01.03"
+    }
+  ]
+}

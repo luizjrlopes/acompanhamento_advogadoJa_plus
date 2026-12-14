@@ -1,0 +1,328 @@
+{
+  "item": "AJ-19",
+  "fonte": "controle/04_Questionario/data.json",
+  "hash_questionario": "242ee959d0df52858fa845119dad0b6ba63d651d0a21262727bb41cad4e75005",
+  "decisoes": {
+    "Q073": [
+      {
+        "id": "DEC-ESC-003",
+        "category": "seguranca",
+        "title": "Vínculo exclusivo e papéis do escritório",
+        "status": "approved",
+        "date": "2026-12-08",
+        "sourceRefs": [
+          "Q073",
+          "A10/A11"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Cada advogado pode ter somente um vínculo ativo de escritório por vez, como proprietário, administrador ou integrante; todos com OAB validada.",
+        "rules": [
+          "Encerrar vínculo anterior antes de ingressar em outro."
+        ],
+        "acceptance": [
+          "Impedir segundo vínculo ativo inclusive em concorrência."
+        ],
+        "notes": "Matriz granular, saída do proprietário e transferência não aprovadas (Q075)."
+      }
+    ],
+    "Q074": [
+      {
+        "id": "DEC-ESC-004",
+        "category": "jornadas",
+        "title": "Convite por OAB e ingresso automático em 72 horas",
+        "status": "approved",
+        "date": "2026-12-08",
+        "sourceRefs": [
+          "Q074",
+          "A10/A11"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Convite por número da OAB + UF (principal ou suplementar validada) e e-mail, válido por 72 horas a partir do envio; ingresso automático quando requisitos são atendidos dentro do prazo.",
+        "rules": [
+          "Aceitar convite a pessoa ainda não cadastrada; encaminhar para cadastro/onboarding. Conta existente pode receber notificação interna.",
+          "Não exigir CPF para convidar; vínculo definitivo referencia ID interno do advogado.",
+          "Exigir inscrição correspondente validada, OAB principal validada para acesso profissional e ausência de outro vínculo ativo.",
+          "Convite expirado ou cancelado não gera vínculo. Reenvio inicia novo prazo de 72 horas; se validação demorar, requer novo convite.",
+          "Sem aceite manual adicional para efetivar ingresso."
+        ],
+        "acceptance": [
+          "Testar não cadastrado, já validado, inscrição suplementar, expiração, cancelamento, reenvio, inscrição divergente e vínculo concorrente."
+        ],
+        "notes": "Permissões detalhadas de envio e gestão de integrantes permanecem para Q075. Como proteção técnica a validar, ingresso deve exigir identidade autenticada e vínculo inequívoco com inscrição validada; não confiar no e-mail ou número isolado."
+      }
+    ],
+    "Q075": [
+      {
+        "id": "DEC-ESC-005",
+        "category": "produto",
+        "title": "Hierarquia de escritório",
+        "status": "approved",
+        "date": "2026-12-12",
+        "sourceRefs": [
+          "Q075",
+          "Aprovação em conversa de 2026-12-12"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Proprietário controla gestão e define administradores; administrador autorizado gerencia equipe, convites e distribuição; integrante gerencia próprios atendimentos e pode sair.",
+        "rules": [
+          "Proprietário só sai após transferência para advogado elegível ou encerramento; preservar histórico; operações auditáveis e automatizadas.",
+          "Paridade: HTML/JSON/JS simulação local; React/Node/MongoDB validação autoritativa e operações atômicas quando necessárias; Flutter/Firebase validação confiável e cache seguro. Preservar visual, evitar polling e duplicação. Aplicar DEC-ARQ-001/002/003/004 e testes de publicação; implementação e testes funcionais pendentes."
+        ],
+        "acceptance": [
+          "Permissões por papel, saída, transferência e encerramento."
+        ],
+        "notes": ""
+      }
+    ],
+    "Q077": [
+      {
+        "id": "DEC-ESC-007",
+        "category": "produto",
+        "title": "Permissões de solicitações",
+        "status": "approved",
+        "date": "2026-12-12",
+        "sourceRefs": [
+          "Q077",
+          "Aprovação em conversa de 2026-12-12"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Acesso mínimo por função e responsabilidade, com autorização no backend.",
+        "rules": [
+          "Proprietário e administrador autorizado só dados necessários à gestão; integrantes somente próprias solicitações; designado analisa dados necessários; contatos após aceite e autorização bilateral.",
+          "Redistribuição/desligamento revogam permissões correspondentes; preservar histórico pertinente; auditoria de acessos e alterações relevantes.",
+          "Paridade: HTML/JSON/JS simulação local; React/Node/MongoDB validação autoritativa e operações atômicas quando necessárias; Flutter/Firebase validação confiável e cache seguro. Preservar visual, evitar polling e duplicação. Aplicar DEC-ARQ-001/002/003/004 e testes de publicação; implementação e testes funcionais pendentes."
+        ],
+        "acceptance": [
+          "Acesso direto indevido, antes/depois do aceite, redistribuição, desligamento e auditoria."
+        ],
+        "notes": ""
+      }
+    ]
+  },
+  "perguntas": [
+    {
+      "id": "Q073",
+      "question": "Quantos vínculos ativos de escritório e quais papéis são permitidos?",
+      "approvedRefs": [
+        "DEC-ESC-003"
+      ],
+      "pages": [
+        "office_link",
+        "office_home",
+        "office_equipe_juridica",
+        "office_member",
+        "office_team_full",
+        "office_overview_team"
+      ],
+      "journeys": [
+        "A10",
+        "A11"
+      ]
+    },
+    {
+      "id": "Q074",
+      "question": "Qual regra de convite e ingresso em escritório foi aprovada?",
+      "approvedRefs": [
+        "DEC-ESC-004"
+      ],
+      "pages": [
+        "office_adicionar_advogado",
+        "office_invited",
+        "office_invites",
+        "office_invitation",
+        "office_rejected"
+      ],
+      "journeys": [
+        "A10",
+        "A11"
+      ]
+    },
+    {
+      "id": "Q075",
+      "question": "Quais operações cada papel do escritório pode executar, incluindo saída e último responsável?",
+      "approvedRefs": [
+        "DEC-ESC-005"
+      ],
+      "pages": [
+        "office_member",
+        "office_equipe_juridica",
+        "office_team_full",
+        "office_overview_team"
+      ],
+      "journeys": [
+        "A10"
+      ]
+    },
+    {
+      "id": "Q077",
+      "question": "Quem pode acessar os dados de uma solicitação vinculada ao escritório antes e depois de sua atribuição?",
+      "approvedRefs": [
+        "DEC-ESC-007"
+      ],
+      "pages": [
+        "office_home",
+        "office_overview_distribution",
+        "lawyer_analise_da_solicitacao"
+      ],
+      "journeys": [
+        "A05",
+        "A06",
+        "A07",
+        "A10",
+        "A11",
+        "A14",
+        "H01"
+      ]
+    }
+  ],
+  "telas_estados_candidatos": [
+    {
+      "tela": "office_equipe_juridica",
+      "estado": "0",
+      "nome": "Equipe jurídica",
+      "grupo": "Escritório",
+      "destino candidato": "/escritorio",
+      "forma": "aba/estado",
+      "item": "AJ-19",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "office_adicionar_advogado",
+      "estado": "0",
+      "nome": "Adicionar advogado",
+      "grupo": "Escritório",
+      "destino candidato": "/escritorio/convidar",
+      "forma": "página/estado",
+      "item": "AJ-19",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "office_invited",
+      "estado": "0",
+      "nome": "Advogado · Equipe jurídica · estado 0",
+      "grupo": "Escritório",
+      "destino candidato": "/escritorio/convidar",
+      "forma": "página/estado",
+      "item": "AJ-19",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "office_member",
+      "estado": "0",
+      "nome": "Advogado · Dados do integrante · estado 0",
+      "grupo": "Escritório",
+      "destino candidato": "/escritorio",
+      "forma": "aba/estado",
+      "item": "AJ-19",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "office_invites",
+      "estado": "0",
+      "nome": "Convites",
+      "grupo": "Escritório",
+      "destino candidato": "/escritorio",
+      "forma": "aba/estado",
+      "item": "AJ-19",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "office_invites",
+      "estado": "1",
+      "nome": "Convites · menu aberto",
+      "grupo": "Escritório",
+      "destino candidato": "/escritorio",
+      "forma": "aba/estado",
+      "item": "AJ-19",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "office_overview_team",
+      "estado": "0",
+      "nome": "Equipe jurídica",
+      "grupo": "Escritório",
+      "destino candidato": "/escritorio",
+      "forma": "aba/estado",
+      "item": "AJ-19",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "office_overview_team",
+      "estado": "1",
+      "nome": "Equipe jurídica · menu aberto",
+      "grupo": "Escritório",
+      "destino candidato": "/escritorio",
+      "forma": "aba/estado",
+      "item": "AJ-19",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "office_team_full",
+      "estado": "0",
+      "nome": "Advogado · Integrantes · estado 0",
+      "grupo": "Escritório",
+      "destino candidato": "/escritorio",
+      "forma": "aba/estado",
+      "item": "AJ-19",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "office_rejected",
+      "estado": "0",
+      "nome": "Advogado · Recusar convite · estado 0",
+      "grupo": "Escritório",
+      "destino candidato": "/escritorio",
+      "forma": "aba/estado",
+      "item": "AJ-19",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "office_invitation",
+      "estado": "0",
+      "nome": "Convite de escritório",
+      "grupo": "Escritório",
+      "destino candidato": "/escritorio",
+      "forma": "aba/estado",
+      "item": "AJ-19",
+      "cobertura": "destino existente; comportamento não homologado"
+    }
+  ],
+  "jornadas_relacionadas": [
+    {
+      "id": "A10",
+      "caminho": "A10.02"
+    },
+    {
+      "id": "A10",
+      "caminho": "A10.03"
+    },
+    {
+      "id": "A10",
+      "caminho": "A10.04"
+    },
+    {
+      "id": "A10",
+      "caminho": "A10.08"
+    },
+    {
+      "id": "A10",
+      "caminho": "A10.09"
+    },
+    {
+      "id": "A11",
+      "caminho": "A11.02"
+    },
+    {
+      "id": "A11",
+      "caminho": "A11.04"
+    }
+  ]
+}

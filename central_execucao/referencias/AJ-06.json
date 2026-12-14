@@ -1,0 +1,526 @@
+{
+  "item": "AJ-06",
+  "fonte": "controle/04_Questionario/data.json",
+  "hash_questionario": "242ee959d0df52858fa845119dad0b6ba63d651d0a21262727bb41cad4e75005",
+  "decisoes": {
+    "Q024": [
+      {
+        "id": "DEC-BUS-001",
+        "category": "produto",
+        "title": "Atualização eficiente da Home Cliente",
+        "status": "approved",
+        "date": "2026-12-11",
+        "sourceRefs": [
+          "Q024"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Ao entrar ou retornar à Home, atualizar os resultados conforme necessidade e validade dos dados, mantendo localização e filtros. Enquanto visível, atualizar disponibilidade por consultas leves a cada 30 segundos, intervalo inicial configurável, quando não houver comunicação por eventos.",
+        "rules": [
+          "Preservar mapa e lista sincronizados, posição do mapa e interação; não recriar o mapa nem buscar todos os dados em cada atualização. Carregar mapa apenas quando visível e reutilizar a instância quando possível.",
+          "Aplicar filtros imediatamente; reaproveitar coordenadas e dados válidos; suspender consultas periódicas quando em segundo plano. Falha de conexão: conservar últimos resultados e indicar desatualização.",
+          "HTML/JSON/JS: dados fictícios e atualização simulada local, sem serviço pago. React/Node/MongoDB: consulta leve de disponibilidade e busca própria, separadas da renderização do mapa. Flutter/Firebase: cache local e consulta restrita à disponibilidade necessária, sem reler dados estáticos; avaliar custo de consultas versus eventos.",
+          "Não consumir APIs externas por simples renderização ou alteração de marcadores; monitorar consumo e cotas conforme provedor.",
+          "A disponibilidade profissional é derivada da agenda/ação manual (DEC-BUS-004), sem heartbeat do advogado; a consulta leve da Home não mede presença técnica. Referência GPS segue DEC-BUS-005, sem periodicidade de localização."
+        ],
+        "acceptance": [
+          "Entrar, retornar, aplicar filtros, aguardar intervalo, colocar em segundo plano e simular falha; verificar mapa/lista e filtros preservados.",
+          "Verificar número de consultas, leituras e carregamentos do mapa; comparar alternativas por plataforma antes da produção."
+        ],
+        "notes": "Não presume fornecedor de mapas nem adoção de comunicação em tempo real. Implementação e medições pendentes."
+      }
+    ],
+    "Q025": [
+      {
+        "id": "DEC-BUS-002",
+        "category": "produto",
+        "title": "Combinação e persistência dos filtros",
+        "status": "approved",
+        "date": "2026-12-11",
+        "sourceRefs": [
+          "Q025"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Combinar áreas jurídicas por OU, tipo de atendimento e raio com os demais critérios por E, preservando filtros durante a sessão.",
+        "rules": [
+          "Aplicar filtro atualiza mapa e lista com o mesmo conjunto. Limpar restaura Todas as áreas, Todos os tipos e 10 km. Nova sessão inicia com padrões.",
+          "Exibir disponibilidade online/offline sem excluir automaticamente profissionais offline; envio e alcance conforme DEC-BUS-004 e DEC-DISP-003.",
+          "HTML/JSON/JS: filtrar dados locais. React/Node/MongoDB: filtrar localmente dados válidos quando suficientes; usar consulta própria e indexada quando necessário. Flutter/Firebase: filtrar em Dart dentro da cobertura válida do cache; consultar apenas dados regionais insuficientes ou vencidos."
+        ],
+        "acceptance": [
+          "Selecionar duas áreas e um tipo; verificar união das áreas e interseção do tipo/raio.",
+          "Navegar e voltar, limpar e iniciar nova sessão; verificar consistência mapa/lista e ausência de consultas redundantes."
+        ],
+        "notes": "Não aprova regra de solicitação a profissional offline. Preservar DEC-DISP-003: atendimento online sem limite de distância; não aplicar raio presencial como impedimento de atendimento online."
+      }
+    ],
+    "Q026": [
+      {
+        "id": "DEC-BUS-003",
+        "category": "produto",
+        "title": "Raio de busca e distância geográfica",
+        "status": "approved",
+        "date": "2026-12-11",
+        "sourceRefs": [
+          "Q026"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Manter opções 5, 10 e 20 km, com 10 km inicial. Usar distância geográfica em linha reta, sem API de rotas; sugerir ampliação explícita quando não houver resultados, sem modificar automaticamente o raio.",
+        "rules": [
+          "Respeitar raio presencial livre do profissional e DEC-DISP-003; atendimento online não tem limite de distância. Exposição e disponibilidade conforme DEC-BUS-004; recuperação de busca conforme DEC-BUS-006.",
+          "HTML/JSON/JS: cálculo local de distância com coordenadas fictícias. React/Node/MongoDB: índice geoespacial 2dsphere para busca regional; reutilizar dados válidos, calcular/ordenar localmente quando suficiente.",
+          "Flutter/Firebase: consultar apenas a região necessária com índices, mantendo cache de cobertura e validade; calcular distância em Dart (Haversine), filtrar e ordenar localmente; consultar novamente somente se insuficiente ou desatualizado. Não baixar toda a coleção para filtrar.",
+          "A estratégia de consulta regional (incluindo eventual Geohash) deve ser validada por volume, falsos positivos e leituras faturáveis; não é obrigatório usar Geohash."
+        ],
+        "acceptance": [
+          "Testar 5/10/20 km, limites de distância, ausência de resultado e ampliação explícita; validar raio presencial e elegibilidade online sem confundir distância com percurso.",
+          "Comparar resultados de referência entre as três tecnologias; verificar contagem de leituras, transferência e latência em volumes representativos."
+        ],
+        "notes": "Cache não substitui verificação de autorização ou disponibilidade atual para operações críticas. Estratégia regional final sujeita a medição."
+      }
+    ],
+    "Q027": [
+      {
+        "id": "DEC-BUS-004",
+        "category": "produto",
+        "title": "Disponibilidade para novas solicitações e notificações por evento",
+        "status": "approved",
+        "date": "2026-12-11",
+        "sourceRefs": [
+          "Q027"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Online representa disponibilidade profissional, não conexão do aplicativo. Exibir profissionais elegíveis Online e Offline; Offline impede novas solicitações, mas não interrompe atendimentos iniciados.",
+        "rules": [
+          "Aplicar DEC-DISP-001/002 e DEC-OAB-002: agenda semanal alterna estados; ação manual prevalece até próxima transição programada; OAB não validada impede Online e busca. Segundo plano, aplicativo fechado ou perda de conexão não tornam o profissional Offline.",
+          "Notificar solicitações reais por evento, com push (FCM como canal principal quando suportado), notificação interna e e-mail conforme preferências. Envio seguro pelo servidor; entrega não garantida. Não exigir app em execução nem heartbeat de presença.",
+          "HTML/JSON/JS: simular agenda, controle manual e avisos localmente. React/Node/MongoDB: persistir agenda/preferências, calcular disponibilidade sob demanda e disparar eventos. Flutter/Firebase: calcular agenda em Dart para exibição, usar cache e FCM; validar disponibilidade efetiva no ambiente confiável antes de criar solicitação.",
+          "Não gravar estados no banco a cada transição horária, nem fazer polling para detectar conexão do advogado. A atualização leve da Home em DEC-BUS-001 permanece aplicável aos clientes se não houver eventos."
+        ],
+        "acceptance": [
+          "Testar início/fim de intervalos, fuso, comando manual até próxima transição, OAB inválida, app fechado/em segundo plano, perda de rede, push desativado; verificar elegibilidade da busca e bloqueio de novo pedido Offline sem afetar atendimento existente.",
+          "Verificar que nenhuma escrita periódica ou heartbeat é necessário; medir leituras, execução do disparo e entrega por canal."
+        ],
+        "notes": "FCM não cobra por mensagem; funções, banco, infraestrutura e e-mail podem gerar custos. Não confundir disponibilidade declarada com presença técnica."
+      }
+    ],
+    "Q028": [
+      {
+        "id": "DEC-ARQ-004",
+        "category": "arquitetura",
+        "title": "Decisões sem parâmetros ou comportamentos indefinidos",
+        "status": "approved",
+        "date": "2026-12-11",
+        "sourceRefs": [
+          "Aprovação em conversa de 2026-12-11",
+          "Q028"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Não considerar uma questão concluída enquanto houver parâmetro, limite ou comportamento funcional necessário indefinido.",
+        "rules": [
+          "Definir valores iniciais, condições de fronteira e exceções; parâmetros podem ser configuráveis, mas devem possuir valor inicial aprovado. Distinguir decisão de produto de implementação e validação ainda pendentes.",
+          "Aplicar nos três ambientes, com estratégia técnica e testes reproduzíveis conforme DEC-ARQ-001/002/003 e DEC-INF-001. Não reabrir decisões já aprovadas; conciliar perguntas cobertas pela mesma regra."
+        ],
+        "acceptance": [
+          "Revisar cada nova questão e critérios de aceite: nenhum valor indispensável indefinido ou presumido; identificar claramente decisões efetivamente abertas antes de encerrá-las."
+        ],
+        "notes": "A aprovação de parâmetros não equivale a comprovação de custo/desempenho. Questões técnicas já abertas continuam abertas até decisão própria."
+      },
+      {
+        "id": "DEC-BUS-005",
+        "category": "produto",
+        "title": "Atualização da referência de localização do Cliente",
+        "status": "approved",
+        "date": "2026-12-11",
+        "sourceRefs": [
+          "Q028"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Verificar GPS somente ao abrir ou retornar ao aplicativo no contexto Cliente, se modo GPS autorizado e última medição válida tiver idade de pelo menos 5 minutos; nunca monitorar continuamente.",
+        "rules": [
+          "Antes de 5 minutos, reutilizar medição. A partir de 5 minutos, tentar obter GPS por até 10 segundos; aceitar precisão de até 100 metros. Em falha, permissão negada, precisão insuficiente ou ausência de internet/GPS, manter última referência válida.",
+          "Comparar coordenadas com referência vigente: deslocamento inferior a 500 m mantém referência; a partir de 500 m, solicitar confirmação antes de mudar. Recusa mantém referência. Validade da medição é distinta da referência confirmada.",
+          "Não verificar periodicamente com app aberto nem em segundo plano. Endereço manual permanece até alteração explícita. Atualização manual sempre disponível, independentemente dos 5 minutos.",
+          "HTML/JSON/JS: Geolocation API quando aplicável, armazenamento local e Haversine; simular permissões. React/Node/MongoDB: localização e comparação no navegador, persistir somente mudança necessária. Flutter/Firebase: GPS e Haversine em Dart, cache local, atualizar Firebase apenas quando referência mudar.",
+          "Não fazer geocodificação nem chamar API de mapas ou Firebase apenas para verificar deslocamento. Reaproveitar coordenadas segundo DEC-LOC-001/002."
+        ],
+        "acceptance": [
+          "Testar idade 4min59s/5min/5min01s, distância 499/500/501m, precisão 100m e acima, timeout 10s, autorização/negação, ausência de GPS/rede, confirmar/recusar, endereço manual e atualização manual.",
+          "Manter app aberto além de 5min e verificar zero consultas automáticas de GPS; retornar em modo GPS e verificar apenas uma tentativa elegível. Contar chamadas externas e operações no banco; nenhuma para mera comparação."
+        ],
+        "notes": ""
+      }
+    ],
+    "Q029": [
+      {
+        "id": "DEC-BUS-006",
+        "category": "produto",
+        "title": "Recuperação de busca sem resultados",
+        "status": "approved",
+        "date": "2026-12-11",
+        "sourceRefs": [
+          "Q029"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Oferecer sugestões progressivas sem alterar filtros nem executar nova busca até escolha do Cliente.",
+        "rules": [
+          "Raio 5km: sugerir 10km; raio 10km: sugerir 20km; raio 20km: sugerir revisão das áreas ou busca de atendimento online, sem limite geográfico (DEC-DISP-003). Preservar Alterar filtros.",
+          "Busca online paginada em 20 profissionais por página. Não baixar toda a coleção. Nenhum filtro muda automaticamente.",
+          "HTML/JSON/JS: gerar sugestões localmente; React/Node/MongoDB: sugestões no React e consulta indexada quando necessária; Flutter/Firebase: sugestões em Dart, cache e consulta paginada apenas quando necessária."
+        ],
+        "acceptance": [
+          "Testar resultado vazio em 5/10/20km, escolha e recusa das sugestões, busca online com mais de 20 registros, preservação dos filtros e ausência de chamadas remotas antes de ação explícita."
+        ],
+        "notes": ""
+      }
+    ],
+    "Q030": [
+      {
+        "id": "DEC-BUS-007",
+        "category": "seguranca",
+        "title": "Visibilidade do perfil profissional",
+        "status": "approved",
+        "date": "2026-12-11",
+        "sourceRefs": [
+          "Q030"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Separar dados públicos obrigatórios, públicos opcionais e privados; nunca expor contato antes de aceite e autorização bilateral.",
+        "rules": [
+          "Públicos obrigatórios: nome profissional, OAB validada, áreas, modalidades, disponibilidade e localização aproximada. OAB não validada não entra na busca.",
+          "Públicos opcionais, conforme escolha do advogado: foto, biografia, formação e experiência. Avaliações seguem Q042. Cadastro e apresentação continuam conforme DEC-CAD-007 e DEC-PRO-002.",
+          "Privados: CPF, endereço residencial, coordenadas exatas, telefone, WhatsApp, e-mail pessoal e documentos de validação. Site e redes sociais restritos até aceite; contatos somente conforme DEC-SOL-006.",
+          "HTML/JSON/JS: dados fictícios separados, permissões simuladas. React/Node/MongoDB: API retorna somente campos autorizados. Flutter/Firebase: documentos públicos e privados separados, regras específicas e cache apenas para dados públicos conforme validade."
+        ],
+        "acceptance": [
+          "Testar perfil mínimo e sem opcionais, alterações de visibilidade, tentativa direta de obter campos privados antes do aceite e por terceiros, acesso autorizado após aceite e revogação quando aplicável; inspecionar payloads e regras, não apenas UI."
+        ],
+        "notes": "Não altera obrigatoriedade de preenchimento anterior. A política detalhada de avaliações permanece Q042; Q036 define reciprocidade dos canais."
+      }
+    ],
+    "Q059": [
+      {
+        "id": "DEC-DISP-003",
+        "category": "produto",
+        "title": "Modalidades e raio presencial livre",
+        "status": "approved",
+        "date": "2026-12-08",
+        "sourceRefs": [
+          "Q059",
+          "A04"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Na V1, raio presencial definido livremente pelo advogado, sem teto de produto; online sem restrição de distância; híbrido aplica raio apenas ao presencial.",
+        "rules": [
+          "Preferências editáveis posteriormente."
+        ],
+        "acceptance": [
+          "Testar raio configurável e busca online sem limitação geográfica."
+        ],
+        "notes": ""
+      }
+    ],
+    "Q060": [
+      {
+        "id": "DEC-DISP-004",
+        "category": "produto",
+        "title": "Referência de localização profissional",
+        "status": "approved",
+        "date": "2026-12-08",
+        "sourceRefs": [
+          "Q060",
+          "A04"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Utilizar endereço profissional cadastrado, GPS ou outro endereço manual como referência do raio presencial.",
+        "rules": [
+          "Não expor publicamente coordenadas exatas."
+        ],
+        "acceptance": [
+          "Testar três origens de localização e cálculo do raio."
+        ],
+        "notes": ""
+      }
+    ]
+  },
+  "perguntas": [
+    {
+      "id": "Q024",
+      "question": "Ao entrar ou retornar à Home Cliente, quando atualizar os resultados da busca sem alterar a referência de localização nem os filtros?",
+      "approvedRefs": [
+        "DEC-BUS-001"
+      ],
+      "pages": [
+        "client_home"
+      ],
+      "journeys": [
+        "C01",
+        "C04",
+        "C06",
+        "H01",
+        "C02"
+      ]
+    },
+    {
+      "id": "Q025",
+      "question": "Como os filtros da Home devem combinar áreas e tipo de atendimento, e quando preservar a seleção?",
+      "approvedRefs": [
+        "DEC-BUS-002"
+      ],
+      "pages": [
+        "client_home",
+        "map_empty"
+      ],
+      "journeys": [
+        "C01",
+        "C04",
+        "C06",
+        "H01",
+        "C02"
+      ]
+    },
+    {
+      "id": "Q026",
+      "question": "Os raios de busca de 5, 10 e 20 km, com 10 km inicial, serão os limites de busca do Cliente na V1?",
+      "approvedRefs": [
+        "DEC-BUS-003"
+      ],
+      "pages": [
+        "client_home",
+        "radius",
+        "map_empty"
+      ],
+      "journeys": [
+        "C01",
+        "C04",
+        "C06",
+        "A04",
+        "H01",
+        "C02"
+      ]
+    },
+    {
+      "id": "Q027",
+      "question": "Com a lista ordenada por proximidade, em quais condições profissionais Offline e modalidades online entram nos resultados?",
+      "approvedRefs": [
+        "DEC-BUS-004"
+      ],
+      "pages": [
+        "client_home",
+        "professional_profile"
+      ],
+      "journeys": [
+        "C01",
+        "C04",
+        "C06",
+        "H01",
+        "C02"
+      ]
+    },
+    {
+      "id": "Q028",
+      "question": "Quando atualizar a referência de busca do Cliente depois do onboarding?",
+      "approvedRefs": [
+        "DEC-ARQ-004",
+        "DEC-BUS-005"
+      ],
+      "pages": [
+        "client_home",
+        "map_empty"
+      ],
+      "journeys": [
+        "C01",
+        "C04",
+        "C06",
+        "H01",
+        "C02"
+      ]
+    },
+    {
+      "id": "Q029",
+      "question": "Além de Alterar filtros, que recuperação oferecer quando a busca não retorna profissionais?",
+      "approvedRefs": [
+        "DEC-BUS-006"
+      ],
+      "pages": [
+        "map_empty",
+        "client_home"
+      ],
+      "journeys": [
+        "C01",
+        "C04",
+        "C06",
+        "H01",
+        "C02"
+      ]
+    },
+    {
+      "id": "Q030",
+      "question": "Quais informações do perfil público vigente são publicáveis e quais dependem de autorização ou validação?",
+      "approvedRefs": [
+        "DEC-BUS-007"
+      ],
+      "pages": [
+        "professional_profile"
+      ],
+      "journeys": [
+        "C04",
+        "C06",
+        "H01"
+      ]
+    },
+    {
+      "id": "Q059",
+      "question": "Quais modalidades e regras de raio presencial e online o profissional configura?",
+      "approvedRefs": [
+        "DEC-DISP-003"
+      ],
+      "pages": [
+        "lawyer_preferencias_de_atendimento",
+        "radius"
+      ],
+      "journeys": [
+        "A04"
+      ]
+    },
+    {
+      "id": "Q060",
+      "question": "Quais referências de localização são aceitas para o raio presencial profissional?",
+      "approvedRefs": [
+        "DEC-DISP-004"
+      ],
+      "pages": [
+        "radius",
+        "lawyer_disponibilidade",
+        "client_home"
+      ],
+      "journeys": [
+        "C01",
+        "C04",
+        "C06",
+        "A04",
+        "H01",
+        "C02"
+      ]
+    }
+  ],
+  "telas_estados_candidatos": [
+    {
+      "tela": "client_home",
+      "estado": "0",
+      "nome": "Inicial",
+      "grupo": "Jornada Cliente",
+      "destino candidato": "/cliente",
+      "forma": "página/estado",
+      "item": "AJ-06",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "client_home",
+      "estado": "2",
+      "nome": "Sem plano",
+      "grupo": "Jornada Cliente",
+      "destino candidato": "/cliente",
+      "forma": "página/estado",
+      "item": "AJ-06",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "client_home",
+      "estado": "3",
+      "nome": "Pagamento pendente",
+      "grupo": "Jornada Cliente",
+      "destino candidato": "/cliente",
+      "forma": "página/estado",
+      "item": "AJ-06",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "client_home",
+      "estado": "4",
+      "nome": "Plano ativo",
+      "grupo": "Jornada Cliente",
+      "destino candidato": "/cliente",
+      "forma": "página/estado",
+      "item": "AJ-06",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "client_home",
+      "estado": "5",
+      "nome": "Plano vencido",
+      "grupo": "Jornada Cliente",
+      "destino candidato": "/cliente",
+      "forma": "página/estado",
+      "item": "AJ-06",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "map_empty",
+      "estado": "0",
+      "nome": "Cliente · Nenhum resultado · estado 0",
+      "grupo": "Cliente · pós-Home",
+      "destino candidato": "/cliente",
+      "forma": "página/estado",
+      "item": "AJ-06",
+      "cobertura": "destino existente; comportamento não homologado"
+    }
+  ],
+  "jornadas_relacionadas": [
+    {
+      "id": "C01",
+      "caminho": "alterar"
+    },
+    {
+      "id": "C01",
+      "caminho": "manual"
+    },
+    {
+      "id": "C01",
+      "caminho": "negada"
+    },
+    {
+      "id": "C01",
+      "caminho": "principal"
+    },
+    {
+      "id": "C02",
+      "caminho": "C02.01"
+    },
+    {
+      "id": "C04",
+      "caminho": "C04.01"
+    },
+    {
+      "id": "C04",
+      "caminho": "C04.02"
+    },
+    {
+      "id": "C06",
+      "caminho": "C06.01"
+    },
+    {
+      "id": "H01",
+      "caminho": "H01.01"
+    }
+  ]
+}

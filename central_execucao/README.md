@@ -1,0 +1,39 @@
+# Central de Execução — AdvogadoJá Plus
+
+Extraia `central_execucao/` na raiz do repositório, ao lado de `aplicacoes/`. Nenhum código é substituído. Comece por [EXECUTAR.md](EXECUTAR.md).
+
+Base: ZIP AJ01–AJ04 (215 arquivos) e questionário do projeto_16 (hash `242ee959d0df52858fa845119dad0b6ba63d651d0a21262727bb41cad4e75005`), commit 26fc3e68 informado na sincronização anterior. Os 29 itens permanecem abertos; os 4 primeiros têm implementação parcial. A central não executa nem homologa código.
+
+| ID | Pacote | Estados mapeados | Critérios agrupados |
+|---|---|---:|---:|
+| AJ-01 | [Inventário, contratos e navegação](tasks/AJ01_Inventario.md) | 2 | 3 |
+| AJ-02 | [Cadastro comum completo](tasks/AJ02_Cadastro.md) | 5 | 2 |
+| AJ-03 | [Confirmação, login e recuperação](tasks/AJ03_Autenticacao.md) | 7 | 1 |
+| AJ-04 | [Perfis, sessão e proteção de rotas](tasks/AJ04_Perfis.md) | 2 | 5 |
+| AJ-05 | [Onboarding Cliente](tasks/AJ05_Onboarding_Cliente.md) | 6 | 3 |
+| AJ-06 | [Home, mapa e busca sincronizados](tasks/AJ06_Mapa_Busca.md) | 6 | 1 |
+| AJ-07 | [Perfil público do advogado e contato inicial](tasks/AJ07_Perfil_Publico.md) | 8 | 4 |
+| AJ-08 | [Onboarding Advogado](tasks/AJ08_Onboarding_Advogado.md) | 5 | 4 |
+| AJ-09 | [Validação OAB](tasks/AJ09_Validacao_OAB.md) | 4 | 5 |
+| AJ-10 | [Disponibilidade e agenda](tasks/AJ10_Disponibilidade.md) | 11 | 1 |
+| AJ-11 | [Solicitação e fila compartilhada](tasks/AJ11_Solicitacoes.md) | 9 | 4 |
+| AJ-12 | [Aceitar, recusar, cancelar e encerrar](tasks/AJ12_Transicoes.md) | 17 | 5 |
+| AJ-13 | [Contatos liberados e avaliação](tasks/AJ13_Contatos_Avaliacao.md) | 10 | 5 |
+| AJ-14 | [Perfil privado e edição](tasks/AJ14_Perfil_Privado.md) | 8 | 5 |
+| AJ-15 | [Catálogo de planos](tasks/AJ15_Catalogo_Planos.md) | 131 | 4 |
+| AJ-16 | [Checkout, pagamentos e benefícios](tasks/AJ16_Checkout.md) | 3 | 5 |
+| AJ-17 | [Ciclo de assinatura e histórico financeiro](tasks/AJ17_Assinaturas.md) | 6 | 5 |
+| AJ-18 | [Escritório, dados e permissões](tasks/AJ18_Escritorio.md) | 12 | 4 |
+| AJ-19 | [Convites e equipe](tasks/AJ19_Equipe_Convites.md) | 11 | 2 |
+| AJ-20 | [Distribuição interna](tasks/AJ20_Distribuicao.md) | 4 | 4 |
+| AJ-21 | [Onboarding e verificação estudante](tasks/AJ21_Estudante.md) | 5 | 3 |
+| AJ-22 | [Cursos e The Members](tasks/AJ22_Cursos.md) | 16 | 5 |
+| AJ-23 | [Preferências, consentimentos e notificações](tasks/AJ23_Preferencias.md) | 9 | 5 |
+| AJ-24 | [Ajuda, documentos e suporte](tasks/AJ24_Suporte.md) | 24 | 5 |
+| AJ-25 | [Exclusão de conta](tasks/AJ25_Exclusao_Conta.md) | 2 | 6 |
+| AJ-26 | [Painel Mock central completo](tasks/AJ26_Painel_Mock.md) | 0 | 6 |
+| AJ-27 | [Paridade de APIs e segurança transversal](tasks/AJ27_Paridade_Seguranca.md) | 0 | 1 |
+| AJ-28 | [Fidelidade visual, cobertura e documentação](tasks/AJ28_Fidelidade_Visual.md) | 9 | 3 |
+| AJ-29 | [Homologação local e entrega](tasks/AJ29_Homologacao.md) | 0 | 4 |
+
+Os estados são destinos candidatos da matriz AJ01, não aprovação de agrupamentos nem cobertura comprovada. Divergência 27/108 vs 29/110 deve ser reconciliada. `referencias/` inclui decisões exatas filtradas por item, com provisoriedade intacta; IA Q079–084 fora do ciclo. Arquivos alvo conferidos no ZIP; novos contratos/algoritmos são propostas técnicas a reconciliar. Não contém patches de código nem testes executáveis de domínio novos.

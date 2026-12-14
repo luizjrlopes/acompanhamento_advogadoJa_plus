@@ -1,0 +1,184 @@
+{
+  "item": "AJ-28",
+  "fonte": "controle/04_Questionario/data.json",
+  "hash_questionario": "242ee959d0df52858fa845119dad0b6ba63d651d0a21262727bb41cad4e75005",
+  "decisoes": {
+    "Q097": [
+      {
+        "id": "DEC-ARQ-008",
+        "category": "arquitetura",
+        "title": "Equivalência automatizada",
+        "status": "approved",
+        "date": "2026-12-12",
+        "sourceRefs": [
+          "Q097",
+          "Aprovação em conversa de 2026-12-12"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "HTML como referência visual e comportamental; IDs comuns, especificação central e motores independentes.",
+        "rules": [
+          "Mesmos cenários fictícios, eventos e jornadas; capturas nas mesmas resoluções, tolerâncias justificadas; evidências, divergências e regressões centralizadas no Controle. Ferramentas e tolerâncias a definir.",
+          "Aplicar DEC-ARQ-001/002/003/004 e política de testes; preservar padrão visual; HTML simulado, React/Node/MongoDB e Flutter/Firebase com validação autoritativa e economia de operações."
+        ],
+        "acceptance": [
+          "Comparar IDs, resultados funcionais, capturas e evidências; falha de paridade impede homologação."
+        ],
+        "notes": "Implementação e testes funcionais pendentes.",
+        "provisional": false
+      }
+    ]
+  },
+  "perguntas": [
+    {
+      "id": "Q097",
+      "question": "Como automatizar a equivalência visual e funcional entre HTML/JSON, React/Node e Flutter?",
+      "approvedRefs": [
+        "DEC-ARQ-008"
+      ],
+      "pages": [
+        "splash",
+        "login",
+        "client_home",
+        "lawyer_home",
+        "notifications"
+      ],
+      "journeys": [
+        "C01",
+        "A01",
+        "A03",
+        "C04",
+        "C06",
+        "C12",
+        "A02",
+        "A14",
+        "H01",
+        "C02",
+        "C03"
+      ]
+    }
+  ],
+  "telas_estados_candidatos": [
+    {
+      "tela": "ia_home",
+      "estado": "0",
+      "nome": "Advogado · Créditos · estado 0",
+      "grupo": "IA Jurídica",
+      "destino candidato": "",
+      "forma": "futuro IA Q079–084",
+      "item": "AJ-28",
+      "cobertura": "excluído/futuro"
+    },
+    {
+      "tela": "ia_results",
+      "estado": "0",
+      "nome": "Advogado · Histórico · estado 0",
+      "grupo": "IA Jurídica",
+      "destino candidato": "",
+      "forma": "futuro IA Q079–084",
+      "item": "AJ-28",
+      "cobertura": "excluído/futuro"
+    },
+    {
+      "tela": "ia_read_1",
+      "estado": "0",
+      "nome": "Advogado · Julgados salvos · estado 0",
+      "grupo": "IA Jurídica",
+      "destino candidato": "",
+      "forma": "futuro IA Q079–084",
+      "item": "AJ-28",
+      "cobertura": "excluído/futuro"
+    },
+    {
+      "tela": "ia_empty",
+      "estado": "0",
+      "nome": "Advogado · Sem resultados · estado 0",
+      "grupo": "IA Jurídica",
+      "destino candidato": "",
+      "forma": "futuro IA Q079–084",
+      "item": "AJ-28",
+      "cobertura": "excluído/futuro"
+    },
+    {
+      "tela": "ia_history",
+      "estado": "0",
+      "nome": "Advogado · Histórico · estado 0",
+      "grupo": "IA Jurídica",
+      "destino candidato": "",
+      "forma": "futuro IA Q079–084",
+      "item": "AJ-28",
+      "cobertura": "excluído/futuro"
+    },
+    {
+      "tela": "ia_saved",
+      "estado": "0",
+      "nome": "Advogado · Julgados salvos · estado 0",
+      "grupo": "IA Jurídica",
+      "destino candidato": "",
+      "forma": "futuro IA Q079–084",
+      "item": "AJ-28",
+      "cobertura": "excluído/futuro"
+    },
+    {
+      "tela": "ia_credits",
+      "estado": "0",
+      "nome": "Advogado · Créditos · estado 0",
+      "grupo": "IA Jurídica",
+      "destino candidato": "",
+      "forma": "futuro IA Q079–084",
+      "item": "AJ-28",
+      "cobertura": "excluído/futuro"
+    },
+    {
+      "tela": "ia_limit",
+      "estado": "0",
+      "nome": "Advogado · Limite atingido · estado 0",
+      "grupo": "IA Jurídica",
+      "destino candidato": "",
+      "forma": "futuro IA Q079–084",
+      "item": "AJ-28",
+      "cobertura": "excluído/futuro"
+    },
+    {
+      "tela": "ia_read_2",
+      "estado": "0",
+      "nome": "Advogado · REsp 1.937.821/SP · Tema 1113 · estado 0",
+      "grupo": "IA Jurídica",
+      "destino candidato": "",
+      "forma": "futuro IA Q079–084",
+      "item": "AJ-28",
+      "cobertura": "excluído/futuro"
+    }
+  ],
+  "jornadas_relacionadas": [
+    {
+      "id": "A13",
+      "caminho": "A13.01"
+    },
+    {
+      "id": "A13",
+      "caminho": "A13.02"
+    },
+    {
+      "id": "A13",
+      "caminho": "A13.03"
+    },
+    {
+      "id": "A13",
+      "caminho": "A13.04"
+    },
+    {
+      "id": "A13",
+      "caminho": "A13.05"
+    },
+    {
+      "id": "A13",
+      "caminho": "A13.06"
+    },
+    {
+      "id": "A13",
+      "caminho": "A13.07"
+    }
+  ]
+}

@@ -1,0 +1,430 @@
+{
+  "item": "AJ-24",
+  "fonte": "controle/04_Questionario/data.json",
+  "hash_questionario": "242ee959d0df52858fa845119dad0b6ba63d651d0a21262727bb41cad4e75005",
+  "decisoes": {
+    "Q017": [
+      {
+        "id": "DEC-CAD-010",
+        "category": "produto",
+        "title": "Documentos legais sob responsabilidade do responsável pelo produto",
+        "status": "approved",
+        "date": "2026-12-08",
+        "sourceRefs": [
+          "Q017",
+          "C01-P05"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Dispensar uma definição funcional adicional para autoria/publicação de documentos legais: o responsável pelo produto escreverá e alterará os textos.",
+        "rules": [
+          "A aplicação exibe os documentos e registra os aceites conforme DEC-CAD-009."
+        ],
+        "acceptance": [
+          "Confirmar disponibilidade dos textos oficiais antes da publicação."
+        ],
+        "notes": "Q017 dispensada como pergunta adicional, não como obrigação legal; textos não foram produzidos nem publicados."
+      }
+    ],
+    "Q089": [
+      {
+        "id": "DEC-SUP-001",
+        "category": "produto",
+        "title": "Suporte humano por e-mail",
+        "status": "approved",
+        "date": "2026-12-12",
+        "sourceRefs": [
+          "Q089",
+          "Aprovação em conversa de 2026-12-12"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Central de Ajuda e formulário Falar com Suporte encaminhado ao e-mail oficial; respostas por e-mail.",
+        "rules": [
+          "Protocolo automático; sem WhatsApp ou telefone inicialmente; dispensar Meus Chamados e sistema interno de acompanhamento. Adequação das telas e jornadas pendente.",
+          "Aplicar DEC-ARQ-001/002/003/004 e política de testes; preservar padrão visual; HTML simulado, React/Node/MongoDB e Flutter/Firebase com validação autoritativa e economia de operações."
+        ],
+        "acceptance": [
+          "Testar envio, confirmação, continuidade pelo e-mail e ausência de dependência de chamados internos."
+        ],
+        "notes": "Implementação e testes funcionais pendentes.",
+        "provisional": false
+      }
+    ],
+    "Q090": [
+      {
+        "id": "DEC-SUP-002",
+        "category": "produto",
+        "title": "Fluxo de suporte",
+        "status": "approved",
+        "date": "2026-12-12",
+        "sourceRefs": [
+          "Q090",
+          "Aprovação em conversa de 2026-12-12"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Assunto e mensagem obrigatórios; nome e e-mail autenticado preenchidos; protocolo único, confirmação imediata por e-mail, primeira resposta em até dois dias úteis.",
+        "rules": [
+          "Responder na mesma conversa; histórico no serviço de e-mail sem duplicar mensagens no banco; sem anexos no formulário. Capacidade operacional e serviço de e-mail a homologar.",
+          "Aplicar DEC-ARQ-001/002/003/004 e política de testes; preservar padrão visual; HTML simulado, React/Node/MongoDB e Flutter/Firebase com validação autoritativa e economia de operações."
+        ],
+        "acceptance": [
+          "Testar campos, envio, falha, protocolo e prazo operacional."
+        ],
+        "notes": "Implementação e testes funcionais pendentes.",
+        "provisional": false
+      }
+    ]
+  },
+  "perguntas": [
+    {
+      "id": "Q017",
+      "question": "Quem é responsável pela autoria e atualização dos documentos legais?",
+      "approvedRefs": [
+        "DEC-CAD-010"
+      ],
+      "pages": [
+        "consents",
+        "registration_legal_document"
+      ],
+      "journeys": [
+        "C01",
+        "A01"
+      ]
+    },
+    {
+      "id": "Q089",
+      "question": "Além da Central de ajuda e dos chamados internos já exibidos, haverá outro canal oficial de suporte?",
+      "approvedRefs": [
+        "DEC-SUP-001"
+      ],
+      "pages": [
+        "client_support",
+        "support_help",
+        "law_support"
+      ],
+      "journeys": [
+        "C12",
+        "A14"
+      ]
+    },
+    {
+      "id": "Q090",
+      "question": "Como definir ciclo, prazo e conteúdo dos chamados de suporte existentes?",
+      "approvedRefs": [
+        "DEC-SUP-002"
+      ],
+      "pages": [
+        "support_contact",
+        "support_tickets",
+        "ticket_detail",
+        "ticket_sent",
+        "law_support"
+      ],
+      "journeys": [
+        "C12",
+        "A14"
+      ]
+    }
+  ],
+  "telas_estados_candidatos": [
+    {
+      "tela": "registration_legal_document",
+      "estado": "0",
+      "nome": "Cliente · Política de Privacidade",
+      "grupo": "Compartilhadas",
+      "destino candidato": "/cadastro/documento-legal",
+      "forma": "página",
+      "item": "AJ-24",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "registration_legal_document",
+      "estado": "1",
+      "nome": "Cliente · Termos de Uso",
+      "grupo": "Compartilhadas",
+      "destino candidato": "/cadastro/documento-legal",
+      "forma": "página",
+      "item": "AJ-24",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "registration_legal_document",
+      "estado": "2",
+      "nome": "Advogado · Termos de Uso",
+      "grupo": "Compartilhadas",
+      "destino candidato": "/cadastro/documento-legal",
+      "forma": "página",
+      "item": "AJ-24",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "registration_legal_document",
+      "estado": "3",
+      "nome": "Advogado · Política de Privacidade",
+      "grupo": "Compartilhadas",
+      "destino candidato": "/cadastro/documento-legal",
+      "forma": "página",
+      "item": "AJ-24",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "legal_document",
+      "estado": "0",
+      "nome": "Documento legal · Termos de uso",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/cadastro/documento-legal",
+      "forma": "página compartilhada proposta",
+      "item": "AJ-24",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "legal_document",
+      "estado": "1",
+      "nome": "Documento legal · Política de privacidade",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/cadastro/documento-legal",
+      "forma": "página compartilhada proposta",
+      "item": "AJ-24",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "legal_document",
+      "estado": "2",
+      "nome": "Termos de uso",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/cadastro/documento-legal",
+      "forma": "página compartilhada proposta",
+      "item": "AJ-24",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "legal_document",
+      "estado": "3",
+      "nome": "Política de privacidade",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/cadastro/documento-legal",
+      "forma": "página compartilhada proposta",
+      "item": "AJ-24",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "client_support",
+      "estado": "0",
+      "nome": "Suporte",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/conta/suporte",
+      "forma": "página/estado",
+      "item": "AJ-24",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "client_support",
+      "estado": "1",
+      "nome": "Suporte",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/conta/suporte",
+      "forma": "página/estado",
+      "item": "AJ-24",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "support_contact",
+      "estado": "0",
+      "nome": "Falar com o suporte",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/conta/suporte",
+      "forma": "página/estado",
+      "item": "AJ-24",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "support_contact",
+      "estado": "1",
+      "nome": "Falar com o suporte",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/conta/suporte",
+      "forma": "página/estado",
+      "item": "AJ-24",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "support_tickets",
+      "estado": "0",
+      "nome": "Meus chamados · Chamados de exemplo",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "",
+      "forma": "excluído Q089–090",
+      "item": "AJ-24",
+      "cobertura": "excluído/futuro"
+    },
+    {
+      "tela": "support_tickets",
+      "estado": "1",
+      "nome": "Meus chamados · Nenhum chamado",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "",
+      "forma": "excluído Q089–090",
+      "item": "AJ-24",
+      "cobertura": "excluído/futuro"
+    },
+    {
+      "tela": "support_tickets",
+      "estado": "2",
+      "nome": "Meus chamados · Chamado encerrado",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "",
+      "forma": "excluído Q089–090",
+      "item": "AJ-24",
+      "cobertura": "excluído/futuro"
+    },
+    {
+      "tela": "support_tickets",
+      "estado": "3",
+      "nome": "Meus chamados",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "",
+      "forma": "excluído Q089–090",
+      "item": "AJ-24",
+      "cobertura": "excluído/futuro"
+    },
+    {
+      "tela": "support_help",
+      "estado": "0",
+      "nome": "Central de ajuda",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/conta/suporte",
+      "forma": "página/estado",
+      "item": "AJ-24",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "support_help",
+      "estado": "1",
+      "nome": "Central de ajuda",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/conta/suporte",
+      "forma": "página/estado",
+      "item": "AJ-24",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "ticket_detail",
+      "estado": "0",
+      "nome": "Cliente · Protocolo SUP-1042 · estado 0",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "",
+      "forma": "excluído Q089–090",
+      "item": "AJ-24",
+      "cobertura": "excluído/futuro"
+    },
+    {
+      "tela": "ticket_detail",
+      "estado": "100",
+      "nome": "Advogado · Meus chamados · estado 0",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "",
+      "forma": "excluído Q089–090",
+      "item": "AJ-24",
+      "cobertura": "excluído/futuro"
+    },
+    {
+      "tela": "ticket_sent",
+      "estado": "0",
+      "nome": "Cliente · Chamado enviado · estado 0",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/conta/suporte",
+      "forma": "página/estado",
+      "item": "AJ-24",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "ticket_sent",
+      "estado": "100",
+      "nome": "Advogado · Suporte · estado 0",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/conta/suporte",
+      "forma": "página/estado",
+      "item": "AJ-24",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "lawyer_termos_e_privacidade",
+      "estado": "0",
+      "nome": "Termos e privacidade",
+      "grupo": "Advogado · pós-Home",
+      "destino candidato": "/cadastro/documento-legal",
+      "forma": "página compartilhada proposta",
+      "item": "AJ-24",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "law_support",
+      "estado": "0",
+      "nome": "Advogado · Meus chamados · estado 0",
+      "grupo": "Advogado · pós-Home",
+      "destino candidato": "/conta/suporte",
+      "forma": "página/estado",
+      "item": "AJ-24",
+      "cobertura": "destino existente; comportamento não homologado"
+    }
+  ],
+  "jornadas_relacionadas": [
+    {
+      "id": "A14",
+      "caminho": "A14.02"
+    },
+    {
+      "id": "A14",
+      "caminho": "A14.03"
+    },
+    {
+      "id": "A14",
+      "caminho": "A14.04"
+    },
+    {
+      "id": "A14",
+      "caminho": "A14.05"
+    },
+    {
+      "id": "C01",
+      "caminho": "C01.04"
+    },
+    {
+      "id": "C01",
+      "caminho": "C01.05"
+    },
+    {
+      "id": "C12",
+      "caminho": "C12.02"
+    },
+    {
+      "id": "C12",
+      "caminho": "C12.03"
+    },
+    {
+      "id": "C12",
+      "caminho": "C12.04"
+    },
+    {
+      "id": "C12",
+      "caminho": "C12.05"
+    },
+    {
+      "id": "C12",
+      "caminho": "C12.06"
+    },
+    {
+      "id": "C12",
+      "caminho": "C12.10"
+    },
+    {
+      "id": "C12",
+      "caminho": "C12.11"
+    }
+  ]
+}

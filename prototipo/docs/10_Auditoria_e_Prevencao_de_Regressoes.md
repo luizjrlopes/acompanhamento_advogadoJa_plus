@@ -44,3 +44,8 @@ python exportar.py
 ```
 
 Use `node --check` nos motores quando modificados. Abra a versão modular por HTTP e a versão offline, confira o console, renderização e interações. Registre os testes executados em `testes/VALIDACAO.md`; diferencie validação estrutural, funcional, visual e de autorização de produção. Uma execução sem erro de JavaScript não constitui homologação visual.
+
+## Revisão da composição por agentes
+Inspecione a tela renderizada antes e depois da alteração, usando o navegador integrado quando disponível e os mesmos estado, dados, largura, altura e escala na comparação. Observe a tela inteira e, quando houver rolagem, as demais áreas: avalie hierarquia, alinhamento, proximidade da ação ao conteúdo, distribuição do espaço, legibilidade e enquadramento. Examine formatos pequenos e grandes pertinentes, alturas reduzidas e estados afetados.
+
+Registre dimensões, estado, observações, verificações efetivamente feitas e pendências. A inspeção direta avalia a composição observada; não substitui a comparação visual automatizada nem a aprovação da referência. Uma comparação sem diferença também não comprova boa composição. Respeite o fluxo e os bloqueios da Central de Padrões Visuais.

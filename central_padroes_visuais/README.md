@@ -21,3 +21,13 @@ O teste compara pixels exatos (sem tolerância implícita), texto e dimensões, 
 ## Gate de entrega
 
 Não exportar oficialmente alterações de produto com divergência não aprovada ou validação visual pendente. A execução é obrigatória pelo fluxo de AGENTS.md; a validação de consistência existente verifica também os hashes da referência. Exportações técnicas intermediárias do motor continuam possíveis, não significando aprovação. O gate não substitui revisão humana nem mecanismos de proteção de branches. Relatórios e imagens temporários devem ficar fora do projeto. React e Flutter deverão adotar adaptadores de captura equivalentes quando existirem; esta versão executa somente HTML.
+
+## Qualidade visual e inspeção direta
+A comparação automatizada detecta divergências em relação à referência; ela não decide, por si, se a composição é equilibrada ou apropriada. O agente deve inspecionar no navegador integrado, quando disponível, as telas e estados pertinentes em dimensões representativas, observando hierarquia, alinhamento, agrupamento, espaços vazios, legibilidade e enquadramento. Registrar dimensões e o que foi efetivamente observado.
+
+A inspeção direta complementa, mas não substitui, o comando visual obrigatório, o relatório e a aprovação explícita vinculada ao relatório para promover referência. Se qualquer etapa estiver bloqueada, registre a pendência e mantenha o gate de entrega. Preserve componentes e identidade aprovados; não crie aprovação em nome do responsável.
+## Execução eficiente
+
+O diagnóstico identifica alterações nas telas e informa o motivo do escopo visual no relatório. Alterações em qualquer fonte compartilhada continuam exigindo todas as telas; o seletor não reduz essa cobertura. Use `--processos 2` (até 4) para dividir comparações em processos independentes, ou omita para manter a execução sequencial. A concorrência consome mais CPU e memória e deve ser medida no ambiente disponível. Nenhum erro de processo resulta em aprovação parcial.
+
+Use `--resumo --relatorio /caminho/fora/do/projeto/relatorio.json` para reduzir a saída no terminal; o arquivo mantém todos os detalhes necessários à revisão e à aprovação. As mesmas larguras, estados, menus, posições de rolagem, texto e pixels são verificados; o resumo não é homologação visual. Não há cache de capturas nem redução de escopo para fontes compartilhadas.

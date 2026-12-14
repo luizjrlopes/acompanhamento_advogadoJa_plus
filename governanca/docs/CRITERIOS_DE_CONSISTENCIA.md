@@ -9,3 +9,8 @@ Referências textuais livres, regras de negócio, acessibilidade, novos destinos
 A política de testes, publicação gradual e APK está em `controle/POLITICA_TESTES_PUBLICACAO_APK.md` (DEC-INF-001/002). Aplicar também as diretrizes DEC-ARQ-001/002/003 ao definir e medir cenários por tecnologia.
 
 DEC-ARQ-004: verificar valores iniciais, fronteiras, exceções e critérios de aceite de cada decisão antes de encerrar a questão; questões técnicas abertas não podem ser tratadas como aprovadas.
+
+## Qualidade visual e evidência
+A ausência de overflow ou de erros estruturais não basta para considerar uma tela visualmente bem resolvida. Nas alterações visuais, examine a composição renderizada nos formatos e estados pertinentes: hierarquia, legibilidade, alinhamento, agrupamento das ações, espaços vazios e enquadramento. O navegador integrado pode apoiar a inspeção direta; registre dimensões, resultados e limitações por ambiente.
+
+A revisão direta não substitui a comparação automatizada nem a aprovação de referência exigida pela Central de Padrões Visuais. Preserve cores, marca, headers, menus, componentes e regras aprovadas. Pendências e bloqueios devem permanecer explícitos, sem declarar validação ou implementação não realizada.

@@ -1,0 +1,326 @@
+{
+  "item": "AJ-05",
+  "fonte": "controle/04_Questionario/data.json",
+  "hash_questionario": "242ee959d0df52858fa845119dad0b6ba63d651d0a21262727bb41cad4e75005",
+  "decisoes": {
+    "Q020": [
+      {
+        "id": "DEC-JOR-002",
+        "category": "jornadas",
+        "title": "Retomada por etapas concluídas",
+        "status": "approved",
+        "date": "2026-12-08",
+        "sourceRefs": [
+          "Q020",
+          "C01-P04"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Salvar somente etapas concluídas e retomar a primeira etapa incompleta, sem autosave de rascunho adicional.",
+        "rules": [
+          "Etapa incompleta pode precisar ser preenchida novamente.",
+          "Outro perfil já habilitado continua utilizável."
+        ],
+        "acceptance": [
+          "Interromper uma etapa e retomar; verificar que perfil concluído permanece acessível."
+        ],
+        "notes": "Substitui a premissa anterior de rascunho local e gravação apenas ao final; persistência física e mecanismo de retomada a conciliar com C01-D02/D08."
+      }
+    ],
+    "Q021": [
+      {
+        "id": "DEC-LOC-001",
+        "category": "jornadas",
+        "title": "Localização de busca obrigatória com GPS opcional",
+        "status": "approved",
+        "date": "2026-12-08",
+        "sourceRefs": [
+          "Q021",
+          "C01-P01"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Para concluir o onboarding Cliente, escolher referência de busca por GPS, endereço residencial confirmado ou outro endereço manual.",
+        "rules": [
+          "Não exigir GPS; se negado ou indisponível, usar uma opção manual."
+        ],
+        "acceptance": [
+          "Concluir com GPS negado, endereço residencial ou endereço distinto."
+        ],
+        "notes": ""
+      }
+    ],
+    "Q022": [
+      {
+        "id": "DEC-LOC-002",
+        "category": "arquitetura",
+        "title": "Geocodificação de endereço completo na V1",
+        "status": "approved",
+        "date": "2026-12-08",
+        "sourceRefs": [
+          "Q022",
+          "C01-P02",
+          "Q022.1"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Utilizar coordenadas do GPS ou geocodificação de endereço completo; não adotar o centro do município como referência padrão.",
+        "rules": [
+          "ViaCEP para apoio ao endereço brasileiro e Geoapify na camada de geocodificação, com prioridade ao plano gratuito.",
+          "Reutilizar coordenadas até alteração do endereço; permitir ajuste do ponto no mapa se impreciso."
+        ],
+        "acceptance": [
+          "Testar endereço completo, cache, ajuste do ponto e indisponibilidade do provedor."
+        ],
+        "notes": "Cotas, chaves, privacidade e condições vigentes devem ser verificadas antes de integrar; sem contratação automática."
+      }
+    ],
+    "Q023": [
+      {
+        "id": "DEC-CLI-001",
+        "category": "jornadas",
+        "title": "Preferências de contato opcionais sem seleção inicial",
+        "status": "approved",
+        "date": "2026-12-08",
+        "sourceRefs": [
+          "Q023",
+          "C01-P03"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "WhatsApp, ligação e e-mail opcionais, múltipla escolha, sem canal selecionado por padrão.",
+        "rules": [
+          "Não autoriza marketing nem exposição automática do contato."
+        ],
+        "acceptance": [
+          "Concluir sem canais e com múltiplos canais."
+        ],
+        "notes": ""
+      }
+    ],
+    "Q028": [
+      {
+        "id": "DEC-ARQ-004",
+        "category": "arquitetura",
+        "title": "Decisões sem parâmetros ou comportamentos indefinidos",
+        "status": "approved",
+        "date": "2026-12-11",
+        "sourceRefs": [
+          "Aprovação em conversa de 2026-12-11",
+          "Q028"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Não considerar uma questão concluída enquanto houver parâmetro, limite ou comportamento funcional necessário indefinido.",
+        "rules": [
+          "Definir valores iniciais, condições de fronteira e exceções; parâmetros podem ser configuráveis, mas devem possuir valor inicial aprovado. Distinguir decisão de produto de implementação e validação ainda pendentes.",
+          "Aplicar nos três ambientes, com estratégia técnica e testes reproduzíveis conforme DEC-ARQ-001/002/003 e DEC-INF-001. Não reabrir decisões já aprovadas; conciliar perguntas cobertas pela mesma regra."
+        ],
+        "acceptance": [
+          "Revisar cada nova questão e critérios de aceite: nenhum valor indispensável indefinido ou presumido; identificar claramente decisões efetivamente abertas antes de encerrá-las."
+        ],
+        "notes": "A aprovação de parâmetros não equivale a comprovação de custo/desempenho. Questões técnicas já abertas continuam abertas até decisão própria."
+      },
+      {
+        "id": "DEC-BUS-005",
+        "category": "produto",
+        "title": "Atualização da referência de localização do Cliente",
+        "status": "approved",
+        "date": "2026-12-11",
+        "sourceRefs": [
+          "Q028"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Verificar GPS somente ao abrir ou retornar ao aplicativo no contexto Cliente, se modo GPS autorizado e última medição válida tiver idade de pelo menos 5 minutos; nunca monitorar continuamente.",
+        "rules": [
+          "Antes de 5 minutos, reutilizar medição. A partir de 5 minutos, tentar obter GPS por até 10 segundos; aceitar precisão de até 100 metros. Em falha, permissão negada, precisão insuficiente ou ausência de internet/GPS, manter última referência válida.",
+          "Comparar coordenadas com referência vigente: deslocamento inferior a 500 m mantém referência; a partir de 500 m, solicitar confirmação antes de mudar. Recusa mantém referência. Validade da medição é distinta da referência confirmada.",
+          "Não verificar periodicamente com app aberto nem em segundo plano. Endereço manual permanece até alteração explícita. Atualização manual sempre disponível, independentemente dos 5 minutos.",
+          "HTML/JSON/JS: Geolocation API quando aplicável, armazenamento local e Haversine; simular permissões. React/Node/MongoDB: localização e comparação no navegador, persistir somente mudança necessária. Flutter/Firebase: GPS e Haversine em Dart, cache local, atualizar Firebase apenas quando referência mudar.",
+          "Não fazer geocodificação nem chamar API de mapas ou Firebase apenas para verificar deslocamento. Reaproveitar coordenadas segundo DEC-LOC-001/002."
+        ],
+        "acceptance": [
+          "Testar idade 4min59s/5min/5min01s, distância 499/500/501m, precisão 100m e acima, timeout 10s, autorização/negação, ausência de GPS/rede, confirmar/recusar, endereço manual e atualização manual.",
+          "Manter app aberto além de 5min e verificar zero consultas automáticas de GPS; retornar em modo GPS e verificar apenas uma tentativa elegível. Contar chamadas externas e operações no banco; nenhuma para mera comparação."
+        ],
+        "notes": ""
+      }
+    ]
+  },
+  "perguntas": [
+    {
+      "id": "Q020",
+      "question": "Como retomar o onboarding após interrupção, a partir das etapas concluídas?",
+      "approvedRefs": [
+        "DEC-JOR-002"
+      ],
+      "pages": [
+        "client_onboarding_location",
+        "client_location_manual",
+        "client_location_confirm",
+        "client_contact_preferences",
+        "client_onboarding_complete",
+        "login"
+      ],
+      "journeys": [
+        "C01",
+        "A01",
+        "A03",
+        "C02",
+        "C03"
+      ]
+    },
+    {
+      "id": "Q021",
+      "question": "Quais referências de localização são aceitas para concluir o onboarding Cliente?",
+      "approvedRefs": [
+        "DEC-LOC-001"
+      ],
+      "pages": [
+        "client_location_unavailable",
+        "client_onboarding_location"
+      ],
+      "journeys": [
+        "C01"
+      ]
+    },
+    {
+      "id": "Q022",
+      "question": "Como obter a referência espacial da busca a partir do GPS ou do endereço completo?",
+      "approvedRefs": [
+        "DEC-LOC-002"
+      ],
+      "pages": [
+        "client_location_manual",
+        "client_location_confirm",
+        "client_home"
+      ],
+      "journeys": [
+        "C01",
+        "C04",
+        "C06",
+        "H01",
+        "C02"
+      ]
+    },
+    {
+      "id": "Q023",
+      "question": "Quais canais começam selecionados na etapa opcional?",
+      "approvedRefs": [
+        "DEC-CLI-001"
+      ],
+      "pages": [
+        "client_contact_preferences"
+      ],
+      "journeys": [
+        "C01"
+      ]
+    },
+    {
+      "id": "Q028",
+      "question": "Quando atualizar a referência de busca do Cliente depois do onboarding?",
+      "approvedRefs": [
+        "DEC-ARQ-004",
+        "DEC-BUS-005"
+      ],
+      "pages": [
+        "client_home",
+        "map_empty"
+      ],
+      "journeys": [
+        "C01",
+        "C04",
+        "C06",
+        "H01",
+        "C02"
+      ]
+    }
+  ],
+  "telas_estados_candidatos": [
+    {
+      "tela": "client_onboarding_location",
+      "estado": "0",
+      "nome": "Inicial",
+      "grupo": "Jornada Cliente",
+      "destino candidato": "/cliente/localizacao",
+      "forma": "página/estado",
+      "item": "AJ-05",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "client_location_unavailable",
+      "estado": "0",
+      "nome": "Inicial",
+      "grupo": "Jornada Cliente",
+      "destino candidato": "/cliente/localizacao",
+      "forma": "página/estado",
+      "item": "AJ-05",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "client_location_manual",
+      "estado": "0",
+      "nome": "Inicial",
+      "grupo": "Jornada Cliente",
+      "destino candidato": "/cliente/localizacao",
+      "forma": "página/estado",
+      "item": "AJ-05",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "client_location_confirm",
+      "estado": "0",
+      "nome": "Inicial",
+      "grupo": "Jornada Cliente",
+      "destino candidato": "/cliente/localizacao",
+      "forma": "página/estado",
+      "item": "AJ-05",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "client_contact_preferences",
+      "estado": "0",
+      "nome": "Inicial",
+      "grupo": "Jornada Cliente",
+      "destino candidato": "/cliente/localizacao",
+      "forma": "etapa proposta",
+      "item": "AJ-05",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "client_onboarding_complete",
+      "estado": "0",
+      "nome": "Inicial",
+      "grupo": "Jornada Cliente",
+      "destino candidato": "/cliente/localizacao",
+      "forma": "página/estado",
+      "item": "AJ-05",
+      "cobertura": "destino existente; comportamento não homologado"
+    }
+  ],
+  "jornadas_relacionadas": [
+    {
+      "id": "C01",
+      "caminho": "alterar"
+    },
+    {
+      "id": "C01",
+      "caminho": "manual"
+    },
+    {
+      "id": "C01",
+      "caminho": "negada"
+    },
+    {
+      "id": "C01",
+      "caminho": "principal"
+    }
+  ]
+}

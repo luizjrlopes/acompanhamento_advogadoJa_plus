@@ -1,0 +1,278 @@
+{
+  "item": "AJ-13",
+  "fonte": "controle/04_Questionario/data.json",
+  "hash_questionario": "242ee959d0df52858fa845119dad0b6ba63d651d0a21262727bb41cad4e75005",
+  "decisoes": {
+    "Q037": [
+      {
+        "id": "DEC-SOL-007",
+        "category": "produto",
+        "title": "Abertura de canais externos sem alterar atendimento",
+        "status": "approved",
+        "date": "2026-12-11",
+        "sourceRefs": [
+          "Q037",
+          "Q038"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Abrir exclusivamente canais autorizados, usando aplicativos externos; abrir, fechar ou retornar não altera o estado do atendimento e não comprova conversa. Não registrar cada clique no banco.",
+        "rules": [
+          "WhatsApp: abrir conversa diretamente, sem API comercial. Ligação: abrir discador com número preenchido para confirmação pelo usuário. E-mail: abrir aplicativo com destinatário preenchido.",
+          "Manter aviso de saída: honorários, documentos e condições tratados diretamente pelas partes. Oferecer copiar contato autorizado normalmente e em falha detectada; informar falha quando detectável. Preservar tela e atendimento ao retornar.",
+          "HTML/JSON/JS: simulação local e links externos na versão funcional. React/Node/MongoDB: abrir no navegador sem chamadas adicionais se dados autorizados já estiverem disponíveis e válidos. Flutter/Firebase: abrir externamente por código Flutter, sem operações Firebase exclusivas para abertura.",
+          "Validar autorização segundo DEC-SOL-006; nenhuma API paga de comunicação necessária para este fluxo."
+        ],
+        "acceptance": [
+          "Testar cada canal autorizado/não autorizado, aplicativos instalados/ausentes, contato inválido, falha detectável, cópia, confirmação do discador, retorno e estado inalterado; contar operações remotas durante abertura/retorno."
+        ],
+        "notes": "Nem toda falha de abertura externa é detectável no navegador. Q038 conciliada pela aprovação explícita da Q037."
+      }
+    ],
+    "Q038": [
+      {
+        "id": "DEC-SOL-007",
+        "category": "produto",
+        "title": "Abertura de canais externos sem alterar atendimento",
+        "status": "approved",
+        "date": "2026-12-11",
+        "sourceRefs": [
+          "Q037",
+          "Q038"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Abrir exclusivamente canais autorizados, usando aplicativos externos; abrir, fechar ou retornar não altera o estado do atendimento e não comprova conversa. Não registrar cada clique no banco.",
+        "rules": [
+          "WhatsApp: abrir conversa diretamente, sem API comercial. Ligação: abrir discador com número preenchido para confirmação pelo usuário. E-mail: abrir aplicativo com destinatário preenchido.",
+          "Manter aviso de saída: honorários, documentos e condições tratados diretamente pelas partes. Oferecer copiar contato autorizado normalmente e em falha detectada; informar falha quando detectável. Preservar tela e atendimento ao retornar.",
+          "HTML/JSON/JS: simulação local e links externos na versão funcional. React/Node/MongoDB: abrir no navegador sem chamadas adicionais se dados autorizados já estiverem disponíveis e válidos. Flutter/Firebase: abrir externamente por código Flutter, sem operações Firebase exclusivas para abertura.",
+          "Validar autorização segundo DEC-SOL-006; nenhuma API paga de comunicação necessária para este fluxo."
+        ],
+        "acceptance": [
+          "Testar cada canal autorizado/não autorizado, aplicativos instalados/ausentes, contato inválido, falha detectável, cópia, confirmação do discador, retorno e estado inalterado; contar operações remotas durante abertura/retorno."
+        ],
+        "notes": "Nem toda falha de abertura externa é detectável no navegador. Q038 conciliada pela aprovação explícita da Q037."
+      }
+    ],
+    "Q042": [
+      {
+        "id": "DEC-SOL-010",
+        "category": "produto",
+        "title": "Avaliação da experiência",
+        "status": "approved",
+        "date": "2026-12-12",
+        "sourceRefs": [
+          "Q042",
+          "Aprovação em conversa de 2026-12-12"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Manter avaliações e estrelas do protótipo; avaliação opcional pelo cliente após encerramento de atendimento aceito.",
+        "rules": [
+          "Uma por ID; nota geral 1–5 obrigatória para enviar; clareza e tempo de resposta opcionais; comentário privado até 600 caracteres.",
+          "Avaliar depois pelo histórico; editar ou excluir própria avaliação; agregados incrementais sem varredura integral.",
+          "Paridade: HTML/JSON/JS simulação local; React/Node/MongoDB validação autoritativa e operações atômicas quando necessárias; Flutter/Firebase validação confiável e cache seguro. Preservar visual, evitar polling e duplicação. Aplicar DEC-ARQ-001/002/003/004 e testes de publicação; implementação e testes funcionais pendentes."
+        ],
+        "acceptance": [
+          "Bloquear antes do encerramento e duplicatas; editar/excluir próprias; comentário privado; limite 600; agregação correta."
+        ],
+        "notes": "Publicação comercial sujeita a revisão jurídica/TED-OAB; não constitui autorização jurídica. Moderação detalhada não definida."
+      }
+    ]
+  },
+  "perguntas": [
+    {
+      "id": "Q037",
+      "question": "Como oferecer canais externos autorizados e registrar falha de abertura sem concluir o atendimento?",
+      "approvedRefs": [
+        "DEC-SOL-007"
+      ],
+      "pages": [
+        "external_contact_notice",
+        "call_confirm",
+        "contact_external",
+        "external_return",
+        "client_contacts",
+        "lawyer_contato_liberado"
+      ],
+      "journeys": [
+        "C06",
+        "A05",
+        "H01"
+      ]
+    },
+    {
+      "id": "Q038",
+      "question": "Que efeito o uso de um canal externo tem sobre o ciclo de atendimento?",
+      "approvedRefs": [
+        "DEC-SOL-007"
+      ],
+      "pages": [
+        "external_return",
+        "ongoing",
+        "requests_accepted"
+      ],
+      "journeys": [
+        "C06",
+        "A05",
+        "A06",
+        "H01"
+      ]
+    },
+    {
+      "id": "Q042",
+      "question": "Como validar, publicar e moderar avaliações de experiência após o encerramento?",
+      "approvedRefs": [
+        "DEC-SOL-010"
+      ],
+      "pages": [
+        "experience_review",
+        "request_close"
+      ],
+      "journeys": [
+        "C08",
+        "H01"
+      ]
+    }
+  ],
+  "telas_estados_candidatos": [
+    {
+      "tela": "external_contact_notice",
+      "estado": "0",
+      "nome": "Aviso antes do WhatsApp · Solicitação aceita · exemplo",
+      "grupo": "Cliente · pós-Home",
+      "destino candidato": "/cliente/contatos",
+      "forma": "página/modal",
+      "item": "AJ-13",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "client_contacts",
+      "estado": "0",
+      "nome": "Contatos liberados · Coleção integrada · 3 contatos aceitos",
+      "grupo": "Cliente · pós-Home",
+      "destino candidato": "/cliente/contatos",
+      "forma": "página/modal",
+      "item": "AJ-13",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "client_contacts",
+      "estado": "1",
+      "nome": "Contatos liberados · 2 contatos liberados",
+      "grupo": "Cliente · pós-Home",
+      "destino candidato": "/cliente/contatos",
+      "forma": "página/modal",
+      "item": "AJ-13",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "client_contacts",
+      "estado": "2",
+      "nome": "Contatos liberados · Nenhum contato",
+      "grupo": "Cliente · pós-Home",
+      "destino candidato": "/cliente/contatos",
+      "forma": "página/modal",
+      "item": "AJ-13",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "client_contacts",
+      "estado": "3",
+      "nome": "Contatos liberados · Menu aberto",
+      "grupo": "Cliente · pós-Home",
+      "destino candidato": "/cliente/contatos",
+      "forma": "página/modal",
+      "item": "AJ-13",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "call_confirm",
+      "estado": "0",
+      "nome": "Cliente · Ligação · estado 0",
+      "grupo": "Cliente · pós-Home",
+      "destino candidato": "/cliente/contatos",
+      "forma": "página/modal",
+      "item": "AJ-13",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "external_return",
+      "estado": "0",
+      "nome": "Cliente · Ligação · estado 0",
+      "grupo": "Cliente · pós-Home",
+      "destino candidato": "/cliente/contatos",
+      "forma": "página/modal",
+      "item": "AJ-13",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "experience_review",
+      "estado": "0",
+      "nome": "Avaliar experiência · Solicitação encerrada · exemplo",
+      "grupo": "Cliente · pós-Home",
+      "destino candidato": "/cliente/solicitacoes/detalhe",
+      "forma": "modal",
+      "item": "AJ-13",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "lawyer_contato_liberado",
+      "estado": "0",
+      "nome": "Contato liberado",
+      "grupo": "Advogado · pós-Home",
+      "destino candidato": "/advogado/atendimentos/detalhe",
+      "forma": "modal",
+      "item": "AJ-13",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "contact_external",
+      "estado": "0",
+      "nome": "Advogado · Aceitar solicitação · estado 0",
+      "grupo": "Advogado · pós-Home",
+      "destino candidato": "/advogado/atendimentos/detalhe",
+      "forma": "modal",
+      "item": "AJ-13",
+      "cobertura": "destino existente; comportamento não homologado"
+    }
+  ],
+  "jornadas_relacionadas": [
+    {
+      "id": "A05",
+      "caminho": "A05.01"
+    },
+    {
+      "id": "C06",
+      "caminho": "C06.01"
+    },
+    {
+      "id": "C06",
+      "caminho": "C06.02"
+    },
+    {
+      "id": "C06",
+      "caminho": "C06.03"
+    },
+    {
+      "id": "C06",
+      "caminho": "C06.04"
+    },
+    {
+      "id": "C08",
+      "caminho": "C08.01"
+    },
+    {
+      "id": "H01",
+      "caminho": "H01.01"
+    },
+    {
+      "id": "H01",
+      "caminho": "H01.02"
+    }
+  ]
+}

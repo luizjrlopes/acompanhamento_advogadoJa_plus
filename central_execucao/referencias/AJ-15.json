@@ -1,0 +1,1442 @@
+{
+  "item": "AJ-15",
+  "fonte": "controle/04_Questionario/data.json",
+  "hash_questionario": "242ee959d0df52858fa845119dad0b6ba63d651d0a21262727bb41cad4e75005",
+  "decisoes": {
+    "Q061": [
+      {
+        "id": "DEC-PLA-001",
+        "category": "produto",
+        "title": "Catálogo comercial aprovado",
+        "status": "approved",
+        "date": "2026-12-12",
+        "sourceRefs": [
+          "Q061",
+          "Aprovação em conversa de 2026-12-12"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Seis planos definidos; IA exclusiva dos dois Plus profissionais, condicionada à homologação.",
+        "rules": [
+          "Cliente Essencial gratuito: busca mapa/lista/proximidade, filtros, disponibilidade, perfis, avaliações, consultoria, contato prioritário, acompanhamento, histórico, WhatsApp/ligação/e-mail após aceite bilateral, avaliação, notificações e suporte.",
+          "Advogado Essencial R$ 29,90/mês: perfil e visibilidade, disponibilidade e agenda, solicitações, gestão de atendimentos, comunicação, avaliações, notificações e suporte básico.",
+          "Advogado Plus R$ 99,90/mês: Essencial + pesquisa jurisprudencial IA, resultados/leitura, histórico, julgados salvos, controle de consumo e créditos.",
+          "Ouro / Sociedade R$ 139,90/mês (referência): Essencial + perfil/visibilidade da equipe, solicitações, atendimentos, gestão escritório/equipe/convites/vínculos, distribuição interna e regras, suporte básico; sem IA.",
+          "Sociedade Plus R$ 199,90/mês (referência): Ouro / Sociedade + funcionalidades IA do Advogado Plus.",
+          "Estudante R$ 19,90/mês, independente e acumulável: catálogo, detalhes/módulos, Meus Cursos e Meus Acessos, plataforma parceira, progresso.",
+          "Excluir Cliente Plus e Ouro/Executivo individual do catálogo inicial. Preservar header original; retirar títulos redundantes da main, comparação somente no advogado.",
+          "Paridade: HTML/JSON/JS simulação local; React/Node/MongoDB validação autoritativa e operações atômicas quando necessárias; Flutter/Firebase validação confiável e cache seguro. Preservar visual, evitar polling e duplicação. Aplicar DEC-ARQ-001/002/003/004 e testes de publicação; implementação e testes funcionais pendentes."
+        ],
+        "acceptance": [
+          "Conferir seis planos, preços, benefícios, perfil correto, header original e ausência de planos retirados."
+        ],
+        "notes": "Complementado por DEC-PLA-007 (limites provisórios); homologação comercial e parâmetros dos adicionais pendentes."
+      },
+      {
+        "id": "DEC-PLA-007",
+        "category": "produto",
+        "title": "Cotas e capacidade comercial (provisória)",
+        "status": "approved",
+        "date": "2026-12-12",
+        "sourceRefs": [
+          "Q061",
+          "Aprovação em conversa de 2026-12-12"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "100 créditos/mês Advogado Plus; 200 compartilhados Sociedade Plus; até cinco advogados por escritório (incluindo responsável, interpretação a confirmar). Demais planos sem IA.",
+        "rules": [
+          "Renovação por ciclo, sem acumular franquia mensal; compra manual de créditos adicionais, sem cobrança automática. Limites de processamento e parâmetros no backend; cache público sem dados sigilosos. Valores R$139,90/R$199,90 continuam referência; preço e validade dos adicionais, custo real, limites técnicos e homologação antes de venda.",
+          "Aplicar DEC-ARQ-001/002/003/004 e política de testes; preservar padrão visual; HTML simulado, React/Node/MongoDB e Flutter/Firebase com validação autoritativa e economia de operações."
+        ],
+        "acceptance": [
+          "Testar saldo individual/coletivo, concorrência, reposição, falha, limite de equipe e ausência de cobrança automática."
+        ],
+        "notes": "Aprovação provisória, revisável. Implementação e testes funcionais pendentes.",
+        "provisional": true
+      }
+    ]
+  },
+  "perguntas": [
+    {
+      "id": "Q061",
+      "question": "Quais planos, adicionais, preços, periodicidades e direitos de acesso do catálogo vigente serão aprovados para a V1?",
+      "approvedRefs": [
+        "DEC-PLA-001",
+        "DEC-PLA-007"
+      ],
+      "pages": [
+        "plans",
+        "student_plan",
+        "lawyer_assinatura"
+      ],
+      "journeys": [
+        "C10",
+        "C11",
+        "A09",
+        "A12",
+        "H01"
+      ]
+    }
+  ],
+  "telas_estados_candidatos": [
+    {
+      "tela": "plans",
+      "estado": "0",
+      "nome": "Cliente · Disponíveis",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "1",
+      "nome": "Cliente · Meus planos · vazio",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "2",
+      "nome": "Cliente · Adicionais",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "3",
+      "nome": "Cliente · Histórico · vazio",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "5",
+      "nome": "Cliente · Detalhes · Cliente Essencial",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "6",
+      "nome": "Cliente · Contratação simulada · Cliente Essencial",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "7",
+      "nome": "Cliente · Meus planos · registro simulado · Cliente Essencial",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "8",
+      "nome": "Cliente · Gerenciar plano · Cliente Essencial",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "9",
+      "nome": "Cliente · Confirmar cancelamento · Cliente Essencial",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "10",
+      "nome": "Cliente · Meus planos · cancelado · Cliente Essencial",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "11",
+      "nome": "Cliente · Histórico · registro simulado · Cliente Essencial",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "19",
+      "nome": "Cliente · Detalhes · Plano Estudante",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "20",
+      "nome": "Cliente · Contratação simulada · Plano Estudante",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "21",
+      "nome": "Cliente · Meus planos · registro simulado · Plano Estudante",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "22",
+      "nome": "Cliente · Gerenciar plano · Plano Estudante",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "23",
+      "nome": "Cliente · Confirmar cancelamento · Plano Estudante",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "24",
+      "nome": "Cliente · Meus planos · cancelado · Plano Estudante",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "25",
+      "nome": "Cliente · Histórico · registro simulado · Plano Estudante",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "26",
+      "nome": "Cliente · Meus planos · validação simulada · Plano Estudante",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "27",
+      "nome": "Cliente · Detalhes · Documentos básicos",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "28",
+      "nome": "Cliente · Contratação simulada · Documentos básicos",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "29",
+      "nome": "Cliente · Meus planos · registro simulado · Documentos básicos",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "30",
+      "nome": "Cliente · Gerenciar plano · Documentos básicos",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "31",
+      "nome": "Cliente · Confirmar cancelamento · Documentos básicos",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "32",
+      "nome": "Cliente · Meus planos · cancelado · Documentos básicos",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "33",
+      "nome": "Cliente · Histórico · registro simulado · Documentos básicos",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "34",
+      "nome": "Cliente · Detalhes · IA informativa",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "35",
+      "nome": "Cliente · Contratação simulada · IA informativa",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "36",
+      "nome": "Cliente · Meus planos · registro simulado · IA informativa",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "37",
+      "nome": "Cliente · Gerenciar plano · IA informativa",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "38",
+      "nome": "Cliente · Confirmar cancelamento · IA informativa",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "39",
+      "nome": "Cliente · Meus planos · cancelado · IA informativa",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "40",
+      "nome": "Cliente · Histórico · registro simulado · IA informativa",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "41",
+      "nome": "Cliente · Detalhes · Cursos especializados",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "42",
+      "nome": "Cliente · Contratação simulada · Cursos especializados",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "43",
+      "nome": "Cliente · Meus planos · registro simulado · Cursos especializados",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "44",
+      "nome": "Cliente · Gerenciar plano · Cursos especializados",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "45",
+      "nome": "Cliente · Confirmar cancelamento · Cursos especializados",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "46",
+      "nome": "Cliente · Meus planos · cancelado · Cursos especializados",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "47",
+      "nome": "Cliente · Histórico · registro simulado · Cursos especializados",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "48",
+      "nome": "Advogado · Disponíveis",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "49",
+      "nome": "Advogado · Meus planos · vazio",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "50",
+      "nome": "Advogado · Adicionais",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "51",
+      "nome": "Advogado · Histórico · vazio",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "52",
+      "nome": "Advogado · Comparação de planos",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "53",
+      "nome": "Advogado · Detalhes · Advogado Essencial",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "54",
+      "nome": "Advogado · Contratação simulada · Advogado Essencial",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "55",
+      "nome": "Advogado · Meus planos · registro simulado · Advogado Essencial",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "56",
+      "nome": "Advogado · Gerenciar plano · Advogado Essencial",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "57",
+      "nome": "Advogado · Confirmar cancelamento · Advogado Essencial",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "58",
+      "nome": "Advogado · Meus planos · cancelado · Advogado Essencial",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "59",
+      "nome": "Advogado · Histórico · registro simulado · Advogado Essencial",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "67",
+      "nome": "Advogado · Detalhes · Advogado Plus",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "68",
+      "nome": "Advogado · Contratação simulada · Advogado Plus",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "69",
+      "nome": "Advogado · Meus planos · registro simulado · Advogado Plus",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "70",
+      "nome": "Advogado · Gerenciar plano · Advogado Plus",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "71",
+      "nome": "Advogado · Confirmar cancelamento · Advogado Plus",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "72",
+      "nome": "Advogado · Meus planos · cancelado · Advogado Plus",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "73",
+      "nome": "Advogado · Histórico · registro simulado · Advogado Plus",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "74",
+      "nome": "Advogado · Detalhes · Ouro / Sociedade",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "75",
+      "nome": "Advogado · Contratação simulada · Ouro / Sociedade",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "76",
+      "nome": "Advogado · Meus planos · registro simulado · Ouro / Sociedade",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "77",
+      "nome": "Advogado · Gerenciar plano · Ouro / Sociedade",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "78",
+      "nome": "Advogado · Confirmar cancelamento · Ouro / Sociedade",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "79",
+      "nome": "Advogado · Meus planos · cancelado · Ouro / Sociedade",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "80",
+      "nome": "Advogado · Histórico · registro simulado · Ouro / Sociedade",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "81",
+      "nome": "Advogado · Detalhes · Sociedade Plus",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "82",
+      "nome": "Advogado · Contratação simulada · Sociedade Plus",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "83",
+      "nome": "Advogado · Meus planos · registro simulado · Sociedade Plus",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "84",
+      "nome": "Advogado · Gerenciar plano · Sociedade Plus",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "85",
+      "nome": "Advogado · Confirmar cancelamento · Sociedade Plus",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "86",
+      "nome": "Advogado · Meus planos · cancelado · Sociedade Plus",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "87",
+      "nome": "Advogado · Histórico · registro simulado · Sociedade Plus",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "88",
+      "nome": "Advogado · Detalhes · Plano Estudante",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "89",
+      "nome": "Advogado · Contratação simulada · Plano Estudante",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "90",
+      "nome": "Advogado · Meus planos · registro simulado · Plano Estudante",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "91",
+      "nome": "Advogado · Gerenciar plano · Plano Estudante",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "92",
+      "nome": "Advogado · Confirmar cancelamento · Plano Estudante",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "93",
+      "nome": "Advogado · Meus planos · cancelado · Plano Estudante",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "94",
+      "nome": "Advogado · Histórico · registro simulado · Plano Estudante",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "95",
+      "nome": "Advogado · Meus planos · validação simulada · Plano Estudante",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "96",
+      "nome": "Advogado · Detalhes · Créditos de inteligência artificial",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "97",
+      "nome": "Advogado · Contratação simulada · Créditos de inteligência artificial",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "98",
+      "nome": "Advogado · Meus planos · registro simulado · Créditos de inteligência artificial",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "99",
+      "nome": "Advogado · Gerenciar plano · Créditos de inteligência artificial",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "100",
+      "nome": "Advogado · Confirmar cancelamento · Créditos de inteligência artificial",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "101",
+      "nome": "Advogado · Meus planos · cancelado · Créditos de inteligência artificial",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "102",
+      "nome": "Advogado · Histórico · registro simulado · Créditos de inteligência artificial",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "103",
+      "nome": "Advogado · Detalhes · Pesquisa de jurisprudências",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "104",
+      "nome": "Advogado · Contratação simulada · Pesquisa de jurisprudências",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "105",
+      "nome": "Advogado · Meus planos · registro simulado · Pesquisa de jurisprudências",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "106",
+      "nome": "Advogado · Gerenciar plano · Pesquisa de jurisprudências",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "107",
+      "nome": "Advogado · Confirmar cancelamento · Pesquisa de jurisprudências",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "108",
+      "nome": "Advogado · Meus planos · cancelado · Pesquisa de jurisprudências",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "109",
+      "nome": "Advogado · Histórico · registro simulado · Pesquisa de jurisprudências",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "110",
+      "nome": "Advogado · Detalhes · Documentos e contratos",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "111",
+      "nome": "Advogado · Contratação simulada · Documentos e contratos",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "112",
+      "nome": "Advogado · Meus planos · registro simulado · Documentos e contratos",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "113",
+      "nome": "Advogado · Gerenciar plano · Documentos e contratos",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "114",
+      "nome": "Advogado · Confirmar cancelamento · Documentos e contratos",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "115",
+      "nome": "Advogado · Meus planos · cancelado · Documentos e contratos",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "116",
+      "nome": "Advogado · Histórico · registro simulado · Documentos e contratos",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "117",
+      "nome": "Advogado · Detalhes · Biblioteca jurídica premium",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "118",
+      "nome": "Advogado · Contratação simulada · Biblioteca jurídica premium",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "119",
+      "nome": "Advogado · Meus planos · registro simulado · Biblioteca jurídica premium",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "120",
+      "nome": "Advogado · Gerenciar plano · Biblioteca jurídica premium",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "121",
+      "nome": "Advogado · Confirmar cancelamento · Biblioteca jurídica premium",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "122",
+      "nome": "Advogado · Meus planos · cancelado · Biblioteca jurídica premium",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "123",
+      "nome": "Advogado · Histórico · registro simulado · Biblioteca jurídica premium",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "124",
+      "nome": "Advogado · Detalhes · Cursos especializados",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "125",
+      "nome": "Advogado · Contratação simulada · Cursos especializados",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "126",
+      "nome": "Advogado · Meus planos · registro simulado · Cursos especializados",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "127",
+      "nome": "Advogado · Gerenciar plano · Cursos especializados",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "128",
+      "nome": "Advogado · Confirmar cancelamento · Cursos especializados",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "129",
+      "nome": "Advogado · Meus planos · cancelado · Cursos especializados",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "130",
+      "nome": "Advogado · Histórico · registro simulado · Cursos especializados",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "131",
+      "nome": "Advogado · Detalhes · Advogados adicionais",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "132",
+      "nome": "Advogado · Contratação simulada · Advogados adicionais",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "133",
+      "nome": "Advogado · Meus planos · registro simulado · Advogados adicionais",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "134",
+      "nome": "Advogado · Gerenciar plano · Advogados adicionais",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "135",
+      "nome": "Advogado · Confirmar cancelamento · Advogados adicionais",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "136",
+      "nome": "Advogado · Meus planos · cancelado · Advogados adicionais",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "137",
+      "nome": "Advogado · Histórico · registro simulado · Advogados adicionais",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "138",
+      "nome": "Advogado · Detalhes · Benefícios e seguros",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "139",
+      "nome": "Advogado · Contratação simulada · Benefícios e seguros",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "140",
+      "nome": "Advogado · Meus planos · registro simulado · Benefícios e seguros",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "141",
+      "nome": "Advogado · Gerenciar plano · Benefícios e seguros",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "142",
+      "nome": "Advogado · Confirmar cancelamento · Benefícios e seguros",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "143",
+      "nome": "Advogado · Meus planos · cancelado · Benefícios e seguros",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "plans",
+      "estado": "144",
+      "nome": "Advogado · Histórico · registro simulado · Benefícios e seguros",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "student_plan",
+      "estado": "0",
+      "nome": "Plano Estudante · Oferta",
+      "grupo": "Estudante",
+      "destino candidato": "/planos",
+      "forma": "página",
+      "item": "AJ-15",
+      "cobertura": "destino existente; comportamento não homologado"
+    }
+  ],
+  "jornadas_relacionadas": [
+    {
+      "id": "A09",
+      "caminho": "A09.01"
+    },
+    {
+      "id": "A09",
+      "caminho": "A09.02"
+    },
+    {
+      "id": "A09",
+      "caminho": "A09.04"
+    },
+    {
+      "id": "A09",
+      "caminho": "A09.06"
+    },
+    {
+      "id": "A12",
+      "caminho": "A12.05"
+    },
+    {
+      "id": "C10",
+      "caminho": "C10.01"
+    },
+    {
+      "id": "C10",
+      "caminho": "C10.02"
+    },
+    {
+      "id": "C10",
+      "caminho": "C10.03"
+    },
+    {
+      "id": "C10",
+      "caminho": "C10.04"
+    },
+    {
+      "id": "C11",
+      "caminho": "C11.05"
+    },
+    {
+      "id": "H01",
+      "caminho": "H01.03"
+    }
+  ]
+}

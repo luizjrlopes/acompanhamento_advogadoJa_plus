@@ -1,0 +1,148 @@
+{
+  "item": "AJ-20",
+  "fonte": "controle/04_Questionario/data.json",
+  "hash_questionario": "242ee959d0df52858fa845119dad0b6ba63d651d0a21262727bb41cad4e75005",
+  "decisoes": {
+    "Q076": [
+      {
+        "id": "DEC-ESC-006",
+        "category": "produto",
+        "title": "Distribuição interna",
+        "status": "approved",
+        "date": "2026-12-12",
+        "sourceRefs": [
+          "Q076",
+          "Aprovação em conversa de 2026-12-12"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Quatro estratégias: manual (inicial), especialidade, disponibilidade e rodízio entre elegíveis.",
+        "rules": [
+          "Responsável pode mudar estratégia; sem elegível fica na fila do responsável e notifica; impedir atribuições conflitantes; histórico.",
+          "Paridade: HTML/JSON/JS simulação local; React/Node/MongoDB validação autoritativa e operações atômicas quando necessárias; Flutter/Firebase validação confiável e cache seguro. Preservar visual, evitar polling e duplicação. Aplicar DEC-ARQ-001/002/003/004 e testes de publicação; implementação e testes funcionais pendentes."
+        ],
+        "acceptance": [
+          "Quatro estratégias, ausência de elegível, concorrência e alteração de configuração."
+        ],
+        "notes": "Desempates e algoritmo exato não aprovados; definir antes da implementação."
+      }
+    ],
+    "Q077": [
+      {
+        "id": "DEC-ESC-007",
+        "category": "produto",
+        "title": "Permissões de solicitações",
+        "status": "approved",
+        "date": "2026-12-12",
+        "sourceRefs": [
+          "Q077",
+          "Aprovação em conversa de 2026-12-12"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Acesso mínimo por função e responsabilidade, com autorização no backend.",
+        "rules": [
+          "Proprietário e administrador autorizado só dados necessários à gestão; integrantes somente próprias solicitações; designado analisa dados necessários; contatos após aceite e autorização bilateral.",
+          "Redistribuição/desligamento revogam permissões correspondentes; preservar histórico pertinente; auditoria de acessos e alterações relevantes.",
+          "Paridade: HTML/JSON/JS simulação local; React/Node/MongoDB validação autoritativa e operações atômicas quando necessárias; Flutter/Firebase validação confiável e cache seguro. Preservar visual, evitar polling e duplicação. Aplicar DEC-ARQ-001/002/003/004 e testes de publicação; implementação e testes funcionais pendentes."
+        ],
+        "acceptance": [
+          "Acesso direto indevido, antes/depois do aceite, redistribuição, desligamento e auditoria."
+        ],
+        "notes": ""
+      }
+    ]
+  },
+  "perguntas": [
+    {
+      "id": "Q076",
+      "question": "Quais estratégias de distribuição interna de solicitações ficam disponíveis e como tratar ausência de destinatário?",
+      "approvedRefs": [
+        "DEC-ESC-006"
+      ],
+      "pages": [
+        "office_distribuicao_interna",
+        "distribution_saved",
+        "office_overview_distribution"
+      ],
+      "journeys": [
+        "A10"
+      ]
+    },
+    {
+      "id": "Q077",
+      "question": "Quem pode acessar os dados de uma solicitação vinculada ao escritório antes e depois de sua atribuição?",
+      "approvedRefs": [
+        "DEC-ESC-007"
+      ],
+      "pages": [
+        "office_home",
+        "office_overview_distribution",
+        "lawyer_analise_da_solicitacao"
+      ],
+      "journeys": [
+        "A05",
+        "A06",
+        "A07",
+        "A10",
+        "A11",
+        "A14",
+        "H01"
+      ]
+    }
+  ],
+  "telas_estados_candidatos": [
+    {
+      "tela": "office_distribuicao_interna",
+      "estado": "0",
+      "nome": "Distribuição interna",
+      "grupo": "Escritório",
+      "destino candidato": "/escritorio",
+      "forma": "aba/estado",
+      "item": "AJ-20",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "distribution_saved",
+      "estado": "0",
+      "nome": "Advogado · Distribuição interna · estado 0",
+      "grupo": "Escritório",
+      "destino candidato": "/escritorio",
+      "forma": "aba/estado",
+      "item": "AJ-20",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "office_overview_distribution",
+      "estado": "0",
+      "nome": "Distribuição interna",
+      "grupo": "Escritório",
+      "destino candidato": "/escritorio",
+      "forma": "aba/estado",
+      "item": "AJ-20",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "office_overview_distribution",
+      "estado": "1",
+      "nome": "Distribuição interna · menu aberto",
+      "grupo": "Escritório",
+      "destino candidato": "/escritorio",
+      "forma": "aba/estado",
+      "item": "AJ-20",
+      "cobertura": "destino existente; comportamento não homologado"
+    }
+  ],
+  "jornadas_relacionadas": [
+    {
+      "id": "A10",
+      "caminho": "A10.05"
+    },
+    {
+      "id": "A10",
+      "caminho": "A10.07"
+    }
+  ]
+}

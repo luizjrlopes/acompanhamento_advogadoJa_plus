@@ -1,0 +1,201 @@
+{
+  "item": "AJ-16",
+  "fonte": "controle/04_Questionario/data.json",
+  "hash_questionario": "242ee959d0df52858fa845119dad0b6ba63d651d0a21262727bb41cad4e75005",
+  "decisoes": {
+    "Q062": [
+      {
+        "id": "DEC-PLA-002",
+        "category": "produto",
+        "title": "Provedor de pagamentos",
+        "status": "approved",
+        "date": "2026-12-12",
+        "sourceRefs": [
+          "Q062",
+          "Aprovação em conversa de 2026-12-12"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Stripe Checkout como provedor inicial, cartão recorrente mensal autorizado e Pix manual mensal; sem boleto inicialmente.",
+        "rules": [
+          "Não armazenar dados de cartão; webhook; homologação simulada antes de cobrança real; validar taxas e regras das lojas para Flutter.",
+          "Paridade: HTML/JSON/JS simulação local; React/Node/MongoDB validação autoritativa e operações atômicas quando necessárias; Flutter/Firebase validação confiável e cache seguro. Preservar visual, evitar polling e duplicação. Aplicar DEC-ARQ-001/002/003/004 e testes de publicação; implementação e testes funcionais pendentes."
+        ],
+        "acceptance": [
+          "Aprovado, recusado, pendente, Pix expirado, webhook duplicado e interrupção."
+        ],
+        "notes": "Viabilidade comercial e regras das lojas pendentes de homologação."
+      }
+    ],
+    "Q063": [
+      {
+        "id": "DEC-PLA-003",
+        "category": "produto",
+        "title": "Confirmação e liberação",
+        "status": "approved",
+        "date": "2026-12-12",
+        "sourceRefs": [
+          "Q063",
+          "Aprovação em conversa de 2026-12-12"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Benefícios pagos liberados somente após confirmação segura pelo backend; Cliente Essencial gratuito.",
+        "rules": [
+          "Validar autenticidade do webhook e idempotência; pendente aguarda; recusado/expirado permite nova tentativa; reconciliar falha automaticamente; retorno do checkout não autoriza.",
+          "Paridade: HTML/JSON/JS simulação local; React/Node/MongoDB validação autoritativa e operações atômicas quando necessárias; Flutter/Firebase validação confiável e cache seguro. Preservar visual, evitar polling e duplicação. Aplicar DEC-ARQ-001/002/003/004 e testes de publicação; implementação e testes funcionais pendentes."
+        ],
+        "acceptance": [
+          "Webhook falso/duplicado, pendência, recusa, conexão interrompida, liberação indevida."
+        ],
+        "notes": ""
+      }
+    ],
+    "Q068": [
+      {
+        "id": "DEC-EDU-001",
+        "category": "produto",
+        "title": "Comprovação estudantil inicial",
+        "status": "approved",
+        "date": "2026-12-12",
+        "sourceRefs": [
+          "Q068",
+          "Aprovação em conversa de 2026-12-12"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Exigir vínculo estudantil comprovado somente antes da primeira contratação; sem revalidação periódica.",
+        "rules": [
+          "Instituição, curso, período e comprovante; validação manual inicial antes de cobrar; liberar automaticamente após aprovação e pagamento.",
+          "Paridade: HTML/JSON/JS simulação local; React/Node/MongoDB validação autoritativa e operações atômicas quando necessárias; Flutter/Firebase validação confiável e cache seguro. Preservar visual, evitar polling e duplicação. Aplicar DEC-ARQ-001/002/003/004 e testes de publicação; implementação e testes funcionais pendentes."
+        ],
+        "acceptance": [
+          "Sem comprovante, análise, recusa, aprovação, renovação sem nova análise."
+        ],
+        "notes": ""
+      }
+    ]
+  },
+  "perguntas": [
+    {
+      "id": "Q062",
+      "question": "O Stripe Checkout indicado na tela profissional será o provedor real da V1 e quais meios de pagamento serão habilitados?",
+      "approvedRefs": [
+        "DEC-PLA-002"
+      ],
+      "pages": [
+        "plans",
+        "lawyer_pagamento",
+        "student_checkout"
+      ],
+      "journeys": [
+        "C10",
+        "C11",
+        "A09",
+        "A12",
+        "H01"
+      ]
+    },
+    {
+      "id": "Q063",
+      "question": "Qual confirmação autoritativa libera ou altera os benefícios e como tratar retorno do checkout sem confirmação?",
+      "approvedRefs": [
+        "DEC-PLA-003"
+      ],
+      "pages": [
+        "student_checkout",
+        "student_complete",
+        "lawyer_pagamento",
+        "lawyer_assinatura"
+      ],
+      "journeys": [
+        "C10",
+        "C11",
+        "A09",
+        "A12",
+        "H01"
+      ]
+    },
+    {
+      "id": "Q068",
+      "question": "A validação de vínculo estudantil será exigida para contratar o Plano Estudante, e em qual etapa?",
+      "approvedRefs": [
+        "DEC-EDU-001"
+      ],
+      "pages": [
+        "student_academic"
+      ],
+      "journeys": [
+        "C10",
+        "C11",
+        "A09",
+        "A12"
+      ]
+    }
+  ],
+  "telas_estados_candidatos": [
+    {
+      "tela": "student_checkout",
+      "estado": "0",
+      "nome": "Revisão da contratação",
+      "grupo": "Estudante",
+      "destino candidato": "/planos/contratar",
+      "forma": "página",
+      "item": "AJ-16",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "student_checkout",
+      "estado": "1",
+      "nome": "Pagamento pendente",
+      "grupo": "Estudante",
+      "destino candidato": "/planos/contratar",
+      "forma": "página",
+      "item": "AJ-16",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "lawyer_pagamento",
+      "estado": "0",
+      "nome": "Pagamento",
+      "grupo": "Advogado · pós-Home",
+      "destino candidato": "/planos/contratar",
+      "forma": "página",
+      "item": "AJ-16",
+      "cobertura": "destino existente; comportamento não homologado"
+    }
+  ],
+  "jornadas_relacionadas": [
+    {
+      "id": "A09",
+      "caminho": "A09.02"
+    },
+    {
+      "id": "A09",
+      "caminho": "A09.04"
+    },
+    {
+      "id": "A09",
+      "caminho": "A09.06"
+    },
+    {
+      "id": "A12",
+      "caminho": "A12.05"
+    },
+    {
+      "id": "C10",
+      "caminho": "C10.04"
+    },
+    {
+      "id": "C11",
+      "caminho": "C11.05"
+    },
+    {
+      "id": "H01",
+      "caminho": "H01.03"
+    }
+  ]
+}

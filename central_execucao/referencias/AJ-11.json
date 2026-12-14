@@ -1,0 +1,530 @@
+{
+  "item": "AJ-11",
+  "fonte": "controle/04_Questionario/data.json",
+  "hash_questionario": "242ee959d0df52858fa845119dad0b6ba63d651d0a21262727bb41cad4e75005",
+  "decisoes": {
+    "Q031": [
+      {
+        "id": "DEC-SOL-001",
+        "category": "produto",
+        "title": "Contato prioritário e Consultoria",
+        "status": "approved",
+        "date": "2026-12-11",
+        "sourceRefs": [
+          "Q031"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Contato prioritário busca contato mais rápido, com prioridade na lista de pendências; Consultoria segue ordem cronológica normal no seu grupo. Nenhum tipo garante resposta imediata.",
+        "rules": [
+          "Notificar imediatamente; prazos de expiração conforme DEC-SOL-004. Dados obrigatórios: profissional escolhido, área jurídica, tipo. Descrição opcional até 500 caracteres, sem exigir relato sensível ou detalhado.",
+          "Canais liberados apenas após aceite e autorização bilateral. Não cobrar honorários pelo aplicativo nesse fluxo.",
+          "HTML/JSON/JS: simular solicitação, notificações e ordenação. React/Node/MongoDB: registro, consultas indexadas e eventos. Flutter/Firebase: FCM, ordenar em Dart dados disponíveis e validar criação/permissões em ambiente confiável."
+        ],
+        "acceptance": [
+          "Testar ambos os tipos, campos mínimos, descrição vazia/500/501 caracteres, prioridade e ausência de cobrança, sigilo e envio de notificação sem duplicidade."
+        ],
+        "notes": ""
+      }
+    ],
+    "Q032": [
+      {
+        "id": "DEC-SOL-002",
+        "category": "produto",
+        "title": "Uma solicitação ativa por par Cliente–Advogado",
+        "status": "approved",
+        "date": "2026-12-11",
+        "sourceRefs": [
+          "Q032"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Permitir somente uma solicitação ativa por par Cliente–Advogado, independentemente de área ou tipo, com idempotência e proteção contra concorrência.",
+        "rules": [
+          "Pendente: acompanhar ou cancelar existente. Aceita: acessar atendimento existente. Recusada, Cancelada, Encerrada ou Expirada: permitir nova solicitação com novo ID, se elegível.",
+          "Impedir cliques repetidos, duplicidade de registros/notificações e nova criação por retry após falha de conexão. Considerar prazo efetivo da pendente (DEC-SOL-004) na operação atômica, mesmo sem tarefa de expiração.",
+          "HTML/JSON/JS: verificação local e bloqueio de repetição. React/Node/MongoDB: índice único parcial para ativas e idempotência; liberar controle de ativa expirada atomicamente. Flutter/Firebase: identificador determinístico para controle da ativa do par, operação atômica e validação segura; não reutilizar ID do histórico."
+        ],
+        "acceptance": [
+          "Testar clique repetido, duas sessões simultâneas, perda de resposta após gravação e retry, API direta, tipo/área distintos, nova solicitação após cada estado final e expiração sem limpeza agendada. Esperar uma ativa e um evento por criação efetiva."
+        ],
+        "notes": ""
+      }
+    ],
+    "Q033": [
+      {
+        "id": "DEC-SOL-003",
+        "category": "produto",
+        "title": "Ciclo único de solicitação e atendimento",
+        "status": "approved",
+        "date": "2026-12-11",
+        "sourceRefs": [
+          "Q033",
+          "Q040"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Um registro compartilhado com seis estados: Pendente, Aceita, Recusada, Cancelada, Encerrada e Expirada. Aceita equivale a atendimento em andamento, sem segunda ação.",
+        "rules": [
+          "Pendente → Aceita ou Recusada por advogado; Pendente → Cancelada por cliente; Pendente → Expirada ao atingir prazo. Aceita → Encerrada por cliente ou advogado. Estados finais não reabrem; nova solicitação tem novo ID.",
+          "Cancelar somente antes do aceite e dentro do prazo; após aceite utilizar encerramento. Registrar data, horário e responsável de cada mudança (sistema na expiração). Encerrar na plataforma não encerra necessariamente relação jurídica externa.",
+          "HTML/JSON/JS: máquina de estados local e permissões simuladas. React/Node/MongoDB: registro único, atualizações atômicas e índices. Flutter/Firebase: documento único por solicitação, UI em Dart, validação confiável de transições e FCM por evento.",
+          "Expiração complementa Q033 por aprovação da Q034; não criar segundo registro de atendimento nem reabrir estado final. A regra detalhada de motivo/notificação de encerramento segue Q041; conflitos concorrentes seguem Q043."
+        ],
+        "acceptance": [
+          "Testar matriz completa de transições permitidas/proibidas, papéis, ações concorrentes, contato após aceite, estado final e novo ID; verificar expiração e histórico nas duas áreas."
+        ],
+        "notes": ""
+      },
+      {
+        "id": "DEC-SOL-004",
+        "category": "produto",
+        "title": "Expiração de solicitações sem resposta",
+        "status": "approved",
+        "date": "2026-12-11",
+        "sourceRefs": [
+          "Q034",
+          "Q033",
+          "Q040"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Contato prioritário expira em 30 minutos; Consultoria em 24 horas. Sem aceite dentro do prazo, a solicitação pendente fica Expirada e permite novo envio.",
+        "rules": [
+          "Enviar notificação imediata, sem lembretes periódicos. Armazenar horário de expiração a partir da criação confiável. No instante em que agora >= expiresAt, a pendente é efetivamente Expirada; bloquear aceite fora do prazo.",
+          "Contagem regressiva no dispositivo, sem consultas contínuas. Não exigir tarefa a cada minuto; calcular estado efetivo sob demanda e materializar quando necessário, preservando histórico e instante efetivo de expiração. Liberar atomicamente a chave ativa para novo pedido.",
+          "HTML/JSON/JS: relógio simulado e cálculo local. React/Node/MongoDB: React calcula exibição; Node valida prazo pela hora confiável. Flutter/Firebase: Dart calcula exibição; regra/serviço confiável valida prazo e transição, sem confiar no relógio do aparelho."
+        ],
+        "acceptance": [
+          "Testar 29min59s/30min/30min01s e 23h59min59s/24h/24h01s; tentativa de aceite no limite e depois, app fechado, relógio local alterado e nova criação após expiração; histórico permanece e nenhuma leitura por segundo."
+        ],
+        "notes": "Substitui a proposta rejeitada de lembretes sem expiração. Não implica notificação de expiração por tarefa agendada, que não foi aprovada."
+      }
+    ],
+    "Q034": [
+      {
+        "id": "DEC-SOL-004",
+        "category": "produto",
+        "title": "Expiração de solicitações sem resposta",
+        "status": "approved",
+        "date": "2026-12-11",
+        "sourceRefs": [
+          "Q034",
+          "Q033",
+          "Q040"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Contato prioritário expira em 30 minutos; Consultoria em 24 horas. Sem aceite dentro do prazo, a solicitação pendente fica Expirada e permite novo envio.",
+        "rules": [
+          "Enviar notificação imediata, sem lembretes periódicos. Armazenar horário de expiração a partir da criação confiável. No instante em que agora >= expiresAt, a pendente é efetivamente Expirada; bloquear aceite fora do prazo.",
+          "Contagem regressiva no dispositivo, sem consultas contínuas. Não exigir tarefa a cada minuto; calcular estado efetivo sob demanda e materializar quando necessário, preservando histórico e instante efetivo de expiração. Liberar atomicamente a chave ativa para novo pedido.",
+          "HTML/JSON/JS: relógio simulado e cálculo local. React/Node/MongoDB: React calcula exibição; Node valida prazo pela hora confiável. Flutter/Firebase: Dart calcula exibição; regra/serviço confiável valida prazo e transição, sem confiar no relógio do aparelho."
+        ],
+        "acceptance": [
+          "Testar 29min59s/30min/30min01s e 23h59min59s/24h/24h01s; tentativa de aceite no limite e depois, app fechado, relógio local alterado e nova criação após expiração; histórico permanece e nenhuma leitura por segundo."
+        ],
+        "notes": "Substitui a proposta rejeitada de lembretes sem expiração. Não implica notificação de expiração por tarefa agendada, que não foi aprovada."
+      }
+    ],
+    "Q035": [
+      {
+        "id": "DEC-SOL-005",
+        "category": "produto",
+        "title": "Ordenação das pendências do Advogado",
+        "status": "approved",
+        "date": "2026-12-11",
+        "sourceRefs": [
+          "Q035"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Contato prioritário primeiro, depois Consultoria; em cada grupo, mais antigas primeiro. Expiradas saem das pendências e permanecem no histórico.",
+        "rules": [
+          "Contagem regressiva atualizada localmente a cada segundo somente enquanto visível; atualizar só elementos afetados, sem recarregar a tela. Ordenação fixa na Home.",
+          "HTML/JSON/JS: ordenar e atualizar componentes localmente. React/Node/MongoDB: consultas indexadas e paginadas em 20 registros por página; atualização pontual. Flutter/Firebase: consultas indexadas e paginadas em 20, cache e cálculo em Dart, sem leituras por segundo.",
+          "A paginação deve manter a prioridade global e excluir pendências efetivamente expiradas, mesmo que o estado persistido ainda não tenha sido materializado."
+        ],
+        "acceptance": [
+          "Testar mistura de tipos e datas, desempate por antiguidade, mais de 20 registros e continuidade entre páginas, expiração enquanto visível e histórico; contar consultas durante contagem regressiva (nenhuma por tick)."
+        ],
+        "notes": ""
+      }
+    ],
+    "Q036": [
+      {
+        "id": "DEC-SOL-006",
+        "category": "seguranca",
+        "title": "Autorização bilateral por canal",
+        "status": "approved",
+        "date": "2026-12-11",
+        "sourceRefs": [
+          "Q036"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Somente liberar canais mutuamente autorizados após aceite. Exigir pelo menos um canal em comum tanto no envio quanto no aceite; nunca selecionar automaticamente.",
+        "rules": [
+          "WhatsApp, ligação e e-mail permanecem opcionais no cadastro (DEC-CLI-001). Antes do envio, exibir somente os tipos disponibilizados pelo advogado, nunca os dados de contato.",
+          "Sem interseção, informar incompatibilidade e permitir autorização explícita de canal compatível. Revalidar interseção no aceite; disponibilizar às duas partes exclusivamente os dados dos canais em comum.",
+          "HTML/JSON/JS: calcular interseção localmente. React/Node/MongoDB: calcular no React e validar no backend. Flutter/Firebase: calcular em Dart a partir dos dados disponíveis sem leitura por seleção; validar no ambiente confiável antes da liberação, proteger documentos privados.",
+          "Não expor CPF/endereço residencial. A plataforma controla liberação dos dados, não o uso externo de número já conhecido."
+        ],
+        "acceptance": [
+          "Testar todas as combinações de subconjuntos de WhatsApp/ligação/e-mail para ambas as partes (8 × 8); somente interseção não vazia permite envio/aceite. Testar mudança de autorização antes do aceite, acesso direto por terceiros, ausência de pré-seleção e nenhum dado antes do aceite."
+        ],
+        "notes": "Preferências de cadastro não equivalem a autorização automática de atendimento. Não confundir site/redes sociais com os três canais de contato aprovados."
+      }
+    ],
+    "Q043": [
+      {
+        "id": "DEC-SOL-011",
+        "category": "produto",
+        "title": "Concorrência de transições",
+        "status": "approved",
+        "date": "2026-12-12",
+        "sourceRefs": [
+          "Q043",
+          "Aprovação em conversa de 2026-12-12"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Primeira operação válida confirmada pelo servidor prevalece.",
+        "rules": [
+          "Controle otimista de versão; validar prazo/estado no servidor; atualizar interface em conflito com alertas existentes.",
+          "Paridade: HTML/JSON/JS simulação local; React/Node/MongoDB validação autoritativa e operações atômicas quando necessárias; Flutter/Firebase validação confiável e cache seguro. Preservar visual, evitar polling e duplicação. Aplicar DEC-ARQ-001/002/003/004 e testes de publicação; implementação e testes funcionais pendentes."
+        ],
+        "acceptance": [
+          "Aceite versus cancelamento, expiração no limite e encerramentos concorrentes."
+        ],
+        "notes": ""
+      }
+    ]
+  },
+  "perguntas": [
+    {
+      "id": "Q031",
+      "question": "Qual é a diferença funcional entre Contato prioritário e Consultoria e quais dados são necessários ao enviar cada solicitação?",
+      "approvedRefs": [
+        "DEC-SOL-001"
+      ],
+      "pages": [
+        "contact_confirm",
+        "client_request_detail",
+        "professional_profile",
+        "lawyer_analise_da_solicitacao"
+      ],
+      "journeys": [
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "A05",
+        "A06",
+        "A07",
+        "A14",
+        "H01"
+      ]
+    },
+    {
+      "id": "Q032",
+      "question": "Como impedir solicitações duplicadas quando já existe contato pendente ou liberado com o mesmo profissional?",
+      "approvedRefs": [
+        "DEC-SOL-002"
+      ],
+      "pages": [
+        "contact_confirm",
+        "client_requests",
+        "lawyer_solicitacoes_recebidas"
+      ],
+      "journeys": [
+        "C04",
+        "C05",
+        "C07",
+        "C08",
+        "A05",
+        "A07",
+        "H01"
+      ]
+    },
+    {
+      "id": "Q033",
+      "question": "Como mapear os estados de uma solicitação única entre Cliente e Advogado e distinguir solicitação de atendimento?",
+      "approvedRefs": [
+        "DEC-SOL-003",
+        "DEC-SOL-004"
+      ],
+      "pages": [
+        "client_requests",
+        "client_request_detail",
+        "lawyer_atendimentos",
+        "lawyer_solicitacoes_recebidas",
+        "requests_accepted",
+        "ongoing",
+        "requests_refused"
+      ],
+      "journeys": [
+        "A03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "A05",
+        "A06",
+        "A07",
+        "H01"
+      ]
+    },
+    {
+      "id": "Q034",
+      "question": "Qual prazo de resposta e tratamento de solicitações pendentes sem resposta?",
+      "approvedRefs": [
+        "DEC-SOL-004"
+      ],
+      "pages": [
+        "client_request_detail",
+        "lawyer_analise_da_solicitacao"
+      ],
+      "journeys": [
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "A05",
+        "A06",
+        "A07",
+        "A14",
+        "H01"
+      ]
+    },
+    {
+      "id": "Q035",
+      "question": "Como ordenar novas solicitações na Home Advogado e tratar o tipo Contato prioritário?",
+      "approvedRefs": [
+        "DEC-SOL-005"
+      ],
+      "pages": [
+        "lawyer_home",
+        "home_empty",
+        "lawyer_atendimentos",
+        "no_attend",
+        "lawyer_solicitacoes_recebidas"
+      ],
+      "journeys": [
+        "A01",
+        "A03",
+        "A02",
+        "A05",
+        "A06",
+        "A07",
+        "H01"
+      ]
+    },
+    {
+      "id": "Q036",
+      "question": "Após o aceite, quais canais e dados de contato devem ser liberados para cada parte?",
+      "approvedRefs": [
+        "DEC-SOL-006"
+      ],
+      "pages": [
+        "lawyer_aceitar_contato",
+        "accepted",
+        "lawyer_contato_liberado",
+        "client_contacts",
+        "client_request_detail"
+      ],
+      "journeys": [
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "A05",
+        "H01"
+      ]
+    },
+    {
+      "id": "Q043",
+      "question": "Como resolver transições concorrentes entre Cliente e Advogado?",
+      "approvedRefs": [
+        "DEC-SOL-011"
+      ],
+      "pages": [
+        "client_request_detail",
+        "lawyer_analise_da_solicitacao",
+        "accepted",
+        "refused",
+        "closed_lawyer"
+      ],
+      "journeys": [
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "A05",
+        "A06",
+        "A07",
+        "A14",
+        "H01"
+      ]
+    }
+  ],
+  "telas_estados_candidatos": [
+    {
+      "tela": "client_requests",
+      "estado": "0",
+      "nome": "Minhas solicitações · Coleção integrada · 6 registros",
+      "grupo": "Cliente · pós-Home",
+      "destino candidato": "/cliente/solicitacoes",
+      "forma": "página",
+      "item": "AJ-11",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "client_requests",
+      "estado": "1",
+      "nome": "Minhas solicitações · 4 solicitações",
+      "grupo": "Cliente · pós-Home",
+      "destino candidato": "/cliente/solicitacoes",
+      "forma": "página",
+      "item": "AJ-11",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "client_requests",
+      "estado": "2",
+      "nome": "Minhas solicitações · Lista vazia",
+      "grupo": "Cliente · pós-Home",
+      "destino candidato": "/cliente/solicitacoes",
+      "forma": "página",
+      "item": "AJ-11",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "client_requests",
+      "estado": "3",
+      "nome": "Minhas solicitações · Menu aberto",
+      "grupo": "Cliente · pós-Home",
+      "destino candidato": "/cliente/solicitacoes",
+      "forma": "página",
+      "item": "AJ-11",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "lawyer_atendimentos",
+      "estado": "0",
+      "nome": "Atendimentos",
+      "grupo": "Advogado · pós-Home",
+      "destino candidato": "/advogado/atendimentos",
+      "forma": "página/aba",
+      "item": "AJ-11",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "lawyer_solicitacoes_recebidas",
+      "estado": "0",
+      "nome": "Solicitações recebidas",
+      "grupo": "Advogado · pós-Home",
+      "destino candidato": "/advogado/atendimentos",
+      "forma": "página/aba",
+      "item": "AJ-11",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "requests_accepted",
+      "estado": "0",
+      "nome": "Advogado · Aceitas · estado 0",
+      "grupo": "Advogado · pós-Home",
+      "destino candidato": "/advogado/atendimentos",
+      "forma": "página/aba",
+      "item": "AJ-11",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "no_attend",
+      "estado": "0",
+      "nome": "Advogado · Lista vazia · estado 0",
+      "grupo": "Advogado · pós-Home",
+      "destino candidato": "/advogado/atendimentos",
+      "forma": "página/aba",
+      "item": "AJ-11",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "requests_refused",
+      "estado": "0",
+      "nome": "Advogado · Recusadas · estado 0",
+      "grupo": "Advogado · pós-Home",
+      "destino candidato": "/advogado/atendimentos",
+      "forma": "página/aba",
+      "item": "AJ-11",
+      "cobertura": "destino existente; comportamento não homologado"
+    }
+  ],
+  "jornadas_relacionadas": [
+    {
+      "id": "A03",
+      "caminho": "A03.02"
+    },
+    {
+      "id": "A05",
+      "caminho": "A05.01"
+    },
+    {
+      "id": "A05",
+      "caminho": "A05.02"
+    },
+    {
+      "id": "A06",
+      "caminho": "A06.01"
+    },
+    {
+      "id": "A06",
+      "caminho": "A06.02"
+    },
+    {
+      "id": "A07",
+      "caminho": "A07.01"
+    },
+    {
+      "id": "A07",
+      "caminho": "A07.02"
+    },
+    {
+      "id": "C05",
+      "caminho": "C05.01"
+    },
+    {
+      "id": "C05",
+      "caminho": "C05.02"
+    },
+    {
+      "id": "C07",
+      "caminho": "C07.01"
+    },
+    {
+      "id": "C08",
+      "caminho": "C08.01"
+    },
+    {
+      "id": "H01",
+      "caminho": "H01.01"
+    },
+    {
+      "id": "H01",
+      "caminho": "H01.02"
+    }
+  ]
+}

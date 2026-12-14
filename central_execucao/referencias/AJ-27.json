@@ -1,0 +1,310 @@
+{
+  "item": "AJ-27",
+  "fonte": "controle/04_Questionario/data.json",
+  "hash_questionario": "242ee959d0df52858fa845119dad0b6ba63d651d0a21262727bb41cad4e75005",
+  "decisoes": {
+    "Q043": [
+      {
+        "id": "DEC-SOL-011",
+        "category": "produto",
+        "title": "Concorrência de transições",
+        "status": "approved",
+        "date": "2026-12-12",
+        "sourceRefs": [
+          "Q043",
+          "Aprovação em conversa de 2026-12-12"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Primeira operação válida confirmada pelo servidor prevalece.",
+        "rules": [
+          "Controle otimista de versão; validar prazo/estado no servidor; atualizar interface em conflito com alertas existentes.",
+          "Paridade: HTML/JSON/JS simulação local; React/Node/MongoDB validação autoritativa e operações atômicas quando necessárias; Flutter/Firebase validação confiável e cache seguro. Preservar visual, evitar polling e duplicação. Aplicar DEC-ARQ-001/002/003/004 e testes de publicação; implementação e testes funcionais pendentes."
+        ],
+        "acceptance": [
+          "Aceite versus cancelamento, expiração no limite e encerramentos concorrentes."
+        ],
+        "notes": ""
+      }
+    ],
+    "Q077": [
+      {
+        "id": "DEC-ESC-007",
+        "category": "produto",
+        "title": "Permissões de solicitações",
+        "status": "approved",
+        "date": "2026-12-12",
+        "sourceRefs": [
+          "Q077",
+          "Aprovação em conversa de 2026-12-12"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Acesso mínimo por função e responsabilidade, com autorização no backend.",
+        "rules": [
+          "Proprietário e administrador autorizado só dados necessários à gestão; integrantes somente próprias solicitações; designado analisa dados necessários; contatos após aceite e autorização bilateral.",
+          "Redistribuição/desligamento revogam permissões correspondentes; preservar histórico pertinente; auditoria de acessos e alterações relevantes.",
+          "Paridade: HTML/JSON/JS simulação local; React/Node/MongoDB validação autoritativa e operações atômicas quando necessárias; Flutter/Firebase validação confiável e cache seguro. Preservar visual, evitar polling e duplicação. Aplicar DEC-ARQ-001/002/003/004 e testes de publicação; implementação e testes funcionais pendentes."
+        ],
+        "acceptance": [
+          "Acesso direto indevido, antes/depois do aceite, redistribuição, desligamento e auditoria."
+        ],
+        "notes": ""
+      }
+    ],
+    "Q094": [
+      {
+        "id": "DEC-ARQ-005",
+        "category": "arquitetura",
+        "title": "Cenários HTML reutilizáveis",
+        "status": "approved",
+        "date": "2026-12-12",
+        "sourceRefs": [
+          "Q094",
+          "Aprovação em conversa de 2026-12-12"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Sessão simulada em memória; importação/exportação manual JSON de cenários fictícios; manter reinício de sessão.",
+        "rules": [
+          "Validar versão/compatibilidade; sem servidor ou banco; formato versionado a definir.",
+          "Aplicar DEC-ARQ-001/002/003/004 e política de testes; preservar padrão visual; HTML simulado, React/Node/MongoDB e Flutter/Firebase com validação autoritativa e economia de operações."
+        ],
+        "acceptance": [
+          "Testar round-trip, incompatibilidade, arquivo inválido e reinício."
+        ],
+        "notes": "Implementação e testes funcionais pendentes.",
+        "provisional": false
+      }
+    ],
+    "Q095": [
+      {
+        "id": "DEC-ARQ-006",
+        "category": "arquitetura",
+        "title": "React Mock e API Node",
+        "status": "approved",
+        "date": "2026-12-12",
+        "sourceRefs": [
+          "Q095",
+          "Aprovação em conversa de 2026-12-12"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Aplicação React/Next única; Mock/API por configuração, contratos TypeScript comuns e integração progressiva por módulo.",
+        "rules": [
+          "Mock simula regras e ações de outros atores/eventos externos; separar dados, regras, eventos, cenários e painel central exclusivo de desenvolvimento/testes. Selecionar ator, registro e evento; rastrear origem/transição; notificações e estado compartilhado consistentes. Pagamento, OAB, convite, estudante e vencimento simuláveis. Impedir Mock/painel em produção.",
+          "Aplicar DEC-ARQ-001/002/003/004 e política de testes; preservar padrão visual; HTML simulado, React/Node/MongoDB e Flutter/Firebase com validação autoritativa e economia de operações."
+        ],
+        "acceptance": [
+          "Testar cliente envia e advogado específico aceita/recusa, pagamento, validações, convites, rastreabilidade, troca de adaptador e bloqueio em produção."
+        ],
+        "notes": "Implementação e testes funcionais pendentes.",
+        "provisional": false
+      }
+    ],
+    "Q096": [
+      {
+        "id": "DEC-ARQ-007",
+        "category": "arquitetura",
+        "title": "Flutter Mock e Firebase",
+        "status": "approved",
+        "date": "2026-12-12",
+        "sourceRefs": [
+          "Q096",
+          "Aprovação em conversa de 2026-12-12"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Aplicação Flutter única com repositórios simulados/reais e integração progressiva Firebase; estado atualiza só componentes afetados.",
+        "rules": [
+          "Painel de eventos externos exclusivo de desenvolvimento/testes; mesmos contratos, cenários e aceites; sem listeners permanentes sem finalidade; biblioteca de estado a definir.",
+          "Aplicar DEC-ARQ-001/002/003/004 e política de testes; preservar padrão visual; HTML simulado, React/Node/MongoDB e Flutter/Firebase com validação autoritativa e economia de operações."
+        ],
+        "acceptance": [
+          "Testar cenário multiator, paridade, troca de repositório, cache e bloqueio em produção."
+        ],
+        "notes": "Implementação e testes funcionais pendentes.",
+        "provisional": false
+      }
+    ],
+    "Q097": [
+      {
+        "id": "DEC-ARQ-008",
+        "category": "arquitetura",
+        "title": "Equivalência automatizada",
+        "status": "approved",
+        "date": "2026-12-12",
+        "sourceRefs": [
+          "Q097",
+          "Aprovação em conversa de 2026-12-12"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "HTML como referência visual e comportamental; IDs comuns, especificação central e motores independentes.",
+        "rules": [
+          "Mesmos cenários fictícios, eventos e jornadas; capturas nas mesmas resoluções, tolerâncias justificadas; evidências, divergências e regressões centralizadas no Controle. Ferramentas e tolerâncias a definir.",
+          "Aplicar DEC-ARQ-001/002/003/004 e política de testes; preservar padrão visual; HTML simulado, React/Node/MongoDB e Flutter/Firebase com validação autoritativa e economia de operações."
+        ],
+        "acceptance": [
+          "Comparar IDs, resultados funcionais, capturas e evidências; falha de paridade impede homologação."
+        ],
+        "notes": "Implementação e testes funcionais pendentes.",
+        "provisional": false
+      }
+    ]
+  },
+  "perguntas": [
+    {
+      "id": "Q043",
+      "question": "Como resolver transições concorrentes entre Cliente e Advogado?",
+      "approvedRefs": [
+        "DEC-SOL-011"
+      ],
+      "pages": [
+        "client_request_detail",
+        "lawyer_analise_da_solicitacao",
+        "accepted",
+        "refused",
+        "closed_lawyer"
+      ],
+      "journeys": [
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "A05",
+        "A06",
+        "A07",
+        "A14",
+        "H01"
+      ]
+    },
+    {
+      "id": "Q077",
+      "question": "Quem pode acessar os dados de uma solicitação vinculada ao escritório antes e depois de sua atribuição?",
+      "approvedRefs": [
+        "DEC-ESC-007"
+      ],
+      "pages": [
+        "office_home",
+        "office_overview_distribution",
+        "lawyer_analise_da_solicitacao"
+      ],
+      "journeys": [
+        "A05",
+        "A06",
+        "A07",
+        "A10",
+        "A11",
+        "A14",
+        "H01"
+      ]
+    },
+    {
+      "id": "Q094",
+      "question": "O protótipo HTML/JSON deve permitir importar e exportar cenários reutilizáveis da sessão simulada?",
+      "approvedRefs": [
+        "DEC-ARQ-005"
+      ],
+      "pages": [
+        "client_home",
+        "lawyer_home",
+        "notifications"
+      ],
+      "journeys": [
+        "C01",
+        "A01",
+        "A03",
+        "C04",
+        "C06",
+        "C12",
+        "A02",
+        "A14",
+        "H01",
+        "C02"
+      ]
+    },
+    {
+      "id": "Q095",
+      "question": "Como organizar a fronteira entre Mock e API Node no futuro protótipo React/Node?",
+      "approvedRefs": [
+        "DEC-ARQ-006"
+      ],
+      "pages": [
+        "login",
+        "client_home",
+        "lawyer_home"
+      ],
+      "journeys": [
+        "C01",
+        "A01",
+        "A03",
+        "C04",
+        "C06",
+        "A02",
+        "H01",
+        "C02",
+        "C03"
+      ]
+    },
+    {
+      "id": "Q096",
+      "question": "Como estruturar repositórios, estado e serviços do futuro protótipo Flutter?",
+      "approvedRefs": [
+        "DEC-ARQ-007"
+      ],
+      "pages": [
+        "login",
+        "client_home",
+        "lawyer_home"
+      ],
+      "journeys": [
+        "C01",
+        "A01",
+        "A03",
+        "C04",
+        "C06",
+        "A02",
+        "H01",
+        "C02",
+        "C03"
+      ]
+    },
+    {
+      "id": "Q097",
+      "question": "Como automatizar a equivalência visual e funcional entre HTML/JSON, React/Node e Flutter?",
+      "approvedRefs": [
+        "DEC-ARQ-008"
+      ],
+      "pages": [
+        "splash",
+        "login",
+        "client_home",
+        "lawyer_home",
+        "notifications"
+      ],
+      "journeys": [
+        "C01",
+        "A01",
+        "A03",
+        "C04",
+        "C06",
+        "C12",
+        "A02",
+        "A14",
+        "H01",
+        "C02",
+        "C03"
+      ]
+    }
+  ],
+  "telas_estados_candidatos": [],
+  "jornadas_relacionadas": []
+}

@@ -1,0 +1,374 @@
+{
+  "item": "AJ-23",
+  "fonte": "controle/04_Questionario/data.json",
+  "hash_questionario": "242ee959d0df52858fa845119dad0b6ba63d651d0a21262727bb41cad4e75005",
+  "decisoes": {
+    "Q027": [
+      {
+        "id": "DEC-BUS-004",
+        "category": "produto",
+        "title": "Disponibilidade para novas solicitações e notificações por evento",
+        "status": "approved",
+        "date": "2026-12-11",
+        "sourceRefs": [
+          "Q027"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Online representa disponibilidade profissional, não conexão do aplicativo. Exibir profissionais elegíveis Online e Offline; Offline impede novas solicitações, mas não interrompe atendimentos iniciados.",
+        "rules": [
+          "Aplicar DEC-DISP-001/002 e DEC-OAB-002: agenda semanal alterna estados; ação manual prevalece até próxima transição programada; OAB não validada impede Online e busca. Segundo plano, aplicativo fechado ou perda de conexão não tornam o profissional Offline.",
+          "Notificar solicitações reais por evento, com push (FCM como canal principal quando suportado), notificação interna e e-mail conforme preferências. Envio seguro pelo servidor; entrega não garantida. Não exigir app em execução nem heartbeat de presença.",
+          "HTML/JSON/JS: simular agenda, controle manual e avisos localmente. React/Node/MongoDB: persistir agenda/preferências, calcular disponibilidade sob demanda e disparar eventos. Flutter/Firebase: calcular agenda em Dart para exibição, usar cache e FCM; validar disponibilidade efetiva no ambiente confiável antes de criar solicitação.",
+          "Não gravar estados no banco a cada transição horária, nem fazer polling para detectar conexão do advogado. A atualização leve da Home em DEC-BUS-001 permanece aplicável aos clientes se não houver eventos."
+        ],
+        "acceptance": [
+          "Testar início/fim de intervalos, fuso, comando manual até próxima transição, OAB inválida, app fechado/em segundo plano, perda de rede, push desativado; verificar elegibilidade da busca e bloqueio de novo pedido Offline sem afetar atendimento existente.",
+          "Verificar que nenhuma escrita periódica ou heartbeat é necessário; medir leituras, execução do disparo e entrega por canal."
+        ],
+        "notes": "FCM não cobra por mensagem; funções, banco, infraestrutura e e-mail podem gerar custos. Não confundir disponibilidade declarada com presença técnica."
+      }
+    ],
+    "Q085": [
+      {
+        "id": "DEC-CFG-001",
+        "category": "produto",
+        "title": "Salvamento manual de preferências",
+        "status": "approved",
+        "date": "2026-12-12",
+        "sourceRefs": [
+          "Q085",
+          "Aprovação em conversa de 2026-12-12"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Alterações locais; Salvar somente quando houver mudanças; enviar campos modificados em uma requisição por salvamento.",
+        "rules": [
+          "Avisar ao sair sem salvar; falha preserva rascunho e último valor confirmado; sincronizar após confirmação; preferências comuns compartilhadas e específicas segregadas.",
+          "Aplicar DEC-ARQ-001/002/003/004 e política de testes; preservar padrão visual; HTML simulado, React/Node/MongoDB e Flutter/Firebase com validação autoritativa e economia de operações."
+        ],
+        "acceptance": [
+          "Testar cinco alterações em um envio, zero gravação sem mudança, falha e sincronização."
+        ],
+        "notes": "Implementação e testes funcionais pendentes.",
+        "provisional": false
+      }
+    ],
+    "Q086": [
+      {
+        "id": "DEC-NOT-001",
+        "category": "produto",
+        "title": "Eventos e canais de notificação",
+        "status": "approved",
+        "date": "2026-12-12",
+        "sourceRefs": [
+          "Q086",
+          "Aprovação em conversa de 2026-12-12"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Internas como canal principal; e-mail para eventos essenciais/obrigatórios; preferências para opcionais.",
+        "rules": [
+          "Solicitações, OAB, conta, escritório e assinaturas; eventos idempotentes, sem polling desnecessário ou push pago adicional; preservar FCM previsto em DEC-BUS-004. Matriz evento/canal a detalhar.",
+          "Aplicar DEC-ARQ-001/002/003/004 e política de testes; preservar padrão visual; HTML simulado, React/Node/MongoDB e Flutter/Firebase com validação autoritativa e economia de operações."
+        ],
+        "acceptance": [
+          "Testar eventos, preferências, duplicidade e canais obrigatórios."
+        ],
+        "notes": "Implementação e testes funcionais pendentes.",
+        "provisional": false
+      }
+    ],
+    "Q087": [
+      {
+        "id": "DEC-NOT-002",
+        "category": "produto",
+        "title": "Leitura de notificações",
+        "status": "approved",
+        "date": "2026-12-12",
+        "sourceRefs": [
+          "Q087",
+          "Aprovação em conversa de 2026-12-12"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Marcar como lida ao abrir ou individualmente; marcar todas em lote; persistir por conta.",
+        "rules": [
+          "Contador local, sincronização entre dispositivos; não regravar lidas; aviso para destino indisponível ou sem permissão. Retenção pendente.",
+          "Aplicar DEC-ARQ-001/002/003/004 e política de testes; preservar padrão visual; HTML simulado, React/Node/MongoDB e Flutter/Firebase com validação autoritativa e economia de operações."
+        ],
+        "acceptance": [
+          "Testar leitura, lote, contador, destino inválido e isolamento."
+        ],
+        "notes": "Implementação e testes funcionais pendentes.",
+        "provisional": false
+      }
+    ],
+    "Q088": [
+      {
+        "id": "DEC-CFG-002",
+        "category": "produto",
+        "title": "Autorizações opcionais",
+        "status": "approved",
+        "date": "2026-12-12",
+        "sourceRefs": [
+          "Q088",
+          "Aprovação em conversa de 2026-12-12"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Usuário controla permissões opcionais e comunicações promocionais; avisos essenciais permanecem.",
+        "rules": [
+          "GPS opcional e alternativa manual; revogação interrompe tratamento baseado no consentimento; manter base legal válida; registrar finalidade/data/histórico, salvar preferências manualmente; respeitar revogação nativa do SO. Matriz jurídica pendente.",
+          "Aplicar DEC-ARQ-001/002/003/004 e política de testes; preservar padrão visual; HTML simulado, React/Node/MongoDB e Flutter/Firebase com validação autoritativa e economia de operações."
+        ],
+        "acceptance": [
+          "Testar revogação, GPS negado, avisos essenciais e auditoria."
+        ],
+        "notes": "Implementação e testes funcionais pendentes.",
+        "provisional": false
+      }
+    ]
+  },
+  "perguntas": [
+    {
+      "id": "Q027",
+      "question": "Com a lista ordenada por proximidade, em quais condições profissionais Offline e modalidades online entram nos resultados?",
+      "approvedRefs": [
+        "DEC-BUS-004"
+      ],
+      "pages": [
+        "client_home",
+        "professional_profile"
+      ],
+      "journeys": [
+        "C01",
+        "C04",
+        "C06",
+        "H01",
+        "C02"
+      ]
+    },
+    {
+      "id": "Q085",
+      "question": "Como persistir preferências pós-Home e propagar seus efeitos entre áreas?",
+      "approvedRefs": [
+        "DEC-CFG-001"
+      ],
+      "pages": [
+        "client_settings",
+        "lawyer_configuracoes",
+        "settings_saved"
+      ],
+      "journeys": [
+        "C12",
+        "A11",
+        "A14"
+      ]
+    },
+    {
+      "id": "Q086",
+      "question": "Quais eventos geram notificações e quais canais adicionais serão autorizados?",
+      "approvedRefs": [
+        "DEC-NOT-001"
+      ],
+      "pages": [
+        "notifications",
+        "client_settings",
+        "lawyer_configuracoes"
+      ],
+      "journeys": [
+        "C12",
+        "A11",
+        "A14"
+      ]
+    },
+    {
+      "id": "Q087",
+      "question": "Como persistir leitura das notificações e tratar destino indisponível, alteração de permissão ou exclusão do evento?",
+      "approvedRefs": [
+        "DEC-NOT-002"
+      ],
+      "pages": [
+        "notifications"
+      ],
+      "journeys": [
+        "C12",
+        "A14"
+      ]
+    },
+    {
+      "id": "Q088",
+      "question": "Quais autorizações opcionais serão controladas pelo usuário e o que ocorre após revogação?",
+      "approvedRefs": [
+        "DEC-CFG-002"
+      ],
+      "pages": [
+        "lawyer_consentimentos",
+        "consents_saved",
+        "client_settings",
+        "legal_document",
+        "lawyer_termos_e_privacidade"
+      ],
+      "journeys": [
+        "C12",
+        "A14"
+      ]
+    }
+  ],
+  "telas_estados_candidatos": [
+    {
+      "tela": "client_settings",
+      "estado": "0",
+      "nome": "Configurações",
+      "grupo": "Cliente · pós-Home",
+      "destino candidato": "/conta/configuracoes",
+      "forma": "página/estado",
+      "item": "AJ-23",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "client_settings",
+      "estado": "1",
+      "nome": "Configurações · Menu aberto",
+      "grupo": "Cliente · pós-Home",
+      "destino candidato": "/conta/configuracoes",
+      "forma": "página/estado",
+      "item": "AJ-23",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "notifications",
+      "estado": "0",
+      "nome": "Notificações · Com notificações",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/conta/notificacoes",
+      "forma": "página",
+      "item": "AJ-23",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "notifications",
+      "estado": "1",
+      "nome": "Notificações · Nenhuma notificação",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/conta/notificacoes",
+      "forma": "página",
+      "item": "AJ-23",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "notifications",
+      "estado": "2",
+      "nome": "Notificações",
+      "grupo": "Compartilhadas · pós-Home",
+      "destino candidato": "/conta/notificacoes",
+      "forma": "página",
+      "item": "AJ-23",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "settings_saved",
+      "estado": "0",
+      "nome": "Cliente · Preferências salvas · estado 0",
+      "grupo": "Cliente · pós-Home",
+      "destino candidato": "/conta/configuracoes",
+      "forma": "página/estado",
+      "item": "AJ-23",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "lawyer_configuracoes",
+      "estado": "0",
+      "nome": "Configurações",
+      "grupo": "Advogado · pós-Home",
+      "destino candidato": "/conta/configuracoes",
+      "forma": "página/estado",
+      "item": "AJ-23",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "lawyer_consentimentos",
+      "estado": "0",
+      "nome": "Consentimentos",
+      "grupo": "Advogado · pós-Home",
+      "destino candidato": "/conta/configuracoes",
+      "forma": "página/estado",
+      "item": "AJ-23",
+      "cobertura": "destino existente; comportamento não homologado"
+    },
+    {
+      "tela": "consents_saved",
+      "estado": "0",
+      "nome": "Advogado · Consentimentos · estado 0",
+      "grupo": "Advogado · pós-Home",
+      "destino candidato": "/conta/configuracoes",
+      "forma": "página/estado",
+      "item": "AJ-23",
+      "cobertura": "destino existente; comportamento não homologado"
+    }
+  ],
+  "jornadas_relacionadas": [
+    {
+      "id": "A11",
+      "caminho": "A11.03"
+    },
+    {
+      "id": "A14",
+      "caminho": "A14.01"
+    },
+    {
+      "id": "A14",
+      "caminho": "A14.02"
+    },
+    {
+      "id": "A14",
+      "caminho": "A14.03"
+    },
+    {
+      "id": "A14",
+      "caminho": "A14.04"
+    },
+    {
+      "id": "A14",
+      "caminho": "A14.06"
+    },
+    {
+      "id": "A14",
+      "caminho": "A14.07"
+    },
+    {
+      "id": "C12",
+      "caminho": "C12.01"
+    },
+    {
+      "id": "C12",
+      "caminho": "C12.02"
+    },
+    {
+      "id": "C12",
+      "caminho": "C12.03"
+    },
+    {
+      "id": "C12",
+      "caminho": "C12.04"
+    },
+    {
+      "id": "C12",
+      "caminho": "C12.07"
+    },
+    {
+      "id": "C12",
+      "caminho": "C12.08"
+    },
+    {
+      "id": "C12",
+      "caminho": "C12.09"
+    }
+  ]
+}
