@@ -703,6 +703,58 @@
     "validacao_visual": "pendente",
     "validacao_funcional": "pendente",
     "observacao": "Estilos das capturas são observações na prévia; não são regras universais. Conteúdo da main foi conservado; refinamento futuro.",
-    "campos_divergentes_controle_prototipo": []
+    "campos_divergentes_controle_prototipo": [],
+    "estrutura_por_estado": [
+      {
+        "estado": 0,
+        "nome": "Inicial",
+        "componentes": {
+          "header": [
+            {
+              "id": "shared_header_grid_s0_0_0",
+              "properties": {
+                "layoutRegion": "header",
+                "subtitle": "",
+                "showMenu": false,
+                "showNotifications": false
+              },
+              "conditions": []
+            }
+          ],
+          "title_header": [
+            {
+              "id": "shared_title_0",
+              "properties": {
+                "title": "Cadastro concluído",
+                "layoutRegion": "title"
+              },
+              "conditions": []
+            }
+          ],
+          "menu_drawer": []
+        },
+        "layoutVariant": null,
+        "responsividade_declarada": {
+          "layout_spacing_n6": [
+            {
+              "maxWidth": 359,
+              "style": {
+                "paddingRight": 0,
+                "paddingLeft": 0
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "referencia_visual_inicial": "controle/05_Revisao_Visual/visualizador_jornadas/data/",
+    "padroes_normativos": {
+      "fonte": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+      "decisoes": [
+        "DEC-NAV-001",
+        "DEC-NAV-003"
+      ],
+      "situacao": "definidos; aplicação individual conforme contexto"
+    }
   }
 }

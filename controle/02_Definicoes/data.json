@@ -3841,21 +3841,60 @@
                 },
                 "responsive_n2": {
                   "minWidth": 0,
-                  "maxWidth": "100%"
+                  "maxWidth": "100%",
+                  "responsive": [
+                    {
+                      "minWidth": 768,
+                      "style": {
+                        "direction": "row",
+                        "minHeight": "100vh"
+                      }
+                    }
+                  ]
                 },
                 "responsive_n3": {
                   "minWidth": 0,
-                  "maxWidth": "100%"
+                  "maxWidth": "100%",
+                  "responsive": [
+                    {
+                      "minWidth": 768,
+                      "style": {
+                        "width": "50%",
+                        "minHeight": "100vh"
+                      }
+                    }
+                  ]
                 },
                 "responsive_n4": {
                   "minWidth": 0,
                   "maxWidth": "100%",
                   "height": 363.78,
-                  "minHeight": 288.04
+                  "minHeight": 288.04,
+                  "responsive": [
+                    {
+                      "minWidth": 768,
+                      "style": {
+                        "width": "100%",
+                        "height": "100%",
+                        "minHeight": "100vh"
+                      }
+                    }
+                  ]
                 },
                 "responsive_n5": {
                   "minWidth": 0,
-                  "maxWidth": "100%"
+                  "maxWidth": "100%",
+                  "responsive": [
+                    {
+                      "minWidth": 768,
+                      "style": {
+                        "width": "50%",
+                        "justifyContent": "center",
+                        "paddingLeft": "clamp(24px, 5vw, 80px)",
+                        "paddingRight": "clamp(24px, 5vw, 80px)"
+                      }
+                    }
+                  ]
                 },
                 "responsive_n6": {
                   "minWidth": 0,
@@ -3881,7 +3920,15 @@
                   "minWidth": 0,
                   "width": "100%",
                   "maxWidth": "100%",
-                  "minHeight": 0
+                  "minHeight": 0,
+                  "responsive": [
+                    {
+                      "minWidth": 768,
+                      "style": {
+                        "flexGrow": 0
+                      }
+                    }
+                  ]
                 },
                 "responsive_n12": {
                   "minWidth": 0,

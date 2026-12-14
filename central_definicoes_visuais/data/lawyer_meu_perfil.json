@@ -2363,6 +2363,74 @@
     "observacao": "Estilos das capturas são observações na prévia; não são regras universais. Conteúdo da main foi conservado; refinamento futuro.",
     "campos_divergentes_controle_prototipo": [
       "/structure/0/elements/children/0/properties/notificationIcon"
-    ]
+    ],
+    "estrutura_por_estado": [
+      {
+        "estado": 0,
+        "nome": "Meu perfil",
+        "componentes": {
+          "header": [
+            {
+              "id": "shared_header_grid_s0_0",
+              "properties": {
+                "layoutRegion": "header",
+                "subtitle": {
+                  "ref": "context.profileLabel"
+                },
+                "showMenu": true,
+                "showNotifications": true,
+                "menuNodeRef": "abrir_menu_s0_0_0",
+                "notificationsNodeRef": "notificacoes_s0_0_2",
+                "notificationIcon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgY29sb3I9InJnYigyNTUsIDI1NSwgMjU1KSIgc3Ryb2tlPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIGZpbGw9Im5vbmUiPjxwYXRoIGQ9Ik0xOCA4YTYgNiAwIDAgMC0xMiAwYzAgNy0zIDctMyA5aDE4YzAtMi0zLTItMy05TTEwIDIxaDQiLz48L3N2Zz4=",
+                "notificationCount": {
+                  "ref": "context.notificationCount"
+                }
+              },
+              "conditions": []
+            }
+          ],
+          "title_header": [
+            {
+              "id": "shared_title_0",
+              "properties": {
+                "title": "Meu perfil",
+                "layoutRegion": "title"
+              },
+              "conditions": []
+            }
+          ],
+          "menu_drawer": [
+            {
+              "id": "row_s0_menu",
+              "properties": {
+                "layoutRegion": "overlay",
+                "closeNodeRef": "fechar_menu_s0_menu_0",
+                "logout": {
+                  "label": "Sair",
+                  "nodeRef": "sair_s0_menu_1_3_0_0"
+                },
+                "version": "Versão: 1.0.55",
+                "emergency": {
+                  "label": "Disque 190",
+                  "nodeRef": "disque_190_s0_menu_1_3_1"
+                }
+              },
+              "conditions": []
+            }
+          ]
+        },
+        "layoutVariant": null,
+        "responsividade_declarada": {}
+      }
+    ],
+    "referencia_visual_inicial": "controle/05_Revisao_Visual/visualizador_jornadas/data/",
+    "padroes_normativos": {
+      "fonte": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+      "decisoes": [
+        "DEC-NAV-001",
+        "DEC-NAV-003"
+      ],
+      "situacao": "definidos; aplicação individual conforme contexto"
+    }
   }
 }

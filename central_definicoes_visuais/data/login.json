@@ -3643,6 +3643,302 @@
     "validacao_visual": "pendente",
     "validacao_funcional": "pendente",
     "observacao": "Estilos das capturas são observações na prévia; não são regras universais. Conteúdo da main foi conservado; refinamento futuro.",
-    "campos_divergentes_controle_prototipo": []
+    "campos_divergentes_controle_prototipo": [],
+    "estrutura_por_estado": [
+      {
+        "estado": 0,
+        "nome": "Inicial",
+        "componentes": {
+          "header": [
+            {
+              "id": "shared_header_grid_s0_0_0",
+              "properties": {
+                "layoutRegion": "header",
+                "subtitle": "",
+                "showMenu": false,
+                "showNotifications": false
+              },
+              "conditions": []
+            }
+          ],
+          "title_header": [
+            {
+              "id": "shared_title_login",
+              "properties": {
+                "title": "Login",
+                "layoutRegion": "title"
+              },
+              "conditions": []
+            }
+          ],
+          "menu_drawer": []
+        },
+        "layoutVariant": null,
+        "responsividade_declarada": {
+          "style_10": [
+            {
+              "minWidth": 700,
+              "style": {
+                "paddingTop": 54
+              }
+            }
+          ],
+          "style_16": [
+            {
+              "minWidth": 700,
+              "style": {
+                "padding": 28,
+                "shadow": [
+                  {
+                    "offsetX": 0,
+                    "offsetY": 12,
+                    "blur": 36,
+                    "spread": 0,
+                    "color": "#10233f24"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "estado": 1,
+        "nome": "Credenciais válidas · e-mail não confirmado",
+        "componentes": {
+          "header": [
+            {
+              "id": "shared_header_grid_s0_0_0",
+              "properties": {
+                "layoutRegion": "header",
+                "subtitle": "",
+                "showMenu": false,
+                "showNotifications": false
+              },
+              "conditions": []
+            }
+          ],
+          "title_header": [
+            {
+              "id": "shared_title_login",
+              "properties": {
+                "title": "Login",
+                "layoutRegion": "title"
+              },
+              "conditions": []
+            }
+          ],
+          "menu_drawer": []
+        },
+        "layoutVariant": null,
+        "responsividade_declarada": {
+          "style_10": [
+            {
+              "minWidth": 700,
+              "style": {
+                "paddingTop": 54
+              }
+            }
+          ],
+          "style_16": [
+            {
+              "minWidth": 700,
+              "style": {
+                "padding": 28,
+                "shadow": [
+                  {
+                    "offsetX": 0,
+                    "offsetY": 12,
+                    "blur": 36,
+                    "spread": 0,
+                    "color": "#10233f24"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "estado": 2,
+        "nome": "Reenvio simulado · sucesso e intervalo",
+        "componentes": {
+          "header": [
+            {
+              "id": "shared_header_grid_s0_0_0",
+              "properties": {
+                "layoutRegion": "header",
+                "subtitle": "",
+                "showMenu": false,
+                "showNotifications": false
+              },
+              "conditions": []
+            }
+          ],
+          "title_header": [
+            {
+              "id": "shared_title_login",
+              "properties": {
+                "title": "Login",
+                "layoutRegion": "title"
+              },
+              "conditions": []
+            }
+          ],
+          "menu_drawer": []
+        },
+        "layoutVariant": null,
+        "responsividade_declarada": {
+          "style_10": [
+            {
+              "minWidth": 700,
+              "style": {
+                "paddingTop": 54
+              }
+            }
+          ],
+          "style_16": [
+            {
+              "minWidth": 700,
+              "style": {
+                "padding": 28,
+                "shadow": [
+                  {
+                    "offsetX": 0,
+                    "offsetY": 12,
+                    "blur": 36,
+                    "spread": 0,
+                    "color": "#10233f24"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "estado": 3,
+        "nome": "Intervalo concluído · novo pedido disponível",
+        "componentes": {
+          "header": [
+            {
+              "id": "shared_header_grid_s0_0_0",
+              "properties": {
+                "layoutRegion": "header",
+                "subtitle": "",
+                "showMenu": false,
+                "showNotifications": false
+              },
+              "conditions": []
+            }
+          ],
+          "title_header": [
+            {
+              "id": "shared_title_login",
+              "properties": {
+                "title": "Login",
+                "layoutRegion": "title"
+              },
+              "conditions": []
+            }
+          ],
+          "menu_drawer": []
+        },
+        "layoutVariant": null,
+        "responsividade_declarada": {
+          "style_10": [
+            {
+              "minWidth": 700,
+              "style": {
+                "paddingTop": 54
+              }
+            }
+          ],
+          "style_16": [
+            {
+              "minWidth": 700,
+              "style": {
+                "padding": 28,
+                "shadow": [
+                  {
+                    "offsetX": 0,
+                    "offsetY": 12,
+                    "blur": 36,
+                    "spread": 0,
+                    "color": "#10233f24"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "estado": 4,
+        "nome": "Reenvio simulado · falha e intervalo",
+        "componentes": {
+          "header": [
+            {
+              "id": "shared_header_grid_s0_0_0",
+              "properties": {
+                "layoutRegion": "header",
+                "subtitle": "",
+                "showMenu": false,
+                "showNotifications": false
+              },
+              "conditions": []
+            }
+          ],
+          "title_header": [
+            {
+              "id": "shared_title_login",
+              "properties": {
+                "title": "Login",
+                "layoutRegion": "title"
+              },
+              "conditions": []
+            }
+          ],
+          "menu_drawer": []
+        },
+        "layoutVariant": null,
+        "responsividade_declarada": {
+          "style_10": [
+            {
+              "minWidth": 700,
+              "style": {
+                "paddingTop": 54
+              }
+            }
+          ],
+          "style_16": [
+            {
+              "minWidth": 700,
+              "style": {
+                "padding": 28,
+                "shadow": [
+                  {
+                    "offsetX": 0,
+                    "offsetY": 12,
+                    "blur": 36,
+                    "spread": 0,
+                    "color": "#10233f24"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "referencia_visual_inicial": "controle/05_Revisao_Visual/visualizador_jornadas/data/",
+    "padroes_normativos": {
+      "fonte": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+      "decisoes": [
+        "DEC-NAV-001",
+        "DEC-NAV-003"
+      ],
+      "situacao": "definidos; aplicação individual conforme contexto"
+    }
   }
 }

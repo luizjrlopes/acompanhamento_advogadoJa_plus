@@ -650,6 +650,73 @@
     "validacao_visual": "pendente",
     "validacao_funcional": "pendente",
     "observacao": "Estilos das capturas são observações na prévia; não são regras universais. Conteúdo da main foi conservado; refinamento futuro.",
-    "campos_divergentes_controle_prototipo": []
+    "campos_divergentes_controle_prototipo": [],
+    "estrutura_por_estado": [
+      {
+        "estado": 0,
+        "nome": "Advogado · Encerrar atendimento · estado 0",
+        "componentes": {
+          "header": [
+            {
+              "id": "v0_cap_0",
+              "properties": {
+                "layoutRegion": "header",
+                "subtitle": {
+                  "ref": "context.profileLabel"
+                },
+                "showMenu": true,
+                "showNotifications": true,
+                "menuNodeRef": "shared_menu",
+                "notificationsNodeRef": "shared_notifications",
+                "notificationCount": {
+                  "ref": "context.notificationCount"
+                }
+              },
+              "conditions": []
+            }
+          ],
+          "title_header": [
+            {
+              "id": "v0_cap_1",
+              "properties": {
+                "layoutRegion": "title",
+                "title": "Encerrar atendimento"
+              },
+              "conditions": []
+            }
+          ],
+          "menu_drawer": [
+            {
+              "id": "shared_drawer",
+              "properties": {
+                "layoutRegion": "overlay",
+                "closeNodeRef": "shared_close_menu",
+                "logout": {
+                  "label": "Sair",
+                  "nodeRef": "shared_logout"
+                },
+                "version": "Versão: 1.0.55",
+                "emergency": {
+                  "label": "Disque 190",
+                  "nodeRef": "shared_emergency"
+                }
+              },
+              "conditions": []
+            }
+          ]
+        },
+        "layoutVariant": null,
+        "responsividade_declarada": {}
+      }
+    ],
+    "referencia_visual_inicial": "controle/05_Revisao_Visual/visualizador_jornadas/data/",
+    "padroes_normativos": {
+      "fonte": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+      "decisoes": [
+        "DEC-NAV-001",
+        "DEC-NAV-003"
+      ],
+      "situacao": "definidos; aplicação individual conforme contexto"
+    }
   }
 }

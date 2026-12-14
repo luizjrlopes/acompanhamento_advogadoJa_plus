@@ -946,6 +946,153 @@
     "validacao_visual": "pendente",
     "validacao_funcional": "pendente",
     "observacao": "Estilos das capturas são observações na prévia; não são regras universais. Conteúdo da main foi conservado; refinamento futuro.",
-    "campos_divergentes_controle_prototipo": []
+    "campos_divergentes_controle_prototipo": [],
+    "estrutura_por_estado": [
+      {
+        "estado": 0,
+        "nome": "Cliente · Política de Privacidade",
+        "componentes": {
+          "header": [
+            {
+              "id": "v0_cap_0",
+              "properties": {
+                "layoutRegion": "header",
+                "subtitle": "",
+                "showMenu": false,
+                "showNotifications": false,
+                "menuNodeRef": "shared_menu",
+                "notificationsNodeRef": "shared_notifications",
+                "notificationCount": ""
+              },
+              "conditions": []
+            }
+          ],
+          "title_header": [
+            {
+              "id": "legal_title_bar",
+              "properties": {
+                "layoutRegion": "title",
+                "title": "Termos e privacidade"
+              },
+              "conditions": []
+            }
+          ],
+          "menu_drawer": []
+        },
+        "layoutVariant": null,
+        "responsividade_declarada": {}
+      },
+      {
+        "estado": 1,
+        "nome": "Cliente · Termos de Uso",
+        "componentes": {
+          "header": [
+            {
+              "id": "v0_cap_0",
+              "properties": {
+                "layoutRegion": "header",
+                "subtitle": "",
+                "showMenu": false,
+                "showNotifications": false,
+                "menuNodeRef": "shared_menu",
+                "notificationsNodeRef": "shared_notifications",
+                "notificationCount": ""
+              },
+              "conditions": []
+            }
+          ],
+          "title_header": [
+            {
+              "id": "legal_title_bar",
+              "properties": {
+                "layoutRegion": "title",
+                "title": "Termos e privacidade"
+              },
+              "conditions": []
+            }
+          ],
+          "menu_drawer": []
+        },
+        "layoutVariant": null,
+        "responsividade_declarada": {}
+      },
+      {
+        "estado": 2,
+        "nome": "Advogado · Termos de Uso",
+        "componentes": {
+          "header": [
+            {
+              "id": "v0_cap_0",
+              "properties": {
+                "layoutRegion": "header",
+                "subtitle": "",
+                "showMenu": false,
+                "showNotifications": false,
+                "menuNodeRef": "shared_menu",
+                "notificationsNodeRef": "shared_notifications",
+                "notificationCount": ""
+              },
+              "conditions": []
+            }
+          ],
+          "title_header": [
+            {
+              "id": "legal_title_bar",
+              "properties": {
+                "layoutRegion": "title",
+                "title": "Termos e privacidade"
+              },
+              "conditions": []
+            }
+          ],
+          "menu_drawer": []
+        },
+        "layoutVariant": null,
+        "responsividade_declarada": {}
+      },
+      {
+        "estado": 3,
+        "nome": "Advogado · Política de Privacidade",
+        "componentes": {
+          "header": [
+            {
+              "id": "v0_cap_0",
+              "properties": {
+                "layoutRegion": "header",
+                "subtitle": "",
+                "showMenu": false,
+                "showNotifications": false,
+                "menuNodeRef": "shared_menu",
+                "notificationsNodeRef": "shared_notifications",
+                "notificationCount": ""
+              },
+              "conditions": []
+            }
+          ],
+          "title_header": [
+            {
+              "id": "legal_title_bar",
+              "properties": {
+                "layoutRegion": "title",
+                "title": "Termos e privacidade"
+              },
+              "conditions": []
+            }
+          ],
+          "menu_drawer": []
+        },
+        "layoutVariant": null,
+        "responsividade_declarada": {}
+      }
+    ],
+    "referencia_visual_inicial": "controle/05_Revisao_Visual/visualizador_jornadas/data/",
+    "padroes_normativos": {
+      "fonte": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+      "decisoes": [
+        "DEC-NAV-001",
+        "DEC-NAV-003"
+      ],
+      "situacao": "definidos; aplicação individual conforme contexto"
+    }
   }
 }

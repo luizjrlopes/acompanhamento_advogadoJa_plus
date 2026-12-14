@@ -327,7 +327,7 @@
         "ia_limit",
         "ia_read_2"
       ],
-      "estado": "a_verificar",
+      "estado": "adiado",
       "consolidacao_visual_20261214": {
         "telas": 9,
         "documentadas": 9,
@@ -506,7 +506,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/splash.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "welcome": {
@@ -582,7 +588,9 @@
           "observacao": "Contrato preservado ou projetado; divergências em relação ao Controle são apontadas."
         },
         "controle_sincronizado": {
-          "estado": "a_verificar"
+          "estado": "documentado",
+          "fonte": "controle/05_Revisao_Visual/visualizador_jornadas/data/",
+          "observacao": "Prévia regenerada com motor do protótipo; não constitui aprovação visual."
         },
         "prototipo_implementado": {
           "estado": "identificado_na_implementacao",
@@ -606,13 +614,19 @@
         "flutter": {
           "estado": "adiado"
         },
-        "divergencias": [
-          "6 campos no contrato diferem; ver central_definicoes_visuais/data/welcome.json em consolidacao_visual/campos_divergentes_controle_prototipo."
-        ],
+        "divergencias": [],
         "pendencias": [
-          "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
-          "Homologação visual e funcional não executada."
-        ]
+          "Espaçamentos no desktop",
+          "Disposição do conteúdo à direita no desktop",
+          "Aprovação visual definitiva"
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/welcome.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        },
+        "referencia_visual_inicial": "prototipo/telas/compartilhadas/welcome.json"
       }
     },
     "login": {
@@ -729,7 +743,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/login.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "account_type": {
@@ -835,7 +855,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/account_type.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "identification": {
@@ -947,7 +973,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/identification.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "consents": {
@@ -1053,7 +1085,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/consents.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "registration_review": {
@@ -1158,7 +1196,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/registration_review.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "registration_complete": {
@@ -1265,7 +1309,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/registration_complete.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "registration_legal_document": {
@@ -1370,7 +1420,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/registration_legal_document.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "password_recovery": {
@@ -1474,7 +1530,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/password_recovery.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "password_reset": {
@@ -1579,7 +1641,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/password_reset.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "client_onboarding_location": {
@@ -1684,7 +1752,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/client_onboarding_location.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "client_location_confirm": {
@@ -1789,7 +1863,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/client_location_confirm.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "client_contact_preferences": {
@@ -1894,7 +1974,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/client_contact_preferences.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "client_onboarding_complete": {
@@ -1998,7 +2084,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/client_onboarding_complete.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "client_home": {
@@ -2118,7 +2210,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/client_home.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "client_location_manual": {
@@ -2223,7 +2321,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/client_location_manual.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "client_location_unavailable": {
@@ -2327,7 +2431,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/client_location_unavailable.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "professional_profile": {
@@ -2436,7 +2546,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/professional_profile.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "contact_confirm": {
@@ -2542,7 +2658,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/contact_confirm.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "client_request_detail": {
@@ -2655,7 +2777,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/client_request_detail.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "map_empty": {
@@ -2763,7 +2891,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/map_empty.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "client_requests": {
@@ -2872,7 +3006,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/client_requests.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "external_contact_notice": {
@@ -2979,7 +3119,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/external_contact_notice.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "client_contacts": {
@@ -3087,7 +3233,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/client_contacts.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "call_confirm": {
@@ -3191,7 +3343,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/call_confirm.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "external_return": {
@@ -3295,7 +3453,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/external_return.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "cancel_confirm": {
@@ -3400,7 +3564,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/cancel_confirm.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "request_close": {
@@ -3508,7 +3678,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/request_close.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "experience_review": {
@@ -3615,7 +3791,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/experience_review.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "client_profile": {
@@ -3722,7 +3904,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/client_profile.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "profile_edit": {
@@ -3832,7 +4020,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/profile_edit.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "profile_saved": {
@@ -3936,7 +4130,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/profile_saved.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "plans": {
@@ -4047,7 +4247,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/plans.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "student_checkout": {
@@ -4157,7 +4363,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/student_checkout.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "student_subscription": {
@@ -4267,7 +4479,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/student_subscription.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "student_academic": {
@@ -4377,7 +4595,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/student_academic.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "student_complete": {
@@ -4485,7 +4709,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/student_complete.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "client_settings": {
@@ -4593,7 +4823,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/client_settings.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "legal_document": {
@@ -4702,7 +4938,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/legal_document.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "client_support": {
@@ -4808,7 +5050,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/client_support.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "support_contact": {
@@ -4916,7 +5164,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/support_contact.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "ticket_sent": {
@@ -5022,7 +5276,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/ticket_sent.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "support_help": {
@@ -5130,7 +5390,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/support_help.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "notifications": {
@@ -5241,7 +5507,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/notifications.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "settings_saved": {
@@ -5345,7 +5617,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/settings_saved.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "exit_confirm": {
@@ -5451,7 +5729,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/exit_confirm.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "delete_confirm": {
@@ -5556,7 +5840,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/delete_confirm.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "delete_done": {
@@ -5661,7 +5951,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/delete_done.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "lawyer_professional": {
@@ -5769,7 +6065,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/lawyer_professional.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "office_intent": {
@@ -5873,7 +6175,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/office_intent.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "lawyer_review": {
@@ -5978,7 +6286,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/lawyer_review.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "lawyer_onboarding_complete": {
@@ -6082,7 +6396,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/lawyer_onboarding_complete.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "lawyer_home": {
@@ -6195,7 +6515,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/lawyer_home.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "office_create_onboarding": {
@@ -6299,7 +6625,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/office_create_onboarding.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "lawyer_validacao_da_oab": {
@@ -6407,7 +6739,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/lawyer_validacao_da_oab.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "oab_review": {
@@ -6514,7 +6852,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/oab_review.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "oab_fix": {
@@ -6620,7 +6964,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/oab_fix.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "oab_ok": {
@@ -6726,7 +7076,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/oab_ok.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "lawyer_meu_perfil": {
@@ -6835,7 +7191,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/lawyer_meu_perfil.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "academic_edit": {
@@ -6941,7 +7303,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/academic_edit.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "profile_ok": {
@@ -7046,7 +7414,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/profile_ok.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "professional_edit": {
@@ -7154,7 +7528,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/professional_edit.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "lawyer_disponibilidade": {
@@ -7262,7 +7642,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/lawyer_disponibilidade.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "lawyer_agenda_semanal": {
@@ -7370,7 +7756,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/lawyer_agenda_semanal.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "lawyer_preferencias_de_atendimento": {
@@ -7478,7 +7870,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/lawyer_preferencias_de_atendimento.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "availability_ok": {
@@ -7583,7 +7981,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/availability_ok.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "radius": {
@@ -7690,7 +8094,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/radius.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "lawyer_pagamento": {
@@ -7799,7 +8209,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/lawyer_pagamento.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "lawyer_assinatura": {
@@ -7912,7 +8328,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/lawyer_assinatura.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "lawyer_historico_de_assinatura": {
@@ -8020,7 +8442,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/lawyer_historico_de_assinatura.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "lawyer_configuracoes": {
@@ -8130,7 +8558,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/lawyer_configuracoes.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "lawyer_consentimentos": {
@@ -8237,7 +8671,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/lawyer_consentimentos.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "consents_saved": {
@@ -8342,7 +8782,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/consents_saved.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "lawyer_termos_e_privacidade": {
@@ -8450,7 +8896,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/lawyer_termos_e_privacidade.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "law_support": {
@@ -8556,7 +9008,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/law_support.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "lawyer_analise_da_solicitacao": {
@@ -8668,7 +9126,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/lawyer_analise_da_solicitacao.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "lawyer_atendimentos": {
@@ -8778,7 +9242,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/lawyer_atendimentos.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "home_empty": {
@@ -8882,7 +9352,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/home_empty.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "lawyer_solicitacoes_recebidas": {
@@ -8992,7 +9468,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/lawyer_solicitacoes_recebidas.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "lawyer_aceitar_contato": {
@@ -9099,7 +9581,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/lawyer_aceitar_contato.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "accepted": {
@@ -9205,7 +9693,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/accepted.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "lawyer_contato_liberado": {
@@ -9313,7 +9807,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/lawyer_contato_liberado.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "contact_external": {
@@ -9418,7 +9918,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/contact_external.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "requests_accepted": {
@@ -9525,7 +10031,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/requests_accepted.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "close_lawyer": {
@@ -9630,7 +10142,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/close_lawyer.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "closed_lawyer": {
@@ -9736,7 +10254,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/closed_lawyer.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "no_attend": {
@@ -9840,7 +10364,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/no_attend.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "ongoing": {
@@ -9947,7 +10477,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/ongoing.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "lawyer_recusar_solicitacao": {
@@ -10053,7 +10589,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/lawyer_recusar_solicitacao.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "refused": {
@@ -10158,7 +10700,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/refused.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "requests_refused": {
@@ -10264,7 +10812,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/requests_refused.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "office_link": {
@@ -10371,7 +10925,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/office_link.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "office_create": {
@@ -10477,7 +11037,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/office_create.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "office_created": {
@@ -10581,7 +11147,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/office_created.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "office_home": {
@@ -10690,7 +11262,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/office_home.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "office_rejected": {
@@ -10794,7 +11372,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/office_rejected.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "office_invitation": {
@@ -10900,7 +11484,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/office_invitation.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "office_equipe_juridica": {
@@ -11007,7 +11597,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/office_equipe_juridica.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "office_adicionar_advogado": {
@@ -11113,7 +11709,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/office_adicionar_advogado.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "office_invited": {
@@ -11217,7 +11819,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/office_invited.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "office_member": {
@@ -11323,7 +11931,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/office_member.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "office_invites": {
@@ -11429,7 +12043,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/office_invites.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "office_distribuicao_interna": {
@@ -11535,7 +12155,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/office_distribuicao_interna.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "distribution_saved": {
@@ -11639,7 +12265,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/distribution_saved.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "office_data": {
@@ -11746,7 +12378,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/office_data.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "office_edit": {
@@ -11850,7 +12488,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/office_edit.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "office_saved": {
@@ -11954,7 +12598,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/office_saved.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "office_overview_distribution": {
@@ -12061,7 +12711,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/office_overview_distribution.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "office_overview_team": {
@@ -12168,7 +12824,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/office_overview_team.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "office_team_full": {
@@ -12273,7 +12935,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/office_team_full.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "ia_home": {
@@ -12381,7 +13049,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/ia_home.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "ia_results": {
@@ -12487,7 +13161,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/ia_results.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "ia_read_1": {
@@ -12591,7 +13271,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/ia_read_1.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "ia_empty": {
@@ -12696,7 +13382,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/ia_empty.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "ia_history": {
@@ -12800,7 +13492,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/ia_history.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "ia_saved": {
@@ -12904,7 +13602,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/ia_saved.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "ia_credits": {
@@ -13009,7 +13713,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/ia_credits.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "ia_limit": {
@@ -13114,7 +13824,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/ia_limit.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "ia_read_2": {
@@ -13218,7 +13934,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/ia_read_2.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "student_home": {
@@ -13325,7 +14047,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/student_home.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "student_catalog": {
@@ -13431,7 +14159,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/student_catalog.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "student_course": {
@@ -13538,7 +14272,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/student_course.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "course_external": {
@@ -13642,7 +14382,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/course_external.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "student_courses": {
@@ -13750,7 +14496,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/student_courses.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "student_history": {
@@ -13857,7 +14609,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/student_history.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "student_access": {
@@ -13965,7 +14723,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/student_access.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     },
     "student_plan": {
@@ -14073,7 +14837,13 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
-        ]
+        ],
+        "estrutura_compartilhada": {
+          "estado": "documentado",
+          "fonte": "central_definicoes_visuais/data/student_plan.json",
+          "padroes_normativos": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "aprovacao_visual_individual": "pendente"
+        }
       }
     }
   },
@@ -14096,8 +14866,9 @@
       "legal_draft"
     ],
     "fonte": "central_definicoes_visuais/data/padroes_compartilhados.json",
-    "situacao": "identificados_na_referencia",
-    "validacao_visual": "pendente"
+    "situacao": "definidos_conforme_especificacao_normativa_e_decisoes_aprovadas",
+    "validacao_visual": "pendente",
+    "referencia_normativa": "prototipo/docs/04_Macro_Layout_e_Componentes.md"
   },
   "adequacao_motores_json": {
     "estado": "em_andamento",
@@ -14141,7 +14912,15 @@
       "Verificar responsividade e aprovações visual e funcional de todas as telas e estados.",
       "Conciliar classificação por área sem alterar as definições existentes.",
       "Confirmar propagação para Controle e Protótipo em etapa autorizada."
-    ]
+    ],
+    "excecao_welcome": {
+      "fonte": "prototipo/telas/compartilhadas/welcome.json",
+      "aprovacao_visual": "pendente",
+      "refinamentos": [
+        "espaçamentos",
+        "disposição direita no desktop"
+      ]
+    }
   },
   "execucao_publicacao": {
     "estaticos": {
