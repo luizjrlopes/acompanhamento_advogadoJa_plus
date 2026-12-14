@@ -5,3 +5,5 @@ Leia [../../AGENTS.md](../../AGENTS.md) e README.md local. As 19 decisões da ra
 O responsável considera a estrutura atual correta. Preservar painel, arquitetura, contratos, dados e mecanismos existentes; não reconstruir. Atualizar apenas serviços simulados, dados, respostas, atores e eventos necessários à jornada aprovada. Cobrir sucesso/falha e fluxo entre usuários, sem serviços externos reais. Isolar painel administrativo, cookies, chave e dados. Frontend consome API direta; testar sem gastos ou credenciais reais.
 
 Registrar evidências e pendências em `../../central_execucao/JORNADAS.json` quando aplicável. Não declarar conclusão sem critérios da fase atual.
+
+Homologação remota usa HTTPS do Render, origem explícita e Supabase apenas no servidor. Preserve o modo local, a proteção atual do painel e a proibição de produção. Sessões em memória exigem uma única instância.

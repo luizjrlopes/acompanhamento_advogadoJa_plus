@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: advogadoja-mock-homologacao
+    runtime: node
+    plan: free
+    rootDir: aplicacoes/mock
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: NODE_ENV
+        value: development
+      - key: MOCK_MODE
+        value: remote
+      - key: FRONTEND_ORIGIN
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SECRET_KEY
+        sync: false
+      - key: MOCK_ADMIN_KEY
+        sync: false
+      - key: MOCK_SEED_PASSWORD
+        sync: false
+      - key: MOCK_PANEL_USER
+        sync: false
+      - key: MOCK_PANEL_PASSWORD
+        sync: false
