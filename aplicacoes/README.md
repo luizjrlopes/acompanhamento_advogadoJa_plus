@@ -66,3 +66,7 @@ Leia CONTRATO_MOCK.md, os dois manuais em docs/, a matriz COMP e os AGENTS da ra
 
 ## Atualização de topologia
 A orientação vigente do responsável é API Mock direta por padrão ou API backend real por configuração explícita. Não recriar o proxy anterior; ver docs/API_DUPLA.md. Preservar contrato comum, isolar cookies e dados, não expor chave administrativa ao frontend, não fabricar sucesso. COMP e conciliação formal permanecem pendentes.
+
+## Execução e publicação da fase atual
+
+Frontend e Mock possuem dependências e comandos próprios. Inicie o Mock e depois o frontend conforme os respectivos READMEs. Endereços do índice: `enderecos.json`, com URLs publicadas HTTPS somente quando disponíveis. Backend e Flutter permanecem suspensos e não integram instalação, build ou execução dos ambientes ativos. Para homologação remota do Mock são necessários Node, HTTPS, uma instância e volume privado; a configuração por si só não representa deploy validado.

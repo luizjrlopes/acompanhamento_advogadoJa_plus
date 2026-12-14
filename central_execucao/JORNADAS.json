@@ -14142,5 +14142,28 @@
       "Conciliar classificação por área sem alterar as definições existentes.",
       "Confirmar propagação para Controle e Protótipo em etapa autorizada."
     ]
+  },
+  "execucao_publicacao": {
+    "estaticos": {
+      "situacao": "ativo",
+      "local": "pendente de validação completa",
+      "deploy": "Site anterior ativo com builds automáticos temporariamente pausados; publicação estática segura pendente."
+    },
+    "frontend": {
+      "situacao": "ativo",
+      "build": "validado com NEXT_PUBLIC_MOCK_API_URL local",
+      "deploy": "Publicado no Netlify com runtime Next.js e NEXT_PUBLIC_MOCK_API_URL; página e navegação verificadas.",
+      "integracao_mock": "Resposta de credenciais fictícias inválidas verificada no navegador; sessão autenticada pendente."
+    },
+    "mock": {
+      "situacao": "ativo",
+      "testes": "18 testes passaram",
+      "homologacao_https": "Render Free ativo; health respondeu status ok; painel autenticado pendente de teste.",
+      "sessoes": "memória; reinicialização encerra sessões",
+      "render_supabase": "Publicado no Render Free; inicialização salvou três usuários fictícios no Supabase. Teste de persistência de alteração após reinício pendente.",
+      "painel_completo": "Em implementação: endpoint administrativo, conciliação idempotente em memória e dados fictícios de OAB autorizados e identificados; testes em backups isolados passaram. Migração remota não aplicada; painel completo ainda não consome a API nem foi publicado."
+    },
+    "backend": "suspenso",
+    "flutter": "suspenso"
   }
 }

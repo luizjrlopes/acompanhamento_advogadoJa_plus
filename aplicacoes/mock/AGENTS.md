@@ -9,3 +9,7 @@ Registrar evidências e pendências em `../../central_execucao/JORNADAS.json` qu
 Homologação remota usa HTTPS do Render, origem explícita e Supabase apenas no servidor. Preserve o modo local, a proteção atual do painel e a proibição de produção. Sessões em memória exigem uma única instância.
 
 A fonte oficial é a branch main do monorepo. A branch codex/mock-render-homologacao é apenas temporária e não é fonte de deploy definitivo.
+
+Na migração do painel completo, mantenha IDs existentes da API, referencie IDs locais e preserve estados divergentes; não sobrescreva bases nem considere o painel reduzido equivalente. Faça backup e valide referências antes de aplicar.
+
+O painel completo deve consumir a API única; `/admin/state` é somente consulta e usa a chave administrativa existente. Não publicar ou migrar versões parciais sem validação dos sete menus e preservação das regras.

@@ -60,3 +60,9 @@ Trecho histórico abaixo; em conflito com o ciclo atual, prevalecem as regras ac
 
 # Central de Execução — regras locais
 Esta pasta orienta a execução; não substitui AGENTS.md da raiz nem os AGENTS de aplicações. Ler EXECUTAR.md e a tarefa corrente. Priorizar código e testes, não relatos. A fonte normativa é o projeto vigente e as decisões aprovadas; os algoritmos e caminhos desta central são especificações técnicas propostas. Em conflito, não alterar regras protegidas. Não ler todas as referências de uma vez. Não inventar resultados, não desativar gates, não marcar tarefas completas por documentação. Não versionar segredos, runtime, dependências ou builds. Sem deploy, gastos ou novas integrações reais sem autorização. Preservar Flutter e IA futura neste ciclo. Registrar mudanças na governança conforme scripts da raiz. Não modificar a baseline visual para fazer testes passar. A entrega via Git substitui ZIPs por incremento nesta rotina conforme preferência do responsável; ZIP de entrega final se solicitado.
+
+A propriedade `execucao_publicacao` de `JORNADAS.json` registra as condições técnicas por ambiente, separadamente da homologação de telas e jornadas.
+
+## Mock: dados de homologação
+
+Em 14/12/2026, após backup e autorização para pausa, os dados fictícios foram conciliados no Supabase: seis usuários, um escritório, duas operações e dois cursos. A repetição foi idempotente; o Render foi reativado, respondeu ao health e retornou as duas pendências pela API. O painel completo ainda não está integrado à API nem publicado; seus sete menus e a sincronização com o Frontend continuam pendentes de validação.

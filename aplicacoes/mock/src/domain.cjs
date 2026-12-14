@@ -39,5 +39,65 @@ function dispatch(method,url,body,session){const {pathname,searchParams:q}=new U
  fail(404,'Rota inexistente');}
  function pending(){return db.operations.filter(o=>o.status==='pendente').map(o=>({id:o.id,type:o.type,user:findUser(o.user)?.email,createdAt:o.createdAt,data:Object.fromEntries(Object.entries(o.data).filter(([k])=>k!=='token'))}));}
  function resolve(id,result){return tx(()=>{const o=db.operations.find(o=>o.id===id);need(o&&o.status==='pendente','Operação não está pendente',409);need(['aprovado','recusado','falha'].includes(result),'Resultado inválido');const u=findUser(o.user);if(result==='aprovado'){if(o.type==='email'){need(Date.now()-o.createdAt<86400000,'Confirmação expirada');if(!o.data.token)o.data.token=token();}else if(o.type==='payment'){const s=db.subscriptions.find(s=>s.id===o.id);need(s&&s.status==='pendente','Pagamento inválido');need(s.plan==='estudante'?u.academicValidated:u.oabValidated,'Validação obrigatória');for(const old of db.subscriptions)if(old.user===u.id&&old.status==='ativo'&&(old.plan==='estudante')===(s.plan==='estudante'))old.status='cancelado';s.status='ativo';const end=new Date();end.setMonth(end.getMonth()+1);s.until=end.toISOString();notify(u.id,'Pagamento confirmado','Sua assinatura foi atualizada.','/planos');}else if(o.type==='oab'){u.oabValidated=true;u.oab=o.data.uf+' '+o.data.number;u.areas=o.data.areas;}else if(o.type==='academic'){u.academicValidated=true;u.academic=o.data;}else if(o.type==='invite'){const office=db.offices.find(x=>x.id===o.data.office);const member=db.users.find(x=>x.email===o.data.email.toLowerCase());need(office&&member&&member.oabValidated&&member.oab===o.data.uf+' '+o.data.oab&&Date.now()-o.createdAt<72*3600000&&!db.offices.some(x=>x.members.some(m=>m.id===member.id))&&office.members.length<5,'Convite inválido');office.members.push({id:member.id,name:member.name,role:'Membro'});}else if(o.type==='recovery'){need(Date.now()-o.createdAt<3600000,'Recuperação expirada');}else if(o.type!=='support')fail(409,'Operação ainda não implementada');}else if(o.type==='payment'){const s=db.subscriptions.find(s=>s.id===o.id);if(s)s.status='cancelado';}o.status=result;event(o.type+'.'+result,o.id);return ['email','recovery'].includes(o.type)&&result==='aprovado'?{token:o.data.token,purpose:o.type==='email'?'confirmation':'recovery'}:{};});}
- return{dispatch,pending,resolve};}
+ function adminActAs(input){
+  need(input && typeof input.userId==='string' && typeof input.method==='string' && typeof input.path==='string','Comando inválido');
+  const allowed=[
+   ['PATCH',/^\/v1\/(preferences|agenda|profile|location|availability)$/],
+   ['POST',/^\/v1\/(support|checkout|ratings)$/],
+   ['POST',/^\/v1\/verification\/(oab|academic)$/],
+   ['POST',/^\/v1\/notifications\/read$/],
+   ['POST',/^\/v1\/requests(?:\/[a-zA-Z0-9_-]+\/(?:accept|refuse|cancel|close))?$/],
+   ['POST',/^\/v1\/office\/(create|invite)$/],
+   ['PATCH',/^\/v1\/office$/],
+   ['POST',/^\/v1\/subscriptions\/[a-zA-Z0-9_-]+\/cancel$/]
+  ];
+  need(allowed.some(([method,pattern])=>method===input.method&&pattern.test(input.path)),'Comando não permitido',403);
+  const actor=findUser(input.userId);
+  need(actor,'Usuário inexistente',404);
+  need(actor.confirmed,'Confirme o e-mail primeiro',403);
+  const sid=token();sessions.set(sid,{user:input.userId,until:Date.now()+60000});
+  try{return dispatch(input.method,input.path,input.body||{},sid).data;}finally{sessions.delete(sid);}
+ }
+ function adminSetAvailability(input){
+  return tx(()=>{
+   const u=findUser(input.userId);need(u&&u.roles.includes('Advogado'),'Usuário não encontrado',404);
+   need(eligible(u),'Validação OAB e plano ativo obrigatórios',403);
+   need(typeof input.online==='boolean','Disponibilidade inválida');
+   if(u.availability.online!==input.online){u.availability.online=input.online;event('availability.changed',u.id);}
+   return {id:u.id,online:u.availability.online};
+  });
+ }
+ function adminReadNotification(input){
+  return tx(()=>{
+   const n=db.notifications.find(x=>x.id===input.id);need(n,'Notificação não encontrada',404);
+   if(!n.read){n.read=true;event('notification.read',n.id);}
+   return {id:n.id,read:true};
+  });
+ }
+ function adminCreateUser(input){
+  return tx(()=>{
+   const email=typeof input.email==='string'?input.email.trim().toLowerCase():'';
+   need(text(input.name,200)&&validEmail(email)&&text(input.cpf,32),'Dados fictícios inválidos');
+   need(Array.isArray(input.roles)&&input.roles.length&&input.roles.every(r=>['Cliente','Advogado','Estudante'].includes(r)),'Perfil inválido');
+   need(!db.users.some(u=>u.email===email||u.cpf===input.cpf),'Identidade duplicada',409);
+   const u=makeUser(input.name.trim(),email,input.roles[0],seedPassword);
+   u.roles=[...new Set(input.roles)];u.cpf=input.cpf;u.confirmed=false;db.users.push(u);
+   operation(u.id,'email',{purpose:'confirmation',token:token()});event('user.created',u.id);
+   return {id:u.id,name:u.name,email:u.email,roles:u.roles};
+  });
+ }
+ function migrateLegacy(legacy){
+  return tx(()=>{
+   const {reconcileLegacy}=require('./reconciliar.cjs');
+   const r=reconcileLegacy(db,legacy,(name,email,role)=>makeUser(name,email,role,seedPassword),uid);
+   db=r.state;
+   return {linkedUsers:Object.keys(r.mapping).length,users:db.users.length,offices:db.offices.length,operations:db.operations.length,courses:db.courses.length};
+  });
+ }
+ function adminSnapshot(){
+  const safeUsers=db.users.map(({hash,salt,...u})=>u);
+  const safeOperations=db.operations.map(o=>({...o,data:Object.fromEntries(Object.entries(o.data||{}).filter(([key])=>key!=='token'))}));
+  return structuredClone({version:db.version,users:safeUsers,offices:db.offices,operations:safeOperations,requests:db.requests,subscriptions:db.subscriptions,notifications:db.notifications,courses:db.courses,history:db.history,migrationSettings:db.migrationSettings||null});
+ }
+ return{dispatch,pending,resolve,adminSnapshot,migrateLegacy,adminCreateUser,adminSetAvailability,adminReadNotification,adminActAs};}
 module.exports={createDomain};

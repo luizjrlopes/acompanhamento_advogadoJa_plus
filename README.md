@@ -19,3 +19,9 @@ Leia [AGENTS.md](AGENTS.md). J01–J11 e H01 organizam a evolução. Fase atual:
 
 ## Uso
 Abra index.html por servidor local e consulte READMEs locais. A Central de Execução acompanha evidências e pendências. Nenhuma governança administrativa obrigatória.
+
+## Execução e publicação independentes
+
+Sirva a raiz por HTTP: `python -m http.server 8000` e acesse `http://localhost:8000/`. Configure os links do frontend e painel em `aplicacoes/enderecos.json`. Inicie o Mock e o frontend separadamente segundo seus READMEs; backend e Flutter estão suspensos. O Next.js usa seu build nativo `.next`; o Mock executa diretamente em Node, com modo remoto HTTPS de homologação. Não existe build global.
+
+No Netlify, o site estático existente falha ao executar `npm run build` na raiz, que não tem package.json. Não publique a raiz integral: o repositório contém material interno. A seleção e revisão de arquivos públicos e a configuração segura do site estático permanecem pendentes. Para o frontend, configure site independente com base `aplicacoes/nextjs/frontend`, build `npm run build` e URL HTTPS do Mock em `NEXT_PUBLIC_MOCK_API_URL` no ambiente de build. O Mock usa servidor Node independente no Render Free e Supabase Free para persistência; veja seu README. Nenhum deploy externo foi validado.

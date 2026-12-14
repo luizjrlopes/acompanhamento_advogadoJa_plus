@@ -27,6 +27,12 @@ app.get('/painel',(req,res)=>{
  return res.sendFile(path.join(__dirname,'../public/painel/central.html'));
 });
 app.use('/admin',(req,res,next)=>{if(!equal(req.headers['x-admin-key'],admin))return res.status(403).json({message:'Acesso negado'});next();});
+app.get('/admin/state',async(_req,res,next)=>{try{res.json(await domain.adminSnapshot());}catch(e){next(e);}});
+app.post('/admin/migrate',async(req,res,next)=>{try{res.json(await domain.migrateLegacy(req.body));}catch(e){next(e);}});
+app.post('/admin/action',async(req,res,next)=>{try{res.json(await domain.adminActAs(req.body));}catch(e){next(e);}});
+app.post('/admin/users',async(req,res,next)=>{try{res.json(await domain.adminCreateUser(req.body));}catch(e){next(e);}});
+app.post('/admin/availability',async(req,res,next)=>{try{res.json(await domain.adminSetAvailability(req.body));}catch(e){next(e);}});
+app.post('/admin/notifications/read',async(req,res,next)=>{try{res.json(await domain.adminReadNotification(req.body));}catch(e){next(e);}});
 app.get('/admin/pending',async(_req,res,next)=>{try{res.json(await domain.pending());}catch(e){next(e);}});app.post('/admin/resolve',async(req,res,next)=>{try{res.json(await domain.resolve(req.body.id,req.body.result));}catch(e){next(e);}});
 app.use('/v1',async(req,res,next)=>{if(req.headers.origin&&req.headers.origin!==origin)return res.status(403).json({message:'Origem não autorizada'});if(!['GET','HEAD'].includes(req.method)&&req.headers.origin!==origin)return res.status(403).json({message:'Origem obrigatória'});try{const sid=(req.headers.cookie||'').split(';').map(x=>x.trim()).find(x=>x.startsWith('aj_mock_session='))?.slice(16);const r=await domain.dispatch(req.method,req.originalUrl,req.body,sid);if(r.cookie)res.cookie('aj_mock_session',r.cookie,{httpOnly:true,sameSite:remote?'none':'strict',secure:remote,path:'/',maxAge:86400000});if(r.clearCookie)res.clearCookie('aj_mock_session',{httpOnly:true,sameSite:remote?'none':'strict',secure:remote,path:'/'});res.json(r.data);}catch(e){next(e);}});
 app.use((error,_req,res,_next)=>res.status(error.status||500).json({message:error.status?error.message:'Falha interna'}));

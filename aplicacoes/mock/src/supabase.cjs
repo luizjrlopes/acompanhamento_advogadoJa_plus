@@ -45,6 +45,6 @@ async function createRemoteDomain(createDomain, password, env = process.env) {
     queue = operation.catch(() => {});
     return operation;
   }
-  return { dispatch: (...args) => run('dispatch', ...args), pending: (...args) => run('pending', ...args), resolve: (...args) => run('resolve', ...args) };
+  return { dispatch: (...args) => run('dispatch', ...args), pending: (...args) => run('pending', ...args), resolve: (...args) => run('resolve', ...args), adminSnapshot: (...args) => run('adminSnapshot', ...args), migrateLegacy: (...args) => run('migrateLegacy', ...args), adminCreateUser: (...args) => run('adminCreateUser', ...args), adminSetAvailability: (...args) => run('adminSetAvailability', ...args), adminReadNotification: (...args) => run('adminReadNotification', ...args), adminActAs: (...args) => run('adminActAs', ...args) };
 }
 module.exports = { createRemoteDomain };

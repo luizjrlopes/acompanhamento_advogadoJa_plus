@@ -24,10 +24,22 @@ test('modo Render usa persistência simulada e mantém painel e API protegidos',
   const auth='Basic '+Buffer.from(env.MOCK_PANEL_USER+':'+env.MOCK_PANEL_PASSWORD).toString('base64');
   assert.equal((await request('/painel',{headers:{authorization:auth}})).status,200);
   assert.equal((await request('/admin/pending')).status,403);
+  assert.equal((await request('/admin/state')).status,403);
+  const state=await request('/admin/state',{headers:{'x-admin-key':env.MOCK_ADMIN_KEY}});
+  assert.equal(state.status,200);
+  const data=await state.json();
+  assert.equal(data.users.length,3);
+  assert.ok(data.users.every(u=>!('hash' in u)&&!('salt' in u)));
+  const action={userId:data.users.find(u=>u.email==='maria@example.test').id,method:'PATCH',path:'/v1/preferences',body:{time:'17h'}};
+  const actionOpts={method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(action)};
+  assert.equal((await request('/admin/action',actionOpts)).status,403);
+  assert.equal((await request('/admin/action',{...actionOpts,headers:{...actionOpts.headers,'x-admin-key':env.MOCK_ADMIN_KEY}})).status,200);
+
   const h={origin:env.FRONTEND_ORIGIN,'content-type':'application/json'};
   const login=await request('/v1/login',{method:'POST',headers:h,body:JSON.stringify({email:'maria@example.test',password:'Testing123'})});
   assert.equal(login.status,200);
   const cookie=login.headers.get('set-cookie');assert.match(cookie,/SameSite=None/);assert.match(cookie,/Secure/);
+  assert.equal((await (await request('/v1/preferences',{headers:{origin:env.FRONTEND_ORIGIN,cookie}})).json()).time,'17h');
   assert.equal((await request('/v1/preferences',{method:'PATCH',headers:{...h,cookie},body:JSON.stringify({time:'18h'})})).status,200);
   const old=child;child=null;old.kill();await new Promise(resolve=>old.once('exit',resolve));
   await launch();
