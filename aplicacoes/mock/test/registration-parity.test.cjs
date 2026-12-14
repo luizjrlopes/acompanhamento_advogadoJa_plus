@@ -10,6 +10,10 @@ for (const [name, api] of Object.entries({mock, backend})) {
   assert.throws(() => api.validate({data:{...data,zipCode:'123'},password:'Senha123'}, {versions}), /Endereço brasileiro inválido/);
   assert.throws(() => api.validate({data:{...data,neighborhood:''},password:'Senha123'}, {versions}), /Endereço brasileiro inválido/);
  });
+ test(name + ': cadastro normaliza e-mail antes de validar', () => {
+  const result = api.validate({data:{...data,email:' Pessoa@Example.Test '},password:'Senha123'}, {versions,mock:name === 'mock'});
+  assert.equal(result.email, 'pessoa@example.test');
+ });
  test(name + ': endereço estrangeiro aceita código postal alfanumérico', () => {
   const result = api.validate({data:{...data,country:'Portugal',zipCode:'1000-001',uf:'Lisboa',neighborhood:''},password:'Senha123'}, {versions});
   assert.equal(result.details.zipCode, '1000-001');
