@@ -65,4 +65,7 @@ A propriedade `execucao_publicacao` de `JORNADAS.json` registra as condições t
 
 ## Mock: dados de homologação
 
-Em 14/12/2026, após backup e autorização para pausa, os dados fictícios foram conciliados no Supabase: seis usuários, um escritório, duas operações e dois cursos. A repetição foi idempotente; o Render foi reativado, respondeu ao health e retornou as duas pendências pela API. O painel completo ainda não está integrado à API nem publicado; seus sete menus e a sincronização com o Frontend continuam pendentes de validação.
+Em 14/12/2026, após backup e autorização para pausa, os dados fictícios foram conciliados no Supabase: seis usuários, um escritório, duas operações e dois cursos. A repetição foi idempotente; o Render foi reativado, respondeu ao health e retornou as duas pendências pela API. O painel integrado foi recebido posteriormente; sua publicação e a sincronização com o Frontend continuam pendentes de validação.
+
+### Incremento de unificação do painel
+O código de `/painel` passa a servir a interface original de sete menus e consumir a API única, sem base paralela no navegador. Testados 31 casos Node, incluindo HTTP com persistência simulada, e os sete menus com Chrome e domínio Node isolado, incluindo cadastro, link e disponibilidade. A migração ao Supabase foi previamente confirmada; não foi repetida nesta entrega. As simulações que ainda não têm equivalente na API foram sinalizadas. O deploy remoto completo, teste HTTP Express e integração autenticada com o Frontend ainda exigem validação. Não marcar jornadas concluídas por este incremento.

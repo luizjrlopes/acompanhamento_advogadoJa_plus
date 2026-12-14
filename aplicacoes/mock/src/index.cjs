@@ -16,17 +16,16 @@ const domain=remote?await require('./supabase.cjs').createRemoteDomain(createDom
 app.use('/v1',require('cors')({origin,credentials:true}));
 const equal=(a,b)=>typeof a==='string'&&Buffer.byteLength(a)===Buffer.byteLength(b)&&crypto.timingSafeEqual(Buffer.from(a),Buffer.from(b));
 app.get('/health',(_req,res)=>res.json(require('./health.cjs').health()));
-app.get('/painel',(req,res)=>{
- if(remote){
-  const raw=req.headers.authorization||'';let credentials='';
-  if(raw.startsWith('Basic '))credentials=Buffer.from(raw.slice(6),'base64').toString('utf8');
-  if(!equal(credentials,process.env.MOCK_PANEL_USER+':'+process.env.MOCK_PANEL_PASSWORD)){res.set('WWW-Authenticate','Basic realm="Mock homologacao"');return res.sendStatus(401);}
-  const html=require('node:fs').readFileSync(path.join(__dirname,'../public/painel/central.html'),'utf8').replaceAll('http://localhost:3000/',origin+'/');
-  res.set('Cache-Control','no-store');return res.type('html').send(html);
- }
- return res.sendFile(path.join(__dirname,'../public/painel/central.html'));
+function panelAuth(req,res,next){
+ if(remote){const raw=req.headers.authorization||'';let credentials='';if(raw.startsWith('Basic '))credentials=Buffer.from(raw.slice(6),'base64').toString('utf8');if(!equal(credentials,process.env.MOCK_PANEL_USER+':'+process.env.MOCK_PANEL_PASSWORD)){res.set('WWW-Authenticate','Basic realm="Mock homologacao"');return res.sendStatus(401);}}
+ res.set('Cache-Control','no-store');next();
+}
+app.get(['/painel','/painel/','/painel/index.html','/painel/central.html'],panelAuth,(_req,res)=>{
+ const html=require('node:fs').readFileSync(path.join(__dirname,'../public/painel/index.html'),'utf8').replace('__MOCK_FRONTEND_ORIGIN__',JSON.stringify(origin).replaceAll('<','\\u003c'));
+ return res.type('html').send(html);
 });
-app.use('/admin',(req,res,next)=>{if(!equal(req.headers['x-admin-key'],admin))return res.status(403).json({message:'Acesso negado'});next();});
+for(const asset of ['projecao.js','app.js'])app.get('/painel/'+asset,panelAuth,(_req,res)=>res.sendFile(path.join(__dirname,'../public/painel',asset)));
+app.use('/admin',(req,res,next)=>{res.set('Cache-Control','no-store');if(!equal(req.headers['x-admin-key'],admin))return res.status(403).json({message:'Acesso negado'});next();});
 app.get('/admin/state',async(_req,res,next)=>{try{res.json(await domain.adminSnapshot());}catch(e){next(e);}});
 app.post('/admin/migrate',async(req,res,next)=>{try{res.json(await domain.migrateLegacy(req.body));}catch(e){next(e);}});
 app.post('/admin/action',async(req,res,next)=>{try{res.json(await domain.adminActAs(req.body));}catch(e){next(e);}});

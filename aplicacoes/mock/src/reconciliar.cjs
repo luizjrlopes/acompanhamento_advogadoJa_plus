@@ -1,4 +1,5 @@
 'use strict';
+const validId=id=>typeof id==='string'&&/^[a-zA-Z0-9_-]+$/.test(id)&&!['__proto__','prototype','constructor'].includes(id);
 const { isDeepStrictEqual } = require('node:util');
 
 // Conciliação em memória: não grava arquivos nem acessa o banco.
@@ -9,18 +10,18 @@ function reconcileUsers(remote, legacy, makeUser) {
   const byEmail = new Map(), byId = new Map(), localIds = new Set(), localEmails = new Set();
   for (const user of result.users) {
     const email = emailOf(user);
-    if (!/^[^\s@]+@[^\s@]+\.test$/i.test(email) || !user.id || byEmail.has(email) || byId.has(user.id)) throw Error('Usuário remoto inválido ou duplicado');
+    if (!/^[^\s@]+@[^\s@]+\.test$/i.test(email) || !validId(user.id) || byEmail.has(email) || byId.has(user.id)) throw Error('Usuário remoto inválido ou duplicado');
     byEmail.set(email, user); byId.set(user.id, user);
   }
   const mapping = {};
   for (const original of legacy.users) {
     const email = emailOf(original);
-    if (!/^[^\s@]+@[^\s@]+\.test$/i.test(email) || !original.id || localEmails.has(email) || localIds.has(original.id) || !Array.isArray(original.roles) || !original.roles.length || original.roles.some(role => !['Cliente','Advogado','Estudante'].includes(role))) throw Error('Usuário local inválido ou duplicado');
+    if (!/^[^\s@]+@[^\s@]+\.test$/i.test(email) || !validId(original.id) || localEmails.has(email) || localIds.has(original.id) || !Array.isArray(original.roles) || !original.roles.length || original.roles.some(role => !['Cliente','Advogado','Estudante'].includes(role))) throw Error('Usuário local inválido ou duplicado');
     localEmails.add(email); localIds.add(original.id);
     let user = byEmail.get(email);
     if (!user) {
       user = makeUser(original.name, email, original.roles[0]);
-      if (!user || !user.id || byId.has(user.id)) throw Error('ID novo inválido ou duplicado');
+      if (!user || !validId(user.id) || byId.has(user.id)) throw Error('ID novo inválido ou duplicado');
       user.roles = [...new Set(original.roles)];
       if (typeof original.confirmed === 'boolean') user.confirmed = original.confirmed;
       if (typeof original.lat === 'number') user.lat = original.lat;
@@ -51,7 +52,8 @@ function reconcileEntities(state, legacy, mapping, makeId) {
     return id;
   };
   for (const old of legacy.offices || []) {
-    if (!mapping[old.owner] || !Array.isArray(old.members) || old.members.some(id => !mapping[id])) throw Error('Referência de escritório inválida');
+    if(!validId(old.id))throw Error('ID de escritório inválido');
+    if (!Object.hasOwn(mapping,old.owner) || !Array.isArray(old.members) || old.members.some(id => !Object.hasOwn(mapping,id))) throw Error('Referência de escritório inválida');
     const previous = bySource(result.offices, old.id);
     if (previous) { if (!isDeepStrictEqual(previous.migrationSource.localSnapshot, old)) throw Error('Escritório local divergente'); continue; }
     const members = old.members.map(id => ({id:mapping[id],name:result.users.find(u=>u.id===mapping[id])?.name,role:id===old.owner?'Proprietário':'Membro'}));
@@ -59,7 +61,8 @@ function reconcileEntities(state, legacy, mapping, makeId) {
     result.offices.push({id:unusedId(result.offices,old.id),name:old.name,credits:old.credits,members,migrationSource:{localId:old.id,localSnapshot:structuredClone(old)}});
   }
   for (const old of legacy.ops || []) {
-    if (!mapping[old.user]) throw Error('Referência de operação inválida');
+    if(!validId(old.id))throw Error('ID de operação inválido');
+    if (!Object.hasOwn(mapping,old.user)) throw Error('Referência de operação inválida');
     const previous = bySource(result.operations, old.id);
     if (previous) { if (!isDeepStrictEqual(previous.migrationSource.localSnapshot, old)) throw Error('Operação local divergente'); continue; }
     if (!['oab','academic'].includes(old.service) || old.status!=='pendente') throw Error('Operação exige conciliação específica');
@@ -97,6 +100,7 @@ function reconcileLegacy(remote, legacy, makeUser, makeId) {
   }
   if (!Array.isArray(result.courses)) throw Error('Cursos remotos inválidos');
   for (const course of legacy.courses) {
+    if(!validId(course.id))throw Error('ID de curso inválido');
     let match = result.courses.find(c => c.migrationSource?.localId === course.id);
     if (match) {
       if (!isDeepStrictEqual(match.migrationSource.localSnapshot, course)) throw Error('Curso local divergente');

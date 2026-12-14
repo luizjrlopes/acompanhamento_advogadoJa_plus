@@ -70,3 +70,6 @@ A orientação vigente do responsável é API Mock direta por padrão ou API bac
 ## Execução e publicação da fase atual
 
 Frontend e Mock possuem dependências e comandos próprios. Inicie o Mock e depois o frontend conforme os respectivos READMEs. Endereços do índice: `enderecos.json`, com URLs publicadas HTTPS somente quando disponíveis. Backend e Flutter permanecem suspensos e não integram instalação, build ou execução dos ambientes ativos. Para homologação remota do Mock são necessários Node, HTTPS, uma instância e volume privado; a configuração por si só não representa deploy validado.
+
+### Painel do Mock (incremento de unificação)
+A rota do servidor `/painel` entrega a interface de sete menus conectada à API única. Não abrir o HTML de `public/painel` diretamente pelo Live Server. As configurações local/Render e os limites do incremento estão em `mock/README.md`. O Frontend permanece integrado exclusivamente ao Mock; não foi alterado neste incremento.

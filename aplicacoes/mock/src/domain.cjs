@@ -89,7 +89,7 @@ function dispatch(method,url,body,session){const {pathname,searchParams:q}=new U
  function migrateLegacy(legacy){
   return tx(()=>{
    const {reconcileLegacy}=require('./reconciliar.cjs');
-   const r=reconcileLegacy(db,legacy,(name,email,role)=>makeUser(name,email,role,seedPassword),uid);
+   let r;try{r=reconcileLegacy(db,legacy,(name,email,role)=>makeUser(name,email,role,seedPassword),uid);}catch(e){fail(409,e.message||'Conciliação rejeitada');}
    db=r.state;
    return {linkedUsers:Object.keys(r.mapping).length,users:db.users.length,offices:db.offices.length,operations:db.operations.length,courses:db.courses.length};
   });

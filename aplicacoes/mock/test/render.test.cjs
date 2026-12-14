@@ -22,7 +22,10 @@ test('modo Render usa persistência simulada e mantém painel e API protegidos',
   await launch();
   assert.equal((await request('/painel')).status,401);
   const auth='Basic '+Buffer.from(env.MOCK_PANEL_USER+':'+env.MOCK_PANEL_PASSWORD).toString('base64');
-  assert.equal((await request('/painel',{headers:{authorization:auth}})).status,200);
+  const panel=await request('/painel',{headers:{authorization:auth}});assert.equal(panel.status,200);const html=await panel.text();assert.match(html,/id="nav"/);assert.match(html,/id="operator-key"/);assert.match(html,/https:\/\/frontend\.example\.test/);assert.doesNotMatch(html,/localStorage/);
+  assert.equal((await request('/painel/app.js')).status,401);
+  const js=await request('/painel/app.js',{headers:{authorization:auth}});assert.equal(js.status,200);assert.match(await js.text(),/admin\/state/);
+  assert.equal((await request('/painel/projecao.js',{headers:{authorization:auth}})).status,200);
   assert.equal((await request('/admin/pending')).status,403);
   assert.equal((await request('/admin/state')).status,403);
   const state=await request('/admin/state',{headers:{'x-admin-key':env.MOCK_ADMIN_KEY}});

@@ -14157,11 +14157,17 @@
     },
     "mock": {
       "situacao": "ativo",
-      "testes": "18 testes passaram",
+      "testes": "31 testes Node passaram, incluindo HTTP com persistência simulada; sete menus e operações principais em Chrome com domínio isolado e transporte de teste.",
       "homologacao_https": "Render Free ativo; health respondeu status ok; painel autenticado pendente de teste.",
       "sessoes": "memória; reinicialização encerra sessões",
-      "render_supabase": "Publicado no Render Free; inicialização salvou três usuários fictícios no Supabase. Teste de persistência de alteração após reinício pendente.",
-      "painel_completo": "Em implementação: endpoint administrativo, conciliação idempotente em memória e dados fictícios de OAB autorizados e identificados; testes em backups isolados passaram. Migração remota não aplicada; painel completo ainda não consome a API nem foi publicado."
+      "render_supabase": "Conciliação aplicada e conferida no Supabase: 6 contas, 1 escritório, 2 operações e 2 cursos; Render reativado e API retornou 2 pendências.",
+      "painel_completo": "Código da rota /painel integrado à API única; sete menus testados isoladamente; comandos sem equivalente na API sinalizados. Deploy remoto, teste HTTP e integração publicada com Frontend pendentes.",
+      "pendencias_painel": [
+        "Validar servidor Express com dependências instaladas.",
+        "Publicar branch main e validar todos os menus autenticados no Render, sem reinicializar base.",
+        "Validar Frontend autenticado e persistência real no Supabase.",
+        "Completar simulações sem equivalente na API: IA, cursos, notificação avulsa, exclusão, caixa de mensagens, progresso, relógio e modos automáticos; falha técnica de solicitações."
+      ]
     },
     "backend": "suspenso",
     "flutter": "suspenso"
