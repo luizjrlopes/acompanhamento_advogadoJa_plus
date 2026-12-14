@@ -2,10 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {internalDestination,loginDestination,routes,validResourceId} from '../src/app/lib/navigation.ts';
 import {readdirSync,existsSync} from 'node:fs';
-import {join} from 'node:path';
+import {join,relative,sep} from 'node:path';
 test('inventário corresponde às páginas reais',()=>{
  const root='src/app';const actual=[];
- function walk(dir){for(const e of readdirSync(dir,{withFileTypes:true})){const p=join(dir,e.name);if(e.isDirectory())walk(p);else if(e.name==='page.tsx'){assert.ok(existsSync(join(dir,'main.tsx')));actual.push('/'+dir.slice(root.length).replace(/^\//,''));}}}
+ function walk(dir){for(const e of readdirSync(dir,{withFileTypes:true})){const p=join(dir,e.name);if(e.isDirectory())walk(p);else if(e.name==='page.tsx'){assert.ok(existsSync(join(dir,'main.tsx')));actual.push('/'+relative(root,dir).split(sep).join('/'));}}}
  walk(root);assert.deepEqual([...routes].sort(),actual.sort());
 });
 test('destinos conhecidos e parâmetros válidos',()=>{for(const p of ['/cliente','/conta/perfil','/estudante/curso?id=C1','/advogado/atendimentos/detalhe?id=S1','/cadastro/documento-legal?tipo=termos','/planos/contratar?plano=estudante'])assert.equal(internalDestination(p),p);});

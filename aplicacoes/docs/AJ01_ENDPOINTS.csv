@@ -1,10 +1,10 @@
 ﻿método;caminho;autorização esperada;entrada;saída esperada;Mock código;backend código;item
 GET;/v1/session;opcional;cookie;Session;parcial;parcial;AJ-04
 POST;/v1/login;público;email,password;LoginResult;parcial;parcial;AJ-03
-POST;/v1/register;público;"data,password; foto bloqueada";{};parcial;503;AJ-02
-POST;/v1/resend;público;email;{};parcial;503;AJ-03
-POST;/v1/recover;público;email;{};parcial;503;AJ-03
-POST;/v1/reset;público;token,password;{};parcial;503;AJ-03
+POST;/v1/register;público;data,password,photo;confirmationQueued;código existente;"código existente; MongoDB e relay pendentes";AJ-02
+POST;/v1/resend;público;email,password;{};código existente;"código existente; MongoDB e relay pendentes";AJ-03
+POST;/v1/recover;público;email;{};parcial;"código existente; MongoDB e relay pendentes de homologação";AJ-03
+POST;/v1/reset;público;token,password;{};parcial;"código existente; MongoDB e relay pendentes de homologação";AJ-03
 POST;/v1/logout;sessão;{};{};parcial;parcial;AJ-04
 GET;/v1/profile;sessão;—;Profile;parcial;parcial;AJ-14
 PATCH;/v1/profile;sessão;name (demais campos pendentes);Profile;parcial;503;AJ-14
@@ -37,3 +37,6 @@ PATCH;/v1/location;sessão;lat,lon;{};parcial;parcial;AJ-05
 POST;/v1/subscriptions/:id/cancel;titular;id;{};parcial;parcial;AJ-17
 POST;/v1/ratings;Cliente/titular;requestId,score,comment;{};parcial;parcial;AJ-13
 POST;/v1/office/create;Advogado/elegível;name,modality;Office;parcial;parcial;AJ-18
+GET;/v1/legal;público;—;terms,privacy (version,text);código existente;"código existente; documentos oficiais dependem de configuração";AJ-02
+POST;/v1/confirm;público;token;{};código existente;"código existente; MongoDB pendente de homologação";AJ-03
+POST;/v1/logout-all;sessão;{};{};código existente;"código existente; MongoDB pendente de homologação";AJ-04
