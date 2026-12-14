@@ -42,6 +42,10 @@ export const routes = [
 const allowed = new Set<string>(routes);
 const detailRoutes = new Set(['/cliente/profissional','/cliente/solicitacoes/detalhe','/advogado/atendimentos/detalhe','/estudante/curso']);
 const plans = new Set(['cliente-essencial','advogado-essencial','advogado-plus','sociedade','sociedade-plus','estudante']);
+export function uniqueQueryValue(params: Pick<URLSearchParams, 'getAll'>, key: string): string | null {
+  const values = params.getAll(key);
+  return values.length === 1 ? values[0] : null;
+}
 export function validResourceId(id: string | null): id is string {
   return !!id && id.length <= 200 && id.trim() === id && /^[^\s/\\?#\x00-\x1f\x7f]+$/.test(id);
 }
