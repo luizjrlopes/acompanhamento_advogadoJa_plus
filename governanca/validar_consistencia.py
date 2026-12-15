@@ -1,6 +1,6 @@
 """Valida inventário, projeções, referências e registro. Não altera arquivos."""
 from core import *
-import argparse, tempfile, contextlib, io, gzip, base64
+import argparse, tempfile, contextlib, io, gzip, base64, zlib
 
 def validate(check_log=True,check_offline=True):
  errors=[]; m=load_export(); c=m['contract']; pages=c['pages']; ids=set(pages); states=pairs(pages); a=mod('components'); b=mod('blocks'); s=b['study']; q=mod('questions'); d=mod('decisions'); review=mod('review'); cat=review['__catalog']
@@ -52,7 +52,11 @@ def validate(check_log=True,check_offline=True):
  manifest=read(MAN)
  ok(manifest['referenciaVisual']==visual_signature(m),'Referência visual alterada: execute sincronizar.py --aplicar --regerar-previas e registre a mudança.')
  ok(manifest['hashRevisao']==sha(C/'05_Revisao_Visual/data.json'),'Dados da revisão visual alterados sem atualização do manifesto de geração.')
- if check_offline:ok((C/'shared/offline.js').read_text(encoding='utf-8')==offline_expected(),'Controle offline desatualizado: execute controle/gerar_offline.py.')
+ if check_offline:
+  try:
+   check_offline_copy()
+  except (OSError, ValueError, EOFError, TypeError, zlib.error) as error:
+   errors.append(f'Controle offline inválido: {error}. Execute controle/gerar_offline.py.')
  if check_log:
   diff=changes(manifest['arquivos'],tracked());ok(not diff,'Mudanças sem registro: '+', '.join(x['arquivo'] for x in diff[:20])+(' …' if len(diff)>20 else ''))
   log=read(H)['evolution'];ok(manifest.get('hashHistorico')==sha(H),'Linha do tempo modificada fora do registrador.');ok(bool(log['records']) and log['records'][-1]['id']==manifest['ultimoRegistro'],'Linha do tempo/manifesto divergentes.')

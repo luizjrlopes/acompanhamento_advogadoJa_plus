@@ -1,17 +1,78 @@
-from pathlib import Path
+"""Gera e verifica a cópia offline do Controle, com gzip independente por arquivo."""
+import base64
+import gzip
 import json
-root=Path(__file__).resolve().parent
-paths=["data.json","shared/module.css","shared/tree-adapter.js","shared/embedded.css"]
-for m in json.loads((root/"data.json").read_text(encoding="utf-8")):
-    paths += [m["folder"]+"/"+f for f in ("index.html","style.css","app.js","data.json")]
-# Incluir motor de jornadas e arquivos indicados pelo índice, inclusive novas jornadas.
-viewer="05_Revisao_Visual/visualizador_jornadas/"
-paths += [viewer+name for name in ("index.html","style.css","telas.js","app.js","data/index.json")]
-journeys=json.loads((root/viewer/"data/index.json").read_text(encoding="utf-8"))
-for _, ident, _ in journeys["menu"]:
-    if not ident or any(c not in "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-" for c in ident):
-        raise ValueError("ID de jornada inválido: "+str(ident))
-    paths.append(viewer+"data/"+ident+".json")
-payload={p:(root/p).read_text(encoding="utf-8") for p in paths}
-(root/"shared/offline.js").write_text("/* GERADO - não editar. */\nwindow.AJ_OFFLINE="+json.dumps(payload,ensure_ascii=True,separators=(",",":"))+";\n",encoding="utf-8")
-print("Cópia offline atualizada.")
+import re
+import tempfile
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+OUTPUT = ROOT / "shared/offline.js"
+PREFIX = "/* GERADO - não editar. */\nwindow.AJ_OFFLINE_GZIP="
+VIEWER = "05_Revisao_Visual/visualizador_jornadas/"
+
+
+def source_paths():
+    paths = ["data.json", "shared/module.css", "shared/tree-adapter.js", "shared/embedded.css"]
+    for module in json.loads((ROOT / "data.json").read_text(encoding="utf-8")):
+        for name in ("index.html", "style.css", "app.js", "data.json"):
+            paths.append(f"{module['folder']}/{name}")
+
+    for name in ("index.html", "style.css", "telas.js", "app.js", "data/index.json"):
+        paths.append(VIEWER + name)
+    index = json.loads((ROOT / VIEWER / "data/index.json").read_text(encoding="utf-8"))
+    for _, ident, _ in index["menu"]:
+        if not re.fullmatch(r"[A-Za-z0-9_-]+", ident):
+            raise ValueError(f"ID de jornada inválido: {ident}")
+        paths.append(f"{VIEWER}data/{ident}.json")
+    return paths
+
+
+def source_bytes(path):
+    # Preserva a normalização de quebras de linha da cópia offline anterior.
+    return (ROOT / path).read_text(encoding="utf-8").encode("utf-8")
+
+
+def validate_offline(output=OUTPUT):
+    script = output.read_text(encoding="utf-8").rstrip()
+    if not script.startswith(PREFIX) or not script.endswith(";"):
+        raise ValueError("Formato da cópia offline inválido")
+    entries = json.loads(script[len(PREFIX):-1])
+    paths = source_paths()
+    if not isinstance(entries, dict) or entries.keys() != set(paths):
+        raise ValueError("Inventário offline divergente")
+    for path in paths:
+        compressed = base64.b64decode(entries[path], validate=True)
+        if gzip.decompress(compressed) != source_bytes(path):
+            raise ValueError(f"Conteúdo offline divergente: {path}")
+
+
+def main():
+    entries = {}
+    for path in source_paths():
+        compressed = gzip.compress(source_bytes(path), compresslevel=6, mtime=0)
+        entries[path] = base64.b64encode(compressed).decode("ascii")
+
+    # Substitui a cópia anterior apenas depois de conferir todos os arquivos.
+    with tempfile.TemporaryDirectory(dir=OUTPUT.parent) as folder:
+        candidate = Path(folder) / OUTPUT.name
+        with candidate.open("w", encoding="utf-8", newline="\n") as script:
+            script.write(PREFIX)
+            json.dump(entries, script, indent=2)
+            script.write(";\n")
+        validate_offline(candidate)
+        # No Windows um leitor pode bloquear a troca por alguns instantes.
+        for attempt in range(4):
+            try:
+                candidate.replace(OUTPUT)
+                break
+            except PermissionError:
+                if attempt == 3:
+                    raise
+                time.sleep(0.2 * (attempt + 1))
+    print(f"Cópia offline atualizada: {len(entries)} arquivos, {OUTPUT.stat().st_size / 2**20:.2f} MiB.")
+
+
+if __name__ == "__main__":
+    main()

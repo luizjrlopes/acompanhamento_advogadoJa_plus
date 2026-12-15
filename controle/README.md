@@ -9,6 +9,12 @@ Consultar [AGENTS.md](AGENTS.md) e [regras gerais](../AGENTS.md). Trabalho por t
 ## Conteúdo dirigido por JSON
 O catálogo visual usa `05_Revisao_Visual/data.json` (`index-data.__catalog`) para áreas, componentes, telas e estados. O menu de jornadas usa `05_Revisao_Visual/visualizador_jornadas/data/index.json`; cada item aponta para `data/<ID>.json`, e `ferramentas` relaciona os documentos adicionais visíveis no catálogo. Ao atualizar esses dados e suas referências, execute `python controle/gerar_offline.py` na raiz para incluir os arquivos de jornadas na cópia offline. `sincronizar_documentacao.py --check` compara os IDs das jornadas com o índice, sem lista fixa no código. Quando uma pergunta tem uma única decisão vinculada com `questionJourneys`, o sincronizador valida esses IDs e usa as jornadas e a nota da decisão. Isso preserva associações aprovadas durante a transição dos roteiros. Regras, decisões e capturas precisam ser conciliadas nas fontes responsáveis; o gerador não cria aprovações.
 
+## Cópia offline compactada
+
+Para abrir pelo gerenciador de arquivos, mantenha a pasta do Controle completa e abra `index.html` em um navegador com suporte a `DecompressionStream` para gzip. O carregador lê `shared/offline.js` uma vez e descompacta cada entrada solicitada. A árvore central usa os dados dos seis módulos. O visualizador lê as jornadas ao selecioná-las e reutiliza as que já abriu. Uma exportação completa solicita todas as jornadas. Por HTTP, o carregador acessa as fontes diretamente.
+
+Na raiz, execute `python controle/gerar_offline.py` após editar as fontes. O gerador compacta cada texto UTF-8 separadamente, confere o inventário dos módulos e jornadas e compara o conteúdo descompactado com as fontes antes de substituir o pacote. Verifique a sincronização com `python controle/sincronizar_documentacao.py --check`.
+
 ## Referência anterior — histórica, não normativa
 Os comandos e detalhes abaixo são preservados para consulta; instruções de integração real, sequência, governança e estados anteriores não autorizam execução nesta fase.
 O texto abaixo é preservado para consulta. Afirmações sobre governança obrigatória, aprovação na Central de Padrões Visuais e status de implementação são históricas, não substituem a responsabilidade vigente.

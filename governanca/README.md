@@ -6,6 +6,8 @@ Preservar scripts, manifesto e histórico como diagnóstico legado. Sem fluxo ad
 ## Fase atual
 Consultar [AGENTS.md](AGENTS.md) e [regras gerais](../AGENTS.md). Trabalho por tela ou jornada; homologação com Protótipo e Frontend + Mock. Backend opcional e integração real futura; Flutter suspenso. Acompanhar em `../central_execucao/JORNADAS.json`.
 
+A conferência da cópia offline usa o validador de `controle/gerar_offline.py` para comparar o inventário e os textos recuperados com as fontes, inclusive as jornadas indicadas pelo índice.
+
 ## Referência anterior — histórica, não normativa
 Os comandos e detalhes abaixo são preservados para consulta; instruções de integração real, sequência, governança e estados anteriores não autorizam execução nesta fase.
 O texto abaixo é preservado para consulta. Afirmações sobre governança obrigatória, aprovação na Central de Padrões Visuais e status de implementação são históricas, não substituem a responsabilidade vigente.

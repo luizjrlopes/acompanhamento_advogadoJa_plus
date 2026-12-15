@@ -2323,6 +2323,31 @@
         "pendencias": [
           "Conferência visual final pelo responsável. A implementação dos aceites no onboarding especializado continua pendente."
         ]
+      },
+      {
+        "id": "EVO-000014",
+        "data": "2026-12-15",
+        "titulo": "Controle offline com compressão por arquivo",
+        "motivo": "Reduzir o tamanho da cópia local preservando a abertura por duplo clique e a qualidade das prévias.",
+        "descricao": "Cada arquivo recebe compressão gzip sem perda. O Controle compartilha leituras simultâneas e aguarda o índice de jornadas antes de montar a árvore. A exportação HTML limpa o seletor antes de reconstruí-lo na abertura. O gerador verifica todas as entradas antes de substituir a cópia anterior. As projeções das definições foram conciliadas com as referências já registradas no Questionário e na Central de Decisões.",
+        "decisoes": [],
+        "entidades": [
+          "Controle",
+          "Visualizador de jornadas"
+        ],
+        "ambientes": {
+          "controle": {
+            "status": "validado",
+            "nota": "Verificação local em Chromium no Windows e por servidor HTTP local."
+          }
+        },
+        "validacao": [
+          "Comparação das 45 entradas descompactadas com as fontes, incluindo imagens incorporadas.",
+          "Abertura sem rede, navegação pelos seis módulos, pesquisa de jornadas, troca de formato e prévia de Login.",
+          "Reabertura do HTML exportado sem rede, com uma opção por jornada. Exportação e reimportação individual. Exportação conjunta de 12 jornadas com conteúdo equivalente às fontes.",
+          "Acesso HTTP direto às fontes sem carregar o pacote offline."
+        ],
+        "pendencias": []
       }
     ]
   }

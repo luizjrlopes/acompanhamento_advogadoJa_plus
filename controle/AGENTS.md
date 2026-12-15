@@ -9,3 +9,5 @@ Registrar evidências e pendências em `../central_execucao/JORNADAS.json` quand
 O conteúdo de telas, jornadas, categorias e situações deve evoluir nos JSONs descritos no README local; preserve o motor genérico e atualize derivados pelo procedimento documentado.
 
 Preservar associações explícitas de jornadas de uma decisão em `questionJourneys` ao regenerar o questionário. Consulte o README local.
+
+Ao alterar o pacote offline, validar a abertura local, a árvore de jornadas, a exportação e a leitura HTTP. Usar a verificação de inventário e conteúdo de `gerar_offline.py`.

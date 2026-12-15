@@ -67,8 +67,8 @@ def sync():
  assert len(q['questions'])==len(q['approved']) and set(q['approved'])=={x['id'] for x in q['questions']}
  if '--check' in sys.argv:
   assert before==(bd,qd,vd),'Projeções desatualizadas; execute sincronizar_documentacao.py'
-  offline=(R/'shared/offline.js').read_text(encoding='utf-8');payload=json.loads(offline.split('window.AJ_OFFLINE=',1)[1].rstrip().removesuffix(';'))
-  assert all((R/k).read_text(encoding='utf-8')==txt for k,txt in payload.items()),'Cópia offline desatualizada'
+  from gerar_offline import validate_offline
+  validate_offline()
  else:
   for p,x in [(B,bd),(Q,qd),(V,vd)]:write(p,x)
   subprocess.run([sys.executable,str(R/'gerar_offline.py')],check=True)

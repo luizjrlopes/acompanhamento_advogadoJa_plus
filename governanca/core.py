@@ -31,10 +31,13 @@ def tracked():
  return dict(sorted(out.items()))
 def changes(before,after): return [{'arquivo':k,'operacao':'adicionado' if k not in before else 'excluido' if k not in after else 'alterado'} for k in sorted(set(before)|set(after)) if before.get(k)!=after.get(k)]
 def run(*args): subprocess.run([sys.executable,*map(str,args)],cwd=ROOT,check=True)
-def offline_expected():
- paths=['data.json','shared/module.css','shared/tree-adapter.js','shared/embedded.css']
- for m in read(C/'data.json'): paths += [m['folder']+'/'+f for f in ('index.html','style.css','app.js','data.json')]
- return '/* GERADO - não editar. */\nwindow.AJ_OFFLINE='+json.dumps({p:(C/p).read_text(encoding='utf-8') for p in paths},ensure_ascii=True,separators=(',',':'))+';\n'
+def check_offline_copy():
+ sys.path.insert(0, str(C))
+ try:
+  from gerar_offline import validate_offline
+  validate_offline()
+ finally:
+  sys.path.pop(0)
 def journey_refs(js):
  for j in js:
   for r in j['paths']:
