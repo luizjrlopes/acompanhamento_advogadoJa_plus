@@ -7,3 +7,5 @@ Atualizar decisões aprovadas, jornadas, estados e todas as ocorrências dos IDs
 Registrar evidências e pendências em `../central_execucao/JORNADAS.json` quando aplicável. Não declarar conclusão sem critérios da fase atual.
 
 O conteúdo de telas, jornadas, categorias e situações deve evoluir nos JSONs descritos no README local; preserve o motor genérico e atualize derivados pelo procedimento documentado.
+
+Preservar associações explícitas de jornadas de uma decisão em `questionJourneys` ao regenerar o questionário. Consulte o README local.

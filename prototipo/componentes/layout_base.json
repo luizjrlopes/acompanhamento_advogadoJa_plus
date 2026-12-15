@@ -49,8 +49,7 @@
           "type": "column",
           "styleRefs": [
             "main",
-            "main_full_bleed_conditional",
-            "entry_compact"
+            "main_full_bleed_conditional"
           ],
           "children": [
             {
@@ -97,16 +96,7 @@
       ]
     },
     "styles": {
-      "tokens": {
-        "entry.cardPadding": 20,
-        "entry.cardRadius": 12,
-        "entry.cardBorder": "#dbe2eb",
-        "entry.sectionGap": 16,
-        "entry.headingSize": 27,
-        "entry.headingLine": 32,
-        "entry.buttonHeight": 54,
-        "entry.buttonRadius": 13
-      },
+      "tokens": {},
       "rules": {
         "base": {
           "width": "100%",
@@ -157,31 +147,6 @@
                 "paddingRight": 0,
                 "paddingBottom": 0,
                 "paddingLeft": 0
-              }
-            }
-          ]
-        },
-        "entry_compact": {
-          "variants": [
-            {
-              "when": {
-                "ref": "context.pageRef",
-                "in": [
-                  "login",
-                  "account_type",
-                  "identification",
-                  "registration_review",
-                  "registration_complete"
-                ]
-              },
-              "style": {
-                "maxWidth": 540,
-                "marginLeft": "auto",
-                "marginRight": "auto",
-                "paddingTop": 24,
-                "paddingBottom": 24,
-                "paddingLeft": 16,
-                "paddingRight": 16
               }
             }
           ]

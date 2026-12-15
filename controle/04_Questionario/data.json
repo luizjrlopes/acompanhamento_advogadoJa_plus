@@ -2,7 +2,7 @@
   "embedded-data": {
     "version": "1.0",
     "studyVersion": "Projeto 16 · Questionário concluído em 2026-12-12 · aprovações provisórias identificadas",
-    "hash": "7ce926aa42a0c500474bc0b93c266a7039eab35711498090d0cd4e92c3b75021",
+    "hash": "e413d8683b4a21261848d9d062c3df7a47e461bf9fda8306b839bd1e376cf0ad",
     "source": "Projeto 16 vigente: contrato do Protótipo HTML/JSON, documentação do Controle, Central de decisões e governança; observação visual não equivale a aprovação.",
     "groups": [
       {
@@ -2852,7 +2852,7 @@
       },
       "welcome": {
         "current": "Continuar abre /entrar. Não grava dados.",
-        "rule": "Manter visual e somente Continuar. Exibir na abertura sem sessão válida; não criar flag de primeira visita.\n- DEC-VIS-J01-001: Boas-vindas utiliza o Layout A. Login, Criar conta e telas compactas da J01 compartilham o Layout B.",
+        "rule": "Manter visual e somente Continuar. Exibir na abertura sem sessão válida; não criar flag de primeira visita.",
         "vars": "Sessão",
         "next": "Login",
         "status": "Definida · implementar",
@@ -2860,7 +2860,7 @@
         "notes": "- ID `welcome` | `/boas-vindas`.\n- Manter visual, marca, imagem e texto existentes. Somente botão **Continuar** → `/entrar`.\n- Aparece sempre na abertura sem sessão autenticada. Acesso direto com sessão válida segue política de entrada. Sem gravação no banco e sem flag de primeira visita.",
         "route": "/boas-vindas",
         "title": "Boas-vindas",
-        "visualSource": "Controle · contrato visual vigente",
+        "visualSource": "central_padroes_visuais/data.json#j01_macro_layout · DEC-VIS-J01-001",
         "visualStatus": "Definição visual vigente, independente do Protótipo em execução.",
         "transitions": [
           {
@@ -2912,10 +2912,7 @@
           "professional-onboarding"
         ],
         "questions": [],
-        "observed": [],
-        "decisionRefs": [
-          "DEC-VIS-J01-001"
-        ]
+        "observed": []
       },
       "login": {
         "current": "E-mail e senha; autentica, identifica perfil e vai à Home. Guard verifica onboardingComplete. Google e Apple desabilitados.",
@@ -3283,7 +3280,7 @@
       },
       "consents": {
         "current": "Aceite dos documentos legais; links abrem leitura. Cadastro depende da configuração dos documentos oficiais.",
-        "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-CAD-009: Termos e Política de Privacidade obrigatórios; exibir cada documento em modal e registrar aceites separadamente.\n- DEC-CAD-010: Dispensar uma definição funcional adicional para autoria/publicação de documentos legais: o responsável pelo produto escreverá e alterará os textos.\n- DEC-CAD-011: Abrir a tela original do bloco escolhido na revisão; ao continuar com dados válidos, retornar diretamente à revisão.",
+        "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-CAD-009: Os Termos de Uso e a ciência da Política de Privacidade são obrigatórios no onboarding especializado (J03 Cliente e J05 Advogado), após autenticação e antes de concluir o onboarding. O cadastro comum J01 não exige esses aceites. Exibir os documentos específicos do perfil e registrar os aceites separadamente.\n- DEC-CAD-010: Dispensar uma definição funcional adicional para autoria/publicação de documentos legais: o responsável pelo produto escreverá e alterará os textos.\n- DEC-CAD-011: Abrir a tela original do bloco escolhido na revisão; ao continuar com dados válidos, retornar diretamente à revisão.\n- DEC-VIS-J01-001: Boas-vindas utiliza o Layout A. Login, Criar conta e telas compactas da J01 compartilham o Layout B.",
         "vars": "legalAccepted, legalVersion",
         "next": "Revisão do cadastro",
         "status": "A revisar",
@@ -3323,7 +3320,8 @@
         "decisionRefs": [
           "DEC-CAD-009",
           "DEC-CAD-010",
-          "DEC-CAD-011"
+          "DEC-CAD-011",
+          "DEC-VIS-J01-001"
         ],
         "states": 1,
         "occ": [
@@ -3363,7 +3361,7 @@
         "title": "Leitura de documentos legais",
         "route": "/cadastro/documento-legal",
         "current": "Minutas de Termos de Uso e Política de Privacidade, com trechos compartilhados e complementos para Cliente e Advogado.",
-        "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-CAD-009: Termos e Política de Privacidade obrigatórios; exibir cada documento em modal e registrar aceites separadamente.\n- DEC-CAD-010: Dispensar uma definição funcional adicional para autoria/publicação de documentos legais: o responsável pelo produto escreverá e alterará os textos.",
+        "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-CAD-009: Os Termos de Uso e a ciência da Política de Privacidade são obrigatórios no onboarding especializado (J03 Cliente e J05 Advogado), após autenticação e antes de concluir o onboarding. O cadastro comum J01 não exige esses aceites. Exibir os documentos específicos do perfil e registrar os aceites separadamente.\n- DEC-CAD-010: Dispensar uma definição funcional adicional para autoria/publicação de documentos legais: o responsável pelo produto escreverá e alterará os textos.\n- DEC-VIS-J01-001: Boas-vindas utiliza o Layout A. Login, Criar conta e telas compactas da J01 compartilham o Layout B.",
         "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
         "next": "Retornar aos termos e privacidade do cadastro.",
         "status": "Minutas ilustrativas",
@@ -3388,7 +3386,8 @@
         ],
         "decisionRefs": [
           "DEC-CAD-009",
-          "DEC-CAD-010"
+          "DEC-CAD-010",
+          "DEC-VIS-J01-001"
         ],
         "states": 4,
         "occ": [
@@ -3414,7 +3413,7 @@
       },
       "registration_review": {
         "current": "Resume conta, contato, endereço, documentos legais e acesso. Criar conta envia cadastro comum.",
-        "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-CAD-011: Abrir a tela original do bloco escolhido na revisão; ao continuar com dados válidos, retornar diretamente à revisão.\n- DEC-CAD-012: Preservar dados preenchidos em falha e permitir nova tentativa segura, sem duplicar conta.\n- DEC-CAD-009: Termos e Política de Privacidade obrigatórios; exibir cada documento em modal e registrar aceites separadamente.\n- DEC-JOR-002: Salvar somente etapas concluídas e retomar a primeira etapa incompleta, sem autosave de rascunho adicional.\n- DEC-VIS-J01-001: Boas-vindas utiliza o Layout A. Login, Criar conta e telas compactas da J01 compartilham o Layout B.",
+        "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-CAD-011: Abrir a tela original do bloco escolhido na revisão; ao continuar com dados válidos, retornar diretamente à revisão.\n- DEC-CAD-012: Preservar dados preenchidos em falha e permitir nova tentativa segura, sem duplicar conta.\n- DEC-CAD-009: Os Termos de Uso e a ciência da Política de Privacidade são obrigatórios no onboarding especializado (J03 Cliente e J05 Advogado), após autenticação e antes de concluir o onboarding. O cadastro comum J01 não exige esses aceites. Exibir os documentos específicos do perfil e registrar os aceites separadamente.\n- DEC-JOR-002: Salvar somente etapas concluídas e retomar a primeira etapa incompleta, sem autosave de rascunho adicional.\n- DEC-VIS-J01-001: Boas-vindas utiliza o Layout A. Login, Criar conta e telas compactas da J01 compartilham o Layout B.",
         "vars": "Rascunho comum → conta persistida; emailVerified inicialmente falso",
         "next": "Cadastro concluído",
         "status": "A revisar",
@@ -6691,7 +6690,7 @@
         "title": "Documento legal",
         "route": "/cliente/configuracoes/legal/documento",
         "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
-        "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-CFG-002: Usuário controla permissões opcionais e comunicações promocionais; avisos essenciais permanecem.\n- DEC-CAD-009: Termos e Política de Privacidade obrigatórios; exibir cada documento em modal e registrar aceites separadamente.",
+        "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-CFG-002: Usuário controla permissões opcionais e comunicações promocionais; avisos essenciais permanecem.\n- DEC-CAD-009: Os Termos de Uso e a ciência da Política de Privacidade são obrigatórios no onboarding especializado (J03 Cliente e J05 Advogado), após autenticação e antes de concluir o onboarding. O cadastro comum J01 não exige esses aceites. Exibir os documentos específicos do perfil e registrar os aceites separadamente.",
         "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
         "next": "Consultar a sequência selecionada.",
         "status": "Referência existente",
@@ -11045,7 +11044,7 @@
         "title": "Termos e privacidade",
         "route": "/advogado/configuracoes/termos-e-privacidade",
         "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
-        "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-CFG-002: Usuário controla permissões opcionais e comunicações promocionais; avisos essenciais permanecem.\n- DEC-CAD-009: Termos e Política de Privacidade obrigatórios; exibir cada documento em modal e registrar aceites separadamente.",
+        "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-CFG-002: Usuário controla permissões opcionais e comunicações promocionais; avisos essenciais permanecem.\n- DEC-CAD-009: Os Termos de Uso e a ciência da Política de Privacidade são obrigatórios no onboarding especializado (J03 Cliente e J05 Advogado), após autenticação e antes de concluir o onboarding. O cadastro comum J01 não exige esses aceites. Exibir os documentos específicos do perfil e registrar os aceites separadamente.",
         "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
         "next": "Consultar a sequência selecionada.",
         "status": "Referência existente",
@@ -24370,7 +24369,7 @@
         "id": "DEC-CAD-009",
         "title": "Aceites obrigatórios e versionados",
         "status": "approved",
-        "text": "Os Termos de Uso e a ciência da Política de Privacidade são obrigatórios no onboarding especializado (J03 Cliente e J05 Advogado), após autenticação e antes de concluir o onboarding. O cadastro comum J01 não exige esses aceites. Exibir os documentos específicos do perfil e registrar os aceites separadamente.\n\n- Botão de aceite disponível sem exigir rolagem; marcar checkbox ao aceitar.\n- Registrar versão, data/hora e conta de cada documento.\n- Sem marketing, notícias ou ofertas na V1.\n\n## Critérios de aceite\n- Permitir criar a conta sem aceites dos documentos do onboarding.\n- Impedir conclusão do onboarding sem ambos os aceites do perfil; verificar versões e registros separados.\n\nAlteração expressa do usuário em 2026-12-14: os aceites foram transferidos do cadastro comum para o onboarding especializado. Preservados versionamento, registro individual e ausência de marketing na V1. Aviso de tratamento inicial de dados no cadastro permanece a detalhar; não pressupõe aceite obrigatório dos documentos. Minutas jurídicas não vigentes; implementação funcional ainda pendente."
+        "text": "Os Termos de Uso e a ciência da Política de Privacidade são obrigatórios no onboarding especializado (J03 Cliente e J05 Advogado), após autenticação e antes de concluir o onboarding. O cadastro comum J01 não exige esses aceites. Exibir os documentos específicos do perfil e registrar os aceites separadamente.\n\n- Botão de aceite disponível sem exigir rolagem; marcar checkbox ao aceitar.\n- Registrar versão, data/hora e conta para cada documento.\n- Sem marketing, notícias ou ofertas na V1.\n- Aplicar após login, no onboarding correspondente ao perfil; não bloquear criação da conta.\n\n## Critérios de aceite\n- Permitir criar a conta sem aceites dos documentos do onboarding.\n- Impedir conclusão do onboarding sem ambos os aceites do perfil; verificar versões e registros separados.\n\nAlteração expressa do usuário em 2026-12-14: os aceites foram transferidos do cadastro comum para o onboarding especializado. Preservados versionamento, registro individual e ausência de marketing na V1. Aviso de tratamento inicial de dados no cadastro permanece a detalhar; não pressupõe aceite obrigatório dos documentos. Minutas jurídicas não vigentes; implementação funcional ainda pendente."
       },
       {
         "id": "DEC-CAD-010",
@@ -24892,7 +24891,7 @@
         "id": "DEC-VIS-J01-001",
         "title": "Layouts de apresentação e entrada compacta da J01",
         "status": "approved",
-        "text": "Boas-vindas utiliza o Layout A. Login, Criar conta e telas compactas da J01 compartilham o Layout B.\n\n- Apresentação em duas colunas iguais a partir de 768 px. A imagem ocupa a metade esquerda e a mensagem e a ação ocupam a metade direita. Em larguras menores, a imagem precede o conteúdo em uma coluna.\n- Entrada compacta com header e barra de título compartilhados. A main centralizada mede até 540 px, com 16 px de cada lado e início a 24 px da barra. Login e Criar conta usam card com 20 px internos, título alinhado à esquerda, subtítulo quando houver, conteúdo e ações. Formulários, revisão e conclusão herdam a mesma área útil. Estados podem aumentar a altura do conteúdo.\n\n## Critérios de aceite\n- Conferir as duas metades em Boas-vindas e a mesma largura, posição inicial e recuo de conteúdo em Login e Criar conta.\n\nAprovação da composição visual da J01."
+        "text": "Boas-vindas utiliza o Layout A. Login, Criar conta e telas compactas da J01 compartilham o Layout B.\n\n- Apresentação em duas colunas iguais a partir de 768 px. A imagem ocupa a metade esquerda e a mensagem e a ação ocupam a metade direita. Em larguras menores, a imagem precede o conteúdo em uma coluna.\n- A Central de Padrões Visuais define o Layout B da J01. O container é fluido e centralizado, com largura máxima de 640 px. A main reserva 18 px de cada lado. O card ocupa toda a largura disponível do container e inclui borda e padding nessa medida.\n- Aplicar apenas às telas do Layout B. Preservar Header, Menu, cores, funcionalidades e as demais famílias.\n\n## Critérios de aceite\n- Verificar duas metades no desktop em Boas-vindas. Em Login e Criar conta, conferir o mesmo início de conteúdo, a largura fluida até 640 px e as margens em telas pequenas.\n\nReferência de implementação escolhida em 15/12/2026. A homologação visual permanece pendente."
       }
     ],
     "blocks": [
@@ -25556,7 +25555,9 @@
       "242ee959d0df52858fa845119dad0b6ba63d651d0a21262727bb41cad4e75005",
       "79b7f2168f27b2dd2b76a308d8d12c021b0de6bf32aacbf0382eff9c05181b49",
       "6dbad584ebc64a8b774c216329ffdf6f45b537586587c9e61909b24c63a10645",
-      "d90bf26cba572bfa1f393cb81b511858e83047910b227a797db18fe132429278"
+      "d90bf26cba572bfa1f393cb81b511858e83047910b227a797db18fe132429278",
+      "7ce926aa42a0c500474bc0b93c266a7039eab35711498090d0cd4e92c3b75021",
+      "c71240acb2d1dad790fdd54ee6caa59cd36bb267a4efe7ed808107da1d3c1a36"
     ],
     "approved": {
       "Q001": [
@@ -26026,7 +26027,14 @@
               "Impedir conclusão sem ambos os aceites; verificar versões e registros separados."
             ],
             "notes": ""
-          }
+          },
+          "questionJourneys": [
+            "J03",
+            "J05",
+            "J04",
+            "J06",
+            "J07"
+          ]
         }
       ],
       "Q017": [

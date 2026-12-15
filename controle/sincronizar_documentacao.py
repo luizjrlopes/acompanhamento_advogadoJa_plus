@@ -40,7 +40,17 @@ def sync():
     k=st['pageRef'];assert k not in retired and any(a['id']==st['stateRef'] for a in b['pages'][k]['states']),(pa['id'],k)
     pages[k]['occ'].append({'j':j['id'],'p':pa['id'],'s':st['stateRef']})
  
- for x in q['questions']:x['journeys']=[j['id'] for j in s['journeys'] if any(st['pageRef'] in x['pages'] for pa in j['paths'] for st in pa['steps'])]
+ # A associação explícita da decisão prevalece quando o roteiro ainda retrata o fluxo anterior.
+ journey_ids={j['id'] for j in s['journeys']}
+ for x in q['questions']:
+  decisions=q['approved'][x['id']]
+  if len(decisions)==1 and 'questionJourneys' in decisions[0]:
+   decision=decisions[0]
+   assert set(decision['questionJourneys'])<=journey_ids,decision['id']
+   x['journeys']=decision['questionJourneys'].copy()
+   x['contextNote']=decision['notes']
+  else:
+   x['journeys']=[j['id'] for j in s['journeys'] if any(st['pageRef'] in x['pages'] for pa in j['paths'] for st in pa['steps'])]
  q['pages']=pages;q['journeys']=copy.deepcopy(s['journeys']);q['blocks']=[{k:copy.deepcopy(x[k]) for k in ('id','title','pageRefs','decisionRefs')} for x in s['blocks']];q['counts']={'pages':len(b['pages']),'states':sum(len(p['states']) for p in b['pages'].values()),'journeys':sum(not j.get('transversal',False) for j in s['journeys']),'transversal':sum(bool(j.get('transversal')) for j in s['journeys']),'paths':sum(len(j['paths']) for j in s['journeys']),'steps':sum(len(p['steps']) for j in s['journeys'] for p in j['paths'])};s['coverage']['catalogOccurrences']=q['counts']['steps'];q['specificationSummary']={'answered':len(q['approved']),'provisionalQuestions':[x['id'] for x in q['questions'] if x['approvalStatus']=='provisional'],'pendingDetails':{x['id']:x['pendingDetails'] for x in q['questions'] if x.get('pendingDetails')},'note':'Aprovação não equivale a especificação completa ou implementação.'};newhash=hashlib.sha256(json.dumps({k:q[k] for k in ['questions','approved','pages','journeys','blocks']},sort_keys=True,ensure_ascii=False).encode()).hexdigest();
  if newhash!=q['hash']:q['previousHashes']=uniq(q.get('previousHashes',[])+[q['hash']]);q['hash']=newhash
  v['__catalog']['blocks']=copy.deepcopy(q['blocks']);

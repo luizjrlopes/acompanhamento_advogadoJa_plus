@@ -41,4 +41,4 @@ Leia docs/Padrao_Generico_NextJS_Node_MongoDB_v1.1.md e os contratos originais d
 
 ## Layouts da J01
 
-Boas-vindas usa o Layout A com duas colunas iguais a partir de 768 px. Login, tipo de conta, identificação, revisão e conclusão usam `PublicPage compact` para o Layout B. `Content` define a área útil comum e `Card` define as bordas e o recuo interno. As ações seguem o gateway de identidade do Mock.
+Boas-vindas usa o Layout A com duas colunas iguais a partir de 768 px. A classificação específica de `j01_macro_layout` na Central de Padrões Visuais define quais telas usam `PublicPage layoutB`. Login, tipo de conta, identificação, termos, documento do cadastro, revisão e conclusão usam margens laterais de 18 px e container fluido de até 640 px. O card ocupa a largura disponível e inclui o padding de 18 px, ou 24 px a partir de 700 px. A configuração do cabeçalho é independente.

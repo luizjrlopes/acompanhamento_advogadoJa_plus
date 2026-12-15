@@ -53,4 +53,4 @@ A avaliação da composição de uma tela deve respeitar as regiões e variantes
 
 ## Layouts da J01
 
-O Layout A de Boas-vindas usa duas colunas iguais a partir de 768 px. O Layout B usa a regra compartilhada `entry_compact` da main no layout base. Login, escolha de conta, identificação, revisão e conclusão usam essa regra em todos os estados e jornadas que reutilizam seus IDs.
+O Layout A de Boas-vindas usa duas colunas iguais a partir de 768 px. A Central de Padrões Visuais define o Layout B da J01. O container é fluido e centralizado, com largura máxima de 640 px. A main reserva 18 px de cada lado. O card ocupa toda a largura disponível do container e inclui borda e padding nessa medida. As estruturas classificadas em j01_macro_layout controlam o limite do bloco interno. A main do layout base mantém os recuos comuns.

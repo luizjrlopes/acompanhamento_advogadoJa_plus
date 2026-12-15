@@ -1,7 +1,7 @@
 'use client';
 import {useRouter} from 'next/navigation';
 import styled from 'styled-components';
-import PublicPage, {EntryIntro} from '@/app/components/PublicPage';
+import PublicPage, {EntryActions, EntryIntro} from '@/app/components/PublicPage';
 import {Button, Card, Form, Secondary} from '@/app/styles/forms';
 import {useRegistrationDraft} from '@/app/store/RegistrationDraft';
 
@@ -31,19 +31,14 @@ const Option = styled.label`
   input { accent-color: #10233f; }
   small { display: block; margin-top: 4px; color: #667085; line-height: 1.45; }
 `;
-const Actions = styled.div`
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  gap: 10px;
-`;
 
 export default function Main() {
   const router = useRouter();
   const {draft, save} = useRegistrationDraft();
   return (
-    <PublicPage compact title="Criar conta">
+    <PublicPage layoutB compactHeader title="Criar conta">
+      <EntryIntro><h2>Como você vai usar o AdvogadoJá?</h2></EntryIntro>
       <Card>
-        <EntryIntro><h2>Como você vai usar o AdvogadoJá?</h2></EntryIntro>
         <Form onSubmit={event => {
           event.preventDefault();
           router.push(draft.editing === 'true' ? '/cadastro/revisao' : '/cadastro/dados-pessoais/identificacao');
@@ -57,10 +52,10 @@ export default function Main() {
               </Option>
             ))}
           </Choices>
-          <Actions>
+          <EntryActions>
             <Secondary type="button" onClick={() => router.push('/entrar')}>Voltar</Secondary>
             <Button disabled={!draft.accountType}>Continuar</Button>
-          </Actions>
+          </EntryActions>
         </Form>
       </Card>
     </PublicPage>

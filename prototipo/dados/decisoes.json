@@ -290,7 +290,9 @@
     "status": "approved",
     "date": "2026-12-14",
     "sourceRefs": [
-      "Definição expressa do responsável para a J01 em 14/12/2026"
+      "Definição expressa do responsável para a J01 em 14/12/2026",
+      "Escolha expressa da opção 1 em 15/12/2026",
+      "central_padroes_visuais/data.json#j01_macro_layout"
     ],
     "scopes": [
       "html",
@@ -299,11 +301,12 @@
     "decision": "Boas-vindas utiliza o Layout A. Login, Criar conta e telas compactas da J01 compartilham o Layout B.",
     "rules": [
       "Apresentação em duas colunas iguais a partir de 768 px. A imagem ocupa a metade esquerda e a mensagem e a ação ocupam a metade direita. Em larguras menores, a imagem precede o conteúdo em uma coluna.",
-      "Entrada compacta com header e barra de título compartilhados. A main centralizada mede até 540 px, com 16 px de cada lado e início a 24 px da barra. Login e Criar conta usam card com 20 px internos, título alinhado à esquerda, subtítulo quando houver, conteúdo e ações. Formulários, revisão e conclusão herdam a mesma área útil. Estados podem aumentar a altura do conteúdo."
+      "A Central de Padrões Visuais define o Layout B da J01. O container é fluido e centralizado, com largura máxima de 640 px. A main reserva 18 px de cada lado. O card ocupa toda a largura disponível do container e inclui borda e padding nessa medida.",
+      "Aplicar apenas às telas do Layout B. Preservar Header, Menu, cores, funcionalidades e as demais famílias."
     ],
     "acceptance": [
-      "Conferir as duas metades em Boas-vindas e a mesma largura, posição inicial e recuo de conteúdo em Login e Criar conta."
+      "Verificar duas metades no desktop em Boas-vindas. Em Login e Criar conta, conferir o mesmo início de conteúdo, a largura fluida até 640 px e as margens em telas pequenas."
     ],
-    "notes": "Aprovação da composição visual da J01."
+    "notes": "Referência de implementação escolhida em 15/12/2026. A homologação visual permanece pendente."
   }
 ]

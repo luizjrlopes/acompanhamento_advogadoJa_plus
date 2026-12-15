@@ -38,7 +38,24 @@
       "patch_visual_J01_layout_01": {
         "estados_de_previa_atualizados": 15,
         "status": "implementado_para_revisao",
-        "pendencia": "Homologação visual e Frontend + Mock"
+        "pendencia": "Homologação visual e funcional integral da jornada."
+      },
+      "layout_b_20261215": {
+        "decisao": "DEC-VIS-J01-001",
+        "fonte": "central_padroes_visuais/data.json#j01_macro_layout",
+        "ids": [
+          "login",
+          "account_type",
+          "identification",
+          "consents",
+          "registration_review",
+          "registration_complete",
+          "registration_legal_document"
+        ],
+        "geometria": "Margens de 18 px, largura fluida de até 640 px e card com padding incluído. Testes em 320, 390, 480, 675, 676, 699, 700, 720, 768 e 1280 px no Chromium.",
+        "evidencia": "central_execucao/evidencias/J01-login-criar-conta-desktop.png",
+        "percurso": "Mock local isolado. Login inválido, seleção de perfil, cadastro Cliente, confirmação simulada e login autenticado.",
+        "pendencia": "Conferência visual final pelo responsável. A implementação dos aceites no onboarding especializado continua pendente."
       }
     },
     {
@@ -61,7 +78,7 @@
       "patch_visual_J01_layout_01": {
         "estados_de_previa_atualizados": 5,
         "status": "implementado_para_revisao",
-        "pendencia": "Homologação visual e Frontend + Mock"
+        "pendencia": "Homologação visual e funcional integral da jornada."
       }
     },
     {
@@ -89,7 +106,7 @@
       "patch_visual_J01_layout_01": {
         "estados_de_previa_atualizados": 5,
         "status": "implementado_para_revisao",
-        "pendencia": "Homologação visual e Frontend + Mock"
+        "pendencia": "Homologação visual e funcional integral da jornada."
       }
     },
     {
@@ -144,7 +161,7 @@
       "patch_visual_J01_layout_01": {
         "estados_de_previa_atualizados": 6,
         "status": "implementado_para_revisao",
-        "pendencia": "Homologação visual e Frontend + Mock"
+        "pendencia": "Homologação visual e funcional integral da jornada."
       }
     },
     {
@@ -171,7 +188,7 @@
       "patch_visual_J01_layout_01": {
         "estados_de_previa_atualizados": 5,
         "status": "implementado_para_revisao",
-        "pendencia": "Homologação visual e Frontend + Mock"
+        "pendencia": "Homologação visual e funcional integral da jornada."
       }
     },
     {
@@ -288,7 +305,7 @@
       "patch_visual_J01_layout_01": {
         "estados_de_previa_atualizados": 6,
         "status": "implementado_para_revisao",
-        "pendencia": "Homologação visual e Frontend + Mock"
+        "pendencia": "Homologação visual e funcional integral da jornada."
       }
     },
     {
@@ -680,7 +697,7 @@
             "AJ-J01-LAYOUT-01: controle/05_Revisao_Visual/visualizador_jornadas/data/"
           ],
           "pendencias": [
-            "Homologação visual pelo responsável e equivalência Frontend + Mock pendentes."
+            "Homologação visual pelo responsável."
           ]
         },
         "central_padroes_visuais": {
@@ -689,7 +706,7 @@
             "AJ-J01-LAYOUT-01: central_padroes_visuais/data.json#j01_macro_layout"
           ],
           "pendencias": [
-            "Homologação visual pelo responsável e equivalência Frontend + Mock pendentes."
+            "Homologação visual pelo responsável."
           ]
         },
         "central_definicoes_visuais": {
@@ -698,7 +715,7 @@
             "AJ-J01-LAYOUT-01: central_definicoes_visuais/data/login.json"
           ],
           "pendencias": [
-            "Homologação visual pelo responsável e equivalência Frontend + Mock pendentes."
+            "Homologação visual pelo responsável."
           ]
         },
         "prototipo": {
@@ -707,7 +724,7 @@
             "AJ-J01-LAYOUT-01: prototipo/telas/compartilhadas/login.json"
           ],
           "pendencias": [
-            "Homologação visual pelo responsável e equivalência Frontend + Mock pendentes."
+            "Homologação visual pelo responsável."
           ]
         },
         "central_de_padroes_aplicacoes": {
@@ -716,10 +733,13 @@
           "pendencias": []
         },
         "aplicacoes/nextjs/frontend": {
-          "estado": "a_verificar",
-          "evidencias": [],
+          "estado": "implementado",
+          "evidencias": [
+            "DEC-VIS-J01-001 · aplicacoes/nextjs/frontend/src/app/components/PublicPage.tsx · Margens de 18 px, largura fluida de até 640 px e card com padding incluído. Testes em 320, 390, 480, 675, 676, 699, 700, 720, 768 e 1280 px no Chromium.",
+            "central_execucao/evidencias/J01-login-criar-conta-desktop.png"
+          ],
           "pendencias": [
-            "Propagar AJ-J01-LAYOUT-01 após conferência visual; não implementado neste patch."
+            "Homologação visual pelo responsável."
           ]
         },
         "aplicacoes/nextjs/backend": {
@@ -810,7 +830,7 @@
             "AJ-J01-LAYOUT-01: controle/05_Revisao_Visual/visualizador_jornadas/data/"
           ],
           "pendencias": [
-            "Homologação visual pelo responsável e equivalência Frontend + Mock pendentes."
+            "Homologação visual pelo responsável."
           ]
         },
         "central_padroes_visuais": {
@@ -819,7 +839,7 @@
             "AJ-J01-LAYOUT-01: central_padroes_visuais/data.json#j01_macro_layout"
           ],
           "pendencias": [
-            "Homologação visual pelo responsável e equivalência Frontend + Mock pendentes."
+            "Homologação visual pelo responsável."
           ]
         },
         "central_definicoes_visuais": {
@@ -828,7 +848,7 @@
             "AJ-J01-LAYOUT-01: central_definicoes_visuais/data/account_type.json"
           ],
           "pendencias": [
-            "Homologação visual pelo responsável e equivalência Frontend + Mock pendentes."
+            "Homologação visual pelo responsável."
           ]
         },
         "prototipo": {
@@ -837,7 +857,7 @@
             "AJ-J01-LAYOUT-01: prototipo/telas/compartilhadas/account_type.json"
           ],
           "pendencias": [
-            "Homologação visual pelo responsável e equivalência Frontend + Mock pendentes."
+            "Homologação visual pelo responsável."
           ]
         },
         "central_de_padroes_aplicacoes": {
@@ -846,10 +866,13 @@
           "pendencias": []
         },
         "aplicacoes/nextjs/frontend": {
-          "estado": "a_verificar",
-          "evidencias": [],
+          "estado": "implementado",
+          "evidencias": [
+            "DEC-VIS-J01-001 · aplicacoes/nextjs/frontend/src/app/components/PublicPage.tsx · Margens de 18 px, largura fluida de até 640 px e card com padding incluído. Testes em 320, 390, 480, 675, 676, 699, 700, 720, 768 e 1280 px no Chromium.",
+            "central_execucao/evidencias/J01-login-criar-conta-desktop.png"
+          ],
           "pendencias": [
-            "Propagar AJ-J01-LAYOUT-01 após conferência visual; não implementado neste patch."
+            "Homologação visual pelo responsável."
           ]
         },
         "aplicacoes/nextjs/backend": {
@@ -934,7 +957,7 @@
             "AJ-J01-LAYOUT-01: controle/05_Revisao_Visual/visualizador_jornadas/data/"
           ],
           "pendencias": [
-            "Homologação visual pelo responsável e equivalência Frontend + Mock pendentes."
+            "Homologação visual pelo responsável."
           ]
         },
         "central_padroes_visuais": {
@@ -943,7 +966,7 @@
             "AJ-J01-LAYOUT-01: central_padroes_visuais/data.json#j01_macro_layout"
           ],
           "pendencias": [
-            "Homologação visual pelo responsável e equivalência Frontend + Mock pendentes."
+            "Homologação visual pelo responsável."
           ]
         },
         "central_definicoes_visuais": {
@@ -952,7 +975,7 @@
             "AJ-J01-LAYOUT-01: central_definicoes_visuais/data/identification.json"
           ],
           "pendencias": [
-            "Homologação visual pelo responsável e equivalência Frontend + Mock pendentes."
+            "Homologação visual pelo responsável."
           ]
         },
         "prototipo": {
@@ -961,7 +984,7 @@
             "AJ-J01-LAYOUT-01: prototipo/telas/compartilhadas/identification.json"
           ],
           "pendencias": [
-            "Homologação visual pelo responsável e equivalência Frontend + Mock pendentes."
+            "Homologação visual pelo responsável."
           ]
         },
         "central_de_padroes_aplicacoes": {
@@ -970,10 +993,12 @@
           "pendencias": []
         },
         "aplicacoes/nextjs/frontend": {
-          "estado": "a_verificar",
-          "evidencias": [],
+          "estado": "implementado",
+          "evidencias": [
+            "DEC-VIS-J01-001 · aplicacoes/nextjs/frontend/src/app/components/PublicPage.tsx · Margens de 18 px, largura fluida de até 640 px e card com padding incluído. Testes em 320, 390, 480, 675, 676, 699, 700, 720, 768 e 1280 px no Chromium."
+          ],
           "pendencias": [
-            "Propagar AJ-J01-LAYOUT-01 após conferência visual; não implementado neste patch."
+            "Homologação visual pelo responsável."
           ]
         },
         "aplicacoes/nextjs/backend": {
@@ -1064,7 +1089,7 @@
             "AJ-J01-LAYOUT-01: controle/05_Revisao_Visual/visualizador_jornadas/data/"
           ],
           "pendencias": [
-            "Homologação visual pelo responsável e equivalência Frontend + Mock pendentes."
+            "Homologação visual pelo responsável."
           ]
         },
         "central_padroes_visuais": {
@@ -1073,7 +1098,7 @@
             "AJ-J01-LAYOUT-01: central_padroes_visuais/data.json#j01_macro_layout"
           ],
           "pendencias": [
-            "Homologação visual pelo responsável e equivalência Frontend + Mock pendentes."
+            "Homologação visual pelo responsável."
           ]
         },
         "central_definicoes_visuais": {
@@ -1082,7 +1107,7 @@
             "AJ-J01-LAYOUT-01: central_definicoes_visuais/data/consents.json"
           ],
           "pendencias": [
-            "Homologação visual pelo responsável e equivalência Frontend + Mock pendentes."
+            "Homologação visual pelo responsável."
           ]
         },
         "prototipo": {
@@ -1091,7 +1116,7 @@
             "AJ-J01-LAYOUT-01: prototipo/telas/compartilhadas/consents.json"
           ],
           "pendencias": [
-            "Homologação visual pelo responsável e equivalência Frontend + Mock pendentes."
+            "Homologação visual pelo responsável."
           ]
         },
         "central_de_padroes_aplicacoes": {
@@ -1100,10 +1125,12 @@
           "pendencias": []
         },
         "aplicacoes/nextjs/frontend": {
-          "estado": "a_verificar",
-          "evidencias": [],
+          "estado": "implementado",
+          "evidencias": [
+            "DEC-VIS-J01-001 · aplicacoes/nextjs/frontend/src/app/components/PublicPage.tsx · Margens de 18 px, largura fluida de até 640 px e card com padding incluído. Testes em 320, 390, 480, 675, 676, 699, 700, 720, 768 e 1280 px no Chromium."
+          ],
           "pendencias": [
-            "Propagar AJ-J01-LAYOUT-01 após conferência visual; não implementado neste patch."
+            "Homologação visual pelo responsável."
           ]
         },
         "aplicacoes/nextjs/backend": {
@@ -1188,7 +1215,7 @@
             "AJ-J01-LAYOUT-01: controle/05_Revisao_Visual/visualizador_jornadas/data/"
           ],
           "pendencias": [
-            "Homologação visual pelo responsável e equivalência Frontend + Mock pendentes."
+            "Homologação visual pelo responsável."
           ]
         },
         "central_padroes_visuais": {
@@ -1197,7 +1224,7 @@
             "AJ-J01-LAYOUT-01: central_padroes_visuais/data.json#j01_macro_layout"
           ],
           "pendencias": [
-            "Homologação visual pelo responsável e equivalência Frontend + Mock pendentes."
+            "Homologação visual pelo responsável."
           ]
         },
         "central_definicoes_visuais": {
@@ -1206,7 +1233,7 @@
             "AJ-J01-LAYOUT-01: central_definicoes_visuais/data/registration_review.json"
           ],
           "pendencias": [
-            "Homologação visual pelo responsável e equivalência Frontend + Mock pendentes."
+            "Homologação visual pelo responsável."
           ]
         },
         "prototipo": {
@@ -1215,7 +1242,7 @@
             "AJ-J01-LAYOUT-01: prototipo/telas/compartilhadas/registration_review.json"
           ],
           "pendencias": [
-            "Homologação visual pelo responsável e equivalência Frontend + Mock pendentes."
+            "Homologação visual pelo responsável."
           ]
         },
         "central_de_padroes_aplicacoes": {
@@ -1224,10 +1251,12 @@
           "pendencias": []
         },
         "aplicacoes/nextjs/frontend": {
-          "estado": "a_verificar",
-          "evidencias": [],
+          "estado": "implementado",
+          "evidencias": [
+            "DEC-VIS-J01-001 · aplicacoes/nextjs/frontend/src/app/components/PublicPage.tsx · Margens de 18 px, largura fluida de até 640 px e card com padding incluído. Testes em 320, 390, 480, 675, 676, 699, 700, 720, 768 e 1280 px no Chromium."
+          ],
           "pendencias": [
-            "Propagar AJ-J01-LAYOUT-01 após conferência visual; não implementado neste patch."
+            "Homologação visual pelo responsável."
           ]
         },
         "aplicacoes/nextjs/backend": {
@@ -1311,7 +1340,7 @@
             "AJ-J01-LAYOUT-01: controle/05_Revisao_Visual/visualizador_jornadas/data/"
           ],
           "pendencias": [
-            "Homologação visual pelo responsável e equivalência Frontend + Mock pendentes."
+            "Homologação visual pelo responsável."
           ]
         },
         "central_padroes_visuais": {
@@ -1320,7 +1349,7 @@
             "AJ-J01-LAYOUT-01: central_padroes_visuais/data.json#j01_macro_layout"
           ],
           "pendencias": [
-            "Homologação visual pelo responsável e equivalência Frontend + Mock pendentes."
+            "Homologação visual pelo responsável."
           ]
         },
         "central_definicoes_visuais": {
@@ -1329,7 +1358,7 @@
             "AJ-J01-LAYOUT-01: central_definicoes_visuais/data/registration_complete.json"
           ],
           "pendencias": [
-            "Homologação visual pelo responsável e equivalência Frontend + Mock pendentes."
+            "Homologação visual pelo responsável."
           ]
         },
         "prototipo": {
@@ -1338,7 +1367,7 @@
             "AJ-J01-LAYOUT-01: prototipo/telas/compartilhadas/registration_complete.json"
           ],
           "pendencias": [
-            "Homologação visual pelo responsável e equivalência Frontend + Mock pendentes."
+            "Homologação visual pelo responsável."
           ]
         },
         "central_de_padroes_aplicacoes": {
@@ -1347,10 +1376,12 @@
           "pendencias": []
         },
         "aplicacoes/nextjs/frontend": {
-          "estado": "a_verificar",
-          "evidencias": [],
+          "estado": "implementado",
+          "evidencias": [
+            "DEC-VIS-J01-001 · aplicacoes/nextjs/frontend/src/app/components/PublicPage.tsx · Margens de 18 px, largura fluida de até 640 px e card com padding incluído. Testes em 320, 390, 480, 675, 676, 699, 700, 720, 768 e 1280 px no Chromium."
+          ],
           "pendencias": [
-            "Propagar AJ-J01-LAYOUT-01 após conferência visual; não implementado neste patch."
+            "Homologação visual pelo responsável."
           ]
         },
         "aplicacoes/nextjs/backend": {
@@ -1436,7 +1467,7 @@
             "AJ-J01-LAYOUT-01: controle/05_Revisao_Visual/visualizador_jornadas/data/"
           ],
           "pendencias": [
-            "Homologação visual pelo responsável e equivalência Frontend + Mock pendentes."
+            "Homologação visual pelo responsável."
           ]
         },
         "central_padroes_visuais": {
@@ -1445,7 +1476,7 @@
             "AJ-J01-LAYOUT-01: central_padroes_visuais/data.json#j01_macro_layout"
           ],
           "pendencias": [
-            "Homologação visual pelo responsável e equivalência Frontend + Mock pendentes."
+            "Homologação visual pelo responsável."
           ]
         },
         "central_definicoes_visuais": {
@@ -1454,7 +1485,7 @@
             "AJ-J01-LAYOUT-01: central_definicoes_visuais/data/registration_legal_document.json"
           ],
           "pendencias": [
-            "Homologação visual pelo responsável e equivalência Frontend + Mock pendentes."
+            "Homologação visual pelo responsável."
           ]
         },
         "prototipo": {
@@ -1463,7 +1494,7 @@
             "AJ-J01-LAYOUT-01: prototipo/telas/compartilhadas/registration_legal_document.json"
           ],
           "pendencias": [
-            "Homologação visual pelo responsável e equivalência Frontend + Mock pendentes."
+            "Homologação visual pelo responsável."
           ]
         },
         "central_de_padroes_aplicacoes": {
@@ -1472,10 +1503,12 @@
           "pendencias": []
         },
         "aplicacoes/nextjs/frontend": {
-          "estado": "a_verificar",
-          "evidencias": [],
+          "estado": "implementado",
+          "evidencias": [
+            "DEC-VIS-J01-001 · aplicacoes/nextjs/frontend/src/app/components/PublicPage.tsx · Margens de 18 px, largura fluida de até 640 px e card com padding incluído. Testes em 320, 390, 480, 675, 676, 699, 700, 720, 768 e 1280 px no Chromium."
+          ],
           "pendencias": [
-            "Propagar AJ-J01-LAYOUT-01 após conferência visual; não implementado neste patch."
+            "Homologação visual pelo responsável."
           ]
         },
         "aplicacoes/nextjs/backend": {

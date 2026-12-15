@@ -2277,6 +2277,52 @@
             "operacao": "alterado"
           }
         ]
+      },
+      {
+        "id": "EVO-000013",
+        "data": "2026-12-15",
+        "titulo": "J01 — largura fluida do Layout B",
+        "motivo": "Adequar o Next.js à referência da Central de Padrões Visuais e eliminar a restrição de largura concorrente no layout base.",
+        "descricao": "Margens de 18 px, largura fluida de até 640 px e card com padding incluído. Testes em 320, 390, 480, 675, 676, 699, 700, 720, 768 e 1280 px no Chromium.",
+        "decisoes": [
+          "DEC-VIS-J01-001"
+        ],
+        "entidades": [
+          "login",
+          "account_type",
+          "identification",
+          "consents",
+          "registration_review",
+          "registration_complete",
+          "registration_legal_document"
+        ],
+        "ambientes": {
+          "controle": {
+            "status": "implementado",
+            "nota": "Referência j01_macro_layout e projeções da decisão."
+          },
+          "html": {
+            "status": "implementado",
+            "nota": "O container interno controla o limite de largura das telas B."
+          },
+          "react": {
+            "status": "implementado",
+            "nota": "PublicPage aplica o limite somente aos consumidores do Layout B."
+          },
+          "flutter": {
+            "status": "nao_aplicavel",
+            "nota": "Suspenso."
+          }
+        },
+        "validacao": [
+          "Margens de 18 px, largura fluida de até 640 px e card com padding incluído. Testes em 320, 390, 480, 675, 676, 699, 700, 720, 768 e 1280 px no Chromium.",
+          "Mock local isolado. Login inválido, seleção de perfil, cadastro Cliente, confirmação simulada e login autenticado.",
+          "central_execucao/evidencias/J01-login-criar-conta-desktop.png",
+          "Contrato do protótipo equivalente às fontes e build do Next.js aprovados nos testes."
+        ],
+        "pendencias": [
+          "Conferência visual final pelo responsável. A implementação dos aceites no onboarding especializado continua pendente."
+        ]
       }
     ]
   }
