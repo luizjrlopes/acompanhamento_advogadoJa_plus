@@ -93,7 +93,47 @@ const prior=session.profile;if(hint)session.profile=hint;
 let best=explicit&&matches(explicit)?explicit:!explicit?(all.find(s=>matches(s)&&requirements(s).length)||all.find(matches)):null;
 if(!best)session.profile=prior;return best||null;}
 function project(p){const count=session.notifications.filter(n=>n.unread).length,items=session.notifications,unreadFilter=!!local.notificationUnreadOnly;const ns=p.classification?.namespace||[];session.activeArea=ns[0]==='education'?'student':ns[1]==='office'?'office':session.profile;const prof=session.profile;const menuDefaults=p.data.values?.menuContext||{};return {...menuDefaults,profile:prof,profileLabel:session.activeArea==='student'?'Estudante':prof==='lawyer'?'Advogado':'Cliente',clientEnabled:session.enabledProfiles.includes('client'),lawyerEnabled:session.enabledProfiles.includes('lawyer'),oab:session.oab,oabPending:session.oab!=='valid',online:session.online,availabilityLabel:session.online?'Online':'Offline',availabilityDescription:session.online?'Recebendo novas solicitações':'Indisponível para novas solicitações',studentPlan:session.studentPlan,officeLink:session.officeLink,notificationCount:count?String(count):'',hasUnread:count>0,hasNotifications:items.length>0,notificationStatus:Object.fromEntries(items.map(n=>[n.id,n.unread?'Não lida':'Lida'])),notificationUnread:Object.fromEntries(items.map(n=>[n.id,n.unread])),notificationVisible:Object.fromEntries(items.map(n=>[n.id,!unreadFilter||n.unread])),notificationFilterAll:!unreadFilter,notificationFilterUnread:unreadFilter,notificationFilterEmpty:unreadFilter&&!count,entities:session.entities,accountName:'Conta de demonstração',accountRole:prof==='lawyer'?'ADVOGADO':'MINHA CONTA',initials:'AJ',entityRef};}
-function syncSessionControls(){$('studentSelect').value=session.studentPlan;$('officeSelect').value=session.officeLink;$('oabSelect').value=session.oab;$('onlineSelect').value=String(session.online);$('onlineSelect').disabled=session.oab!=='valid';$('profileSelect').value=session.profile;$('notificationSelect').value=!session.notifications.length?'empty':session.notifications.some(n=>n.unread)?'unread':'read';}
+const roleKeys={Cliente:'client',Advogado:'lawyer'};
+function syncSessionControls() {
+  const position=presentation.locate(current,state) || presentation.cursor;
+  const {journey,path}=position.route;
+  const role=path.profileContext;
+  const lawyer=roleKeys[role]==='lawyer';
+  const states=presentation.statesFor(position);
+  const conditions=states.flatMap(requirements);
+  const uses=key=>conditions.some(c=>c.ref==='context.'+key);
+  const values=key=>new Set(conditions.filter(c=>c.ref==='context.'+key).flatMap(c=>c.in));
+  function control(id,visible,value) {
+    const field=$(id);
+    field.closest('.control').hidden=!visible;
+    field.disabled=!visible;
+    field.value=String(value);
+  }
+  setOptions($('stateSelect'),states.map(s=>({value:s.id,label:s.name||'Estado '+s.id})),state);
+  control('stateSelect',states.length>1,state);
+  const roles=presentation.byProfile(journey,current);
+  control('profileSelect',roles.size>1,roleKeys[role]);
+  control('oabSelect',lawyer && values('oab').size>1,session.oab);
+  control('onlineSelect',lawyer && session.oab==='valid' && values('online').size>1,session.online);
+  control('officeSelect',lawyer && values('officeLink').size>1,session.officeLink);
+  control('studentSelect',values('studentPlan').size>1,session.studentPlan);
+  control('notificationSelect',uses('hasUnread') || uses('hasNotifications'),
+    !session.notifications.length?'empty':session.notifications.some(n=>n.unread)?'unread':'read');
+  for (const [id,key] of [['studentSelect','studentPlan'],['officeSelect','officeLink']]) {
+    const allowed=values(key);
+    for (const option of $(id).options) option.hidden=option.disabled=!allowed.has(option.value);
+  }
+  const hasOptions=document.querySelector('[data-tool="states"] .control:not([hidden])');
+  $('stateHint').textContent=journey.id+' · '+role+' · '+(hasOptions
+    ? 'Selecione as condições da tela atual.' : 'Esta tela possui um único estado nesta jornada.');
+}
+function switchScenarioProfile(value) {
+  const position=presentation.locate(current,state) || presentation.cursor;
+  const choices=presentation.byProfile(position.route.journey,current);
+  for (const [role,choice] of choices) {
+    if (roleKeys[role]===value) choosePosition(choice);
+  }
+}
 function reconcile(){const p=pages[current],s=p.states.find(x=>x.id===state);if(!matches(s)){const next=p.states.find(x=>matches(x)&&requirements(x).length)||p.states.find(matches);if(next){state=next.id;loadFields(true);}else{const fallback=session.profile==='lawyer'?'lawyer_home':'client_home';openPage(fallback,undefined,false,false);return;}}update();render();}
 function changeShared(key,value){setShared(key,value);normalizeSession();reconcile();}
 function resetSession(){session={...clone(sessionDefaults),notifications:clone(notificationSeed),activeArea:'client'};entityRef=null;history=[];present(presentation.first(presentation.journeys[0]));}
@@ -244,22 +284,24 @@ function drawTree() {
     const list = el('div',null,'children');
     group.append(list);
     let index = 0;
-    for (const [id, first] of j.screens) {
+    for (const id of j.screens.keys()) {
       const pos = numberAt(index++);
-      if (!norm([label,j.title,j.group,id,title(id),first.step.title].join(' ')).includes(query)) continue;
+      if (!norm([label,j.title,j.group,id,title(id),j.screens.get(id).step.title].join(' ')).includes(query)) continue;
       const isCurrent = selected?.route.journey===j && current===id;
-      const position = isCurrent ? selected : first;
+      const position = isCurrent ? selected : presentation.positionFor(j,id);
       // O acesso direto por Telas respeita o cenário da sessão. O roteiro
       // e as setas sempre usam o estado indicado na fonte de apresentação.
-      const states = pages[id].states;
+      const states = presentation.statesFor(position);
       const preferred = states.find(s=>s.id===position.step.stateRef);
-      const compatible = matches(preferred) ? preferred : states.find(matches);
-      const ref = isCurrent ? state : (compatible || preferred).id;
+      const compatible = preferred && matches(preferred) ? preferred :
+        states.find(s=>requirements(s).length && matches(s) &&
+          requirements(preferred).every(c=>requirements(s).some(r=>r.ref===c.ref)));
+      const ref = isCurrent ? state : (compatible || preferred || states[0]).id;
       const b = el('button');
       b.dataset.page = id;
       b.dataset.state = ref;
       b.append(el('span',pos+' · '+title(id)));
-      if (isCurrent || pages[id].states.length>1) b.append(el('small',stateName(id,ref)));
+      if (isCurrent || states.length>1) b.append(el('small',stateName(id,ref)));
       b.onclick = () => choosePosition(position,ref);
       list.append(b);
       if (isCurrent) mark(b);
@@ -313,9 +355,9 @@ function drawJourneyIndex() {
     }
     const extra = branch(group,'Estados complementares');
     extra.dataset.extra = j.id;
-    for (const [id,first] of j.screens) {
-      const position = selected?.route.journey===j && id===current ? selected : first;
-      const others = pages[id].states.filter(s=>s.id!==position.step.stateRef);
+    for (const id of j.screens.keys()) {
+      const position = selected?.route.journey===j && id===current ? selected : presentation.positionFor(j,id);
+      const others = presentation.statesFor(position).filter(s=>s.id!==position.step.stateRef);
       if (!others.length) continue;
       const states = branch(extra,title(id)+' · '+others.length);
       for (const s of others) {
@@ -356,7 +398,7 @@ function syncPresentation() {
 
 function openPage(id,st,keep=false,prepare=true){if(!activePage(id))return false;const p=pages[id],step=keep?getStep(path,stepIndex):null;const chosen=selectCompatible(p,st,prepare,step?.pageRef===id?step:null);if(!chosen){$('previewStatus').textContent='Destino incompatível com o contexto vigente.';return false;}prepareAssets(p);current=id;state=chosen.id;if(!keep){let route=path&&path.steps.some(x=>x.pageRef===id)?path:paths.find(x=>x.steps.some(s=>s.pageRef===id));path=route||null;let at=route?.steps.findIndex(x=>x.pageRef===id&&mapState(id,x.stateRef??0)===state)??-1;if(at<0)at=route?.steps.findIndex(x=>x.pageRef===id)??-1;stepIndex=at;}loadFields(true);local=clone(p.data.local||{});local.menuOpen=prepare&&/menu aberto/i.test(chosen.name||'');context=project(p);$('screen').hidden=false;update();fitPreview(false);render();return true;}
 function update(){rememberDevSelection();let p=pages[current],m=meta[current]||{},s=p.states.find(x=>x.id===state);$('crumb').textContent=group(current)+' / '+current;$('screenTitle').textContent=title(current);$('screenLead').textContent=m.rule||m.current||'Referência do contrato de estudo.';
-setOptions($('stateSelect'),p.states.map(x=>({value:x.id,label:x.name||'Estado '+x.id})),state);$('stateControl').hidden=p.states.length===1;$('studentControl').hidden=false;$('officeControl').hidden=false;syncSessionControls();syncPresentation();$('stateHint').textContent=p.states.length===1&&current!=='lawyer_home'?'Esta tela possui um único estado.':'Selecione as condições da tela atual.';
+syncSessionControls();syncPresentation();
 $('sourcebar').textContent=`${current} · stateRef ${state} · ${['client_home','lawyer_home'].includes(current)?M.provenance.homeSource:M.provenance.otherSource}`;$('screenMeta').replaceChildren();for(const [k,v] of [['Rota',m.route||'Não registrada'],['Status',m.status||'Referência'],['Variáveis',m.vars||'Ver contrato'],['Destino geral',m.next||'Consultar roteiro']]){$('screenMeta').append(el('dt',k),el('dd',v))}$('sourceNotes').textContent=m.notes||'Sem notas específicas na fonte.';drawTransitions(m.transitions||[]);drawDecisions();}
 function drawTransitions(ts){$('transitions').replaceChildren();if(!ts.length){$('transitions').append(el('p','Sem transições detalhadas no pageMeta. Os destinos guiados estão no roteiro; não constituem operações implementadas.','muted'));return}for(let t of ts){let d=el('div',null,'transition');d.append(el('strong',t.action),el('span',`${t.condition||'Sem condição adicional registrada'} → ${targetId(t.target)?title(targetId(t.target)):t.target||'Sem destino de tela'} · ${t.status||'sem status'}`,'muted'));$('transitions').append(d)}}
 function related(){const refs=new Set(M.blocks.filter(b=>b.pageRefs.includes(current)).flatMap(b=>b.decisionRefs));const old=M.decisions.filter(d=>refs.has(d.id));const rule=(M.lab.inspecao_decisoes||[]).find(r=>r.telas?.includes(current)||(r.prefixo_tela&&current.startsWith(r.prefixo_tela))||r.padrao);const fresh=M.registry.filter(d=>rule&&((rule.categorias||[]).includes(d.category)||(rule.ids||[]).includes(d.id)||(rule.prefixos_id||[]).some(prefix=>d.id.startsWith(prefix))));return [...fresh.map(d=>({id:d.id,title:d.title,text:d.decision,status:d.status})),...old];}
@@ -459,7 +501,7 @@ function changeState(s){const p=pages[current],chosen=p.states.find(x=>x.id===Nu
 function modal(titleText){closePanel();$('modalTitle').textContent=titleText;$('modalBody').replaceChildren();focusBefore=document.activeElement;if(!$('modal').open)$('modal').showModal();return $('modalBody')}
 function inspect(x){if(!x)return;let a=resolve(x),b=modal(x.label);b.append(el('div',current+' · '+x.id+' · '+x.kind,'eyebrow'),el('h3','Comportamento'),el('p',a.description),el('h3','Serviço / operação'));if(a.service){b.append(el('p',a.service.method+' '+a.service.url),el('p',a.service.fn+' · '+a.service.source+' · interface encontrada no Front; execução e contrato de produção não homologados.','muted'))}else b.append(el('p',x.kind==='campo'||a.local||a.branches.length?'Nenhuma chamada real. Navegação/estado local ou associação de serviço não definida para esta ação.':'Não identificado no material conferido; não inferido.','muted'));if(a.rules.length){b.append(el('h3','Condições e validações'));const u=el('ul');a.rules.forEach(t=>u.append(el('li',t)));b.append(u)}if(a.local){let d=el('div',null,'branch');d.append(el('strong','Alterar estado local da prévia'));let q=el('button','Simular alteração','plain');q.onclick=()=>{$('modal').close();a.local()};d.append(q);b.append(d)}b.append(el('h3','Destinos / resultados'));if(!a.branches.length)b.append(el('p',a.local?'A tela permanece a mesma.':'Sem destino dentro do recorte ou ainda não definido.','muted'));for(let branch of a.branches){let d=el('div',null,'branch');d.append(el('strong',title(branch.id)),el('div',branch.condition,'muted'));let q=el('button','Simular este resultado','plain');q.onclick=()=>follow(branch);d.append(q);b.append(d)}b.append(el('p','A simulação não executa serviço, não verifica credenciais e não modifica o projeto.','warning'));const rel=related().filter(d=>d.status==='approved');if(rel.length){let dt=el('details',null,'info');dt.append(el('summary','Decisões aprovadas relacionadas à tela'));for(let d of rel)dt.append(el('p',d.id+' · '+d.title+' — '+(d.text||''),'notes'));b.append(dt)}}
 $('closeModal').onclick=$('closeFooter').onclick=()=>$('modal').close();$('modal').addEventListener('close',()=>{focusBefore?.focus?.()});$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').close()});
-$('overviewBtn').onclick=showOverview;$('search').oninput=drawTree;$('pathSelect').onchange=e=>choosePosition(presentation.routes.get(e.target.value)?.steps[0]);$('stateSelect').onchange=e=>changeState(e.target.value);$('studentSelect').onchange=e=>changeShared('studentPlan',e.target.value);$('officeSelect').onchange=e=>changeShared('officeLink',e.target.value);$('oabSelect').onchange=e=>changeShared('oab',e.target.value);$('onlineSelect').onchange=e=>changeShared('online',e.target.value==='true');$('profileSelect').onchange=e=>{enable(e.target.value);openPage(session.profile==='lawyer'?'lawyer_home':'client_home',undefined,false,true)};$('notificationSelect').onchange=e=>{if(e.target.value==='empty')setShared('hasNotifications',false);else{setShared('hasNotifications',true);setShared('hasUnread',e.target.value==='unread')}reconcile()};$('resetSession').onclick=()=>{closePanel();resetSession()};$('prevStep').onclick=()=>stepBy(-1);$('nextStep').onclick=()=>stepBy(1);$('reset').onclick=()=>{loadFields(true);local=clone(pages[current].data.local||{});render()};for(const [id,v] of [['inspectMode','inspect'],['navMode','navigate']])$(id).onclick=()=>{mode=v;$('inspectMode').setAttribute('aria-pressed',String(mode==='inspect'));$('navMode').setAttribute('aria-pressed',String(mode==='navigate'));$('previewStatus').textContent=mode==='inspect'?'Modo inspeção.':'Modo navegação simulada. Estado dos campos em memória.';$('dockMode').textContent=mode==='inspect'?'Inspecionar':'Navegar';closePanel()};$('showJson').onclick=()=>{let b=modal('JSON canônico · '+current);b.append(el('p','Página vigente no schema canônico; seções agrupadas conforme esta revisão.','muted'),el('pre',JSON.stringify(pages[current],(k,v)=>typeof v==='string'&&v.startsWith('data:image/')?v.slice(0,40)+'… [asset completo embutido]':v,2)))};$('showTechnical').onclick=()=>{let b=modal('Dados e referências · '+current);let p=pages[current];b.append(el('h3','Dependências'),el('pre',JSON.stringify({components:Object.keys(ScreenRenderer.pageContract(C,current).components),state:p.states.find(x=>x.id===state),navigation:p.navigation,interactions:p.interactions,fields:p.data.fields,sources:p.data.sources,operations:p.data.operations,sourceRefs:meta[current]?.sourceRefs},null,2)))};
+$('overviewBtn').onclick=showOverview;$('search').oninput=drawTree;$('pathSelect').onchange=e=>choosePosition(presentation.routes.get(e.target.value)?.steps[0]);$('stateSelect').onchange=e=>changeState(e.target.value);$('studentSelect').onchange=e=>changeShared('studentPlan',e.target.value);$('officeSelect').onchange=e=>changeShared('officeLink',e.target.value);$('oabSelect').onchange=e=>changeShared('oab',e.target.value);$('onlineSelect').onchange=e=>changeShared('online',e.target.value==='true');$('profileSelect').onchange=e=>switchScenarioProfile(e.target.value);$('notificationSelect').onchange=e=>{if(e.target.value==='empty')setShared('hasNotifications',false);else{setShared('hasNotifications',true);setShared('hasUnread',e.target.value==='unread')}reconcile()};$('resetSession').onclick=()=>{closePanel();resetSession()};$('prevStep').onclick=()=>stepBy(-1);$('nextStep').onclick=()=>stepBy(1);$('reset').onclick=()=>{loadFields(true);local=clone(pages[current].data.local||{});render()};for(const [id,v] of [['inspectMode','inspect'],['navMode','navigate']])$(id).onclick=()=>{mode=v;$('inspectMode').setAttribute('aria-pressed',String(mode==='inspect'));$('navMode').setAttribute('aria-pressed',String(mode==='navigate'));$('previewStatus').textContent=mode==='inspect'?'Modo inspeção.':'Modo navegação simulada. Estado dos campos em memória.';$('dockMode').textContent=mode==='inspect'?'Inspecionar':'Navegar';closePanel()};$('showJson').onclick=()=>{let b=modal('JSON canônico · '+current);b.append(el('p','Página vigente no schema canônico; seções agrupadas conforme esta revisão.','muted'),el('pre',JSON.stringify(pages[current],(k,v)=>typeof v==='string'&&v.startsWith('data:image/')?v.slice(0,40)+'… [asset completo embutido]':v,2)))};$('showTechnical').onclick=()=>{let b=modal('Dados e referências · '+current);let p=pages[current];b.append(el('h3','Dependências'),el('pre',JSON.stringify({components:Object.keys(ScreenRenderer.pageContract(C,current).components),state:p.states.find(x=>x.id===state),navigation:p.navigation,interactions:p.interactions,fields:p.data.fields,sources:p.data.sources,operations:p.data.operations,sourceRefs:meta[current]?.sourceRefs},null,2)))};
 
 const dialog=$('toolDialog'),device=$('device'),slot=$('deviceSlot'),stage=$('stage');
 const panelNames={catalog:'Telas por jornada',journey:'Jornadas',format:'Formato da tela',states:'Estados e cenários',inspect:'Inspeção e documentação',about:'Objetivo e arquitetura'};

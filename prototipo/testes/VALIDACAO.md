@@ -40,3 +40,9 @@ Foram exercitados os estados de Login a 390, 768 e 1366 px, a retomada após aç
 - `cenarios.py` verifica exemplos de J01 a J11 no Chrome, incluindo os dois perfis da J01 e da J11, revisão, campos editáveis, ausência de anexos e aceites automáticos, equipe do escritório e pesquisa salva. A troca de modo recupera o valor digitado na mesma tela.
 - `apresentacao.py` percorreu 127 roteiros e 342 posições no HTML autocontido. As verificações de estados e tela compartilhada passaram em 390, 768 e 1366 px.
 - A cobertura é por amostragem dos campos de cada jornada. Não inclui a integração das aplicações ou a validação de documentos reais.
+
+## V2 · estados por jornada e perfil
+
+- `apresentacao.py` conferiu a seleção do estado em 342 posições de 127 roteiros oficiais, com verificações de navegação em 390, 768 e 1366 px.
+- `cenarios.py` conferiu os controles visíveis, a separação dos planos e documentos, a disponibilidade profissional, os vínculos do escritório e a troca de perfil na Área Estudante.
+- `interacoes.py` verificou o menu, as mudanças de disponibilidade, a continuidade do plano e as notificações. `data/testar_fluxos.py` conferiu cadastro, aceites e suporte. A validação é local e exclusiva do protótipo.

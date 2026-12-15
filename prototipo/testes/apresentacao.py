@@ -25,10 +25,17 @@ def check(page, key, steps, index):
     report = page.evaluate("""() => {
       const {pageRef,stateRef,presentation}=VisualizadorEstado.snapshot();
       return [pageRef,stateRef,presentation.route,presentation.index,presentation.length,
-              document.querySelector('#stepLabel').textContent];
+              document.querySelector('#stepLabel').textContent,
+              document.querySelector('#stateSelect').value,
+              [...document.querySelectorAll('[data-tool="states"] .control:not([hidden]) select')].map(s=>s.id)];
     }""")
     assert report[:5] == [expected['pageRef'],expected['stateRef'],key,index,len(steps)], report
     assert f'{index+1}/{len(steps)}' in report[5], report
+    assert report[6]==str(expected['stateRef']), report
+    if key.startswith(('J01/','J02/','J03/','J04/','J10/','J11/')):
+        assert not {'oabSelect','onlineSelect','officeSelect'}.intersection(report[7]),report
+    if not key.startswith(('J01/','J11/')):
+        assert 'profileSelect' not in report[7],report
     page.wait_for_function("""() => document.querySelector('#count').textContent.includes('controles')
        && document.querySelector('#appFrame').contentDocument?.querySelector('[data-node-ref]')""",
        timeout=8000)

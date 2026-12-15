@@ -20,6 +20,8 @@ Abra `prototipo/index.html` pelo servidor local ou `prototipo/dist/Visualizador_
 
 - **Telas** agrupa os atalhos por jornada. Cada tela ocupa a posição de sua primeira ocorrência naquela jornada. O título mostra o ID, um nome fictício, o perfil e o objetivo. Edite `catalog.person` e `catalog.purpose` na jornada em `data/dados/jornadas.json`. Os nomes identificam exemplos de apresentação e não alteram os dados das contas nem os títulos oficiais. A busca aceita nomes, objetivos, perfis, títulos oficiais, telas e IDs. O acesso direto respeita o cenário compatível com a sessão.
 - **Jornada** permite escolher um roteiro e abrir qualquer passo. O grupo de outros roteiros mantém a ordem de origem. Estados complementares ficam em uma seção recolhível e também no painel Estados.
+- **Estados** mostra as opções da tela para o perfil do roteiro. Em telas compartilhadas, a troca de perfil só aparece quando a mesma jornada oferece a tela nos dois perfis. A escolha abre o roteiro correspondente na mesma tela. Os atalhos de Telas e os Estados complementares usam o mesmo filtro.
+- A Home da J06 mantém a OAB pendente. A Home da J07 permite alternar entre online e offline com OAB validada. Para mudar de situação da OAB, selecione a jornada correspondente. A J08 permite simular vínculos do escritório e a J09 mantém o vínculo ativo. Nas jornadas de cliente, os controles profissionais ficam ocultos. Plano Estudante e notificações dependem das condições previstas para cada tela.
 - **Anterior e Próxima** usam a primeira ocorrência de cada tela do roteiro selecionado. O contador mostra a jornada e a posição. Na J02, a sequência é Login → Recuperação → Redefinição. Ao avançar, abre-se o primeiro roteiro da J03. O botão Anterior fica desativado no primeiro passo de cada roteiro. A J11 encerra a apresentação.
 - **Simulação** mantém as regras de navegação, o histórico interno e os estados do contrato. Uma ação interna pode afastar a tela da posição de apresentação. O painel Jornada oferece Retomar. Avançar uma prévia pela barra não registra aceites nem executa as operações do aplicativo.
 - No servidor local, o navegador recupera a posição de apresentação da aba ao recarregar, se a referência ainda for válida. A sessão simulada não é persistida.
@@ -101,7 +103,7 @@ Agentes devem começar por `AGENTS.md` e consultar somente os documentos pertine
 
 ## Sessão compartilhada e navegação funcional
 
-Os menus e notificações internos funcionam na própria prévia. Use **Estados e cenários** para mudar perfil, OAB, disponibilidade, plano Estudante, vínculo e notificações. As condições são compartilhadas durante a sessão; o catálogo pode preparar um cenário explícito. **Restaurar tela** limpa apenas a apresentação local, enquanto **Reiniciar sessão simulada** reinicia as condições. Consulte `IMPLEMENTACAO_INTERACOES.md` para a descrição da implementação e os testes reproduzíveis.
+Os menus e notificações internos funcionam na própria prévia. Use **Estados** para escolher as condições disponíveis na tela e na jornada atuais. As condições são compartilhadas durante a sessão; o catálogo pode preparar um cenário explícito. **Restaurar tela** limpa apenas a apresentação local, enquanto **Reiniciar sessão simulada** reinicia as condições. Consulte `IMPLEMENTACAO_INTERACOES.md` para a descrição da implementação e os testes reproduzíveis.
 
 
 ## Instruções locais antigas — histórico não normativo

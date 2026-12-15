@@ -107,6 +107,40 @@ def check(page):
     for path,period in [('C11.03','5º período'),('A12.03','9º período')]:
         show('J11','student_academic',path)
         assert frame.locator('input').nth(2).input_value()==period
+    def options(j,screen,controls,states=None):
+        choose(j,screen)
+        panel('states')
+        visible=page.locator('[data-tool="states"] select:visible').evaluate_all('els=>els.map(el=>el.id)')
+        assert set(visible)==set(controls.split()),(j,screen,visible)
+        values=page.locator('#stateSelect option').evaluate_all('els=>els.map(el=>Number(el.value))')
+        if states is not None:
+            assert values==states,(j,screen,values)
+        page.click('#closeTools')
+        return values
+
+    options('J06','lawyer_home','stateSelect notificationSelect',[2,3])
+    options('J07','lawyer_home','stateSelect onlineSelect notificationSelect',[0,1,3])
+    lawyer=options('J07','plans','stateSelect')
+    client=options('J04','plans','stateSelect')
+    assert set(lawyer).isdisjoint(client) and 48 in lawyer and 0 in client
+    options('J04','client_profile','stateSelect',[0,1])
+    options('J03','client_location_confirm','',[0])
+    options('J04','notifications','stateSelect notificationSelect')
+    options('J03','registration_legal_document','stateSelect',[0,1])
+    options('J05','registration_legal_document','stateSelect',[2,3])
+    options('J08','office_home','stateSelect officeSelect')
+    options('J09','office_home','stateSelect',[2,8])
+    options('J10','ia_home','')
+    options('J11','student_home','stateSelect studentSelect profileSelect')
+    panel('states')
+    page.select_option('#profileSelect','lawyer')
+    ready()
+    assert 'Estudos de Larissa' in text()
+    panel('journey')
+    assert page.locator('[data-extra="J04"] [data-ref="plans"][data-state="48"]').count()==0
+    assert page.locator('[data-extra="J06"] [data-ref="lawyer_home"][data-state="0"]').count()==0
+    page.click('#closeTools')
+    print('Estados por jornada, perfil e tela OK')
     assert visited=={j['id'] for j in journeys}
     print(len(visited),'jornadas com exemplos OK')
 

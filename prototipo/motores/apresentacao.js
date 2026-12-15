@@ -28,6 +28,57 @@ function createPresentation(model) {
     if (journey.routes.length) journeys.push(journey);
   }
 
+  // Inclui passos repetidos para identificar variantes exclusivas de cada perfil.
+  const occurrences = new Map();
+  for (const route of routes.values()) {
+    for (const step of route.path.steps) {
+      if (!active(step.pageRef)) continue;
+      const list = occurrences.get(step.pageRef) || [];
+      list.push({route, step});
+      occurrences.set(step.pageRef, list);
+    }
+  }
+  function byProfile(journey, id) {
+    const choices = new Map();
+    for (const route of journey.routes) {
+      const role = route.path.profileContext;
+      const position = route.steps.find(p=>p.step.pageRef===id);
+      if (position && (!choices.has(role) || route===cursor.route)) choices.set(role,position);
+    }
+    return choices;
+  }
+  function positionFor(journey, id) {
+    const sameJourney = cursor.route.journey===journey;
+    return (sameJourney && byProfile(journey,id).get(cursor.route.path.profileContext)) || journey.screens.get(id);
+  }
+
+  const stateCache = new WeakMap();
+  function statesFor(position) {
+    if (stateCache.has(position)) return stateCache.get(position);
+    const {route,step} = position;
+    const role = route.path.profileContext;
+    const profile = {Cliente:'client',Advogado:'lawyer'}[role];
+    const states = pages[step.pageRef].states;
+    const uses = occurrences.get(step.pageRef);
+    const own = new Set(uses.filter(u=>u.route.path.profileContext===role).map(u=>u.step.stateRef));
+    const other = new Set(uses.filter(u=>u.route.path.profileContext!==role).map(u=>u.step.stateRef));
+    // Documentos compartilhados podem ter IDs distintos sem context.profile.
+    const separate = ![...own].some(id=>other.has(id));
+    const refs = new Set(uses.filter(u=>u.route.journey===route.journey).map(u=>u.step.stateRef));
+    const fixed = new Map([['context.profile',profile]]);
+    for (const key of ['context.oab','context.officeLink']) {
+      const values = new Set(states.filter(s=>refs.has(s.id)).flatMap(s=>
+        (s.conditions||[]).filter(c=>c.ref===key).flatMap(c=>c.in)));
+      if (values.size===1) fixed.set(key,[...values][0]);
+    }
+    const result = states.filter(s=>{
+      if (separate && other.has(s.id)) return false;
+      return (s.conditions||[]).every(c=>!fixed.has(c.ref) || c.in.includes(fixed.get(c.ref)));
+    });
+    stateCache.set(position,result);
+    return result;
+  }
+
   // A ordem da fonte define a abertura. Roteiros alternativos não são concatenados.
   const first = journey => journey?.routes[0].steps[0];
   let cursor = first(journeys[0]);
@@ -49,7 +100,7 @@ function createPresentation(model) {
       journeys.map(j => j.screens.get(id)).find(Boolean);
   }
   return {
-    journeys, routes, first, neighbor, locate,
+    journeys, routes, first, neighbor, locate, statesFor, positionFor, byProfile,
     get cursor() { return cursor; },
     select(position) { cursor = position; }
   };

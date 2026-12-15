@@ -2486,6 +2486,38 @@
           "apresentacao.py com 127 roteiros e 342 posições."
         ],
         "pendencias": []
+      },
+      {
+        "id": "EVO-000019",
+        "data": "2026-12-15",
+        "titulo": "Estados por jornada, perfil e tela no Protótipo V2",
+        "motivo": "Evitar opções profissionais em jornadas de cliente e estados incompatíveis nas telas compartilhadas.",
+        "descricao": "Os painéis Estados, Jornada e Telas usam o perfil do roteiro e as condições dos estados. A troca de perfil é restrita às telas com os dois perfis na mesma jornada. A simulação interna preserva suas regras.",
+        "decisoes": [],
+        "entidades": [
+          "J01",
+          "J02",
+          "J03",
+          "J04",
+          "J05",
+          "J06",
+          "J07",
+          "J08",
+          "J09",
+          "J10",
+          "J11"
+        ],
+        "ambientes": {
+          "prototipo": {
+            "status": "validado",
+            "nota": "Conferência local no Chrome com a versão autocontida."
+          }
+        },
+        "validacao": [
+          "127 roteiros e 342 posições.",
+          "Testes de cenários, alternância de perfil, interações e fluxos de cadastro e suporte."
+        ],
+        "pendencias": []
       }
     ]
   }
