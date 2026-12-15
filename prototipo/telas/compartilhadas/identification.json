@@ -45,7 +45,8 @@
               "style_1",
               "responsive_scroll_s0",
               "responsive_scroll_s0_1",
-              "responsive_scroll_s0_2"
+              "responsive_scroll_s0_2",
+              "j01_layout_scroll_s0"
             ],
             "children": [
               {
@@ -54,7 +55,8 @@
                 "styleRefs": [
                   "style_2",
                   "responsive_n0",
-                  "responsive_n0_1"
+                  "responsive_n0_1",
+                  "j01_layout_n0"
                 ],
                 "children": [
                   {
@@ -62,7 +64,8 @@
                     "type": "container",
                     "styleRefs": [
                       "style_9",
-                      "responsive_n5"
+                      "responsive_n5",
+                      "j01_layout_n5"
                     ],
                     "children": [
                       {
@@ -71,14 +74,16 @@
                         "styleRefs": [
                           "style_10",
                           "responsive_n6",
-                          "layout_spacing_n6"
+                          "layout_spacing_n6",
+                          "j01_layout_n6"
                         ],
                         "children": [
                           {
                             "id": "n13",
                             "type": "form",
                             "styleRefs": [
-                              "accordion_wrap"
+                              "accordion_wrap",
+                              "j01_layout_n13"
                             ],
                             "children": [
                               {
@@ -1256,7 +1261,8 @@
                                 "id": "data_continue",
                                 "type": "button",
                                 "styleRefs": [
-                                  "flow_btn"
+                                  "flow_btn",
+                                  "j01_layout_data_continue"
                                 ],
                                 "text": "Continuar"
                               },
@@ -1264,7 +1270,8 @@
                                 "id": "data_back",
                                 "type": "button",
                                 "styleRefs": [
-                                  "flow_back"
+                                  "flow_back",
+                                  "j01_layout_data_back"
                                 ],
                                 "text": "Voltar"
                               }
@@ -4311,6 +4318,75 @@
             "borderWidth": 1,
             "borderColor": "#dbe3ee",
             "padding": 12
+          },
+          "j01_layout_scroll_s0": {
+            "width": "100%",
+            "minWidth": 0,
+            "minHeight": 0,
+            "height": "auto",
+            "overflowY": "visible",
+            "overflowX": "visible",
+            "flexGrow": 0,
+            "flexShrink": 0
+          },
+          "j01_layout_n0": {
+            "width": "100%",
+            "minWidth": 0,
+            "height": "auto",
+            "minHeight": 0
+          },
+          "j01_layout_n5": {
+            "width": "100%",
+            "minWidth": 0,
+            "height": "auto",
+            "minHeight": 0
+          },
+          "j01_layout_n6": {
+            "width": "100%",
+            "maxWidth": 640,
+            "minWidth": 0,
+            "marginLeft": "auto",
+            "marginRight": "auto",
+            "paddingTop": 0,
+            "paddingRight": 0,
+            "paddingBottom": 0,
+            "paddingLeft": 0,
+            "responsive": [
+              {
+                "minWidth": 700,
+                "style": {
+                  "paddingTop": 20
+                }
+              }
+            ]
+          },
+          "j01_layout_n13": {
+            "width": "100%",
+            "gap": 12
+          },
+          "j01_layout_data_continue": {
+            "minHeight": 54,
+            "borderRadius": 12,
+            "fontSize": 14,
+            "fontWeight": 800,
+            "width": "100%",
+            "height": "auto",
+            "paddingTop": 12,
+            "paddingBottom": 12,
+            "paddingLeft": 12,
+            "paddingRight": 12
+          },
+          "j01_layout_data_back": {
+            "minHeight": 54,
+            "borderRadius": 12,
+            "fontSize": 14,
+            "fontWeight": 800,
+            "width": "100%",
+            "height": "auto",
+            "paddingTop": 12,
+            "paddingBottom": 12,
+            "paddingLeft": 12,
+            "paddingRight": 12
           }
         }
       }

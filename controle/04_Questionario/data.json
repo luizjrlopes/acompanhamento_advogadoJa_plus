@@ -2,7 +2,7 @@
   "embedded-data": {
     "version": "1.0",
     "studyVersion": "Projeto 16 · Questionário concluído em 2026-12-12 · aprovações provisórias identificadas",
-    "hash": "d90bf26cba572bfa1f393cb81b511858e83047910b227a797db18fe132429278",
+    "hash": "7ce926aa42a0c500474bc0b93c266a7039eab35711498090d0cd4e92c3b75021",
     "source": "Projeto 16 vigente: contrato do Protótipo HTML/JSON, documentação do Controle, Central de decisões e governança; observação visual não equivale a aprovação.",
     "groups": [
       {
@@ -2852,7 +2852,7 @@
       },
       "welcome": {
         "current": "Continuar abre /entrar. Não grava dados.",
-        "rule": "Manter visual e somente Continuar. Exibir na abertura sem sessão válida; não criar flag de primeira visita.",
+        "rule": "Manter visual e somente Continuar. Exibir na abertura sem sessão válida; não criar flag de primeira visita.\n- DEC-VIS-J01-001: Boas-vindas utiliza o Layout A. Login, Criar conta e telas compactas da J01 compartilham o Layout B.",
         "vars": "Sessão",
         "next": "Login",
         "status": "Definida · implementar",
@@ -2912,11 +2912,14 @@
           "professional-onboarding"
         ],
         "questions": [],
-        "observed": []
+        "observed": [],
+        "decisionRefs": [
+          "DEC-VIS-J01-001"
+        ]
       },
       "login": {
         "current": "E-mail e senha; autentica, identifica perfil e vai à Home. Guard verifica onboardingComplete. Google e Apple desabilitados.",
-        "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-AUTH-001: Intervalo mínimo de 60 segundos entre reenvios de confirmação de e-mail.\n- DEC-AUTH-002: Limite de 5 envios por hora por conta no Node.js, respeitando os limites nativos no Firebase.\n- DEC-AUTH-003: Link de confirmação de e-mail válido por 24 horas no Node.\n- DEC-AUTH-004: Informar envio aceito, orientar caixa de entrada e spam e tratar erro com nova tentativa.\n- DEC-AUTH-005: Link vencido/inválido: retornar ao Login e reenviar após credenciais válidas. E-mail já confirmado: orientar Login.\n- DEC-NAV-002: A Home inicial após o Login corresponde ao primeiro perfil cadastrado. Adicionar perfis, módulos ou mudar de área não altera a Home padrão.\n- DEC-ARQ-006: Aplicação React/Next única; Mock/API por configuração, contratos TypeScript comuns e integração progressiva por módulo.\n- DEC-ARQ-007: Aplicação Flutter única com repositórios simulados/reais e integração progressiva Firebase; estado atualiza só componentes afetados.\n- DEC-ARQ-008: HTML como referência visual e comportamental; IDs comuns, especificação central e motores independentes.\n- DEC-JOR-002: Salvar somente etapas concluídas e retomar a primeira etapa incompleta, sem autosave de rascunho adicional.\n- DEC-CAD-008: Mínimo de oito caracteres, sem exigências de composição e sem troca periódica obrigatória; 2FA fora da V1.",
+        "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-AUTH-001: Intervalo mínimo de 60 segundos entre reenvios de confirmação de e-mail.\n- DEC-AUTH-002: Limite de 5 envios por hora por conta no Node.js, respeitando os limites nativos no Firebase.\n- DEC-AUTH-003: Link de confirmação de e-mail válido por 24 horas no Node.\n- DEC-AUTH-004: Informar envio aceito, orientar caixa de entrada e spam e tratar erro com nova tentativa.\n- DEC-AUTH-005: Link vencido/inválido: retornar ao Login e reenviar após credenciais válidas. E-mail já confirmado: orientar Login.\n- DEC-NAV-002: A Home inicial após o Login corresponde ao primeiro perfil cadastrado. Adicionar perfis, módulos ou mudar de área não altera a Home padrão.\n- DEC-ARQ-006: Aplicação React/Next única; Mock/API por configuração, contratos TypeScript comuns e integração progressiva por módulo.\n- DEC-ARQ-007: Aplicação Flutter única com repositórios simulados/reais e integração progressiva Firebase; estado atualiza só componentes afetados.\n- DEC-ARQ-008: HTML como referência visual e comportamental; IDs comuns, especificação central e motores independentes.\n- DEC-JOR-002: Salvar somente etapas concluídas e retomar a primeira etapa incompleta, sem autosave de rascunho adicional.\n- DEC-CAD-008: Mínimo de oito caracteres, sem exigências de composição e sem troca periódica obrigatória; 2FA fora da V1.\n- DEC-VIS-J01-001: Boas-vindas utiliza o Layout A. Login, Criar conta e telas compactas da J01 compartilham o Layout B.",
         "vars": "accountType, onboardingComplete, sessão, emailVerified",
         "next": "Onboarding / Home / Criar conta / recuperação",
         "status": "Em revisão",
@@ -3018,7 +3021,8 @@
           "DEC-ARQ-007",
           "DEC-ARQ-008",
           "DEC-JOR-002",
-          "DEC-CAD-008"
+          "DEC-CAD-008",
+          "DEC-VIS-J01-001"
         ],
         "states": 5,
         "occ": [
@@ -3139,7 +3143,7 @@
       },
       "account_type": {
         "current": "Cliente ou Advogado; escolha obrigatória.",
-        "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-ID-001: Uma identidade, com perfis Cliente e Advogado simultâneos, menu dinâmico, Escritório dentro da Área Profissional e Área Estudante independente condicionada ao plano ativo.\n- DEC-JOR-001: Cadastro comum único. Ao habilitar outro perfil, realizar somente seu onboarding, reaproveitando dados comuns; as áreas já habilitadas continuam disponíveis.\n- DEC-NAV-002: A Home inicial após o Login corresponde ao primeiro perfil cadastrado. Adicionar perfis, módulos ou mudar de área não altera a Home padrão.\n- DEC-NAV-001: Configurações como seção independente no menu. Perfis e áreas permite habilitar outro perfil; opções específicas aparecem conforme os perfis habilitados.",
+        "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-ID-001: Uma identidade, com perfis Cliente e Advogado simultâneos, menu dinâmico, Escritório dentro da Área Profissional e Área Estudante independente condicionada ao plano ativo.\n- DEC-JOR-001: Cadastro comum único. Ao habilitar outro perfil, realizar somente seu onboarding, reaproveitando dados comuns; as áreas já habilitadas continuam disponíveis.\n- DEC-NAV-002: A Home inicial após o Login corresponde ao primeiro perfil cadastrado. Adicionar perfis, módulos ou mudar de área não altera a Home padrão.\n- DEC-NAV-001: Configurações como seção independente no menu. Perfis e áreas permite habilitar outro perfil; opções específicas aparecem conforme os perfis habilitados.\n- DEC-VIS-J01-001: Boas-vindas utiliza o Layout A. Login, Criar conta e telas compactas da J01 compartilham o Layout B.",
         "vars": "accountType=cliente",
         "next": "Dados pessoais",
         "status": "A revisar",
@@ -3174,7 +3178,8 @@
           "DEC-ID-001",
           "DEC-JOR-001",
           "DEC-NAV-002",
-          "DEC-NAV-001"
+          "DEC-NAV-001",
+          "DEC-VIS-J01-001"
         ],
         "states": 1,
         "occ": [
@@ -3201,7 +3206,7 @@
       },
       "identification": {
         "current": "Uma tela com blocos Identificação, Contato, Endereço e Acesso e segurança. O código possui restrições de teste para e-mail e senha.",
-        "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-CAD-001: Nome, sobrenome, CPF e nascimento obrigatórios; nome do meio, nome social, gênero, foto, nacionalidade e estado civil opcionais.\n- DEC-CAD-002: Remover nome de usuário do cadastro; utilizar e-mail para login e ID interno para referência da conta.\n- DEC-CAD-003: CPF único por identidade, normalizado e validado por dígitos verificadores, sem consulta oficial paga nem prova de titularidade na V1.\n- DEC-CAD-004: Na V1, todos os perfis exigem idade mínima de 18 anos.\n- DEC-CAD-005: Celular obrigatório, Brasil como padrão, formato internacional E.164; sem autenticação ou verificação por SMS na V1.\n- DEC-CAD-006: Endereço residencial obrigatório e privado, com estrutura internacional; reutilização de endereço em outros contextos depende de confirmação e gera cópia independente.\n- DEC-CAD-007: Foto pessoal opcional e compartilhada entre áreas; iniciais quando ausente. Imagem institucional do escritório independente.\n- DEC-CAD-008: Mínimo de oito caracteres, sem exigências de composição e sem troca periódica obrigatória; 2FA fora da V1.\n- DEC-CAD-012: Preservar dados preenchidos em falha e permitir nova tentativa segura, sem duplicar conta.\n- DEC-CAD-011: Abrir a tela original do bloco escolhido na revisão; ao continuar com dados válidos, retornar diretamente à revisão.",
+        "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-CAD-001: Nome, sobrenome, CPF e nascimento obrigatórios; nome do meio, nome social, gênero, foto, nacionalidade e estado civil opcionais.\n- DEC-CAD-002: Remover nome de usuário do cadastro; utilizar e-mail para login e ID interno para referência da conta.\n- DEC-CAD-003: CPF único por identidade, normalizado e validado por dígitos verificadores, sem consulta oficial paga nem prova de titularidade na V1.\n- DEC-CAD-004: Na V1, todos os perfis exigem idade mínima de 18 anos.\n- DEC-CAD-005: Celular obrigatório, Brasil como padrão, formato internacional E.164; sem autenticação ou verificação por SMS na V1.\n- DEC-CAD-006: Endereço residencial obrigatório e privado, com estrutura internacional; reutilização de endereço em outros contextos depende de confirmação e gera cópia independente.\n- DEC-CAD-007: Foto pessoal opcional e compartilhada entre áreas; iniciais quando ausente. Imagem institucional do escritório independente.\n- DEC-CAD-008: Mínimo de oito caracteres, sem exigências de composição e sem troca periódica obrigatória; 2FA fora da V1.\n- DEC-CAD-012: Preservar dados preenchidos em falha e permitir nova tentativa segura, sem duplicar conta.\n- DEC-CAD-011: Abrir a tela original do bloco escolhido na revisão; ao continuar com dados válidos, retornar diretamente à revisão.\n- DEC-VIS-J01-001: Boas-vindas utiliza o Layout A. Login, Criar conta e telas compactas da J01 compartilham o Layout B.",
         "vars": "Rascunho do cadastro comum",
         "next": "Termos e privacidade",
         "status": "A revisar",
@@ -3242,7 +3247,8 @@
           "DEC-CAD-007",
           "DEC-CAD-008",
           "DEC-CAD-012",
-          "DEC-CAD-011"
+          "DEC-CAD-011",
+          "DEC-VIS-J01-001"
         ],
         "states": 1,
         "occ": [
@@ -3408,7 +3414,7 @@
       },
       "registration_review": {
         "current": "Resume conta, contato, endereço, documentos legais e acesso. Criar conta envia cadastro comum.",
-        "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-CAD-011: Abrir a tela original do bloco escolhido na revisão; ao continuar com dados válidos, retornar diretamente à revisão.\n- DEC-CAD-012: Preservar dados preenchidos em falha e permitir nova tentativa segura, sem duplicar conta.\n- DEC-CAD-009: Termos e Política de Privacidade obrigatórios; exibir cada documento em modal e registrar aceites separadamente.\n- DEC-JOR-002: Salvar somente etapas concluídas e retomar a primeira etapa incompleta, sem autosave de rascunho adicional.",
+        "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-CAD-011: Abrir a tela original do bloco escolhido na revisão; ao continuar com dados válidos, retornar diretamente à revisão.\n- DEC-CAD-012: Preservar dados preenchidos em falha e permitir nova tentativa segura, sem duplicar conta.\n- DEC-CAD-009: Termos e Política de Privacidade obrigatórios; exibir cada documento em modal e registrar aceites separadamente.\n- DEC-JOR-002: Salvar somente etapas concluídas e retomar a primeira etapa incompleta, sem autosave de rascunho adicional.\n- DEC-VIS-J01-001: Boas-vindas utiliza o Layout A. Login, Criar conta e telas compactas da J01 compartilham o Layout B.",
         "vars": "Rascunho comum → conta persistida; emailVerified inicialmente falso",
         "next": "Cadastro concluído",
         "status": "A revisar",
@@ -3443,7 +3449,8 @@
           "DEC-CAD-011",
           "DEC-CAD-012",
           "DEC-CAD-009",
-          "DEC-JOR-002"
+          "DEC-JOR-002",
+          "DEC-VIS-J01-001"
         ],
         "states": 1,
         "occ": [
@@ -3470,7 +3477,7 @@
       },
       "registration_complete": {
         "current": "Confirma criação da conta; Ir para o acesso retorna ao Login.",
-        "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-AUTH-003: Link de confirmação de e-mail válido por 24 horas no Node.\n- DEC-AUTH-005: Link vencido/inválido: retornar ao Login e reenviar após credenciais válidas. E-mail já confirmado: orientar Login.\n- DEC-AUTH-004: Informar envio aceito, orientar caixa de entrada e spam e tratar erro com nova tentativa.\n- DEC-CAD-012: Preservar dados preenchidos em falha e permitir nova tentativa segura, sem duplicar conta.",
+        "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-AUTH-003: Link de confirmação de e-mail válido por 24 horas no Node.\n- DEC-AUTH-005: Link vencido/inválido: retornar ao Login e reenviar após credenciais válidas. E-mail já confirmado: orientar Login.\n- DEC-AUTH-004: Informar envio aceito, orientar caixa de entrada e spam e tratar erro com nova tentativa.\n- DEC-CAD-012: Preservar dados preenchidos em falha e permitir nova tentativa segura, sem duplicar conta.\n- DEC-VIS-J01-001: Boas-vindas utiliza o Layout A. Login, Criar conta e telas compactas da J01 compartilham o Layout B.",
         "vars": "Conta criada; emailVerified",
         "next": "Login; confirmação externa do e-mail é obrigatória antes do acesso protegido (C01-D10). Link expirado permite solicitar novo link pelo Login (C01-D13).",
         "status": "Caminho definido · tela em revisão",
@@ -3505,7 +3512,8 @@
           "DEC-AUTH-003",
           "DEC-AUTH-005",
           "DEC-AUTH-004",
-          "DEC-CAD-012"
+          "DEC-CAD-012",
+          "DEC-VIS-J01-001"
         ],
         "states": 1,
         "occ": [
@@ -24879,6 +24887,12 @@
         "title": "Estrutura oficial de onze jornadas",
         "status": "approved",
         "text": "Adotar J01–J11 como estrutura principal oficial comum aos três ambientes; H01 é homologação transversal, não jornada de navegação.\n\n- Preservar roteiros válidos, IDs de origem, telas e estados; separar alternativas incompatíveis.\n- Manter ordem dos menus, sem repetir login entre funcionalidades na execução contínua; roteiros isolados não comprovam continuidade.\n- Mapear pré/pós-condições, eventos externos, Mock multiator e rastreabilidade; manter blocos como visão complementar.\n\n## Critérios de aceite\n- 11 jornadas oficiais e H01 separado; nenhum par tela/estado anteriormente referenciado perdido.\n- Homologar transições, restrições OAB, dois contextos Estudante, entrada IA e equivalência entre ambientes.\n\nOrganização documental aprovada; execução integral e integração dos protótipos pendentes."
+      },
+      {
+        "id": "DEC-VIS-J01-001",
+        "title": "Layouts de apresentação e entrada compacta da J01",
+        "status": "approved",
+        "text": "Boas-vindas utiliza o Layout A. Login, Criar conta e telas compactas da J01 compartilham o Layout B.\n\n- Apresentação em duas colunas iguais a partir de 768 px. A imagem ocupa a metade esquerda e a mensagem e a ação ocupam a metade direita. Em larguras menores, a imagem precede o conteúdo em uma coluna.\n- Entrada compacta com header e barra de título compartilhados. A main centralizada mede até 540 px, com 16 px de cada lado e início a 24 px da barra. Login e Criar conta usam card com 20 px internos, título alinhado à esquerda, subtítulo quando houver, conteúdo e ações. Formulários, revisão e conclusão herdam a mesma área útil. Estados podem aumentar a altura do conteúdo.\n\n## Critérios de aceite\n- Conferir as duas metades em Boas-vindas e a mesma largura, posição inicial e recuo de conteúdo em Login e Criar conta.\n\nAprovação da composição visual da J01."
       }
     ],
     "blocks": [
@@ -24904,7 +24918,8 @@
           "DEC-ARQ-008",
           "DEC-ARQ-006",
           "DEC-ARQ-007",
-          "DEC-CAD-008"
+          "DEC-CAD-008",
+          "DEC-VIS-J01-001"
         ]
       },
       {
@@ -24938,7 +24953,8 @@
           "DEC-AUTH-003",
           "DEC-AUTH-005",
           "DEC-NAV-001",
-          "DEC-AUTH-004"
+          "DEC-AUTH-004",
+          "DEC-VIS-J01-001"
         ]
       },
       {
@@ -25055,7 +25071,8 @@
           "DEC-CAD-003",
           "DEC-CAD-005",
           "DEC-CAD-006",
-          "DEC-CAD-007"
+          "DEC-CAD-007",
+          "DEC-VIS-J01-001"
         ]
       },
       {
@@ -25242,7 +25259,8 @@
           "DEC-ARQ-006",
           "DEC-ARQ-007",
           "DEC-NAV-001",
-          "DEC-ARQ-005"
+          "DEC-ARQ-005",
+          "DEC-VIS-J01-001"
         ]
       },
       {
@@ -25446,7 +25464,8 @@
           "DEC-ARQ-008",
           "DEC-LOC-002",
           "DEC-ARQ-004",
-          "DEC-DISP-004"
+          "DEC-DISP-004",
+          "DEC-VIS-J01-001"
         ]
       },
       {
@@ -25514,7 +25533,8 @@
           "DEC-OAB-004",
           "DEC-NOT-001",
           "DEC-NOT-002",
-          "DEC-JOR-003"
+          "DEC-JOR-003",
+          "DEC-VIS-J01-001"
         ]
       }
     ],
@@ -25535,7 +25555,8 @@
       "8a5ade7a339407a2597dd37a58600920f25904d210340db63951ab088dbc854e",
       "242ee959d0df52858fa845119dad0b6ba63d651d0a21262727bb41cad4e75005",
       "79b7f2168f27b2dd2b76a308d8d12c021b0de6bf32aacbf0382eff9c05181b49",
-      "6dbad584ebc64a8b774c216329ffdf6f45b537586587c9e61909b24c63a10645"
+      "6dbad584ebc64a8b774c216329ffdf6f45b537586587c9e61909b24c63a10645",
+      "d90bf26cba572bfa1f393cb81b511858e83047910b227a797db18fe132429278"
     ],
     "approved": {
       "Q001": [

@@ -2,9 +2,9 @@
   "id": "welcome",
   "nome": "Boas-vindas",
   "fonte": "prototipo/telas/compartilhadas/welcome.json",
-  "fonte_sha256": "60ca6080c57b6e2a74a57c22e794897ce165eb0d48871330642ec2c46c9fd6b3",
+  "fonte_sha256": "aedac3e7c61ce6ccf74ba369bd0381c06241e24f96df9a3903e82d8556497e86",
   "rota": "/boas-vindas",
-  "situacao": "Referência inicial do protótipo · refinamento visual pendente",
+  "situacao": "Definida · implementar",
   "descricao": "Continuar abre /entrar. Não grava dados.",
   "regra": "Manter visual e somente Continuar. Exibir na abertura sem sessão válida; não criar flag de primeira visita.",
   "proximo": "Login",
@@ -54,7 +54,8 @@
                       "type": "container",
                       "styleRefs": [
                         "style_4",
-                        "responsive_n2"
+                        "responsive_n2",
+                        "j01_layout_n2"
                       ],
                       "children": [
                         {
@@ -62,7 +63,8 @@
                           "type": "container",
                           "styleRefs": [
                             "style_5",
-                            "responsive_n3"
+                            "responsive_n3",
+                            "j01_layout_n3"
                           ],
                           "children": [
                             {
@@ -70,7 +72,8 @@
                               "type": "image",
                               "styleRefs": [
                                 "style_6",
-                                "responsive_n4"
+                                "responsive_n4",
+                                "j01_layout_n4"
                               ],
                               "properties": {
                                 "source": "@AJ_ASSET:14",
@@ -84,7 +87,8 @@
                           "type": "column",
                           "styleRefs": [
                             "style_7",
-                            "responsive_n5"
+                            "responsive_n5",
+                            "j01_layout_n5"
                           ],
                           "children": [
                             {
@@ -142,7 +146,8 @@
                               "type": "container",
                               "styleRefs": [
                                 "style_13",
-                                "responsive_n11"
+                                "responsive_n11",
+                                "j01_layout_n11"
                               ]
                             },
                             {
@@ -150,7 +155,8 @@
                               "type": "button",
                               "styleRefs": [
                                 "style_14",
-                                "responsive_n12"
+                                "responsive_n12",
+                                "j01_layout_n12"
                               ],
                               "text": "Continuar"
                             }
@@ -529,6 +535,97 @@
                 "auto"
               ],
               "maxWidth": "100%"
+            },
+            "j01_layout_n2": {
+              "direction": "column",
+              "minHeight": 0,
+              "width": "100%",
+              "responsive": [
+                {
+                  "minWidth": 768,
+                  "style": {
+                    "direction": "row",
+                    "minHeight": "100vh",
+                    "alignItems": "stretch"
+                  }
+                }
+              ]
+            },
+            "j01_layout_n3": {
+              "width": "100%",
+              "minHeight": 0,
+              "height": "auto",
+              "responsive": [
+                {
+                  "minWidth": 768,
+                  "style": {
+                    "width": "50%",
+                    "flexBasis": "50%",
+                    "flexGrow": 0,
+                    "flexShrink": 0,
+                    "minHeight": "100vh"
+                  }
+                }
+              ]
+            },
+            "j01_layout_n4": {
+              "width": "100%",
+              "height": "auto",
+              "minHeight": 0,
+              "objectFit": "cover",
+              "block": true,
+              "responsive": [
+                {
+                  "minWidth": 768,
+                  "style": {
+                    "width": "100%",
+                    "height": "100vh",
+                    "minHeight": "100vh",
+                    "objectFit": "cover"
+                  }
+                }
+              ]
+            },
+            "j01_layout_n5": {
+              "width": "100%",
+              "flexBasis": "auto",
+              "flexGrow": 0,
+              "flexShrink": 0,
+              "paddingTop": 30,
+              "paddingRight": 24,
+              "paddingBottom": 26,
+              "paddingLeft": 24,
+              "responsive": [
+                {
+                  "minWidth": 768,
+                  "style": {
+                    "width": "50%",
+                    "flexBasis": "50%",
+                    "flexGrow": 0,
+                    "flexShrink": 0,
+                    "justifyContent": "center",
+                    "paddingLeft": "clamp(24px, 5vw, 80px)",
+                    "paddingRight": "clamp(24px, 5vw, 80px)"
+                  }
+                }
+              ]
+            },
+            "j01_layout_n11": {
+              "flexGrow": 0,
+              "height": 0,
+              "minHeight": 0
+            },
+            "j01_layout_n12": {
+              "minHeight": 54,
+              "borderRadius": 12,
+              "fontSize": 14,
+              "fontWeight": 800,
+              "width": "100%",
+              "height": "auto",
+              "paddingTop": 12,
+              "paddingBottom": 12,
+              "paddingLeft": 12,
+              "paddingRight": 12
             }
           }
         },
@@ -571,7 +668,7 @@
       "controle/04_Questionario/data.json",
       "prototipo/telas/compartilhadas/welcome.json"
     ],
-    "situacao": "referencia_prototipo_nao_aprovada",
+    "situacao": "identificado_na_referencia",
     "jornadas": {
       "J01": [
         {
@@ -624,7 +721,7 @@
       {
         "estado": 0,
         "nome": "Inicial",
-        "sha256_html": "aaadf23db15e96a37ab77ddbcf71004525f68f42d27ab83509e824bf03df066e",
+        "sha256_html": "d6313e464ae0b7540b218995ddda9863c912127ddabd6cf3306cadb70d5e4536",
         "regioes": [
           {
             "elemento": "div",
@@ -686,138 +783,20 @@
         "chave": "welcome:0"
       }
     ],
-    "responsividade_declarada_controle": {
-      "responsive_n2": [
-        {
-          "minWidth": 768,
-          "style": {
-            "direction": "row",
-            "minHeight": "100vh"
-          }
-        }
-      ],
-      "responsive_n3": [
-        {
-          "minWidth": 768,
-          "style": {
-            "width": "50%",
-            "minHeight": "100vh"
-          }
-        }
-      ],
-      "responsive_n4": [
-        {
-          "minWidth": 768,
-          "style": {
-            "width": "100%",
-            "height": "100%",
-            "minHeight": "100vh"
-          }
-        }
-      ],
-      "responsive_n5": [
-        {
-          "minWidth": 768,
-          "style": {
-            "width": "50%",
-            "justifyContent": "center",
-            "paddingLeft": "clamp(24px, 5vw, 80px)",
-            "paddingRight": "clamp(24px, 5vw, 80px)"
-          }
-        }
-      ],
-      "responsive_n11": [
-        {
-          "minWidth": 768,
-          "style": {
-            "flexGrow": 0
-          }
-        }
-      ]
-    },
-    "decisoes_aprovadas": [
-      "DEC-NAV-003"
-    ],
-    "divergencia_contrato_controle_prototipo": false,
-    "divergencia_nota": "Referência de Boas-vindas alinhada ao protótipo; diferenças de representação do recurso não são divergência visual.",
+    "responsividade_declarada_controle": [],
+    "decisoes_aprovadas": [],
+    "divergencia_contrato_controle_prototipo": true,
+    "divergencia_nota": "6 campos diferentes; caminhos JSON registrados para revisão; a diferença não comprova impacto visual.",
     "validacao_visual": "pendente",
     "validacao_funcional": "pendente",
     "observacao": "Estilos das capturas são observações na prévia; não são regras universais. Conteúdo da main foi conservado; refinamento futuro.",
-    "campos_divergentes_controle_prototipo": [],
-    "estrutura_por_estado": [
-      {
-        "estado": 0,
-        "nome": "Inicial",
-        "componentes": {
-          "header": [],
-          "title_header": [],
-          "menu_drawer": []
-        },
-        "layoutVariant": "full_bleed",
-        "responsividade_declarada": {
-          "responsive_n2": [
-            {
-              "minWidth": 768,
-              "style": {
-                "direction": "row",
-                "minHeight": "100vh"
-              }
-            }
-          ],
-          "responsive_n3": [
-            {
-              "minWidth": 768,
-              "style": {
-                "width": "50%",
-                "minHeight": "100vh"
-              }
-            }
-          ],
-          "responsive_n4": [
-            {
-              "minWidth": 768,
-              "style": {
-                "width": "100%",
-                "height": "100%",
-                "minHeight": "100vh"
-              }
-            }
-          ],
-          "responsive_n5": [
-            {
-              "minWidth": 768,
-              "style": {
-                "width": "50%",
-                "justifyContent": "center",
-                "paddingLeft": "clamp(24px, 5vw, 80px)",
-                "paddingRight": "clamp(24px, 5vw, 80px)"
-              }
-            }
-          ],
-          "responsive_n11": [
-            {
-              "minWidth": 768,
-              "style": {
-                "flexGrow": 0
-              }
-            }
-          ]
-        }
-      }
-    ],
-    "referencia_visual_inicial": "prototipo/telas/compartilhadas/welcome.json",
-    "padroes_normativos": {
-      "fonte": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
-      "decisoes": [
-        "DEC-NAV-001",
-        "DEC-NAV-003"
-      ],
-      "situacao": "definidos; aplicação individual conforme contexto"
-    },
-    "refinamentos_pendentes": [
-      "Espaçamentos no desktop",
-      "Disposição do conteúdo à direita no desktop",
-      "Aprovação visual definitiva"
+    "campos_divergentes_controle_prototipo": [
+      "/structure/0/elements/children/0/children/0/children/0/children/0/children/0/properties/source",
+      "/structure/0/styles/rules/responsive_n11/responsive",
+      "/structure/0/styles/rules/responsive_n2/responsive",
+      "/structure/0/styles/rules/responsive_n3/responsive",
+      "/structure/0/styles/rules/responsive_n4/responsive",
+      "/structure/0/styles/rules/responsive_n5/responsive"
     ]
   }
 }

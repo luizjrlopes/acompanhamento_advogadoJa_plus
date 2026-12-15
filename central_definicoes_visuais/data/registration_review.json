@@ -2,11 +2,11 @@
   "id": "registration_review",
   "nome": "Revisão do cadastro",
   "fonte": "prototipo/telas/compartilhadas/registration_review.json",
-  "fonte_sha256": "d89889d3dd49feadcc96dbfa2b8583d2edf3445ce7941d78b3b18cbc489f3228",
+  "fonte_sha256": "a443625e9c50247006fe491eb9174d1cc53f56916b44aeb22c30cf4a574b6272",
   "rota": "/cadastro/revisao",
-  "situacao": "Definição de fluxo atualizada; homologação visual e funcional pendentes",
-  "descricao": "Resume conta, identificação, contato, endereço e acesso. Criar conta envia cadastro comum, sem aceites do onboarding.",
-  "regra": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-CAD-011: Abrir a tela original do bloco escolhido na revisão; ao continuar com dados válidos, retornar diretamente à revisão.\n- DEC-CAD-012: Preservar dados preenchidos em falha e permitir nova tentativa segura, sem duplicar conta.\n- DEC-JOR-002: Salvar somente etapas concluídas e retomar a primeira etapa incompleta, sem autosave de rascunho adicional.",
+  "situacao": "A revisar",
+  "descricao": "Resume conta, contato, endereço, documentos legais e acesso. Criar conta envia cadastro comum.",
+  "regra": "Confirmar que apenas dados do cadastro comum são gravados neste momento; onboardingComplete inicia falso.",
   "proximo": "Cadastro concluído",
   "tela": {
     "identity": {
@@ -55,7 +55,8 @@
                 "style_1",
                 "responsive_scroll_s0",
                 "responsive_scroll_s0_1",
-                "responsive_scroll_s0_2"
+                "responsive_scroll_s0_2",
+                "j01_layout_scroll_s0"
               ],
               "children": [
                 {
@@ -64,7 +65,8 @@
                   "styleRefs": [
                     "style_2",
                     "responsive_n0",
-                    "responsive_n0_1"
+                    "responsive_n0_1",
+                    "j01_layout_n0"
                   ],
                   "children": [
                     {
@@ -72,7 +74,8 @@
                       "type": "container",
                       "styleRefs": [
                         "style_9",
-                        "responsive_n5"
+                        "responsive_n5",
+                        "j01_layout_n5"
                       ],
                       "children": [
                         {
@@ -81,7 +84,8 @@
                           "styleRefs": [
                             "style_10",
                             "responsive_n6",
-                            "layout_spacing_n6"
+                            "layout_spacing_n6",
+                            "j01_layout_n6"
                           ],
                           "children": [
                             {
@@ -89,7 +93,8 @@
                               "type": "container",
                               "styleRefs": [
                                 "style_17",
-                                "responsive_n13"
+                                "responsive_n13",
+                                "j01_layout_n13"
                               ],
                               "children": [
                                 {
@@ -1245,11 +1250,108 @@
                                   ]
                                 },
                                 {
+                                  "id": "review_legal",
+                                  "type": "container",
+                                  "styleRefs": [
+                                    "style_18",
+                                    "responsive_n14"
+                                  ],
+                                  "children": [
+                                    {
+                                      "id": "review_legal_header",
+                                      "type": "row",
+                                      "styleRefs": [
+                                        "style_19",
+                                        "responsive_n15"
+                                      ],
+                                      "children": [
+                                        {
+                                          "id": "review_legal_title",
+                                          "type": "text",
+                                          "styleRefs": [
+                                            "style_20",
+                                            "responsive_n16"
+                                          ],
+                                          "text": "Documentos legais"
+                                        },
+                                        {
+                                          "id": "n59",
+                                          "type": "button",
+                                          "styleRefs": [
+                                            "style_21",
+                                            "responsive_n17"
+                                          ],
+                                          "text": "Editar"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "id": "review_legal_body",
+                                      "type": "container",
+                                      "styleRefs": [
+                                        "style_22",
+                                        "responsive_n18"
+                                      ],
+                                      "children": [
+                                        {
+                                          "id": "review_legalStatus_0",
+                                          "type": "grid",
+                                          "styleRefs": [
+                                            "style_23",
+                                            "responsive_n19"
+                                          ],
+                                          "children": [
+                                            {
+                                              "id": "review_legalStatus_1",
+                                              "type": "container",
+                                              "styleRefs": [
+                                                "style_24",
+                                                "responsive_n20"
+                                              ],
+                                              "children": [
+                                                {
+                                                  "id": "review_legalStatus_2",
+                                                  "type": "text",
+                                                  "text": "Termos e privacidade",
+                                                  "styleRefs": [
+                                                    "responsive_text_s0_0_1_0_2_0_1_0_0_0"
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "id": "review_legalStatus_3",
+                                              "type": "container",
+                                              "styleRefs": [
+                                                "style_25",
+                                                "responsive_n21"
+                                              ],
+                                              "children": [
+                                                {
+                                                  "id": "review_legalStatus_4",
+                                                  "type": "text",
+                                                  "text": {
+                                                    "ref": "data.summary_legalStatus"
+                                                  },
+                                                  "styleRefs": [
+                                                    "responsive_text_s0_0_1_0_2_0_1_0_1_0"
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
                                   "id": "n65",
                                   "type": "button",
                                   "styleRefs": [
                                     "style_31",
-                                    "responsive_n65"
+                                    "responsive_n65",
+                                    "j01_layout_n65"
                                   ],
                                   "text": "Criar conta"
                                 }
@@ -2260,6 +2362,84 @@
               "paddingRight": 0,
               "paddingBottom": 0,
               "paddingLeft": 0
+            },
+            "j01_layout_scroll_s0": {
+              "width": "100%",
+              "minWidth": 0,
+              "minHeight": 0,
+              "height": "auto",
+              "overflowY": "visible",
+              "overflowX": "visible",
+              "flexGrow": 0,
+              "flexShrink": 0
+            },
+            "j01_layout_n0": {
+              "width": "100%",
+              "minWidth": 0,
+              "height": "auto",
+              "minHeight": 0
+            },
+            "j01_layout_n5": {
+              "width": "100%",
+              "minWidth": 0,
+              "height": "auto",
+              "minHeight": 0
+            },
+            "j01_layout_n6": {
+              "width": "100%",
+              "maxWidth": 640,
+              "minWidth": 0,
+              "marginLeft": "auto",
+              "marginRight": "auto",
+              "paddingTop": 0,
+              "paddingRight": 0,
+              "paddingBottom": 0,
+              "paddingLeft": 0,
+              "responsive": [
+                {
+                  "minWidth": 700,
+                  "style": {
+                    "paddingTop": 20
+                  }
+                }
+              ]
+            },
+            "j01_layout_n13": {
+              "width": "100%",
+              "minWidth": 0,
+              "maxWidth": "100%",
+              "paddingTop": 18,
+              "paddingRight": 18,
+              "paddingBottom": 18,
+              "paddingLeft": 18,
+              "borderWidth": 1,
+              "borderColor": "#dbe3ee",
+              "borderRadius": 18,
+              "backgroundColor": "#ffffff",
+              "shadow": [],
+              "responsive": [
+                {
+                  "minWidth": 700,
+                  "style": {
+                    "paddingTop": 24,
+                    "paddingRight": 24,
+                    "paddingBottom": 24,
+                    "paddingLeft": 24
+                  }
+                }
+              ]
+            },
+            "j01_layout_n65": {
+              "minHeight": 54,
+              "borderRadius": 12,
+              "fontSize": 14,
+              "fontWeight": 800,
+              "width": "100%",
+              "height": "auto",
+              "paddingTop": 12,
+              "paddingBottom": 12,
+              "paddingLeft": 12,
+              "paddingRight": 12
             }
           }
         }
@@ -2304,7 +2484,8 @@
         "summary_city": "—",
         "summary_uf": "—",
         "summary_country": "—",
-        "summary_passwordStatus": "Não preenchida"
+        "summary_passwordStatus": "Não preenchida",
+        "summary_legalStatus": "Não aceitos"
       },
       "local": {},
       "fields": [],
@@ -2321,7 +2502,7 @@
       "controle/04_Questionario/data.json",
       "prototipo/telas/compartilhadas/registration_review.json"
     ],
-    "situacao": "atualizado_documentalmente",
+    "situacao": "identificado_na_referencia",
     "jornadas": {
       "J01": [
         {
@@ -2470,54 +2651,11 @@
       "DEC-CAD-011",
       "DEC-CAD-012"
     ],
-    "divergencia_contrato_controle_prototipo": true,
-    "divergencia_nota": "Mudança aprovada de localização dos aceites; protótipo de execução ainda não sincronizado.",
+    "divergencia_contrato_controle_prototipo": false,
+    "divergencia_nota": null,
     "validacao_visual": "pendente",
     "validacao_funcional": "pendente",
     "observacao": "Estilos das capturas são observações na prévia; não são regras universais. Conteúdo da main foi conservado; refinamento futuro.",
-    "campos_divergentes_controle_prototipo": [],
-    "estrutura_por_estado": [
-      {
-        "estado": 0,
-        "nome": "Inicial",
-        "componentes": {
-          "header": [
-            {
-              "id": "shared_header_grid_s0_0_0",
-              "properties": {
-                "layoutRegion": "header",
-                "subtitle": "",
-                "showMenu": false,
-                "showNotifications": false
-              },
-              "conditions": []
-            }
-          ],
-          "title_header": [
-            {
-              "id": "shared_title_0",
-              "properties": {
-                "title": "Revisão do cadastro",
-                "layoutRegion": "title"
-              },
-              "conditions": []
-            }
-          ],
-          "menu_drawer": []
-        },
-        "layoutVariant": null,
-        "responsividade_declarada": {}
-      }
-    ],
-    "referencia_visual_inicial": "controle/05_Revisao_Visual/visualizador_jornadas/data/",
-    "padroes_normativos": {
-      "fonte": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
-      "decisoes": [
-        "DEC-NAV-001",
-        "DEC-NAV-003"
-      ],
-      "situacao": "definidos; aplicação individual conforme contexto"
-    },
-    "alteracao_aceites_20261214": "Alteração expressa do usuário em 2026-12-14: os aceites foram transferidos do cadastro comum para o onboarding especializado. Preservados versionamento, registro individual e ausência de marketing na V1. Aviso de tratamento inicial de dados no cadastro permanece a detalhar; não pressupõe aceite obrigatório dos documentos. Minutas jurídicas não vigentes; implementação funcional ainda pendente."
+    "campos_divergentes_controle_prototipo": []
   }
 }

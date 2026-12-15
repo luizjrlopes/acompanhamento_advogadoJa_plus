@@ -38,3 +38,7 @@ Trecho histórico abaixo; em conflito com o ciclo atual, prevalecem as regras ac
 
 # Regras do frontend
 Leia docs/Padrao_Generico_NextJS_Node_MongoDB_v1.1.md e os contratos originais do Projeto 16. Cada página tem page.tsx servidor e main.tsx para conteúdo. Estados React, componentes semânticos, Styled Components, Context e Axios. Não copiar o runtime do protótipo nem gerar StateN.tsx. Não simular identidade ou confirmações externas. Preservar a versão congelada. Build e homologação local foram adiados pelo usuário. Não declarar funcionalidades completas sem evidência.
+
+## Layouts da J01
+
+Boas-vindas usa o Layout A com duas colunas iguais a partir de 768 px. Login, tipo de conta, identificação, revisão e conclusão usam `PublicPage compact` para o Layout B. `Content` define a área útil comum e `Card` define as bordas e o recuo interno. As ações seguem o gateway de identidade do Mock.

@@ -2128,6 +2128,155 @@
           "Capturas pontuais em 1024 px apresentaram deslocamento; condições de captura precisam ser igualadas antes de declarar equivalência visual.",
           "Demais comportamentos condicionados a IDs permanecem no motor."
         ]
+      },
+      {
+        "id": "EVO-000012",
+        "data": "2026-12-14",
+        "titulo": "J01 — consolidação dos macro layouts A e B",
+        "motivo": "Alinhar Login, Criar conta e demais telas da jornada; manter apresentação 50/50.",
+        "descricao": "Patch visual para conferência. 8 telas alteradas, Splash preservada. 42 ocorrências de prévia atualizadas em 6 jornadas.",
+        "decisoes": [],
+        "entidades": [
+          "J01",
+          "welcome",
+          "login",
+          "account_type",
+          "identification",
+          "consents",
+          "registration_review",
+          "registration_complete",
+          "registration_legal_document"
+        ],
+        "ambientes": {
+          "controle": {
+            "status": "implementado",
+            "nota": "Prévias individuais e por jornada; contrato e offline sincronizados."
+          },
+          "html": {
+            "status": "implementado",
+            "nota": "Fontes modulares e exportação regeneradas."
+          },
+          "react": {
+            "status": "pendente",
+            "nota": "Frontend + Mock não alterado nesta entrega visual."
+          },
+          "flutter": {
+            "status": "nao_aplicavel",
+            "nota": "Suspenso."
+          }
+        },
+        "validacao": [
+          "Validação estrutural e schema do contrato; teste de geometria das 16 variantes J01 em cinco larguras no Chromium, no Controle e no Protótipo."
+        ],
+        "pendencias": [
+          "Conferência visual pelo responsável; implementação e homologação Frontend + Mock."
+        ],
+        "arquivos": [
+          {
+            "arquivo": "central_definicoes_visuais/data/account_type.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "central_definicoes_visuais/data/consents.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "central_definicoes_visuais/data/identification.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "central_definicoes_visuais/data/login.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "central_definicoes_visuais/data/registration_complete.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "central_definicoes_visuais/data/registration_legal_document.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "central_definicoes_visuais/data/registration_review.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "central_definicoes_visuais/data/welcome.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "central_execucao/JORNADAS.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "central_padroes_visuais/data.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/02_Definicoes/data.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/05_Revisao_Visual/data.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/05_Revisao_Visual/visualizador_jornadas/data/J01.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/05_Revisao_Visual/visualizador_jornadas/data/J02.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/05_Revisao_Visual/visualizador_jornadas/data/J03.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/05_Revisao_Visual/visualizador_jornadas/data/J04.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/05_Revisao_Visual/visualizador_jornadas/data/J05.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/05_Revisao_Visual/visualizador_jornadas/data/J07.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "prototipo/telas/compartilhadas/account_type.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "prototipo/telas/compartilhadas/consents.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "prototipo/telas/compartilhadas/identification.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "prototipo/telas/compartilhadas/login.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "prototipo/telas/compartilhadas/registration_complete.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "prototipo/telas/compartilhadas/registration_legal_document.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "prototipo/telas/compartilhadas/registration_review.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "prototipo/telas/compartilhadas/welcome.json",
+            "operacao": "alterado"
+          }
+        ]
       }
     ]
   }

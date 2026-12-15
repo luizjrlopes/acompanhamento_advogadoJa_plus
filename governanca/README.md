@@ -37,3 +37,5 @@ O manifesto técnico guarda os hashes da versão registrada e da referência usa
 - `docs/CRITERIOS_DE_CONSISTENCIA.md`
 
 O ZIP é incremental. A cópia offline grande não integra o patch: ela é reconstruída localmente por `instalar.py`. Use Git/backup antes de aplicar, sobretudo se houver mudanças posteriores à base do patch.
+
+As capturas de revisão usam o início da faixa ampla declarado na estrutura de cada estado. Boas-vindas muda para duas colunas a partir de 768 px.

@@ -50,3 +50,7 @@ Corrigir a região responsável antes do conteúdo de uma tela. Não aplicar pad
 
 ## Proteção de componentes na composição
 A avaliação da composição de uma tela deve respeitar as regiões e variantes aprovadas de header, título e menu, inclusive sua presença ou ausência por contexto. Reutilize as definições compartilhadas e não altere sua estrutura, identidade ou comportamento para corrigir uma tela isolada. Se houver necessidade de mudança compartilhada, identifique seus consumidores, impactos e decisão necessária antes de alterá-la; valide as telas e estados afetados.
+
+## Layouts da J01
+
+O Layout A de Boas-vindas usa duas colunas iguais a partir de 768 px. O Layout B usa a regra compartilhada `entry_compact` da main no layout base. Login, escolha de conta, identificação, revisão e conclusão usam essa regra em todos os estados e jornadas que reutilizam seus IDs.

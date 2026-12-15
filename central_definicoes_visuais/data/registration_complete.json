@@ -2,7 +2,7 @@
   "id": "registration_complete",
   "nome": "Cadastro concluído",
   "fonte": "prototipo/telas/compartilhadas/registration_complete.json",
-  "fonte_sha256": "6bd4197d3ed67d31636f62e61b102a9cffa402fb3b3d19982d23c9f4f693ec90",
+  "fonte_sha256": "57b207937853cbaddc57ad2a4f3e76242b34072f24ab9d208f3c4cc84c740606",
   "rota": "/cadastro/concluido",
   "situacao": "Caminho definido · tela em revisão",
   "descricao": "Confirma criação da conta; Ir para o acesso retorna ao Login.",
@@ -55,7 +55,8 @@
                 "style_1",
                 "responsive_scroll_s0",
                 "responsive_scroll_s0_1",
-                "responsive_scroll_s0_2"
+                "responsive_scroll_s0_2",
+                "j01_layout_scroll_s0"
               ],
               "children": [
                 {
@@ -64,7 +65,8 @@
                   "styleRefs": [
                     "style_2",
                     "responsive_n0",
-                    "responsive_n0_1"
+                    "responsive_n0_1",
+                    "j01_layout_n0"
                   ],
                   "children": [
                     {
@@ -72,7 +74,8 @@
                       "type": "container",
                       "styleRefs": [
                         "style_9",
-                        "responsive_n5"
+                        "responsive_n5",
+                        "j01_layout_n5"
                       ],
                       "children": [
                         {
@@ -81,7 +84,8 @@
                           "styleRefs": [
                             "style_10",
                             "responsive_n6",
-                            "layout_spacing_n6"
+                            "layout_spacing_n6",
+                            "j01_layout_n6"
                           ],
                           "children": [
                             {
@@ -116,7 +120,8 @@
                               "type": "button",
                               "styleRefs": [
                                 "style_18",
-                                "responsive_n15"
+                                "responsive_n15",
+                                "j01_layout_n15"
                               ],
                               "text": "Ir para o acesso"
                             },
@@ -521,6 +526,60 @@
                   }
                 }
               ]
+            },
+            "j01_layout_scroll_s0": {
+              "width": "100%",
+              "minWidth": 0,
+              "minHeight": 0,
+              "height": "auto",
+              "overflowY": "visible",
+              "overflowX": "visible",
+              "flexGrow": 0,
+              "flexShrink": 0
+            },
+            "j01_layout_n0": {
+              "width": "100%",
+              "minWidth": 0,
+              "height": "auto",
+              "minHeight": 0
+            },
+            "j01_layout_n5": {
+              "width": "100%",
+              "minWidth": 0,
+              "height": "auto",
+              "minHeight": 0
+            },
+            "j01_layout_n6": {
+              "width": "100%",
+              "maxWidth": 640,
+              "minWidth": 0,
+              "marginLeft": "auto",
+              "marginRight": "auto",
+              "paddingTop": 0,
+              "paddingRight": 0,
+              "paddingBottom": 0,
+              "paddingLeft": 0,
+              "responsive": [
+                {
+                  "minWidth": 700,
+                  "style": {
+                    "paddingTop": 20
+                  }
+                }
+              ],
+              "justifyContent": "start"
+            },
+            "j01_layout_n15": {
+              "minHeight": 54,
+              "borderRadius": 12,
+              "fontSize": 14,
+              "fontWeight": 800,
+              "width": "100%",
+              "height": "auto",
+              "paddingTop": 12,
+              "paddingBottom": 12,
+              "paddingLeft": 12,
+              "paddingRight": 12
             }
           }
         }
@@ -703,58 +762,6 @@
     "validacao_visual": "pendente",
     "validacao_funcional": "pendente",
     "observacao": "Estilos das capturas são observações na prévia; não são regras universais. Conteúdo da main foi conservado; refinamento futuro.",
-    "campos_divergentes_controle_prototipo": [],
-    "estrutura_por_estado": [
-      {
-        "estado": 0,
-        "nome": "Inicial",
-        "componentes": {
-          "header": [
-            {
-              "id": "shared_header_grid_s0_0_0",
-              "properties": {
-                "layoutRegion": "header",
-                "subtitle": "",
-                "showMenu": false,
-                "showNotifications": false
-              },
-              "conditions": []
-            }
-          ],
-          "title_header": [
-            {
-              "id": "shared_title_0",
-              "properties": {
-                "title": "Cadastro concluído",
-                "layoutRegion": "title"
-              },
-              "conditions": []
-            }
-          ],
-          "menu_drawer": []
-        },
-        "layoutVariant": null,
-        "responsividade_declarada": {
-          "layout_spacing_n6": [
-            {
-              "maxWidth": 359,
-              "style": {
-                "paddingRight": 0,
-                "paddingLeft": 0
-              }
-            }
-          ]
-        }
-      }
-    ],
-    "referencia_visual_inicial": "controle/05_Revisao_Visual/visualizador_jornadas/data/",
-    "padroes_normativos": {
-      "fonte": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
-      "decisoes": [
-        "DEC-NAV-001",
-        "DEC-NAV-003"
-      ],
-      "situacao": "definidos; aplicação individual conforme contexto"
-    }
+    "campos_divergentes_controle_prototipo": []
   }
 }

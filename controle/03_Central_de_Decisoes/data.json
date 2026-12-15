@@ -2621,6 +2621,29 @@
           "Homologar transições, restrições OAB, dois contextos Estudante, entrada IA e equivalência entre ambientes."
         ],
         "notes": "Organização documental aprovada; execução integral e integração dos protótipos pendentes."
+      },
+      {
+        "id": "DEC-VIS-J01-001",
+        "category": "arquitetura",
+        "title": "Layouts de apresentação e entrada compacta da J01",
+        "status": "approved",
+        "date": "2026-12-14",
+        "sourceRefs": [
+          "Definição expressa do responsável para a J01 em 14/12/2026"
+        ],
+        "scopes": [
+          "html",
+          "next"
+        ],
+        "decision": "Boas-vindas utiliza o Layout A. Login, Criar conta e telas compactas da J01 compartilham o Layout B.",
+        "rules": [
+          "Apresentação em duas colunas iguais a partir de 768 px. A imagem ocupa a metade esquerda e a mensagem e a ação ocupam a metade direita. Em larguras menores, a imagem precede o conteúdo em uma coluna.",
+          "Entrada compacta com header e barra de título compartilhados. A main centralizada mede até 540 px, com 16 px de cada lado e início a 24 px da barra. Login e Criar conta usam card com 20 px internos, título alinhado à esquerda, subtítulo quando houver, conteúdo e ações. Formulários, revisão e conclusão herdam a mesma área útil. Estados podem aumentar a altura do conteúdo."
+        ],
+        "acceptance": [
+          "Conferir as duas metades em Boas-vindas e a mesma largura, posição inicial e recuo de conteúdo em Login e Criar conta."
+        ],
+        "notes": "Aprovação da composição visual da J01."
       }
     ],
     "prototypes": [

@@ -2,12 +2,12 @@
   "id": "identification",
   "nome": "Dados pessoais",
   "fonte": "prototipo/telas/compartilhadas/identification.json",
-  "fonte_sha256": "be5efece88f7b8efdfd094dcd1564fbbc1fe1679cae7448e0ee4b970d9656b45",
+  "fonte_sha256": "f9b76f76c916f647f7b0c268d41f4af2ddcf10854081be94c70bf9faf73c6c76",
   "rota": "/cadastro/dados-pessoais/identificacao",
-  "situacao": "Definição de fluxo atualizada; homologação visual e funcional pendentes",
+  "situacao": "A revisar",
   "descricao": "Uma tela com blocos Identificação, Contato, Endereço e Acesso e segurança. O código possui restrições de teste para e-mail e senha.",
-  "regra": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-CAD-001: Nome, sobrenome, CPF e nascimento obrigatórios; nome do meio, nome social, gênero, foto, nacionalidade e estado civil opcionais.\n- DEC-CAD-002: Remover nome de usuário do cadastro; utilizar e-mail para login e ID interno para referência da conta.\n- DEC-CAD-003: CPF único por identidade, normalizado e validado por dígitos verificadores, sem consulta oficial paga nem prova de titularidade na V1.\n- DEC-CAD-004: Na V1, todos os perfis exigem idade mínima de 18 anos.\n- DEC-CAD-005: Celular obrigatório, Brasil como padrão, formato internacional E.164; sem autenticação ou verificação por SMS na V1.\n- DEC-CAD-006: Endereço residencial obrigatório e privado, com estrutura internacional; reutilização de endereço em outros contextos depende de confirmação e gera cópia independente.\n- DEC-CAD-007: Foto pessoal opcional e compartilhada entre áreas; iniciais quando ausente. Imagem institucional do escritório independente.\n- DEC-CAD-008: Mínimo de oito caracteres, sem exigências de composição e sem troca periódica obrigatória; 2FA fora da V1.\n- DEC-CAD-012: Preservar dados preenchidos em falha e permitir nova tentativa segura, sem duplicar conta.\n- DEC-CAD-011: Abrir a tela original do bloco escolhido na revisão; ao continuar com dados válidos, retornar diretamente à revisão.",
-  "proximo": "Revisão do cadastro",
+  "regra": "Revisar campos, obrigatoriedade, validação e eliminar restrições de teste na produção. Não separar em quatro telas sem decisão.",
+  "proximo": "Termos e privacidade",
   "tela": {
     "identity": {
       "id": "identification",
@@ -55,7 +55,8 @@
                 "style_1",
                 "responsive_scroll_s0",
                 "responsive_scroll_s0_1",
-                "responsive_scroll_s0_2"
+                "responsive_scroll_s0_2",
+                "j01_layout_scroll_s0"
               ],
               "children": [
                 {
@@ -64,7 +65,8 @@
                   "styleRefs": [
                     "style_2",
                     "responsive_n0",
-                    "responsive_n0_1"
+                    "responsive_n0_1",
+                    "j01_layout_n0"
                   ],
                   "children": [
                     {
@@ -72,7 +74,8 @@
                       "type": "container",
                       "styleRefs": [
                         "style_9",
-                        "responsive_n5"
+                        "responsive_n5",
+                        "j01_layout_n5"
                       ],
                       "children": [
                         {
@@ -81,14 +84,16 @@
                           "styleRefs": [
                             "style_10",
                             "responsive_n6",
-                            "layout_spacing_n6"
+                            "layout_spacing_n6",
+                            "j01_layout_n6"
                           ],
                           "children": [
                             {
                               "id": "n13",
                               "type": "form",
                               "styleRefs": [
-                                "accordion_wrap"
+                                "accordion_wrap",
+                                "j01_layout_n13"
                               ],
                               "children": [
                                 {
@@ -1266,7 +1271,8 @@
                                   "id": "data_continue",
                                   "type": "button",
                                   "styleRefs": [
-                                    "flow_btn"
+                                    "flow_btn",
+                                    "j01_layout_data_continue"
                                   ],
                                   "text": "Continuar"
                                 },
@@ -1274,7 +1280,8 @@
                                   "id": "data_back",
                                   "type": "button",
                                   "styleRefs": [
-                                    "flow_back"
+                                    "flow_back",
+                                    "j01_layout_data_back"
                                   ],
                                   "text": "Voltar"
                                 }
@@ -4321,6 +4328,75 @@
               "borderWidth": 1,
               "borderColor": "#dbe3ee",
               "padding": 12
+            },
+            "j01_layout_scroll_s0": {
+              "width": "100%",
+              "minWidth": 0,
+              "minHeight": 0,
+              "height": "auto",
+              "overflowY": "visible",
+              "overflowX": "visible",
+              "flexGrow": 0,
+              "flexShrink": 0
+            },
+            "j01_layout_n0": {
+              "width": "100%",
+              "minWidth": 0,
+              "height": "auto",
+              "minHeight": 0
+            },
+            "j01_layout_n5": {
+              "width": "100%",
+              "minWidth": 0,
+              "height": "auto",
+              "minHeight": 0
+            },
+            "j01_layout_n6": {
+              "width": "100%",
+              "maxWidth": 640,
+              "minWidth": 0,
+              "marginLeft": "auto",
+              "marginRight": "auto",
+              "paddingTop": 0,
+              "paddingRight": 0,
+              "paddingBottom": 0,
+              "paddingLeft": 0,
+              "responsive": [
+                {
+                  "minWidth": 700,
+                  "style": {
+                    "paddingTop": 20
+                  }
+                }
+              ]
+            },
+            "j01_layout_n13": {
+              "width": "100%",
+              "gap": 12
+            },
+            "j01_layout_data_continue": {
+              "minHeight": 54,
+              "borderRadius": 12,
+              "fontSize": 14,
+              "fontWeight": 800,
+              "width": "100%",
+              "height": "auto",
+              "paddingTop": 12,
+              "paddingBottom": 12,
+              "paddingLeft": 12,
+              "paddingRight": 12
+            },
+            "j01_layout_data_back": {
+              "minHeight": 54,
+              "borderRadius": 12,
+              "fontSize": 14,
+              "fontWeight": 800,
+              "width": "100%",
+              "height": "auto",
+              "paddingTop": 12,
+              "paddingBottom": 12,
+              "paddingLeft": 12,
+              "paddingRight": 12
             }
           }
         }
@@ -4544,7 +4620,7 @@
       "controle/04_Questionario/data.json",
       "prototipo/telas/compartilhadas/identification.json"
     ],
-    "situacao": "atualizado_documentalmente",
+    "situacao": "identificado_na_referencia",
     "jornadas": {
       "J01": [
         {
@@ -4732,54 +4808,11 @@
       "DEC-CAD-008",
       "DEC-CAD-011"
     ],
-    "divergencia_contrato_controle_prototipo": true,
-    "divergencia_nota": "Mudança aprovada de localização dos aceites; protótipo de execução ainda não sincronizado.",
+    "divergencia_contrato_controle_prototipo": false,
+    "divergencia_nota": null,
     "validacao_visual": "pendente",
     "validacao_funcional": "pendente",
     "observacao": "Estilos das capturas são observações na prévia; não são regras universais. Conteúdo da main foi conservado; refinamento futuro.",
-    "campos_divergentes_controle_prototipo": [],
-    "estrutura_por_estado": [
-      {
-        "estado": 0,
-        "nome": "Inicial",
-        "componentes": {
-          "header": [
-            {
-              "id": "shared_header_grid_s0_0_0",
-              "properties": {
-                "layoutRegion": "header",
-                "subtitle": "",
-                "showMenu": false,
-                "showNotifications": false
-              },
-              "conditions": []
-            }
-          ],
-          "title_header": [
-            {
-              "id": "shared_title_0",
-              "properties": {
-                "title": "Dados pessoais",
-                "layoutRegion": "title"
-              },
-              "conditions": []
-            }
-          ],
-          "menu_drawer": []
-        },
-        "layoutVariant": null,
-        "responsividade_declarada": {}
-      }
-    ],
-    "referencia_visual_inicial": "controle/05_Revisao_Visual/visualizador_jornadas/data/",
-    "padroes_normativos": {
-      "fonte": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
-      "decisoes": [
-        "DEC-NAV-001",
-        "DEC-NAV-003"
-      ],
-      "situacao": "definidos; aplicação individual conforme contexto"
-    },
-    "alteracao_aceites_20261214": "Alteração expressa do usuário em 2026-12-14: os aceites foram transferidos do cadastro comum para o onboarding especializado. Preservados versionamento, registro individual e ausência de marketing na V1. Aviso de tratamento inicial de dados no cadastro permanece a detalhar; não pressupõe aceite obrigatório dos documentos. Minutas jurídicas não vigentes; implementação funcional ainda pendente."
+    "campos_divergentes_controle_prototipo": []
   }
 }

@@ -41,42 +41,48 @@
             "id": "scroll_s0",
             "type": "scroll",
             "styleRefs": [
-              "style_1"
+              "style_1",
+              "j01_layout_scroll_s0"
             ],
             "children": [
               {
                 "id": "n0",
                 "type": "container",
                 "styleRefs": [
-                  "style_2"
+                  "style_2",
+                  "j01_layout_n0"
                 ],
                 "children": [
                   {
                     "id": "n5",
                     "type": "container",
                     "styleRefs": [
-                      "style_9"
+                      "style_9",
+                      "j01_layout_n5"
                     ],
                     "children": [
                       {
                         "id": "n6",
                         "type": "container",
                         "styleRefs": [
-                          "style_10"
+                          "style_10",
+                          "j01_layout_n6"
                         ],
                         "children": [
                           {
                             "id": "n7",
                             "type": "container",
                             "styleRefs": [
-                              "style_11"
+                              "style_11",
+                              "j01_layout_n7"
                             ],
                             "children": [
                               {
                                 "id": "n10",
                                 "type": "text",
                                 "styleRefs": [
-                                  "style_14"
+                                  "style_14",
+                                  "j01_layout_n10"
                                 ],
                                 "text": "Entre na sua conta",
                                 "properties": {
@@ -88,7 +94,8 @@
                                 "id": "n11",
                                 "type": "text",
                                 "styleRefs": [
-                                  "style_15"
+                                  "style_15",
+                                  "j01_layout_n11"
                                 ],
                                 "text": "Acesse sua jornada na plataforma."
                               }
@@ -98,7 +105,8 @@
                             "id": "n12",
                             "type": "form",
                             "styleRefs": [
-                              "style_16"
+                              "style_16",
+                              "j01_layout_n12"
                             ],
                             "children": [
                               {
@@ -189,7 +197,8 @@
                                 "id": "n20",
                                 "type": "button",
                                 "styleRefs": [
-                                  "style_21"
+                                  "style_21",
+                                  "j01_layout_n20"
                                 ],
                                 "text": "Entrar"
                               },
@@ -228,7 +237,8 @@
                                 "id": "n22",
                                 "type": "button",
                                 "styleRefs": [
-                                  "style_25"
+                                  "style_25",
+                                  "j01_layout_n22"
                                 ],
                                 "text": "Continuar com Google",
                                 "properties": {
@@ -239,7 +249,8 @@
                                 "id": "n23",
                                 "type": "button",
                                 "styleRefs": [
-                                  "style_25"
+                                  "style_25",
+                                  "j01_layout_n23"
                                 ],
                                 "text": "Continuar com Apple",
                                 "properties": {
@@ -265,7 +276,8 @@
                                     "id": "n26",
                                     "type": "button",
                                     "styleRefs": [
-                                      "style_28"
+                                      "style_28",
+                                      "j01_layout_n26"
                                     ],
                                     "text": "Criar uma conta"
                                   }
@@ -499,6 +511,133 @@
             "textAlign": "center",
             "fontSize": 12,
             "fontWeight": 700
+          },
+          "j01_layout_scroll_s0": {
+            "width": "100%",
+            "minWidth": 0,
+            "minHeight": 0,
+            "height": "auto",
+            "overflowY": "visible",
+            "overflowX": "visible",
+            "flexGrow": 0,
+            "flexShrink": 0
+          },
+          "j01_layout_n0": {
+            "width": "100%",
+            "minWidth": 0,
+            "height": "auto",
+            "minHeight": 0
+          },
+          "j01_layout_n5": {
+            "width": "100%",
+            "minWidth": 0,
+            "height": "auto",
+            "minHeight": 0
+          },
+          "j01_layout_n6": {
+            "width": "100%",
+            "maxWidth": 640,
+            "minWidth": 0,
+            "marginLeft": "auto",
+            "marginRight": "auto",
+            "paddingTop": 0,
+            "paddingRight": 0,
+            "paddingBottom": 0,
+            "paddingLeft": 0,
+            "responsive": [
+              {
+                "minWidth": 700,
+                "style": {
+                  "paddingTop": 20
+                }
+              }
+            ]
+          },
+          "j01_layout_n7": {
+            "marginTop": 0,
+            "marginRight": 0,
+            "marginBottom": 16,
+            "marginLeft": 0,
+            "textAlign": "left"
+          },
+          "j01_layout_n10": {
+            "fontSize": 27,
+            "fontWeight": 700,
+            "textAlign": "left",
+            "lineHeight": "1.2",
+            "width": "100%",
+            "marginTop": 0,
+            "marginBottom": 0
+          },
+          "j01_layout_n11": {
+            "textAlign": "left",
+            "marginTop": 8,
+            "fontSize": 14,
+            "block": true
+          },
+          "j01_layout_n12": {
+            "width": "100%",
+            "minWidth": 0,
+            "maxWidth": "100%",
+            "paddingTop": 18,
+            "paddingRight": 18,
+            "paddingBottom": 18,
+            "paddingLeft": 18,
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 18,
+            "backgroundColor": "#ffffff",
+            "shadow": [],
+            "responsive": [
+              {
+                "minWidth": 700,
+                "style": {
+                  "paddingTop": 24,
+                  "paddingRight": 24,
+                  "paddingBottom": 24,
+                  "paddingLeft": 24
+                }
+              }
+            ]
+          },
+          "j01_layout_n20": {
+            "minHeight": 54,
+            "borderRadius": 12,
+            "fontSize": 14,
+            "fontWeight": 800,
+            "width": "100%",
+            "height": "auto",
+            "paddingTop": 12,
+            "paddingBottom": 12,
+            "paddingLeft": 12,
+            "paddingRight": 12
+          },
+          "j01_layout_n22": {
+            "minHeight": 54,
+            "borderRadius": 12,
+            "fontSize": 14,
+            "fontWeight": 800,
+            "width": "100%",
+            "height": "auto",
+            "paddingTop": 12,
+            "paddingBottom": 12,
+            "paddingLeft": 12,
+            "paddingRight": 12
+          },
+          "j01_layout_n23": {
+            "minHeight": 54,
+            "borderRadius": 12,
+            "fontSize": 14,
+            "fontWeight": 800,
+            "width": "100%",
+            "height": "auto",
+            "paddingTop": 12,
+            "paddingBottom": 12,
+            "paddingLeft": 12,
+            "paddingRight": 12
+          },
+          "j01_layout_n26": {
+            "marginLeft": 4
           }
         }
       }
@@ -531,42 +670,48 @@
             "id": "scroll_s0",
             "type": "scroll",
             "styleRefs": [
-              "style_1"
+              "style_1",
+              "j01_layout_scroll_s0"
             ],
             "children": [
               {
                 "id": "n0",
                 "type": "container",
                 "styleRefs": [
-                  "style_2"
+                  "style_2",
+                  "j01_layout_n0"
                 ],
                 "children": [
                   {
                     "id": "n5",
                     "type": "container",
                     "styleRefs": [
-                      "style_9"
+                      "style_9",
+                      "j01_layout_n5"
                     ],
                     "children": [
                       {
                         "id": "n6",
                         "type": "container",
                         "styleRefs": [
-                          "style_10"
+                          "style_10",
+                          "j01_layout_n6"
                         ],
                         "children": [
                           {
                             "id": "n7",
                             "type": "container",
                             "styleRefs": [
-                              "style_11"
+                              "style_11",
+                              "j01_layout_n7"
                             ],
                             "children": [
                               {
                                 "id": "n10",
                                 "type": "text",
                                 "styleRefs": [
-                                  "style_14"
+                                  "style_14",
+                                  "j01_layout_n10"
                                 ],
                                 "text": "Entre na sua conta",
                                 "properties": {
@@ -578,7 +723,8 @@
                                 "id": "n11",
                                 "type": "text",
                                 "styleRefs": [
-                                  "style_15"
+                                  "style_15",
+                                  "j01_layout_n11"
                                 ],
                                 "text": "Acesse sua jornada na plataforma."
                               }
@@ -588,7 +734,8 @@
                             "id": "n12",
                             "type": "form",
                             "styleRefs": [
-                              "style_16"
+                              "style_16",
+                              "j01_layout_n12"
                             ],
                             "children": [
                               {
@@ -679,7 +826,8 @@
                                 "id": "n20",
                                 "type": "button",
                                 "styleRefs": [
-                                  "style_21"
+                                  "style_21",
+                                  "j01_layout_n20"
                                 ],
                                 "text": "Entrar"
                               },
@@ -718,7 +866,8 @@
                                 "id": "n22",
                                 "type": "button",
                                 "styleRefs": [
-                                  "style_25"
+                                  "style_25",
+                                  "j01_layout_n22"
                                 ],
                                 "text": "Continuar com Google",
                                 "properties": {
@@ -729,7 +878,8 @@
                                 "id": "n23",
                                 "type": "button",
                                 "styleRefs": [
-                                  "style_25"
+                                  "style_25",
+                                  "j01_layout_n23"
                                 ],
                                 "text": "Continuar com Apple",
                                 "properties": {
@@ -755,7 +905,8 @@
                                     "id": "n26",
                                     "type": "button",
                                     "styleRefs": [
-                                      "style_28"
+                                      "style_28",
+                                      "j01_layout_n26"
                                     ],
                                     "text": "Criar uma conta"
                                   }
@@ -1003,6 +1154,133 @@
             "textAlign": "center",
             "fontSize": 12,
             "fontWeight": 700
+          },
+          "j01_layout_scroll_s0": {
+            "width": "100%",
+            "minWidth": 0,
+            "minHeight": 0,
+            "height": "auto",
+            "overflowY": "visible",
+            "overflowX": "visible",
+            "flexGrow": 0,
+            "flexShrink": 0
+          },
+          "j01_layout_n0": {
+            "width": "100%",
+            "minWidth": 0,
+            "height": "auto",
+            "minHeight": 0
+          },
+          "j01_layout_n5": {
+            "width": "100%",
+            "minWidth": 0,
+            "height": "auto",
+            "minHeight": 0
+          },
+          "j01_layout_n6": {
+            "width": "100%",
+            "maxWidth": 640,
+            "minWidth": 0,
+            "marginLeft": "auto",
+            "marginRight": "auto",
+            "paddingTop": 0,
+            "paddingRight": 0,
+            "paddingBottom": 0,
+            "paddingLeft": 0,
+            "responsive": [
+              {
+                "minWidth": 700,
+                "style": {
+                  "paddingTop": 20
+                }
+              }
+            ]
+          },
+          "j01_layout_n7": {
+            "marginTop": 0,
+            "marginRight": 0,
+            "marginBottom": 16,
+            "marginLeft": 0,
+            "textAlign": "left"
+          },
+          "j01_layout_n10": {
+            "fontSize": 27,
+            "fontWeight": 700,
+            "textAlign": "left",
+            "lineHeight": "1.2",
+            "width": "100%",
+            "marginTop": 0,
+            "marginBottom": 0
+          },
+          "j01_layout_n11": {
+            "textAlign": "left",
+            "marginTop": 8,
+            "fontSize": 14,
+            "block": true
+          },
+          "j01_layout_n12": {
+            "width": "100%",
+            "minWidth": 0,
+            "maxWidth": "100%",
+            "paddingTop": 18,
+            "paddingRight": 18,
+            "paddingBottom": 18,
+            "paddingLeft": 18,
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 18,
+            "backgroundColor": "#ffffff",
+            "shadow": [],
+            "responsive": [
+              {
+                "minWidth": 700,
+                "style": {
+                  "paddingTop": 24,
+                  "paddingRight": 24,
+                  "paddingBottom": 24,
+                  "paddingLeft": 24
+                }
+              }
+            ]
+          },
+          "j01_layout_n20": {
+            "minHeight": 54,
+            "borderRadius": 12,
+            "fontSize": 14,
+            "fontWeight": 800,
+            "width": "100%",
+            "height": "auto",
+            "paddingTop": 12,
+            "paddingBottom": 12,
+            "paddingLeft": 12,
+            "paddingRight": 12
+          },
+          "j01_layout_n22": {
+            "minHeight": 54,
+            "borderRadius": 12,
+            "fontSize": 14,
+            "fontWeight": 800,
+            "width": "100%",
+            "height": "auto",
+            "paddingTop": 12,
+            "paddingBottom": 12,
+            "paddingLeft": 12,
+            "paddingRight": 12
+          },
+          "j01_layout_n23": {
+            "minHeight": 54,
+            "borderRadius": 12,
+            "fontSize": 14,
+            "fontWeight": 800,
+            "width": "100%",
+            "height": "auto",
+            "paddingTop": 12,
+            "paddingBottom": 12,
+            "paddingLeft": 12,
+            "paddingRight": 12
+          },
+          "j01_layout_n26": {
+            "marginLeft": 4
           }
         }
       }
@@ -1035,42 +1313,48 @@
             "id": "scroll_s0",
             "type": "scroll",
             "styleRefs": [
-              "style_1"
+              "style_1",
+              "j01_layout_scroll_s0"
             ],
             "children": [
               {
                 "id": "n0",
                 "type": "container",
                 "styleRefs": [
-                  "style_2"
+                  "style_2",
+                  "j01_layout_n0"
                 ],
                 "children": [
                   {
                     "id": "n5",
                     "type": "container",
                     "styleRefs": [
-                      "style_9"
+                      "style_9",
+                      "j01_layout_n5"
                     ],
                     "children": [
                       {
                         "id": "n6",
                         "type": "container",
                         "styleRefs": [
-                          "style_10"
+                          "style_10",
+                          "j01_layout_n6"
                         ],
                         "children": [
                           {
                             "id": "n7",
                             "type": "container",
                             "styleRefs": [
-                              "style_11"
+                              "style_11",
+                              "j01_layout_n7"
                             ],
                             "children": [
                               {
                                 "id": "n10",
                                 "type": "text",
                                 "styleRefs": [
-                                  "style_14"
+                                  "style_14",
+                                  "j01_layout_n10"
                                 ],
                                 "text": "Entre na sua conta",
                                 "properties": {
@@ -1082,7 +1366,8 @@
                                 "id": "n11",
                                 "type": "text",
                                 "styleRefs": [
-                                  "style_15"
+                                  "style_15",
+                                  "j01_layout_n11"
                                 ],
                                 "text": "Acesse sua jornada na plataforma."
                               }
@@ -1092,7 +1377,8 @@
                             "id": "n12",
                             "type": "form",
                             "styleRefs": [
-                              "style_16"
+                              "style_16",
+                              "j01_layout_n12"
                             ],
                             "children": [
                               {
@@ -1183,7 +1469,8 @@
                                 "id": "n20",
                                 "type": "button",
                                 "styleRefs": [
-                                  "style_21"
+                                  "style_21",
+                                  "j01_layout_n20"
                                 ],
                                 "text": "Entrar"
                               },
@@ -1222,7 +1509,8 @@
                                 "id": "n22",
                                 "type": "button",
                                 "styleRefs": [
-                                  "style_25"
+                                  "style_25",
+                                  "j01_layout_n22"
                                 ],
                                 "text": "Continuar com Google",
                                 "properties": {
@@ -1233,7 +1521,8 @@
                                 "id": "n23",
                                 "type": "button",
                                 "styleRefs": [
-                                  "style_25"
+                                  "style_25",
+                                  "j01_layout_n23"
                                 ],
                                 "text": "Continuar com Apple",
                                 "properties": {
@@ -1259,7 +1548,8 @@
                                     "id": "n26",
                                     "type": "button",
                                     "styleRefs": [
-                                      "style_28"
+                                      "style_28",
+                                      "j01_layout_n26"
                                     ],
                                     "text": "Criar uma conta"
                                   }
@@ -1515,6 +1805,133 @@
             "textAlign": "center",
             "fontSize": 12,
             "fontWeight": 700
+          },
+          "j01_layout_scroll_s0": {
+            "width": "100%",
+            "minWidth": 0,
+            "minHeight": 0,
+            "height": "auto",
+            "overflowY": "visible",
+            "overflowX": "visible",
+            "flexGrow": 0,
+            "flexShrink": 0
+          },
+          "j01_layout_n0": {
+            "width": "100%",
+            "minWidth": 0,
+            "height": "auto",
+            "minHeight": 0
+          },
+          "j01_layout_n5": {
+            "width": "100%",
+            "minWidth": 0,
+            "height": "auto",
+            "minHeight": 0
+          },
+          "j01_layout_n6": {
+            "width": "100%",
+            "maxWidth": 640,
+            "minWidth": 0,
+            "marginLeft": "auto",
+            "marginRight": "auto",
+            "paddingTop": 0,
+            "paddingRight": 0,
+            "paddingBottom": 0,
+            "paddingLeft": 0,
+            "responsive": [
+              {
+                "minWidth": 700,
+                "style": {
+                  "paddingTop": 20
+                }
+              }
+            ]
+          },
+          "j01_layout_n7": {
+            "marginTop": 0,
+            "marginRight": 0,
+            "marginBottom": 16,
+            "marginLeft": 0,
+            "textAlign": "left"
+          },
+          "j01_layout_n10": {
+            "fontSize": 27,
+            "fontWeight": 700,
+            "textAlign": "left",
+            "lineHeight": "1.2",
+            "width": "100%",
+            "marginTop": 0,
+            "marginBottom": 0
+          },
+          "j01_layout_n11": {
+            "textAlign": "left",
+            "marginTop": 8,
+            "fontSize": 14,
+            "block": true
+          },
+          "j01_layout_n12": {
+            "width": "100%",
+            "minWidth": 0,
+            "maxWidth": "100%",
+            "paddingTop": 18,
+            "paddingRight": 18,
+            "paddingBottom": 18,
+            "paddingLeft": 18,
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 18,
+            "backgroundColor": "#ffffff",
+            "shadow": [],
+            "responsive": [
+              {
+                "minWidth": 700,
+                "style": {
+                  "paddingTop": 24,
+                  "paddingRight": 24,
+                  "paddingBottom": 24,
+                  "paddingLeft": 24
+                }
+              }
+            ]
+          },
+          "j01_layout_n20": {
+            "minHeight": 54,
+            "borderRadius": 12,
+            "fontSize": 14,
+            "fontWeight": 800,
+            "width": "100%",
+            "height": "auto",
+            "paddingTop": 12,
+            "paddingBottom": 12,
+            "paddingLeft": 12,
+            "paddingRight": 12
+          },
+          "j01_layout_n22": {
+            "minHeight": 54,
+            "borderRadius": 12,
+            "fontSize": 14,
+            "fontWeight": 800,
+            "width": "100%",
+            "height": "auto",
+            "paddingTop": 12,
+            "paddingBottom": 12,
+            "paddingLeft": 12,
+            "paddingRight": 12
+          },
+          "j01_layout_n23": {
+            "minHeight": 54,
+            "borderRadius": 12,
+            "fontSize": 14,
+            "fontWeight": 800,
+            "width": "100%",
+            "height": "auto",
+            "paddingTop": 12,
+            "paddingBottom": 12,
+            "paddingLeft": 12,
+            "paddingRight": 12
+          },
+          "j01_layout_n26": {
+            "marginLeft": 4
           }
         }
       }
@@ -1547,42 +1964,48 @@
             "id": "scroll_s0",
             "type": "scroll",
             "styleRefs": [
-              "style_1"
+              "style_1",
+              "j01_layout_scroll_s0"
             ],
             "children": [
               {
                 "id": "n0",
                 "type": "container",
                 "styleRefs": [
-                  "style_2"
+                  "style_2",
+                  "j01_layout_n0"
                 ],
                 "children": [
                   {
                     "id": "n5",
                     "type": "container",
                     "styleRefs": [
-                      "style_9"
+                      "style_9",
+                      "j01_layout_n5"
                     ],
                     "children": [
                       {
                         "id": "n6",
                         "type": "container",
                         "styleRefs": [
-                          "style_10"
+                          "style_10",
+                          "j01_layout_n6"
                         ],
                         "children": [
                           {
                             "id": "n7",
                             "type": "container",
                             "styleRefs": [
-                              "style_11"
+                              "style_11",
+                              "j01_layout_n7"
                             ],
                             "children": [
                               {
                                 "id": "n10",
                                 "type": "text",
                                 "styleRefs": [
-                                  "style_14"
+                                  "style_14",
+                                  "j01_layout_n10"
                                 ],
                                 "text": "Entre na sua conta",
                                 "properties": {
@@ -1594,7 +2017,8 @@
                                 "id": "n11",
                                 "type": "text",
                                 "styleRefs": [
-                                  "style_15"
+                                  "style_15",
+                                  "j01_layout_n11"
                                 ],
                                 "text": "Acesse sua jornada na plataforma."
                               }
@@ -1604,7 +2028,8 @@
                             "id": "n12",
                             "type": "form",
                             "styleRefs": [
-                              "style_16"
+                              "style_16",
+                              "j01_layout_n12"
                             ],
                             "children": [
                               {
@@ -1695,7 +2120,8 @@
                                 "id": "n20",
                                 "type": "button",
                                 "styleRefs": [
-                                  "style_21"
+                                  "style_21",
+                                  "j01_layout_n20"
                                 ],
                                 "text": "Entrar"
                               },
@@ -1734,7 +2160,8 @@
                                 "id": "n22",
                                 "type": "button",
                                 "styleRefs": [
-                                  "style_25"
+                                  "style_25",
+                                  "j01_layout_n22"
                                 ],
                                 "text": "Continuar com Google",
                                 "properties": {
@@ -1745,7 +2172,8 @@
                                 "id": "n23",
                                 "type": "button",
                                 "styleRefs": [
-                                  "style_25"
+                                  "style_25",
+                                  "j01_layout_n23"
                                 ],
                                 "text": "Continuar com Apple",
                                 "properties": {
@@ -1771,7 +2199,8 @@
                                     "id": "n26",
                                     "type": "button",
                                     "styleRefs": [
-                                      "style_28"
+                                      "style_28",
+                                      "j01_layout_n26"
                                     ],
                                     "text": "Criar uma conta"
                                   }
@@ -2027,6 +2456,133 @@
             "textAlign": "center",
             "fontSize": 12,
             "fontWeight": 700
+          },
+          "j01_layout_scroll_s0": {
+            "width": "100%",
+            "minWidth": 0,
+            "minHeight": 0,
+            "height": "auto",
+            "overflowY": "visible",
+            "overflowX": "visible",
+            "flexGrow": 0,
+            "flexShrink": 0
+          },
+          "j01_layout_n0": {
+            "width": "100%",
+            "minWidth": 0,
+            "height": "auto",
+            "minHeight": 0
+          },
+          "j01_layout_n5": {
+            "width": "100%",
+            "minWidth": 0,
+            "height": "auto",
+            "minHeight": 0
+          },
+          "j01_layout_n6": {
+            "width": "100%",
+            "maxWidth": 640,
+            "minWidth": 0,
+            "marginLeft": "auto",
+            "marginRight": "auto",
+            "paddingTop": 0,
+            "paddingRight": 0,
+            "paddingBottom": 0,
+            "paddingLeft": 0,
+            "responsive": [
+              {
+                "minWidth": 700,
+                "style": {
+                  "paddingTop": 20
+                }
+              }
+            ]
+          },
+          "j01_layout_n7": {
+            "marginTop": 0,
+            "marginRight": 0,
+            "marginBottom": 16,
+            "marginLeft": 0,
+            "textAlign": "left"
+          },
+          "j01_layout_n10": {
+            "fontSize": 27,
+            "fontWeight": 700,
+            "textAlign": "left",
+            "lineHeight": "1.2",
+            "width": "100%",
+            "marginTop": 0,
+            "marginBottom": 0
+          },
+          "j01_layout_n11": {
+            "textAlign": "left",
+            "marginTop": 8,
+            "fontSize": 14,
+            "block": true
+          },
+          "j01_layout_n12": {
+            "width": "100%",
+            "minWidth": 0,
+            "maxWidth": "100%",
+            "paddingTop": 18,
+            "paddingRight": 18,
+            "paddingBottom": 18,
+            "paddingLeft": 18,
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 18,
+            "backgroundColor": "#ffffff",
+            "shadow": [],
+            "responsive": [
+              {
+                "minWidth": 700,
+                "style": {
+                  "paddingTop": 24,
+                  "paddingRight": 24,
+                  "paddingBottom": 24,
+                  "paddingLeft": 24
+                }
+              }
+            ]
+          },
+          "j01_layout_n20": {
+            "minHeight": 54,
+            "borderRadius": 12,
+            "fontSize": 14,
+            "fontWeight": 800,
+            "width": "100%",
+            "height": "auto",
+            "paddingTop": 12,
+            "paddingBottom": 12,
+            "paddingLeft": 12,
+            "paddingRight": 12
+          },
+          "j01_layout_n22": {
+            "minHeight": 54,
+            "borderRadius": 12,
+            "fontSize": 14,
+            "fontWeight": 800,
+            "width": "100%",
+            "height": "auto",
+            "paddingTop": 12,
+            "paddingBottom": 12,
+            "paddingLeft": 12,
+            "paddingRight": 12
+          },
+          "j01_layout_n23": {
+            "minHeight": 54,
+            "borderRadius": 12,
+            "fontSize": 14,
+            "fontWeight": 800,
+            "width": "100%",
+            "height": "auto",
+            "paddingTop": 12,
+            "paddingBottom": 12,
+            "paddingLeft": 12,
+            "paddingRight": 12
+          },
+          "j01_layout_n26": {
+            "marginLeft": 4
           }
         }
       }
@@ -2059,42 +2615,48 @@
             "id": "scroll_s0",
             "type": "scroll",
             "styleRefs": [
-              "style_1"
+              "style_1",
+              "j01_layout_scroll_s0"
             ],
             "children": [
               {
                 "id": "n0",
                 "type": "container",
                 "styleRefs": [
-                  "style_2"
+                  "style_2",
+                  "j01_layout_n0"
                 ],
                 "children": [
                   {
                     "id": "n5",
                     "type": "container",
                     "styleRefs": [
-                      "style_9"
+                      "style_9",
+                      "j01_layout_n5"
                     ],
                     "children": [
                       {
                         "id": "n6",
                         "type": "container",
                         "styleRefs": [
-                          "style_10"
+                          "style_10",
+                          "j01_layout_n6"
                         ],
                         "children": [
                           {
                             "id": "n7",
                             "type": "container",
                             "styleRefs": [
-                              "style_11"
+                              "style_11",
+                              "j01_layout_n7"
                             ],
                             "children": [
                               {
                                 "id": "n10",
                                 "type": "text",
                                 "styleRefs": [
-                                  "style_14"
+                                  "style_14",
+                                  "j01_layout_n10"
                                 ],
                                 "text": "Entre na sua conta",
                                 "properties": {
@@ -2106,7 +2668,8 @@
                                 "id": "n11",
                                 "type": "text",
                                 "styleRefs": [
-                                  "style_15"
+                                  "style_15",
+                                  "j01_layout_n11"
                                 ],
                                 "text": "Acesse sua jornada na plataforma."
                               }
@@ -2116,7 +2679,8 @@
                             "id": "n12",
                             "type": "form",
                             "styleRefs": [
-                              "style_16"
+                              "style_16",
+                              "j01_layout_n12"
                             ],
                             "children": [
                               {
@@ -2207,7 +2771,8 @@
                                 "id": "n20",
                                 "type": "button",
                                 "styleRefs": [
-                                  "style_21"
+                                  "style_21",
+                                  "j01_layout_n20"
                                 ],
                                 "text": "Entrar"
                               },
@@ -2246,7 +2811,8 @@
                                 "id": "n22",
                                 "type": "button",
                                 "styleRefs": [
-                                  "style_25"
+                                  "style_25",
+                                  "j01_layout_n22"
                                 ],
                                 "text": "Continuar com Google",
                                 "properties": {
@@ -2257,7 +2823,8 @@
                                 "id": "n23",
                                 "type": "button",
                                 "styleRefs": [
-                                  "style_25"
+                                  "style_25",
+                                  "j01_layout_n23"
                                 ],
                                 "text": "Continuar com Apple",
                                 "properties": {
@@ -2283,7 +2850,8 @@
                                     "id": "n26",
                                     "type": "button",
                                     "styleRefs": [
-                                      "style_28"
+                                      "style_28",
+                                      "j01_layout_n26"
                                     ],
                                     "text": "Criar uma conta"
                                   }
@@ -2539,6 +3107,133 @@
             "textAlign": "center",
             "fontSize": 12,
             "fontWeight": 700
+          },
+          "j01_layout_scroll_s0": {
+            "width": "100%",
+            "minWidth": 0,
+            "minHeight": 0,
+            "height": "auto",
+            "overflowY": "visible",
+            "overflowX": "visible",
+            "flexGrow": 0,
+            "flexShrink": 0
+          },
+          "j01_layout_n0": {
+            "width": "100%",
+            "minWidth": 0,
+            "height": "auto",
+            "minHeight": 0
+          },
+          "j01_layout_n5": {
+            "width": "100%",
+            "minWidth": 0,
+            "height": "auto",
+            "minHeight": 0
+          },
+          "j01_layout_n6": {
+            "width": "100%",
+            "maxWidth": 640,
+            "minWidth": 0,
+            "marginLeft": "auto",
+            "marginRight": "auto",
+            "paddingTop": 0,
+            "paddingRight": 0,
+            "paddingBottom": 0,
+            "paddingLeft": 0,
+            "responsive": [
+              {
+                "minWidth": 700,
+                "style": {
+                  "paddingTop": 20
+                }
+              }
+            ]
+          },
+          "j01_layout_n7": {
+            "marginTop": 0,
+            "marginRight": 0,
+            "marginBottom": 16,
+            "marginLeft": 0,
+            "textAlign": "left"
+          },
+          "j01_layout_n10": {
+            "fontSize": 27,
+            "fontWeight": 700,
+            "textAlign": "left",
+            "lineHeight": "1.2",
+            "width": "100%",
+            "marginTop": 0,
+            "marginBottom": 0
+          },
+          "j01_layout_n11": {
+            "textAlign": "left",
+            "marginTop": 8,
+            "fontSize": 14,
+            "block": true
+          },
+          "j01_layout_n12": {
+            "width": "100%",
+            "minWidth": 0,
+            "maxWidth": "100%",
+            "paddingTop": 18,
+            "paddingRight": 18,
+            "paddingBottom": 18,
+            "paddingLeft": 18,
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 18,
+            "backgroundColor": "#ffffff",
+            "shadow": [],
+            "responsive": [
+              {
+                "minWidth": 700,
+                "style": {
+                  "paddingTop": 24,
+                  "paddingRight": 24,
+                  "paddingBottom": 24,
+                  "paddingLeft": 24
+                }
+              }
+            ]
+          },
+          "j01_layout_n20": {
+            "minHeight": 54,
+            "borderRadius": 12,
+            "fontSize": 14,
+            "fontWeight": 800,
+            "width": "100%",
+            "height": "auto",
+            "paddingTop": 12,
+            "paddingBottom": 12,
+            "paddingLeft": 12,
+            "paddingRight": 12
+          },
+          "j01_layout_n22": {
+            "minHeight": 54,
+            "borderRadius": 12,
+            "fontSize": 14,
+            "fontWeight": 800,
+            "width": "100%",
+            "height": "auto",
+            "paddingTop": 12,
+            "paddingBottom": 12,
+            "paddingLeft": 12,
+            "paddingRight": 12
+          },
+          "j01_layout_n23": {
+            "minHeight": 54,
+            "borderRadius": 12,
+            "fontSize": 14,
+            "fontWeight": 800,
+            "width": "100%",
+            "height": "auto",
+            "paddingTop": 12,
+            "paddingBottom": 12,
+            "paddingLeft": 12,
+            "paddingRight": 12
+          },
+          "j01_layout_n26": {
+            "marginLeft": 4
           }
         }
       }
