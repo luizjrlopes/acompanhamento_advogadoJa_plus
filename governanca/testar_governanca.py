@@ -16,7 +16,7 @@ with tempfile.TemporaryDirectory() as tmp:
  f['ambientes']['controle'].update(status='validado',evidencia='Validador estrutural')
  ficha=Path(tmp)/'ficha.json';write(ficha,f);call(root,'registrar_alteracao.py',ficha);call(root,'validar_consistencia.py');assert len(read(root/'controle/06_Central_de_Evolucao/data.json')['evolution']['records'])>=2
  # Alter the catalogue only in the test copy: remove an existing screen and add a new ID, reusing shape for the synthetic fixture.
- p=root/'prototipo/dados/catalogo_telas.json';cat=read(p);source=cat['pages'][0];new=copy.deepcopy(read(root/'prototipo'/source['arquivo']));new['identity']['id']='teste_governanca';new['identity']['name']='Teste de governança';rel='telas/compartilhadas/teste_governanca.json';write(root/'prototipo'/rel,new);cat['pages']=[x for x in cat['pages'] if x['id']!=source['id']]+[{'id':'teste_governanca','grupo':source['grupo'],'arquivo':rel}];
+ p=root/'data/dados/catalogo_telas.json';cat=read(p);source=cat['pages'][0];new=copy.deepcopy(read(root/'data'/source['arquivo']));new['identity']['id']='teste_governanca';new['identity']['name']='Teste de governança';rel='telas/compartilhadas/teste_governanca.json';write(root/'data'/rel,new);cat['pages']=[x for x in cat['pages'] if x['id']!=source['id']]+[{'id':'teste_governanca','grupo':source['grupo'],'arquivo':rel}];
  for group,ids in cat['groups']:
   if source['id'] in ids:ids[ids.index(source['id'])]='teste_governanca'
  write(p,cat);plan=json.loads(call(root,'sincronizar.py'));assert plan['telasAdicionadas']==['teste_governanca'] and source['id'] in plan['telasExcluidas'];assert plan['regenerarPrevias'];assert call(root,'validar_consistencia.py',ok=False)

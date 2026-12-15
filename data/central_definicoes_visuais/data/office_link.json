@@ -1,0 +1,249 @@
+{
+  "id": "office_link",
+  "nome": "Vínculo com escritório",
+  "fonte": "data/telas/escritorio/office_link.json",
+  "rota": "/advogado/escritorio/vinculo/vinculo-com-escritorio",
+  "situacao": "Referência existente",
+  "descricao": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+  "regra": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-ESC-001: No onboarding, opções Criar meu escritório (se OAB validada) ou Agora não; depois, permitir criação ou ingresso exclusivamente mediante convite.\n- DEC-ESC-003: Cada advogado pode ter somente um vínculo ativo de escritório por vez, como proprietário, administrador ou integrante; todos com OAB validada.\n- DEC-ESC-004: Convite por número da OAB + UF (principal ou suplementar validada) e e-mail, válido por 72 horas a partir do envio; ingresso automático quando requisitos são atendidos dentro do prazo.\n- DEC-OAB-002: Permitir Home Advogado, edição do perfil, validação/correção, configurações, contratação de planos e Área Estudante com plano ativo; bloquear visibilidade na busca, Online, criação/recebimento de atendimentos e criação/ingresso em escritório.\n- DEC-ESC-002: Advogado com OAB validada pode criar escritório individual ou coletivo, físico ou exclusivamente digital; criação na plataforma não constitui sociedade formal.",
+  "proximo": "Consultar a sequência selecionada.",
+  "consolidacao_visual": {
+    "fontes": [
+      "controle/05_Revisao_Visual/visualizador_jornadas/data/",
+      "controle/02_Definicoes/data.json#/embedded-study/pages/office_link",
+      "controle/03_Central_de_Decisoes/data.json",
+      "controle/04_Questionario/data.json",
+      "prototipo/telas/escritorio/office_link.json"
+    ],
+    "situacao": "identificado_na_referencia",
+    "jornadas": {
+      "J08": [
+        {
+          "estado": 0,
+          "nome": "Vínculo com escritório",
+          "chave": "office_link:0",
+          "roteiro": "A10.01",
+          "passo": "A10.01.01"
+        },
+        {
+          "estado": 0,
+          "nome": "Vínculo com escritório",
+          "chave": "office_link:0",
+          "roteiro": "A11.01",
+          "passo": "A11.01.01"
+        },
+        {
+          "estado": 0,
+          "nome": "Vínculo com escritório",
+          "chave": "office_link:0",
+          "roteiro": "A11.02",
+          "passo": "A11.02.01"
+        },
+        {
+          "estado": 0,
+          "nome": "Vínculo com escritório",
+          "chave": "office_link:0",
+          "roteiro": "A11.03",
+          "passo": "A11.03.02"
+        }
+      ]
+    },
+    "padroes_compartilhados": [
+      "base",
+      "header",
+      "menu_drawer",
+      "title_header"
+    ],
+    "estados_controle": [
+      {
+        "id": 0,
+        "name": "Vínculo com escritório",
+        "conditions": [],
+        "structureRef": 0,
+        "navigationRef": 0
+      }
+    ],
+    "capturas_controle": [
+      {
+        "estado": 0,
+        "nome": "Vínculo com escritório",
+        "sha256_html": "65834e41826686cb122e790e6e0cc1d7130cc2dc4ce2875820a396fb2a2ed2a3",
+        "regioes": [
+          {
+            "elemento": "div",
+            "id": "base",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: 100%; min-width: 0px; min-height: 0px; position: relative; background-color: rgb(238, 242, 246);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 64px; padding: 10px 18px; align-items: center; gap: 10px; background-color: rgb(16, 35, 63); color: rgb(255, 255, 255); flex-shrink: 0;",
+            "papel": "banner",
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "button",
+            "id": "abrir_menu_s0_0_0",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 40px; height: 40px; flex-shrink: 0; position: relative; border-radius: 10px; background-color: rgba(255, 255, 255, 0.08); color: rgb(255, 255, 255); cursor: pointer;",
+            "papel": null,
+            "rotulo": "Abrir menu",
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 40px; padding: 9px 18px; align-items: center; flex-shrink: 0; background-color: rgb(255, 255, 255); border-bottom: 1px solid rgb(219, 227, 238);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "main_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; min-height: 0px; flex-grow: 1; flex-basis: 0%; overflow: hidden auto; padding: 20px 18px 24px; margin: 0px;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "footer_region",
+            "estilo_inline": "box-sizing: border-box; display: none; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "overlay_region",
+            "estilo_inline": "box-sizing: border-box; position: absolute; inset: 0px; z-index: 100; pointer-events: none;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          }
+        ],
+        "textos_encontrados": [
+          "AdvogadoJá",
+          "Plus",
+          "Advogado",
+          "2",
+          "Vínculo com escritório",
+          "Meu vínculo com escritório",
+          "O escritório é uma área adicional do advogado, não um novo perfil.",
+          "Atuação individual",
+          "Continue utilizando a área profissional sem criar um escritório.",
+          "Voltar ao início",
+          "Criar meu escritório",
+          "Cadastre o ambiente organizacional associado à sua conta.",
+          "Criar escritório",
+          "Convites recebidos",
+          "Consulte convites para integrar uma equipe.",
+          "Ver convite de exemplo"
+        ],
+        "fonte": "controle/05_Revisao_Visual/visualizador_jornadas/data/J08.json",
+        "chave": "office_link:0"
+      }
+    ],
+    "responsividade_declarada_controle": [],
+    "decisoes_aprovadas": [
+      "DEC-ESC-002",
+      "DEC-ESC-003"
+    ],
+    "divergencia_contrato_controle_prototipo": true,
+    "divergencia_nota": "1 campos diferentes; caminhos JSON registrados para revisão; a diferença não comprova impacto visual.",
+    "validacao_visual": "pendente",
+    "validacao_funcional": "pendente",
+    "observacao": "Estilos das capturas são observações na prévia; não são regras universais. Conteúdo da main foi conservado; refinamento futuro.",
+    "campos_divergentes_controle_prototipo": [
+      "/structure/0/elements/children/0/properties/notificationIcon"
+    ],
+    "estrutura_por_estado": [
+      {
+        "estado": 0,
+        "nome": "Vínculo com escritório",
+        "componentes": {
+          "header": [
+            {
+              "id": "shared_header_grid_s0_0",
+              "properties": {
+                "layoutRegion": "header",
+                "subtitle": {
+                  "ref": "context.profileLabel"
+                },
+                "showMenu": true,
+                "showNotifications": true,
+                "menuNodeRef": "abrir_menu_s0_0_0",
+                "notificationsNodeRef": "notificacoes_s0_0_2",
+                "notificationIcon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgY29sb3I9InJnYigyNTUsIDI1NSwgMjU1KSIgc3Ryb2tlPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIGZpbGw9Im5vbmUiPjxwYXRoIGQ9Ik0xOCA4YTYgNiAwIDAgMC0xMiAwYzAgNy0zIDctMyA5aDE4YzAtMi0zLTItMy05TTEwIDIxaDQiLz48L3N2Zz4=",
+                "notificationCount": {
+                  "ref": "context.notificationCount"
+                }
+              },
+              "conditions": []
+            }
+          ],
+          "title_header": [
+            {
+              "id": "shared_title_0",
+              "properties": {
+                "title": "Vínculo com escritório",
+                "layoutRegion": "title"
+              },
+              "conditions": []
+            }
+          ],
+          "menu_drawer": [
+            {
+              "id": "row_s0_menu",
+              "properties": {
+                "layoutRegion": "overlay",
+                "closeNodeRef": "fechar_menu_s0_menu_0",
+                "logout": {
+                  "label": "Sair",
+                  "nodeRef": "sair_s0_menu_1_3_0_0"
+                },
+                "version": "Versão: 1.0.55",
+                "emergency": {
+                  "label": "Disque 190",
+                  "nodeRef": "disque_190_s0_menu_1_3_1"
+                }
+              },
+              "conditions": []
+            }
+          ]
+        },
+        "layoutVariant": null,
+        "responsividade_declarada": {}
+      }
+    ],
+    "referencia_visual_inicial": "controle/05_Revisao_Visual/visualizador_jornadas/data/",
+    "padroes_normativos": {
+      "fonte": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+      "decisoes": [
+        "DEC-NAV-001",
+        "DEC-NAV-003"
+      ],
+      "situacao": "definidos; aplicação individual conforme contexto"
+    }
+  }
+}

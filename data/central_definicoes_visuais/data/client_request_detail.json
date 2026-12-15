@@ -1,0 +1,1423 @@
+{
+  "id": "client_request_detail",
+  "nome": "Detalhe da solicitação",
+  "fonte": "data/telas/cliente/client_request_detail.json",
+  "rota": "/cliente/solicitacoes/detalhe",
+  "situacao": "Referência existente",
+  "descricao": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+  "regra": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-SOL-001: Contato prioritário busca contato mais rápido, com prioridade na lista de pendências; Consultoria segue ordem cronológica normal no seu grupo. Nenhum tipo garante resposta imediata.\n- DEC-SOL-003: Um registro compartilhado com seis estados: Pendente, Aceita, Recusada, Cancelada, Encerrada e Expirada. Aceita equivale a atendimento em andamento, sem segunda ação.\n- DEC-SOL-004: Contato prioritário expira em 30 minutos; Consultoria em 24 horas. Sem aceite dentro do prazo, a solicitação pendente fica Expirada e permite novo envio.\n- DEC-SOL-006: Somente liberar canais mutuamente autorizados após aceite. Exigir pelo menos um canal em comum tanto no envio quanto no aceite; nunca selecionar automaticamente.\n- DEC-SOL-008: Motivo obrigatório e privado ao advogado responsável; cliente recebe aviso genérico e pode buscar outro profissional.\n- DEC-SOL-009: Qualquer parte encerra atendimento aceito de forma independente, com motivo e observação opcionais e privados.\n- DEC-SOL-011: Primeira operação válida confirmada pelo servidor prevalece.",
+  "proximo": "Consultar a sequência selecionada.",
+  "consolidacao_visual": {
+    "fontes": [
+      "controle/05_Revisao_Visual/visualizador_jornadas/data/",
+      "controle/02_Definicoes/data.json#/embedded-study/pages/client_request_detail",
+      "controle/03_Central_de_Decisoes/data.json",
+      "controle/04_Questionario/data.json",
+      "prototipo/telas/cliente/client_request_detail.json"
+    ],
+    "situacao": "identificado_na_referencia",
+    "jornadas": {
+      "J04": [
+        {
+          "estado": 0,
+          "nome": "Detalhe da solicitação · Pendente",
+          "chave": "client_request_detail:0",
+          "roteiro": "C04.01",
+          "passo": "C04.01.04"
+        },
+        {
+          "estado": 0,
+          "nome": "Detalhe da solicitação · Pendente",
+          "chave": "client_request_detail:0",
+          "roteiro": "C05.01",
+          "passo": "C05.01.02"
+        },
+        {
+          "estado": 1,
+          "nome": "Detalhe da solicitação · Aceita",
+          "chave": "client_request_detail:1",
+          "roteiro": "C06.02",
+          "passo": "C06.02.02"
+        },
+        {
+          "estado": 1,
+          "nome": "Detalhe da solicitação · Aceita",
+          "chave": "client_request_detail:1",
+          "roteiro": "C06.03",
+          "passo": "C06.03.02"
+        },
+        {
+          "estado": 0,
+          "nome": "Detalhe da solicitação · Pendente",
+          "chave": "client_request_detail:0",
+          "roteiro": "C07.01",
+          "passo": "C07.01.02"
+        },
+        {
+          "estado": 3,
+          "nome": "Detalhe da solicitação · Cancelada",
+          "chave": "client_request_detail:3",
+          "roteiro": "C07.01",
+          "passo": "C07.01.04"
+        },
+        {
+          "estado": 2,
+          "nome": "Detalhe da solicitação · Recusada",
+          "chave": "client_request_detail:2",
+          "roteiro": "C07.02",
+          "passo": "C07.02.01"
+        },
+        {
+          "estado": 1,
+          "nome": "Detalhe da solicitação · Aceita",
+          "chave": "client_request_detail:1",
+          "roteiro": "C08.01",
+          "passo": "C08.01.02"
+        },
+        {
+          "estado": 4,
+          "nome": "Detalhe da solicitação · Encerrada",
+          "chave": "client_request_detail:4",
+          "roteiro": "C08.01",
+          "passo": "C08.01.04"
+        },
+        {
+          "estado": 5,
+          "nome": "Detalhe da solicitação · Avaliada",
+          "chave": "client_request_detail:5",
+          "roteiro": "C08.01",
+          "passo": "C08.01.06"
+        },
+        {
+          "estado": 6,
+          "nome": "Detalhe da solicitação · Sem seleção",
+          "chave": "client_request_detail:6",
+          "roteiro": "estados-complementares",
+          "passo": "extra-14"
+        }
+      ],
+      "H01": [
+        {
+          "estado": 0,
+          "nome": "Detalhe da solicitação · Pendente",
+          "chave": "client_request_detail:0",
+          "roteiro": "H01.01",
+          "passo": "H01.01.04"
+        },
+        {
+          "estado": 1,
+          "nome": "Detalhe da solicitação · Aceita",
+          "chave": "client_request_detail:1",
+          "roteiro": "H01.01",
+          "passo": "H01.01.13"
+        },
+        {
+          "estado": 1,
+          "nome": "Detalhe da solicitação · Aceita",
+          "chave": "client_request_detail:1",
+          "roteiro": "H01.02",
+          "passo": "H01.02.06"
+        },
+        {
+          "estado": 4,
+          "nome": "Detalhe da solicitação · Encerrada",
+          "chave": "client_request_detail:4",
+          "roteiro": "H01.02",
+          "passo": "H01.02.08"
+        },
+        {
+          "estado": 5,
+          "nome": "Detalhe da solicitação · Avaliada",
+          "chave": "client_request_detail:5",
+          "roteiro": "H01.02",
+          "passo": "H01.02.10"
+        },
+        {
+          "estado": 2,
+          "nome": "Detalhe da solicitação · Recusada",
+          "chave": "client_request_detail:2",
+          "roteiro": "estados-complementares",
+          "passo": "extra-11"
+        },
+        {
+          "estado": 3,
+          "nome": "Detalhe da solicitação · Cancelada",
+          "chave": "client_request_detail:3",
+          "roteiro": "estados-complementares",
+          "passo": "extra-12"
+        },
+        {
+          "estado": 6,
+          "nome": "Detalhe da solicitação · Sem seleção",
+          "chave": "client_request_detail:6",
+          "roteiro": "estados-complementares",
+          "passo": "extra-13"
+        }
+      ]
+    },
+    "padroes_compartilhados": [
+      "base",
+      "header",
+      "menu_drawer",
+      "title_header"
+    ],
+    "estados_controle": [
+      {
+        "id": 0,
+        "name": "Detalhe da solicitação · Pendente",
+        "conditions": [
+          {
+            "ref": "context.entities.demo_ana_souza.status",
+            "in": [
+              "pending"
+            ]
+          }
+        ],
+        "structureRef": 0,
+        "navigationRef": 0
+      },
+      {
+        "id": 1,
+        "name": "Detalhe da solicitação · Aceita",
+        "conditions": [
+          {
+            "ref": "context.entities.demo_ana_souza.status",
+            "in": [
+              "accepted"
+            ]
+          }
+        ],
+        "structureRef": 1,
+        "navigationRef": 1
+      },
+      {
+        "id": 2,
+        "name": "Detalhe da solicitação · Recusada",
+        "conditions": [
+          {
+            "ref": "context.entities.demo_ana_souza.status",
+            "in": [
+              "refused"
+            ]
+          }
+        ],
+        "structureRef": 2,
+        "navigationRef": 2
+      },
+      {
+        "id": 3,
+        "name": "Detalhe da solicitação · Cancelada",
+        "conditions": [
+          {
+            "ref": "context.entities.demo_ana_souza.status",
+            "in": [
+              "canceled"
+            ]
+          }
+        ],
+        "structureRef": 3,
+        "navigationRef": 3
+      },
+      {
+        "id": 4,
+        "name": "Detalhe da solicitação · Encerrada",
+        "conditions": [
+          {
+            "ref": "context.entities.demo_ana_souza.status",
+            "in": [
+              "closed"
+            ]
+          }
+        ],
+        "structureRef": 4,
+        "navigationRef": 4
+      },
+      {
+        "id": 5,
+        "name": "Detalhe da solicitação · Avaliada",
+        "conditions": [
+          {
+            "ref": "context.entities.demo_ana_souza.status",
+            "in": [
+              "reviewed"
+            ]
+          }
+        ],
+        "structureRef": 5,
+        "navigationRef": 5
+      },
+      {
+        "id": 6,
+        "name": "Detalhe da solicitação · Sem seleção",
+        "conditions": [],
+        "structureRef": 6,
+        "navigationRef": 6
+      }
+    ],
+    "capturas_controle": [
+      {
+        "estado": 0,
+        "nome": "Detalhe da solicitação · Pendente",
+        "sha256_html": "b52b695df862f98e228d8537fcdf432167354e61b5669da5df7a64338da905dc",
+        "regioes": [
+          {
+            "elemento": "div",
+            "id": "base",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: 100%; min-width: 0px; min-height: 0px; position: relative; background-color: rgb(238, 242, 246);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 64px; padding: 10px 18px; align-items: center; gap: 10px; background-color: rgb(16, 35, 63); color: rgb(255, 255, 255); flex-shrink: 0;",
+            "papel": "banner",
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "button",
+            "id": "abrir_menu_s0_0_0",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 40px; height: 40px; flex-shrink: 0; position: relative; border-radius: 10px; background-color: rgba(255, 255, 255, 0.08); color: rgb(255, 255, 255); cursor: pointer;",
+            "papel": null,
+            "rotulo": "Abrir menu",
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 40px; padding: 9px 18px; align-items: center; flex-shrink: 0; background-color: rgb(255, 255, 255); border-bottom: 1px solid rgb(219, 227, 238);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "main_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; min-height: 0px; flex-grow: 1; flex-basis: 0%; overflow: hidden auto; padding: 20px 18px 24px; margin: 0px;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "base",
+            "estilo_inline": "box-sizing: border-box; font-size: 16px; line-height: normal; color: rgb(0, 0, 0); font-family: Inter, \"Segoe UI\", Arial, sans-serif; text-align: start; object-fit: fill; object-position: 50% 50%; text-overflow: clip; list-style-type: disc; font-weight: 400; width: 100%; min-width: 0px; max-width: 100%;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "footer_region",
+            "estilo_inline": "box-sizing: border-box; display: none; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "overlay_region",
+            "estilo_inline": "box-sizing: border-box; position: absolute; inset: 0px; z-index: 100; pointer-events: none;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          }
+        ],
+        "textos_encontrados": [
+          "AdvogadoJá",
+          "Plus",
+          "Cliente",
+          "2",
+          "Detalhe da solicitação",
+          "Área",
+          "Criminal",
+          "Status",
+          "Pendente",
+          "Profissional",
+          "Dra. Ana Souza",
+          "Resumo enviado pelo Cliente para triagem de contato.",
+          "Suporte",
+          "Cancelar solicitação"
+        ],
+        "fonte": "controle/05_Revisao_Visual/visualizador_jornadas/data/J04.json",
+        "chave": "client_request_detail:0"
+      },
+      {
+        "estado": 1,
+        "nome": "Detalhe da solicitação · Aceita",
+        "sha256_html": "d3b7b01725743e6bf622f8bdb63add39290a3dff55a652b2f765b37723ec35e6",
+        "regioes": [
+          {
+            "elemento": "div",
+            "id": "base",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: 100%; min-width: 0px; min-height: 0px; position: relative; background-color: rgb(238, 242, 246);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 64px; padding: 10px 18px; align-items: center; gap: 10px; background-color: rgb(16, 35, 63); color: rgb(255, 255, 255); flex-shrink: 0;",
+            "papel": "banner",
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "button",
+            "id": "abrir_menu_s1_0_0",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 40px; height: 40px; flex-shrink: 0; position: relative; border-radius: 10px; background-color: rgba(255, 255, 255, 0.08); color: rgb(255, 255, 255); cursor: pointer;",
+            "papel": null,
+            "rotulo": "Abrir menu",
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 40px; padding: 9px 18px; align-items: center; flex-shrink: 0; background-color: rgb(255, 255, 255); border-bottom: 1px solid rgb(219, 227, 238);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "main_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; min-height: 0px; flex-grow: 1; flex-basis: 0%; overflow: hidden auto; padding: 20px 18px 24px; margin: 0px;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "base",
+            "estilo_inline": "box-sizing: border-box; font-size: 16px; line-height: normal; color: rgb(0, 0, 0); font-family: Inter, \"Segoe UI\", Arial, sans-serif; text-align: start; object-fit: fill; object-position: 50% 50%; text-overflow: clip; list-style-type: disc; font-weight: 400; width: 100%; min-width: 0px; max-width: 100%;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "footer_region",
+            "estilo_inline": "box-sizing: border-box; display: none; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "overlay_region",
+            "estilo_inline": "box-sizing: border-box; position: absolute; inset: 0px; z-index: 100; pointer-events: none;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          }
+        ],
+        "textos_encontrados": [
+          "AdvogadoJá",
+          "Plus",
+          "Cliente",
+          "2",
+          "Detalhe da solicitação",
+          "Área",
+          "Criminal",
+          "Status",
+          "Contato liberado",
+          "Profissional",
+          "Dra. Ana Souza",
+          "Resumo enviado pelo Cliente para triagem de contato.",
+          "WhatsApp",
+          "Suporte",
+          "Encerrar solicitação",
+          "Ligar para o profissional"
+        ],
+        "fonte": "controle/05_Revisao_Visual/visualizador_jornadas/data/J04.json",
+        "chave": "client_request_detail:1"
+      },
+      {
+        "estado": 3,
+        "nome": "Detalhe da solicitação · Cancelada",
+        "sha256_html": "4197022d8dece34036e1b49a148e20dd127386e0fade90140b9119bd71ef9ee6",
+        "regioes": [
+          {
+            "elemento": "div",
+            "id": "base",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: 100%; min-width: 0px; min-height: 0px; position: relative; background-color: rgb(238, 242, 246);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 64px; padding: 10px 18px; align-items: center; gap: 10px; background-color: rgb(16, 35, 63); color: rgb(255, 255, 255); flex-shrink: 0;",
+            "papel": "banner",
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "button",
+            "id": "abrir_menu_s3_0_0",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 40px; height: 40px; flex-shrink: 0; position: relative; border-radius: 10px; background-color: rgba(255, 255, 255, 0.08); color: rgb(255, 255, 255); cursor: pointer;",
+            "papel": null,
+            "rotulo": "Abrir menu",
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 40px; padding: 9px 18px; align-items: center; flex-shrink: 0; background-color: rgb(255, 255, 255); border-bottom: 1px solid rgb(219, 227, 238);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "main_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; min-height: 0px; flex-grow: 1; flex-basis: 0%; overflow: hidden auto; padding: 20px 18px 24px; margin: 0px;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "base",
+            "estilo_inline": "box-sizing: border-box; font-size: 16px; line-height: normal; color: rgb(0, 0, 0); font-family: Inter, \"Segoe UI\", Arial, sans-serif; text-align: start; object-fit: fill; object-position: 50% 50%; text-overflow: clip; list-style-type: disc; font-weight: 400; width: 100%; min-width: 0px; max-width: 100%;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "footer_region",
+            "estilo_inline": "box-sizing: border-box; display: none; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "overlay_region",
+            "estilo_inline": "box-sizing: border-box; position: absolute; inset: 0px; z-index: 100; pointer-events: none;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          }
+        ],
+        "textos_encontrados": [
+          "AdvogadoJá",
+          "Plus",
+          "Cliente",
+          "2",
+          "Detalhe da solicitação",
+          "Área",
+          "Criminal",
+          "Status",
+          "Cancelada",
+          "Profissional",
+          "Dra. Ana Souza",
+          "Resumo enviado pelo Cliente para triagem de contato.",
+          "Suporte"
+        ],
+        "fonte": "controle/05_Revisao_Visual/visualizador_jornadas/data/J04.json",
+        "chave": "client_request_detail:3"
+      },
+      {
+        "estado": 2,
+        "nome": "Detalhe da solicitação · Recusada",
+        "sha256_html": "7ecd8e3933c297a97c25b07d9b502cd72f2fc758b86102fe1a1d1266962e8cbf",
+        "regioes": [
+          {
+            "elemento": "div",
+            "id": "base",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: 100%; min-width: 0px; min-height: 0px; position: relative; background-color: rgb(238, 242, 246);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 64px; padding: 10px 18px; align-items: center; gap: 10px; background-color: rgb(16, 35, 63); color: rgb(255, 255, 255); flex-shrink: 0;",
+            "papel": "banner",
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "button",
+            "id": "abrir_menu_s2_0_0",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 40px; height: 40px; flex-shrink: 0; position: relative; border-radius: 10px; background-color: rgba(255, 255, 255, 0.08); color: rgb(255, 255, 255); cursor: pointer;",
+            "papel": null,
+            "rotulo": "Abrir menu",
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 40px; padding: 9px 18px; align-items: center; flex-shrink: 0; background-color: rgb(255, 255, 255); border-bottom: 1px solid rgb(219, 227, 238);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "main_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; min-height: 0px; flex-grow: 1; flex-basis: 0%; overflow: hidden auto; padding: 20px 18px 24px; margin: 0px;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "base",
+            "estilo_inline": "box-sizing: border-box; font-size: 16px; line-height: normal; color: rgb(0, 0, 0); font-family: Inter, \"Segoe UI\", Arial, sans-serif; text-align: start; object-fit: fill; object-position: 50% 50%; text-overflow: clip; list-style-type: disc; font-weight: 400; width: 100%; min-width: 0px; max-width: 100%;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "footer_region",
+            "estilo_inline": "box-sizing: border-box; display: none; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "overlay_region",
+            "estilo_inline": "box-sizing: border-box; position: absolute; inset: 0px; z-index: 100; pointer-events: none;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          }
+        ],
+        "textos_encontrados": [
+          "AdvogadoJá",
+          "Plus",
+          "Cliente",
+          "2",
+          "Detalhe da solicitação",
+          "Área",
+          "Criminal",
+          "Status",
+          "Recusada",
+          "Profissional",
+          "Dra. Ana Souza",
+          "Resumo enviado pelo Cliente para triagem de contato.",
+          "Suporte"
+        ],
+        "fonte": "controle/05_Revisao_Visual/visualizador_jornadas/data/J04.json",
+        "chave": "client_request_detail:2"
+      },
+      {
+        "estado": 4,
+        "nome": "Detalhe da solicitação · Encerrada",
+        "sha256_html": "0c11dc9f50de43f13da7979605a09a3e5e8eaf36c7df9bb826bf362762b3872e",
+        "regioes": [
+          {
+            "elemento": "div",
+            "id": "base",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: 100%; min-width: 0px; min-height: 0px; position: relative; background-color: rgb(238, 242, 246);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 64px; padding: 10px 18px; align-items: center; gap: 10px; background-color: rgb(16, 35, 63); color: rgb(255, 255, 255); flex-shrink: 0;",
+            "papel": "banner",
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "button",
+            "id": "abrir_menu_s4_0_0",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 40px; height: 40px; flex-shrink: 0; position: relative; border-radius: 10px; background-color: rgba(255, 255, 255, 0.08); color: rgb(255, 255, 255); cursor: pointer;",
+            "papel": null,
+            "rotulo": "Abrir menu",
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 40px; padding: 9px 18px; align-items: center; flex-shrink: 0; background-color: rgb(255, 255, 255); border-bottom: 1px solid rgb(219, 227, 238);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "main_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; min-height: 0px; flex-grow: 1; flex-basis: 0%; overflow: hidden auto; padding: 20px 18px 24px; margin: 0px;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "base",
+            "estilo_inline": "box-sizing: border-box; font-size: 16px; line-height: normal; color: rgb(0, 0, 0); font-family: Inter, \"Segoe UI\", Arial, sans-serif; text-align: start; object-fit: fill; object-position: 50% 50%; text-overflow: clip; list-style-type: disc; font-weight: 400; width: 100%; min-width: 0px; max-width: 100%;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "footer_region",
+            "estilo_inline": "box-sizing: border-box; display: none; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "overlay_region",
+            "estilo_inline": "box-sizing: border-box; position: absolute; inset: 0px; z-index: 100; pointer-events: none;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          }
+        ],
+        "textos_encontrados": [
+          "AdvogadoJá",
+          "Plus",
+          "Cliente",
+          "2",
+          "Detalhe da solicitação",
+          "Área",
+          "Criminal",
+          "Status",
+          "Encerrada",
+          "Profissional",
+          "Dra. Ana Souza",
+          "Resumo enviado pelo Cliente para triagem de contato.",
+          "Suporte",
+          "Avaliar atendimento"
+        ],
+        "fonte": "controle/05_Revisao_Visual/visualizador_jornadas/data/J04.json",
+        "chave": "client_request_detail:4"
+      },
+      {
+        "estado": 5,
+        "nome": "Detalhe da solicitação · Avaliada",
+        "sha256_html": "1b6754b71d24c6b46a0733cb48023739ac9aa26077fdf2a227003565b70594c2",
+        "regioes": [
+          {
+            "elemento": "div",
+            "id": "base",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: 100%; min-width: 0px; min-height: 0px; position: relative; background-color: rgb(238, 242, 246);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 64px; padding: 10px 18px; align-items: center; gap: 10px; background-color: rgb(16, 35, 63); color: rgb(255, 255, 255); flex-shrink: 0;",
+            "papel": "banner",
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "button",
+            "id": "abrir_menu_s5_0_0",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 40px; height: 40px; flex-shrink: 0; position: relative; border-radius: 10px; background-color: rgba(255, 255, 255, 0.08); color: rgb(255, 255, 255); cursor: pointer;",
+            "papel": null,
+            "rotulo": "Abrir menu",
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 40px; padding: 9px 18px; align-items: center; flex-shrink: 0; background-color: rgb(255, 255, 255); border-bottom: 1px solid rgb(219, 227, 238);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "main_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; min-height: 0px; flex-grow: 1; flex-basis: 0%; overflow: hidden auto; padding: 20px 18px 24px; margin: 0px;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "base",
+            "estilo_inline": "box-sizing: border-box; font-size: 16px; line-height: normal; color: rgb(0, 0, 0); font-family: Inter, \"Segoe UI\", Arial, sans-serif; text-align: start; object-fit: fill; object-position: 50% 50%; text-overflow: clip; list-style-type: disc; font-weight: 400; width: 100%; min-width: 0px; max-width: 100%;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "footer_region",
+            "estilo_inline": "box-sizing: border-box; display: none; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "overlay_region",
+            "estilo_inline": "box-sizing: border-box; position: absolute; inset: 0px; z-index: 100; pointer-events: none;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          }
+        ],
+        "textos_encontrados": [
+          "AdvogadoJá",
+          "Plus",
+          "Cliente",
+          "2",
+          "Detalhe da solicitação",
+          "Área",
+          "Criminal",
+          "Status",
+          "Avaliada",
+          "Profissional",
+          "Dra. Ana Souza",
+          "Resumo enviado pelo Cliente para triagem de contato.",
+          "Avaliação registrada",
+          "Avaliação geral: 5 · Clareza: 4 · Tempo de resposta: 5",
+          "Exemplo de avaliação",
+          "Suporte"
+        ],
+        "fonte": "controle/05_Revisao_Visual/visualizador_jornadas/data/J04.json",
+        "chave": "client_request_detail:5"
+      },
+      {
+        "estado": 6,
+        "nome": "Detalhe da solicitação · Sem seleção",
+        "sha256_html": "18cdb289521d9d324c28b503042d79d649a204d6599e85ab220d7c2bdf60ece2",
+        "regioes": [
+          {
+            "elemento": "div",
+            "id": "base",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: 100%; min-width: 0px; min-height: 0px; position: relative; background-color: rgb(238, 242, 246);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 64px; padding: 10px 18px; align-items: center; gap: 10px; background-color: rgb(16, 35, 63); color: rgb(255, 255, 255); flex-shrink: 0;",
+            "papel": "banner",
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "button",
+            "id": "abrir_menu_s6_0_0",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 40px; height: 40px; flex-shrink: 0; position: relative; border-radius: 10px; background-color: rgba(255, 255, 255, 0.08); color: rgb(255, 255, 255); cursor: pointer;",
+            "papel": null,
+            "rotulo": "Abrir menu",
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 40px; padding: 9px 18px; align-items: center; flex-shrink: 0; background-color: rgb(255, 255, 255); border-bottom: 1px solid rgb(219, 227, 238);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "main_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; min-height: 0px; flex-grow: 1; flex-basis: 0%; overflow: hidden auto; padding: 20px 18px 24px; margin: 0px;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "base",
+            "estilo_inline": "box-sizing: border-box; font-size: 16px; line-height: normal; color: rgb(0, 0, 0); font-family: Inter, \"Segoe UI\", Arial, sans-serif; text-align: start; object-fit: fill; object-position: 50% 50%; text-overflow: clip; list-style-type: disc; font-weight: 400; width: 100%; min-width: 0px; max-width: 100%;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "footer_region",
+            "estilo_inline": "box-sizing: border-box; display: none; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "overlay_region",
+            "estilo_inline": "box-sizing: border-box; position: absolute; inset: 0px; z-index: 100; pointer-events: none;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          }
+        ],
+        "textos_encontrados": [
+          "AdvogadoJá",
+          "Plus",
+          "Cliente",
+          "2",
+          "Detalhe da solicitação",
+          "Nenhuma solicitação selecionada."
+        ],
+        "fonte": "controle/05_Revisao_Visual/visualizador_jornadas/data/J04.json",
+        "chave": "client_request_detail:6"
+      }
+    ],
+    "responsividade_declarada_controle": [],
+    "decisoes_aprovadas": [
+      "DEC-SOL-001",
+      "DEC-SOL-003",
+      "DEC-SOL-004",
+      "DEC-SOL-006",
+      "DEC-SOL-008",
+      "DEC-SOL-009",
+      "DEC-SOL-011"
+    ],
+    "divergencia_contrato_controle_prototipo": true,
+    "divergencia_nota": "7 campos diferentes; caminhos JSON registrados para revisão; a diferença não comprova impacto visual.",
+    "validacao_visual": "pendente",
+    "validacao_funcional": "pendente",
+    "observacao": "Estilos das capturas são observações na prévia; não são regras universais. Conteúdo da main foi conservado; refinamento futuro.",
+    "campos_divergentes_controle_prototipo": [
+      "/structure/0/elements/children/0/properties/notificationIcon",
+      "/structure/1/elements/children/0/properties/notificationIcon",
+      "/structure/2/elements/children/0/properties/notificationIcon",
+      "/structure/3/elements/children/0/properties/notificationIcon",
+      "/structure/4/elements/children/0/properties/notificationIcon",
+      "/structure/5/elements/children/0/properties/notificationIcon",
+      "/structure/6/elements/children/0/properties/notificationIcon"
+    ],
+    "estrutura_por_estado": [
+      {
+        "estado": 0,
+        "nome": "Detalhe da solicitação · Pendente",
+        "componentes": {
+          "header": [
+            {
+              "id": "shared_header_grid_s0_0",
+              "properties": {
+                "layoutRegion": "header",
+                "subtitle": {
+                  "ref": "context.profileLabel"
+                },
+                "showMenu": true,
+                "showNotifications": true,
+                "menuNodeRef": "abrir_menu_s0_0_0",
+                "notificationsNodeRef": "notificacoes_s0_0_2",
+                "notificationIcon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgY29sb3I9InJnYigyNTUsIDI1NSwgMjU1KSIgc3Ryb2tlPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIGZpbGw9Im5vbmUiPjxwYXRoIGQ9Ik0xOCA4YTYgNiAwIDAgMC0xMiAwYzAgNy0zIDctMyA5aDE4YzAtMi0zLTItMy05TTEwIDIxaDQiLz48L3N2Zz4=",
+                "notificationCount": {
+                  "ref": "context.notificationCount"
+                }
+              },
+              "conditions": []
+            }
+          ],
+          "title_header": [
+            {
+              "id": "shared_title_0",
+              "properties": {
+                "title": "Detalhe da solicitação",
+                "layoutRegion": "title"
+              },
+              "conditions": []
+            }
+          ],
+          "menu_drawer": [
+            {
+              "id": "row_s0_menu",
+              "properties": {
+                "layoutRegion": "overlay",
+                "closeNodeRef": "fechar_menu_s0_menu_0",
+                "logout": {
+                  "label": "Sair",
+                  "nodeRef": "sair_s0_menu_1_2_0_0"
+                },
+                "version": "Versão: 1.0.55",
+                "emergency": {
+                  "label": "Disque 190",
+                  "nodeRef": "disque_190_s0_menu_1_2_1"
+                }
+              },
+              "conditions": []
+            }
+          ]
+        },
+        "layoutVariant": null,
+        "responsividade_declarada": {}
+      },
+      {
+        "estado": 1,
+        "nome": "Detalhe da solicitação · Aceita",
+        "componentes": {
+          "header": [
+            {
+              "id": "shared_header_grid_s1_0",
+              "properties": {
+                "layoutRegion": "header",
+                "subtitle": {
+                  "ref": "context.profileLabel"
+                },
+                "showMenu": true,
+                "showNotifications": true,
+                "menuNodeRef": "abrir_menu_s1_0_0",
+                "notificationsNodeRef": "notificacoes_s1_0_2",
+                "notificationIcon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgY29sb3I9InJnYigyNTUsIDI1NSwgMjU1KSIgc3Ryb2tlPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIGZpbGw9Im5vbmUiPjxwYXRoIGQ9Ik0xOCA4YTYgNiAwIDAgMC0xMiAwYzAgNy0zIDctMyA5aDE4YzAtMi0zLTItMy05TTEwIDIxaDQiLz48L3N2Zz4=",
+                "notificationCount": {
+                  "ref": "context.notificationCount"
+                }
+              },
+              "conditions": []
+            }
+          ],
+          "title_header": [
+            {
+              "id": "shared_title_1",
+              "properties": {
+                "title": "Detalhe da solicitação",
+                "layoutRegion": "title"
+              },
+              "conditions": []
+            }
+          ],
+          "menu_drawer": [
+            {
+              "id": "row_s1_menu",
+              "properties": {
+                "layoutRegion": "overlay",
+                "closeNodeRef": "fechar_menu_s1_menu_0",
+                "logout": {
+                  "label": "Sair",
+                  "nodeRef": "sair_s1_menu_1_2_0_0"
+                },
+                "version": "Versão: 1.0.55",
+                "emergency": {
+                  "label": "Disque 190",
+                  "nodeRef": "disque_190_s1_menu_1_2_1"
+                }
+              },
+              "conditions": []
+            }
+          ]
+        },
+        "layoutVariant": null,
+        "responsividade_declarada": {}
+      },
+      {
+        "estado": 2,
+        "nome": "Detalhe da solicitação · Recusada",
+        "componentes": {
+          "header": [
+            {
+              "id": "shared_header_grid_s2_0",
+              "properties": {
+                "layoutRegion": "header",
+                "subtitle": {
+                  "ref": "context.profileLabel"
+                },
+                "showMenu": true,
+                "showNotifications": true,
+                "menuNodeRef": "abrir_menu_s2_0_0",
+                "notificationsNodeRef": "notificacoes_s2_0_2",
+                "notificationIcon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgY29sb3I9InJnYigyNTUsIDI1NSwgMjU1KSIgc3Ryb2tlPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIGZpbGw9Im5vbmUiPjxwYXRoIGQ9Ik0xOCA4YTYgNiAwIDAgMC0xMiAwYzAgNy0zIDctMyA5aDE4YzAtMi0zLTItMy05TTEwIDIxaDQiLz48L3N2Zz4=",
+                "notificationCount": {
+                  "ref": "context.notificationCount"
+                }
+              },
+              "conditions": []
+            }
+          ],
+          "title_header": [
+            {
+              "id": "shared_title_2",
+              "properties": {
+                "title": "Detalhe da solicitação",
+                "layoutRegion": "title"
+              },
+              "conditions": []
+            }
+          ],
+          "menu_drawer": [
+            {
+              "id": "row_s2_menu",
+              "properties": {
+                "layoutRegion": "overlay",
+                "closeNodeRef": "fechar_menu_s2_menu_0",
+                "logout": {
+                  "label": "Sair",
+                  "nodeRef": "sair_s2_menu_1_2_0_0"
+                },
+                "version": "Versão: 1.0.55",
+                "emergency": {
+                  "label": "Disque 190",
+                  "nodeRef": "disque_190_s2_menu_1_2_1"
+                }
+              },
+              "conditions": []
+            }
+          ]
+        },
+        "layoutVariant": null,
+        "responsividade_declarada": {}
+      },
+      {
+        "estado": 3,
+        "nome": "Detalhe da solicitação · Cancelada",
+        "componentes": {
+          "header": [
+            {
+              "id": "shared_header_grid_s3_0",
+              "properties": {
+                "layoutRegion": "header",
+                "subtitle": {
+                  "ref": "context.profileLabel"
+                },
+                "showMenu": true,
+                "showNotifications": true,
+                "menuNodeRef": "abrir_menu_s3_0_0",
+                "notificationsNodeRef": "notificacoes_s3_0_2",
+                "notificationIcon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgY29sb3I9InJnYigyNTUsIDI1NSwgMjU1KSIgc3Ryb2tlPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIGZpbGw9Im5vbmUiPjxwYXRoIGQ9Ik0xOCA4YTYgNiAwIDAgMC0xMiAwYzAgNy0zIDctMyA5aDE4YzAtMi0zLTItMy05TTEwIDIxaDQiLz48L3N2Zz4=",
+                "notificationCount": {
+                  "ref": "context.notificationCount"
+                }
+              },
+              "conditions": []
+            }
+          ],
+          "title_header": [
+            {
+              "id": "shared_title_3",
+              "properties": {
+                "title": "Detalhe da solicitação",
+                "layoutRegion": "title"
+              },
+              "conditions": []
+            }
+          ],
+          "menu_drawer": [
+            {
+              "id": "row_s3_menu",
+              "properties": {
+                "layoutRegion": "overlay",
+                "closeNodeRef": "fechar_menu_s3_menu_0",
+                "logout": {
+                  "label": "Sair",
+                  "nodeRef": "sair_s3_menu_1_2_0_0"
+                },
+                "version": "Versão: 1.0.55",
+                "emergency": {
+                  "label": "Disque 190",
+                  "nodeRef": "disque_190_s3_menu_1_2_1"
+                }
+              },
+              "conditions": []
+            }
+          ]
+        },
+        "layoutVariant": null,
+        "responsividade_declarada": {}
+      },
+      {
+        "estado": 4,
+        "nome": "Detalhe da solicitação · Encerrada",
+        "componentes": {
+          "header": [
+            {
+              "id": "shared_header_grid_s4_0",
+              "properties": {
+                "layoutRegion": "header",
+                "subtitle": {
+                  "ref": "context.profileLabel"
+                },
+                "showMenu": true,
+                "showNotifications": true,
+                "menuNodeRef": "abrir_menu_s4_0_0",
+                "notificationsNodeRef": "notificacoes_s4_0_2",
+                "notificationIcon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgY29sb3I9InJnYigyNTUsIDI1NSwgMjU1KSIgc3Ryb2tlPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIGZpbGw9Im5vbmUiPjxwYXRoIGQ9Ik0xOCA4YTYgNiAwIDAgMC0xMiAwYzAgNy0zIDctMyA5aDE4YzAtMi0zLTItMy05TTEwIDIxaDQiLz48L3N2Zz4=",
+                "notificationCount": {
+                  "ref": "context.notificationCount"
+                }
+              },
+              "conditions": []
+            }
+          ],
+          "title_header": [
+            {
+              "id": "shared_title_4",
+              "properties": {
+                "title": "Detalhe da solicitação",
+                "layoutRegion": "title"
+              },
+              "conditions": []
+            }
+          ],
+          "menu_drawer": [
+            {
+              "id": "row_s4_menu",
+              "properties": {
+                "layoutRegion": "overlay",
+                "closeNodeRef": "fechar_menu_s4_menu_0",
+                "logout": {
+                  "label": "Sair",
+                  "nodeRef": "sair_s4_menu_1_2_0_0"
+                },
+                "version": "Versão: 1.0.55",
+                "emergency": {
+                  "label": "Disque 190",
+                  "nodeRef": "disque_190_s4_menu_1_2_1"
+                }
+              },
+              "conditions": []
+            }
+          ]
+        },
+        "layoutVariant": null,
+        "responsividade_declarada": {}
+      },
+      {
+        "estado": 5,
+        "nome": "Detalhe da solicitação · Avaliada",
+        "componentes": {
+          "header": [
+            {
+              "id": "shared_header_grid_s5_0",
+              "properties": {
+                "layoutRegion": "header",
+                "subtitle": {
+                  "ref": "context.profileLabel"
+                },
+                "showMenu": true,
+                "showNotifications": true,
+                "menuNodeRef": "abrir_menu_s5_0_0",
+                "notificationsNodeRef": "notificacoes_s5_0_2",
+                "notificationIcon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgY29sb3I9InJnYigyNTUsIDI1NSwgMjU1KSIgc3Ryb2tlPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIGZpbGw9Im5vbmUiPjxwYXRoIGQ9Ik0xOCA4YTYgNiAwIDAgMC0xMiAwYzAgNy0zIDctMyA5aDE4YzAtMi0zLTItMy05TTEwIDIxaDQiLz48L3N2Zz4=",
+                "notificationCount": {
+                  "ref": "context.notificationCount"
+                }
+              },
+              "conditions": []
+            }
+          ],
+          "title_header": [
+            {
+              "id": "shared_title_5",
+              "properties": {
+                "title": "Detalhe da solicitação",
+                "layoutRegion": "title"
+              },
+              "conditions": []
+            }
+          ],
+          "menu_drawer": [
+            {
+              "id": "row_s5_menu",
+              "properties": {
+                "layoutRegion": "overlay",
+                "closeNodeRef": "fechar_menu_s5_menu_0",
+                "logout": {
+                  "label": "Sair",
+                  "nodeRef": "sair_s5_menu_1_2_0_0"
+                },
+                "version": "Versão: 1.0.55",
+                "emergency": {
+                  "label": "Disque 190",
+                  "nodeRef": "disque_190_s5_menu_1_2_1"
+                }
+              },
+              "conditions": []
+            }
+          ]
+        },
+        "layoutVariant": null,
+        "responsividade_declarada": {}
+      },
+      {
+        "estado": 6,
+        "nome": "Detalhe da solicitação · Sem seleção",
+        "componentes": {
+          "header": [
+            {
+              "id": "shared_header_grid_s6_0",
+              "properties": {
+                "layoutRegion": "header",
+                "subtitle": {
+                  "ref": "context.profileLabel"
+                },
+                "showMenu": true,
+                "showNotifications": true,
+                "menuNodeRef": "abrir_menu_s6_0_0",
+                "notificationsNodeRef": "notificacoes_s6_0_2",
+                "notificationIcon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgY29sb3I9InJnYigyNTUsIDI1NSwgMjU1KSIgc3Ryb2tlPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIGZpbGw9Im5vbmUiPjxwYXRoIGQ9Ik0xOCA4YTYgNiAwIDAgMC0xMiAwYzAgNy0zIDctMyA5aDE4YzAtMi0zLTItMy05TTEwIDIxaDQiLz48L3N2Zz4=",
+                "notificationCount": {
+                  "ref": "context.notificationCount"
+                }
+              },
+              "conditions": []
+            }
+          ],
+          "title_header": [
+            {
+              "id": "shared_title_6",
+              "properties": {
+                "title": "Detalhe da solicitação",
+                "layoutRegion": "title"
+              },
+              "conditions": []
+            }
+          ],
+          "menu_drawer": [
+            {
+              "id": "row_s6_menu",
+              "properties": {
+                "layoutRegion": "overlay",
+                "closeNodeRef": "fechar_menu_s6_menu_0",
+                "logout": {
+                  "label": "Sair",
+                  "nodeRef": "sair_s6_menu_1_2_0_0"
+                },
+                "version": "Versão: 1.0.55",
+                "emergency": {
+                  "label": "Disque 190",
+                  "nodeRef": "disque_190_s6_menu_1_2_1"
+                }
+              },
+              "conditions": []
+            }
+          ]
+        },
+        "layoutVariant": null,
+        "responsividade_declarada": {}
+      }
+    ],
+    "referencia_visual_inicial": "controle/05_Revisao_Visual/visualizador_jornadas/data/",
+    "padroes_normativos": {
+      "fonte": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+      "decisoes": [
+        "DEC-NAV-001",
+        "DEC-NAV-003"
+      ],
+      "situacao": "definidos; aplicação individual conforme contexto"
+    }
+  }
+}

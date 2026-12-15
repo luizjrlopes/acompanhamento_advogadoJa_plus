@@ -1,5 +1,31 @@
 # Protótipo — AdvogadoJá Plus
 
+## V2 · fonte central
+
+Consulte [MIGRACAO_V2.md](../MIGRACAO_V2.md). Use os caminhos de `data/index.json` para localizar as fontes. Na raiz, execute `python -B data/gerar_compatibilidade.py` e confira com `python -B data/validar.py`. As referências anteriores aos JSONs locais e capturas persistidas são históricas. Preserve aplicações e manifesto legado.
+
+## Exemplos para apresentar o aplicativo
+
+Em **Jornada → Modo**, escolha como abrir as telas.
+
+- **Apresentação** é o padrão. A J01 mostra João Santos no cadastro de cliente e Helena Martins no de advogado. Os dados iniciais aparecem também na revisão. A J03 reutiliza João, a J02 e a J04 usam Maria, e a J05 retoma Helena. Ricardo está em validação na J06 e André atende na J07. Renata cria e administra o mesmo escritório na J08 e na J09. Paulo pesquisa na J10. Na J11, Beatriz e Larissa têm dados acadêmicos distintos.
+- **Simulação** recupera os valores originais da tela, inclusive exemplos que já faziam parte do contrato. É possível alternar entre os modos sem perder o que foi digitado no formulário aberto. Mudar de tela ou estado ou redefinir a tela reinicia o preenchimento. Os exemplos são fixos. Editar um campo não atualiza outras telas.
+- Aceites e anexos continuam manuais. Senhas aparecem como pontos. Os exemplos são fictícios e não criam contas. Os estados complementares conservam os dados próprios.
+
+Para editar os exemplos, use `lab.actors` em `data/dados/jornadas.json` por perfil de roteiro. Em `data/dados/interacoes.json`, o bloco `presentation` reúne valores comuns, pessoas e textos de prévia. Os campos usam os vínculos de `pages[...].bindings`. O preenchimento ocorre em memória no visualizador. Após regenerar a V2, rode `python -B prototipo/testes/cenarios.py` na raiz para testar o HTML offline. Acrescente a URL do protótipo ao comando para validar a versão servida.
+
+## Apresentação por jornada
+
+Abra `prototipo/index.html` pelo servidor local ou `prototipo/dist/Visualizador_Autocontido.html` sem rede. A apresentação usa as jornadas oficiais de `data/dados/jornadas.json`, na ordem da fonte. H01 continua reservada à homologação. O primeiro roteiro de cada jornada abre a apresentação, pois a fonte não indica um principal em campo próprio. Os outros roteiros são cenários independentes.
+
+- **Telas** agrupa os atalhos por jornada. Cada tela ocupa a posição de sua primeira ocorrência naquela jornada. O título mostra o ID, um nome fictício, o perfil e o objetivo. Edite `catalog.person` e `catalog.purpose` na jornada em `data/dados/jornadas.json`. Os nomes identificam exemplos de apresentação e não alteram os dados das contas nem os títulos oficiais. A busca aceita nomes, objetivos, perfis, títulos oficiais, telas e IDs. O acesso direto respeita o cenário compatível com a sessão.
+- **Jornada** permite escolher um roteiro e abrir qualquer passo. O grupo de outros roteiros mantém a ordem de origem. Estados complementares ficam em uma seção recolhível e também no painel Estados.
+- **Anterior e Próxima** usam a primeira ocorrência de cada tela do roteiro selecionado. O contador mostra a jornada e a posição. Na J02, a sequência é Login → Recuperação → Redefinição. Ao avançar, abre-se o primeiro roteiro da J03. O botão Anterior fica desativado no primeiro passo de cada roteiro. A J11 encerra a apresentação.
+- **Simulação** mantém as regras de navegação, o histórico interno e os estados do contrato. Uma ação interna pode afastar a tela da posição de apresentação. O painel Jornada oferece Retomar. Avançar uma prévia pela barra não registra aceites nem executa as operações do aplicativo.
+- No servidor local, o navegador recupera a posição de apresentação da aba ao recarregar, se a referência ainda for válida. A sessão simulada não é persistida.
+
+O módulo `prototipo/motores/apresentacao.js` constrói o índice em memória sem alterar os passos de origem. Após mudanças, execute na raiz `python -B prototipo/exportar.py` e `python -B prototipo/testes/apresentacao.py`. O teste usa Playwright Python e Chromium ou Chrome. Para conferir o modo modular, acrescente a URL do protótipo ao comando do teste.
+
 ## Responsabilidade vigente
 Editar fontes modulares HTML/JSON/JS, preservar oito blocos, IDs, componentes e motores independentes. Executar python testes/validar.py e python exportar.py quando aplicável; não editar só dist/Visualizador_Autocontido.html. Atualizar index.html se HTML publicado mudar. Validar navegação, estados e responsividade; propagar alterações a todas as jornadas consumidoras.
 
@@ -49,7 +75,7 @@ Inventário atual: 130 páginas, 344 estados, 6 componentes, um layout base, 108
 
 ## Uso do visualizador
 
-A barra inferior disponibiliza catálogo de Telas, Jornada, Formato, Estados e Inspeção. Anterior/Próxima segue o catálogo ou o roteiro selecionado. Formato oferece larguras reais de 320, 360, 390, 540, 720, 1024 e 1280 px ou largura disponível; altura e escala de ajuste pertencem ao visualizador. Inspecionar abre a descrição de controles e Navegar simula transições locais. Seções expansíveis permanecem dentro da página.
+A barra inferior disponibiliza catálogo de Telas, Jornada, Formato, Estados e Inspeção. Anterior e Próxima percorrem o roteiro escolhido conforme a seção Apresentação por jornada. Formato oferece larguras reais de 320, 360, 390, 540, 720, 1024 e 1280 px ou largura disponível; altura e escala de ajuste pertencem ao visualizador. Inspecionar abre a descrição de controles e Navegar simula transições locais. Seções expansíveis permanecem dentro da página.
 
 ## Fonte única
 

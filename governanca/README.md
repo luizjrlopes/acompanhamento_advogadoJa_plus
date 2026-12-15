@@ -1,5 +1,9 @@
 # Governança técnica preservada — AdvogadoJá Plus
 
+## V2 · fonte central
+
+Consulte [MIGRACAO_V2.md](../MIGRACAO_V2.md). Use os caminhos de `data/index.json` para localizar as fontes. Na raiz, execute `python -B data/gerar_compatibilidade.py` e confira com `python -B data/validar.py`. As referências anteriores aos JSONs locais e capturas persistidas são históricas. Preserve aplicações e manifesto legado.
+
 ## Responsabilidade vigente
 Preservar scripts, manifesto e histórico como diagnóstico legado. Sem fluxo administrativo obrigatório, instalação de hooks, gravação automática ou declaração de hashes conciliados. Não excluir ferramentas sem autorização.
 

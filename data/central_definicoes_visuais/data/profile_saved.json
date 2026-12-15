@@ -1,0 +1,228 @@
+{
+  "id": "profile_saved",
+  "nome": "Alterações salvas",
+  "fonte": "data/telas/cliente/profile_saved.json",
+  "rota": "/cliente/perfil/alteracoes-salvas",
+  "situacao": "Referência existente",
+  "descricao": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+  "regra": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-PER-001: Validação inicial da OAB manual e revalidação quando necessária; demais alterações ordinárias automatizadas.",
+  "proximo": "Consultar a sequência selecionada.",
+  "consolidacao_visual": {
+    "fontes": [
+      "controle/05_Revisao_Visual/visualizador_jornadas/data/",
+      "controle/02_Definicoes/data.json#/embedded-study/pages/profile_saved",
+      "controle/03_Central_de_Decisoes/data.json",
+      "controle/04_Questionario/data.json",
+      "prototipo/telas/cliente/profile_saved.json"
+    ],
+    "situacao": "identificado_na_referencia",
+    "jornadas": {
+      "J04": [
+        {
+          "estado": 0,
+          "nome": "Cliente · Editar perfil · estado 0",
+          "chave": "profile_saved:0",
+          "roteiro": "C09.01",
+          "passo": "C09.01.03"
+        }
+      ]
+    },
+    "padroes_compartilhados": [
+      "base",
+      "header",
+      "menu_drawer",
+      "title_header"
+    ],
+    "estados_controle": [
+      {
+        "id": 0,
+        "name": "Cliente · Editar perfil · estado 0",
+        "conditions": [
+          {
+            "ref": "context.profile",
+            "in": [
+              "client"
+            ]
+          }
+        ],
+        "structureRef": 0,
+        "navigationRef": 0,
+        "sourceState": 0,
+        "sourceRoute": "/cliente/perfil/alteracoes-salvas",
+        "sourceProfile": "cliente",
+        "sourceContext": {},
+        "previewValues": {}
+      }
+    ],
+    "capturas_controle": [
+      {
+        "estado": 0,
+        "nome": "Cliente · Editar perfil · estado 0",
+        "sha256_html": "ac7c1734e3b0e20c1b7d6fa609a052fc2840de6d30e29af596673d62161af4c1",
+        "regioes": [
+          {
+            "elemento": "div",
+            "id": "base",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: 100%; min-width: 0px; min-height: 0px; position: relative; background-color: rgb(238, 242, 246);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 64px; padding: 10px 18px; align-items: center; gap: 10px; background-color: rgb(16, 35, 63); color: rgb(255, 255, 255); flex-shrink: 0;",
+            "papel": "banner",
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "button",
+            "id": "shared_menu",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 40px; height: 40px; flex-shrink: 0; position: relative; border-radius: 10px; background-color: rgba(255, 255, 255, 0.08); color: rgb(255, 255, 255); cursor: pointer;",
+            "papel": null,
+            "rotulo": "Abrir menu",
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 40px; padding: 9px 18px; align-items: center; flex-shrink: 0; background-color: rgb(255, 255, 255); border-bottom: 1px solid rgb(219, 227, 238);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "main_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; min-height: 0px; flex-grow: 1; flex-basis: 0%; overflow: hidden auto; padding: 20px 18px 24px; margin: 0px;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "footer_region",
+            "estilo_inline": "box-sizing: border-box; display: none; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "overlay_region",
+            "estilo_inline": "box-sizing: border-box; position: absolute; inset: 0px; z-index: 100; pointer-events: none;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          }
+        ],
+        "textos_encontrados": [
+          "AdvogadoJá",
+          "Plus",
+          "Cliente",
+          "2",
+          "Meu perfil",
+          "Alterações salvas",
+          "Dados atualizados.",
+          "›"
+        ],
+        "fonte": "controle/05_Revisao_Visual/visualizador_jornadas/data/J04.json",
+        "chave": "profile_saved:0"
+      }
+    ],
+    "responsividade_declarada_controle": [],
+    "decisoes_aprovadas": [
+      "DEC-PER-001"
+    ],
+    "divergencia_contrato_controle_prototipo": false,
+    "divergencia_nota": null,
+    "validacao_visual": "pendente",
+    "validacao_funcional": "pendente",
+    "observacao": "Estilos das capturas são observações na prévia; não são regras universais. Conteúdo da main foi conservado; refinamento futuro.",
+    "campos_divergentes_controle_prototipo": [],
+    "estrutura_por_estado": [
+      {
+        "estado": 0,
+        "nome": "Cliente · Editar perfil · estado 0",
+        "componentes": {
+          "header": [
+            {
+              "id": "v0_cap_0",
+              "properties": {
+                "layoutRegion": "header",
+                "subtitle": {
+                  "ref": "context.profileLabel"
+                },
+                "showMenu": true,
+                "showNotifications": true,
+                "menuNodeRef": "shared_menu",
+                "notificationsNodeRef": "shared_notifications",
+                "notificationCount": {
+                  "ref": "context.notificationCount"
+                }
+              },
+              "conditions": []
+            }
+          ],
+          "title_header": [
+            {
+              "id": "v0_cap_1",
+              "properties": {
+                "layoutRegion": "title",
+                "title": "Meu perfil"
+              },
+              "conditions": []
+            }
+          ],
+          "menu_drawer": [
+            {
+              "id": "shared_drawer",
+              "properties": {
+                "layoutRegion": "overlay",
+                "closeNodeRef": "shared_close_menu",
+                "logout": {
+                  "label": "Sair",
+                  "nodeRef": "shared_logout"
+                },
+                "version": "Versão: 1.0.55",
+                "emergency": {
+                  "label": "Disque 190",
+                  "nodeRef": "shared_emergency"
+                }
+              },
+              "conditions": []
+            }
+          ]
+        },
+        "layoutVariant": null,
+        "responsividade_declarada": {}
+      }
+    ],
+    "referencia_visual_inicial": "controle/05_Revisao_Visual/visualizador_jornadas/data/",
+    "padroes_normativos": {
+      "fonte": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+      "decisoes": [
+        "DEC-NAV-001",
+        "DEC-NAV-003"
+      ],
+      "situacao": "definidos; aplicação individual conforme contexto"
+    }
+  }
+}

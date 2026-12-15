@@ -1,0 +1,587 @@
+{
+  "identity": {
+    "id": "registration_legal_document",
+    "type": "page",
+    "name": "Leitura de documentos legais"
+  },
+  "classification": {
+    "profileRef": "common",
+    "namespace": [
+      "auth",
+      "registration",
+      "legal_document"
+    ],
+    "journeys": []
+  },
+  "structure": [
+    {
+      "id": 0,
+      "elements": {
+        "id": "capture_root",
+        "type": "column",
+        "children": [
+          {
+            "id": "v0_cap_0",
+            "componentRef": "header",
+            "properties": {
+              "layoutRegion": "header",
+              "subtitle": "",
+              "showMenu": false,
+              "showNotifications": false,
+              "menuNodeRef": "shared_menu",
+              "notificationsNodeRef": "shared_notifications",
+              "notificationCount": ""
+            }
+          },
+          {
+            "id": "legal_title_bar",
+            "componentRef": "title_header",
+            "properties": {
+              "layoutRegion": "title",
+              "title": "Termos e privacidade"
+            }
+          },
+          {
+            "id": "legal_main",
+            "type": "column",
+            "properties": {
+              "layoutRegion": "main"
+            },
+            "styleRefs": [
+              "document_main",
+              "j01_layout_legal_main"
+            ],
+            "children": [
+              {
+                "id": "legal_back",
+                "type": "button",
+                "text": "← Voltar aos termos e privacidade",
+                "styleRefs": [
+                  "document_back",
+                  "j01_layout_legal_back"
+                ]
+              },
+              {
+                "id": "legal_accept",
+                "type": "button",
+                "text": "Confirmar ciência da Política de Privacidade",
+                "styleRefs": [
+                  "document_back",
+                  "j01_layout_legal_back"
+                ]
+              },
+              {
+                "id": "legal_draft_instance",
+                "componentRef": "legal_draft",
+                "properties": {
+                  "document": "privacy",
+                  "profile": "client",
+                  "profileLabel": "Cliente"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {
+          "observed_0": {
+            "width": "390px",
+            "height": "64px",
+            "minHeight": "64px",
+            "paddingTop": "10px",
+            "paddingRight": "18px",
+            "paddingBottom": "10px",
+            "paddingLeft": "18px",
+            "gap": "10px",
+            "backgroundColor": "rgb(16, 35, 63)",
+            "color": "rgb(255, 255, 255)",
+            "fontFamily": "Inter, \"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "16px",
+            "fontWeight": 400,
+            "textAlign": "start",
+            "opacity": 1,
+            "position": "sticky",
+            "zIndex": 35,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap",
+            "alignItems": "center",
+            "columns": [
+              354
+            ]
+          },
+          "document_main": {
+            "width": "100%",
+            "maxWidth": 720,
+            "minWidth": 0,
+            "alignSelf": "center",
+            "gap": 12
+          },
+          "document_back": {
+            "alignSelf": "start",
+            "minHeight": 44,
+            "padding": 10,
+            "textAlign": "start",
+            "color": "#1a5286",
+            "backgroundColor": "#ffffff",
+            "borderRadius": 8,
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "fontSize": 14,
+            "fontWeight": 650
+          },
+          "j01_layout_legal_main": {
+            "width": "100%",
+            "maxWidth": 640,
+            "minWidth": 0,
+            "marginLeft": "auto",
+            "marginRight": "auto",
+            "paddingTop": 0,
+            "responsive": [
+              {
+                "minWidth": 700,
+                "style": {
+                  "paddingTop": 20
+                }
+              }
+            ]
+          },
+          "j01_layout_legal_back": {
+            "minHeight": 54,
+            "borderRadius": 12,
+            "fontSize": 14
+          }
+        }
+      }
+    },
+    {
+      "id": 1,
+      "elements": {
+        "id": "capture_root",
+        "type": "column",
+        "children": [
+          {
+            "id": "v0_cap_0",
+            "componentRef": "header",
+            "properties": {
+              "layoutRegion": "header",
+              "subtitle": "",
+              "showMenu": false,
+              "showNotifications": false,
+              "menuNodeRef": "shared_menu",
+              "notificationsNodeRef": "shared_notifications",
+              "notificationCount": ""
+            }
+          },
+          {
+            "id": "legal_title_bar",
+            "componentRef": "title_header",
+            "properties": {
+              "layoutRegion": "title",
+              "title": "Termos e privacidade"
+            }
+          },
+          {
+            "id": "legal_main",
+            "type": "column",
+            "properties": {
+              "layoutRegion": "main"
+            },
+            "styleRefs": [
+              "document_main",
+              "j01_layout_legal_main"
+            ],
+            "children": [
+              {
+                "id": "legal_back",
+                "type": "button",
+                "text": "← Voltar aos termos e privacidade",
+                "styleRefs": [
+                  "document_back",
+                  "j01_layout_legal_back"
+                ]
+              },
+              {
+                "id": "legal_accept",
+                "type": "button",
+                "text": "Aceitar Termos de Uso",
+                "styleRefs": [
+                  "document_back",
+                  "j01_layout_legal_back"
+                ]
+              },
+              {
+                "id": "legal_draft_instance",
+                "componentRef": "legal_draft",
+                "properties": {
+                  "document": "terms",
+                  "profile": "client",
+                  "profileLabel": "Cliente"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {
+          "document_main": {
+            "width": "100%",
+            "maxWidth": 720,
+            "minWidth": 0,
+            "alignSelf": "center",
+            "gap": 12
+          },
+          "document_back": {
+            "alignSelf": "start",
+            "minHeight": 44,
+            "padding": 10,
+            "textAlign": "start",
+            "color": "#1a5286",
+            "backgroundColor": "#ffffff",
+            "borderRadius": 8,
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "fontSize": 14,
+            "fontWeight": 650
+          },
+          "j01_layout_legal_main": {
+            "width": "100%",
+            "maxWidth": 640,
+            "minWidth": 0,
+            "marginLeft": "auto",
+            "marginRight": "auto",
+            "paddingTop": 0,
+            "responsive": [
+              {
+                "minWidth": 700,
+                "style": {
+                  "paddingTop": 20
+                }
+              }
+            ]
+          },
+          "j01_layout_legal_back": {
+            "minHeight": 54,
+            "borderRadius": 12,
+            "fontSize": 14
+          }
+        }
+      }
+    },
+    {
+      "id": 2,
+      "elements": {
+        "id": "capture_root",
+        "type": "column",
+        "children": [
+          {
+            "id": "v0_cap_0",
+            "componentRef": "header",
+            "properties": {
+              "layoutRegion": "header",
+              "subtitle": "",
+              "showMenu": false,
+              "showNotifications": false,
+              "menuNodeRef": "shared_menu",
+              "notificationsNodeRef": "shared_notifications",
+              "notificationCount": ""
+            }
+          },
+          {
+            "id": "legal_title_bar",
+            "componentRef": "title_header",
+            "properties": {
+              "layoutRegion": "title",
+              "title": "Termos e privacidade"
+            }
+          },
+          {
+            "id": "legal_main",
+            "type": "column",
+            "properties": {
+              "layoutRegion": "main"
+            },
+            "styleRefs": [
+              "document_main",
+              "j01_layout_legal_main"
+            ],
+            "children": [
+              {
+                "id": "legal_back",
+                "type": "button",
+                "text": "← Voltar aos termos e privacidade",
+                "styleRefs": [
+                  "document_back",
+                  "j01_layout_legal_back"
+                ]
+              },
+              {
+                "id": "legal_accept",
+                "type": "button",
+                "text": "Aceitar Termos de Uso",
+                "styleRefs": [
+                  "document_back",
+                  "j01_layout_legal_back"
+                ]
+              },
+              {
+                "id": "legal_draft_instance",
+                "componentRef": "legal_draft",
+                "properties": {
+                  "document": "terms",
+                  "profile": "lawyer",
+                  "profileLabel": "Advogado"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {
+          "document_main": {
+            "width": "100%",
+            "maxWidth": 720,
+            "minWidth": 0,
+            "alignSelf": "center",
+            "gap": 12
+          },
+          "document_back": {
+            "alignSelf": "start",
+            "minHeight": 44,
+            "padding": 10,
+            "textAlign": "start",
+            "color": "#1a5286",
+            "backgroundColor": "#ffffff",
+            "borderRadius": 8,
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "fontSize": 14,
+            "fontWeight": 650
+          },
+          "j01_layout_legal_main": {
+            "width": "100%",
+            "maxWidth": 640,
+            "minWidth": 0,
+            "marginLeft": "auto",
+            "marginRight": "auto",
+            "paddingTop": 0,
+            "responsive": [
+              {
+                "minWidth": 700,
+                "style": {
+                  "paddingTop": 20
+                }
+              }
+            ]
+          },
+          "j01_layout_legal_back": {
+            "minHeight": 54,
+            "borderRadius": 12,
+            "fontSize": 14
+          }
+        }
+      }
+    },
+    {
+      "id": 3,
+      "elements": {
+        "id": "capture_root",
+        "type": "column",
+        "children": [
+          {
+            "id": "v0_cap_0",
+            "componentRef": "header",
+            "properties": {
+              "layoutRegion": "header",
+              "subtitle": "",
+              "showMenu": false,
+              "showNotifications": false,
+              "menuNodeRef": "shared_menu",
+              "notificationsNodeRef": "shared_notifications",
+              "notificationCount": ""
+            }
+          },
+          {
+            "id": "legal_title_bar",
+            "componentRef": "title_header",
+            "properties": {
+              "layoutRegion": "title",
+              "title": "Termos e privacidade"
+            }
+          },
+          {
+            "id": "legal_main",
+            "type": "column",
+            "properties": {
+              "layoutRegion": "main"
+            },
+            "styleRefs": [
+              "document_main",
+              "j01_layout_legal_main"
+            ],
+            "children": [
+              {
+                "id": "legal_back",
+                "type": "button",
+                "text": "← Voltar aos termos e privacidade",
+                "styleRefs": [
+                  "document_back",
+                  "j01_layout_legal_back"
+                ]
+              },
+              {
+                "id": "legal_accept",
+                "type": "button",
+                "text": "Confirmar ciência da Política de Privacidade",
+                "styleRefs": [
+                  "document_back",
+                  "j01_layout_legal_back"
+                ]
+              },
+              {
+                "id": "legal_draft_instance",
+                "componentRef": "legal_draft",
+                "properties": {
+                  "document": "privacy",
+                  "profile": "lawyer",
+                  "profileLabel": "Advogado"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {
+          "document_main": {
+            "width": "100%",
+            "maxWidth": 720,
+            "minWidth": 0,
+            "alignSelf": "center",
+            "gap": 12
+          },
+          "document_back": {
+            "alignSelf": "start",
+            "minHeight": 44,
+            "padding": 10,
+            "textAlign": "start",
+            "color": "#1a5286",
+            "backgroundColor": "#ffffff",
+            "borderRadius": 8,
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "fontSize": 14,
+            "fontWeight": 650
+          },
+          "j01_layout_legal_main": {
+            "width": "100%",
+            "maxWidth": 640,
+            "minWidth": 0,
+            "marginLeft": "auto",
+            "marginRight": "auto",
+            "paddingTop": 0,
+            "responsive": [
+              {
+                "minWidth": 700,
+                "style": {
+                  "paddingTop": 20
+                }
+              }
+            ]
+          },
+          "j01_layout_legal_back": {
+            "minHeight": 54,
+            "borderRadius": 12,
+            "fontSize": 14
+          }
+        }
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": 0,
+      "name": "Cliente · Política de Privacidade",
+      "conditions": [],
+      "structureRef": 0,
+      "navigationRef": 0,
+      "sourceState": 0,
+      "sourceRoute": "/cadastro/documento-legal",
+      "sourceProfile": "cliente",
+      "sourceContext": {},
+      "previewValues": {}
+    },
+    {
+      "sourceRoute": "/cadastro/documento-legal",
+      "id": 1,
+      "name": "Cliente · Termos de Uso",
+      "conditions": [],
+      "structureRef": 1,
+      "navigationRef": 0
+    },
+    {
+      "sourceRoute": "/cadastro/documento-legal",
+      "id": 2,
+      "name": "Advogado · Termos de Uso",
+      "conditions": [],
+      "structureRef": 2,
+      "navigationRef": 0
+    },
+    {
+      "sourceRoute": "/cadastro/documento-legal",
+      "id": 3,
+      "name": "Advogado · Política de Privacidade",
+      "conditions": [],
+      "structureRef": 3,
+      "navigationRef": 0
+    }
+  ],
+  "navigation": [
+    {
+      "id": 0,
+      "contexts": [],
+      "routes": [],
+      "entries": [],
+      "exits": [
+        {
+          "id": "back_to_consents",
+          "pageRef": "consents",
+          "stateRef": 0
+        }
+      ]
+    }
+  ],
+  "interactions": [
+    {
+      "id": "back_to_consents",
+      "origin": {
+        "nodeRef": "legal_back",
+        "event": "click"
+      },
+      "conditions": [],
+      "actions": [
+        {
+          "id": 0,
+          "type": "navigate",
+          "targetRef": "back_to_consents"
+        }
+      ]
+    }
+  ],
+  "data": {
+    "values": {},
+    "local": {},
+    "fields": [],
+    "sources": [],
+    "operations": []
+  },
+  "mocks": []
+}

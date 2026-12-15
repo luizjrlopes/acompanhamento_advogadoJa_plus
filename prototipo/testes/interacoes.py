@@ -6,7 +6,7 @@ with sync_playwright() as w:
  b=w.chromium.launch(executable_path=os.environ.get('CHROMIUM') or shutil.which('chromium') or None,headless=True,args=['--no-sandbox','--allow-file-access-from-files']);p=b.new_page(viewport={'width':1440,'height':900});errors=[];p.on('pageerror',lambda e:errors.append(str(e)));p.goto(sys.argv[1]) if len(sys.argv)>1 else p.set_content((root/'dist/Visualizador_Autocontido.html').read_text(),wait_until='load');p.wait_for_function('window.VisualizadorEstado && !document.getElementById("loading").hidden===false');p.wait_for_timeout(250)
  def snap():return p.evaluate('VisualizadorEstado.snapshot()')
  def go(id,st=None):
-  p.locator('[data-panel="catalog"]').click();p.locator(f'button[data-page="{id}"]').click();p.wait_for_timeout(160)
+  p.locator('[data-panel="catalog"]').click();p.locator('#search').fill(id);p.locator(f'#navTree button[data-page="{id}"]').first.click();p.wait_for_timeout(160)
   if st is not None:
    p.locator('[data-panel="states"]').click();p.locator('#stateSelect').select_option(str(st));p.locator('#applyTools').click();p.wait_for_timeout(150)
   print('go',id,st,snap()['pageRef'],snap()['stateRef'])

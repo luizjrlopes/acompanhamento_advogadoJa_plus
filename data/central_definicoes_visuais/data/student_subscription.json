@@ -1,0 +1,906 @@
+{
+  "id": "student_subscription",
+  "nome": "Minha assinatura",
+  "fonte": "data/telas/estudante/student_subscription.json",
+  "rota": "/cliente/estudante/assinatura/minha-assinatura",
+  "situacao": "Referência existente",
+  "descricao": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+  "regra": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-PLA-004: Cancelamento comum a qualquer momento, sem suporte; manter benefícios até fim do período pago.\n- DEC-PLA-005: Sem tolerância após vencimento; suspender benefícios pagos automaticamente.",
+  "proximo": "Consultar a sequência selecionada.",
+  "consolidacao_visual": {
+    "fontes": [
+      "controle/05_Revisao_Visual/visualizador_jornadas/data/",
+      "controle/02_Definicoes/data.json#/embedded-study/pages/student_subscription",
+      "controle/03_Central_de_Decisoes/data.json",
+      "controle/04_Questionario/data.json",
+      "prototipo/telas/estudante/student_subscription.json"
+    ],
+    "situacao": "identificado_na_referencia",
+    "jornadas": {
+      "J04": [
+        {
+          "estado": 0,
+          "nome": "Sem plano",
+          "chave": "student_subscription:0",
+          "roteiro": "C10.04",
+          "passo": "C10.04.04"
+        },
+        {
+          "estado": 1,
+          "nome": "Pagamento pendente",
+          "chave": "student_subscription:1",
+          "roteiro": "estados-complementares",
+          "passo": "extra-150"
+        },
+        {
+          "estado": 2,
+          "nome": "Plano ativo",
+          "chave": "student_subscription:2",
+          "roteiro": "estados-complementares",
+          "passo": "extra-151"
+        },
+        {
+          "estado": 3,
+          "nome": "Plano vencido",
+          "chave": "student_subscription:3",
+          "roteiro": "estados-complementares",
+          "passo": "extra-152"
+        }
+      ],
+      "J06": [
+        {
+          "estado": 0,
+          "nome": "Sem plano",
+          "chave": "student_subscription:0",
+          "roteiro": "A09.04-restrito",
+          "passo": "A09.04.04"
+        },
+        {
+          "estado": 1,
+          "nome": "Pagamento pendente",
+          "chave": "student_subscription:1",
+          "roteiro": "estados-complementares",
+          "passo": "extra-134"
+        },
+        {
+          "estado": 2,
+          "nome": "Plano ativo",
+          "chave": "student_subscription:2",
+          "roteiro": "estados-complementares",
+          "passo": "extra-135"
+        },
+        {
+          "estado": 3,
+          "nome": "Plano vencido",
+          "chave": "student_subscription:3",
+          "roteiro": "estados-complementares",
+          "passo": "extra-136"
+        }
+      ],
+      "J07": [
+        {
+          "estado": 0,
+          "nome": "Sem plano",
+          "chave": "student_subscription:0",
+          "roteiro": "A09.04",
+          "passo": "A09.04.04"
+        },
+        {
+          "estado": 1,
+          "nome": "Pagamento pendente",
+          "chave": "student_subscription:1",
+          "roteiro": "estados-complementares",
+          "passo": "extra-138"
+        },
+        {
+          "estado": 2,
+          "nome": "Plano ativo",
+          "chave": "student_subscription:2",
+          "roteiro": "estados-complementares",
+          "passo": "extra-139"
+        },
+        {
+          "estado": 3,
+          "nome": "Plano vencido",
+          "chave": "student_subscription:3",
+          "roteiro": "estados-complementares",
+          "passo": "extra-140"
+        }
+      ],
+      "J11": [
+        {
+          "estado": 0,
+          "nome": "Sem plano",
+          "chave": "student_subscription:0",
+          "roteiro": "C11.04",
+          "passo": "C11.04.02"
+        },
+        {
+          "estado": 0,
+          "nome": "Sem plano",
+          "chave": "student_subscription:0",
+          "roteiro": "A12.04",
+          "passo": "A12.04.02"
+        },
+        {
+          "estado": 1,
+          "nome": "Pagamento pendente",
+          "chave": "student_subscription:1",
+          "roteiro": "estados-complementares",
+          "passo": "extra-11"
+        },
+        {
+          "estado": 2,
+          "nome": "Plano ativo",
+          "chave": "student_subscription:2",
+          "roteiro": "estados-complementares",
+          "passo": "extra-12"
+        },
+        {
+          "estado": 3,
+          "nome": "Plano vencido",
+          "chave": "student_subscription:3",
+          "roteiro": "estados-complementares",
+          "passo": "extra-13"
+        }
+      ]
+    },
+    "padroes_compartilhados": [
+      "base",
+      "header",
+      "menu_drawer",
+      "title_header"
+    ],
+    "estados_controle": [
+      {
+        "id": 0,
+        "name": "Sem plano",
+        "conditions": [
+          {
+            "ref": "context.studentPlan",
+            "in": [
+              "none"
+            ]
+          }
+        ],
+        "structureRef": 0,
+        "navigationRef": 0
+      },
+      {
+        "id": 1,
+        "name": "Pagamento pendente",
+        "conditions": [
+          {
+            "ref": "context.studentPlan",
+            "in": [
+              "pending"
+            ]
+          }
+        ],
+        "structureRef": 1,
+        "navigationRef": 1
+      },
+      {
+        "id": 2,
+        "name": "Plano ativo",
+        "conditions": [
+          {
+            "ref": "context.studentPlan",
+            "in": [
+              "active"
+            ]
+          }
+        ],
+        "structureRef": 2,
+        "navigationRef": 2
+      },
+      {
+        "id": 3,
+        "name": "Plano vencido",
+        "conditions": [
+          {
+            "ref": "context.studentPlan",
+            "in": [
+              "expired"
+            ]
+          }
+        ],
+        "structureRef": 3,
+        "navigationRef": 3
+      }
+    ],
+    "capturas_controle": [
+      {
+        "estado": 0,
+        "nome": "Sem plano",
+        "sha256_html": "5542bbb0a09a34616a3d2293a852b22060677fb738eae3a1924432839d6e2b10",
+        "regioes": [
+          {
+            "elemento": "div",
+            "id": "base",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: 100%; min-width: 0px; min-height: 0px; position: relative; background-color: rgb(238, 242, 246);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 64px; padding: 10px 18px; align-items: center; gap: 10px; background-color: rgb(16, 35, 63); color: rgb(255, 255, 255); flex-shrink: 0;",
+            "papel": "banner",
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "button",
+            "id": "abrir_menu_s0_0_0",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 40px; height: 40px; flex-shrink: 0; position: relative; border-radius: 10px; background-color: rgba(255, 255, 255, 0.08); color: rgb(255, 255, 255); cursor: pointer;",
+            "papel": null,
+            "rotulo": "Abrir menu",
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 40px; padding: 9px 18px; align-items: center; flex-shrink: 0; background-color: rgb(255, 255, 255); border-bottom: 1px solid rgb(219, 227, 238);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "main_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; min-height: 0px; flex-grow: 1; flex-basis: 0%; overflow: hidden auto; padding: 20px 18px 24px; margin: 0px;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "base",
+            "estilo_inline": "box-sizing: border-box; font-size: 16px; line-height: normal; color: rgb(0, 0, 0); font-family: Inter, \"Segoe UI\", Arial, sans-serif; text-align: start; object-fit: fill; object-position: 50% 50%; text-overflow: clip; list-style-type: disc; font-weight: 400; width: 100%; min-width: 0px; max-width: 100%;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "footer_region",
+            "estilo_inline": "box-sizing: border-box; display: none; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "overlay_region",
+            "estilo_inline": "box-sizing: border-box; position: absolute; inset: 0px; z-index: 100; pointer-events: none;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          }
+        ],
+        "textos_encontrados": [
+          "AdvogadoJá",
+          "Plus",
+          "Estudante",
+          "2",
+          "Minha assinatura",
+          "Seu Plano Estudante",
+          "Consulte o status e gerencie a assinatura sem sair da sua área principal.",
+          "Sem plano",
+          "Plano",
+          "Plano Estudante",
+          "Situação",
+          "Conheça o catálogo e os módulos antes de contratar.",
+          "Ver histórico",
+          "Contratar ou reativar",
+          "Condições comerciais e regras de renovação ou cancelamento pendentes.",
+          "Catálogo de cursos ›",
+          "Dados acadêmicos ›",
+          "Conhecer Plano Estudante ›"
+        ],
+        "fonte": "controle/05_Revisao_Visual/visualizador_jornadas/data/J04.json",
+        "chave": "student_subscription:0"
+      },
+      {
+        "estado": 1,
+        "nome": "Pagamento pendente",
+        "sha256_html": "adce602e8b581b403b975182851f901564dd26ec31281abad7b04463753cbce3",
+        "regioes": [
+          {
+            "elemento": "div",
+            "id": "base",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: 100%; min-width: 0px; min-height: 0px; position: relative; background-color: rgb(238, 242, 246);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 64px; padding: 10px 18px; align-items: center; gap: 10px; background-color: rgb(16, 35, 63); color: rgb(255, 255, 255); flex-shrink: 0;",
+            "papel": "banner",
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "button",
+            "id": "abrir_menu_s1_0_0",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 40px; height: 40px; flex-shrink: 0; position: relative; border-radius: 10px; background-color: rgba(255, 255, 255, 0.08); color: rgb(255, 255, 255); cursor: pointer;",
+            "papel": null,
+            "rotulo": "Abrir menu",
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 40px; padding: 9px 18px; align-items: center; flex-shrink: 0; background-color: rgb(255, 255, 255); border-bottom: 1px solid rgb(219, 227, 238);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "main_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; min-height: 0px; flex-grow: 1; flex-basis: 0%; overflow: hidden auto; padding: 20px 18px 24px; margin: 0px;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "base",
+            "estilo_inline": "box-sizing: border-box; font-size: 16px; line-height: normal; color: rgb(0, 0, 0); font-family: Inter, \"Segoe UI\", Arial, sans-serif; text-align: start; object-fit: fill; object-position: 50% 50%; text-overflow: clip; list-style-type: disc; font-weight: 400; width: 100%; min-width: 0px; max-width: 100%;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "footer_region",
+            "estilo_inline": "box-sizing: border-box; display: none; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "overlay_region",
+            "estilo_inline": "box-sizing: border-box; position: absolute; inset: 0px; z-index: 100; pointer-events: none;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          }
+        ],
+        "textos_encontrados": [
+          "AdvogadoJá",
+          "Plus",
+          "Estudante",
+          "2",
+          "Minha assinatura",
+          "Seu Plano Estudante",
+          "Consulte o status e gerencie a assinatura sem sair da sua área principal.",
+          "Pagamento pendente",
+          "Plano",
+          "Plano Estudante",
+          "Situação",
+          "Aguarde a confirmação do pagamento. O catálogo permanece disponível.",
+          "Ver histórico",
+          "Acompanhar pagamento",
+          "Condições comerciais e regras de renovação ou cancelamento pendentes.",
+          "Catálogo de cursos ›",
+          "Dados acadêmicos ›",
+          "Conhecer Plano Estudante ›"
+        ],
+        "fonte": "controle/05_Revisao_Visual/visualizador_jornadas/data/J04.json",
+        "chave": "student_subscription:1"
+      },
+      {
+        "estado": 2,
+        "nome": "Plano ativo",
+        "sha256_html": "16dc05e97d955140f6c9ea9a9f4bed929607e0f33c842353f3abd2407e75127c",
+        "regioes": [
+          {
+            "elemento": "div",
+            "id": "base",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: 100%; min-width: 0px; min-height: 0px; position: relative; background-color: rgb(238, 242, 246);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 64px; padding: 10px 18px; align-items: center; gap: 10px; background-color: rgb(16, 35, 63); color: rgb(255, 255, 255); flex-shrink: 0;",
+            "papel": "banner",
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "button",
+            "id": "abrir_menu_s2_0_0",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 40px; height: 40px; flex-shrink: 0; position: relative; border-radius: 10px; background-color: rgba(255, 255, 255, 0.08); color: rgb(255, 255, 255); cursor: pointer;",
+            "papel": null,
+            "rotulo": "Abrir menu",
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 40px; padding: 9px 18px; align-items: center; flex-shrink: 0; background-color: rgb(255, 255, 255); border-bottom: 1px solid rgb(219, 227, 238);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "main_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; min-height: 0px; flex-grow: 1; flex-basis: 0%; overflow: hidden auto; padding: 20px 18px 24px; margin: 0px;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "base",
+            "estilo_inline": "box-sizing: border-box; font-size: 16px; line-height: normal; color: rgb(0, 0, 0); font-family: Inter, \"Segoe UI\", Arial, sans-serif; text-align: start; object-fit: fill; object-position: 50% 50%; text-overflow: clip; list-style-type: disc; font-weight: 400; width: 100%; min-width: 0px; max-width: 100%;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "footer_region",
+            "estilo_inline": "box-sizing: border-box; display: none; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "overlay_region",
+            "estilo_inline": "box-sizing: border-box; position: absolute; inset: 0px; z-index: 100; pointer-events: none;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          }
+        ],
+        "textos_encontrados": [
+          "AdvogadoJá",
+          "Plus",
+          "Estudante",
+          "2",
+          "Minha assinatura",
+          "Seu Plano Estudante",
+          "Consulte o status e gerencie a assinatura sem sair da sua área principal.",
+          "Plano ativo",
+          "Plano",
+          "Plano Estudante",
+          "Situação",
+          "Acesse os cursos autorizados pelo seu plano.",
+          "Ver histórico",
+          "Gerenciar assinatura",
+          "Condições comerciais e regras de renovação ou cancelamento pendentes.",
+          "Catálogo de cursos ›",
+          "Dados acadêmicos ›",
+          "Conhecer Plano Estudante ›"
+        ],
+        "fonte": "controle/05_Revisao_Visual/visualizador_jornadas/data/J04.json",
+        "chave": "student_subscription:2"
+      },
+      {
+        "estado": 3,
+        "nome": "Plano vencido",
+        "sha256_html": "1d0c954d46b3523ca3a90016ba2eef38ab8d778a021709b094d97a6a7518a7c0",
+        "regioes": [
+          {
+            "elemento": "div",
+            "id": "base",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: 100%; min-width: 0px; min-height: 0px; position: relative; background-color: rgb(238, 242, 246);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 64px; padding: 10px 18px; align-items: center; gap: 10px; background-color: rgb(16, 35, 63); color: rgb(255, 255, 255); flex-shrink: 0;",
+            "papel": "banner",
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "button",
+            "id": "abrir_menu_s3_0_0",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 40px; height: 40px; flex-shrink: 0; position: relative; border-radius: 10px; background-color: rgba(255, 255, 255, 0.08); color: rgb(255, 255, 255); cursor: pointer;",
+            "papel": null,
+            "rotulo": "Abrir menu",
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 40px; padding: 9px 18px; align-items: center; flex-shrink: 0; background-color: rgb(255, 255, 255); border-bottom: 1px solid rgb(219, 227, 238);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "main_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; min-height: 0px; flex-grow: 1; flex-basis: 0%; overflow: hidden auto; padding: 20px 18px 24px; margin: 0px;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "base",
+            "estilo_inline": "box-sizing: border-box; font-size: 16px; line-height: normal; color: rgb(0, 0, 0); font-family: Inter, \"Segoe UI\", Arial, sans-serif; text-align: start; object-fit: fill; object-position: 50% 50%; text-overflow: clip; list-style-type: disc; font-weight: 400; width: 100%; min-width: 0px; max-width: 100%;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "footer_region",
+            "estilo_inline": "box-sizing: border-box; display: none; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "overlay_region",
+            "estilo_inline": "box-sizing: border-box; position: absolute; inset: 0px; z-index: 100; pointer-events: none;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          }
+        ],
+        "textos_encontrados": [
+          "AdvogadoJá",
+          "Plus",
+          "Estudante",
+          "2",
+          "Minha assinatura",
+          "Seu Plano Estudante",
+          "Consulte o status e gerencie a assinatura sem sair da sua área principal.",
+          "Plano vencido",
+          "Plano",
+          "Plano Estudante",
+          "Situação",
+          "Consulte o catálogo e regularize sua assinatura para recuperar os acessos autorizados.",
+          "Ver histórico",
+          "Contratar ou reativar",
+          "Condições comerciais e regras de renovação ou cancelamento pendentes.",
+          "Catálogo de cursos ›",
+          "Dados acadêmicos ›",
+          "Conhecer Plano Estudante ›"
+        ],
+        "fonte": "controle/05_Revisao_Visual/visualizador_jornadas/data/J04.json",
+        "chave": "student_subscription:3"
+      }
+    ],
+    "responsividade_declarada_controle": [],
+    "decisoes_aprovadas": [
+      "DEC-PLA-004",
+      "DEC-PLA-005"
+    ],
+    "divergencia_contrato_controle_prototipo": true,
+    "divergencia_nota": "4 campos diferentes; caminhos JSON registrados para revisão; a diferença não comprova impacto visual.",
+    "validacao_visual": "pendente",
+    "validacao_funcional": "pendente",
+    "observacao": "Estilos das capturas são observações na prévia; não são regras universais. Conteúdo da main foi conservado; refinamento futuro.",
+    "campos_divergentes_controle_prototipo": [
+      "/structure/0/elements/children/0/properties/notificationIcon",
+      "/structure/1/elements/children/0/properties/notificationIcon",
+      "/structure/2/elements/children/0/properties/notificationIcon",
+      "/structure/3/elements/children/0/properties/notificationIcon"
+    ],
+    "estrutura_por_estado": [
+      {
+        "estado": 0,
+        "nome": "Sem plano",
+        "componentes": {
+          "header": [
+            {
+              "id": "shared_header_grid_s0_0",
+              "properties": {
+                "layoutRegion": "header",
+                "subtitle": {
+                  "ref": "context.profileLabel"
+                },
+                "showMenu": true,
+                "showNotifications": true,
+                "menuNodeRef": "abrir_menu_s0_0_0",
+                "notificationsNodeRef": "notificacoes_s0_0_2",
+                "notificationIcon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgY29sb3I9InJnYigyNTUsIDI1NSwgMjU1KSIgc3Ryb2tlPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIGZpbGw9Im5vbmUiPjxwYXRoIGQ9Ik0xOCA4YTYgNiAwIDAgMC0xMiAwYzAgNy0zIDctMyA5aDE4YzAtMi0zLTItMy05TTEwIDIxaDQiLz48L3N2Zz4=",
+                "notificationCount": {
+                  "ref": "context.notificationCount"
+                }
+              },
+              "conditions": []
+            }
+          ],
+          "title_header": [
+            {
+              "id": "shared_title_0",
+              "properties": {
+                "title": "Minha assinatura",
+                "layoutRegion": "title"
+              },
+              "conditions": []
+            }
+          ],
+          "menu_drawer": [
+            {
+              "id": "row_s0_menu",
+              "properties": {
+                "layoutRegion": "overlay",
+                "closeNodeRef": "fechar_menu_s0_menu_0",
+                "logout": {
+                  "label": "Sair",
+                  "nodeRef": "sair_s0_menu_1_2_0_0"
+                },
+                "version": "Versão: 1.0.55",
+                "emergency": {
+                  "label": "Disque 190",
+                  "nodeRef": "disque_190_s0_menu_1_2_1"
+                }
+              },
+              "conditions": []
+            }
+          ]
+        },
+        "layoutVariant": null,
+        "responsividade_declarada": {}
+      },
+      {
+        "estado": 1,
+        "nome": "Pagamento pendente",
+        "componentes": {
+          "header": [
+            {
+              "id": "shared_header_grid_s1_0",
+              "properties": {
+                "layoutRegion": "header",
+                "subtitle": {
+                  "ref": "context.profileLabel"
+                },
+                "showMenu": true,
+                "showNotifications": true,
+                "menuNodeRef": "abrir_menu_s1_0_0",
+                "notificationsNodeRef": "notificacoes_s1_0_2",
+                "notificationIcon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgY29sb3I9InJnYigyNTUsIDI1NSwgMjU1KSIgc3Ryb2tlPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIGZpbGw9Im5vbmUiPjxwYXRoIGQ9Ik0xOCA4YTYgNiAwIDAgMC0xMiAwYzAgNy0zIDctMyA5aDE4YzAtMi0zLTItMy05TTEwIDIxaDQiLz48L3N2Zz4=",
+                "notificationCount": {
+                  "ref": "context.notificationCount"
+                }
+              },
+              "conditions": []
+            }
+          ],
+          "title_header": [
+            {
+              "id": "shared_title_1",
+              "properties": {
+                "title": "Minha assinatura",
+                "layoutRegion": "title"
+              },
+              "conditions": []
+            }
+          ],
+          "menu_drawer": [
+            {
+              "id": "row_s1_menu",
+              "properties": {
+                "layoutRegion": "overlay",
+                "closeNodeRef": "fechar_menu_s1_menu_0",
+                "logout": {
+                  "label": "Sair",
+                  "nodeRef": "sair_s1_menu_1_2_0_0"
+                },
+                "version": "Versão: 1.0.55",
+                "emergency": {
+                  "label": "Disque 190",
+                  "nodeRef": "disque_190_s1_menu_1_2_1"
+                }
+              },
+              "conditions": []
+            }
+          ]
+        },
+        "layoutVariant": null,
+        "responsividade_declarada": {}
+      },
+      {
+        "estado": 2,
+        "nome": "Plano ativo",
+        "componentes": {
+          "header": [
+            {
+              "id": "shared_header_grid_s2_0",
+              "properties": {
+                "layoutRegion": "header",
+                "subtitle": {
+                  "ref": "context.profileLabel"
+                },
+                "showMenu": true,
+                "showNotifications": true,
+                "menuNodeRef": "abrir_menu_s2_0_0",
+                "notificationsNodeRef": "notificacoes_s2_0_2",
+                "notificationIcon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgY29sb3I9InJnYigyNTUsIDI1NSwgMjU1KSIgc3Ryb2tlPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIGZpbGw9Im5vbmUiPjxwYXRoIGQ9Ik0xOCA4YTYgNiAwIDAgMC0xMiAwYzAgNy0zIDctMyA5aDE4YzAtMi0zLTItMy05TTEwIDIxaDQiLz48L3N2Zz4=",
+                "notificationCount": {
+                  "ref": "context.notificationCount"
+                }
+              },
+              "conditions": []
+            }
+          ],
+          "title_header": [
+            {
+              "id": "shared_title_2",
+              "properties": {
+                "title": "Minha assinatura",
+                "layoutRegion": "title"
+              },
+              "conditions": []
+            }
+          ],
+          "menu_drawer": [
+            {
+              "id": "row_s2_menu",
+              "properties": {
+                "layoutRegion": "overlay",
+                "closeNodeRef": "fechar_menu_s2_menu_0",
+                "logout": {
+                  "label": "Sair",
+                  "nodeRef": "sair_s2_menu_1_2_0_0"
+                },
+                "version": "Versão: 1.0.55",
+                "emergency": {
+                  "label": "Disque 190",
+                  "nodeRef": "disque_190_s2_menu_1_2_1"
+                }
+              },
+              "conditions": []
+            }
+          ]
+        },
+        "layoutVariant": null,
+        "responsividade_declarada": {}
+      },
+      {
+        "estado": 3,
+        "nome": "Plano vencido",
+        "componentes": {
+          "header": [
+            {
+              "id": "shared_header_grid_s3_0",
+              "properties": {
+                "layoutRegion": "header",
+                "subtitle": {
+                  "ref": "context.profileLabel"
+                },
+                "showMenu": true,
+                "showNotifications": true,
+                "menuNodeRef": "abrir_menu_s3_0_0",
+                "notificationsNodeRef": "notificacoes_s3_0_2",
+                "notificationIcon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgY29sb3I9InJnYigyNTUsIDI1NSwgMjU1KSIgc3Ryb2tlPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIGZpbGw9Im5vbmUiPjxwYXRoIGQ9Ik0xOCA4YTYgNiAwIDAgMC0xMiAwYzAgNy0zIDctMyA5aDE4YzAtMi0zLTItMy05TTEwIDIxaDQiLz48L3N2Zz4=",
+                "notificationCount": {
+                  "ref": "context.notificationCount"
+                }
+              },
+              "conditions": []
+            }
+          ],
+          "title_header": [
+            {
+              "id": "shared_title_3",
+              "properties": {
+                "title": "Minha assinatura",
+                "layoutRegion": "title"
+              },
+              "conditions": []
+            }
+          ],
+          "menu_drawer": [
+            {
+              "id": "row_s3_menu",
+              "properties": {
+                "layoutRegion": "overlay",
+                "closeNodeRef": "fechar_menu_s3_menu_0",
+                "logout": {
+                  "label": "Sair",
+                  "nodeRef": "sair_s3_menu_1_2_0_0"
+                },
+                "version": "Versão: 1.0.55",
+                "emergency": {
+                  "label": "Disque 190",
+                  "nodeRef": "disque_190_s3_menu_1_2_1"
+                }
+              },
+              "conditions": []
+            }
+          ]
+        },
+        "layoutVariant": null,
+        "responsividade_declarada": {}
+      }
+    ],
+    "referencia_visual_inicial": "controle/05_Revisao_Visual/visualizador_jornadas/data/",
+    "padroes_normativos": {
+      "fonte": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+      "decisoes": [
+        "DEC-NAV-001",
+        "DEC-NAV-003"
+      ],
+      "situacao": "definidos; aplicação individual conforme contexto"
+    }
+  }
+}

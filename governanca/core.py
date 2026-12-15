@@ -2,15 +2,18 @@
 from pathlib import Path
 import json, hashlib, subprocess, sys, importlib.util, re, os
 ROOT=Path(__file__).resolve().parents[1]; P=ROOT/'prototipo'; C=ROOT/'controle'; G=ROOT/'governanca'
-H=C/'06_Central_de_Evolucao/data.json'; MAN=G/'manifesto.json'
+DATA=ROOT/'data'; DC=DATA/'controle'
+sys.path.insert(0,str(DATA))
+from gerar_projecoes import hydrate,compact
+H=DC/'06_Central_de_Evolucao/data.json'; MAN=G/'manifesto.json'
 MOD={'components':('01_Componentes','component-data'),'blocks':('02_Definicoes','embedded-study'),'decisions':('03_Central_de_Decisoes','embedded-data'),'questions':('04_Questionario','embedded-data'),'review':('05_Revisao_Visual','index-data')}
 def read(p): return json.loads(Path(p).read_text(encoding='utf-8'))
 def write(p,d):
  p=Path(p); tmp=p.with_suffix(p.suffix+'.tmp'); tmp.write_text(json.dumps(d,ensure_ascii=False,indent=2 if p.parent==G or p==H else None,separators=None if p.parent==G or p==H else (',',':'))+'\n',encoding='utf-8'); tmp.replace(p)
 def mod(k):
- f,key=MOD[k]; return read(C/f/'data.json')[key]
+ f,key=MOD[k]; return hydrate(read(DC/f/'data.json'))[key]
 def save(k,value):
- f,key=MOD[k]; p=C/f/'data.json'; d=read(p); d[key]=value; write(p,d)
+ f,key=MOD[k]; p=DC/f/'data.json'; d=read(p); d[key]=value; write(p,compact(d))
 def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def digest(v): return hashlib.sha256(json.dumps(v,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
 def load_export():
@@ -19,7 +22,7 @@ def load_export():
 
 def pairs(pages): return {(i,s['id']) for i,p in pages.items() for s in p['states']}
 def visual_signature(m):
- return digest({'contract':m['contract'],'groups':m['groups'],'journeys':m['journeys'],'meta':m['meta'],'blocks':m['blocks'],'lab':m['lab'],'assets':[digest(a) for a in m['assets']], 'files':{x:sha(P/x) for x in ('estilos/tela.css','motores/motor_tela.js','motores/motor_visualizador.js')}})
+ return digest({'contract':m['contract'],'groups':m['groups'],'journeys':m['journeys'],'meta':m['meta'],'blocks':m['blocks'],'lab':m['lab'],'assets':[digest(a) for a in m['assets']], 'files':{x:sha(ROOT/x) for x in ('shared/renderer/tela.css','shared/renderer/motor_tela.js','prototipo/motores/motor_visualizador.js')}})
 def tracked():
  excluded={H.relative_to(ROOT).as_posix(),MAN.relative_to(ROOT).as_posix(),'controle/shared/offline.js'}
  out={}

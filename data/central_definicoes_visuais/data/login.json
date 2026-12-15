@@ -1,0 +1,1001 @@
+{
+  "id": "login",
+  "nome": "Login",
+  "fonte": "data/telas/compartilhadas/login.json",
+  "rota": "/entrar",
+  "situacao": "Em revisão",
+  "descricao": "E-mail e senha; autentica, identifica perfil e vai à Home. Guard verifica onboardingComplete. Google e Apple desabilitados.",
+  "regra": "Backend informa perfil e conclusão; onboarding pendente segue para o fluxo correspondente. Dados intermediários só no navegador. Retomar rascunho local na mesma sessão/navegador: ponto a confirmar. Exigir e-mail confirmado antes de liberar primeiro acesso (C01-D10). Validações e estados do Login definidos em C01-D11; operação, cooldown, validade e limite do reenvio definidos em C01-D13. Login social adiado: preservar Google e Apple visíveis e desabilitados, sem ações (C01-D12).",
+  "proximo": "Onboarding / Home / Criar conta / recuperação",
+  "consolidacao_visual": {
+    "fontes": [
+      "controle/05_Revisao_Visual/visualizador_jornadas/data/",
+      "controle/02_Definicoes/data.json#/embedded-study/pages/login",
+      "controle/03_Central_de_Decisoes/data.json",
+      "controle/04_Questionario/data.json",
+      "prototipo/telas/compartilhadas/login.json"
+    ],
+    "situacao": "identificado_na_referencia",
+    "jornadas": {
+      "J01": [
+        {
+          "estado": 0,
+          "nome": "Inicial",
+          "chave": "login:0",
+          "roteiro": "principal-cad",
+          "passo": "principal-03"
+        },
+        {
+          "estado": 1,
+          "nome": "Credenciais válidas · e-mail não confirmado",
+          "chave": "login:1",
+          "roteiro": "reenvio-confirmacao-sucesso",
+          "passo": "reenvio-confirmacao-sucesso-01"
+        },
+        {
+          "estado": 2,
+          "nome": "Reenvio simulado · sucesso e intervalo",
+          "chave": "login:2",
+          "roteiro": "reenvio-confirmacao-sucesso",
+          "passo": "reenvio-confirmacao-sucesso-02"
+        },
+        {
+          "estado": 3,
+          "nome": "Intervalo concluído · novo pedido disponível",
+          "chave": "login:3",
+          "roteiro": "reenvio-confirmacao-sucesso",
+          "passo": "reenvio-confirmacao-sucesso-03"
+        },
+        {
+          "estado": 1,
+          "nome": "Credenciais válidas · e-mail não confirmado",
+          "chave": "login:1",
+          "roteiro": "reenvio-confirmacao-falha",
+          "passo": "reenvio-confirmacao-falha-01"
+        },
+        {
+          "estado": 4,
+          "nome": "Reenvio simulado · falha e intervalo",
+          "chave": "login:4",
+          "roteiro": "reenvio-confirmacao-falha",
+          "passo": "reenvio-confirmacao-falha-02"
+        },
+        {
+          "estado": 3,
+          "nome": "Intervalo concluído · novo pedido disponível",
+          "chave": "login:3",
+          "roteiro": "reenvio-confirmacao-falha",
+          "passo": "reenvio-confirmacao-falha-03"
+        },
+        {
+          "estado": 0,
+          "nome": "Inicial",
+          "chave": "login:0",
+          "roteiro": "A01.01-cad",
+          "passo": "A01.01.03"
+        }
+      ],
+      "J02": [
+        {
+          "estado": 0,
+          "nome": "Inicial",
+          "chave": "login:0",
+          "roteiro": "recuperacao-senha",
+          "passo": "recuperacao-senha-01"
+        },
+        {
+          "estado": 0,
+          "nome": "Inicial",
+          "chave": "login:0",
+          "roteiro": "recuperacao-senha",
+          "passo": "recuperacao-senha-04"
+        },
+        {
+          "estado": 0,
+          "nome": "Inicial",
+          "chave": "login:0",
+          "roteiro": "C03.01",
+          "passo": "C03.01.01"
+        },
+        {
+          "estado": 0,
+          "nome": "Inicial",
+          "chave": "login:0",
+          "roteiro": "C03.01",
+          "passo": "C03.01.04"
+        },
+        {
+          "estado": 1,
+          "nome": "Credenciais válidas · e-mail não confirmado",
+          "chave": "login:1",
+          "roteiro": "estados-complementares",
+          "passo": "extra-1"
+        },
+        {
+          "estado": 2,
+          "nome": "Reenvio simulado · sucesso e intervalo",
+          "chave": "login:2",
+          "roteiro": "estados-complementares",
+          "passo": "extra-2"
+        },
+        {
+          "estado": 3,
+          "nome": "Intervalo concluído · novo pedido disponível",
+          "chave": "login:3",
+          "roteiro": "estados-complementares",
+          "passo": "extra-3"
+        },
+        {
+          "estado": 4,
+          "nome": "Reenvio simulado · falha e intervalo",
+          "chave": "login:4",
+          "roteiro": "estados-complementares",
+          "passo": "extra-4"
+        }
+      ],
+      "J03": [
+        {
+          "estado": 0,
+          "nome": "Inicial",
+          "chave": "login:0",
+          "roteiro": "principal-onb",
+          "passo": "principal-09"
+        },
+        {
+          "estado": 0,
+          "nome": "Inicial",
+          "chave": "login:0",
+          "roteiro": "manual-onb",
+          "passo": "manual-09"
+        },
+        {
+          "estado": 0,
+          "nome": "Inicial",
+          "chave": "login:0",
+          "roteiro": "negada-onb",
+          "passo": "negada-09"
+        },
+        {
+          "estado": 0,
+          "nome": "Inicial",
+          "chave": "login:0",
+          "roteiro": "alterar-onb",
+          "passo": "alterar-09"
+        },
+        {
+          "estado": 1,
+          "nome": "Credenciais válidas · e-mail não confirmado",
+          "chave": "login:1",
+          "roteiro": "estados-complementares",
+          "passo": "extra-1"
+        },
+        {
+          "estado": 2,
+          "nome": "Reenvio simulado · sucesso e intervalo",
+          "chave": "login:2",
+          "roteiro": "estados-complementares",
+          "passo": "extra-2"
+        },
+        {
+          "estado": 3,
+          "nome": "Intervalo concluído · novo pedido disponível",
+          "chave": "login:3",
+          "roteiro": "estados-complementares",
+          "passo": "extra-3"
+        },
+        {
+          "estado": 4,
+          "nome": "Reenvio simulado · falha e intervalo",
+          "chave": "login:4",
+          "roteiro": "estados-complementares",
+          "passo": "extra-4"
+        }
+      ],
+      "J04": [
+        {
+          "estado": 0,
+          "nome": "Inicial",
+          "chave": "login:0",
+          "roteiro": "C02.01",
+          "passo": "C02.01.03"
+        },
+        {
+          "estado": 1,
+          "nome": "Credenciais válidas · e-mail não confirmado",
+          "chave": "login:1",
+          "roteiro": "estados-complementares",
+          "passo": "extra-1"
+        },
+        {
+          "estado": 2,
+          "nome": "Reenvio simulado · sucesso e intervalo",
+          "chave": "login:2",
+          "roteiro": "estados-complementares",
+          "passo": "extra-2"
+        },
+        {
+          "estado": 3,
+          "nome": "Intervalo concluído · novo pedido disponível",
+          "chave": "login:3",
+          "roteiro": "estados-complementares",
+          "passo": "extra-3"
+        },
+        {
+          "estado": 4,
+          "nome": "Reenvio simulado · falha e intervalo",
+          "chave": "login:4",
+          "roteiro": "estados-complementares",
+          "passo": "extra-4"
+        }
+      ],
+      "J05": [
+        {
+          "estado": 0,
+          "nome": "Inicial",
+          "chave": "login:0",
+          "roteiro": "A01.01-onb",
+          "passo": "A01.01.09"
+        },
+        {
+          "estado": 1,
+          "nome": "Credenciais válidas · e-mail não confirmado",
+          "chave": "login:1",
+          "roteiro": "estados-complementares",
+          "passo": "extra-1"
+        },
+        {
+          "estado": 2,
+          "nome": "Reenvio simulado · sucesso e intervalo",
+          "chave": "login:2",
+          "roteiro": "estados-complementares",
+          "passo": "extra-2"
+        },
+        {
+          "estado": 3,
+          "nome": "Intervalo concluído · novo pedido disponível",
+          "chave": "login:3",
+          "roteiro": "estados-complementares",
+          "passo": "extra-3"
+        },
+        {
+          "estado": 4,
+          "nome": "Reenvio simulado · falha e intervalo",
+          "chave": "login:4",
+          "roteiro": "estados-complementares",
+          "passo": "extra-4"
+        }
+      ],
+      "J07": [
+        {
+          "estado": 0,
+          "nome": "Inicial",
+          "chave": "login:0",
+          "roteiro": "A03.01",
+          "passo": "A03.01.03"
+        },
+        {
+          "estado": 1,
+          "nome": "Credenciais válidas · e-mail não confirmado",
+          "chave": "login:1",
+          "roteiro": "estados-complementares",
+          "passo": "extra-1"
+        },
+        {
+          "estado": 2,
+          "nome": "Reenvio simulado · sucesso e intervalo",
+          "chave": "login:2",
+          "roteiro": "estados-complementares",
+          "passo": "extra-2"
+        },
+        {
+          "estado": 3,
+          "nome": "Intervalo concluído · novo pedido disponível",
+          "chave": "login:3",
+          "roteiro": "estados-complementares",
+          "passo": "extra-3"
+        },
+        {
+          "estado": 4,
+          "nome": "Reenvio simulado · falha e intervalo",
+          "chave": "login:4",
+          "roteiro": "estados-complementares",
+          "passo": "extra-4"
+        }
+      ]
+    },
+    "padroes_compartilhados": [
+      "base",
+      "header",
+      "title_header"
+    ],
+    "estados_controle": [
+      {
+        "id": 0,
+        "name": "Inicial",
+        "conditions": [],
+        "structureRef": 0,
+        "navigationRef": 0
+      },
+      {
+        "id": 1,
+        "name": "Credenciais válidas · e-mail não confirmado",
+        "conditions": [
+          {
+            "field": "credentialsValid",
+            "equals": true
+          },
+          {
+            "field": "emailVerified",
+            "equals": false
+          }
+        ],
+        "structureRef": 1,
+        "navigationRef": 0
+      },
+      {
+        "id": 2,
+        "name": "Reenvio simulado · sucesso e intervalo",
+        "conditions": [
+          {
+            "field": "emailResendStatus",
+            "equals": "success"
+          }
+        ],
+        "structureRef": 2,
+        "navigationRef": 0
+      },
+      {
+        "id": 3,
+        "name": "Intervalo concluído · novo pedido disponível",
+        "conditions": [
+          {
+            "field": "resendCooldownSeconds",
+            "equals": 0
+          }
+        ],
+        "structureRef": 3,
+        "navigationRef": 0
+      },
+      {
+        "id": 4,
+        "name": "Reenvio simulado · falha e intervalo",
+        "conditions": [
+          {
+            "field": "emailResendStatus",
+            "equals": "failure"
+          }
+        ],
+        "structureRef": 4,
+        "navigationRef": 0
+      }
+    ],
+    "capturas_controle": [
+      {
+        "estado": 0,
+        "nome": "Inicial",
+        "sha256_html": "a444344cdf61fcf85d77f5379f8a272689fbb08e741f016f337de0e235e48cdd",
+        "regioes": [
+          {
+            "elemento": "div",
+            "id": "base",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: 100%; min-width: 0px; min-height: 0px; position: relative; background-color: rgb(238, 242, 246);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 64px; padding: 10px 18px; align-items: center; gap: 10px; background-color: rgb(16, 35, 63); color: rgb(255, 255, 255); flex-shrink: 0;",
+            "papel": "banner",
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 40px; padding: 9px 18px; align-items: center; flex-shrink: 0; background-color: rgb(255, 255, 255); border-bottom: 1px solid rgb(219, 227, 238);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "main_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; min-height: 0px; flex-grow: 1; flex-basis: 0%; overflow: hidden auto; padding: 20px 18px 24px; margin: 0px;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "footer_region",
+            "estilo_inline": "box-sizing: border-box; display: none; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "overlay_region",
+            "estilo_inline": "box-sizing: border-box; position: absolute; inset: 0px; z-index: 100; pointer-events: none;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          }
+        ],
+        "textos_encontrados": [
+          "AdvogadoJá",
+          "Plus",
+          "Login",
+          "Entre na sua conta",
+          "Acesse sua jornada na plataforma.",
+          "E-mail",
+          "Senha",
+          "Esqueci minha senha",
+          "Entrar",
+          "ou",
+          "Continuar com Google",
+          "Continuar com Apple",
+          "Ainda não tem conta?",
+          "Criar uma conta"
+        ],
+        "fonte": "controle/05_Revisao_Visual/visualizador_jornadas/data/J01.json",
+        "chave": "login:0"
+      },
+      {
+        "estado": 1,
+        "nome": "Credenciais válidas · e-mail não confirmado",
+        "sha256_html": "b7c158b854ec0e02b06c368db44cd5e875d58a9af37944e2854c889c55e85b94",
+        "regioes": [
+          {
+            "elemento": "div",
+            "id": "base",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: 100%; min-width: 0px; min-height: 0px; position: relative; background-color: rgb(238, 242, 246);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 64px; padding: 10px 18px; align-items: center; gap: 10px; background-color: rgb(16, 35, 63); color: rgb(255, 255, 255); flex-shrink: 0;",
+            "papel": "banner",
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 40px; padding: 9px 18px; align-items: center; flex-shrink: 0; background-color: rgb(255, 255, 255); border-bottom: 1px solid rgb(219, 227, 238);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "main_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; min-height: 0px; flex-grow: 1; flex-basis: 0%; overflow: hidden auto; padding: 20px 18px 24px; margin: 0px;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "footer_region",
+            "estilo_inline": "box-sizing: border-box; display: none; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "overlay_region",
+            "estilo_inline": "box-sizing: border-box; position: absolute; inset: 0px; z-index: 100; pointer-events: none;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          }
+        ],
+        "textos_encontrados": [
+          "AdvogadoJá",
+          "Plus",
+          "Login",
+          "Entre na sua conta",
+          "Acesse sua jornada na plataforma.",
+          "E-mail",
+          "Senha",
+          "Esqueci minha senha",
+          "Entrar",
+          "ou",
+          "Continuar com Google",
+          "Continuar com Apple",
+          "Ainda não tem conta?",
+          "Criar uma conta",
+          "Reenviar confirmação"
+        ],
+        "fonte": "controle/05_Revisao_Visual/visualizador_jornadas/data/J01.json",
+        "chave": "login:1"
+      },
+      {
+        "estado": 2,
+        "nome": "Reenvio simulado · sucesso e intervalo",
+        "sha256_html": "854aade396196dfba520bf2293d47d4e7ac3f4d345c0d4b629052e28368a2ac0",
+        "regioes": [
+          {
+            "elemento": "div",
+            "id": "base",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: 100%; min-width: 0px; min-height: 0px; position: relative; background-color: rgb(238, 242, 246);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 64px; padding: 10px 18px; align-items: center; gap: 10px; background-color: rgb(16, 35, 63); color: rgb(255, 255, 255); flex-shrink: 0;",
+            "papel": "banner",
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 40px; padding: 9px 18px; align-items: center; flex-shrink: 0; background-color: rgb(255, 255, 255); border-bottom: 1px solid rgb(219, 227, 238);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "main_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; min-height: 0px; flex-grow: 1; flex-basis: 0%; overflow: hidden auto; padding: 20px 18px 24px; margin: 0px;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "footer_region",
+            "estilo_inline": "box-sizing: border-box; display: none; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "overlay_region",
+            "estilo_inline": "box-sizing: border-box; position: absolute; inset: 0px; z-index: 100; pointer-events: none;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          }
+        ],
+        "textos_encontrados": [
+          "AdvogadoJá",
+          "Plus",
+          "Login",
+          "Entre na sua conta",
+          "Acesse sua jornada na plataforma.",
+          "E-mail",
+          "Senha",
+          "Esqueci minha senha",
+          "Entrar",
+          "ou",
+          "Continuar com Google",
+          "Continuar com Apple",
+          "Ainda não tem conta?",
+          "Criar uma conta",
+          "Solicitação enviada. Confira seu e-mail. Aguarde 60 segundos para solicitar novamente.",
+          "Reenviar confirmação"
+        ],
+        "fonte": "controle/05_Revisao_Visual/visualizador_jornadas/data/J01.json",
+        "chave": "login:2"
+      },
+      {
+        "estado": 3,
+        "nome": "Intervalo concluído · novo pedido disponível",
+        "sha256_html": "eb06d7a0f42f5473bc12ba852414feec4941af5644213a7bbca9f7ded0b1a6d2",
+        "regioes": [
+          {
+            "elemento": "div",
+            "id": "base",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: 100%; min-width: 0px; min-height: 0px; position: relative; background-color: rgb(238, 242, 246);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 64px; padding: 10px 18px; align-items: center; gap: 10px; background-color: rgb(16, 35, 63); color: rgb(255, 255, 255); flex-shrink: 0;",
+            "papel": "banner",
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 40px; padding: 9px 18px; align-items: center; flex-shrink: 0; background-color: rgb(255, 255, 255); border-bottom: 1px solid rgb(219, 227, 238);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "main_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; min-height: 0px; flex-grow: 1; flex-basis: 0%; overflow: hidden auto; padding: 20px 18px 24px; margin: 0px;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "footer_region",
+            "estilo_inline": "box-sizing: border-box; display: none; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "overlay_region",
+            "estilo_inline": "box-sizing: border-box; position: absolute; inset: 0px; z-index: 100; pointer-events: none;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          }
+        ],
+        "textos_encontrados": [
+          "AdvogadoJá",
+          "Plus",
+          "Login",
+          "Entre na sua conta",
+          "Acesse sua jornada na plataforma.",
+          "E-mail",
+          "Senha",
+          "Esqueci minha senha",
+          "Entrar",
+          "ou",
+          "Continuar com Google",
+          "Continuar com Apple",
+          "Ainda não tem conta?",
+          "Criar uma conta",
+          "Você pode solicitar um novo link de confirmação.",
+          "Reenviar confirmação"
+        ],
+        "fonte": "controle/05_Revisao_Visual/visualizador_jornadas/data/J01.json",
+        "chave": "login:3"
+      },
+      {
+        "estado": 4,
+        "nome": "Reenvio simulado · falha e intervalo",
+        "sha256_html": "eae86e9bc0eb71a4c5a1fd1acca99d95fe71a5f1752fca991ea8877e4534ffb1",
+        "regioes": [
+          {
+            "elemento": "div",
+            "id": "base",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: 100%; min-width: 0px; min-height: 0px; position: relative; background-color: rgb(238, 242, 246);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 64px; padding: 10px 18px; align-items: center; gap: 10px; background-color: rgb(16, 35, 63); color: rgb(255, 255, 255); flex-shrink: 0;",
+            "papel": "banner",
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 40px; padding: 9px 18px; align-items: center; flex-shrink: 0; background-color: rgb(255, 255, 255); border-bottom: 1px solid rgb(219, 227, 238);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "main_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; min-height: 0px; flex-grow: 1; flex-basis: 0%; overflow: hidden auto; padding: 20px 18px 24px; margin: 0px;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "footer_region",
+            "estilo_inline": "box-sizing: border-box; display: none; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "overlay_region",
+            "estilo_inline": "box-sizing: border-box; position: absolute; inset: 0px; z-index: 100; pointer-events: none;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          }
+        ],
+        "textos_encontrados": [
+          "AdvogadoJá",
+          "Plus",
+          "Login",
+          "Entre na sua conta",
+          "Acesse sua jornada na plataforma.",
+          "E-mail",
+          "Senha",
+          "Esqueci minha senha",
+          "Entrar",
+          "ou",
+          "Continuar com Google",
+          "Continuar com Apple",
+          "Ainda não tem conta?",
+          "Criar uma conta",
+          "Não foi possível enviar a solicitação. Aguarde 60 segundos para tentar novamente.",
+          "Reenviar confirmação"
+        ],
+        "fonte": "controle/05_Revisao_Visual/visualizador_jornadas/data/J01.json",
+        "chave": "login:4"
+      }
+    ],
+    "responsividade_declarada_controle": [
+      {
+        "caminho": "/0/styles/rules/style_10/responsive",
+        "valor": [
+          {
+            "minWidth": 700,
+            "style": {
+              "paddingTop": 54
+            }
+          }
+        ]
+      },
+      {
+        "caminho": "/0/styles/rules/style_16/responsive",
+        "valor": [
+          {
+            "minWidth": 700,
+            "style": {
+              "padding": 28,
+              "shadow": [
+                {
+                  "offsetX": 0,
+                  "offsetY": 12,
+                  "blur": 36,
+                  "spread": 0,
+                  "color": "#10233f24"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "caminho": "/1/styles/rules/style_10/responsive",
+        "valor": [
+          {
+            "minWidth": 700,
+            "style": {
+              "paddingTop": 54
+            }
+          }
+        ]
+      },
+      {
+        "caminho": "/1/styles/rules/style_16/responsive",
+        "valor": [
+          {
+            "minWidth": 700,
+            "style": {
+              "padding": 28,
+              "shadow": [
+                {
+                  "offsetX": 0,
+                  "offsetY": 12,
+                  "blur": 36,
+                  "spread": 0,
+                  "color": "#10233f24"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "caminho": "/2/styles/rules/style_10/responsive",
+        "valor": [
+          {
+            "minWidth": 700,
+            "style": {
+              "paddingTop": 54
+            }
+          }
+        ]
+      },
+      {
+        "caminho": "/2/styles/rules/style_16/responsive",
+        "valor": [
+          {
+            "minWidth": 700,
+            "style": {
+              "padding": 28,
+              "shadow": [
+                {
+                  "offsetX": 0,
+                  "offsetY": 12,
+                  "blur": 36,
+                  "spread": 0,
+                  "color": "#10233f24"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "caminho": "/3/styles/rules/style_10/responsive",
+        "valor": [
+          {
+            "minWidth": 700,
+            "style": {
+              "paddingTop": 54
+            }
+          }
+        ]
+      },
+      {
+        "caminho": "/3/styles/rules/style_16/responsive",
+        "valor": [
+          {
+            "minWidth": 700,
+            "style": {
+              "padding": 28,
+              "shadow": [
+                {
+                  "offsetX": 0,
+                  "offsetY": 12,
+                  "blur": 36,
+                  "spread": 0,
+                  "color": "#10233f24"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "caminho": "/4/styles/rules/style_10/responsive",
+        "valor": [
+          {
+            "minWidth": 700,
+            "style": {
+              "paddingTop": 54
+            }
+          }
+        ]
+      },
+      {
+        "caminho": "/4/styles/rules/style_16/responsive",
+        "valor": [
+          {
+            "minWidth": 700,
+            "style": {
+              "padding": 28,
+              "shadow": [
+                {
+                  "offsetX": 0,
+                  "offsetY": 12,
+                  "blur": 36,
+                  "spread": 0,
+                  "color": "#10233f24"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "decisoes_aprovadas": [
+      "DEC-ARQ-006",
+      "DEC-ARQ-007",
+      "DEC-ARQ-008",
+      "DEC-AUTH-001",
+      "DEC-AUTH-002",
+      "DEC-AUTH-003",
+      "DEC-AUTH-004",
+      "DEC-AUTH-005",
+      "DEC-JOR-002"
+    ],
+    "divergencia_contrato_controle_prototipo": false,
+    "divergencia_nota": null,
+    "validacao_visual": "pendente",
+    "validacao_funcional": "pendente",
+    "observacao": "Estilos das capturas são observações na prévia; não são regras universais. Conteúdo da main foi conservado; refinamento futuro.",
+    "campos_divergentes_controle_prototipo": []
+  }
+}

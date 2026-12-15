@@ -1,0 +1,268 @@
+{
+  "id": "lawyer_disponibilidade",
+  "nome": "Disponibilidade",
+  "fonte": "data/telas/advogado/lawyer_disponibilidade.json",
+  "rota": "/advogado/disponibilidade/disponibilidade",
+  "situacao": "Referência existente",
+  "descricao": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+  "regra": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-DISP-001: Agenda semanal alterna Online no início e Offline no fim; advogado pode mudar manualmente para qualquer estado a qualquer momento, inclusive fora da agenda, até a próxima transição programada.\n- DEC-DISP-002: Configurar dias, múltiplos intervalos por dia, horários diferentes, cópia para outros dias e fuso horário.\n- DEC-DISP-003: Na V1, raio presencial definido livremente pelo advogado, sem teto de produto; online sem restrição de distância; híbrido aplica raio apenas ao presencial.\n- DEC-DISP-004: Utilizar endereço profissional cadastrado, GPS ou outro endereço manual como referência do raio presencial.\n- DEC-OAB-002: Permitir Home Advogado, edição do perfil, validação/correção, configurações, contratação de planos e Área Estudante com plano ativo; bloquear visibilidade na busca, Online, criação/recebimento de atendimentos e criação/ingresso em escritório.",
+  "proximo": "Consultar a sequência selecionada.",
+  "consolidacao_visual": {
+    "fontes": [
+      "controle/05_Revisao_Visual/visualizador_jornadas/data/",
+      "controle/02_Definicoes/data.json#/embedded-study/pages/lawyer_disponibilidade",
+      "controle/03_Central_de_Decisoes/data.json",
+      "controle/04_Questionario/data.json",
+      "prototipo/telas/advogado/lawyer_disponibilidade.json"
+    ],
+    "situacao": "identificado_na_referencia",
+    "jornadas": {
+      "J06": [
+        {
+          "estado": 0,
+          "nome": "Disponibilidade",
+          "chave": "lawyer_disponibilidade:0",
+          "roteiro": "A04.01-restrito",
+          "passo": "A04.01.01"
+        },
+        {
+          "estado": 0,
+          "nome": "Disponibilidade",
+          "chave": "lawyer_disponibilidade:0",
+          "roteiro": "A04.02-restrito",
+          "passo": "A04.02.01"
+        },
+        {
+          "estado": 0,
+          "nome": "Disponibilidade",
+          "chave": "lawyer_disponibilidade:0",
+          "roteiro": "A04.03-restrito",
+          "passo": "A04.03.01"
+        }
+      ],
+      "J07": [
+        {
+          "estado": 0,
+          "nome": "Disponibilidade",
+          "chave": "lawyer_disponibilidade:0",
+          "roteiro": "A04.01",
+          "passo": "A04.01.01"
+        },
+        {
+          "estado": 0,
+          "nome": "Disponibilidade",
+          "chave": "lawyer_disponibilidade:0",
+          "roteiro": "A04.02",
+          "passo": "A04.02.01"
+        },
+        {
+          "estado": 0,
+          "nome": "Disponibilidade",
+          "chave": "lawyer_disponibilidade:0",
+          "roteiro": "A04.03",
+          "passo": "A04.03.01"
+        }
+      ]
+    },
+    "padroes_compartilhados": [
+      "base",
+      "header",
+      "menu_drawer",
+      "title_header"
+    ],
+    "estados_controle": [
+      {
+        "id": 0,
+        "name": "Disponibilidade",
+        "conditions": [],
+        "structureRef": 0,
+        "navigationRef": 0
+      }
+    ],
+    "capturas_controle": [
+      {
+        "estado": 0,
+        "nome": "Disponibilidade",
+        "sha256_html": "3329284d8de11b5372d5147611d685a3d6386548fcfb60ab8ee333276655121c",
+        "regioes": [
+          {
+            "elemento": "div",
+            "id": "base",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: 100%; min-width: 0px; min-height: 0px; position: relative; background-color: rgb(238, 242, 246);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 64px; padding: 10px 18px; align-items: center; gap: 10px; background-color: rgb(16, 35, 63); color: rgb(255, 255, 255); flex-shrink: 0;",
+            "papel": "banner",
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "button",
+            "id": "abrir_menu_s0_0_0",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 40px; height: 40px; flex-shrink: 0; position: relative; border-radius: 10px; background-color: rgba(255, 255, 255, 0.08); color: rgb(255, 255, 255); cursor: pointer;",
+            "papel": null,
+            "rotulo": "Abrir menu",
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 40px; padding: 9px 18px; align-items: center; flex-shrink: 0; background-color: rgb(255, 255, 255); border-bottom: 1px solid rgb(219, 227, 238);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "main_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; min-height: 0px; flex-grow: 1; flex-basis: 0%; overflow: hidden auto; padding: 20px 18px 24px; margin: 0px;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "footer_region",
+            "estilo_inline": "box-sizing: border-box; display: none; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "overlay_region",
+            "estilo_inline": "box-sizing: border-box; position: absolute; inset: 0px; z-index: 100; pointer-events: none;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          }
+        ],
+        "textos_encontrados": [
+          "AdvogadoJá",
+          "Plus",
+          "Advogado",
+          "2",
+          "Disponibilidade",
+          "Status de disponibilidade",
+          "O mesmo estado Online/Offline aparece no menu profissional e controla novas solicitações.",
+          "Online",
+          "Recebendo novas solicitações",
+          "Contato prioritário",
+          "Permitir que seu perfil apareça nas buscas de contato prioritário.",
+          "Consultoria",
+          "Permitir que seu perfil apareça nas buscas de consultoria.",
+          "Salvar tipos de busca",
+          "Agenda semanal",
+          "Defina seus horários de atendimento.",
+          "›",
+          "Raio de atendimento",
+          "Defina a distância para atendimentos presenciais."
+        ],
+        "fonte": "controle/05_Revisao_Visual/visualizador_jornadas/data/J06.json",
+        "chave": "lawyer_disponibilidade:0"
+      }
+    ],
+    "responsividade_declarada_controle": [],
+    "decisoes_aprovadas": [
+      "DEC-DISP-001",
+      "DEC-DISP-004"
+    ],
+    "divergencia_contrato_controle_prototipo": true,
+    "divergencia_nota": "1 campos diferentes; caminhos JSON registrados para revisão; a diferença não comprova impacto visual.",
+    "validacao_visual": "pendente",
+    "validacao_funcional": "pendente",
+    "observacao": "Estilos das capturas são observações na prévia; não são regras universais. Conteúdo da main foi conservado; refinamento futuro.",
+    "campos_divergentes_controle_prototipo": [
+      "/structure/0/elements/children/0/properties/notificationIcon"
+    ],
+    "estrutura_por_estado": [
+      {
+        "estado": 0,
+        "nome": "Disponibilidade",
+        "componentes": {
+          "header": [
+            {
+              "id": "shared_header_grid_s0_0",
+              "properties": {
+                "layoutRegion": "header",
+                "subtitle": {
+                  "ref": "context.profileLabel"
+                },
+                "showMenu": true,
+                "showNotifications": true,
+                "menuNodeRef": "abrir_menu_s0_0_0",
+                "notificationsNodeRef": "notificacoes_s0_0_2",
+                "notificationIcon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgY29sb3I9InJnYigyNTUsIDI1NSwgMjU1KSIgc3Ryb2tlPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIGZpbGw9Im5vbmUiPjxwYXRoIGQ9Ik0xOCA4YTYgNiAwIDAgMC0xMiAwYzAgNy0zIDctMyA5aDE4YzAtMi0zLTItMy05TTEwIDIxaDQiLz48L3N2Zz4=",
+                "notificationCount": {
+                  "ref": "context.notificationCount"
+                }
+              },
+              "conditions": []
+            }
+          ],
+          "title_header": [
+            {
+              "id": "shared_title_0",
+              "properties": {
+                "title": "Disponibilidade",
+                "layoutRegion": "title"
+              },
+              "conditions": []
+            }
+          ],
+          "menu_drawer": [
+            {
+              "id": "row_s0_menu",
+              "properties": {
+                "layoutRegion": "overlay",
+                "closeNodeRef": "fechar_menu_s0_menu_0",
+                "logout": {
+                  "label": "Sair",
+                  "nodeRef": "sair_s0_menu_1_3_0_0"
+                },
+                "version": "Versão: 1.0.55",
+                "emergency": {
+                  "label": "Disque 190",
+                  "nodeRef": "disque_190_s0_menu_1_3_1"
+                }
+              },
+              "conditions": []
+            }
+          ]
+        },
+        "layoutVariant": null,
+        "responsividade_declarada": {}
+      }
+    ],
+    "referencia_visual_inicial": "controle/05_Revisao_Visual/visualizador_jornadas/data/",
+    "padroes_normativos": {
+      "fonte": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+      "decisoes": [
+        "DEC-NAV-001",
+        "DEC-NAV-003"
+      ],
+      "situacao": "definidos; aplicação individual conforme contexto"
+    }
+  }
+}

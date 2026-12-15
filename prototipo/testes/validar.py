@@ -29,6 +29,22 @@ used=set(re.findall(r'\bS\.([A-Za-z_][A-Za-z0-9_]*)', (root/'motores/motor_visua
 assert used<=services.keys(), ('Serviços referenciados ausentes',used-services.keys())
 assert isinstance(rules,list) and rules and rules[-1].get('padrao') is True, 'Critério padrão de decisões ausente'
 assert all(set(rule.get('telas',[]))<=set(ids) for rule in rules), 'Tela ausente em critérios de decisão'
+examples=lab['presentation']
+assert set(examples['defaults']['password'])=={'•'}, 'Use apenas uma máscara no exemplo'
+for journey in m['journeys']:
+    if not journey.get('official'):
+        continue
+    actors=journey['lab']['actors']
+    for route in journey['paths']:
+        person=examples['people'][actors[route['profileContext']]]
+        assert person['name'] and person['surname'] and 'password' not in person, journey['id']
+def node_ids(node):
+    yield node.get('id')
+    for child in node.get('children',[]):
+        yield from node_ids(child)
+for ref,templates in examples['captions'].items():
+    available={key for item in pages[ref]['structure'] for key in node_ids(item['elements'])}
+    assert templates.keys()<=available,(ref,templates.keys()-available)
 journey_ids={j['id'] for j in m['journeys']}
 assert isinstance(highlights,list) and all(isinstance(h.get('descricao'),str) and h.get('jornada') in journey_ids for h in highlights), 'Roteiro em destaque inválido'
 assert len(m['lab']['pages']['identification']['toggles'])==4

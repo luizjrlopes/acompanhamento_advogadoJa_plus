@@ -7,7 +7,7 @@ import json
 import re
 import sys
 ROOT=Path(__file__).resolve().parent
-def read(name): return json.loads((ROOT/name).read_text(encoding='utf-8'))
+def read(name): return json.loads((ROOT.parent/'data'/name).read_text(encoding='utf-8'))
 def text(name): return (ROOT/name).read_text(encoding='utf-8')
 def assemble():
     cat=read('dados/catalogo_telas.json')
@@ -29,9 +29,10 @@ def export(path):
     m=assemble(); h=text('index.html')
     data=json.dumps(m,ensure_ascii=False,separators=(',',':')).encode('utf-8')
     compressed=base64.b64encode(gzip.compress(data,compresslevel=9,mtime=0)).decode('ascii')
-    payload='<script id="lab-data-gzip" type="application/octet-stream">'+compressed+'</script>\n<script id="app-css" type="text/plain">'+base64.b64encode((ROOT/'estilos/tela.css').read_bytes()).decode()+'</script>\n'
+    payload='<script id="lab-data-gzip" type="application/octet-stream">'+compressed+'</script>\n<script id="app-css" type="text/plain">'+base64.b64encode((ROOT/'../shared/renderer/tela.css').read_bytes()).decode()+'</script>\n'
     h=h.replace('<link rel="stylesheet" href="estilos/visualizador.css">','<style>'+text('estilos/visualizador.css')+'</style>')
-    h=h.replace('<script src="motores/motor_tela.js"></script>',payload+'<script id="motor-tela">'+inline_script('motores/motor_tela.js')+'</script>')
+    h=h.replace('<script src="../shared/renderer/motor_tela.js"></script>',payload+'<script id="motor-tela">'+inline_script('../shared/renderer/motor_tela.js')+'</script>')
+    h=h.replace('<script src="motores/apresentacao.js"></script>','<script id="apresentacao">'+inline_script('motores/apresentacao.js')+'</script>')
     h=h.replace('<script src="motores/motor_visualizador.js"></script>','<script id="motor-visualizador">'+inline_script('motores/motor_visualizador.js')+'</script>')
     path.parent.mkdir(parents=True,exist_ok=True); path.write_text(h,encoding='utf-8'); print(f'{path} — {path.stat().st_size:,} bytes')
 if __name__=='__main__': export(Path(sys.argv[1]).resolve() if len(sys.argv)>1 else ROOT/'dist/Visualizador_Autocontido.html')

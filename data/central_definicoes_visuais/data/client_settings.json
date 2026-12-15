@@ -1,0 +1,493 @@
+{
+  "id": "client_settings",
+  "nome": "Configurações",
+  "fonte": "data/telas/cliente/client_settings.json",
+  "rota": "/cliente/configuracoes",
+  "situacao": "Referência existente",
+  "descricao": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+  "regra": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-NAV-001: Configurações como seção independente no menu. Perfis e áreas permite habilitar outro perfil; opções específicas aparecem conforme os perfis habilitados.\n- DEC-CFG-001: Alterações locais; Salvar somente quando houver mudanças; enviar campos modificados em uma requisição por salvamento.\n- DEC-NOT-001: Internas como canal principal; e-mail para eventos essenciais/obrigatórios; preferências para opcionais.\n- DEC-CFG-002: Usuário controla permissões opcionais e comunicações promocionais; avisos essenciais permanecem.",
+  "proximo": "Consultar a sequência selecionada.",
+  "consolidacao_visual": {
+    "fontes": [
+      "controle/05_Revisao_Visual/visualizador_jornadas/data/",
+      "controle/02_Definicoes/data.json#/embedded-study/pages/client_settings",
+      "controle/03_Central_de_Decisoes/data.json",
+      "controle/04_Questionario/data.json",
+      "prototipo/telas/cliente/client_settings.json"
+    ],
+    "situacao": "identificado_na_referencia",
+    "jornadas": {
+      "J04": [
+        {
+          "estado": 0,
+          "nome": "Configurações",
+          "chave": "client_settings:0",
+          "roteiro": "C12.01",
+          "passo": "C12.01.01"
+        },
+        {
+          "estado": 0,
+          "nome": "Configurações",
+          "chave": "client_settings:0",
+          "roteiro": "C12.02",
+          "passo": "C12.02.01"
+        },
+        {
+          "estado": 0,
+          "nome": "Configurações",
+          "chave": "client_settings:0",
+          "roteiro": "C12.03",
+          "passo": "C12.03.01"
+        },
+        {
+          "estado": 0,
+          "nome": "Configurações",
+          "chave": "client_settings:0",
+          "roteiro": "C12.04",
+          "passo": "C12.04.01"
+        },
+        {
+          "estado": 1,
+          "nome": "Configurações · Menu aberto",
+          "chave": "client_settings:1",
+          "roteiro": "estados-complementares",
+          "passo": "extra-156"
+        }
+      ]
+    },
+    "padroes_compartilhados": [
+      "base",
+      "header",
+      "menu_drawer",
+      "title_header"
+    ],
+    "estados_controle": [
+      {
+        "id": 0,
+        "name": "Configurações",
+        "conditions": [],
+        "structureRef": 0,
+        "navigationRef": 0
+      },
+      {
+        "id": 1,
+        "name": "Configurações · Menu aberto",
+        "conditions": [],
+        "structureRef": 1,
+        "navigationRef": 1
+      }
+    ],
+    "capturas_controle": [
+      {
+        "estado": 0,
+        "nome": "Configurações",
+        "sha256_html": "5effaaa108ef6d957b11d0074dab70e7b9381cce2f2a1f0c4c38f9f71fe19d84",
+        "regioes": [
+          {
+            "elemento": "div",
+            "id": "base",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: 100%; min-width: 0px; min-height: 0px; position: relative; background-color: rgb(238, 242, 246);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 64px; padding: 10px 18px; align-items: center; gap: 10px; background-color: rgb(16, 35, 63); color: rgb(255, 255, 255); flex-shrink: 0;",
+            "papel": "banner",
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "button",
+            "id": "abrir_menu_s0_0_0",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 40px; height: 40px; flex-shrink: 0; position: relative; border-radius: 10px; background-color: rgba(255, 255, 255, 0.08); color: rgb(255, 255, 255); cursor: pointer;",
+            "papel": null,
+            "rotulo": "Abrir menu",
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 40px; padding: 9px 18px; align-items: center; flex-shrink: 0; background-color: rgb(255, 255, 255); border-bottom: 1px solid rgb(219, 227, 238);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "main_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; min-height: 0px; flex-grow: 1; flex-basis: 0%; overflow: hidden auto; padding: 20px 18px 24px; margin: 0px;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "base",
+            "estilo_inline": "box-sizing: border-box; font-size: 16px; line-height: normal; color: rgb(0, 0, 0); font-family: Inter, \"Segoe UI\", Arial, sans-serif; text-align: start; object-fit: fill; object-position: 50% 50%; text-overflow: clip; list-style-type: disc; font-weight: 400; width: 100%; min-width: 0px; max-width: 100%;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "footer_region",
+            "estilo_inline": "box-sizing: border-box; display: none; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "overlay_region",
+            "estilo_inline": "box-sizing: border-box; position: absolute; inset: 0px; z-index: 100; pointer-events: none;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          }
+        ],
+        "textos_encontrados": [
+          "AdvogadoJá",
+          "Plus",
+          "Cliente",
+          "2",
+          "Configurações",
+          "Preferências e opções de apoio da sua conta.",
+          "Preferências de contato",
+          "Defina como prefere receber contatos e comunicações.",
+          "WhatsApp",
+          "Ligação",
+          "E-mail",
+          "Melhor horário",
+          "Os dados de contato só são compartilhados após o profissional aceitar a solicitação.",
+          "Salvar preferências",
+          "Termos e privacidade",
+          "Termos de uso ›",
+          "Política de privacidade ›",
+          "Consentimentos",
+          "Termos de uso — aceite obrigatório registrado",
+          "Política de privacidade — ciência registrada",
+          "As permissões de localização e notificações do dispositivo também dependem do sistema operacional.",
+          "Notificações operacionais",
+          "Permitido",
+          "Localização pontual",
+          "Não permitido",
+          "Salvar autorizações",
+          "Suporte",
+          "Central de ajuda ›",
+          "Falar com o suporte ›",
+          "Meus chamados ›"
+        ],
+        "fonte": "controle/05_Revisao_Visual/visualizador_jornadas/data/J04.json",
+        "chave": "client_settings:0"
+      },
+      {
+        "estado": 1,
+        "nome": "Configurações · Menu aberto",
+        "sha256_html": "1cb1773c44f99fac81467e95944afd1cfba78bc962747a8bb0d85b2dfe13ed17",
+        "regioes": [
+          {
+            "elemento": "div",
+            "id": "base",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: 100%; min-width: 0px; min-height: 0px; position: relative; background-color: rgb(238, 242, 246);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 64px; padding: 10px 18px; align-items: center; gap: 10px; background-color: rgb(16, 35, 63); color: rgb(255, 255, 255); flex-shrink: 0;",
+            "papel": "banner",
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "button",
+            "id": "abrir_menu_s1_0_0",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 40px; height: 40px; flex-shrink: 0; position: relative; border-radius: 10px; background-color: rgba(255, 255, 255, 0.08); color: rgb(255, 255, 255); cursor: pointer;",
+            "papel": null,
+            "rotulo": "Abrir menu",
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 40px; padding: 9px 18px; align-items: center; flex-shrink: 0; background-color: rgb(255, 255, 255); border-bottom: 1px solid rgb(219, 227, 238);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "main_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; min-height: 0px; flex-grow: 1; flex-basis: 0%; overflow: hidden auto; padding: 20px 18px 24px; margin: 0px;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "base",
+            "estilo_inline": "box-sizing: border-box; font-size: 16px; line-height: normal; color: rgb(0, 0, 0); font-family: Inter, \"Segoe UI\", Arial, sans-serif; text-align: start; object-fit: fill; object-position: 50% 50%; text-overflow: clip; list-style-type: disc; font-weight: 400; width: 100%; min-width: 0px; max-width: 100%;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "footer_region",
+            "estilo_inline": "box-sizing: border-box; display: none; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "overlay_region",
+            "estilo_inline": "box-sizing: border-box; position: absolute; inset: 0px; z-index: 100; pointer-events: none;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "menu_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; height: 100%; position: relative; justify-content: flex-start; pointer-events: auto;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "button",
+            "id": "fechar_menu_s1_menu_0",
+            "estilo_inline": "box-sizing: border-box; position: absolute; inset: 0px; background-color: rgba(7, 16, 30, 0.6); cursor: pointer;",
+            "papel": null,
+            "rotulo": "Fechar menu",
+            "oculto": false
+          }
+        ],
+        "textos_encontrados": [
+          "AdvogadoJá",
+          "Plus",
+          "Cliente",
+          "2",
+          "Configurações",
+          "Preferências e opções de apoio da sua conta.",
+          "Preferências de contato",
+          "Defina como prefere receber contatos e comunicações.",
+          "WhatsApp",
+          "Ligação",
+          "E-mail",
+          "Melhor horário",
+          "Os dados de contato só são compartilhados após o profissional aceitar a solicitação.",
+          "Salvar preferências",
+          "Termos e privacidade",
+          "Termos de uso ›",
+          "Política de privacidade ›",
+          "Consentimentos",
+          "Termos de uso — aceite obrigatório registrado",
+          "Política de privacidade — ciência registrada",
+          "As permissões de localização e notificações do dispositivo também dependem do sistema operacional.",
+          "Notificações operacionais",
+          "Permitido",
+          "Localização pontual",
+          "Não permitido",
+          "Salvar autorizações",
+          "Suporte",
+          "Central de ajuda ›",
+          "Falar com o suporte ›",
+          "Meus chamados ›",
+          "AJ",
+          "Conta de demonstração",
+          "MINHA CONTA",
+          "Área Cliente",
+          "Início",
+          "Minhas solicitações",
+          "Contatos liberados",
+          "Meu perfil",
+          "Planos",
+          "Sair",
+          "Versão: 1.0.55",
+          "Disque 190"
+        ],
+        "fonte": "controle/05_Revisao_Visual/visualizador_jornadas/data/J04.json",
+        "chave": "client_settings:1"
+      }
+    ],
+    "responsividade_declarada_controle": [],
+    "decisoes_aprovadas": [
+      "DEC-CFG-001",
+      "DEC-CFG-002",
+      "DEC-NOT-001"
+    ],
+    "divergencia_contrato_controle_prototipo": true,
+    "divergencia_nota": "2 campos diferentes; caminhos JSON registrados para revisão; a diferença não comprova impacto visual.",
+    "validacao_visual": "pendente",
+    "validacao_funcional": "pendente",
+    "observacao": "Estilos das capturas são observações na prévia; não são regras universais. Conteúdo da main foi conservado; refinamento futuro.",
+    "campos_divergentes_controle_prototipo": [
+      "/structure/0/elements/children/0/properties/notificationIcon",
+      "/structure/1/elements/children/0/properties/notificationIcon"
+    ],
+    "estrutura_por_estado": [
+      {
+        "estado": 0,
+        "nome": "Configurações",
+        "componentes": {
+          "header": [
+            {
+              "id": "shared_header_grid_s0_0",
+              "properties": {
+                "layoutRegion": "header",
+                "subtitle": {
+                  "ref": "context.profileLabel"
+                },
+                "showMenu": true,
+                "showNotifications": true,
+                "menuNodeRef": "abrir_menu_s0_0_0",
+                "notificationsNodeRef": "notificacoes_s0_0_2",
+                "notificationIcon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgY29sb3I9InJnYigyNTUsIDI1NSwgMjU1KSIgc3Ryb2tlPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIGZpbGw9Im5vbmUiPjxwYXRoIGQ9Ik0xOCA4YTYgNiAwIDAgMC0xMiAwYzAgNy0zIDctMyA5aDE4YzAtMi0zLTItMy05TTEwIDIxaDQiLz48L3N2Zz4=",
+                "notificationCount": {
+                  "ref": "context.notificationCount"
+                }
+              },
+              "conditions": []
+            }
+          ],
+          "title_header": [
+            {
+              "id": "shared_title_0",
+              "properties": {
+                "title": "Configurações",
+                "layoutRegion": "title"
+              },
+              "conditions": []
+            }
+          ],
+          "menu_drawer": [
+            {
+              "id": "row_s0_menu",
+              "properties": {
+                "layoutRegion": "overlay",
+                "closeNodeRef": "fechar_menu_s0_menu_0",
+                "logout": {
+                  "label": "Sair",
+                  "nodeRef": "sair_s0_menu_1_2_0_0"
+                },
+                "version": "Versão: 1.0.55",
+                "emergency": {
+                  "label": "Disque 190",
+                  "nodeRef": "disque_190_s0_menu_1_2_1"
+                }
+              },
+              "conditions": []
+            }
+          ]
+        },
+        "layoutVariant": null,
+        "responsividade_declarada": {}
+      },
+      {
+        "estado": 1,
+        "nome": "Configurações · Menu aberto",
+        "componentes": {
+          "header": [
+            {
+              "id": "shared_header_grid_s1_0",
+              "properties": {
+                "layoutRegion": "header",
+                "subtitle": {
+                  "ref": "context.profileLabel"
+                },
+                "showMenu": true,
+                "showNotifications": true,
+                "menuNodeRef": "abrir_menu_s1_0_0",
+                "notificationsNodeRef": "notificacoes_s1_0_2",
+                "notificationIcon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgY29sb3I9InJnYigyNTUsIDI1NSwgMjU1KSIgc3Ryb2tlPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIGZpbGw9Im5vbmUiPjxwYXRoIGQ9Ik0xOCA4YTYgNiAwIDAgMC0xMiAwYzAgNy0zIDctMyA5aDE4YzAtMi0zLTItMy05TTEwIDIxaDQiLz48L3N2Zz4=",
+                "notificationCount": {
+                  "ref": "context.notificationCount"
+                }
+              },
+              "conditions": []
+            }
+          ],
+          "title_header": [
+            {
+              "id": "shared_title_1",
+              "properties": {
+                "title": "Configurações",
+                "layoutRegion": "title"
+              },
+              "conditions": []
+            }
+          ],
+          "menu_drawer": [
+            {
+              "id": "row_s1_menu",
+              "properties": {
+                "layoutRegion": "overlay",
+                "closeNodeRef": "fechar_menu_s1_menu_0",
+                "logout": {
+                  "label": "Sair",
+                  "nodeRef": "sair_s1_menu_1_2_0_0"
+                },
+                "version": "Versão: 1.0.55",
+                "emergency": {
+                  "label": "Disque 190",
+                  "nodeRef": "disque_190_s1_menu_1_2_1"
+                }
+              },
+              "conditions": []
+            }
+          ]
+        },
+        "layoutVariant": null,
+        "responsividade_declarada": {}
+      }
+    ],
+    "referencia_visual_inicial": "controle/05_Revisao_Visual/visualizador_jornadas/data/",
+    "padroes_normativos": {
+      "fonte": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+      "decisoes": [
+        "DEC-NAV-001",
+        "DEC-NAV-003"
+      ],
+      "situacao": "definidos; aplicação individual conforme contexto"
+    }
+  }
+}

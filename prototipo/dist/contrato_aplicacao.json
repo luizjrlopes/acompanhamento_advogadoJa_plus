@@ -13551,7 +13551,7 @@
                                         },
                                         "properties": {
                                           "type": "checkbox",
-                                          "name": "legalAccepted",
+                                          "name": "termsAccepted",
                                           "required": true
                                         }
                                       },
@@ -13562,7 +13562,45 @@
                                           "style_26",
                                           "responsive_n27"
                                         ],
-                                        "text": "Li e aceito os Termos de Uso e a Política de Privacidade."
+                                        "text": "Li e aceito os Termos de Uso."
+                                      }
+                                    ],
+                                    "properties": {
+                                      "role": "label"
+                                    }
+                                  },
+                                  {
+                                    "id": "privacy_label",
+                                    "type": "grid",
+                                    "styleRefs": [
+                                      "style_24",
+                                      "responsive_n25"
+                                    ],
+                                    "children": [
+                                      {
+                                        "id": "privacy_check",
+                                        "type": "input",
+                                        "styleRefs": [
+                                          "style_25",
+                                          "responsive_n26"
+                                        ],
+                                        "value": {
+                                          "ref": "data.privacy_check"
+                                        },
+                                        "properties": {
+                                          "type": "checkbox",
+                                          "name": "privacyAccepted",
+                                          "required": true
+                                        }
+                                      },
+                                      {
+                                        "id": "privacy_text",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "style_26",
+                                          "responsive_n27"
+                                        ],
+                                        "text": "Li e estou ciente da Política de Privacidade."
                                       }
                                     ],
                                     "properties": {
@@ -13596,7 +13634,7 @@
                                           "responsive_n33",
                                           "j01_layout_n33"
                                         ],
-                                        "text": "Revisar cadastro"
+                                        "text": "Concluir onboarding"
                                       }
                                     ]
                                   },
@@ -14495,7 +14533,8 @@
       "interactions": [],
       "data": {
         "values": {
-          "n26": false
+          "n26": false,
+          "privacy_check": false
         },
         "local": {},
         "fields": [
@@ -14506,6 +14545,14 @@
             "required": true,
             "retainDuringPreview": false,
             "binding": "data.n26"
+          },
+          {
+            "id": "field_privacy_check",
+            "nodeRef": "privacy_check",
+            "type": "checkbox",
+            "required": true,
+            "retainDuringPreview": false,
+            "binding": "data.privacy_check"
           }
         ],
         "sources": [],
@@ -14571,6 +14618,15 @@
                     "id": "legal_back",
                     "type": "button",
                     "text": "← Voltar aos termos e privacidade",
+                    "styleRefs": [
+                      "document_back",
+                      "j01_layout_legal_back"
+                    ]
+                  },
+                  {
+                    "id": "legal_accept",
+                    "type": "button",
+                    "text": "Confirmar ciência da Política de Privacidade",
                     "styleRefs": [
                       "document_back",
                       "j01_layout_legal_back"
@@ -14711,6 +14767,15 @@
                     ]
                   },
                   {
+                    "id": "legal_accept",
+                    "type": "button",
+                    "text": "Aceitar Termos de Uso",
+                    "styleRefs": [
+                      "document_back",
+                      "j01_layout_legal_back"
+                    ]
+                  },
+                  {
                     "id": "legal_draft_instance",
                     "componentRef": "legal_draft",
                     "properties": {
@@ -14818,6 +14883,15 @@
                     ]
                   },
                   {
+                    "id": "legal_accept",
+                    "type": "button",
+                    "text": "Aceitar Termos de Uso",
+                    "styleRefs": [
+                      "document_back",
+                      "j01_layout_legal_back"
+                    ]
+                  },
+                  {
                     "id": "legal_draft_instance",
                     "componentRef": "legal_draft",
                     "properties": {
@@ -14919,6 +14993,15 @@
                     "id": "legal_back",
                     "type": "button",
                     "text": "← Voltar aos termos e privacidade",
+                    "styleRefs": [
+                      "document_back",
+                      "j01_layout_legal_back"
+                    ]
+                  },
+                  {
+                    "id": "legal_accept",
+                    "type": "button",
+                    "text": "Confirmar ciência da Política de Privacidade",
                     "styleRefs": [
                       "document_back",
                       "j01_layout_legal_back"
@@ -16306,102 +16389,6 @@
                                     ]
                                   },
                                   {
-                                    "id": "review_legal",
-                                    "type": "container",
-                                    "styleRefs": [
-                                      "style_18",
-                                      "responsive_n14"
-                                    ],
-                                    "children": [
-                                      {
-                                        "id": "review_legal_header",
-                                        "type": "row",
-                                        "styleRefs": [
-                                          "style_19",
-                                          "responsive_n15"
-                                        ],
-                                        "children": [
-                                          {
-                                            "id": "review_legal_title",
-                                            "type": "text",
-                                            "styleRefs": [
-                                              "style_20",
-                                              "responsive_n16"
-                                            ],
-                                            "text": "Documentos legais"
-                                          },
-                                          {
-                                            "id": "n59",
-                                            "type": "button",
-                                            "styleRefs": [
-                                              "style_21",
-                                              "responsive_n17"
-                                            ],
-                                            "text": "Editar"
-                                          }
-                                        ]
-                                      },
-                                      {
-                                        "id": "review_legal_body",
-                                        "type": "container",
-                                        "styleRefs": [
-                                          "style_22",
-                                          "responsive_n18"
-                                        ],
-                                        "children": [
-                                          {
-                                            "id": "review_legalStatus_0",
-                                            "type": "grid",
-                                            "styleRefs": [
-                                              "style_23",
-                                              "responsive_n19"
-                                            ],
-                                            "children": [
-                                              {
-                                                "id": "review_legalStatus_1",
-                                                "type": "container",
-                                                "styleRefs": [
-                                                  "style_24",
-                                                  "responsive_n20"
-                                                ],
-                                                "children": [
-                                                  {
-                                                    "id": "review_legalStatus_2",
-                                                    "type": "text",
-                                                    "text": "Termos e privacidade",
-                                                    "styleRefs": [
-                                                      "responsive_text_s0_0_1_0_2_0_1_0_0_0"
-                                                    ]
-                                                  }
-                                                ]
-                                              },
-                                              {
-                                                "id": "review_legalStatus_3",
-                                                "type": "container",
-                                                "styleRefs": [
-                                                  "style_25",
-                                                  "responsive_n21"
-                                                ],
-                                                "children": [
-                                                  {
-                                                    "id": "review_legalStatus_4",
-                                                    "type": "text",
-                                                    "text": {
-                                                      "ref": "data.summary_legalStatus"
-                                                    },
-                                                    "styleRefs": [
-                                                      "responsive_text_s0_0_1_0_2_0_1_0_1_0"
-                                                    ]
-                                                  }
-                                                ]
-                                              }
-                                            ]
-                                          }
-                                        ]
-                                      }
-                                    ]
-                                  },
-                                  {
                                     "id": "n65",
                                     "type": "button",
                                     "styleRefs": [
@@ -17540,8 +17527,7 @@
           "summary_city": "—",
           "summary_uf": "—",
           "summary_country": "—",
-          "summary_passwordStatus": "Não preenchida",
-          "summary_legalStatus": "Não aceitos"
+          "summary_passwordStatus": "Não preenchida"
         },
         "local": {},
         "fields": [],
@@ -205889,24 +205875,6 @@
                                               "responsive_cdesc"
                                             ],
                                             "text": "Envie uma dúvida, problema ou relato para a equipe."
-                                          },
-                                          {
-                                            "id": "tickets",
-                                            "type": "button",
-                                            "styleRefs": [
-                                              "style_26",
-                                              "responsive_tickets"
-                                            ],
-                                            "text": "Meus chamados  ›"
-                                          },
-                                          {
-                                            "id": "tdesc",
-                                            "type": "text",
-                                            "styleRefs": [
-                                              "style_27",
-                                              "responsive_tdesc"
-                                            ],
-                                            "text": "Acompanhe solicitações já enviadas ao suporte."
                                           }
                                         ],
                                         "properties": {
@@ -206564,62 +206532,6 @@
                                                     "styleRefs": [
                                                       "style_30",
                                                       "responsive_text_s1_2_0_0_0_0_0_0_2_1_2"
-                                                    ],
-                                                    "text": "›"
-                                                  }
-                                                ]
-                                              },
-                                              {
-                                                "id": "meus_chamados_acompanhe_solicitacoe_s1_2_0_0_0_0_0_0_2_2",
-                                                "type": "button",
-                                                "styleRefs": [
-                                                  "style_25",
-                                                  "responsive_meus_chamados_acompanhe_solicitacoe_s1_2_0_0_0_0_0_0_2_2"
-                                                ],
-                                                "children": [
-                                                  {
-                                                    "id": "text_s1_2_0_0_0_0_0_0_2_2_0",
-                                                    "type": "text",
-                                                    "styleRefs": [
-                                                      "style_26",
-                                                      "responsive_text_s1_2_0_0_0_0_0_0_2_2_0"
-                                                    ],
-                                                    "text": "#"
-                                                  },
-                                                  {
-                                                    "id": "container_s1_2_0_0_0_0_0_0_2_2_1",
-                                                    "type": "container",
-                                                    "styleRefs": [
-                                                      "style_27",
-                                                      "responsive_container_s1_2_0_0_0_0_0_0_2_2_1"
-                                                    ],
-                                                    "children": [
-                                                      {
-                                                        "id": "text_s1_2_0_0_0_0_0_0_2_2_1_0",
-                                                        "type": "text",
-                                                        "styleRefs": [
-                                                          "style_28",
-                                                          "responsive_text_s1_2_0_0_0_0_0_0_2_2_1_0"
-                                                        ],
-                                                        "text": "Meus chamados"
-                                                      },
-                                                      {
-                                                        "id": "text_s1_2_0_0_0_0_0_0_2_2_1_1",
-                                                        "type": "text",
-                                                        "styleRefs": [
-                                                          "style_29",
-                                                          "responsive_text_s1_2_0_0_0_0_0_0_2_2_1_1"
-                                                        ],
-                                                        "text": "Acompanhe solicitações já enviadas ao suporte."
-                                                      }
-                                                    ]
-                                                  },
-                                                  {
-                                                    "id": "text_s1_2_0_0_0_0_0_0_2_2_2",
-                                                    "type": "text",
-                                                    "styleRefs": [
-                                                      "style_30",
-                                                      "responsive_text_s1_2_0_0_0_0_0_0_2_2_2"
                                                     ],
                                                     "text": "›"
                                                   }
@@ -207629,7 +207541,7 @@
                                                   "style_32",
                                                   "responsive_send"
                                                 ],
-                                                "text": "Enviar chamado"
+                                                "text": "Enviar mensagem"
                                               },
                                               {
                                                 "id": "cancel",
@@ -208555,7 +208467,7 @@
                                                       "style_31",
                                                       "responsive_enviar_chamado_s1_2_0_0_0_0_0_0_2_2_1"
                                                     ],
-                                                    "text": "Enviar chamado"
+                                                    "text": "Enviar mensagem"
                                                   }
                                                 ]
                                               }
@@ -217874,7 +217786,7 @@
       "identity": {
         "id": "ticket_sent",
         "type": "page",
-        "name": "Chamado enviado"
+        "name": "Mensagem enviada ao suporte"
       },
       "classification": {
         "profileRef": "common",
@@ -217940,7 +217852,7 @@
                           "role": "heading",
                           "level": 1
                         },
-                        "text": "Chamado enviado"
+                        "text": "Mensagem enviada ao suporte"
                       },
                       {
                         "id": "v0_cap_6",
@@ -217955,7 +217867,9 @@
                             "styleRefs": [
                               "observed_6"
                             ],
-                            "text": "Nenhum chamado registrado."
+                            "text": {
+                              "ref": "data.receipt"
+                            }
                           }
                         ]
                       },
@@ -218263,7 +218177,7 @@
                           "role": "heading",
                           "level": 1
                         },
-                        "text": "Chamado enviado"
+                        "text": "Mensagem enviada ao suporte"
                       },
                       {
                         "id": "v100_cap_6",
@@ -218302,7 +218216,9 @@
                               {
                                 "id": "v100_cap_12",
                                 "type": "text",
-                                "text": "SUP-1042",
+                                "text": {
+                                  "ref": "data.protocol"
+                                },
                                 "styleRefs": []
                               },
                               {
@@ -218314,32 +218230,7 @@
                               {
                                 "id": "v100_cap_14",
                                 "type": "text",
-                                "text": "Em análise",
-                                "styleRefs": []
-                              }
-                            ]
-                          },
-                          {
-                            "id": "v100_cap_15",
-                            "type": "button",
-                            "styleRefs": [
-                              "observed_9"
-                            ],
-                            "properties": {
-                              "disabled": false,
-                              "accessibleName": ""
-                            },
-                            "children": [
-                              {
-                                "id": "v100_cap_16",
-                                "type": "text",
-                                "text": "Ver chamado",
-                                "styleRefs": []
-                              },
-                              {
-                                "id": "v100_cap_17",
-                                "type": "text",
-                                "text": " ›",
+                                "text": "Resposta por e-mail",
                                 "styleRefs": []
                               }
                             ]
@@ -218670,7 +218561,7 @@
       "states": [
         {
           "id": 0,
-          "name": "Cliente · Chamado enviado · estado 0",
+          "name": "Cliente · Mensagem enviada ao suporte",
           "conditions": [
             {
               "ref": "context.profile",
@@ -218725,7 +218616,10 @@
       ],
       "interactions": [],
       "data": {
-        "values": {},
+        "values": {
+          "protocol": "SUP-1042",
+          "receipt": "Protocolo SUP-1042 · Resposta por e-mail"
+        },
         "local": {},
         "fields": [],
         "sources": [],
@@ -286488,31 +286382,6 @@
                                 "styleRefs": []
                               }
                             ]
-                          },
-                          {
-                            "id": "v0_cap_13",
-                            "type": "button",
-                            "styleRefs": [
-                              "observed_6"
-                            ],
-                            "properties": {
-                              "disabled": false,
-                              "accessibleName": ""
-                            },
-                            "children": [
-                              {
-                                "id": "v0_cap_14",
-                                "type": "text",
-                                "text": "Meus chamados",
-                                "styleRefs": []
-                              },
-                              {
-                                "id": "v0_cap_15",
-                                "type": "text",
-                                "text": " ›",
-                                "styleRefs": []
-                              }
-                            ]
                           }
                         ]
                       }
@@ -286708,7 +286577,7 @@
       "states": [
         {
           "id": 0,
-          "name": "Advogado · Meus chamados · estado 0",
+          "name": "Advogado · Central de suporte",
           "conditions": [
             {
               "ref": "context.profile",

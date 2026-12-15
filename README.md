@@ -1,3 +1,9 @@
+# AdvogadoJá Plus V2
+
+Use `python -m http.server 8000 --bind 127.0.0.1` na raiz. Abra http://127.0.0.1:8000/ para acessar os ambientes. Sem servidor, abra `controle/index.html` ou `prototipo/dist/Visualizador_Autocontido.html` em um navegador recente.
+
+As telas ficam em `data/telas`, os componentes em `data/componentes`, os roteiros em `data/dados/jornadas.json` e os registros das centrais em `data/<ambiente>`. O motor compartilhado fica em `shared/renderer`. Execute `python -B data/gerar_compatibilidade.py` para atualizar as distribuições e `python -B data/validar.py` para conferir. Consulte MIGRACAO_V2.md.
+
 # AdvogadoJá Plus — evolução por telas e jornadas
 
 Leia [AGENTS.md](AGENTS.md). J01–J11 e H01 organizam a evolução. Fase atual: visual/documentação → Controle → Protótipo → Frontend → Mock, com backend opcional isolado e Flutter suspenso. Integração real somente após homologação do produto com Mock.
@@ -27,3 +33,4 @@ Sirva a raiz por HTTP: `python -m http.server 8000` e acesse `http://localhost:8
 No Netlify, o site estático existente falha ao executar `npm run build` na raiz, que não tem package.json. Não publique a raiz integral: o repositório contém material interno. A publicação estática deve usar a seleção de arquivos descrita abaixo. Para o frontend, configure site independente com base `aplicacoes/nextjs/frontend`, build `npm run build` e URL HTTPS do Mock em `NEXT_PUBLIC_MOCK_API_URL` no ambiente de build. O Mock usa servidor Node independente no Render Free e Supabase Free para persistência; veja seu README. Frontend e Mock possuem publicações independentes; sua homologação funcional completa é acompanhada na Central de Execução.
 
 O índice estático no Netlify usa `node publicacao/gerar.cjs` como comando de build e `.publicacao-estatica` como diretório de publicação. O gerador seleciona arquivos estáticos versionados dos ambientes listados e mantém fora do artefato as aplicações executáveis e arquivos privados. O Frontend e o Mock continuam com deploy independente. A publicação externa deve ser verificada depois do deploy.
+

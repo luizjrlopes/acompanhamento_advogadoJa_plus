@@ -1,3 +1,9 @@
+# Apresentação da V2
+
+A execução de `apresentacao.py` no Chrome cobriu o servidor local e o HTML autocontido. As 11 jornadas tiveram 49 posições nos roteiros de abertura e 10 transições para a jornada seguinte. A comparação de todos os 127 roteiros contemplou 342 posições, avanço, retorno, grupos, tela e estado. As 364 ocorrências originais continuam na fonte.
+
+Foram exercitados os estados de Login a 390, 768 e 1366 px, a retomada após ação no aplicativo simulado e a passagem pelas prévias de aceite sem gerar registros. Os testes `interacoes.py` e `data/testar_fluxos.py` verificaram a simulação. A evidência é de navegação e não implica homologação visual ou integração real.
+
 # Verificação da entrega
 
 - JSON recomposto a partir dos arquivos modulares comparado com o modelo integral da edição v1.2: igualdade confirmada na edição v1.0; v1.1 acrescenta somente os três blocos de classificação descritos abaixo. `motor_tela.js` e CSS de prévia preservados; a casca externa foi substituída.
@@ -28,3 +34,9 @@
 - No HTML autocontido via Live Server, foram abertos os dois documentos do cadastro para cada perfil em 390 px. O título, os trechos por perfil e o retorno à seleção foram conferidos.
 - Nas configurações de Cliente e Advogado, os dois botões abriram os documentos internos do perfil correspondente. O retorno também foi acionado.
 - Em 320 px, os Termos de Uso do Cliente no cadastro permitiram rolagem vertical e o conteúdo coube na largura útil. As demais combinações de estado e largura não foram verificadas nesta revisão.
+
+## V2 · cenários por jornada
+
+- `cenarios.py` verifica exemplos de J01 a J11 no Chrome, incluindo os dois perfis da J01 e da J11, revisão, campos editáveis, ausência de anexos e aceites automáticos, equipe do escritório e pesquisa salva. A troca de modo recupera o valor digitado na mesma tela.
+- `apresentacao.py` percorreu 127 roteiros e 342 posições no HTML autocontido. As verificações de estados e tela compartilhada passaram em 390, 768 e 1366 px.
+- A cobertura é por amostragem dos campos de cada jornada. Não inclui a integração das aplicações ou a validação de documentos reais.

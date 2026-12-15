@@ -1,0 +1,206 @@
+{
+  "id": "client_onboarding_complete",
+  "nome": "Onboarding concluído",
+  "fonte": "data/telas/cliente/client_onboarding_complete.json",
+  "rota": "/cliente/onboarding/onboarding-concluido",
+  "situacao": "Definida · implementar",
+  "descricao": "Começar aciona conclusão do onboarding e Home.",
+  "regra": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-JOR-001: Cadastro comum único. Ao habilitar outro perfil, realizar somente seu onboarding, reaproveitando dados comuns; as áreas já habilitadas continuam disponíveis.\n- DEC-JOR-002: Salvar somente etapas concluídas e retomar a primeira etapa incompleta, sem autosave de rascunho adicional.\n- DEC-NAV-003: O header identifica a área atual: Cliente em telas Cliente, Advogado em telas profissionais e Estudante em telas acadêmicas. Não usar Cliente + Advogado como subtítulo.",
+  "proximo": "Home Cliente",
+  "consolidacao_visual": {
+    "fontes": [
+      "controle/05_Revisao_Visual/visualizador_jornadas/data/",
+      "controle/02_Definicoes/data.json#/embedded-study/pages/client_onboarding_complete",
+      "controle/03_Central_de_Decisoes/data.json",
+      "controle/04_Questionario/data.json",
+      "prototipo/telas/cliente/client_onboarding_complete.json"
+    ],
+    "situacao": "identificado_na_referencia",
+    "jornadas": {
+      "J03": [
+        {
+          "estado": 0,
+          "nome": "Inicial",
+          "chave": "client_onboarding_complete:0",
+          "roteiro": "principal-onb",
+          "passo": "principal-13"
+        },
+        {
+          "estado": 0,
+          "nome": "Inicial",
+          "chave": "client_onboarding_complete:0",
+          "roteiro": "manual-onb",
+          "passo": "manual-14"
+        },
+        {
+          "estado": 0,
+          "nome": "Inicial",
+          "chave": "client_onboarding_complete:0",
+          "roteiro": "negada-onb",
+          "passo": "negada-15"
+        },
+        {
+          "estado": 0,
+          "nome": "Inicial",
+          "chave": "client_onboarding_complete:0",
+          "roteiro": "alterar-onb",
+          "passo": "alterar-15"
+        }
+      ]
+    },
+    "padroes_compartilhados": [
+      "base",
+      "header",
+      "title_header"
+    ],
+    "estados_controle": [
+      {
+        "id": 0,
+        "name": "Inicial",
+        "conditions": [],
+        "structureRef": 0,
+        "navigationRef": 0
+      }
+    ],
+    "capturas_controle": [
+      {
+        "estado": 0,
+        "nome": "Inicial",
+        "sha256_html": "0712719bd667fc9312717eff2f4b2421a6562ffc67fac8309db0aaf8207db94d",
+        "regioes": [
+          {
+            "elemento": "div",
+            "id": "base",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: 100%; min-width: 0px; min-height: 0px; position: relative; background-color: rgb(238, 242, 246);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 64px; padding: 10px 18px; align-items: center; gap: 10px; background-color: rgb(16, 35, 63); color: rgb(255, 255, 255); flex-shrink: 0;",
+            "papel": "banner",
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 40px; padding: 9px 18px; align-items: center; flex-shrink: 0; background-color: rgb(255, 255, 255); border-bottom: 1px solid rgb(219, 227, 238);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "main_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; min-height: 0px; flex-grow: 1; flex-basis: 0%; overflow: hidden auto; padding: 20px 18px 24px; margin: 0px;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "footer_region",
+            "estilo_inline": "box-sizing: border-box; display: none; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "overlay_region",
+            "estilo_inline": "box-sizing: border-box; position: absolute; inset: 0px; z-index: 100; pointer-events: none;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          }
+        ],
+        "textos_encontrados": [
+          "AdvogadoJá",
+          "Plus",
+          "Cliente",
+          "Onboarding concluído",
+          "✓",
+          "Onboarding do Cliente",
+          "Preferências concluídas",
+          "O cadastro pessoal já foi feito na jornada compartilhada. A partir daqui o Cliente entra na sua Home.",
+          "Pronto para começar",
+          "Localização revisada. Preferências de contato podem ser ajustadas em Configurações.",
+          "Ir para a Home do Cliente"
+        ],
+        "fonte": "controle/05_Revisao_Visual/visualizador_jornadas/data/J03.json",
+        "chave": "client_onboarding_complete:0"
+      }
+    ],
+    "responsividade_declarada_controle": [],
+    "decisoes_aprovadas": [
+      "DEC-JOR-002"
+    ],
+    "divergencia_contrato_controle_prototipo": false,
+    "divergencia_nota": null,
+    "validacao_visual": "pendente",
+    "validacao_funcional": "pendente",
+    "observacao": "Estilos das capturas são observações na prévia; não são regras universais. Conteúdo da main foi conservado; refinamento futuro.",
+    "campos_divergentes_controle_prototipo": [],
+    "estrutura_por_estado": [
+      {
+        "estado": 0,
+        "nome": "Inicial",
+        "componentes": {
+          "header": [
+            {
+              "id": "shared_header_grid_s0_0",
+              "properties": {
+                "layoutRegion": "header",
+                "subtitle": "Cliente",
+                "showMenu": false,
+                "showNotifications": false
+              },
+              "conditions": []
+            }
+          ],
+          "title_header": [
+            {
+              "id": "shared_title_0",
+              "properties": {
+                "title": "Onboarding concluído",
+                "layoutRegion": "title"
+              },
+              "conditions": []
+            }
+          ],
+          "menu_drawer": []
+        },
+        "layoutVariant": null,
+        "responsividade_declarada": {}
+      }
+    ],
+    "referencia_visual_inicial": "controle/05_Revisao_Visual/visualizador_jornadas/data/",
+    "padroes_normativos": {
+      "fonte": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+      "decisoes": [
+        "DEC-NAV-001",
+        "DEC-NAV-003"
+      ],
+      "situacao": "definidos; aplicação individual conforme contexto"
+    }
+  }
+}

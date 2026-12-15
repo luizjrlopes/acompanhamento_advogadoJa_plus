@@ -15,23 +15,22 @@ VIEWER = "05_Revisao_Visual/visualizador_jornadas/"
 
 def source_paths():
     paths = ["data.json", "shared/module.css", "shared/tree-adapter.js", "shared/embedded.css"]
-    for module in json.loads((ROOT / "data.json").read_text(encoding="utf-8")):
+    for module in json.loads((ROOT.parent / "data/controle/data.json").read_text(encoding="utf-8")):
         for name in ("index.html", "style.css", "app.js", "data.json"):
             paths.append(f"{module['folder']}/{name}")
 
     for name in ("index.html", "style.css", "telas.js", "app.js", "data/index.json"):
         paths.append(VIEWER + name)
-    index = json.loads((ROOT / VIEWER / "data/index.json").read_text(encoding="utf-8"))
-    for _, ident, _ in index["menu"]:
-        if not re.fullmatch(r"[A-Za-z0-9_-]+", ident):
-            raise ValueError(f"ID de jornada inválido: {ident}")
-        paths.append(f"{VIEWER}data/{ident}.json")
-    return paths
+    paths += ["@root/"+str(p.relative_to(ROOT.parent)).replace("\\","/") for p in (ROOT.parent/"data").rglob("*.json") if p.relative_to(ROOT.parent/"data").parts[0] in ("telas","componentes","dados","assets")]
+    paths += ["@root/shared/renderer/motor_tela.js","@root/shared/renderer/tela.css"]
+    paths.append("@root/shared/renderer/catalogo.js")
+    return sorted(paths)
 
 
 def source_bytes(path):
     # Preserva a normalização de quebras de linha da cópia offline anterior.
-    return (ROOT / path).read_text(encoding="utf-8").encode("utf-8")
+    if path.startswith("@root/"): return (ROOT.parent/path[6:]).read_text(encoding="utf-8").encode("utf-8")
+    return ((ROOT.parent / "data/controle" / path) if path.endswith(".json") else (ROOT / path)).read_text(encoding="utf-8").encode("utf-8")
 
 
 def validate_offline(output=OUTPUT):

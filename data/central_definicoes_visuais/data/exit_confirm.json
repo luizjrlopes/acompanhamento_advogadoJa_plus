@@ -1,0 +1,433 @@
+{
+  "id": "exit_confirm",
+  "nome": "Encerrar sessão",
+  "fonte": "data/telas/compartilhadas/exit_confirm.json",
+  "rota": "/cliente/conta/confirmar-saida",
+  "situacao": "Referência existente",
+  "descricao": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+  "regra": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-AUTH-007: Sair apenas do dispositivo atual; invalidar credenciais renováveis conforme tecnologia; limpar dados sensíveis locais e manter cache público.",
+  "proximo": "Consultar a sequência selecionada.",
+  "consolidacao_visual": {
+    "fontes": [
+      "controle/05_Revisao_Visual/visualizador_jornadas/data/",
+      "controle/02_Definicoes/data.json#/embedded-study/pages/exit_confirm",
+      "controle/03_Central_de_Decisoes/data.json",
+      "controle/04_Questionario/data.json",
+      "prototipo/telas/compartilhadas/exit_confirm.json"
+    ],
+    "situacao": "identificado_na_referencia",
+    "jornadas": {
+      "J04": [
+        {
+          "estado": 0,
+          "nome": "Cliente · Encerrar sessão · estado 0",
+          "chave": "exit_confirm:0",
+          "roteiro": "C13.01",
+          "passo": "C13.01.01"
+        },
+        {
+          "estado": 100,
+          "nome": "Advogado · Encerrar sessão · estado 0",
+          "chave": "exit_confirm:100",
+          "roteiro": "estados-complementares",
+          "passo": "extra-164"
+        }
+      ],
+      "J06": [
+        {
+          "estado": 100,
+          "nome": "Advogado · Encerrar sessão · estado 0",
+          "chave": "exit_confirm:100",
+          "roteiro": "A15.01-restrito",
+          "passo": "A15.01.01"
+        },
+        {
+          "estado": 0,
+          "nome": "Cliente · Encerrar sessão · estado 0",
+          "chave": "exit_confirm:0",
+          "roteiro": "estados-complementares",
+          "passo": "extra-146"
+        }
+      ],
+      "J07": [
+        {
+          "estado": 100,
+          "nome": "Advogado · Encerrar sessão · estado 0",
+          "chave": "exit_confirm:100",
+          "roteiro": "A15.01",
+          "passo": "A15.01.01"
+        },
+        {
+          "estado": 0,
+          "nome": "Cliente · Encerrar sessão · estado 0",
+          "chave": "exit_confirm:0",
+          "roteiro": "estados-complementares",
+          "passo": "extra-150"
+        }
+      ]
+    },
+    "padroes_compartilhados": [
+      "base",
+      "header",
+      "menu_drawer",
+      "title_header"
+    ],
+    "estados_controle": [
+      {
+        "id": 0,
+        "name": "Cliente · Encerrar sessão · estado 0",
+        "conditions": [
+          {
+            "ref": "context.profile",
+            "in": [
+              "client"
+            ]
+          }
+        ],
+        "structureRef": 0,
+        "navigationRef": 0,
+        "sourceState": 0,
+        "sourceRoute": "/cliente/conta/confirmar-saida",
+        "sourceProfile": "cliente",
+        "sourceContext": {},
+        "previewValues": {}
+      },
+      {
+        "id": 100,
+        "name": "Advogado · Encerrar sessão · estado 0",
+        "conditions": [
+          {
+            "ref": "context.profile",
+            "in": [
+              "lawyer"
+            ]
+          }
+        ],
+        "structureRef": 100,
+        "navigationRef": 100,
+        "sourceState": 0,
+        "sourceRoute": "/advogado/conta/confirmar-saida",
+        "sourceProfile": "advogado",
+        "sourceContext": {},
+        "previewValues": {}
+      }
+    ],
+    "capturas_controle": [
+      {
+        "estado": 0,
+        "nome": "Cliente · Encerrar sessão · estado 0",
+        "sha256_html": "89a2530634ecc7cedf294da0ee46027ed575358a359a607cfb5babf4410a9563",
+        "regioes": [
+          {
+            "elemento": "div",
+            "id": "base",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: 100%; min-width: 0px; min-height: 0px; position: relative; background-color: rgb(238, 242, 246);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 64px; padding: 10px 18px; align-items: center; gap: 10px; background-color: rgb(16, 35, 63); color: rgb(255, 255, 255); flex-shrink: 0;",
+            "papel": "banner",
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "button",
+            "id": "shared_menu",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 40px; height: 40px; flex-shrink: 0; position: relative; border-radius: 10px; background-color: rgba(255, 255, 255, 0.08); color: rgb(255, 255, 255); cursor: pointer;",
+            "papel": null,
+            "rotulo": "Abrir menu",
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 40px; padding: 9px 18px; align-items: center; flex-shrink: 0; background-color: rgb(255, 255, 255); border-bottom: 1px solid rgb(219, 227, 238);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "main_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; min-height: 0px; flex-grow: 1; flex-basis: 0%; overflow: hidden auto; padding: 20px 18px 24px; margin: 0px;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "footer_region",
+            "estilo_inline": "box-sizing: border-box; display: none; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "overlay_region",
+            "estilo_inline": "box-sizing: border-box; position: absolute; inset: 0px; z-index: 100; pointer-events: none;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          }
+        ],
+        "textos_encontrados": [
+          "AdvogadoJá",
+          "Plus",
+          "Cliente",
+          "2",
+          "Sair",
+          "Encerrar sessão",
+          "Deseja encerrar sua sessão?",
+          "Voltar"
+        ],
+        "fonte": "controle/05_Revisao_Visual/visualizador_jornadas/data/J04.json",
+        "chave": "exit_confirm:0"
+      },
+      {
+        "estado": 100,
+        "nome": "Advogado · Encerrar sessão · estado 0",
+        "sha256_html": "e619a5c8971a3537ed73f71cc98996fb4909707652c1f92cff229fb28a7f6355",
+        "regioes": [
+          {
+            "elemento": "div",
+            "id": "base",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: 100%; min-width: 0px; min-height: 0px; position: relative; background-color: rgb(238, 242, 246);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 64px; padding: 10px 18px; align-items: center; gap: 10px; background-color: rgb(16, 35, 63); color: rgb(255, 255, 255); flex-shrink: 0;",
+            "papel": "banner",
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "button",
+            "id": "shared_menu",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 40px; height: 40px; flex-shrink: 0; position: relative; border-radius: 10px; background-color: rgba(255, 255, 255, 0.08); color: rgb(255, 255, 255); cursor: pointer;",
+            "papel": null,
+            "rotulo": "Abrir menu",
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 40px; padding: 9px 18px; align-items: center; flex-shrink: 0; background-color: rgb(255, 255, 255); border-bottom: 1px solid rgb(219, 227, 238);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "main_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; min-height: 0px; flex-grow: 1; flex-basis: 0%; overflow: hidden auto; padding: 20px 18px 24px; margin: 0px;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "footer_region",
+            "estilo_inline": "box-sizing: border-box; display: none; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "overlay_region",
+            "estilo_inline": "box-sizing: border-box; position: absolute; inset: 0px; z-index: 100; pointer-events: none;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          }
+        ],
+        "textos_encontrados": [
+          "AdvogadoJá",
+          "Plus",
+          "Advogado",
+          "2",
+          "Sair",
+          "Encerrar sessão",
+          "Deseja encerrar sua sessão?",
+          "Voltar"
+        ],
+        "fonte": "controle/05_Revisao_Visual/visualizador_jornadas/data/J04.json",
+        "chave": "exit_confirm:100"
+      }
+    ],
+    "responsividade_declarada_controle": [],
+    "decisoes_aprovadas": [
+      "DEC-AUTH-007"
+    ],
+    "divergencia_contrato_controle_prototipo": false,
+    "divergencia_nota": null,
+    "validacao_visual": "pendente",
+    "validacao_funcional": "pendente",
+    "observacao": "Estilos das capturas são observações na prévia; não são regras universais. Conteúdo da main foi conservado; refinamento futuro.",
+    "campos_divergentes_controle_prototipo": [],
+    "estrutura_por_estado": [
+      {
+        "estado": 0,
+        "nome": "Cliente · Encerrar sessão · estado 0",
+        "componentes": {
+          "header": [
+            {
+              "id": "v0_cap_0",
+              "properties": {
+                "layoutRegion": "header",
+                "subtitle": {
+                  "ref": "context.profileLabel"
+                },
+                "showMenu": true,
+                "showNotifications": true,
+                "menuNodeRef": "shared_menu",
+                "notificationsNodeRef": "shared_notifications",
+                "notificationCount": {
+                  "ref": "context.notificationCount"
+                }
+              },
+              "conditions": []
+            }
+          ],
+          "title_header": [
+            {
+              "id": "v0_cap_1",
+              "properties": {
+                "layoutRegion": "title",
+                "title": "Sair"
+              },
+              "conditions": []
+            }
+          ],
+          "menu_drawer": [
+            {
+              "id": "shared_drawer",
+              "properties": {
+                "layoutRegion": "overlay",
+                "closeNodeRef": "shared_close_menu",
+                "logout": {
+                  "label": "Sair",
+                  "nodeRef": "shared_logout"
+                },
+                "version": "Versão: 1.0.55",
+                "emergency": {
+                  "label": "Disque 190",
+                  "nodeRef": "shared_emergency"
+                }
+              },
+              "conditions": []
+            }
+          ]
+        },
+        "layoutVariant": null,
+        "responsividade_declarada": {}
+      },
+      {
+        "estado": 100,
+        "nome": "Advogado · Encerrar sessão · estado 0",
+        "componentes": {
+          "header": [
+            {
+              "id": "v100_cap_0",
+              "properties": {
+                "layoutRegion": "header",
+                "subtitle": {
+                  "ref": "context.profileLabel"
+                },
+                "showMenu": true,
+                "showNotifications": true,
+                "menuNodeRef": "shared_menu",
+                "notificationsNodeRef": "shared_notifications",
+                "notificationCount": {
+                  "ref": "context.notificationCount"
+                }
+              },
+              "conditions": []
+            }
+          ],
+          "title_header": [
+            {
+              "id": "v100_cap_1",
+              "properties": {
+                "layoutRegion": "title",
+                "title": "Sair"
+              },
+              "conditions": []
+            }
+          ],
+          "menu_drawer": [
+            {
+              "id": "shared_drawer",
+              "properties": {
+                "layoutRegion": "overlay",
+                "closeNodeRef": "shared_close_menu",
+                "logout": {
+                  "label": "Sair",
+                  "nodeRef": "shared_logout"
+                },
+                "version": "Versão: 1.0.55",
+                "emergency": {
+                  "label": "Disque 190",
+                  "nodeRef": "shared_emergency"
+                }
+              },
+              "conditions": []
+            }
+          ]
+        },
+        "layoutVariant": null,
+        "responsividade_declarada": {}
+      }
+    ],
+    "referencia_visual_inicial": "controle/05_Revisao_Visual/visualizador_jornadas/data/",
+    "padroes_normativos": {
+      "fonte": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+      "decisoes": [
+        "DEC-NAV-001",
+        "DEC-NAV-003"
+      ],
+      "situacao": "definidos; aplicação individual conforme contexto"
+    }
+  }
+}

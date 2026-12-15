@@ -1,0 +1,209 @@
+{
+  "id": "consents",
+  "nome": "Termos e privacidade",
+  "fonte": "data/telas/compartilhadas/consents.json",
+  "rota": "/cadastro/termos-privacidade",
+  "situacao": "A revisar",
+  "descricao": "J03 e J05 após autenticação. Aceites independentes de Termos e Política do perfil, com conta, versão e data e hora. Ambos são obrigatórios para concluir o onboarding.",
+  "regra": "J03 e J05 após autenticação. Aceites independentes de Termos e Política do perfil, com conta, versão e data e hora. Ambos são obrigatórios para concluir o onboarding.",
+  "proximo": "Conclusão do onboarding do perfil",
+  "consolidacao_visual": {
+    "fontes": [
+      "controle/05_Revisao_Visual/visualizador_jornadas/data/",
+      "controle/02_Definicoes/data.json#/embedded-study/pages/consents",
+      "controle/03_Central_de_Decisoes/data.json",
+      "controle/04_Questionario/data.json",
+      "prototipo/telas/compartilhadas/consents.json"
+    ],
+    "situacao": "identificado_na_referencia",
+    "jornadas": {
+      "J03": [
+        {
+          "estado": 0,
+          "nome": "Inicial",
+          "chave": "consents:0",
+          "roteiro": "principal-onb",
+          "passo": "principal-onb-aceites"
+        },
+        {
+          "estado": 0,
+          "nome": "Inicial",
+          "chave": "consents:0",
+          "roteiro": "manual-onb",
+          "passo": "manual-onb-aceites"
+        },
+        {
+          "estado": 0,
+          "nome": "Inicial",
+          "chave": "consents:0",
+          "roteiro": "negada-onb",
+          "passo": "negada-onb-aceites"
+        },
+        {
+          "estado": 0,
+          "nome": "Inicial",
+          "chave": "consents:0",
+          "roteiro": "alterar-onb",
+          "passo": "alterar-onb-aceites"
+        },
+        {
+          "estado": 0,
+          "nome": "Inicial",
+          "chave": "consents:0",
+          "roteiro": "C01.04",
+          "passo": "C01.04.01"
+        },
+        {
+          "estado": 0,
+          "nome": "Inicial",
+          "chave": "consents:0",
+          "roteiro": "C01.05",
+          "passo": "C01.05.01"
+        }
+      ],
+      "J05": [
+        {
+          "estado": 0,
+          "nome": "Inicial",
+          "chave": "consents:0",
+          "roteiro": "A01.01-onb",
+          "passo": "A01.01-onb-aceites"
+        },
+        {
+          "estado": 0,
+          "nome": "Inicial",
+          "chave": "consents:0",
+          "roteiro": "A01.02",
+          "passo": "A01.02-aceites"
+        },
+        {
+          "estado": 0,
+          "nome": "Inicial",
+          "chave": "consents:0",
+          "roteiro": "J05-documento-1",
+          "passo": "J05-documento-1-1"
+        },
+        {
+          "estado": 0,
+          "nome": "Inicial",
+          "chave": "consents:0",
+          "roteiro": "J05-documento-2",
+          "passo": "J05-documento-2-1"
+        }
+      ]
+    },
+    "padroes_compartilhados": [
+      "base",
+      "header",
+      "title_header"
+    ],
+    "estados_controle": [
+      {
+        "id": 0,
+        "name": "Inicial",
+        "conditions": [],
+        "structureRef": 0,
+        "navigationRef": 0
+      }
+    ],
+    "capturas_controle": [
+      {
+        "estado": 0,
+        "nome": "Inicial",
+        "sha256_html": "89a1c43fc33b260e739529c7d4d175f8073e5468609f7c23c6e0a7c8c876b20f",
+        "regioes": [
+          {
+            "elemento": "div",
+            "id": "base",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: 100%; min-width: 0px; min-height: 0px; position: relative; background-color: rgb(238, 242, 246);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 64px; padding: 10px 18px; align-items: center; gap: 10px; background-color: rgb(16, 35, 63); color: rgb(255, 255, 255); flex-shrink: 0;",
+            "papel": "banner",
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 40px; padding: 9px 18px; align-items: center; flex-shrink: 0; background-color: rgb(255, 255, 255); border-bottom: 1px solid rgb(219, 227, 238);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "main_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; min-height: 0px; flex-grow: 1; flex-basis: 0%; overflow: hidden auto; padding: 20px 18px 24px; margin: 0px;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "footer_region",
+            "estilo_inline": "box-sizing: border-box; display: none; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "overlay_region",
+            "estilo_inline": "box-sizing: border-box; position: absolute; inset: 0px; z-index: 100; pointer-events: none;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          }
+        ],
+        "textos_encontrados": [
+          "AdvogadoJá",
+          "Plus",
+          "Termos e privacidade",
+          "Termos de Uso",
+          "Consultar documento",
+          "›",
+          "Política de Privacidade",
+          "Li e aceito os Termos de Uso e a Política de Privacidade.",
+          "Voltar",
+          "Revisar cadastro"
+        ],
+        "fonte": "controle/05_Revisao_Visual/visualizador_jornadas/data/J01.json",
+        "chave": "consents:0"
+      }
+    ],
+    "responsividade_declarada_controle": [],
+    "decisoes_aprovadas": [
+      "DEC-CAD-009",
+      "DEC-CAD-010",
+      "DEC-CAD-011"
+    ],
+    "divergencia_contrato_controle_prototipo": false,
+    "divergencia_nota": null,
+    "validacao_visual": "pendente",
+    "validacao_funcional": "pendente",
+    "observacao": "Estilos das capturas são observações na prévia; não são regras universais. Conteúdo da main foi conservado; refinamento futuro.",
+    "campos_divergentes_controle_prototipo": []
+  }
+}

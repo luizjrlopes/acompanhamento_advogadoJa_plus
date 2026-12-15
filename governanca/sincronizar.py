@@ -7,6 +7,11 @@ def plan(m):
  return {'telasAdicionadas':sorted(set(now)-set(old)),'telasExcluidas':sorted(set(old)-set(now)), 'telasAlteradas':sorted(i for i in set(now)&set(old) if now[i]!=old[i]), 'estadosAdicionados':sorted(pairs(now)-pairs(old)), 'estadosExcluidos':sorted(pairs(old)-pairs(now)), 'componentesAlterados':sorted(k for k in set(c['components'])|set(a['components']) if c['components'].get(k)!=a['components'].get(k)), 'regenerarPrevias':manifest['referenciaVisual']!=visual_signature(m), 'arquivosAlterados':changes(manifest['arquivos'],tracked())}
 
 def apply(m,regen):
+ run(DATA/'gerar_compatibilidade.py')
+
+def _historico_v1(m,regen):
+ raise RuntimeError('A escrita de capturas no formato V1 foi desativada na V2.')
+
  c=m['contract']; pages=c['pages']; ids=set(pages); states=pairs(pages); a=mod('components'); b=mod('blocks'); s=b['study']; q=mod('questions'); d=mod('decisions'); manifest=read(MAN)
  # No arbitrary business decisions: require explicit replacement of invalid question refs and documentary journey steps.
  conflicts=[]

@@ -5,10 +5,13 @@ inventário devem ser curadas antes da sincronização. Histórico na Central de
 """
 import json, hashlib, copy, sys, subprocess
 from pathlib import Path
-R=Path(__file__).resolve().parent
+HERE=Path(__file__).resolve().parent
+R=HERE.parent/'data/controle'
+sys.path.insert(0,str(HERE.parent/'data'))
+from gerar_projecoes import hydrate,compact,model
 B='02_Definicoes/data.json'; Q='04_Questionario/data.json'; D='03_Central_de_Decisoes/data.json'; V='05_Revisao_Visual/data.json'; C='01_Componentes/data.json'
-def read(p):return json.loads((R/p).read_text(encoding='utf-8'))
-def write(p,o):(R/p).write_text(json.dumps(o,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+def read(p):return hydrate(json.loads((R/p).read_text(encoding='utf-8'))) if p in (B,Q,C) else json.loads((R/p).read_text(encoding='utf-8'))
+def write(p,o):(R/p).write_text(json.dumps(compact(o),ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 def uniq(x):return list(dict.fromkeys(x))
 def project(r):
  return {'id':r['id'],'title':r['title'],'status':r['status'],'text':r['decision']+'\n\n'+'\n'.join('- '+x for x in r['rules'])+'\n\n## Critérios de aceite\n'+'\n'.join('- '+x for x in r['acceptance'])+'\n\n'+r.get('notes','')+ ('\nAprovação provisória, revisável.' if r.get('provisional') else '')}
@@ -53,17 +56,25 @@ def sync():
    x['journeys']=[j['id'] for j in s['journeys'] if any(st['pageRef'] in x['pages'] for pa in j['paths'] for st in pa['steps'])]
  q['pages']=pages;q['journeys']=copy.deepcopy(s['journeys']);q['blocks']=[{k:copy.deepcopy(x[k]) for k in ('id','title','pageRefs','decisionRefs')} for x in s['blocks']];q['counts']={'pages':len(b['pages']),'states':sum(len(p['states']) for p in b['pages'].values()),'journeys':sum(not j.get('transversal',False) for j in s['journeys']),'transversal':sum(bool(j.get('transversal')) for j in s['journeys']),'paths':sum(len(j['paths']) for j in s['journeys']),'steps':sum(len(p['steps']) for j in s['journeys'] for p in j['paths'])};s['coverage']['catalogOccurrences']=q['counts']['steps'];q['specificationSummary']={'answered':len(q['approved']),'provisionalQuestions':[x['id'] for x in q['questions'] if x['approvalStatus']=='provisional'],'pendingDetails':{x['id']:x['pendingDetails'] for x in q['questions'] if x.get('pendingDetails')},'note':'Aprovação não equivale a especificação completa ou implementação.'};newhash=hashlib.sha256(json.dumps({k:q[k] for k in ['questions','approved','pages','journeys','blocks']},sort_keys=True,ensure_ascii=False).encode()).hexdigest();
  if newhash!=q['hash']:q['previousHashes']=uniq(q.get('previousHashes',[])+[q['hash']]);q['hash']=newhash
- v['__catalog']['blocks']=copy.deepcopy(q['blocks']);
+ cat=v['__catalog']
+ cat['blocks']=copy.deepcopy(q['blocks'])
+ cat['groups']=dict(model()[0]['groups'])
+ for k,entries in cat['index'].items():
+  page=b['pages'][k]
+  names={state['id']:state['name'] for state in page['states']}
+  for entry in entries:entry['name']=names[entry['state']]
+  cat['titles'][k]=s['pageMeta'][k]['title']
+ v['00_controle/dependencias.json']=json.dumps({k:{'states':[{a:b for a,b in e.items() if a!='path'} for e in items],'components':sorted({c for e in items for c in e['components']})} for k,items in cat['index'].items()},ensure_ascii=False,indent=2)
+
  if s.get('journeyOrganization'):
   assert [j['id'] for j in s['journeys']]==[row[1] for row in read('05_Revisao_Visual/visualizador_jornadas/data/index.json')['menu']], 'Índices de jornadas divergentes'
-  v['__catalog']['journeys']=[{k:copy.deepcopy(j[k]) for k in ('id','title','group','paths')} for j in s['journeys']]
   assert {st['pageRef'] for j in s['journeys'] for pa in j['paths'] for st in pa['steps']}==set(b['pages'])-retired
 
  assert read(C)['component-data']['components']==b['components'],'Componentes divergentes'
  assert set(v['__catalog']['index'])==set(b['pages']),'Inventário visual divergente'
  for k,entries in v['__catalog']['index'].items():
   assert {x['state'] for x in entries}=={x['id'] for x in b['pages'][k]['states']},k
-  assert all(x['path'] in v for x in entries),k
+  assert len(entries)==len(b['pages'][k]['states']),k
  assert len(q['questions'])==len(q['approved']) and set(q['approved'])=={x['id'] for x in q['questions']}
  if '--check' in sys.argv:
   assert before==(bd,qd,vd),'Projeções desatualizadas; execute sincronizar_documentacao.py'
@@ -71,6 +82,6 @@ def sync():
   validate_offline()
  else:
   for p,x in [(B,bd),(Q,qd),(V,vd)]:write(p,x)
-  subprocess.run([sys.executable,str(R/'gerar_offline.py')],check=True)
+  subprocess.run([sys.executable,'-B','-X','utf8',str(HERE/'gerar_offline.py')],check=True)
  print('OK: referências, projeções, componentes, inventário visual, roteiros e questionário.',q['counts'],'decisões',len(rec))
 if __name__=='__main__':sync()

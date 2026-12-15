@@ -1,0 +1,2213 @@
+{
+  "splash": {
+    "current": "Exibe a marca por 2 segundos; hoje sempre redireciona para Boas-vindas.",
+    "rule": "Manter visual e tempo. Sem sessão válida → Boas-vindas; sessão válida → Home do perfil. A área autenticada trata onboarding pendente.",
+    "vars": "Sessão válida; accountType",
+    "next": "Boas-vindas ou Home correspondente",
+    "status": "Definida · implementar",
+    "heading": "Splash — APROVADA (C01-D01)",
+    "notes": "- ID `splash` | `/app`.\n- Atual: marca e transição automática após 2 segundos para `/boas-vindas`.\n- Decidido: manter aparência, ausência de controles e tempo de 2 segundos; verificar sessão antes de decidir destino. Sessão válida → Home correspondente; sem sessão válida → Boas-vindas.\n- Implementação: esperar resultado da recuperação da sessão, sem interpretar lentidão/falha de rede como ausência de sessão. Não exigir novamente credenciais válidas. Aplicar guard de onboarding na área autenticada.",
+    "route": "/app",
+    "title": "Splash",
+    "transitions": [
+      {
+        "action": "Após verificar sessão",
+        "condition": "Sem sessão válida",
+        "target": "welcome",
+        "status": "approved"
+      },
+      {
+        "action": "Após verificar sessão",
+        "condition": "Sessão válida Cliente",
+        "target": "client_home",
+        "status": "approved"
+      },
+      {
+        "action": "Após verificar sessão",
+        "condition": "Sessão válida Advogado",
+        "target": "/advogado/home",
+        "status": "approved"
+      },
+      {
+        "action": "Verificação falha",
+        "condition": "Rede indisponível",
+        "target": "splash",
+        "status": "proposed"
+      }
+    ],
+    "sourceRefs": [
+      {
+        "kind": "Front",
+        "file": "aplicacoes/front/src/app/app/page.tsx",
+        "exists": true
+      },
+      {
+        "kind": "Catálogo",
+        "file": "modulo_1/front-atual.html",
+        "pageRef": "splash"
+      },
+      {
+        "kind": "Contrato de estudo",
+        "file": "modulo_10/estudo.json",
+        "pointer": "/pages/splash"
+      }
+    ]
+  },
+  "welcome": {
+    "current": "Continuar abre /entrar. Não grava dados.",
+    "rule": "Manter visual e somente Continuar. Exibir na abertura sem sessão válida; não criar flag de primeira visita.",
+    "vars": "Sessão",
+    "next": "Login",
+    "status": "Definida · implementar",
+    "heading": "Boas-vindas — APROVADA (C01-D01)",
+    "notes": "- ID `welcome` | `/boas-vindas`.\n- Manter visual, marca, imagem e texto existentes. Somente botão **Continuar** → `/entrar`.\n- Aparece sempre na abertura sem sessão autenticada. Acesso direto com sessão válida segue política de entrada. Sem gravação no banco e sem flag de primeira visita.",
+    "route": "/boas-vindas",
+    "title": "Boas-vindas",
+    "transitions": [
+      {
+        "action": "Continuar",
+        "condition": "Sem sessão",
+        "target": "login",
+        "status": "approved"
+      },
+      {
+        "action": "Acesso direto",
+        "condition": "Sessão válida",
+        "target": "client_home",
+        "status": "approved"
+      }
+    ],
+    "sourceRefs": [
+      {
+        "kind": "Front",
+        "file": "aplicacoes/front/src/app/boas-vindas/page.tsx",
+        "exists": true
+      },
+      {
+        "kind": "Catálogo",
+        "file": "modulo_1/front-atual.html",
+        "pageRef": "welcome"
+      },
+      {
+        "kind": "Contrato de estudo",
+        "file": "modulo_10/estudo.json",
+        "pointer": "/pages/welcome"
+      }
+    ]
+  },
+  "login": {
+    "current": "E-mail e senha; autentica, identifica perfil e vai à Home. Guard verifica onboardingComplete. Google e Apple desabilitados.",
+    "rule": "Backend informa perfil e conclusão; onboarding pendente segue para o fluxo correspondente. Dados intermediários só no navegador. Retomar rascunho local na mesma sessão/navegador: ponto a confirmar. Exigir e-mail confirmado antes de liberar primeiro acesso (C01-D10). Validações e estados do Login definidos em C01-D11; operação, cooldown, validade e limite do reenvio definidos em C01-D13. Login social adiado: preservar Google e Apple visíveis e desabilitados, sem ações (C01-D12).",
+    "vars": "accountType, onboardingComplete, sessão, emailVerified",
+    "next": "Onboarding / Home / Criar conta / recuperação",
+    "status": "Em revisão",
+    "heading": "Login — PARCIALMENTE DEFINIDA (C01-D01, D02, D09, D10, D11, D12)",
+    "notes": "- ID `login` | `/entrar`.\n- Atual: e-mail, senha, Entrar, Esqueci minha senha, Criar uma conta, Google e Apple (desabilitados no Front de referência).\n- Decidido: autenticação comum; a resposta do backend identifica tipo de usuário e conclusão do onboarding. Nenhuma escolha manual de perfil no login.\n- Cliente com onboarding concluído → `/cliente/home`; Cliente com onboarding pendente → fluxo de onboarding; Advogado → Home/guard do seu perfil. Credenciais inválidas não iniciam sessão.\n- Criar conta → `/cadastro/tipo-conta`; recuperação → `/esqueceu-senha`. Google e Apple permanecem visíveis e desabilitados por decisão C01-D12; implementação futura nas pendências P14-001 e P14-002.\n- Recuperação de senha definida em C01-D09; particularidade Firebase em C01-P06. Validações e mensagens definidas em C01-D11; primeiro acesso social será revisado na fase futura, conforme C01-D12. Não criar novos campos ou telas sem necessidade demonstrada.\n- A recuperação é compartilhada por todos os perfis e não exige sessão; ver bloco auth.\n- C01-D10: mesmo com credenciais válidas, e-mail não confirmado bloqueia o acesso; ação de reenvio e mensagem de bloqueio aprovadas em C01-D11; detalhes operacionais em C01-D13; links inválidos/reutilizados permanecem em C01-P05. Google/Apple adiados, sem alteração do visual.\n- C01-D11: consultar bloco auth e decisão vinculada para mensagens, estados e critérios de aceite.\n- C01-D12: consultar roteiro técnico no registro de decisão; não há ação, navegação ou chamada externa nos botões sociais.",
+    "route": "/entrar",
+    "title": "Login",
+    "transitions": [
+      {
+        "action": "Entrar",
+        "condition": "Credenciais válidas e e-mail confirmado no cadastro por e-mail; Cliente com onboarding pendente",
+        "target": "client_onboarding_location",
+        "status": "approved"
+      },
+      {
+        "action": "Entrar",
+        "condition": "Credenciais válidas e e-mail confirmado no cadastro por e-mail; Cliente com onboarding concluído",
+        "target": "client_home",
+        "status": "approved"
+      },
+      {
+        "action": "Entrar",
+        "condition": "Credenciais válidas e e-mail confirmado no cadastro por e-mail; Advogado",
+        "target": "/advogado/home",
+        "status": "approved"
+      },
+      {
+        "action": "Entrar",
+        "condition": "Credenciais inválidas",
+        "target": "login",
+        "status": "approved"
+      },
+      {
+        "action": "Criar uma conta",
+        "condition": "",
+        "target": "account_type",
+        "status": "review"
+      },
+      {
+        "action": "Esqueci minha senha",
+        "condition": "",
+        "target": "password_recovery",
+        "status": "approved"
+      },
+      {
+        "action": "Google / Apple",
+        "condition": "Botões visíveis e desabilitados nesta versão; nenhuma ação ou integração (C01-D12).",
+        "target": null,
+        "status": "approved"
+      },
+      {
+        "action": "Entrar",
+        "condition": "Credenciais válidas; e-mail ainda não confirmado",
+        "target": "login",
+        "status": "approved"
+      },
+      {
+        "action": "Reenviar confirmação",
+        "condition": "Credenciais válidas, e-mail não confirmado; intervalo de 60 s concluído e limites da plataforma respeitados (C01-D13).",
+        "target": "login",
+        "status": "approved"
+      },
+      {
+        "action": "Reenvio de confirmação · sucesso",
+        "condition": "Credenciais válidas; e-mail não confirmado; limite da plataforma respeitado (C01-D13).",
+        "target": "login",
+        "status": "approved"
+      },
+      {
+        "action": "Reenvio de confirmação · falha",
+        "condition": "Falha de envio/provedor após solicitação elegível (C01-D13).",
+        "target": "login",
+        "status": "approved"
+      },
+      {
+        "action": "Solicitar novo link",
+        "condition": "Link de confirmação expirado; credenciais válidas, e-mail ainda não confirmado (C01-D13).",
+        "target": "login",
+        "status": "approved"
+      }
+    ],
+    "sourceRefs": [
+      {
+        "kind": "Front",
+        "file": "aplicacoes/front/src/app/entrar/page.tsx",
+        "exists": true
+      },
+      {
+        "kind": "Catálogo",
+        "file": "modulo_1/front-atual.html",
+        "pageRef": "login"
+      },
+      {
+        "kind": "Contrato de estudo",
+        "file": "modulo_10/estudo.json",
+        "pointer": "/pages/login"
+      }
+    ]
+  },
+  "account_type": {
+    "current": "Cliente ou Advogado; escolha obrigatória.",
+    "rule": "Neste roteiro selecionar Cliente.",
+    "vars": "accountType=cliente",
+    "next": "Dados pessoais",
+    "status": "A revisar",
+    "heading": "Tipo de conta — EM REVISÃO",
+    "notes": "- ID `account_type` | `/cadastro/tipo-conta`.\n- Atual: seleção obrigatória Cliente/Advogado, Continuar e Voltar.\n- Neste roteiro, escolher Cliente (`accountType=cliente`) → `/cadastro/dados-pessoais/identificacao`.\n- Manter como referência; política de mudança de perfil e demais detalhes não foram aprovados nesta conversa.",
+    "route": "/cadastro/tipo-conta",
+    "title": "Criar conta",
+    "transitions": [
+      {
+        "action": "Continuar",
+        "condition": "Cliente selecionado",
+        "target": "identification",
+        "status": "review"
+      },
+      {
+        "action": "Voltar",
+        "condition": "",
+        "target": "login",
+        "status": "review"
+      }
+    ],
+    "sourceRefs": [
+      {
+        "kind": "Front",
+        "file": "aplicacoes/front/src/app/cadastro/tipo-conta/page.tsx",
+        "exists": true
+      },
+      {
+        "kind": "Catálogo",
+        "file": "modulo_1/front-atual.html",
+        "pageRef": "account_type"
+      },
+      {
+        "kind": "Contrato de estudo",
+        "file": "modulo_10/estudo.json",
+        "pointer": "/pages/account_type"
+      }
+    ]
+  },
+  "identification": {
+    "current": "Uma tela com blocos Identificação, Contato, Endereço e Acesso e segurança. O código possui restrições de teste para e-mail e senha.",
+    "rule": "Continuar para a revisão do cadastro comum sem exigir os aceites do onboarding.",
+    "vars": "Rascunho do cadastro comum",
+    "next": "registration_review",
+    "status": "A revisar",
+    "heading": "Dados pessoais — EM REVISÃO",
+    "notes": "- ID `identification` | `/cadastro/dados-pessoais/identificacao`.\n- Atual: uma tela reúne identificação, contato, endereço, acesso e segurança. Campos existentes: nome, sobrenome, nome de usuário, CPF, nascimento, gênero, foto (upload desabilitado), e-mail, telefone, CEP, logradouro, número, complemento, bairro, distrito, cidade, UF, senha e confirmação.\n- Não dividir em novas telas automaticamente. Revisar obrigatoriedade, validação real de CPF, e-mail, senha, endereço, foto e eventual duplicidade com localização do onboarding.\n- Divergência técnica: `useScreen.ts` de referência exige e-mail terminado em `.test` e senha fixa de teste. Remover essa restrição da operação real; manter dados de teste somente em ambiente controlado. Não tratar regras de produção como aprovadas ainda.\n- Próxima rota: `/cadastro/termos-privacidade`.",
+    "route": "/cadastro/dados-pessoais/identificacao",
+    "title": "Dados pessoais",
+    "transitions": [
+      {
+        "action": "Continuar",
+        "condition": "Campos válidos",
+        "target": "registration_review",
+        "status": "review"
+      },
+      {
+        "action": "Voltar",
+        "condition": "",
+        "target": "account_type",
+        "status": "review"
+      }
+    ],
+    "sourceRefs": [
+      {
+        "kind": "Front",
+        "file": "aplicacoes/front/src/app/cadastro/dados-pessoais/identificacao/page.tsx",
+        "exists": true
+      },
+      {
+        "kind": "Catálogo",
+        "file": "modulo_1/front-atual.html",
+        "pageRef": "identification"
+      },
+      {
+        "kind": "Contrato de estudo",
+        "file": "modulo_10/estudo.json",
+        "pointer": "/pages/identification"
+      }
+    ]
+  },
+  "consents": {
+    "current": "J03 e J05 após autenticação. Aceites independentes de Termos e Política do perfil, com conta, versão e data e hora. Ambos são obrigatórios para concluir o onboarding.",
+    "rule": "J03 e J05 após autenticação. Aceites independentes de Termos e Política do perfil, com conta, versão e data e hora. Ambos são obrigatórios para concluir o onboarding.",
+    "vars": "termsAccepted, privacyAccepted, version, account, acceptedAt",
+    "next": "Conclusão do onboarding do perfil",
+    "status": "A revisar",
+    "heading": "Termos e privacidade — EM REVISÃO",
+    "notes": "J03 e J05 após autenticação. Aceites independentes de Termos e Política do perfil, com conta, versão e data e hora. Ambos são obrigatórios para concluir o onboarding.",
+    "route": "/cadastro/termos-privacidade",
+    "title": "Termos e privacidade",
+    "transitions": [],
+    "sourceRefs": [
+      {
+        "kind": "Front",
+        "file": "aplicacoes/front/src/app/cadastro/termos-privacidade/page.tsx",
+        "exists": true
+      },
+      {
+        "kind": "Catálogo",
+        "file": "modulo_1/front-atual.html",
+        "pageRef": "consents"
+      },
+      {
+        "kind": "Contrato de estudo",
+        "file": "modulo_10/estudo.json",
+        "pointer": "/pages/consents"
+      }
+    ]
+  },
+  "registration_review": {
+    "current": "Resume conta, contato, endereço, documentos legais e acesso. Criar conta envia cadastro comum.",
+    "rule": "Revisar o cadastro comum e criar a conta sem exigir os aceites do onboarding.",
+    "vars": "Rascunho comum → conta persistida; emailVerified inicialmente falso",
+    "next": "Cadastro concluído",
+    "status": "A revisar",
+    "heading": "Revisão do cadastro — EM REVISÃO",
+    "notes": "- ID `registration_review` | `/cadastro/revisao`.\n- Atual: resumo e edição dos blocos; senha não exibida; Criar conta envia cadastro comum.\n- Regra de integração: criar conta antes de autenticar; separar dados do cadastro comum dos dados do onboarding. Iniciar o onboarding como não concluído. Não considerar o aceite legal ou cadastro concluído sem sucesso da operação.\n- Próxima rota: `/cadastro/concluido`.\n- C01-D10: conta criada por e-mail ainda não verificada; confirmação obrigatória antes do primeiro acesso.",
+    "route": "/cadastro/revisao",
+    "title": "Revisão do cadastro",
+    "transitions": [
+      {
+        "action": "Confirmar cadastro",
+        "condition": "Sucesso",
+        "target": "registration_complete",
+        "status": "review"
+      },
+      {
+        "action": "Editar dados",
+        "condition": "",
+        "target": "identification",
+        "status": "review"
+      }
+    ],
+    "sourceRefs": [
+      {
+        "kind": "Front",
+        "file": "aplicacoes/front/src/app/cadastro/revisao/page.tsx",
+        "exists": true
+      },
+      {
+        "kind": "Catálogo",
+        "file": "modulo_1/front-atual.html",
+        "pageRef": "registration_review"
+      },
+      {
+        "kind": "Contrato de estudo",
+        "file": "modulo_10/estudo.json",
+        "pointer": "/pages/registration_review"
+      }
+    ]
+  },
+  "registration_complete": {
+    "current": "Confirma criação da conta; Ir para o acesso retorna ao Login.",
+    "rule": "Manter retorno ao Login no caminho de cadastro. Confirmar e-mail antes do primeiro acesso (C01-D10).",
+    "vars": "Conta criada; emailVerified",
+    "next": "Login; confirmação externa do e-mail é obrigatória antes do acesso protegido (C01-D10). Link expirado permite solicitar novo link pelo Login (C01-D13).",
+    "status": "Caminho definido · tela em revisão",
+    "heading": "Cadastro concluído — CAMINHO ACORDADO, TELA EM REVISÃO",
+    "notes": "- ID `registration_complete` | `/cadastro/concluido`.\n- Atual: botão **Ir para o acesso** → `/entrar`.\n- Decidido para o roteiro C01-B: retornar ao Login e autenticar antes de iniciar onboarding. Não substituir por login automático sem decisão.\n- Conteúdo e aspecto da tela não receberam aprovação integral.\n- C01-D10: orientar a confirmação por e-mail antes do Login; reenvio e validade definidos em C01-D13; redação final e links inválidos/reutilizados em C01-P05. Na simulação positiva o avanço representa também a confirmação externa fictícia.",
+    "route": "/cadastro/concluido",
+    "title": "Cadastro concluído",
+    "transitions": [
+      {
+        "action": "Ir para Login",
+        "condition": "",
+        "target": "login",
+        "status": "review"
+      },
+      {
+        "action": "Abrir link de confirmação (evento externo)",
+        "condition": "Confirmação válida da identidade/e-mail; caminho externo, sem login automático.",
+        "target": "login",
+        "status": "approved"
+      }
+    ],
+    "sourceRefs": [
+      {
+        "kind": "Front",
+        "file": "aplicacoes/front/src/app/cadastro/concluido/page.tsx",
+        "exists": true
+      },
+      {
+        "kind": "Catálogo",
+        "file": "modulo_1/front-atual.html",
+        "pageRef": "registration_complete"
+      },
+      {
+        "kind": "Contrato de estudo",
+        "file": "modulo_10/estudo.json",
+        "pointer": "/pages/registration_complete"
+      }
+    ]
+  },
+  "client_onboarding_location": {
+    "current": "JourneyScreen lista cidades retornadas pelo Mock e oferece cidade manual e continuar sem localização.",
+    "rule": "Remover lista de cidades fixas. Mostrar apenas Permitir localização e Informar cidade manualmente. Localização automática requer autorização e resolução de cidade/UF; nenhuma gravação definitiva nessa etapa.",
+    "vars": "location.permission; rascunho local: origem, cidade, UF",
+    "next": "Confirmação (automática) / manual / indisponível",
+    "status": "Definida · implementar",
+    "heading": "Localização — APROVADA (C01-D04)",
+    "notes": "- ID `client_onboarding_location` | `/cliente/onboarding/localizacao`.\n- Remover botões/lista de cidades predefinidas, inclusive exemplos Aracaju ou João Pessoa. Não confundir endereço cadastral com localização atual.\n- Exibir somente os dois caminhos de entrada: **Permitir localização e continuar** e **Informar cidade manualmente**.\n- Automático: solicitar autorização de geolocalização pelo mecanismo nativo do navegador/dispositivo; se autorizada, obter coordenadas e identificar município/UF; encaminhar para confirmação com os dados obtidos. A autorização não é um modal fictício da aplicação. Quando o navegador já possui autorização, pode não mostrar novo prompt.\n- Manual: abrir `/cliente/onboarding/informe-sua-localizacao`.\n- Negada, indisponível ou erro de resolução: encaminhar ao tratamento correspondente. Não gravar definitivamente antes da conclusão.",
+    "route": "/cliente/onboarding/localizacao",
+    "title": "Localização",
+    "transitions": [
+      {
+        "action": "Permitir localização e continuar",
+        "condition": "Permissão concedida + município identificado",
+        "target": "client_location_confirm",
+        "status": "approved"
+      },
+      {
+        "action": "Permitir localização e continuar",
+        "condition": "Negada / indisponível / falha",
+        "target": "client_location_unavailable",
+        "status": "approved"
+      },
+      {
+        "action": "Informar cidade manualmente",
+        "condition": "",
+        "target": "client_location_manual",
+        "status": "approved"
+      }
+    ],
+    "sourceRefs": [
+      {
+        "kind": "Front",
+        "file": "aplicacoes/front/src/app/cliente/onboarding/localizacao/page.tsx",
+        "exists": true
+      },
+      {
+        "kind": "Catálogo",
+        "file": "modulo_1/front-atual.html",
+        "pageRef": "client_onboarding_location"
+      },
+      {
+        "kind": "Contrato de estudo",
+        "file": "modulo_10/estudo.json",
+        "pointer": "/pages/client_onboarding_location"
+      }
+    ]
+  },
+  "client_location_confirm": {
+    "current": "Exibe cidade de query ou perfil e UF do perfil; pode misturar origens.",
+    "rule": "Exibir somente cidade e UF provenientes da mesma localização identificada ou informada. Alterar cidade abre formulário manual.",
+    "vars": "Rascunho local: city, uf, source",
+    "next": "Preferências de contato",
+    "status": "Definida · implementar",
+    "heading": "Confirme sua localização — APROVADA (C01-D06)",
+    "notes": "- ID `client_location_confirm` | `/cliente/onboarding/confirme-sua-localizacao`.\n- Mostrar a cidade e UF identificadas automaticamente ou selecionadas manualmente, ambas da mesma origem. Não misturar UF do perfil com cidade da nova localização.\n- **Confirmar localização** → `/cliente/onboarding/preferencias-de-contato-opcional`.\n- **Alterar cidade** → formulário manual, com seleção de UF e pesquisa de município.\n- Confirmar altera somente o rascunho local. A busca de profissionais utilizará a referência de localização/raio conforme regras da Home, a revisar posteriormente.",
+    "route": "/cliente/onboarding/confirme-sua-localizacao",
+    "title": "Confirme sua localização",
+    "transitions": [
+      {
+        "action": "Confirmar localização",
+        "condition": "",
+        "target": "client_contact_preferences",
+        "status": "approved"
+      },
+      {
+        "action": "Alterar cidade",
+        "condition": "",
+        "target": "client_location_manual",
+        "status": "approved"
+      }
+    ],
+    "sourceRefs": [
+      {
+        "kind": "Front",
+        "file": "aplicacoes/front/src/app/cliente/onboarding/confirme-sua-localizacao/page.tsx",
+        "exists": true
+      },
+      {
+        "kind": "Catálogo",
+        "file": "modulo_1/front-atual.html",
+        "pageRef": "client_location_confirm"
+      },
+      {
+        "kind": "Contrato de estudo",
+        "file": "modulo_10/estudo.json",
+        "pointer": "/pages/client_location_confirm"
+      }
+    ]
+  },
+  "client_contact_preferences": {
+    "current": "WhatsApp, ligação, e-mail, melhor horário e Agora não. A implementação pode gravar preferências antes do fim.",
+    "rule": "As preferências são opcionais. Em seguida, apresentar os documentos do cliente antes da conclusão.",
+    "vars": "Rascunho local: whatsapp, phone, email, bestTime",
+    "next": "consents",
+    "status": "Definida em parte · C01-P03 pendente",
+    "heading": "Preferências de contato — APROVADA PARCIALMENTE (C01-D07)",
+    "notes": "- ID `client_contact_preferences` | `/cliente/onboarding/preferencias-de-contato-opcional`.\n- Manter WhatsApp, Ligação, E-mail, campo Melhor horário e a natureza opcional da etapa.\n- Remover **Agora não**. Manter um único botão **Salvar preferências** → `/cliente/onboarding/onboarding-concluido`.\n- Não exigir preenchimento de horário; não transformar a etapa em obrigatória por remover o botão de pular. Permitir salvar inclusive sem selecionar canais é a interpretação técnica da opcionalidade; confirmar se houver regra de negócio contrária.\n- O responsável sugeriu que uma opção possa iniciar marcada. Pendente C01-P03: definir qual (WhatsApp foi sugerido, mas não confirmado) e se deve haver alguma seleção inicial. Não aplicar um padrão sem registrar a decisão.\n- Salvar apenas no rascunho local até concluir. Preferência de canal não equivale à autorização irrestrita de compartilhar contatos.",
+    "route": "/cliente/onboarding/preferencias-de-contato-opcional",
+    "title": "Preferências de contato (opcional)",
+    "transitions": [
+      {
+        "action": "Salvar preferências",
+        "condition": "Etapa opcional",
+        "target": "consents",
+        "status": "approved"
+      }
+    ],
+    "sourceRefs": [
+      {
+        "kind": "Front",
+        "file": "aplicacoes/front/src/app/cliente/onboarding/preferencias-de-contato-opcional/page.tsx",
+        "exists": true
+      },
+      {
+        "kind": "Catálogo",
+        "file": "modulo_1/front-atual.html",
+        "pageRef": "client_contact_preferences"
+      },
+      {
+        "kind": "Contrato de estudo",
+        "file": "modulo_10/estudo.json",
+        "pointer": "/pages/client_contact_preferences"
+      }
+    ]
+  },
+  "client_onboarding_complete": {
+    "current": "Começar aciona conclusão do onboarding e Home.",
+    "rule": "Enviar todos os dados de onboarding ao concluir; marcar onboardingComplete=true somente após gravação bem-sucedida. Se falhar, manter rascunho.",
+    "vars": "onboardingComplete; rascunho local",
+    "next": "Home Cliente",
+    "status": "Definida · implementar",
+    "heading": "Onboarding concluído — APROVADA (C01-D08, D02)",
+    "notes": "- ID `client_onboarding_complete` | `/cliente/onboarding/onboarding-concluido`.\n- Remover repetição de título no conteúdo. Manter comunicação clara de encerramento e botão final existente **Começar** (não criar segundo botão de conclusão).\n- A ação final envia os dados acumulados de onboarding e somente após sucesso marca onboarding concluído e abre `/cliente/home`.\n- Critério técnico: em falha, manter o rascunho e permitir tentar novamente; não exibir conclusão definitiva antes de a persistência ser confirmada. Ajustar eventual texto de sucesso antecipado sem mudar a sequência aprovada.",
+    "route": "/cliente/onboarding/onboarding-concluido",
+    "title": "Onboarding concluído",
+    "transitions": [
+      {
+        "action": "Começar",
+        "condition": "Gravação final bem-sucedida",
+        "target": "client_home",
+        "status": "approved"
+      },
+      {
+        "action": "Começar",
+        "condition": "Falha no envio; manter rascunho",
+        "target": "client_onboarding_complete",
+        "status": "proposed"
+      }
+    ],
+    "sourceRefs": [
+      {
+        "kind": "Front",
+        "file": "aplicacoes/front/src/app/cliente/onboarding/onboarding-concluido/page.tsx",
+        "exists": true
+      },
+      {
+        "kind": "Catálogo",
+        "file": "modulo_1/front-atual.html",
+        "pageRef": "client_onboarding_complete"
+      },
+      {
+        "kind": "Contrato de estudo",
+        "file": "modulo_10/estudo.json",
+        "pointer": "/pages/client_onboarding_complete"
+      }
+    ]
+  },
+  "client_home": {
+    "current": "Home do Cliente, com busca de profissionais.",
+    "rule": "Destino final deste roteiro; revisão da Home fica para a próxima jornada.",
+    "vars": "accountType=cliente; onboardingComplete=true",
+    "next": "Próxima jornada",
+    "status": "Destino definido · tela em revisão",
+    "heading": "Home Cliente — DESTINO DEFINIDO, TELA EM REVISÃO",
+    "notes": "- ID `client_home` | `/cliente/home`.\n- Destino final de C01 após conclusão ou de conta previamente concluída. Header e menus oficiais do Cliente.\n- Não redefinir busca, mapa, filtros, raio, planos e solicitações neste documento. Esses pontos pertencem às próximas jornadas. Não marcar a Home como homologada apenas porque a entrada foi definida.",
+    "route": "/cliente/home",
+    "title": "Home Cliente",
+    "transitions": [],
+    "sourceRefs": [
+      {
+        "kind": "Front",
+        "file": "aplicacoes/front/src/app/cliente/home/page.tsx",
+        "exists": true
+      },
+      {
+        "kind": "Catálogo",
+        "file": "modulo_1/front-atual.html",
+        "pageRef": "client_home"
+      },
+      {
+        "kind": "Contrato de estudo",
+        "file": "modulo_10/estudo.json",
+        "pointer": "/pages/client_home"
+      }
+    ]
+  },
+  "client_location_manual": {
+    "current": "Formulário Cidade e UF; hoje pode usar valores do perfil como padrão.",
+    "rule": "Iniciar sem cidade predefinida. Permitir informar cidade e UF; validar combinação no serviço de cidades quando integrado.",
+    "vars": "Rascunho local: city, uf, source=manual",
+    "next": "Confirme sua localização",
+    "status": "Definida em parte · C01-P02 pendente",
+    "heading": "Informe sua localização — APROVADA COM UMA QUESTÃO EM ABERTO (C01-D05)",
+    "notes": "- ID `client_location_manual` | `/cliente/onboarding/informe-sua-localizacao`.\n- Manter título apenas na faixa de título; excluir a repetição no conteúdo.\n- Texto de orientação discutido: “Informe a cidade onde deseja buscar o profissional.” A redação final pode ser ajustada à finalidade de localização de referência, sem transformar esta etapa em filtro de busca separado.\n- Ordem dos campos: **UF primeiro, Cidade depois**. Após escolher UF, digitar parte do nome da cidade e mostrar opções dos municípios da UF selecionada. Selecionar opção válida. Alteração de UF invalida a escolha anterior de cidade. Não iniciar com cidade fictícia preenchida.\n- Avançar após selecionar localização válida → `/cliente/onboarding/confirme-sua-localizacao`. Voltar mantém o rascunho conforme política local.\n- Pendente C01-P02: origem das coordenadas de referência para busca por raio quando a localização é manual. Não exigir endereço adicional nem criar uma etapa de raio sem decisão.",
+    "route": "/cliente/onboarding/informe-sua-localizacao",
+    "title": "Informe sua localização",
+    "transitions": [
+      {
+        "action": "Selecionar UF",
+        "condition": "Filtrar municípios; invalidar cidade anterior",
+        "target": "client_location_manual",
+        "status": "approved"
+      },
+      {
+        "action": "Confirmar localização",
+        "condition": "Município válido selecionado",
+        "target": "client_location_confirm",
+        "status": "approved"
+      },
+      {
+        "action": "Voltar",
+        "condition": "",
+        "target": "client_onboarding_location",
+        "status": "review"
+      }
+    ],
+    "sourceRefs": [
+      {
+        "kind": "Front",
+        "file": "aplicacoes/front/src/app/cliente/onboarding/informe-sua-localizacao/page.tsx",
+        "exists": true
+      },
+      {
+        "kind": "Catálogo",
+        "file": "modulo_1/front-atual.html",
+        "pageRef": "client_location_manual"
+      },
+      {
+        "kind": "Contrato de estudo",
+        "file": "modulo_10/estudo.json",
+        "pointer": "/pages/client_location_manual"
+      }
+    ]
+  },
+  "client_location_unavailable": {
+    "current": "Permite informar cidade ou continuar sem localização.",
+    "rule": "Proposta: tentar novamente ou informar cidade; decidir se continuar sem localização deve permanecer permitido.",
+    "vars": "location.permission=denied/unavailable",
+    "next": "Tentar novamente / cidade manual",
+    "status": "Pendente · C01-P01",
+    "heading": "Localização indisponível — PENDENTE (C01-P01)",
+    "notes": "- ID `client_location_unavailable` | `/cliente/onboarding/localizacao-indisponivel`.\n- Atual: oferece Informar cidade e Continuar sem fornecer localização. A tela é uma ramificação, não etapa obrigatória do fluxo principal.\n- Decidido: disponibilizar alternativa manual quando a localização automática não puder ser obtida.\n- Pendente: decidir se localização manual é obrigatória nesse caso, ou se pode prosseguir sem localização. Não retirar a rota/ramificação antes dessa definição. Oferecer nova tentativa quando tecnicamente possível é uma sugestão, não decisão aprovada.",
+    "route": "/cliente/onboarding/localizacao-indisponivel",
+    "title": "Localização indisponível",
+    "transitions": [
+      {
+        "action": "Informar cidade manualmente",
+        "condition": "",
+        "target": "client_location_manual",
+        "status": "approved"
+      },
+      {
+        "action": "Continuar sem localização",
+        "condition": "Permitir ou não: C01-P01",
+        "target": "client_contact_preferences",
+        "status": "pending"
+      },
+      {
+        "action": "Tentar novamente",
+        "condition": "Sugestão",
+        "target": "client_onboarding_location",
+        "status": "proposed"
+      }
+    ],
+    "sourceRefs": [
+      {
+        "kind": "Front",
+        "file": "aplicacoes/front/src/app/cliente/onboarding/localizacao-indisponivel/page.tsx",
+        "exists": true
+      },
+      {
+        "kind": "Catálogo",
+        "file": "modulo_1/front-atual.html",
+        "pageRef": "client_location_unavailable"
+      },
+      {
+        "kind": "Contrato de estudo",
+        "file": "modulo_10/estudo.json",
+        "pointer": "/pages/client_location_unavailable"
+      }
+    ]
+  },
+  "password_recovery": {
+    "current": "Formulário de e-mail e envio; o Front mostra mensagem genérica. Mock simula token.",
+    "rule": "Solicitar recuperação sem autenticação; enviar link somente quando cabível; resposta genérica sem revelar a conta; controlar abuso. Ver C01-D09.",
+    "vars": "E-mail temporário, estado da solicitação (ocioso, enviando, resposta, falha), código gerenciado pela camada confiável.",
+    "next": "Redefinição / nova solicitação",
+    "status": "Definida funcionalmente; implementação e homologação pendentes",
+    "heading": "Recuperação de senha — C01-D09",
+    "notes": "Manter contrato visual do M1 e header/título oficiais. A confirmação de solicitação não comprova envio; o laboratório simula a abertura do link como ponte para a tela seguinte. Prazo específico do Firebase: C01-P06.",
+    "route": "/esqueceu-senha",
+    "title": "Recuperação de senha",
+    "transitions": [
+      {
+        "action": "Enviar instruções",
+        "condition": "E-mail sintaticamente válido",
+        "target": "password_recovery",
+        "status": "approved"
+      },
+      {
+        "action": "Abrir link recebido (evento externo)",
+        "condition": "Código válido",
+        "target": "password_reset",
+        "status": "approved"
+      },
+      {
+        "action": "Nova solicitação",
+        "condition": "Código inválido, expirado ou consumido",
+        "target": "password_recovery",
+        "status": "approved"
+      }
+    ],
+    "sourceRefs": [
+      {
+        "kind": "Front",
+        "file": "aplicacoes/front/src/app/esqueceu-senha/page.tsx",
+        "exists": true
+      },
+      {
+        "kind": "Catálogo",
+        "file": "modulo_1/front-atual.html",
+        "pageRef": "password_recovery"
+      },
+      {
+        "kind": "Contrato de estudo",
+        "file": "modulo_10/estudo.json",
+        "pointer": "/pages/password_recovery"
+      }
+    ]
+  },
+  "password_reset": {
+    "current": "Formulário de senha e confirmação; Mock aceita token simulado, sem alteração individual efetiva.",
+    "rule": "Validar código temporário de uso único, senha e confirmação; atualizar credencial e consumir código; retornar ao Login. Ver C01-D09 e C01-P06.",
+    "vars": "Código temporário, nova senha e confirmação (não persistir no cliente); validade, consumo e estado de envio gerenciados por serviço confiável.",
+    "next": "Login / nova solicitação",
+    "status": "Definida funcionalmente; implementação e homologação pendentes",
+    "heading": "Redefinição de senha — C01-D09",
+    "notes": "Preservar visual do M1. Política de senha comum ainda pendente C01-P05. Simulação verifica confirmação, não valida token real, expiração ou troca real de senha.",
+    "route": "/redefinir-senha",
+    "title": "Redefinição de senha",
+    "transitions": [
+      {
+        "action": "Redefinir senha",
+        "condition": "Código válido e senha conforme política, confirmação igual",
+        "target": "login",
+        "status": "approved"
+      },
+      {
+        "action": "Solicitar novo link",
+        "condition": "Código inválido, expirado ou usado",
+        "target": "password_recovery",
+        "status": "approved"
+      }
+    ],
+    "sourceRefs": [
+      {
+        "kind": "Front",
+        "file": "aplicacoes/front/src/app/redefinir-senha/page.tsx",
+        "exists": true
+      },
+      {
+        "kind": "Catálogo",
+        "file": "modulo_1/front-atual.html",
+        "pageRef": "password_reset"
+      },
+      {
+        "kind": "Contrato de estudo",
+        "file": "modulo_10/estudo.json",
+        "pointer": "/pages/password_reset"
+      }
+    ]
+  },
+  "registration_legal_document": {
+    "title": "Leitura de documentos legais",
+    "route": "/cadastro/documento-legal",
+    "current": "Exibir a minuta correspondente ao perfil e ao documento no onboarding. Permitir aceite sem exigir rolagem e retornar com a opção correspondente marcada.",
+    "rule": "Exibir a minuta correspondente ao perfil e ao documento no onboarding. Permitir aceite sem exigir rolagem e retornar com a opção correspondente marcada.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "consents",
+    "status": "Minutas ilustrativas",
+    "heading": "Leitura de documentos legais",
+    "notes": "Exibir a minuta correspondente ao perfil e ao documento no onboarding. Permitir aceite sem exigir rolagem e retornar com a opção correspondente marcada.",
+    "transitions": [
+      {
+        "action": "Voltar aos termos e privacidade",
+        "condition": "Leitura durante o onboarding",
+        "target": "consents",
+        "status": "review"
+      }
+    ],
+    "sourceRefs": [
+      {
+        "kind": "Catálogo",
+        "file": "modulo_1/front-atual.html",
+        "pageRef": "registration_legal_document"
+      },
+      {
+        "kind": "Front",
+        "file": "aplicacoes/front/src/app/cadastro/documento-legal/page.tsx",
+        "exists": true
+      }
+    ]
+  },
+  "lawyer_professional": {
+    "title": "Cadastro profissional",
+    "rule": "Uma única tela com seis seções colapsáveis. Continue ao finalizar; a escolha de escritório permanece opcional.",
+    "current": "Formulário profissional agrupado",
+    "status": "Definição visual desta revisão",
+    "vars": "Dados acadêmicos, profissionais, OAB, áreas de atuação, perfil e disponibilidade.",
+    "next": "Escolha de escritório",
+    "notes": "Seções reutilizam o padrão visual do cadastro comum. Campos existentes preservados; obrigatoriedade, validação final e API ainda dependem das respectivas decisões.",
+    "transitions": []
+  },
+  "office_intent": {
+    "title": "Escolha de escritório (opcional)",
+    "route": "/advogado/onboarding/escolha-de-escritorio-opcional",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Escolha de escritório (opcional)",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": [],
+    "sourceRefs": [
+      {
+        "kind": "Catálogo",
+        "file": "modulo_1/front-atual.html",
+        "pageRef": "office_intent"
+      },
+      {
+        "kind": "Front",
+        "file": "aplicacoes/front/src/app/advogado/onboarding/escolha-de-escritorio-opcional/page.tsx",
+        "exists": true
+      }
+    ]
+  },
+  "lawyer_review": {
+    "title": "Revisão profissional",
+    "route": "/advogado/onboarding/revisao-profissional",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Após a revisão profissional, apresentar os documentos do advogado antes da conclusão.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "consents",
+    "status": "Referência existente",
+    "heading": "Revisão profissional",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": [],
+    "sourceRefs": [
+      {
+        "kind": "Catálogo",
+        "file": "modulo_1/front-atual.html",
+        "pageRef": "lawyer_review"
+      },
+      {
+        "kind": "Front",
+        "file": "aplicacoes/front/src/app/advogado/onboarding/revisao-profissional/page.tsx",
+        "exists": true
+      }
+    ]
+  },
+  "lawyer_onboarding_complete": {
+    "title": "Cadastro profissional concluído",
+    "route": "/advogado/onboarding/cadastro-profissional-concluido",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Cadastro profissional concluído",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": [],
+    "sourceRefs": [
+      {
+        "kind": "Catálogo",
+        "file": "modulo_1/front-atual.html",
+        "pageRef": "lawyer_onboarding_complete"
+      },
+      {
+        "kind": "Front",
+        "file": "aplicacoes/front/src/app/advogado/onboarding/cadastro-profissional-concluido/page.tsx",
+        "exists": true
+      }
+    ]
+  },
+  "lawyer_home": {
+    "title": "Home Advogado",
+    "route": "/advogado/home",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Home Advogado",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": [],
+    "sourceRefs": [
+      {
+        "kind": "Catálogo",
+        "file": "modulo_1/front-atual.html",
+        "pageRef": "lawyer_home"
+      },
+      {
+        "kind": "Front",
+        "file": "aplicacoes/front/src/app/advogado/home/page.tsx",
+        "exists": true
+      }
+    ]
+  },
+  "office_create_onboarding": {
+    "title": "Dados do escritório (opcional)",
+    "route": "/advogado/onboarding/criar-escritorio",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Dados do escritório (opcional)",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": [],
+    "sourceRefs": [
+      {
+        "kind": "Catálogo",
+        "file": "modulo_1/front-atual.html",
+        "pageRef": "office_create_onboarding"
+      },
+      {
+        "kind": "Front",
+        "file": "aplicacoes/front/src/app/advogado/onboarding/criar-escritorio/page.tsx",
+        "exists": true
+      }
+    ]
+  },
+  "professional_profile": {
+    "title": "Perfil público do profissional",
+    "route": "/cliente/profissionais/perfil",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Perfil público do profissional",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "contact_confirm": {
+    "title": "Confirme sua solicitação",
+    "route": "/cliente/inicio/confirme-sua-solicitacao",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Confirme sua solicitação",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "client_request_detail": {
+    "title": "Detalhe da solicitação",
+    "route": "/cliente/solicitacoes/detalhe",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Detalhe da solicitação",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "map_empty": {
+    "title": "Nenhum profissional encontrado",
+    "route": "/cliente/inicio/nenhum-profissional-encontrado",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Nenhum profissional encontrado",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "client_requests": {
+    "title": "Minhas solicitações",
+    "route": "/cliente/solicitacoes",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Minhas solicitações",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "external_contact_notice": {
+    "title": "Aviso antes do WhatsApp",
+    "route": "/cliente/contato/whatsapp",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Aviso antes do WhatsApp",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "client_contacts": {
+    "title": "Contatos liberados",
+    "route": "/cliente/contatos",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Contatos liberados",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "call_confirm": {
+    "title": "Confirmar contato",
+    "route": "/cliente/contatos-liberados/confirmar-contato",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Confirmar contato",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "external_return": {
+    "title": "Retorno ao AdvogadoJá",
+    "route": "/cliente/contatos-liberados/retorno-ao-advogadoja",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Retorno ao AdvogadoJá",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "cancel_confirm": {
+    "title": "Confirmar cancelamento",
+    "route": "/cliente/solicitacoes/confirmar-cancelamento",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Confirmar cancelamento",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "request_close": {
+    "title": "Encerrar solicitação",
+    "route": "/cliente/solicitacoes/encerrar",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Encerrar solicitação",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "experience_review": {
+    "title": "Avaliar experiência",
+    "route": "/cliente/avaliacao",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Avaliar experiência",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "client_profile": {
+    "title": "Meu perfil",
+    "route": "/cliente/perfil",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Meu perfil",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "profile_edit": {
+    "title": "Dados pessoais",
+    "route": "/cliente/perfil/dados-pessoais",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Dados pessoais",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "profile_saved": {
+    "title": "Alterações salvas",
+    "route": "/cliente/perfil/alteracoes-salvas",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Alterações salvas",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "plans": {
+    "title": "Planos e benefícios",
+    "route": "/cliente/planos",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Planos e benefícios",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "student_checkout": {
+    "title": "Checkout do Plano Estudante",
+    "route": "/cliente/estudante/assinatura/checkout-do-plano-estudante",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Checkout do Plano Estudante",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "student_subscription": {
+    "title": "Minha assinatura",
+    "route": "/cliente/estudante/assinatura/minha-assinatura",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Minha assinatura",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "student_academic": {
+    "title": "Dados acadêmicos",
+    "route": "/cliente/estudante/dados/dados-academicos",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Dados acadêmicos",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "student_complete": {
+    "title": "Contratação concluída",
+    "route": "/cliente/estudante/assinatura/contratacao-concluida",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Contratação concluída",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "student_home": {
+    "title": "Home Estudante",
+    "route": "/cliente/estudante/home",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Home Estudante",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "student_catalog": {
+    "title": "Catálogo de cursos",
+    "route": "/cliente/estudante/cursos/catalogo-de-cursos",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Catálogo de cursos",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "student_course": {
+    "title": "Módulos do curso",
+    "route": "/cliente/estudante/cursos/modulos-do-curso",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Módulos do curso",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "course_external": {
+    "title": "Acessar na The Members",
+    "route": "/cliente/estudante/cursos/acessar-na-the-members",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Acessar na The Members",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "student_courses": {
+    "title": "Meus cursos",
+    "route": "/cliente/estudante/cursos/meus-cursos",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Meus cursos",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "student_history": {
+    "title": "Histórico do Plano Estudante",
+    "route": "/cliente/estudante/assinatura/historico-do-plano-estudante",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Histórico do Plano Estudante",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "student_access": {
+    "title": "Aviso de acesso restrito",
+    "route": "/cliente/estudante/inicio/aviso-de-acesso-restrito",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Aviso de acesso restrito",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "student_plan": {
+    "title": "Planos Estudante",
+    "route": "/cliente/estudante/assinatura/planos-estudante",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Planos Estudante",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "client_settings": {
+    "title": "Configurações",
+    "route": "/cliente/configuracoes",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Configurações",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "legal_document": {
+    "title": "Documento legal",
+    "route": "/cliente/configuracoes/legal/documento",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Documento legal",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "client_support": {
+    "title": "Suporte",
+    "route": "/cliente/configuracoes/suporte",
+    "current": "Oferecer Central de Ajuda e contato por formulário. A resposta segue por e-mail.",
+    "rule": "Oferecer Central de Ajuda e contato por formulário. A resposta segue por e-mail.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Suporte",
+    "notes": "Oferecer Central de Ajuda e contato por formulário. A resposta segue por e-mail.",
+    "transitions": []
+  },
+  "support_contact": {
+    "title": "Falar com o suporte",
+    "route": "/cliente/configuracoes/suporte/contato",
+    "current": "Encaminhar o formulário ao suporte por e-mail e gerar protocolo. O protótipo simula o envio.",
+    "rule": "Encaminhar o formulário ao suporte por e-mail e gerar protocolo. O protótipo simula o envio.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "ticket_sent",
+    "status": "Referência existente",
+    "heading": "Falar com o suporte",
+    "notes": "Encaminhar o formulário ao suporte por e-mail e gerar protocolo. O protótipo simula o envio.",
+    "transitions": []
+  },
+  "support_tickets": {
+    "title": "Meus chamados",
+    "route": "/cliente/configuracoes/suporte/chamados",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Legado — fora do escopo vigente",
+    "heading": "Meus chamados",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "support_help": {
+    "title": "Central de ajuda",
+    "route": "/cliente/configuracoes/suporte/ajuda",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Central de ajuda",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "notifications": {
+    "title": "Notificações",
+    "route": "/cliente/notificacoes",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Notificações",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "settings_saved": {
+    "title": "Preferências salvas",
+    "route": "/cliente/configuracoes/preferencias-salvas",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Preferências salvas",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "ticket_detail": {
+    "title": "Protocolo SUP-1042",
+    "route": "/cliente/suporte/protocolo-sup-1042",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Legado — fora do escopo vigente",
+    "heading": "Protocolo SUP-1042",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "ticket_sent": {
+    "title": "Mensagem enviada ao suporte",
+    "route": "/cliente/suporte/chamado-enviado",
+    "current": "Confirmar envio e apresentar protocolo. O usuário recebe a resposta por e-mail, sem acompanhamento interno.",
+    "rule": "Confirmar envio e apresentar protocolo. O usuário recebe a resposta por e-mail, sem acompanhamento interno.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Resposta por e-mail",
+    "status": "Referência existente",
+    "heading": "Chamado enviado",
+    "notes": "Confirmar envio e apresentar protocolo. O usuário recebe a resposta por e-mail, sem acompanhamento interno.",
+    "transitions": []
+  },
+  "exit_confirm": {
+    "title": "Encerrar sessão",
+    "route": "/cliente/conta/confirmar-saida",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Encerrar sessão",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "delete_confirm": {
+    "title": "Confirmar exclusão",
+    "route": "/cliente/perfil/confirmar-exclusao",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Confirmar exclusão",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "delete_done": {
+    "title": "Solicitação registrada",
+    "route": "/cliente/perfil/solicitacao-registrada",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Solicitação registrada",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "lawyer_validacao_da_oab": {
+    "title": "Validação da OAB",
+    "route": "/advogado/validacao-oab/validacao-da-oab",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Validação da OAB",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "oab_review": {
+    "title": "Em análise",
+    "route": "/advogado/validacao-oab/em-analise",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Em análise",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "oab_fix": {
+    "title": "Correção necessária",
+    "route": "/advogado/validacao-oab/correcao-necessaria",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Correção necessária",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "oab_ok": {
+    "title": "OAB validada",
+    "route": "/advogado/validacao-oab/oab-validada",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "OAB validada",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "lawyer_atendimentos": {
+    "title": "Atendimentos",
+    "route": "/advogado/atendimentos/atendimentos",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Atendimentos",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "home_empty": {
+    "title": "Nenhuma nova solicitação",
+    "route": "/advogado/inicio/sem-solicitacoes",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Nenhuma nova solicitação",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "lawyer_disponibilidade": {
+    "title": "Disponibilidade",
+    "route": "/advogado/disponibilidade/disponibilidade",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Disponibilidade",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "lawyer_agenda_semanal": {
+    "title": "Agenda semanal",
+    "route": "/advogado/disponibilidade/agenda-semanal",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Agenda semanal",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "lawyer_preferencias_de_atendimento": {
+    "title": "Preferências de atendimento",
+    "route": "/advogado/disponibilidade/preferencias-de-atendimento",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Preferências de atendimento",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "availability_ok": {
+    "title": "Preferências salvas",
+    "route": "/advogado/disponibilidade/preferencias-salvas",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Preferências salvas",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "radius": {
+    "title": "Atendimento presencial",
+    "route": "/advogado/disponibilidade/atendimento-presencial",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Atendimento presencial",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "lawyer_solicitacoes_recebidas": {
+    "title": "Solicitações recebidas",
+    "route": "/advogado/atendimentos/solicitacoes-recebidas",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Solicitações recebidas",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "lawyer_analise_da_solicitacao": {
+    "title": "Análise da solicitação",
+    "route": "/advogado/atendimentos/analise-da-solicitacao",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Análise da solicitação",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "lawyer_aceitar_contato": {
+    "title": "Aceitar contato",
+    "route": "/advogado/atendimentos/aceitar-contato",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Aceitar contato",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "accepted": {
+    "title": "Contato aceito",
+    "route": "/advogado/atendimentos/contato-aceito",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Contato aceito",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "lawyer_contato_liberado": {
+    "title": "Contato liberado",
+    "route": "/advogado/atendimentos/contato-liberado",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Contato liberado",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "contact_external": {
+    "title": "Continuar atendimento fora do aplicativo",
+    "route": "/advogado/atendimentos/continuar-atendimento-fora-do-aplicativo",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Continuar atendimento fora do aplicativo",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "requests_accepted": {
+    "title": "Aceitas",
+    "route": "/advogado/atendimentos/aceitas",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Aceitas",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "close_lawyer": {
+    "title": "Confirmar encerramento",
+    "route": "/advogado/atendimentos/confirmar-encerramento",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Confirmar encerramento",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "closed_lawyer": {
+    "title": "Encerrado",
+    "route": "/advogado/atendimentos/encerrado",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Encerrado",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "no_attend": {
+    "title": "Nenhum atendimento",
+    "route": "/advogado/atendimentos/nenhum-atendimento",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Nenhum atendimento",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "ongoing": {
+    "title": "Em andamento",
+    "route": "/advogado/atendimentos/em-andamento",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Em andamento",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "lawyer_recusar_solicitacao": {
+    "title": "Recusar solicitação",
+    "route": "/advogado/atendimentos/recusar-solicitacao",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Recusar solicitação",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "refused": {
+    "title": "Recusa registrada",
+    "route": "/advogado/atendimentos/recusa-registrada",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Recusa registrada",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "requests_refused": {
+    "title": "Recusadas",
+    "route": "/advogado/atendimentos/recusadas",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Recusadas",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "lawyer_meu_perfil": {
+    "title": "Meu perfil",
+    "route": "/advogado/perfil/meu-perfil",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Meu perfil",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "academic_edit": {
+    "title": "Acadêmico",
+    "route": "/advogado/perfil/academico",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Acadêmico",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "profile_ok": {
+    "title": "Alterações salvas",
+    "route": "/advogado/perfil/alteracoes-salvas",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Alterações salvas",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "professional_edit": {
+    "title": "Profissional",
+    "route": "/advogado/perfil/profissional",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Profissional",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "lawyer_pagamento": {
+    "title": "Pagamento",
+    "route": "/advogado/assinatura/pagamento",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Pagamento",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "lawyer_assinatura": {
+    "title": "Assinatura",
+    "route": "/advogado/assinatura/assinatura",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Assinatura",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "lawyer_historico_de_assinatura": {
+    "title": "Histórico de assinatura",
+    "route": "/advogado/assinatura/historico-de-assinatura",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Histórico de assinatura",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "office_link": {
+    "title": "Vínculo com escritório",
+    "route": "/advogado/escritorio/vinculo/vinculo-com-escritorio",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Vínculo com escritório",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "office_create": {
+    "title": "Dados do escritório (opcional)",
+    "route": "/advogado/escritorio/vinculo/criar-escritorio",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Dados do escritório (opcional)",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "office_created": {
+    "title": "Escritório criado",
+    "route": "/advogado/escritorio/vinculo/escritorio-criado",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Escritório criado",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "office_home": {
+    "title": "Escritório",
+    "route": "/advogado/escritorio/home",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Escritório",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "office_equipe_juridica": {
+    "title": "Equipe jurídica",
+    "route": "/advogado/escritorio/equipe/equipe-juridica",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Equipe jurídica",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "office_adicionar_advogado": {
+    "title": "Adicionar advogado",
+    "route": "/advogado/escritorio/equipe/adicionar-advogado",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Adicionar advogado",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "office_invited": {
+    "title": "Convite enviado",
+    "route": "/advogado/escritorio/convites/convite-enviado",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Convite enviado",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "office_member": {
+    "title": "Dados do integrante",
+    "route": "/advogado/escritorio/equipe/dados-do-integrante",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Dados do integrante",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "office_invites": {
+    "title": "Convites",
+    "route": "/advogado/escritorio/convites/convites",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Convites",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "office_distribuicao_interna": {
+    "title": "Distribuição interna",
+    "route": "/advogado/escritorio/distribuicao/distribuicao-interna",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Distribuição interna",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "distribution_saved": {
+    "title": "Regra salva",
+    "route": "/advogado/escritorio/distribuicao/regra-salva",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Regra salva",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "office_data": {
+    "title": "Dados do escritório",
+    "route": "/advogado/escritorio/dados/dados-do-escritorio",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Dados do escritório",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "office_edit": {
+    "title": "Editar dados",
+    "route": "/advogado/escritorio/dados/editar-dados",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Editar dados",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "office_saved": {
+    "title": "Dados salvos",
+    "route": "/advogado/escritorio/dados/dados-salvos",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Dados salvos",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "office_overview_distribution": {
+    "title": "Visão da distribuição",
+    "route": "/advogado/escritorio/distribuicao/visao-da-distribuicao",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Visão da distribuição",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "office_overview_team": {
+    "title": "Visão da equipe",
+    "route": "/advogado/escritorio/equipe/visao-da-equipe",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Visão da equipe",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "office_team_full": {
+    "title": "Integrantes",
+    "route": "/advogado/escritorio/equipe/integrantes",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Integrantes",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "office_rejected": {
+    "title": "Convite recusado",
+    "route": "/advogado/escritorio/vinculo/convite-recusado",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Convite recusado",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "lawyer_configuracoes": {
+    "title": "Configurações",
+    "route": "/advogado/configuracoes/configuracoes",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Configurações",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "office_invitation": {
+    "title": "Convite de escritório",
+    "route": "/advogado/escritorio/vinculo/convite-de-escritorio",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Convite de escritório",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "ia_home": {
+    "title": "O que você quer descobrir?",
+    "route": "/advogado/ia-juridica",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "O que você quer descobrir?",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "ia_results": {
+    "title": "Resultados da pesquisa",
+    "route": "/advogado/ia-juridica/pesquisa/resultados",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Resultados da pesquisa",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "ia_read_1": {
+    "title": "EREsp 1.493.162/DF",
+    "route": "/advogado/ia-juridica/julgado/eresp-1493162",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "EREsp 1.493.162/DF",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "ia_empty": {
+    "title": "Nenhum resultado na base",
+    "route": "/advogado/ia-juridica/pesquisa/sem-resultados",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Nenhum resultado na base",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "ia_history": {
+    "title": "Histórico de pesquisas",
+    "route": "/advogado/ia-juridica/biblioteca/historico",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Histórico de pesquisas",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "ia_saved": {
+    "title": "Julgados salvos",
+    "route": "/advogado/ia-juridica/biblioteca/julgados-salvos",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Julgados salvos",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "ia_credits": {
+    "title": "Meus créditos",
+    "route": "/advogado/ia-juridica/consumo/meus-creditos",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Meus créditos",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "ia_limit": {
+    "title": "Limite atingido",
+    "route": "/advogado/ia-juridica/consumo/limite-atingido",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Limite atingido",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "ia_read_2": {
+    "title": "REsp 1.937.821/SP · Tema 1113",
+    "route": "/advogado/ia-juridica/julgado/tema-1113",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "REsp 1.937.821/SP · Tema 1113",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "lawyer_consentimentos": {
+    "title": "Consentimentos",
+    "route": "/advogado/configuracoes/consentimentos",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Consentimentos",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "consents_saved": {
+    "title": "Preferências salvas",
+    "route": "/advogado/configuracoes/preferencias-salvas",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Preferências salvas",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "lawyer_termos_e_privacidade": {
+    "title": "Termos e privacidade",
+    "route": "/advogado/configuracoes/termos-e-privacidade",
+    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Termos e privacidade",
+    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
+    "transitions": []
+  },
+  "law_support": {
+    "title": "Central de suporte",
+    "route": "/advogado/configuracoes/central-de-suporte",
+    "current": "Oferecer Central de Ajuda e contato por formulário. A resposta segue por e-mail.",
+    "rule": "Oferecer Central de Ajuda e contato por formulário. A resposta segue por e-mail.",
+    "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
+    "next": "Consultar a sequência selecionada.",
+    "status": "Referência existente",
+    "heading": "Central de suporte",
+    "notes": "Oferecer Central de Ajuda e contato por formulário. A resposta segue por e-mail.",
+    "transitions": []
+  }
+}

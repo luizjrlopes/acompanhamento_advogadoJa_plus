@@ -31,3 +31,7 @@ Uma tela ou jornada está concluída nesta fase quando visual aprovado, document
 
 ## Governança leve e arquivos
 Cada ambiente possui AGENTS.md e README.md complementares, revisar ambos quando estrutura ou procedimento mudar. Fontes antes de derivados; regenerar prévias, exportações e offline quando afetados. Governança legada preservada para diagnóstico, sem fluxo administrativo obrigatório; não apagar ferramentas, instalar hooks ou regenerar manifesto para ocultar divergências. Preservar segurança e restrições técnicas vigentes. Esta instrução substitui orientações históricas conflitantes sobre sequência, integração real, Flutter e conclusão. Não executar trabalho fora do escopo aprovado.
+
+## V2 · fonte central
+
+Consulte [MIGRACAO_V2.md](MIGRACAO_V2.md). Use os caminhos de `data/index.json` para localizar as fontes. Na raiz, execute `python -B data/gerar_compatibilidade.py` e confira com `python -B data/validar.py`. As referências anteriores aos JSONs locais e capturas persistidas são históricas. Preserve aplicações e manifesto legado.

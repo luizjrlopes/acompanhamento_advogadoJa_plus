@@ -1,0 +1,845 @@
+{
+  "id": "legal_document",
+  "nome": "Documento legal",
+  "fonte": "data/telas/compartilhadas/legal_document.json",
+  "rota": "/cliente/configuracoes/legal/documento",
+  "situacao": "Referência existente",
+  "descricao": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+  "regra": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-CFG-002: Usuário controla permissões opcionais e comunicações promocionais; avisos essenciais permanecem.\n- DEC-CAD-009: Termos e Política de Privacidade obrigatórios; exibir cada documento em modal e registrar aceites separadamente.",
+  "proximo": "Consultar a sequência selecionada.",
+  "consolidacao_visual": {
+    "fontes": [
+      "controle/05_Revisao_Visual/visualizador_jornadas/data/",
+      "controle/02_Definicoes/data.json#/embedded-study/pages/legal_document",
+      "controle/03_Central_de_Decisoes/data.json",
+      "controle/04_Questionario/data.json",
+      "prototipo/telas/compartilhadas/legal_document.json"
+    ],
+    "situacao": "identificado_na_referencia",
+    "jornadas": {
+      "J04": [
+        {
+          "estado": 0,
+          "nome": "Documento legal · Termos de uso",
+          "chave": "legal_document:0",
+          "roteiro": "C12.02",
+          "passo": "C12.02.02"
+        },
+        {
+          "estado": 1,
+          "nome": "Documento legal · Política de privacidade",
+          "chave": "legal_document:1",
+          "roteiro": "C12.03",
+          "passo": "C12.03.02"
+        },
+        {
+          "estado": 2,
+          "nome": "Termos de uso",
+          "chave": "legal_document:2",
+          "roteiro": "estados-complementares",
+          "passo": "extra-157"
+        },
+        {
+          "estado": 3,
+          "nome": "Política de privacidade",
+          "chave": "legal_document:3",
+          "roteiro": "estados-complementares",
+          "passo": "extra-158"
+        }
+      ],
+      "J06": [
+        {
+          "estado": 2,
+          "nome": "Termos de uso",
+          "chave": "legal_document:2",
+          "roteiro": "A14.02-restrito",
+          "passo": "A14.02.03"
+        },
+        {
+          "estado": 3,
+          "nome": "Política de privacidade",
+          "chave": "legal_document:3",
+          "roteiro": "A14.03-restrito",
+          "passo": "A14.03.03"
+        },
+        {
+          "estado": 0,
+          "nome": "Documento legal · Termos de uso",
+          "chave": "legal_document:0",
+          "roteiro": "estados-complementares",
+          "passo": "extra-140"
+        },
+        {
+          "estado": 1,
+          "nome": "Documento legal · Política de privacidade",
+          "chave": "legal_document:1",
+          "roteiro": "estados-complementares",
+          "passo": "extra-141"
+        }
+      ],
+      "J07": [
+        {
+          "estado": 2,
+          "nome": "Termos de uso",
+          "chave": "legal_document:2",
+          "roteiro": "A14.02",
+          "passo": "A14.02.03"
+        },
+        {
+          "estado": 3,
+          "nome": "Política de privacidade",
+          "chave": "legal_document:3",
+          "roteiro": "A14.03",
+          "passo": "A14.03.03"
+        },
+        {
+          "estado": 0,
+          "nome": "Documento legal · Termos de uso",
+          "chave": "legal_document:0",
+          "roteiro": "estados-complementares",
+          "passo": "extra-144"
+        },
+        {
+          "estado": 1,
+          "nome": "Documento legal · Política de privacidade",
+          "chave": "legal_document:1",
+          "roteiro": "estados-complementares",
+          "passo": "extra-145"
+        }
+      ]
+    },
+    "padroes_compartilhados": [
+      "base",
+      "header",
+      "menu_drawer",
+      "title_header"
+    ],
+    "estados_controle": [
+      {
+        "id": 0,
+        "name": "Documento legal · Termos de uso",
+        "conditions": [],
+        "structureRef": 0,
+        "navigationRef": 0
+      },
+      {
+        "id": 1,
+        "name": "Documento legal · Política de privacidade",
+        "conditions": [],
+        "structureRef": 1,
+        "navigationRef": 1
+      },
+      {
+        "id": 2,
+        "name": "Termos de uso",
+        "conditions": [],
+        "structureRef": 2,
+        "navigationRef": 2
+      },
+      {
+        "id": 3,
+        "name": "Política de privacidade",
+        "conditions": [],
+        "structureRef": 3,
+        "navigationRef": 3
+      }
+    ],
+    "capturas_controle": [
+      {
+        "estado": 0,
+        "nome": "Documento legal · Termos de uso",
+        "sha256_html": "b697d69798c6006bca47b4e2849b4573e36e84160b627dcda5691822d0866cd3",
+        "regioes": [
+          {
+            "elemento": "div",
+            "id": "base",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: 100%; min-width: 0px; min-height: 0px; position: relative; background-color: rgb(238, 242, 246);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 64px; padding: 10px 18px; align-items: center; gap: 10px; background-color: rgb(16, 35, 63); color: rgb(255, 255, 255); flex-shrink: 0;",
+            "papel": "banner",
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "button",
+            "id": "abrir_menu_s0_0_0",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 40px; height: 40px; flex-shrink: 0; position: relative; border-radius: 10px; background-color: rgba(255, 255, 255, 0.08); color: rgb(255, 255, 255); cursor: pointer;",
+            "papel": null,
+            "rotulo": "Abrir menu",
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 40px; padding: 9px 18px; align-items: center; flex-shrink: 0; background-color: rgb(255, 255, 255); border-bottom: 1px solid rgb(219, 227, 238);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "main_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; min-height: 0px; flex-grow: 1; flex-basis: 0%; overflow: hidden auto; padding: 20px 18px 24px; margin: 0px;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "base",
+            "estilo_inline": "box-sizing: border-box; font-size: 16px; line-height: normal; color: rgb(0, 0, 0); font-family: Inter, \"Segoe UI\", Arial, sans-serif; text-align: start; object-fit: fill; object-position: 50% 50%; text-overflow: clip; list-style-type: disc; font-weight: 400; width: 100%; min-width: 0px; max-width: 100%;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "footer_region",
+            "estilo_inline": "box-sizing: border-box; display: none; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "overlay_region",
+            "estilo_inline": "box-sizing: border-box; position: absolute; inset: 0px; z-index: 100; pointer-events: none;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          }
+        ],
+        "textos_encontrados": [
+          "AdvogadoJá",
+          "Plus",
+          "Cliente",
+          "2",
+          "Termos de uso",
+          "Documento legal",
+          "Consulta de texto de referência.",
+          "← Configurações",
+          "Texto legado de referência · não é documento jurídico vigente.",
+          "Condições relacionadas à conta de cliente.",
+          "Termos de Uso — Cliente",
+          "1. Natureza da plataforma",
+          "O AdvogadoJá+ é uma plataforma tecnológica de conexão entre clientes e profissionais da advocacia.",
+          "2. Solicitações",
+          "O cliente pode localizar profissionais e enviar solicitações de contato conforme os recursos disponíveis na plataforma.",
+          "3. Serviços jurídicos",
+          "A plataforma não presta serviços jurídicos e não substitui a relação profissional entre cliente e advogado.",
+          "4. Honorários",
+          "Honorários e condições da contratação jurídica são definidos diretamente entre cliente e advogado.",
+          "5. Contato liberado",
+          "Dados de contato do profissional podem ser liberados após o aceite da solicitação, conforme o fluxo da plataforma.",
+          "6. Comunicação externa",
+          "Conversas realizadas por WhatsApp, telefone ou outros canais externos não são lidas nem monitoradas pela plataforma.",
+          "7. Resultados",
+          "A plataforma não promete nem garante resultados jurídicos."
+        ],
+        "fonte": "controle/05_Revisao_Visual/visualizador_jornadas/data/J04.json",
+        "chave": "legal_document:0"
+      },
+      {
+        "estado": 1,
+        "nome": "Documento legal · Política de privacidade",
+        "sha256_html": "71c2828301118bbfac2e808183dc946096558c9b7ea3f5becc5ecfe542c7a939",
+        "regioes": [
+          {
+            "elemento": "div",
+            "id": "base",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: 100%; min-width: 0px; min-height: 0px; position: relative; background-color: rgb(238, 242, 246);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 64px; padding: 10px 18px; align-items: center; gap: 10px; background-color: rgb(16, 35, 63); color: rgb(255, 255, 255); flex-shrink: 0;",
+            "papel": "banner",
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "button",
+            "id": "abrir_menu_s1_0_0",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 40px; height: 40px; flex-shrink: 0; position: relative; border-radius: 10px; background-color: rgba(255, 255, 255, 0.08); color: rgb(255, 255, 255); cursor: pointer;",
+            "papel": null,
+            "rotulo": "Abrir menu",
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 40px; padding: 9px 18px; align-items: center; flex-shrink: 0; background-color: rgb(255, 255, 255); border-bottom: 1px solid rgb(219, 227, 238);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "main_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; min-height: 0px; flex-grow: 1; flex-basis: 0%; overflow: hidden auto; padding: 20px 18px 24px; margin: 0px;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "base",
+            "estilo_inline": "box-sizing: border-box; font-size: 16px; line-height: normal; color: rgb(0, 0, 0); font-family: Inter, \"Segoe UI\", Arial, sans-serif; text-align: start; object-fit: fill; object-position: 50% 50%; text-overflow: clip; list-style-type: disc; font-weight: 400; width: 100%; min-width: 0px; max-width: 100%;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "footer_region",
+            "estilo_inline": "box-sizing: border-box; display: none; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "overlay_region",
+            "estilo_inline": "box-sizing: border-box; position: absolute; inset: 0px; z-index: 100; pointer-events: none;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          }
+        ],
+        "textos_encontrados": [
+          "AdvogadoJá",
+          "Plus",
+          "Cliente",
+          "2",
+          "Política de privacidade",
+          "Documento legal",
+          "Consulta de texto de referência.",
+          "← Configurações",
+          "Texto legado de referência · não é documento jurídico vigente.",
+          "Tratamento de dados da conta de cliente.",
+          "Privacidade — Cliente",
+          "Dados da conta",
+          "Dados como nome, e-mail e telefone são utilizados para cadastro, autenticação e operação da conta.",
+          "Localização",
+          "Cidade, UF e, quando autorizado, localização pontual podem ser usadas para apresentar profissionais e resultados relevantes.",
+          "Solicitações",
+          "A plataforma registra os dados necessários para criar, acompanhar e encerrar solicitações de contato.",
+          "Contato liberado",
+          "A liberação de contato é registrada pela plataforma; conversas externas por WhatsApp ou ligação não são monitoradas.",
+          "Avaliações",
+          "Dados fornecidos em avaliações podem ser associados à experiência de atendimento conforme as regras da plataforma.",
+          "Notificações",
+          "Tokens de notificação podem ser vinculados à conta para envio de avisos operacionais."
+        ],
+        "fonte": "controle/05_Revisao_Visual/visualizador_jornadas/data/J04.json",
+        "chave": "legal_document:1"
+      },
+      {
+        "estado": 2,
+        "nome": "Termos de uso",
+        "sha256_html": "99961dbbef60071bb7dd1a92ee9d46caba353c0f5c2bd1926a4d618565a764a7",
+        "regioes": [
+          {
+            "elemento": "div",
+            "id": "base",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: 100%; min-width: 0px; min-height: 0px; position: relative; background-color: rgb(238, 242, 246);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 64px; padding: 10px 18px; align-items: center; gap: 10px; background-color: rgb(16, 35, 63); color: rgb(255, 255, 255); flex-shrink: 0;",
+            "papel": "banner",
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "button",
+            "id": "abrir_menu_s2_0_0",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 40px; height: 40px; flex-shrink: 0; position: relative; border-radius: 10px; background-color: rgba(255, 255, 255, 0.08); color: rgb(255, 255, 255); cursor: pointer;",
+            "papel": null,
+            "rotulo": "Abrir menu",
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 40px; padding: 9px 18px; align-items: center; flex-shrink: 0; background-color: rgb(255, 255, 255); border-bottom: 1px solid rgb(219, 227, 238);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "main_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; min-height: 0px; flex-grow: 1; flex-basis: 0%; overflow: hidden auto; padding: 20px 18px 24px; margin: 0px;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "footer_region",
+            "estilo_inline": "box-sizing: border-box; display: none; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "overlay_region",
+            "estilo_inline": "box-sizing: border-box; position: absolute; inset: 0px; z-index: 100; pointer-events: none;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          }
+        ],
+        "textos_encontrados": [
+          "AdvogadoJá",
+          "Plus",
+          "Cliente",
+          "2",
+          "Termos de uso",
+          "← Termos e privacidade",
+          "Condições relacionadas à conta profissional.",
+          "Termos de Uso — Profissional",
+          "1. Natureza da plataforma",
+          "O AdvogadoJá+ é uma plataforma tecnológica de conexão entre clientes e profissionais da advocacia.",
+          "2. Conta profissional e validação",
+          "O uso da área profissional depende dos dados cadastrais e das validações previstas pela plataforma, incluindo a validação da OAB quando aplicável.",
+          "3. Solicitações e atendimento",
+          "O profissional decide se aceita ou recusa solicitações recebidas e configura suas preferências de atendimento.",
+          "4. Honorários",
+          "Honorários e condições do serviço jurídico são tratados diretamente entre cliente e advogado. A assinatura da plataforma não corresponde a honorários advocatícios.",
+          "5. Comunicação externa",
+          "Conversas por WhatsApp, telefone ou outros canais externos não são lidas nem monitoradas pela plataforma.",
+          "6. Planos e recursos",
+          "Planos podem liberar recursos tecnológicos e operacionais, sem garantir clientes, solicitações ou resultados jurídicos.",
+          "7. Responsabilidade profissional",
+          "O profissional é responsável pelas informações do perfil, pela regularidade de sua atuação e pelo atendimento prestado ao cliente.",
+          "Texto de referência para a interface. O conteúdo jurídico final deve ser validado na fonte legal canônica."
+        ],
+        "fonte": "controle/05_Revisao_Visual/visualizador_jornadas/data/J04.json",
+        "chave": "legal_document:2"
+      },
+      {
+        "estado": 3,
+        "nome": "Política de privacidade",
+        "sha256_html": "ee443183968bc70d33f2b8e9405313d37351e7cdbdfca0cb46e9680fa3279362",
+        "regioes": [
+          {
+            "elemento": "div",
+            "id": "base",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: 100%; min-width: 0px; min-height: 0px; position: relative; background-color: rgb(238, 242, 246);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 64px; padding: 10px 18px; align-items: center; gap: 10px; background-color: rgb(16, 35, 63); color: rgb(255, 255, 255); flex-shrink: 0;",
+            "papel": "banner",
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "button",
+            "id": "abrir_menu_s3_0_0",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 40px; height: 40px; flex-shrink: 0; position: relative; border-radius: 10px; background-color: rgba(255, 255, 255, 0.08); color: rgb(255, 255, 255); cursor: pointer;",
+            "papel": null,
+            "rotulo": "Abrir menu",
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "title_header_root",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: row; width: 100%; min-height: 40px; padding: 9px 18px; align-items: center; flex-shrink: 0; background-color: rgb(255, 255, 255); border-bottom: 1px solid rgb(219, 227, 238);",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "main_region",
+            "estilo_inline": "box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0px; min-height: 0px; flex-grow: 1; flex-basis: 0%; overflow: hidden auto; padding: 20px 18px 24px; margin: 0px;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "footer_region",
+            "estilo_inline": "box-sizing: border-box; display: none; flex-direction: column; width: 100%; min-width: 0px; flex-shrink: 0;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          },
+          {
+            "elemento": "div",
+            "id": "overlay_region",
+            "estilo_inline": "box-sizing: border-box; position: absolute; inset: 0px; z-index: 100; pointer-events: none;",
+            "papel": null,
+            "rotulo": null,
+            "oculto": false
+          }
+        ],
+        "textos_encontrados": [
+          "AdvogadoJá",
+          "Plus",
+          "Cliente",
+          "2",
+          "Política de privacidade",
+          "← Termos e privacidade",
+          "Tratamento de dados da conta profissional.",
+          "Privacidade — Profissional",
+          "Dados da conta",
+          "São utilizados os dados necessários para cadastro, autenticação, perfil e operação da conta profissional.",
+          "Validação profissional",
+          "Dados e documentos relacionados à OAB são tratados separadamente dos dados públicos do perfil e usados para os processos de validação previstos.",
+          "Perfil público",
+          "Informações profissionais destinadas à apresentação ao cliente podem ser exibidas publicamente conforme as configurações da plataforma.",
+          "Região e disponibilidade",
+          "Cidade, região, modalidades e raio podem ser usados para operar filtros e compatibilidade de solicitações.",
+          "Solicitações e contato",
+          "A plataforma registra eventos necessários ao recebimento, aceite, recusa e liberação de contato.",
+          "Assinatura e notificações",
+          "Dados operacionais da assinatura e tokens de notificação podem ser vinculados à conta para disponibilizar recursos e avisos.",
+          "Texto de referência para a interface. A política final deve vir da fonte legal canônica."
+        ],
+        "fonte": "controle/05_Revisao_Visual/visualizador_jornadas/data/J04.json",
+        "chave": "legal_document:3"
+      }
+    ],
+    "responsividade_declarada_controle": [],
+    "decisoes_aprovadas": [
+      "DEC-CAD-009",
+      "DEC-CFG-002"
+    ],
+    "divergencia_contrato_controle_prototipo": true,
+    "divergencia_nota": "4 campos diferentes; caminhos JSON registrados para revisão; a diferença não comprova impacto visual.",
+    "validacao_visual": "pendente",
+    "validacao_funcional": "pendente",
+    "observacao": "Estilos das capturas são observações na prévia; não são regras universais. Conteúdo da main foi conservado; refinamento futuro.",
+    "campos_divergentes_controle_prototipo": [
+      "/structure/0/elements/children/0/properties/notificationIcon",
+      "/structure/1/elements/children/0/properties/notificationIcon",
+      "/structure/2/elements/children/0/properties/notificationIcon",
+      "/structure/3/elements/children/0/properties/notificationIcon"
+    ],
+    "estrutura_por_estado": [
+      {
+        "estado": 0,
+        "nome": "Documento legal · Termos de uso",
+        "componentes": {
+          "header": [
+            {
+              "id": "shared_header_grid_s0_0",
+              "properties": {
+                "layoutRegion": "header",
+                "subtitle": {
+                  "ref": "context.profileLabel"
+                },
+                "showMenu": true,
+                "showNotifications": true,
+                "menuNodeRef": "abrir_menu_s0_0_0",
+                "notificationsNodeRef": "notificacoes_s0_0_2",
+                "notificationIcon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgY29sb3I9InJnYigyNTUsIDI1NSwgMjU1KSIgc3Ryb2tlPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIGZpbGw9Im5vbmUiPjxwYXRoIGQ9Ik0xOCA4YTYgNiAwIDAgMC0xMiAwYzAgNy0zIDctMyA5aDE4YzAtMi0zLTItMy05TTEwIDIxaDQiLz48L3N2Zz4=",
+                "notificationCount": {
+                  "ref": "context.notificationCount"
+                }
+              },
+              "conditions": []
+            }
+          ],
+          "title_header": [
+            {
+              "id": "shared_title_0",
+              "properties": {
+                "title": "Termos de uso",
+                "layoutRegion": "title"
+              },
+              "conditions": []
+            }
+          ],
+          "menu_drawer": [
+            {
+              "id": "row_s0_menu",
+              "properties": {
+                "layoutRegion": "overlay",
+                "closeNodeRef": "fechar_menu_s0_menu_0",
+                "logout": {
+                  "label": "Sair",
+                  "nodeRef": "sair_s0_menu_1_2_0_0"
+                },
+                "version": "Versão: 1.0.55",
+                "emergency": {
+                  "label": "Disque 190",
+                  "nodeRef": "disque_190_s0_menu_1_2_1"
+                }
+              },
+              "conditions": []
+            }
+          ]
+        },
+        "layoutVariant": null,
+        "responsividade_declarada": {}
+      },
+      {
+        "estado": 1,
+        "nome": "Documento legal · Política de privacidade",
+        "componentes": {
+          "header": [
+            {
+              "id": "shared_header_grid_s1_0",
+              "properties": {
+                "layoutRegion": "header",
+                "subtitle": {
+                  "ref": "context.profileLabel"
+                },
+                "showMenu": true,
+                "showNotifications": true,
+                "menuNodeRef": "abrir_menu_s1_0_0",
+                "notificationsNodeRef": "notificacoes_s1_0_2",
+                "notificationIcon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgY29sb3I9InJnYigyNTUsIDI1NSwgMjU1KSIgc3Ryb2tlPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIGZpbGw9Im5vbmUiPjxwYXRoIGQ9Ik0xOCA4YTYgNiAwIDAgMC0xMiAwYzAgNy0zIDctMyA5aDE4YzAtMi0zLTItMy05TTEwIDIxaDQiLz48L3N2Zz4=",
+                "notificationCount": {
+                  "ref": "context.notificationCount"
+                }
+              },
+              "conditions": []
+            }
+          ],
+          "title_header": [
+            {
+              "id": "shared_title_1",
+              "properties": {
+                "title": "Política de privacidade",
+                "layoutRegion": "title"
+              },
+              "conditions": []
+            }
+          ],
+          "menu_drawer": [
+            {
+              "id": "row_s1_menu",
+              "properties": {
+                "layoutRegion": "overlay",
+                "closeNodeRef": "fechar_menu_s1_menu_0",
+                "logout": {
+                  "label": "Sair",
+                  "nodeRef": "sair_s1_menu_1_2_0_0"
+                },
+                "version": "Versão: 1.0.55",
+                "emergency": {
+                  "label": "Disque 190",
+                  "nodeRef": "disque_190_s1_menu_1_2_1"
+                }
+              },
+              "conditions": []
+            }
+          ]
+        },
+        "layoutVariant": null,
+        "responsividade_declarada": {}
+      },
+      {
+        "estado": 2,
+        "nome": "Termos de uso",
+        "componentes": {
+          "header": [
+            {
+              "id": "shared_header_grid_s2_0",
+              "properties": {
+                "layoutRegion": "header",
+                "subtitle": {
+                  "ref": "context.profileLabel"
+                },
+                "showMenu": true,
+                "showNotifications": true,
+                "menuNodeRef": "abrir_menu_s2_0_0",
+                "notificationsNodeRef": "notificacoes_s2_0_2",
+                "notificationIcon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgY29sb3I9InJnYigyNTUsIDI1NSwgMjU1KSIgc3Ryb2tlPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIGZpbGw9Im5vbmUiPjxwYXRoIGQ9Ik0xOCA4YTYgNiAwIDAgMC0xMiAwYzAgNy0zIDctMyA5aDE4YzAtMi0zLTItMy05TTEwIDIxaDQiLz48L3N2Zz4=",
+                "notificationCount": {
+                  "ref": "context.notificationCount"
+                }
+              },
+              "conditions": []
+            }
+          ],
+          "title_header": [
+            {
+              "id": "shared_title_2",
+              "properties": {
+                "title": "Termos de uso",
+                "layoutRegion": "title"
+              },
+              "conditions": []
+            }
+          ],
+          "menu_drawer": [
+            {
+              "id": "row_s2_menu",
+              "properties": {
+                "layoutRegion": "overlay",
+                "closeNodeRef": "fechar_menu_s2_menu_0",
+                "logout": {
+                  "label": "Sair",
+                  "nodeRef": "sair_s2_menu_1_3_0_0"
+                },
+                "version": "Versão: 1.0.55",
+                "emergency": {
+                  "label": "Disque 190",
+                  "nodeRef": "disque_190_s2_menu_1_3_1"
+                }
+              },
+              "conditions": []
+            }
+          ]
+        },
+        "layoutVariant": null,
+        "responsividade_declarada": {}
+      },
+      {
+        "estado": 3,
+        "nome": "Política de privacidade",
+        "componentes": {
+          "header": [
+            {
+              "id": "shared_header_grid_s3_0",
+              "properties": {
+                "layoutRegion": "header",
+                "subtitle": {
+                  "ref": "context.profileLabel"
+                },
+                "showMenu": true,
+                "showNotifications": true,
+                "menuNodeRef": "abrir_menu_s3_0_0",
+                "notificationsNodeRef": "notificacoes_s3_0_2",
+                "notificationIcon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgY29sb3I9InJnYigyNTUsIDI1NSwgMjU1KSIgc3Ryb2tlPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIGZpbGw9Im5vbmUiPjxwYXRoIGQ9Ik0xOCA4YTYgNiAwIDAgMC0xMiAwYzAgNy0zIDctMyA5aDE4YzAtMi0zLTItMy05TTEwIDIxaDQiLz48L3N2Zz4=",
+                "notificationCount": {
+                  "ref": "context.notificationCount"
+                }
+              },
+              "conditions": []
+            }
+          ],
+          "title_header": [
+            {
+              "id": "shared_title_3",
+              "properties": {
+                "title": "Política de privacidade",
+                "layoutRegion": "title"
+              },
+              "conditions": []
+            }
+          ],
+          "menu_drawer": [
+            {
+              "id": "row_s3_menu",
+              "properties": {
+                "layoutRegion": "overlay",
+                "closeNodeRef": "fechar_menu_s3_menu_0",
+                "logout": {
+                  "label": "Sair",
+                  "nodeRef": "sair_s3_menu_1_3_0_0"
+                },
+                "version": "Versão: 1.0.55",
+                "emergency": {
+                  "label": "Disque 190",
+                  "nodeRef": "disque_190_s3_menu_1_3_1"
+                }
+              },
+              "conditions": []
+            }
+          ]
+        },
+        "layoutVariant": null,
+        "responsividade_declarada": {}
+      }
+    ],
+    "referencia_visual_inicial": "controle/05_Revisao_Visual/visualizador_jornadas/data/",
+    "padroes_normativos": {
+      "fonte": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+      "decisoes": [
+        "DEC-NAV-001",
+        "DEC-NAV-003"
+      ],
+      "situacao": "definidos; aplicação individual conforme contexto"
+    }
+  }
+}

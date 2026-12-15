@@ -1,3 +1,4 @@
+# Na V2 as capturas só podem ser exportadas para diagnóstico fora das fontes.
 from pathlib import Path
 import json,sys,html,collections,re,hashlib
 from html import escape as esc
@@ -59,7 +60,11 @@ files['jornadas.html']=''.join(journey)+'</html>'
 files['LEIA-ME.md']='# Índice de revisão visual\n\nCatálogo independente do Controle, sincronizado com o Protótipo vigente. Cada combinação tela/estado possui seu próprio HTML, exportável. Os formatos usam as mesmas regras responsivas da referência (320–359, 360–480, 481–699 e faixa ampla conforme a estrutura). O catálogo não executa o motor do Protótipo nem depende de seus arquivos. Os cenários são isolados para revisão. Menu e seções abrem localmente; destinos explícitos do menu e da campainha abrem a tela correspondente no catálogo.\n'
 files['00_controle/dependencias.json']=json.dumps({id:{'states':[{k:v for k,v in e.items() if k!='path'} for e in entries],'components':sorted({c for e in entries for c in e['components']})} for id,entries in index.items()},ensure_ascii=False,indent=2)
 # Keep independent module shell, data loading and central integration. Generate only the catalog body.
-old=(module/'index.html').read_text(encoding='utf-8');start=old.index('<div class="stats">');end=old.index('</main>',start)
+module=Path(sys.argv[1]).resolve()
+original=control/'05_Revisao_Visual'
+if module==root or root in module.parents:raise SystemExit('Use uma pasta temporária externa para capturas históricas.')
+control=module
+old=(original/'index.html').read_text(encoding='utf-8');start=old.index('<div class="stats">');end=old.index('</main>',start)
 stats=''.join(f'<div class="stat"><b>{sum(1 for i in pages if page_profile[i]==profile)}</b>{esc(label)} · telas</div>' for profile,label in profile_labels.items());stats+=f'<div class="stat"><b>{len(pages)}</b>Telas distintas</div><div class="stat"><b>{total}</b>Estados</div>'
 body='<div class="stats">'+stats+'</div><p class="muted">Prévias independentes sincronizadas com o Protótipo vigente. Selecione uma tela, estado e formato; exporte o HTML individual sem depender do Protótipo.</p><div class="controls"><input id="search" placeholder="Buscar tela, ID, estado ou componente" aria-label="Buscar"><select id="profile"><option value="">Todas as áreas</option>'+''.join(f'<option value="{k}">{esc(v)}</option>' for k,v in profile_labels.items())+'</select><select id="comp"><option value="">Todos os componentes</option>'+''.join('<option>'+esc(c)+'</option>' for c in sorted(comp_names))+'</select></div><p id="count" class="muted"></p><div id="catalog"></div>'
 new=old[:start]+body+old[end:];new=new if 'id="reviewWidth"' in new else new.replace('<button id="backjourney"','<label id="formatLabel">Largura <select id="reviewWidth" aria-label="Largura da prévia">'+''.join(f'<option value="{w}"'+(' selected' if w==390 else '')+f'>{w} px</option>' for w in [320,360,390,540,720,1024,1280])+'<option value="auto">Adaptável</option></select></label><label id="heightLabel">Altura <select id="reviewHeight" aria-label="Altura da prévia"><option value="640">640 px</option><option value="780">780 px</option><option value="844" selected>844 px</option><option value="900">900 px</option></select></label><button id="backjourney"');(module/'index.html').write_text(new,encoding='utf-8')
