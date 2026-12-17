@@ -35,4 +35,4 @@ def export(path):
     h=h.replace('<script src="motores/apresentacao.js"></script>','<script id="apresentacao">'+inline_script('motores/apresentacao.js')+'</script>')
     h=h.replace('<script src="motores/motor_visualizador.js"></script>','<script id="motor-visualizador">'+inline_script('motores/motor_visualizador.js')+'</script>')
     path.parent.mkdir(parents=True,exist_ok=True); path.write_text(h,encoding='utf-8'); print(f'{path} — {path.stat().st_size:,} bytes')
-if __name__=='__main__': export(Path(sys.argv[1]).resolve() if len(sys.argv)>1 else ROOT/'dist/Visualizador_Autocontido.html')
+if __name__=='__main__': export(Path(sys.argv[1]).resolve() if len(sys.argv)>1 else ROOT/'dist/Visualizador_Nativo.html')

@@ -87,7 +87,8 @@
                             "type": "text",
                             "styleRefs": [
                               "style_13",
-                              "responsive_text_s0_1_0_0_1"
+                              "responsive_text_s0_1_0_0_1",
+                              "ux_v9_31"
                             ],
                             "text": "Profissionais na sua região",
                             "properties": {
@@ -663,6 +664,12 @@
             "paddingRight": 0,
             "paddingBottom": 0,
             "paddingLeft": 0
+          },
+          "ux_v9_31": {
+            "fontSize": 24,
+            "lineHeight": 1.3,
+            "fontWeight": 700,
+            "overflowWrap": "break-word"
           }
         }
       }
@@ -688,7 +695,20 @@
   ],
   "interactions": [],
   "data": {
-    "values": {},
+    "values": {
+      "locationMap": {
+        "provider": "leaflet",
+        "hostRef": "stack_s0_1_0_1",
+        "kind": "initial",
+        "overlay": true,
+        "center": [
+          -10.9472,
+          -37.0731
+        ],
+        "zoom": 14,
+        "demonstration": true
+      }
+    },
     "local": {},
     "fields": [],
     "sources": [],
