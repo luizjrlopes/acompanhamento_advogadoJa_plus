@@ -1,7 +1,7 @@
 /* Motor do visualizador — não define estilos ou árvores de telas. */
 (async()=>{'use strict';
 const $=id=>document.getElementById(id), el=(tag,text,cls)=>{const x=document.createElement(tag);if(text!=null)x.textContent=text;if(cls)x.className=cls;return x},clone=x=>JSON.parse(JSON.stringify(x));
-const readJSON=async path=>{const r=await fetch(new URL("../data/"+path,document.baseURI));if(!r.ok)throw Error(path+' · HTTP '+r.status);return r.json()};
+const readJSON=async path=>{const r=await fetch(new URL("../data/"+path,document.baseURI),{cache:"no-store"});if(!r.ok)throw Error(path+' · HTTP '+r.status);return r.json()};
 const bytesTo64=bytes=>{let out='';for(let i=0;i<bytes.length;i+=8192)out+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(out)};
 async function readEmbeddedModel(element){
     if(typeof DecompressionStream!=='function'){
