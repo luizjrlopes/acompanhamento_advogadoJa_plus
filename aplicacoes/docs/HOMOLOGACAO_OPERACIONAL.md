@@ -13,6 +13,16 @@ O código do Backend e do Mock foi preparado. O Frontend não foi alterado e nen
 
 ## Comandos
 
+### Caminho local sem copiar segredos para arquivos
+
+No diretório `aplicacoes/nextjs/backend`, `npm run seed:local` abre um servidor temporário apenas em `127.0.0.1:3039`. A página local recebe a URI Atlas já usada pelo Backend e uma senha de teste escolhida pelo operador; o JavaScript da página envia esses valores somente à rota local `/internal/local-seed`. A rota inicia `homologacao.cjs` com variáveis apenas em memória, aplica o seed no banco `advogadoja`, devolve o relatório de inseridos/ignorados e encerra o servidor. Não requer deploy, shell do Render, `.env` ou alteração do Frontend. A URI precisa apontar ao cluster Atlas atual e o acesso de rede do computador local precisa estar autorizado no Atlas. Não cole a URI ou a senha no chat.
+
+```text
+npm run seed:local
+```
+
+O caminho CLI abaixo continua disponível quando as variáveis já estiverem em um executor protegido.
+
 Executar em `aplicacoes/nextjs/backend`, após configurar as variáveis protegidas para o banco Atlas atual:
 
 ```text
