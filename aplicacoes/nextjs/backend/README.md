@@ -11,3 +11,6 @@ controller/comercial/paymentEvents.js recebe eventos simulados com HMAC antes da
 
 ## Escritório e disponibilidade
 Office usa a collection existente com campos institucionais, equipe e datas de ingresso. officeFields valida endereço e CNPJ; officeContacts confirma e-mail/telefone/WhatsApp via adaptadores privados do Mock; distribution aplica fila Manual, Especialidade por área, Disponibilidade por presença online e tipo, Rodízio por elegíveis, OAB validada, menor carga ativa e ingresso mais antigo. Proprietário pode transferir titularidade ou encerrar com reautenticação. Availability persiste modalidade, raio, cidade e UF. Código não executado nesta etapa.
+
+## Publicação de homologação no Render
+Use Web Service Node no diretório `aplicacoes/nextjs/backend`, build `npm ci`, início `npm start`, plano Free e health check `/health`. Defina `HOST=0.0.0.0`, `NODE_ENV=development` para os fluxos simulados autorizados, `FRONTEND_ORIGIN` com a origem HTTPS exata do Netlify, `BACKEND_CROSS_SITE_COOKIES=true`, `MONGODB_URI` do Atlas, `JWT_SECRET` aleatório (mínimo 32 caracteres), `MOCK_INTEGRATION_URL` e `MOCK_INTEGRATION_KEY` correspondentes ao Mock. Pagamento simulado exige `MOCK_PAYMENT_ENABLED=true` nos dois serviços e URL de webhook do Backend no Mock. Sem Atlas, o serviço não fica saudável.
