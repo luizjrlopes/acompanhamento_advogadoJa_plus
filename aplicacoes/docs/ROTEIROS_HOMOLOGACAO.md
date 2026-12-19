@@ -6,7 +6,7 @@ Aplicação: https://advogadoja-plus-frontend.netlify.app · Mock administrativo
 
 A senha das contas é definida exclusivamente em `HOMOLOGATION_TEST_PASSWORD` fora do repositório. Os logins usam `aj-hom-<slug>@example.test`. Use sessões separadas para Cliente, Advogado e operador. O seed nunca cria uma conta para o cenário de cadastro inexistente.
 
-Restauração: `npm run seed:reset:jornada -- --jornada=<ID> --confirm=<HOMOLOGATION_DB_NAME>`. A restauração só reverte registros próprios do seed; operações criadas pela aplicação exigem conciliação individual e não são apagadas automaticamente.
+Restauração: `npm run seed:reset:jornada -- --jornada=<ID> --confirm=advogadoja`. A restauração só reverte registros próprios do seed; operações criadas pela aplicação exigem conciliação individual e não são apagadas automaticamente.
 
 ## J01 · Inicialização e cadastro · Cadastro Cliente
 
@@ -34,7 +34,7 @@ Descrição oficial: Permissão concedida e município identificado A confirmaç
 | principal-07 | Revisão do cadastro | registration_review:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cadastro/revisao) | candidata AJ01 | não executado |
 | principal-08 | Cadastro concluído — confirmação de e-mail (ponte simulada) | registration_complete:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cadastro/concluido) | candidata AJ01 | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J01 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J01 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -60,7 +60,7 @@ Descrição oficial: Simulação sintética do reenvio de confirmação conforme
 | reenvio-confirmacao-sucesso-02 | Resultado do reenvio · aguardar intervalo | login:2 | [Abrir](https://advogadoja-plus-frontend.netlify.app/entrar) | candidata AJ01 | não executado |
 | reenvio-confirmacao-sucesso-03 | Intervalo concluído · novo reenvio disponível | login:3 | [Abrir](https://advogadoja-plus-frontend.netlify.app/entrar) | candidata AJ01 | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J01 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J01 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -86,7 +86,7 @@ Descrição oficial: Simulação sintética do reenvio de confirmação conforme
 | reenvio-confirmacao-falha-02 | Resultado do reenvio · aguardar intervalo | login:4 | [Abrir](https://advogadoja-plus-frontend.netlify.app/entrar) | candidata AJ01 | não executado |
 | reenvio-confirmacao-falha-03 | Intervalo concluído · novo reenvio disponível | login:3 | [Abrir](https://advogadoja-plus-frontend.netlify.app/entrar) | candidata AJ01 | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J01 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J01 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -116,7 +116,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A01.01.07 | Revisão do cadastro | registration_review:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cadastro/revisao) | canônica | não executado |
 | A01.01.08 | Cadastro concluído | registration_complete:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cadastro/concluido) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J01 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J01 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -143,7 +143,7 @@ Descrição oficial: Conta fictícia já cadastrada, sem sessão; termina no Log
 | recuperacao-senha-03 | Redefinição de senha | password_reset:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/redefinir-senha) | candidata AJ01 | não executado |
 | recuperacao-senha-04 | Retorno ao Login — recuperação concluída | login:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/entrar) | candidata AJ01 | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J02 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J02 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -170,7 +170,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | C03.01.03 | Redefinição de senha (ponte de sessão) | password_reset:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/redefinir-senha) | canônica | não executado |
 | C03.01.04 | Login (ponte de sessão) | login:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/entrar) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J02 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J02 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -200,7 +200,7 @@ Descrição oficial: Permissão concedida e município identificado A confirmaç
 | principal-13 | Onboarding concluído | client_onboarding_complete:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/localizacao) | candidata AJ01 | não executado |
 | principal-14 | Home Cliente | client_home:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente) | candidata AJ01 | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J03 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J03 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -231,7 +231,7 @@ Descrição oficial: UF e município escolhidos A confirmação externa de e-mai
 | manual-14 | Onboarding concluído | client_onboarding_complete:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/localizacao) | candidata AJ01 | não executado |
 | manual-15 | Home Cliente | client_home:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente) | candidata AJ01 | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J03 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J03 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -263,7 +263,7 @@ Descrição oficial: Alternativa manual após falha A confirmação externa de e
 | negada-15 | Onboarding concluído | client_onboarding_complete:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/localizacao) | candidata AJ01 | não executado |
 | negada-16 | Home Cliente | client_home:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente) | candidata AJ01 | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J03 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J03 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -295,7 +295,7 @@ Descrição oficial: Corrigir município antes de confirmar A confirmação exte
 | alterar-15 | Onboarding concluído | client_onboarding_complete:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/localizacao) | candidata AJ01 | não executado |
 | alterar-16 | Home Cliente | client_home:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente) | candidata AJ01 | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J03 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J03 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -320,7 +320,7 @@ Descrição oficial: Minuta do perfil cliente durante o onboarding autenticado. 
 | C01.04.01 | Termos e privacidade | consents:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cadastro/termos-privacidade) | candidata AJ01 | não executado |
 | C01.04.02 | Leitura de documentos legais | registration_legal_document:1 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cadastro/documento-legal) | candidata AJ01 | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J03 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J03 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -345,7 +345,7 @@ Descrição oficial: Minuta do perfil cliente durante o onboarding autenticado. 
 | C01.05.01 | Termos e privacidade | consents:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cadastro/termos-privacidade) | candidata AJ01 | não executado |
 | C01.05.02 | Leitura de documentos legais | registration_legal_document:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cadastro/documento-legal) | candidata AJ01 | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J03 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J03 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -372,7 +372,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | C02.01.03 | Login | login:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/entrar) | canônica | não executado |
 | C02.01.04 | Home Cliente (ponte de sessão) | client_home:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/home) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -399,7 +399,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | C04.01.03 | Confirme sua solicitação | contact_confirm:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/inicio/confirme-sua-solicitacao) | canônica | não executado |
 | C04.01.04 | Detalhe da solicitação | client_request_detail:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/solicitacoes/detalhe) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -423,7 +423,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | --- | --- | --- | --- | --- | --- |
 | C04.02.01 | Nenhum profissional encontrado | map_empty:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/inicio/nenhum-profissional-encontrado) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -448,7 +448,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | C05.01.01 | Minhas solicitações | client_requests:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/solicitacoes) | canônica | não executado |
 | C05.01.02 | Detalhe da solicitação | client_request_detail:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/solicitacoes/detalhe) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -472,7 +472,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | --- | --- | --- | --- | --- | --- |
 | C05.02.01 | Minhas solicitações | client_requests:2 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/solicitacoes) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -498,7 +498,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | C06.01.02 | Perfil público do profissional | professional_profile:2 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/profissionais/perfil) | canônica | não executado |
 | C06.01.03 | Aviso antes do WhatsApp | external_contact_notice:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/contato/whatsapp) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -524,7 +524,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | C06.02.02 | Detalhe da solicitação | client_request_detail:1 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/solicitacoes/detalhe) | canônica | não executado |
 | C06.02.03 | Aviso antes do WhatsApp | external_contact_notice:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/contato/whatsapp) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -551,7 +551,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | C06.03.03 | Confirmar contato | call_confirm:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/contatos-liberados/confirmar-contato) | canônica | não executado |
 | C06.03.04 | Retorno ao AdvogadoJá | external_return:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/contatos-liberados/retorno-ao-advogadoja) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -575,7 +575,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | --- | --- | --- | --- | --- | --- |
 | C06.04.01 | Contatos liberados | client_contacts:2 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/contatos) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -602,7 +602,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | C07.01.03 | Confirmar cancelamento | cancel_confirm:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/solicitacoes/confirmar-cancelamento) | canônica | não executado |
 | C07.01.04 | Detalhe da solicitação | client_request_detail:3 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/solicitacoes/detalhe) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -626,7 +626,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | --- | --- | --- | --- | --- | --- |
 | C07.02.01 | Detalhe da solicitação | client_request_detail:2 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/solicitacoes/detalhe) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -655,7 +655,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | C08.01.05 | Avaliar experiência | experience_review:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/avaliacao) | canônica | não executado |
 | C08.01.06 | Detalhe da solicitação | client_request_detail:5 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/solicitacoes/detalhe) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -681,7 +681,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | C09.01.02 | Dados pessoais | profile_edit:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/perfil/dados-pessoais) | canônica | não executado |
 | C09.01.03 | Alterações salvas | profile_saved:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/perfil/alteracoes-salvas) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -705,7 +705,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | --- | --- | --- | --- | --- | --- |
 | C10.01.01 | Planos e benefícios | plans:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/planos) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -731,7 +731,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | C10.02.02 | Planos e benefícios | plans:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/planos) | canônica | não executado |
 | C10.02.03 | Planos e benefícios | plans:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/planos) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -756,7 +756,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | C10.03.01 | Planos e benefícios | plans:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/planos) | canônica | não executado |
 | C10.03.02 | Planos e benefícios | plans:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/planos) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -784,7 +784,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | C10.04.04 | Minha assinatura | student_subscription:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/estudante/assinatura/minha-assinatura) | canônica | não executado |
 | C10.04.05 | Dados acadêmicos | student_academic:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/estudante/dados/dados-academicos) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -808,7 +808,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | --- | --- | --- | --- | --- | --- |
 | C10.05.01 | Contratação concluída | student_complete:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/estudante/assinatura/contratacao-concluida) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -832,7 +832,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | --- | --- | --- | --- | --- | --- |
 | C12.01.01 | Configurações | client_settings:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/configuracoes) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -857,7 +857,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | C12.02.01 | Configurações | client_settings:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/configuracoes) | canônica | não executado |
 | C12.02.02 | Documento legal | legal_document:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/configuracoes/legal/documento) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -882,7 +882,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | C12.03.01 | Configurações | client_settings:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/configuracoes) | canônica | não executado |
 | C12.03.02 | Documento legal | legal_document:1 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/configuracoes/legal/documento) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -909,7 +909,7 @@ Descrição oficial: Fluxo documental vigente: DEC-SUP-001/002. Respostas e hist
 | C12.04.03 | Falar com o suporte | support_contact:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/configuracoes/suporte/contato) | canônica | não executado |
 | C12.04.04 | Mensagem enviada ao suporte | ticket_sent:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/suporte/chamado-enviado) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -934,7 +934,7 @@ Descrição oficial: Fluxo documental vigente: DEC-SUP-001/002. Respostas e hist
 | C12.06.01 | Suporte | client_support:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/configuracoes/suporte) | canônica | não executado |
 | C12.06.02 | Central de ajuda | support_help:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/configuracoes/suporte/ajuda) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -958,7 +958,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | --- | --- | --- | --- | --- | --- |
 | C12.07.01 | Notificações | notifications:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/notificacoes) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -982,7 +982,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | --- | --- | --- | --- | --- | --- |
 | C12.08.01 | Notificações | notifications:1 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/notificacoes) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -1006,7 +1006,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | --- | --- | --- | --- | --- | --- |
 | C12.09.01 | Preferências salvas | settings_saved:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/configuracoes/preferencias-salvas) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -1030,7 +1030,7 @@ Descrição oficial: Fluxo documental vigente: DEC-SUP-001/002. Respostas e hist
 | --- | --- | --- | --- | --- | --- |
 | C12.11.01 | Mensagem enviada ao suporte | ticket_sent:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/suporte/chamado-enviado) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -1054,7 +1054,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | --- | --- | --- | --- | --- | --- |
 | C13.01.01 | Encerrar sessão | exit_confirm:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/conta/confirmar-saida) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -1080,7 +1080,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | C13.02.02 | Confirmar exclusão | delete_confirm:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/perfil/confirmar-exclusao) | canônica | não executado |
 | C13.02.03 | Solicitação registrada | delete_done:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/perfil/solicitacao-registrada) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J04 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -1110,7 +1110,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A01.01.18 | Cadastro profissional concluído | lawyer_onboarding_complete:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/onboarding/cadastro-profissional-concluido) | canônica | não executado |
 | A01.01.19 | Home Advogado (ponte de sessão) | lawyer_home:2 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/home) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J05 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J05 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -1139,7 +1139,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A01.02-aceites | Termos e privacidade | consents:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cadastro/termos-privacidade) | candidata AJ01 | não executado |
 | A01.02.10 | Cadastro profissional concluído | lawyer_onboarding_complete:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/onboarding/cadastro-profissional-concluido) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J05 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J05 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -1164,7 +1164,7 @@ Descrição oficial: Minuta do perfil advogado durante o onboarding autenticado.
 | J05-documento-1-1 | Termos e privacidade | consents:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cadastro/termos-privacidade) | candidata AJ01 | não executado |
 | J05-documento-1-2 | Leitura de documentos legais | registration_legal_document:2 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cadastro/documento-legal) | candidata AJ01 | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J05 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J05 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -1189,7 +1189,7 @@ Descrição oficial: Minuta do perfil advogado durante o onboarding autenticado.
 | J05-documento-2-1 | Termos e privacidade | consents:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cadastro/termos-privacidade) | candidata AJ01 | não executado |
 | J05-documento-2-2 | Leitura de documentos legais | registration_legal_document:3 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cadastro/documento-legal) | candidata AJ01 | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J05 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J05 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -1214,7 +1214,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A02.01.01 | Validação da OAB | lawyer_validacao_da_oab:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/validacao-oab/validacao-da-oab) | canônica | não executado |
 | A02.01.02 | Em análise | oab_review:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/validacao-oab/em-analise) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J06 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J06 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -1240,7 +1240,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A02.02.02 | Validação da OAB | lawyer_validacao_da_oab:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/validacao-oab/validacao-da-oab) | canônica | não executado |
 | A02.02.03 | Em análise | oab_review:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/validacao-oab/em-analise) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J06 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J06 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -1264,7 +1264,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | --- | --- | --- | --- | --- | --- |
 | A02.03.01 | OAB validada | oab_ok:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/validacao-oab/oab-validada) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J06 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J06 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -1289,7 +1289,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A02.04.01 | Home Advogado | lawyer_home:2 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/home) | canônica | não executado |
 | A02.04.02 | Validação da OAB | lawyer_validacao_da_oab:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/validacao-oab/validacao-da-oab) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J06 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J06 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -1315,7 +1315,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A08.01.02 | Acadêmico | academic_edit:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/perfil/academico) | canônica | não executado |
 | A08.01.03 | Alterações salvas | profile_ok:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/perfil/alteracoes-salvas) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J06 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J06 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -1341,7 +1341,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A08.02.02 | Profissional | professional_edit:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/perfil/profissional) | canônica | não executado |
 | A08.02.03 | Alterações salvas | profile_ok:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/perfil/alteracoes-salvas) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J06 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J06 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -1367,7 +1367,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A04.01.02 | Agenda semanal | lawyer_agenda_semanal:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/disponibilidade/agenda-semanal) | canônica | não executado |
 | A04.01.03 | Agenda semanal | lawyer_agenda_semanal:1 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/disponibilidade/agenda-semanal) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J06 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J06 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -1393,7 +1393,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A04.02.02 | Preferências de atendimento | lawyer_preferencias_de_atendimento:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/disponibilidade/preferencias-de-atendimento) | canônica | não executado |
 | A04.02.03 | Preferências salvas | availability_ok:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/disponibilidade/preferencias-salvas) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J06 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J06 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -1419,7 +1419,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A04.03.02 | Atendimento presencial | radius:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/disponibilidade/atendimento-presencial) | canônica | não executado |
 | A04.03.03 | Preferências salvas | availability_ok:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/disponibilidade/preferencias-salvas) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J06 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J06 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -1443,7 +1443,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | --- | --- | --- | --- | --- | --- |
 | A09.01.01 | Planos e benefícios | plans:48 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/planos) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J06 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J06 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -1469,7 +1469,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A09.02.02 | Pagamento | lawyer_pagamento:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/assinatura/pagamento) | canônica | não executado |
 | A09.02.03 | Pagamento | lawyer_pagamento:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/assinatura/pagamento) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J06 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J06 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -1494,7 +1494,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A09.03.01 | Assinatura | lawyer_assinatura:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/assinatura/assinatura) | canônica | não executado |
 | A09.03.02 | Assinatura | lawyer_assinatura:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/assinatura/assinatura) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J06 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J06 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -1522,7 +1522,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A09.04.04 | Minha assinatura | student_subscription:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/estudante/assinatura/minha-assinatura) | canônica | não executado |
 | A09.04.05 | Dados acadêmicos | student_academic:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/estudante/dados/dados-academicos) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J06 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J06 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -1547,7 +1547,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A09.05.01 | Assinatura | lawyer_assinatura:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/assinatura/assinatura) | canônica | não executado |
 | A09.05.02 | Histórico de assinatura | lawyer_historico_de_assinatura:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/assinatura/historico-de-assinatura) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J06 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J06 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -1574,7 +1574,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A09.06.03 | Pagamento | lawyer_pagamento:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/assinatura/pagamento) | canônica | não executado |
 | A09.06.04 | Assinatura | lawyer_assinatura:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/assinatura/assinatura) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J06 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J06 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -1598,7 +1598,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | --- | --- | --- | --- | --- | --- |
 | A09.07.01 | Contratação concluída | student_complete:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/estudante/assinatura/contratacao-concluida) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J06 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J06 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -1624,7 +1624,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A14.01.02 | Consentimentos | lawyer_consentimentos:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/configuracoes/consentimentos) | canônica | não executado |
 | A14.01.03 | Preferências salvas | consents_saved:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/configuracoes/preferencias-salvas) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J06 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J06 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -1650,7 +1650,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A14.02.02 | Termos e privacidade | lawyer_termos_e_privacidade:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/configuracoes/termos-e-privacidade) | canônica | não executado |
 | A14.02.03 | Documento legal | legal_document:2 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/conta/documento-legal) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J06 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J06 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -1676,7 +1676,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A14.03.02 | Termos e privacidade | lawyer_termos_e_privacidade:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/configuracoes/termos-e-privacidade) | canônica | não executado |
 | A14.03.03 | Documento legal | legal_document:3 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/conta/documento-legal) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J06 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J06 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -1704,7 +1704,7 @@ Descrição oficial: Fluxo documental vigente: DEC-SUP-001/002. Respostas e hist
 | A14.04.04 | Falar com o suporte | support_contact:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/suporte/falar-com-o-suporte) | canônica | não executado |
 | A14.04.05 | Mensagem enviada ao suporte | ticket_sent:100 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/suporte/chamado-enviado) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J06 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J06 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -1729,7 +1729,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A14.06.01 | Notificações | notifications:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/conta/notificacoes) | canônica | não executado |
 | A14.06.02 | Análise da solicitação | lawyer_analise_da_solicitacao:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/atendimentos/analise-da-solicitacao) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J06 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J06 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -1753,7 +1753,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | --- | --- | --- | --- | --- | --- |
 | A14.07.01 | Notificações | notifications:1 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/conta/notificacoes) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J06 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J06 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -1777,7 +1777,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | --- | --- | --- | --- | --- | --- |
 | A15.01.01 | Encerrar sessão | exit_confirm:100 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/conta/confirmar-saida) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J06 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J06 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -1804,7 +1804,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A03.01.03 | Login | login:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/entrar) | canônica | não executado |
 | A03.01.04 | Home Advogado (ponte de sessão) | lawyer_home:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/home) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -1829,7 +1829,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A03.02.01 | Home Advogado | lawyer_home:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/home) | canônica | não executado |
 | A03.02.02 | Atendimentos | lawyer_atendimentos:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/atendimentos/atendimentos) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -1853,7 +1853,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | --- | --- | --- | --- | --- | --- |
 | A03.04.01 | Nenhuma nova solicitação | home_empty:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/inicio/sem-solicitacoes) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -1883,7 +1883,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A05.01.06 | Contato liberado | lawyer_contato_liberado:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/atendimentos/contato-liberado) | canônica | não executado |
 | A05.01.07 | Continuar atendimento fora do aplicativo | contact_external:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/atendimentos/continuar-atendimento-fora-do-aplicativo) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -1908,7 +1908,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A05.02.01 | Atendimentos | lawyer_atendimentos:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/atendimentos/atendimentos) | canônica | não executado |
 | A05.02.02 | Aceitas | requests_accepted:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/atendimentos/aceitas) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -1935,7 +1935,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A06.01.03 | Confirmar encerramento | close_lawyer:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/atendimentos/confirmar-encerramento) | canônica | não executado |
 | A06.01.04 | Encerrado | closed_lawyer:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/atendimentos/encerrado) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -1959,7 +1959,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | --- | --- | --- | --- | --- | --- |
 | A06.02.01 | Nenhum atendimento | no_attend:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/atendimentos/nenhum-atendimento) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -1983,7 +1983,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | --- | --- | --- | --- | --- | --- |
 | A06.03.01 | Em andamento | ongoing:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/atendimentos/em-andamento) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -2011,7 +2011,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A07.01.04 | Recusar solicitação | lawyer_recusar_solicitacao:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/atendimentos/recusar-solicitacao) | canônica | não executado |
 | A07.01.05 | Recusa registrada | refused:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/atendimentos/recusa-registrada) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -2036,7 +2036,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A07.02.01 | Atendimentos | lawyer_atendimentos:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/atendimentos/atendimentos) | canônica | não executado |
 | A07.02.02 | Recusadas | requests_refused:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/atendimentos/recusadas) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -2062,7 +2062,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A08.01.02 | Acadêmico | academic_edit:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/perfil/academico) | canônica | não executado |
 | A08.01.03 | Alterações salvas | profile_ok:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/perfil/alteracoes-salvas) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -2088,7 +2088,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A08.02.02 | Profissional | professional_edit:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/perfil/profissional) | canônica | não executado |
 | A08.02.03 | Alterações salvas | profile_ok:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/perfil/alteracoes-salvas) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -2114,7 +2114,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A04.01.02 | Agenda semanal | lawyer_agenda_semanal:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/disponibilidade/agenda-semanal) | canônica | não executado |
 | A04.01.03 | Agenda semanal | lawyer_agenda_semanal:1 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/disponibilidade/agenda-semanal) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -2140,7 +2140,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A04.02.02 | Preferências de atendimento | lawyer_preferencias_de_atendimento:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/disponibilidade/preferencias-de-atendimento) | canônica | não executado |
 | A04.02.03 | Preferências salvas | availability_ok:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/disponibilidade/preferencias-salvas) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -2166,7 +2166,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A04.03.02 | Atendimento presencial | radius:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/disponibilidade/atendimento-presencial) | canônica | não executado |
 | A04.03.03 | Preferências salvas | availability_ok:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/disponibilidade/preferencias-salvas) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -2190,7 +2190,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | --- | --- | --- | --- | --- | --- |
 | A09.01.01 | Planos e benefícios | plans:48 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/planos) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -2216,7 +2216,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A09.02.02 | Pagamento | lawyer_pagamento:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/assinatura/pagamento) | canônica | não executado |
 | A09.02.03 | Pagamento | lawyer_pagamento:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/assinatura/pagamento) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -2241,7 +2241,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A09.03.01 | Assinatura | lawyer_assinatura:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/assinatura/assinatura) | canônica | não executado |
 | A09.03.02 | Assinatura | lawyer_assinatura:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/assinatura/assinatura) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -2269,7 +2269,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A09.04.04 | Minha assinatura | student_subscription:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/estudante/assinatura/minha-assinatura) | canônica | não executado |
 | A09.04.05 | Dados acadêmicos | student_academic:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/estudante/dados/dados-academicos) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -2294,7 +2294,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A09.05.01 | Assinatura | lawyer_assinatura:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/assinatura/assinatura) | canônica | não executado |
 | A09.05.02 | Histórico de assinatura | lawyer_historico_de_assinatura:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/assinatura/historico-de-assinatura) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -2321,7 +2321,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A09.06.03 | Pagamento | lawyer_pagamento:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/assinatura/pagamento) | canônica | não executado |
 | A09.06.04 | Assinatura | lawyer_assinatura:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/assinatura/assinatura) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -2345,7 +2345,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | --- | --- | --- | --- | --- | --- |
 | A09.07.01 | Contratação concluída | student_complete:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/estudante/assinatura/contratacao-concluida) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -2371,7 +2371,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A14.01.02 | Consentimentos | lawyer_consentimentos:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/configuracoes/consentimentos) | canônica | não executado |
 | A14.01.03 | Preferências salvas | consents_saved:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/configuracoes/preferencias-salvas) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -2397,7 +2397,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A14.02.02 | Termos e privacidade | lawyer_termos_e_privacidade:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/configuracoes/termos-e-privacidade) | canônica | não executado |
 | A14.02.03 | Documento legal | legal_document:2 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/conta/documento-legal) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -2423,7 +2423,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A14.03.02 | Termos e privacidade | lawyer_termos_e_privacidade:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/configuracoes/termos-e-privacidade) | canônica | não executado |
 | A14.03.03 | Documento legal | legal_document:3 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/conta/documento-legal) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -2451,7 +2451,7 @@ Descrição oficial: Fluxo documental vigente: DEC-SUP-001/002. Respostas e hist
 | A14.04.04 | Falar com o suporte | support_contact:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/suporte/falar-com-o-suporte) | canônica | não executado |
 | A14.04.05 | Mensagem enviada ao suporte | ticket_sent:100 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/suporte/chamado-enviado) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -2476,7 +2476,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A14.06.01 | Notificações | notifications:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/conta/notificacoes) | canônica | não executado |
 | A14.06.02 | Análise da solicitação | lawyer_analise_da_solicitacao:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/atendimentos/analise-da-solicitacao) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -2500,7 +2500,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | --- | --- | --- | --- | --- | --- |
 | A14.07.01 | Notificações | notifications:1 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/conta/notificacoes) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -2524,7 +2524,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | --- | --- | --- | --- | --- | --- |
 | A15.01.01 | Encerrar sessão | exit_confirm:100 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/conta/confirmar-saida) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J07 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -2551,7 +2551,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A10.01.03 | Escritório criado | office_created:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/escritorio/vinculo/escritorio-criado) | canônica | não executado |
 | A10.01.04 | Escritório | office_home:2 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/escritorio/home) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J08 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J08 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -2576,7 +2576,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A11.01.01 | Vínculo com escritório | office_link:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/escritorio/vinculo/vinculo-com-escritorio) | canônica | não executado |
 | A11.01.02 | Escritório | office_home:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/escritorio/home) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J08 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J08 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -2601,7 +2601,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A11.02.01 | Vínculo com escritório | office_link:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/escritorio/vinculo/vinculo-com-escritorio) | canônica | não executado |
 | A11.02.02 | Convite recusado | office_rejected:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/escritorio/vinculo/convite-recusado) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J08 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J08 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -2626,7 +2626,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A11.03.01 | Configurações | lawyer_configuracoes:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/configuracoes/configuracoes) | canônica | não executado |
 | A11.03.02 | Vínculo com escritório | office_link:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/escritorio/vinculo/vinculo-com-escritorio) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J08 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J08 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -2650,7 +2650,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | --- | --- | --- | --- | --- | --- |
 | A11.04.01 | Convite de escritório | office_invitation:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/escritorio/vinculo/convite-de-escritorio) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J08 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J08 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -2677,7 +2677,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A10.02.03 | Adicionar advogado | office_adicionar_advogado:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/escritorio/equipe/adicionar-advogado) | canônica | não executado |
 | A10.02.04 | Convite enviado | office_invited:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/escritorio/convites/convite-enviado) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J09 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J09 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -2703,7 +2703,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A10.03.02 | Equipe jurídica | office_equipe_juridica:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/escritorio/equipe/equipe-juridica) | canônica | não executado |
 | A10.03.03 | Dados do integrante | office_member:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/escritorio/equipe/dados-do-integrante) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J09 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J09 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -2728,7 +2728,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A10.04.01 | Escritório | office_home:2 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/escritorio/home) | canônica | não executado |
 | A10.04.02 | Convites | office_invites:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/escritorio/convites/convites) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J09 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J09 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -2754,7 +2754,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A10.05.02 | Distribuição interna | office_distribuicao_interna:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/escritorio/distribuicao/distribuicao-interna) | canônica | não executado |
 | A10.05.03 | Regra salva | distribution_saved:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/escritorio/distribuicao/regra-salva) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J09 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J09 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -2781,7 +2781,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A10.06.03 | Editar dados | office_edit:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/escritorio/dados/editar-dados) | canônica | não executado |
 | A10.06.04 | Dados salvos | office_saved:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/escritorio/dados/dados-salvos) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J09 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J09 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -2805,7 +2805,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | --- | --- | --- | --- | --- | --- |
 | A10.07.01 | Visão da distribuição | office_overview_distribution:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/escritorio/distribuicao/visao-da-distribuicao) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J09 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J09 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -2829,7 +2829,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | --- | --- | --- | --- | --- | --- |
 | A10.08.01 | Visão da equipe | office_overview_team:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/escritorio/equipe/visao-da-equipe) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J09 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J09 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -2853,7 +2853,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | --- | --- | --- | --- | --- | --- |
 | A10.09.01 | Integrantes | office_team_full:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/escritorio/equipe/integrantes) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J09 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J09 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -2879,7 +2879,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A13.01.02 | Resultados da pesquisa | ia_results:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/ia-juridica/pesquisa/resultados) | canônica | não executado |
 | A13.01.03 | EREsp 1.493.162/DF | ia_read_1:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/ia-juridica/julgado/eresp-1493162) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J10 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J10 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -2904,7 +2904,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A13.02.01 | O que você quer descobrir? | ia_home:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/ia-juridica) | canônica | não executado |
 | A13.02.02 | Nenhum resultado na base | ia_empty:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/ia-juridica/pesquisa/sem-resultados) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J10 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J10 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -2930,7 +2930,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A13.03.02 | Histórico de pesquisas | ia_history:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/ia-juridica/biblioteca/historico) | canônica | não executado |
 | A13.03.03 | Resultados da pesquisa | ia_results:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/ia-juridica/pesquisa/resultados) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J10 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J10 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -2956,7 +2956,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A13.04.02 | Julgados salvos | ia_saved:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/ia-juridica/biblioteca/julgados-salvos) | canônica | não executado |
 | A13.04.03 | EREsp 1.493.162/DF | ia_read_1:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/ia-juridica/julgado/eresp-1493162) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J10 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J10 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -2981,7 +2981,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A13.05.01 | O que você quer descobrir? | ia_home:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/ia-juridica) | canônica | não executado |
 | A13.05.02 | Meus créditos | ia_credits:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/ia-juridica/consumo/meus-creditos) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J10 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J10 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -3005,7 +3005,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | --- | --- | --- | --- | --- | --- |
 | A13.06.01 | Limite atingido | ia_limit:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/ia-juridica/consumo/limite-atingido) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J10 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J10 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -3029,7 +3029,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | --- | --- | --- | --- | --- | --- |
 | A13.07.01 | REsp 1.937.821/SP · Tema 1113 | ia_read_2:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/ia-juridica/julgado/tema-1113) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J10 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J10 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -3056,7 +3056,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | C11.01.03 | Módulos do curso | student_course:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/estudante/cursos/modulos-do-curso) | canônica | não executado |
 | C11.01.04 | Acessar na The Members | course_external:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/estudante/cursos/acessar-na-the-members) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J11 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J11 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -3082,7 +3082,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | C11.02.02 | Meus cursos | student_courses:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/estudante/cursos/meus-cursos) | canônica | não executado |
 | C11.02.03 | Módulos do curso | student_course:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/estudante/cursos/modulos-do-curso) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J11 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J11 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -3107,7 +3107,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | C11.03.01 | Home Estudante | student_home:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/estudante/home) | canônica | não executado |
 | C11.03.02 | Dados acadêmicos | student_academic:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/estudante/dados/dados-academicos) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J11 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J11 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -3133,7 +3133,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | C11.04.02 | Minha assinatura | student_subscription:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/estudante/assinatura/minha-assinatura) | canônica | não executado |
 | C11.04.03 | Histórico do Plano Estudante | student_history:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/estudante/assinatura/historico-do-plano-estudante) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J11 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J11 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -3159,7 +3159,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | C11.05.02 | Planos Estudante | student_plan:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/estudante/assinatura/planos-estudante) | canônica | não executado |
 | C11.05.03 | Checkout do Plano Estudante | student_checkout:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/estudante/assinatura/checkout-do-plano-estudante) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J11 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J11 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -3186,7 +3186,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A12.01.03 | Módulos do curso | student_course:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/estudante/cursos/modulos-do-curso) | canônica | não executado |
 | A12.01.04 | Acessar na The Members | course_external:100 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/estudante/cursos/acessar-na-the-members) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J11 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J11 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -3212,7 +3212,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A12.02.02 | Meus cursos | student_courses:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/estudante/cursos/meus-cursos) | canônica | não executado |
 | A12.02.03 | Módulos do curso | student_course:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/estudante/cursos/modulos-do-curso) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J11 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J11 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -3237,7 +3237,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A12.03.01 | Home Estudante | student_home:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/estudante/home) | canônica | não executado |
 | A12.03.02 | Dados acadêmicos | student_academic:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/estudante/dados/dados-academicos) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J11 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J11 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -3263,7 +3263,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A12.04.02 | Minha assinatura | student_subscription:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/estudante/assinatura/minha-assinatura) | canônica | não executado |
 | A12.04.03 | Histórico do Plano Estudante | student_history:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/estudante/assinatura/historico-do-plano-estudante) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J11 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J11 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -3289,7 +3289,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | A12.05.02 | Planos Estudante | student_plan:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/estudante/assinatura/planos-estudante) | canônica | não executado |
 | A12.05.03 | Checkout do Plano Estudante | student_checkout:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/estudante/assinatura/checkout-do-plano-estudante) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=J11 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=J11 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -3326,7 +3326,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | H01.01.13 | Detalhe da solicitação | client_request_detail:1 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/solicitacoes/detalhe) | canônica | não executado |
 | H01.01.14 | Aviso antes do WhatsApp | external_contact_notice:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/contato/whatsapp) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=H01 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=H01 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -3359,7 +3359,7 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | H01.02.09 | Avaliar experiência | experience_review:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/avaliacao) | canônica | não executado |
 | H01.02.10 | Detalhe da solicitação | client_request_detail:5 | [Abrir](https://advogadoja-plus-frontend.netlify.app/cliente/solicitacoes/detalhe) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=H01 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=H01 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.
 
@@ -3387,6 +3387,6 @@ Descrição oficial: Sequência existente no M5, derivada do catálogo M1. Os pa
 | H01.03.04 | Assinatura (ponte de sessão) | lawyer_assinatura:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/assinatura/assinatura) | canônica | não executado |
 | H01.03.05 | Assinatura | lawyer_assinatura:0 | [Abrir](https://advogadoja-plus-frontend.netlify.app/advogado/assinatura/assinatura) | canônica | não executado |
 
-Restauração: `seed:reset:jornada -- --jornada=H01 --confirm=<HOMOLOGATION_DB_NAME>`; verificar antes se há operações criadas durante o ensaio.
+Restauração: `seed:reset:jornada -- --jornada=H01 --confirm=advogadoja`; verificar antes se há operações criadas durante o ensaio.
 
 Divergência/evidência: preencher na Central de Homologação e exportar o registro local.

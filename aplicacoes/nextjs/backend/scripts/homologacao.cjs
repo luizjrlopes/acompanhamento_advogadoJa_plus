@@ -17,12 +17,13 @@ function guard() {
   if (!validCommands.includes(command)) throw Error('Comando de homologação inválido');
   if (process.env.NODE_ENV === 'production' || process.env.APP_ENV !== 'homologation') throw Error('Execução permitida somente com APP_ENV=homologation e fora de produção');
   const uri = process.env.MONGODB_URI;
-  const name = process.env.HOMOLOGATION_DB_NAME;
-  if (!uri || !name || !/homolog/i.test(name)) throw Error('Configure MONGODB_URI e HOMOLOGATION_DB_NAME com banco exclusivo de homologação');
+  const name = process.env.SEED_TARGET_DB_NAME;
+  if (!uri || name !== 'advogadoja') throw Error('Configure a URI já usada pelo Backend e SEED_TARGET_DB_NAME=advogadoja');
   let parsed;
   try { parsed = new URL(uri); } catch { throw Error('MONGODB_URI inválida'); }
-  if (!['mongodb:', 'mongodb+srv:'].includes(parsed.protocol) || decodeURIComponent(parsed.pathname.slice(1)) !== name)
-    throw Error('O banco da URI deve coincidir com HOMOLOGATION_DB_NAME');
+  const uriDatabase = decodeURIComponent(parsed.pathname.slice(1));
+  if (!['mongodb:', 'mongodb+srv:'].includes(parsed.protocol) || (uriDatabase && uriDatabase !== name))
+    throw Error('O banco da URI difere do banco Atlas atual');
   if (command.startsWith('reset-') && !dryRun && option('confirm') !== name) throw Error(`Confirme a restauração com --confirm=${name}`);
   if (command === 'reset-journey' && !['J01','J02','J03','J04','J05','J06','J07','J08','J09','J10','J11','H01'].includes(option('jornada')))
     throw Error('Informe --jornada=J03 (ou outro ID oficial)');
@@ -66,6 +67,8 @@ async function main() {
   const { uri, name } = guard();
   await mongoose.connect(uri, { serverSelectionTimeoutMS: 5000, dbName: name });
   try {
+    const collections = await mongoose.connection.db.listCollections({}, { nameOnly: true }).toArray();
+    if (!collections.length) throw Error('O banco advogadoja ainda não existe ou não contém coleções; seed interrompido');
     const passwordHash = writeCommands.includes(command) && !dryRun ? await bcrypt.hash(process.env.HOMOLOGATION_TEST_PASSWORD, 12) : undefined;
     const all = rowsFor(build(passwordHash));
     const selected = command === 'reset-journey' ? rowsFor(build(passwordHash), option('jornada')) : all;

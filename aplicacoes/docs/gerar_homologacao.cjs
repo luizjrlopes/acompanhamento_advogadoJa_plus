@@ -47,7 +47,7 @@ const lines = ['# Roteiros de homologação — derivado dos contratos canônico
   '> Gerado de `data/dados/jornadas.json` e `aplicacoes/docs/AJ01_TELAS_ESTADOS.csv` por `node aplicacoes/docs/gerar_homologacao.cjs`. URLs AJ01 são candidatas; não equivalem a cobertura implementada. Resultados observados estão em branco porque testes foram suspensos pelo usuário.', '',
   'Aplicação: '+frontend+' · Mock administrativo: https://advogadoja-mock-homologacao.onrender.com/painel', '',
   'A senha das contas é definida exclusivamente em `HOMOLOGATION_TEST_PASSWORD` fora do repositório. Os logins usam `aj-hom-<slug>@example.test`. Use sessões separadas para Cliente, Advogado e operador. O seed nunca cria uma conta para o cenário de cadastro inexistente.', '',
-  'Restauração: `npm run seed:reset:jornada -- --jornada=<ID> --confirm=<HOMOLOGATION_DB_NAME>`. A restauração só reverte registros próprios do seed; operações criadas pela aplicação exigem conciliação individual e não são apagadas automaticamente.', ''];
+  'Restauração: `npm run seed:reset:jornada -- --jornada=<ID> --confirm=advogadoja`. A restauração só reverte registros próprios do seed; operações criadas pela aplicação exigem conciliação individual e não são apagadas automaticamente.', ''];
 for (const item of generated) {
   lines.push(`## ${item.journey} · ${item.journeyTitle} · ${item.title}`, '',
     `ID do caminho: \`${item.path}\` · Situação na fonte: ${item.status}.`, '',
@@ -57,7 +57,7 @@ for (const item of generated) {
     '| Passo | Ação/tela da referência | Tela:estado | URL inicial ou destino | Origem da rota | Resultado observado |',
     '| --- | --- | --- | --- | --- | --- |');
   for (const step of item.steps) lines.push(`| ${safe(step.id)} | ${safe(step.title)}${step.bridge ? ' (ponte de sessão)' : ''} | ${safe(step.reference)} | ${step.url ? `[Abrir](${frontend + step.url})` : 'não mapeada'} | ${safe(step.routeSource)} | não executado |`);
-  lines.push('', `Restauração: \`seed:reset:jornada -- --jornada=${item.journey} --confirm=<HOMOLOGATION_DB_NAME>\`; verificar antes se há operações criadas durante o ensaio.`, '',
+  lines.push('', `Restauração: \`seed:reset:jornada -- --jornada=${item.journey} --confirm=advogadoja\`; verificar antes se há operações criadas durante o ensaio.`, '',
     'Divergência/evidência: preencher na Central de Homologação e exportar o registro local.', '');
 }
 fs.writeFileSync(path.join(__dirname, 'ROTEIROS_HOMOLOGACAO.md'), lines.join('\n'));

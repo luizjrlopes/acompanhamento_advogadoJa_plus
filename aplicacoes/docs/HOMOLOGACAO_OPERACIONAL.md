@@ -6,14 +6,14 @@ O código do Backend e do Mock foi preparado. O Frontend não foi alterado e nen
 
 ## Preparação segura
 
-1. Criar um banco MongoDB Atlas **exclusivo** cujo nome contenha `homolog`, por exemplo `advogadoja_homologacao`. Não apontar o seed para `advogadoja` ou qualquer banco produtivo. O valor da URI deve ficar somente nas variáveis protegidas do executor; não gravar `.env` nem colar credenciais em mensagens. A implantação anterior pode usar outro banco; esta entrega não presume que ele já seja isolado.
-2. No Backend, configurar `APP_ENV=homologation`, `NODE_ENV=development`, `MONGODB_URI`, `HOMOLOGATION_DB_NAME` igual ao banco da URI e `HOMOLOGATION_TEST_PASSWORD` em armazenamento protegido. O valor da senha de teste é escolhido pelo operador, não consta no catálogo. Todos os logins do seed a usam via hash bcrypt de fator 12.
+1. Usar o banco Atlas **`advogadoja` já conectado ao Backend**. Não criar outro banco. O seed exige `SEED_TARGET_DB_NAME=advogadoja`, confere o nome na URI quando ela o contém e recusa banco vazio ou inexistente. O valor da URI fica somente nas variáveis protegidas do executor; não gravar `.env` nem colar credenciais em mensagens.
+2. No executor do seed, configurar `APP_ENV=homologation`, `NODE_ENV=development`, a `MONGODB_URI` já usada pelo Backend, `SEED_TARGET_DB_NAME=advogadoja` e `HOMOLOGATION_TEST_PASSWORD` em armazenamento protegido. A senha de teste é escolhida pelo operador, não consta no catálogo. Todos os logins do seed a usam via hash bcrypt de fator 12.
 3. Para análise administrativa temporária, configurar o mesmo `BACKEND_ADMIN_KEY` aleatório (32 caracteres ou mais) nos servidores Backend e Mock, e `BACKEND_ADMIN_URL` no Mock apontando ao Backend. Essa chave é separada de `MOCK_INTEGRATION_KEY` e jamais chega ao navegador. Se for criada ou alterada por interface web, o operador deve assumir o navegador na etapa de credencial.
 4. O painel Mock remoto continua exigindo HTTP Basic e `MOCK_ADMIN_KEY`. O Backend só monta a API administrativa em `APP_ENV=homologation` fora de `NODE_ENV=production`; o Mock aplica a mesma condição. Não habilitar estas variáveis em produção.
 
 ## Comandos
 
-Executar em `aplicacoes/nextjs/backend`, após configurar as variáveis protegidas e confirmar o banco exclusivo:
+Executar em `aplicacoes/nextjs/backend`, após configurar as variáveis protegidas para o banco Atlas atual:
 
 ```text
 npm run seed:homologacao -- --dry-run
@@ -21,9 +21,9 @@ npm run seed:homologacao
 npm run seed:status
 npm run seed:verificar
 npm run seed:reset:jornada -- --jornada=H01 --dry-run
-npm run seed:reset:jornada -- --jornada=H01 --confirm=<HOMOLOGATION_DB_NAME>
+npm run seed:reset:jornada -- --jornada=H01 --confirm=advogadoja
 npm run seed:reset:all -- --dry-run
-npm run seed:reset:all -- --confirm=<HOMOLOGATION_DB_NAME>
+npm run seed:reset:all -- --confirm=advogadoja
 ```
 
 `seed` insere o que falta e ignora IDs próprios já presentes; nunca substitui registro existente. Reset reaplica apenas registros com ID e marcador do manifesto e requer confirmação explícita. Ambos relatam inseridos, atualizados e ignorados. Não apagam coleções ou registros alheios. **Limite:** operações criadas pelas jornadas fora do manifesto não são apagadas automaticamente; devem ser examinadas e reconciliadas antes de repetir um cenário. Contas compartilhadas entre jornadas podem ser restauradas por outra jornada, portanto executar cenários dependentes em sequência ou usar pares dedicados.
@@ -76,7 +76,7 @@ Os 130 roteiros por caminho, inclusive variantes oficiais, passos, tela/estado, 
 - O painel Mock anterior ainda contém operações da base própria; somente **Análises Backend** decide pendências reais MongoDB. Não confundir as duas bases.
 - `name-review`, exclusão e demais operações administrativas sem contrato de decisão aprovado não foram adicionadas à API administrativa. A transição de OAB/acadêmico foi limitada aos estados previstos.
 - Rotas AJ01 e a referência visual V8/V9 não provam renderização real nem paridade. Sem teste de Frontend, Backend, Mock ou MongoDB nesta entrega, a cobertura funcional e visual permanece **não verificada**.
-- A configuração isolada do Atlas, as duas novas variáveis de serviço, a população real do banco e o deploy desta branch ainda não foram efetuados. Nenhuma integração externa real deve ser configurada para a homologação.
+- A população real do banco Atlas atual, a configuração da chave administrativa nos dois serviços e o deploy deste código ainda não foram efetuados. Nenhuma integração externa real deve ser configurada para a homologação.
 
 ## Substituição dos adaptadores
 

@@ -2,7 +2,7 @@
 
 ## Homologação integrada preparada
 
-`scripts/homologacao.cjs` implementa seed idempotente, verificação, status e restauração por jornada ou total sobre banco exclusivo de homologação. `src/routes/homologacao.js` expõe decisões OAB/acadêmicas apenas ao Mock autenticado por chave de serviço separada. Consulte [manual operacional](../../docs/HOMOLOGACAO_OPERACIONAL.md). Esta entrega não executou seed nem testes por instrução do usuário.
+`scripts/homologacao.cjs` implementa seed idempotente, verificação, status e restauração por jornada ou total no banco Atlas `advogadoja` já usado pelo Backend. O script recusa outro banco e preserva registros alheios. `src/routes/homologacao.js` expõe decisões OAB/acadêmicas apenas ao Mock autenticado por chave de serviço separada. Consulte [manual operacional](../../docs/HOMOLOGACAO_OPERACIONAL.md). Esta entrega não executou seed nem testes por instrução do usuário.
 
 API Express/CommonJS /v1 com persistência MongoDB/Mongoose. routes/index.js monta usuários públicos, aplica autenticação e monta conta e comércio. controller/usuarios separa sessão, cadastro/recuperação e autenticação social. controller/comercial separa recursos. Preserve autorização, propriedade, transições condicionais e ordem das rotas.
 
