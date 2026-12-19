@@ -1,10 +1,5 @@
-# Mock — instruções locais
-
-Leia [../../AGENTS.md](../../AGENTS.md) e README.md local. As 19 decisões da raiz prevalecem sobre referências históricas conflitantes.
-
-O responsável considera a estrutura atual correta. Preservar painel, arquitetura, contratos, dados e mecanismos existentes; não reconstruir. Atualizar apenas serviços simulados, dados, respostas, atores e eventos necessários à jornada aprovada. Cobrir sucesso/falha e fluxo entre usuários, sem serviços externos reais. Isolar painel administrativo, cookies, chave e dados. Frontend consome API direta; testar sem gastos ou credenciais reais.
-
-Registrar evidências e pendências em `../../central_execucao/JORNADAS.json` quando aplicável. Não declarar conclusão sem critérios da fase atual.
+# Mock
+Leia [../../AGENTS.md](../../AGENTS.md) e README.md local. O Mock simula integrações externas do Backend, inclusive Google/Apple, sem emitir sessão comercial. Preserve painel, API, dados, atores e eventos existentes. Adaptadores privados mantêm chave de integração e cenários alternativos; proibir simulação social em produção. Modo Mock direto no Frontend é explícito e restrito a desenvolvimento/homologação. Sem testes, builds, servidores ou homologação nesta etapa.
 
 Homologação remota usa HTTPS do Render, origem explícita e Supabase apenas no servidor. Preserve o modo local, a proteção atual do painel e a proibição de produção. Sessões em memória exigem uma única instância.
 

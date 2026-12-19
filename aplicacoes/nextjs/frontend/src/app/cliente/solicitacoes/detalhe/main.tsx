@@ -1,2 +1,2 @@
-import CommercialPage from '@/app/components/CommercialPage';import RequestDetail from '@/app/components/RequestDetail';
- export default function Main(){return <CommercialPage title="Detalhes da solicitação" area="Cliente"><RequestDetail role="cliente"/></CommercialPage>;}
+import MainContainer from '@/app/components/layouts/MainContainer';import RequestDetail from '@/app/components/RequestDetail';
+ export default function Main(){return <MainContainer title="Detalhes da solicitação" variant="detail"><RequestDetail role="cliente"/></MainContainer>;}

@@ -1,0 +1,712 @@
+{
+  "version": 1,
+  "pages": {
+    "login": {
+      "bindings": {
+        "n14": "email",
+        "n17": "password"
+      }
+    },
+    "account_type": {
+      "bindings": {
+        "n17": "clientSelected",
+        "n23": "lawyerSelected"
+      }
+    },
+    "identification": {
+      "bindings": {
+        "n15": "name",
+        "n18": "surname",
+        "n21": "username",
+        "n24": "cpf",
+        "n27": "birthday",
+        "n31": "gender",
+        "contact_n15": "email",
+        "contact_n18": "phone",
+        "address_n15": "zip",
+        "address_n18": "address",
+        "address_n22": "number",
+        "address_n25": "complement",
+        "address_n29": "neighborhood",
+        "address_n32": "district",
+        "address_n35": "city",
+        "address_n40": "uf",
+        "address_n71": "country",
+        "security_n15": "password",
+        "security_n18": "passwordConfirmation"
+      },
+      "toggles": {
+        "toggle_identification": "body_identification",
+        "toggle_contact": "body_contact",
+        "toggle_address": "body_address",
+        "toggle_security": "body_security"
+      }
+    },
+    "consents": {
+      "bindings": {
+        "n26": "termsAccepted",
+        "privacy_check": "privacyAccepted"
+      }
+    },
+    "registration_review": {
+      "bindings": {
+        "summary_accountType": "accountLabel",
+        "summary_name": "fullName",
+        "summary_username": "username",
+        "summary_cpf": "cpf",
+        "summary_birthday": "birthdayLabel",
+        "summary_gender": "genderLabel",
+        "summary_photo": "photoLabel",
+        "summary_email": "email",
+        "summary_phoneE164": "phone",
+        "summary_zipCode": "zip",
+        "summary_address": "address",
+        "summary_addressNumber": "number",
+        "summary_complement": "complement",
+        "summary_neighborhood": "neighborhood",
+        "summary_district": "district",
+        "summary_city": "city",
+        "summary_uf": "uf",
+        "summary_country": "countryLabel",
+        "summary_passwordStatus": "passwordStatus"
+      }
+    },
+    "client_location_manual": {
+      "bindings": {
+        "city": "locationCity",
+        "uf": "locationUf"
+      },
+      "cityPicker": {
+        "ufNode": "uf",
+        "cityNode": "city",
+        "cities": {
+          "SP": [
+            "São Paulo",
+            "Campinas",
+            "Santos"
+          ],
+          "SE": [
+            "Aracaju",
+            "Lagarto"
+          ],
+          "PB": [
+            "João Pessoa",
+            "Campina Grande"
+          ],
+          "BA": [
+            "Salvador",
+            "Feira de Santana"
+          ]
+        }
+      }
+    },
+    "client_location_confirm": {
+      "bindings": {
+        "detectedCity": "detectedCity"
+      }
+    },
+    "client_contact_preferences": {
+      "bindings": {
+        "input_s0_1_0_1_1_0": "bestTime"
+      },
+      "multiSelect": {
+        "field": "contactMethods",
+        "nodes": {
+          "whatsapp_s0_1_0_1_0_0": "WhatsApp",
+          "ligacao_s0_1_0_1_0_1": "Ligação",
+          "e_mail_s0_1_0_1_0_2": "E-mail"
+        }
+      }
+    },
+    "password_recovery": {
+      "bindings": {
+        "n11": "recoveryEmail"
+      }
+    },
+    "password_reset": {
+      "bindings": {
+        "n11": "newPassword",
+        "n14": "newPasswordConfirmation"
+      }
+    },
+    "lawyer_professional": {
+      "toggles": {
+        "toggle_academic": "body_academic",
+        "toggle_professional": "body_professional",
+        "toggle_oab": "body_oab",
+        "toggle_areas": "body_areas",
+        "toggle_public": "body_public",
+        "toggle_availability": "body_availability"
+      },
+      "bindings": {
+        "academic__v0_cap_18": "institution",
+        "academic__v0_cap_21": "city",
+        "academic__v0_cap_24": "course",
+        "academic__v0_cap_27": "graduation",
+        "academic__v0_cap_30": "specialty",
+        "professional__v0_cap_18": "professionalName",
+        "professional__v0_cap_21": "careerStart",
+        "professional__v0_cap_24": "practice",
+        "professional__v0_cap_27": "experience",
+        "oab__v0_cap_18": "oab",
+        "oab__v0_cap_21": "uf",
+        "oab__v0_cap_24": "oabType",
+        "areas__v0_cap_19": "civil",
+        "areas__v0_cap_25": "consumer",
+        "public__v0_cap_18": "bio",
+        "public__v0_cap_21": "city",
+        "public__v0_cap_24": "uf",
+        "availability__v0_cap_18": "mode",
+        "availability__v0_cap_21": "radius",
+        "availability__v0_cap_23": "receiveAlerts",
+        "availability__v0_cap_26": "available"
+      }
+    },
+    "lawyer_validacao_da_oab": {
+      "bindings": {
+        "input_s0_2_0_0_0_0_0_0_4_1_0_1": "oab",
+        "input_s0_2_0_0_0_0_0_0_4_1_1_1": "uf",
+        "input_s0_2_0_0_0_0_0_0_4_1_2_1": "registrationType"
+      }
+    },
+    "oab_fix": {
+      "bindings": {
+        "v0_cap_15": "oab",
+        "v0_cap_18": "uf",
+        "v0_cap_21": "oabType"
+      }
+    },
+    "academic_edit": {
+      "bindings": {
+        "v0_cap_10": "institution",
+        "v0_cap_13": "city",
+        "v0_cap_16": "course",
+        "v0_cap_19": "graduation",
+        "v0_cap_22": "specialty"
+      }
+    },
+    "professional_edit": {
+      "bindings": {
+        "v0_cap_10": "professionalName",
+        "v0_cap_13": "careerStart",
+        "v0_cap_16": "practice",
+        "v0_cap_19": "experience"
+      }
+    },
+    "lawyer_meu_perfil": {
+      "bindings": {
+        "name_s0_2_0_0_0_0_0_0_2_0_0_1_0_1": "name",
+        "surname_s0_2_0_0_0_0_0_0_2_0_0_1_1_1": "surname",
+        "username_s0_2_0_0_0_0_0_0_2_0_0_2_0_1": "username",
+        "cpf_s0_2_0_0_0_0_0_0_2_0_0_2_1_1": "cpf",
+        "birthday_s0_2_0_0_0_0_0_0_2_0_0_3_0_1": "birthday",
+        "gender_s0_2_0_0_0_0_0_0_2_0_0_3_1_1": "genderLabel",
+        "email_s0_2_0_0_0_0_0_0_2_0_0_6_0_1": "email",
+        "phone_s0_2_0_0_0_0_0_0_2_0_0_6_1_1": "phone",
+        "zipcode_s0_2_0_0_0_0_0_0_2_0_0_9_0_1": "zip",
+        "address_s0_2_0_0_0_0_0_0_2_0_0_9_1_1": "address",
+        "addressnumber_s0_2_0_0_0_0_0_0_2_0_0_10_0_1": "number",
+        "complement_s0_2_0_0_0_0_0_0_2_0_0_10_1_1": "complement",
+        "neighborhood_s0_2_0_0_0_0_0_0_2_0_0_10_2_1": "neighborhood",
+        "city_s0_2_0_0_0_0_0_0_2_0_0_11_0_1": "city",
+        "uf_s0_2_0_0_0_0_0_0_2_0_0_11_1_1": "uf"
+      }
+    },
+    "profile_edit": {
+      "bindings": {
+        "v0_cap_10": "fullName",
+        "v0_cap_13": "email",
+        "v0_cap_16": "phone",
+        "v0_cap_19": "city",
+        "v0_cap_22": "uf"
+      }
+    },
+    "radius": {
+      "bindings": {
+        "v0_cap_10": "modality",
+        "v0_cap_13": "radius",
+        "v0_cap_16": "city",
+        "v0_cap_19": "uf"
+      }
+    },
+    "office_adicionar_advogado": {
+      "bindings": {
+        "input_s0_2_0_0_0_0_0_0_0_1_1": "inviteEmail",
+        "input_s0_2_0_0_0_0_0_0_0_2_1": "inviteOab"
+      }
+    },
+    "office_distribuicao_interna": {
+      "bindings": {
+        "input_s0_2_0_0_0_0_0_0_0_2_1": "distribution"
+      }
+    },
+    "office_create": {
+      "bindings": {
+        "input_s1_2_0_1_0_0_state_1": "officeName",
+        "input_s1_2_0_1_1_0_state_1": "officeId",
+        "input_s1_2_0_1_2_0_0_state_1": "officeEmail",
+        "input_s1_2_0_1_2_1_0_state_1": "officePhone",
+        "input_s1_2_0_1_3_0_state_1": "officeStreet",
+        "input_s1_2_0_1_4_0_0_state_1": "officeNumber",
+        "input_s1_2_0_1_4_1_0_state_1": "zip",
+        "input_s1_2_0_1_5_0_0_state_1": "neighborhood",
+        "input_s1_2_0_1_5_1_0_state_1": "district",
+        "input_s1_2_0_1_6_0_0_state_1": "city",
+        "input_s1_2_0_1_6_1_1_state_1": "uf"
+      }
+    },
+    "office_create_onboarding": {
+      "bindings": {
+        "v0_cap_10": "officeName",
+        "v0_cap_13": "officeId",
+        "v0_cap_16": "officeEmail",
+        "v0_cap_19": "officePhone",
+        "v0_cap_22": "officeStreet",
+        "v0_cap_25": "officeNumber",
+        "v0_cap_28": "zip",
+        "v0_cap_31": "neighborhood",
+        "v0_cap_34": "district",
+        "v0_cap_37": "city",
+        "v0_cap_40": "uf"
+      }
+    },
+    "office_edit": {
+      "bindings": {
+        "v0_cap_10": "officeName",
+        "v0_cap_13": "officeId",
+        "v0_cap_16": "officeEmail",
+        "v0_cap_19": "officePhone",
+        "v0_cap_22": "officeStreet",
+        "v0_cap_25": "officeNumber",
+        "v0_cap_28": "zip",
+        "v0_cap_31": "neighborhood",
+        "v0_cap_34": "district",
+        "v0_cap_37": "city",
+        "v0_cap_40": "uf"
+      }
+    },
+    "student_academic": {
+      "bindings": {
+        "input_s0_2_0_0_0_0_1_3_1_1": "institution",
+        "input_s0_2_0_0_0_0_1_3_2_1": "course",
+        "input_s0_2_0_0_0_0_1_3_3_1": "period"
+      }
+    },
+    "ia_home": {
+      "bindings": {
+        "v0_cap_25": "query"
+      }
+    },
+    "support_contact": {
+      "bindings": {
+        "message": "supportMessage"
+      }
+    },
+    "request_close": {
+      "bindings": {
+        "v242": "closeNote"
+      }
+    },
+    "lawyer_recusar_solicitacao": {
+      "bindings": {
+        "input_s0_2_0_0_0_0_0_0_0_1_1": "refusal"
+      }
+    }
+  },
+  "note": "Execução sequencial declarativa. Ações de laboratório são propostas de simulação, não comprovação de implementação nem aprovação de regra. Cada caminho usa as mesmas páginas; a sequência determina o próximo destino. C01-D10: o avanço de Cadastro concluído representa a confirmação fictícia externa nos quatro caminhos positivos; não verifica links reais. Casos negativos de confirmação aguardam definição de estados e reenvio. C01-D11: checks existentes nos retornos ao Login usam mensagens aprovadas; reenvio, rede, formato e carregamento não homologados neste executor. C01-D13: caminhos sintéticos cobrem sucesso/falha e intervalo com autoMs=60000; a mensagem exibe o período de espera, mas o executor não decrementa contador numérico visual. Não homologar o contador dinâmico sem evolução técnica autorizada do motor.",
+  "session": {
+    "initial": {
+      "profile": "client",
+      "initialProfile": null,
+      "enabledProfiles": [],
+      "oab": "valid",
+      "online": true,
+      "studentPlan": "none",
+      "officeLink": "none",
+      "entities": {
+        "demo_ana_souza": {
+          "status": "not_requested"
+        },
+        "AJ-1038": {
+          "status": "accepted"
+        },
+        "AJ-1032": {
+          "status": "refused"
+        }
+      }
+    },
+    "notifications": [
+      {
+        "id": "AJ-1038",
+        "unread": true,
+        "pageRef": "client_requests",
+        "entityRef": "AJ-1038"
+      },
+      {
+        "id": "AJ-1032",
+        "unread": true,
+        "pageRef": "client_requests",
+        "entityRef": "AJ-1032"
+      },
+      {
+        "id": "account_preferences",
+        "unread": false,
+        "destinations": {
+          "client": "client_settings",
+          "lawyer": "lawyer_configuracoes"
+        }
+      }
+    ]
+  },
+  "inspecao_decisoes": [
+    {
+      "telas": [
+        "login",
+        "splash",
+        "registration_complete"
+      ],
+      "categorias": [
+        "identidade",
+        "jornadas",
+        "design"
+      ],
+      "ids": [
+        "DEC-SEG-001"
+      ]
+    },
+    {
+      "prefixo_tela": "password_",
+      "ids": [
+        "DEC-AUTH-006"
+      ]
+    },
+    {
+      "padrao": true,
+      "prefixos_id": [
+        "DEC-ID",
+        "DEC-JOR",
+        "DEC-NAV"
+      ],
+      "ids": [
+        "DEC-SEG-001"
+      ]
+    }
+  ],
+  "roteiros_destaque": [
+    {
+      "jornada": "J01",
+      "descricao": "Inicialização e cadastro"
+    },
+    {
+      "jornada": "J02",
+      "descricao": "Recuperação e redefinição de senha"
+    },
+    {
+      "jornada": "J03",
+      "descricao": "Onboarding até Home"
+    },
+    {
+      "jornada": "J04",
+      "descricao": "Jornada principal autenticada — menu completo"
+    },
+    {
+      "jornada": "J05",
+      "descricao": "Onboarding até Home"
+    },
+    {
+      "jornada": "J06",
+      "descricao": "Jornada principal — OAB não validada"
+    },
+    {
+      "jornada": "J07",
+      "descricao": "Jornada principal — OAB validada"
+    },
+    {
+      "jornada": "J08",
+      "descricao": "Escritório — criação, convite e vínculo"
+    },
+    {
+      "jornada": "J09",
+      "descricao": "Escritório — gestão com vínculo ativo"
+    },
+    {
+      "jornada": "J10",
+      "descricao": "IA Jurídica"
+    },
+    {
+      "jornada": "J11",
+      "descricao": "Área Estudante"
+    }
+  ],
+  "servicos_inspecao": {
+    "login": {
+      "fn": "users.login",
+      "method": "POST",
+      "url": "/api/usuarios/login",
+      "source": "auth/usuarios/index.ts"
+    },
+    "register": {
+      "fn": "users.register",
+      "method": "POST",
+      "url": "/api/usuarios/cadastro",
+      "source": "auth/usuarios/index.ts"
+    },
+    "me": {
+      "fn": "users.me",
+      "method": "GET",
+      "url": "/api/usuarios/me",
+      "source": "auth/usuarios/index.ts"
+    },
+    "recover": {
+      "fn": "users.recover",
+      "method": "POST",
+      "url": "/api/usuarios/esqueceu-senha",
+      "source": "auth/usuarios/index.ts"
+    },
+    "reset": {
+      "fn": "users.reset",
+      "method": "POST",
+      "url": "/api/usuarios/redefinir-senha",
+      "source": "auth/usuarios/index.ts"
+    },
+    "logout": {
+      "fn": "users.logout",
+      "method": "POST",
+      "url": "/api/usuarios/logout",
+      "source": "auth/usuarios/index.ts"
+    },
+    "context": {
+      "fn": "context",
+      "method": "GET",
+      "url": "/api/contexto/conta",
+      "source": "auth/jornadas/index.ts"
+    },
+    "complete": {
+      "fn": "completeOnboarding",
+      "method": "POST",
+      "url": "/api/contexto/onboarding",
+      "source": "auth/jornadas/index.ts"
+    },
+    "office": {
+      "fn": "createOffice",
+      "method": "POST",
+      "url": "/api/escritorio/criar",
+      "source": "auth/jornadas/index.ts"
+    },
+    "online": {
+      "fn": "setOnline",
+      "method": "POST",
+      "url": "/api/advogado/disponibilidade",
+      "source": "auth/jornadas/index.ts"
+    },
+    "notifications": {
+      "fn": "notifications",
+      "method": "GET",
+      "url": "/api/notificacoes",
+      "source": "auth/jornadas/index.ts"
+    }
+  },
+  "documentos_onboarding": {
+    "client": {
+      "terms": "minuta-client-terms-1",
+      "privacy": "minuta-client-privacy-1"
+    },
+    "lawyer": {
+      "terms": "minuta-lawyer-terms-1",
+      "privacy": "minuta-lawyer-privacy-1"
+    }
+  },
+  "presentation": {
+    "note": "Somente prévias locais. Contas de exemplo, dados de contato e inscrições fictícios. Não autenticam, não enviam arquivos nem registram aceites.",
+    "defaults": {
+      "cpf": "000.000.000-00",
+      "birthday": "1994-03-18",
+      "phone": "+55 11 90000-0000",
+      "zip": "01000-000",
+      "address": "Rua das Acácias",
+      "number": "120",
+      "complement": "Apto. 42",
+      "neighborhood": "Centro",
+      "district": "Sé",
+      "city": "São Paulo",
+      "uf": "SP",
+      "country": "BR",
+      "password": "••••••••••",
+      "photoLabel": "Sem foto",
+      "passwordStatus": "Preenchida",
+      "bestTime": "18h às 20h",
+      "institution": "Faculdade Horizonte",
+      "course": "Direito",
+      "specialty": "Direito Civil",
+      "graduation": 2016,
+      "careerStart": 2017,
+      "practice": "Atendimento em Direito Civil e relações de consumo.",
+      "experience": "Consultoria e acompanhamento de ações cíveis.",
+      "bio": "Atendimento presencial e online em São Paulo.",
+      "oabType": "advogado",
+      "registrationType": "Principal",
+      "mode": "hibrido",
+      "modality": "Híbrido",
+      "radius": "10",
+      "civil": true,
+      "consumer": true,
+      "receiveAlerts": true,
+      "available": false,
+      "officeName": "Alameda Advocacia",
+      "officeId": "00.000.000/0000-00",
+      "officeEmail": "contato@alameda.example.test",
+      "officePhone": "+55 11 3000-0000",
+      "officeStreet": "Avenida das Flores",
+      "officeNumber": "215",
+      "teamMember": "Beatriz Lima",
+      "inviteName": "Lucas Reis",
+      "inviteEmail": "lucas.reis@example.test",
+      "inviteOab": "SP 000003",
+      "distribution": "Distribuição manual",
+      "query": "ITBI restituição",
+      "supportMessage": "Como atualizo os dados de contato da minha conta?",
+      "closeNote": "Recebi as orientações de que precisava.",
+      "refusal": "Indisponibilidade de agenda"
+    },
+    "people": {
+      "joao": {
+        "name": "João",
+        "surname": "Santos",
+        "gender": "masculino",
+        "birthday": "1995-05-15",
+        "bestTime": "18h às 21h"
+      },
+      "maria": {
+        "name": "Maria",
+        "surname": "Oliveira",
+        "gender": "feminino",
+        "phone": "+55 11 90000-0002",
+        "period": "6º período"
+      },
+      "helena": {
+        "name": "Helena",
+        "surname": "Martins",
+        "gender": "feminino",
+        "oab": "000001",
+        "birthday": "1991-04-21"
+      },
+      "ricardo": {
+        "name": "Ricardo",
+        "surname": "Alves",
+        "gender": "masculino",
+        "oab": "000002",
+        "period": "8º período",
+        "graduation": 2023,
+        "careerStart": 2024
+      },
+      "andre": {
+        "name": "André",
+        "surname": "Mendes",
+        "gender": "masculino",
+        "oab": "000004",
+        "period": "10º período",
+        "graduation": 2014,
+        "careerStart": 2015,
+        "birthday": "1989-09-22"
+      },
+      "renata": {
+        "name": "Renata",
+        "surname": "Rocha",
+        "gender": "feminino",
+        "oab": "000005"
+      },
+      "paulo": {
+        "name": "Paulo",
+        "surname": "Lima",
+        "gender": "masculino",
+        "oab": "000006"
+      },
+      "beatriz": {
+        "name": "Beatriz",
+        "surname": "Costa",
+        "gender": "feminino",
+        "period": "5º período"
+      },
+      "larissa": {
+        "name": "Larissa",
+        "surname": "Pereira",
+        "gender": "feminino",
+        "period": "9º período",
+        "institution": "Faculdade do Vale"
+      }
+    },
+    "captions": {
+      "client_profile": {
+        "text_s0_2_0_0_0_0_1_2_0_0": "{initials}",
+        "profile_name": "{fullName}",
+        "value_name": "{fullName}",
+        "value_email": "{email}",
+        "value_phone": "{phone}",
+        "value_city": "{city}",
+        "value_uf": "{uf}",
+        "role": "Cliente · {city} / {uf}"
+      },
+      "lawyer_meu_perfil": {
+        "text_s0_2_0_0_0_0_0_0_0_0_0": "{initials}"
+      },
+      "lawyer_review": {
+        "v0_cap_11": "{course} · {institution} · {graduation}",
+        "v0_cap_20": "{professionalName} · desde {careerStart}",
+        "v0_cap_29": "OAB/{uf} {oab} · demonstração",
+        "v0_cap_38": "Cível e Consumidor",
+        "v0_cap_47": "{city} / {uf}",
+        "v0_cap_56": "{modality} · {radius} km"
+      },
+      "lawyer_home": {
+        "main_0_0_0_0_0_1": "Olá, {professionalName}",
+        "main_1_0_0_0_0_1": "Olá, {professionalName}"
+      },
+      "office_home": {
+        "main_2_0_0_0_1_0_0": "{officeName}",
+        "main_2_0_0_0_1_1": "{fullName} · {city} / {uf} · 2 integrantes"
+      },
+      "office_created": {
+        "v0_cap_7": "{officeName}"
+      },
+      "office_saved": {
+        "v0_cap_7": "{officeName}"
+      },
+      "office_data": {
+        "text_s0_2_0_0_0_0_0_0": "{officeName}",
+        "text_s0_2_0_0_0_1_2_0": "{officeStreet}, {officeNumber} · {city} / {uf} · {officeEmail}"
+      },
+      "office_equipe_juridica": {
+        "text_s0_2_0_0_0_0_0_0_0_0": "{fullName} · Responsável\n{teamMember} · Integrante"
+      },
+      "office_member": {
+        "v0_cap_7": "{teamMember}"
+      },
+      "office_invites": {
+        "text_s0_2_0_0_0_1_2_0": "{inviteName} · Convite pendente"
+      },
+      "office_invited": {
+        "v0_cap_7": "{inviteName} · {inviteEmail} · Aguardando resposta"
+      },
+      "ia_results": {
+        "v0_cap_22": "{query}",
+        "v0_cap_25": "2",
+        "v0_cap_28": "EREsp 1.493.162/DF · REsp 1.937.821/SP"
+      },
+      "ia_history": {
+        "v0_cap_20": "{query}"
+      },
+      "ia_saved": {
+        "v0_cap_20": "EREsp 1.493.162/DF · {query}"
+      },
+      "student_home": {
+        "main_0_0_0_0_0_1_1_0": "Estudos de {name}"
+      },
+      "student_catalog": {
+        "text_s0_2_0_0_0_0_1_1": "{name}, consulte os cursos e os módulos disponíveis."
+      },
+      "student_courses": {
+        "text_s0_2_0_0_0_0_1_1": "{name}, consulte os cursos liberados para sua assinatura."
+      }
+    }
+  }
+}

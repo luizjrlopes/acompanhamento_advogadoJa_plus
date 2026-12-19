@@ -1,14 +1,13 @@
-# Backend Node/MongoDB — AdvogadoJá Plus
+# Backend Node/MongoDB — AdvogadoJá Plus V1
 
-## Responsabilidade vigente
-Preparação opcional, não requisito de conclusão atual. Preservar Express/CommonJS, Mongoose, JWT, controllers por domínio, validações e permissões. Não ativar integração real ou serviços externos agora; testar isoladamente se pertinente, sem banco produtivo. Manter contratos compatíveis com Mock e não fabricar sucesso em endpoints pendentes.
+API Express/CommonJS /v1 com persistência MongoDB/Mongoose. routes/index.js monta usuários públicos, aplica autenticação e monta conta e comércio. controller/usuarios separa sessão, cadastro/recuperação e autenticação social. controller/comercial separa recursos. Preserve autorização, propriedade, transições condicionais e ordem das rotas.
 
-## Fase atual
-Consultar [AGENTS.md](AGENTS.md) e [regras gerais](../../../AGENTS.md). Trabalho por tela ou jornada; homologação com Protótipo e Frontend + Mock. Backend opcional e integração real futura; Flutter suspenso. Acompanhar em `../../../central_execucao/JORNADAS.json`.
+Google/Apple são simulados pelo Mock somente em ambientes autorizados; o Backend valida respostas privadas e persiste vínculos provider + subject. Contas podem iniciar sem senha. config/legal-content.json guarda os textos v0.1 aprovados; utils/legal.js publica e consulta legal_documents e user_consents.
 
-## Referência anterior — histórica, não normativa
-Os comandos e detalhes abaixo são preservados para consulta; instruções de integração real, sequência, governança e estados anteriores não autorizam execução nesta fase.
-O texto abaixo é preservado para consulta. Afirmações sobre governança obrigatória, aprovação na Central de Padrões Visuais e status de implementação são históricas, não substituem a responsabilidade vigente.
+Configure MongoDB e segredos privados por .env.example antes de operar. Integrações externas usam chave privada do Mock. Implementação sem testes, build, servidor ou homologação nesta tarefa.
 
-# Backend AdvogadoJá Plus
-API real independente do Mock. Estrutura Node/Express/CommonJS, Mongoose, JWT e controllers por domínio. Configure `.env` a partir de `.env.example`, com MongoDB local e segredo JWT aleatório, depois `npm install` e `npm start`. Porta 3002. Sem seed real, sem cadastro real funcional, sem integração externa nem homologação de produção. A rota `/health` verifica conexão MongoDB. Endpoints ainda não implementados retornam 503; veja `../../docs/API_DUPLA.md`. Não utilize credenciais ou bancos produtivos.
+## Domínios funcionais escritos
+controller/comercial/paymentEvents.js recebe eventos simulados com HMAC antes da autenticação de usuário; checkout apenas cria operação, e o evento autenticado ativa assinatura idempotentemente. billingReconcile.js prepara renovação mensal de cartão; Pix requer nova operação. AI usa operações e aiQueryIds na assinatura para créditos individuais/compartilhados. Cursos preservam progresso em Operation. profileChanges.js implementa confirmação de contato e pedido de exclusão; deletionReconcile.js conclui após sete dias com anonimização e preservação de registros de terceiros e financeiros. Rotas continuam em /v1. Sem execução de MongoDB, webhook ou servidor nesta etapa.
+
+## Escritório e disponibilidade
+Office usa a collection existente com campos institucionais, equipe e datas de ingresso. officeFields valida endereço e CNPJ; officeContacts confirma e-mail/telefone/WhatsApp via adaptadores privados do Mock; distribution aplica fila Manual, Especialidade por área, Disponibilidade por presença online e tipo, Rodízio por elegíveis, OAB validada, menor carga ativa e ingresso mais antigo. Proprietário pode transferir titularidade ou encerrar com reautenticação. Availability persiste modalidade, raio, cidade e UF. Código não executado nesta etapa.

@@ -1,9 +1,13 @@
-# Aplicações — instruções locais
+# AGENTS.md — AdvogadoJá Plus V1 · Projeto 19
 
-Leia [../AGENTS.md](../AGENTS.md) e README.md local. As 19 decisões da raiz prevalecem sobre referências históricas conflitantes.
+## Escopo aprovado
+Implementar Frontend, Backend e Mock em B00, J01–J11, H01 e BF. Acompanhamento é fonte somente leitura. Preservar Flutter e os arquivos existentes. O Frontend consome o Backend por padrão; Backend persiste no MongoDB; Mock simula integrações externas. Modo Mock direto exige configuração explícita em desenvolvimento ou homologação. Não executar testes, builds, instalações, servidores, deploy, homologação ou exportação ZIP nesta etapa.
 
-Preservar CONTRATO_MOCK.md, docs/API_DUPLA.md, matriz COMP e fronteiras. Frontend usa API Mock direta exclusivamente nesta fase; backend por configuração explícita somente em fase futura. Sem proxy/fallback, fixtures operacionais no cliente ou dados administrativos expostos.
+## Contas e conteúdo
+Google e Apple usam identidades simuladas pelo Mock e contas comuns do Backend. Vínculo único por provider + subject. Primeiro acesso completa J01; conta com e-mail igual exige autenticação segura antes do vínculo. E-mail verificado depende do adaptador. Atributos ausentes são solicitados; relay Apple é válido. Conta pode iniciar sem senha; J02 cria ou redefine senha por token seguro sem perder vínculos. Onboarding determina acesso; aceites jurídicos ocorrem apenas em J03/J05. Termos e Privacidade atuais para Cliente e Advogado, versão v0.1, estão aprovados.
 
-Registrar evidências e pendências em `../central_execucao/JORNADAS.json` quando aplicável. Não declarar conclusão sem critérios da fase atual.
+## Arquitetura B00-R
+Manter page.tsx como Server Component que renderiza Main. Layouts de área compõem AreaGuard, gate e CommercialShell; Main usa variante de largura explícita. Header, menu, navegação, onboarding, serviços, controladores Backend e adaptadores Mock são módulos por responsabilidade. Preservar rotas, visual, contratos, painel e persistência. Evitar duplicação e novos aplicativos por jornada.
 
-Execução e deploy são independentes; o frontend usa somente Mock, que admite homologação remota HTTPS isolada. Backend e Flutter permanecem suspensos. Não publicar a raiz do repositório.
+## Trabalho com a árvore
+Editar código nativo em trabalho/aplicacoes. data/files guarda wrappers textuais; data/assets guarda binários. Sincronizar wrappers, hashes, IDs, árvore e manifesto por trabalho/sincronizar.py. Não escrever código avulso em data. Registrar estado real em planejamento/CONTEXTO_EXECUCAO.md e CHECKLIST_GERAL.md. Conferência estática é permitida; implementação escrita não equivale a teste ou homologação.

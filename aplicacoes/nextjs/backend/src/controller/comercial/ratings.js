@@ -1,0 +1,2 @@
+const {Request,need}=require('./extendedShared');
+exports.rate=async(req,res)=>{const b=req.body||{};need(Number.isInteger(b.score)&&b.score>=1&&b.score<=5&&typeof b.comment==='string'&&b.comment.length<=600,'Avaliação inválida');const r=await Request.findOneAndUpdate({_id:b.requestId,client:req.user.id,status:'encerrada'},{$set:{rating:{score:b.score,comment:b.comment}}});need(r,'Atendimento não elegível',409);res.json({});};

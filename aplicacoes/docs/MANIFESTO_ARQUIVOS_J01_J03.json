@@ -1,0 +1,838 @@
+{
+  "status": "inventário detalhado da base disponível; reconciliar dependências e versões locais antes da escrita",
+  "files": [
+    {
+      "path": "nextjs/frontend/src/app/cadastro/tipo-conta/main.tsx",
+      "operation": "update",
+      "specification": "Implementar estados e interações da matriz; preservar estrutura compartilhada. existente: conferir elementos e ações; não homologado",
+      "existeNaBase": true,
+      "referenciasImportacao": [
+        "@/app/components/PublicPage",
+        "@/app/store/RegistrationDraft",
+        "@/app/styles/forms",
+        "next/navigation",
+        "styled-components"
+      ],
+      "estados": [
+        {
+          "jornada": "J01",
+          "tela": "account_type",
+          "estado": 0
+        }
+      ],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    },
+    {
+      "path": "nextjs/frontend/src/app/cadastro/dados-pessoais/identificacao/main.tsx",
+      "operation": "update",
+      "specification": "Implementar estados e interações da matriz; preservar estrutura compartilhada. existente: conferir elementos e ações; não homologado",
+      "existeNaBase": true,
+      "referenciasImportacao": [
+        "@/app/components/PasswordField",
+        "@/app/components/PublicPage",
+        "@/app/store/RegistrationDraft",
+        "@/app/styles/forms",
+        "@/app/utils/identityValidation",
+        "next/navigation",
+        "react"
+      ],
+      "estados": [
+        {
+          "jornada": "J01",
+          "tela": "identification",
+          "estado": 0
+        }
+      ],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    },
+    {
+      "path": "nextjs/frontend/src/app/entrar/main.tsx",
+      "operation": "update",
+      "specification": "Implementar estados e interações da matriz; preservar estrutura compartilhada. parcial: falha de reenvio sem intervalo; social desabilitado",
+      "existeNaBase": true,
+      "referenciasImportacao": [
+        "@/app/auth/usuarios",
+        "@/app/components/PasswordField",
+        "@/app/components/PublicPage",
+        "@/app/hooks/useAsyncAction",
+        "@/app/hooks/useResendCountdown",
+        "@/app/lib/navigation",
+        "@/app/styles/forms",
+        "next/link",
+        "next/navigation",
+        "react"
+      ],
+      "estados": [
+        {
+          "jornada": "J01",
+          "tela": "login",
+          "estado": 0
+        },
+        {
+          "jornada": "J01",
+          "tela": "login",
+          "estado": 1
+        },
+        {
+          "jornada": "J01",
+          "tela": "login",
+          "estado": 2
+        },
+        {
+          "jornada": "J01",
+          "tela": "login",
+          "estado": 3
+        },
+        {
+          "jornada": "J01",
+          "tela": "login",
+          "estado": 4
+        },
+        {
+          "jornada": "J02",
+          "tela": "login",
+          "estado": 0
+        },
+        {
+          "jornada": "J03",
+          "tela": "login",
+          "estado": 0
+        }
+      ],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    },
+    {
+      "path": "nextjs/frontend/src/app/cadastro/concluido/main.tsx",
+      "operation": "update",
+      "specification": "Implementar estados e interações da matriz; preservar estrutura compartilhada. existente: conferir elementos e ações; não homologado",
+      "existeNaBase": true,
+      "referenciasImportacao": [
+        "@/app/components/PublicPage",
+        "@/app/store/RegistrationDraft",
+        "@/app/styles/forms",
+        "next/link"
+      ],
+      "estados": [
+        {
+          "jornada": "J01",
+          "tela": "registration_complete",
+          "estado": 0
+        }
+      ],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    },
+    {
+      "path": "nextjs/frontend/src/app/cadastro/revisao/main.tsx",
+      "operation": "update",
+      "specification": "Implementar estados e interações da matriz; preservar estrutura compartilhada. existente: conferir elementos e ações; não homologado",
+      "existeNaBase": true,
+      "referenciasImportacao": [
+        "@/app/auth/usuarios",
+        "@/app/components/PublicPage",
+        "@/app/hooks/useAsyncAction",
+        "@/app/store/RegistrationDraft",
+        "@/app/styles/forms",
+        "next/link",
+        "next/navigation"
+      ],
+      "estados": [
+        {
+          "jornada": "J01",
+          "tela": "registration_review",
+          "estado": 0
+        }
+      ],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    },
+    {
+      "path": "nextjs/frontend/src/app/main.tsx",
+      "operation": "update",
+      "specification": "Implementar estados e interações da matriz; preservar estrutura compartilhada. existente: conferir elementos e ações; não homologado",
+      "existeNaBase": true,
+      "referenciasImportacao": [
+        "next/navigation",
+        "react",
+        "styled-components"
+      ],
+      "estados": [
+        {
+          "jornada": "J01",
+          "tela": "splash",
+          "estado": 0
+        }
+      ],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    },
+    {
+      "path": "nextjs/frontend/src/app/boas-vindas/main.tsx",
+      "operation": "update",
+      "specification": "Implementar estados e interações da matriz; preservar estrutura compartilhada. existente: conferir elementos e ações; não homologado",
+      "existeNaBase": true,
+      "referenciasImportacao": [
+        "next/navigation",
+        "styled-components"
+      ],
+      "estados": [
+        {
+          "jornada": "J01",
+          "tela": "welcome",
+          "estado": 0
+        }
+      ],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    },
+    {
+      "path": "nextjs/frontend/src/app/esqueceu-senha/main.tsx",
+      "operation": "update",
+      "specification": "Implementar estados e interações da matriz; preservar estrutura compartilhada. existente: conferir elementos e ações; não homologado",
+      "existeNaBase": true,
+      "referenciasImportacao": [
+        "@/app/auth/usuarios",
+        "@/app/components/PublicPage",
+        "@/app/hooks/useAsyncAction",
+        "@/app/styles/forms",
+        "next/link",
+        "react"
+      ],
+      "estados": [
+        {
+          "jornada": "J02",
+          "tela": "password_recovery",
+          "estado": 0
+        }
+      ],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    },
+    {
+      "path": "nextjs/frontend/src/app/redefinir-senha/main.tsx",
+      "operation": "update",
+      "specification": "Implementar estados e interações da matriz; preservar estrutura compartilhada. existente: conferir elementos e ações; não homologado",
+      "existeNaBase": true,
+      "referenciasImportacao": [
+        "@/app/auth/usuarios",
+        "@/app/components/PasswordField",
+        "@/app/components/PublicPage",
+        "@/app/hooks/useAsyncAction",
+        "@/app/lib/navigation",
+        "@/app/styles/forms",
+        "@/app/utils/identityValidation",
+        "next/link",
+        "react"
+      ],
+      "estados": [
+        {
+          "jornada": "J02",
+          "tela": "password_reset",
+          "estado": 0
+        }
+      ],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    },
+    {
+      "path": "nextjs/frontend/src/app/components/ClientOnboarding.tsx",
+      "operation": "update",
+      "specification": "Retomar dados persistidos; etapas, voltar, município identificado, alteração, aceite e conclusão.",
+      "existeNaBase": true,
+      "referenciasImportacao": [
+        "../services/api",
+        "../styles/forms",
+        "./LocationMap",
+        "./OnboardingLegal",
+        "./PublicPage",
+        "next/navigation",
+        "react"
+      ],
+      "estados": [
+        {
+          "jornada": "J03",
+          "tela": "client_contact_preferences",
+          "estado": 0
+        },
+        {
+          "jornada": "J03",
+          "tela": "client_location_confirm",
+          "estado": 0
+        },
+        {
+          "jornada": "J03",
+          "tela": "client_location_manual",
+          "estado": 0
+        },
+        {
+          "jornada": "J03",
+          "tela": "client_location_unavailable",
+          "estado": 0
+        },
+        {
+          "jornada": "J03",
+          "tela": "client_onboarding_complete",
+          "estado": 0
+        },
+        {
+          "jornada": "J03",
+          "tela": "client_onboarding_location",
+          "estado": 0
+        }
+      ],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    },
+    {
+      "path": "nextjs/frontend/src/app/cliente/main.tsx",
+      "operation": "update",
+      "specification": "Mapa/lista sincronizados, filtros, vazio, erro e carregamento conforme cinco estados do contrato; limite J03 é entrada.",
+      "existeNaBase": true,
+      "referenciasImportacao": [
+        "@/app/auth/comercial",
+        "@/app/components/CommercialPage",
+        "@/app/components/RemoteStatus",
+        "@/app/hooks/useRemoteData",
+        "@/app/styles/forms",
+        "next/link",
+        "react"
+      ],
+      "estados": [
+        {
+          "jornada": "J03",
+          "tela": "client_home",
+          "estado": 0
+        }
+      ],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    },
+    {
+      "path": "nextjs/frontend/src/app/components/OnboardingLegal.tsx",
+      "operation": "update",
+      "specification": "Dois aceites explícitos, leitura separada por documento, versão atual, erro/retry.",
+      "existeNaBase": true,
+      "referenciasImportacao": [
+        "../services/api",
+        "../styles/forms",
+        "react"
+      ],
+      "estados": [
+        {
+          "jornada": "J03",
+          "tela": "consents",
+          "estado": 0
+        },
+        {
+          "jornada": "J03",
+          "tela": "registration_legal_document",
+          "estado": 0
+        },
+        {
+          "jornada": "J03",
+          "tela": "registration_legal_document",
+          "estado": 1
+        }
+      ],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    },
+    {
+      "path": "nextjs/frontend/src/app/auth/usuarios/index.ts",
+      "operation": "update",
+      "specification": "Contrato social start/finish e resultados discriminados; cadastro pendente sem sessão plena.",
+      "existeNaBase": true,
+      "referenciasImportacao": [],
+      "estados": [],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    },
+    {
+      "path": "nextjs/frontend/src/app/services/gateways.ts",
+      "operation": "update",
+      "specification": "Adaptar contratos /v1, sem fallback silencioso.",
+      "existeNaBase": true,
+      "referenciasImportacao": [
+        "../auth/comercial",
+        "../auth/conta",
+        "../auth/usuarios",
+        "../store/Context",
+        "./api"
+      ],
+      "estados": [],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    },
+    {
+      "path": "nextjs/frontend/src/app/lib/navigation.ts",
+      "operation": "update",
+      "specification": "Allowlist para leitura legal e retorno ao onboarding; impedir redirecionamento externo.",
+      "existeNaBase": true,
+      "referenciasImportacao": [],
+      "estados": [],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    },
+    {
+      "path": "nextjs/frontend/src/app/components/AreaGuard.tsx",
+      "operation": "update",
+      "specification": "Sessão e perfil; não liberar áreas antes do onboarding.",
+      "existeNaBase": true,
+      "referenciasImportacao": [
+        "../store/Context",
+        "next/link",
+        "react"
+      ],
+      "estados": [],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    },
+    {
+      "path": "nextjs/frontend/src/app/components/PublicPage.tsx",
+      "operation": "update",
+      "specification": "Unificar espaçamento com tokens, preservar header.",
+      "existeNaBase": true,
+      "referenciasImportacao": [
+        "../styles/forms",
+        "./Headers/PublicHeader",
+        "react",
+        "styled-components"
+      ],
+      "estados": [],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    },
+    {
+      "path": "nextjs/frontend/src/app/styles/forms.ts",
+      "operation": "update",
+      "specification": "Consolidar cards, campos, botões e breakpoints conforme V9.",
+      "existeNaBase": true,
+      "referenciasImportacao": [
+        "styled-components"
+      ],
+      "estados": [],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    },
+    {
+      "path": "nextjs/frontend/src/app/styles/global.ts",
+      "operation": "update",
+      "specification": "Tokens únicos; remover sobreposição de margens.",
+      "existeNaBase": true,
+      "referenciasImportacao": [
+        "styled-components"
+      ],
+      "estados": [],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    },
+    {
+      "path": "nextjs/frontend/src/app/styles/theme.ts",
+      "operation": "update",
+      "specification": "Conciliar cores e tipografia com contrato V9.",
+      "existeNaBase": true,
+      "referenciasImportacao": [],
+      "estados": [],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    },
+    {
+      "path": "nextjs/frontend/src/app/components/LocationMap.tsx",
+      "operation": "update",
+      "specification": "Leaflet com estados inicial, confirmação, indisponível e erro de tiles; retry e atribuição.",
+      "existeNaBase": true,
+      "referenciasImportacao": [
+        "react"
+      ],
+      "estados": [],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    },
+    {
+      "path": "nextjs/frontend/src/app/cliente/onboarding/documento/page.tsx",
+      "operation": "create",
+      "specification": "Nova rota autenticada de leitura por tipo; retornar preservando estado.",
+      "existeNaBase": false,
+      "referenciasImportacao": [],
+      "estados": [],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    },
+    {
+      "path": "nextjs/frontend/src/app/cliente/onboarding/documento/main.tsx",
+      "operation": "create",
+      "specification": "Renderizar texto do Mongo via API; sem aceite implícito.",
+      "existeNaBase": false,
+      "referenciasImportacao": [],
+      "estados": [],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    },
+    {
+      "path": "nextjs/frontend/src/app/cliente/layout.tsx",
+      "operation": "update",
+      "specification": "Permitir leitura legal sem recursão do guard; manter bloqueio das outras rotas.",
+      "existeNaBase": true,
+      "referenciasImportacao": [
+        "../components/AreaGuard",
+        "../components/ClientOnboarding",
+        "react"
+      ],
+      "estados": [],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    },
+    {
+      "path": "nextjs/frontend/src/app/hooks/useResendCountdown.ts",
+      "operation": "update",
+      "specification": "Intervalo também em falha; respeitar retryAfter do servidor.",
+      "existeNaBase": true,
+      "referenciasImportacao": [
+        "react"
+      ],
+      "estados": [],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    },
+    {
+      "path": "nextjs/frontend/src/app/confirmar-email/main.tsx",
+      "operation": "update",
+      "specification": "Token único, expirado, consumido; sucesso e retorno.",
+      "existeNaBase": true,
+      "referenciasImportacao": [
+        "@/app/components/PublicPage",
+        "@/app/hooks/useAsyncAction",
+        "@/app/lib/navigation",
+        "@/app/services/gateways",
+        "@/app/styles/forms",
+        "next/link",
+        "react"
+      ],
+      "estados": [],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    },
+    {
+      "path": "nextjs/frontend/src/app/cadastro/termos-privacidade/main.tsx",
+      "operation": "update",
+      "specification": "Retirar fluxo público de aceite; redirecionar com segurança.",
+      "existeNaBase": true,
+      "referenciasImportacao": [
+        "next/navigation",
+        "react"
+      ],
+      "estados": [],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    },
+    {
+      "path": "nextjs/frontend/src/app/cadastro/documento-legal/main.tsx",
+      "operation": "update",
+      "specification": "Retirar dependência de leitura pública de cadastro; manter compatibilidade sem aceite.",
+      "existeNaBase": true,
+      "referenciasImportacao": [
+        "@/app/components/PublicPage",
+        "@/app/lib/navigation",
+        "@/app/services/gateways",
+        "@/app/styles/forms",
+        "next/link",
+        "react"
+      ],
+      "estados": [],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    },
+    {
+      "path": "nextjs/frontend/src/app/store/RegistrationDraft.tsx",
+      "operation": "update",
+      "specification": "Preservar revisão e edição; não persistir senha em storage.",
+      "existeNaBase": true,
+      "referenciasImportacao": [
+        "react"
+      ],
+      "estados": [],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    },
+    {
+      "path": "nextjs/backend/src/controller/usuarios/index.js",
+      "operation": "update",
+      "specification": "Sessão, registro sem consentimento, reenvio com cooldown, recuperação neutra, reset revoga sessões.",
+      "existeNaBase": true,
+      "referenciasImportacao": [
+        "../../middlewares/authenticate",
+        "../../model/usuarios",
+        "../../utils/http",
+        "../../utils/legal",
+        "../../utils/mail",
+        "../../utils/registration",
+        "bcryptjs",
+        "node:crypto"
+      ],
+      "estados": [],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    },
+    {
+      "path": "nextjs/backend/src/controller/usuarios/social.js",
+      "operation": "create",
+      "specification": "POST social/start e finish; challenge de uso único, vincular identidade por provider+subject; não vincular automaticamente por e-mail; cadastro incompleto exige CPF e perfil.",
+      "existeNaBase": false,
+      "referenciasImportacao": [],
+      "estados": [],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    },
+    {
+      "path": "nextjs/backend/src/model/usuarios/index.js",
+      "operation": "update",
+      "specification": "Manter unicidade e senha obrigatória para conta local; social pendente separado até identificação.",
+      "existeNaBase": true,
+      "referenciasImportacao": [
+        "mongoose"
+      ],
+      "estados": [],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    },
+    {
+      "path": "nextjs/backend/src/model/usuarios/social.js",
+      "operation": "create",
+      "specification": "Identidades externas únicas e desafios TTL; guardar hash do challenge.",
+      "existeNaBase": false,
+      "referenciasImportacao": [],
+      "estados": [],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    },
+    {
+      "path": "nextjs/backend/src/model/conta/legal.js",
+      "operation": "create",
+      "specification": "Collections legal_documents e user_consents conforme modelo; perfil, tipo, versão, texto, publicação, hash e timestamps; índices únicos.",
+      "existeNaBase": false,
+      "referenciasImportacao": [],
+      "estados": [],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    },
+    {
+      "path": "nextjs/backend/src/utils/legal.js",
+      "operation": "update",
+      "specification": "Consulta assíncrona Mongo por perfil e versão publicada; não usar env como fonte de texto.",
+      "existeNaBase": true,
+      "referenciasImportacao": [],
+      "estados": [],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    },
+    {
+      "path": "nextjs/backend/src/controller/conta/onboarding.js",
+      "operation": "update",
+      "specification": "GET documentos por perfil explícito; POST aceites separados com versões vigentes, persistência idempotente.",
+      "existeNaBase": true,
+      "referenciasImportacao": [
+        "../../model/usuarios",
+        "../../utils/http",
+        "../../utils/legal"
+      ],
+      "estados": [],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    },
+    {
+      "path": "nextjs/backend/src/controller/conta/clientOnboarding.js",
+      "operation": "update",
+      "specification": "Validar localização e preferências, aceites atuais, conclusão idempotente; retomar etapa.",
+      "existeNaBase": true,
+      "referenciasImportacao": [
+        "../../model/usuarios",
+        "../../utils/http",
+        "../../utils/legal",
+        "../../utils/mockIntegration"
+      ],
+      "estados": [],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    },
+    {
+      "path": "nextjs/backend/src/controller/comercial/extended.js",
+      "operation": "update",
+      "specification": "Validar limites coordenadas e município; preservar demais endpoints.",
+      "existeNaBase": true,
+      "referenciasImportacao": [
+        "../../model/comercial",
+        "../../model/usuarios",
+        "../../utils/http"
+      ],
+      "estados": [],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    },
+    {
+      "path": "nextjs/backend/src/controller/conta/index.js",
+      "operation": "update",
+      "specification": "Validar preferências, persistir sem apagar campos existentes.",
+      "existeNaBase": true,
+      "referenciasImportacao": [
+        "../../model/comercial",
+        "../../model/usuarios",
+        "../../utils/http"
+      ],
+      "estados": [],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    },
+    {
+      "path": "nextjs/backend/src/routes/index.js",
+      "operation": "update",
+      "specification": "Registrar social, documentos e guards; aplicar autorização aos recursos cliente sem bloquear onboarding.",
+      "existeNaBase": true,
+      "referenciasImportacao": [
+        "../controller/comercial",
+        "../controller/comercial/extended",
+        "../controller/conta",
+        "../controller/conta/clientOnboarding",
+        "../controller/conta/onboarding",
+        "../controller/usuarios",
+        "../middlewares/authenticate",
+        "express"
+      ],
+      "estados": [],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    },
+    {
+      "path": "nextjs/backend/src/utils/mail.js",
+      "operation": "update",
+      "specification": "Integração Mock, links e tratamento de indisponibilidade.",
+      "existeNaBase": true,
+      "referenciasImportacao": [
+        "./mockIntegration"
+      ],
+      "estados": [],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    },
+    {
+      "path": "nextjs/backend/src/utils/mockIntegration.js",
+      "operation": "update",
+      "specification": "Timeout, autenticação serviço e erros normalizados.",
+      "existeNaBase": true,
+      "referenciasImportacao": [],
+      "estados": [],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    },
+    {
+      "path": "nextjs/backend/src/utils/registration.js",
+      "operation": "update",
+      "specification": "Cadastro comum sem aceite; validação CPF, perfil e identidade.",
+      "existeNaBase": true,
+      "referenciasImportacao": [
+        "./http"
+      ],
+      "estados": [],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    },
+    {
+      "path": "nextjs/backend/src/config/database.js",
+      "operation": "update",
+      "specification": "Inicializar índices Mongo e migração compatível, sem apagar dados.",
+      "existeNaBase": true,
+      "referenciasImportacao": [
+        "mongoose"
+      ],
+      "estados": [],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    },
+    {
+      "path": "mock/src/integrations.cjs",
+      "operation": "update",
+      "specification": "Simular Google/Apple com desafios, sucesso/cancelamento/falha; geocode/reverse por fixtures de município, não coordenada fixa; outbox e falhas controladas.",
+      "existeNaBase": true,
+      "referenciasImportacao": [
+        "express",
+        "node:crypto"
+      ],
+      "estados": [],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    },
+    {
+      "path": "mock/src/domain.cjs",
+      "operation": "update",
+      "specification": "Paridade /v1 social, legal, onboarding e recuperação; persistência simulada; cenários selecionáveis.",
+      "existeNaBase": true,
+      "referenciasImportacao": [
+        "./reconciliar.cjs",
+        "./registration.cjs",
+        "node:crypto",
+        "node:fs",
+        "node:path"
+      ],
+      "estados": [],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    },
+    {
+      "path": "mock/src/registration.cjs",
+      "operation": "update",
+      "specification": "Paridade cadastro sem aceites.",
+      "existeNaBase": true,
+      "referenciasImportacao": [],
+      "estados": [],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    },
+    {
+      "path": "mock/src/index.cjs",
+      "operation": "update",
+      "specification": "Montar rotas e proteger painel/integrações.",
+      "existeNaBase": true,
+      "referenciasImportacao": [
+        "./domain.cjs",
+        "./health.cjs",
+        "./integrations.cjs",
+        "./supabase.cjs",
+        "cors",
+        "dotenv",
+        "express",
+        "node:crypto",
+        "node:fs",
+        "node:path"
+      ],
+      "estados": [],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    },
+    {
+      "path": "mock/src/fixtures/j01-j03.cjs",
+      "operation": "create",
+      "specification": "Fixtures fictícias de identidades, municípios e documentos provisórios; sem dados reais.",
+      "existeNaBase": false,
+      "referenciasImportacao": [],
+      "estados": [],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    },
+    {
+      "path": "nextjs/backend/.env.example",
+      "operation": "update",
+      "specification": "Atualizar contrato/configuração/documentação conforme plano; não marcar testes executados.",
+      "existeNaBase": true,
+      "referenciasImportacao": [],
+      "estados": [],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    },
+    {
+      "path": "nextjs/frontend/.env.example",
+      "operation": "update",
+      "specification": "Atualizar contrato/configuração/documentação conforme plano; não marcar testes executados.",
+      "existeNaBase": true,
+      "referenciasImportacao": [],
+      "estados": [],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    },
+    {
+      "path": "mock/.env.example",
+      "operation": "update",
+      "specification": "Atualizar contrato/configuração/documentação conforme plano; não marcar testes executados.",
+      "existeNaBase": true,
+      "referenciasImportacao": [],
+      "estados": [],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    },
+    {
+      "path": "CONTRATO_MOCK.md",
+      "operation": "update",
+      "specification": "Atualizar contrato/configuração/documentação conforme plano; não marcar testes executados.",
+      "existeNaBase": true,
+      "referenciasImportacao": [],
+      "estados": [],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    },
+    {
+      "path": "docs/ESTADO_IMPLEMENTACAO_V1.md",
+      "operation": "update",
+      "specification": "Atualizar contrato/configuração/documentação conforme plano; não marcar testes executados.",
+      "existeNaBase": true,
+      "referenciasImportacao": [],
+      "estados": [],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    },
+    {
+      "path": "docs/CHECKLIST_IMPLEMENTACAO_V1.md",
+      "operation": "update",
+      "specification": "Atualizar contrato/configuração/documentação conforme plano; não marcar testes executados.",
+      "existeNaBase": true,
+      "referenciasImportacao": [],
+      "estados": [],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    },
+    {
+      "path": "docs/CONTEXTO_EXECUCAO.md",
+      "operation": "update",
+      "specification": "Atualizar contrato/configuração/documentação conforme plano; não marcar testes executados.",
+      "existeNaBase": true,
+      "referenciasImportacao": [],
+      "estados": [],
+      "criterioSaida": "Conteúdo integral, imports resolvidos estaticamente, contrato coerente e sem teste executado."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+const router=require('express').Router();const crypto=require('node:crypto');
+router.use((req,res,next)=>{const key=process.env.MOCK_INTEGRATION_KEY||'';const got=req.headers['x-integration-key']||'';if(key.length<24||typeof got!=='string'||Buffer.byteLength(key)!==Buffer.byteLength(got)||!crypto.timingSafeEqual(Buffer.from(key),Buffer.from(got)))return res.sendStatus(403);next();});
+router.use(require('./integrations/mail.cjs').router);
+router.use(require('./integrations/maps.cjs'));
+router.use(require('./integrations/identity.cjs'));
+router.use(require('./integrations/verification.cjs'));
+router.use(require('./integrations/ai.cjs'));
+router.use(require('./integrations/courses.cjs'));
+router.use(require('./integrations/payments.cjs'));
+module.exports=router;

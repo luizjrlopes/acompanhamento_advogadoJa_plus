@@ -15,7 +15,7 @@ if(remote){
 const domain=remote?await require('./supabase.cjs').createRemoteDomain(createDomain,password):createDomain(dataFile,password);const app=express();app.disable('x-powered-by');app.use(express.json({limit:'2mb'}));
 app.use('/v1',require('cors')({origin,credentials:true}));
 const equal=(a,b)=>typeof a==='string'&&Buffer.byteLength(a)===Buffer.byteLength(b)&&crypto.timingSafeEqual(Buffer.from(a),Buffer.from(b));
-app.get('/health',(_req,res)=>res.json(require('./health.cjs').health()));
+app.use('/integrations',require('./integrations.cjs'));app.get('/health',(_req,res)=>res.json(require('./health.cjs').health()));
 function panelAuth(req,res,next){
  if(remote){const raw=req.headers.authorization||'';let credentials='';if(raw.startsWith('Basic '))credentials=Buffer.from(raw.slice(6),'base64').toString('utf8');if(!equal(credentials,process.env.MOCK_PANEL_USER+':'+process.env.MOCK_PANEL_PASSWORD)){res.set('WWW-Authenticate','Basic realm="Mock homologacao"');return res.sendStatus(401);}}
  res.set('Cache-Control','no-store');next();

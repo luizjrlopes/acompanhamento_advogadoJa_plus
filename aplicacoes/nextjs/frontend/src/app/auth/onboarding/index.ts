@@ -1,0 +1,14 @@
+import api from '../../services/api';
+export type Point={lat:number;lon:number;simulated?:boolean};
+export type LegalDoc={version:string;text:string};
+export type LegalStatus={role:string;accepted:boolean;documents:{terms:LegalDoc;privacy:LegalDoc}};
+export const clientOnboarding=async()=>(await api.get<{complete:boolean;location:Point|null}>('/v1/onboarding/client')).data;
+export const geocode=async(city:string,uf:string)=>(await api.post<Point>('/v1/onboarding/client/geocode',{city,uf})).data;
+export const saveLocation=async(point:Point)=>{await api.patch('/v1/location',{lat:point.lat,lon:point.lon,simulated:point.simulated===true})};
+export const saveContactPreferences=async(channels:string[],time:string)=>{await api.patch('/v1/preferences',{channels,time})};
+export const completeClient=async()=>{await api.post('/v1/onboarding/client/complete',{})};
+export const lawyerOnboarding=async()=>(await api.get<{submitted:boolean;validated:boolean;complete:boolean}>('/v1/onboarding/lawyer')).data;
+export const verifyOab=async(input:{number:string;uf:string;areas:string[]})=>{await api.post('/v1/verification/oab',input)};
+export const completeLawyer=async()=>{await api.post('/v1/onboarding/lawyer/complete',{})};
+export const legalStatus=async(profile:'Cliente'|'Advogado')=>(await api.get<LegalStatus>('/v1/onboarding/legal',{params:{profile}})).data;
+export const acceptLegal=async(profile:'Cliente'|'Advogado',terms:string,privacy:string)=>{await api.post('/v1/onboarding/legal',{profile,terms,privacy})};

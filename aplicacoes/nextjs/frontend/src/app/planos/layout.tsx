@@ -1,1 +1,1 @@
-import type {ReactNode} from 'react';import AreaGuard from '../components/AreaGuard';export default function Layout({children}:{children:ReactNode}){return <AreaGuard>{children}</AreaGuard>;}
+import CommercialShell from '../components/layouts/CommercialShell';import AreaGuard from '../components/AreaGuard';import type {ReactNode} from 'react';export default function Layout({children}:{children:ReactNode}){return <AreaGuard><CommercialShell>{children}</CommercialShell></AreaGuard>;}

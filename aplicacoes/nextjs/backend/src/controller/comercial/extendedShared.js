@@ -1,0 +1,6 @@
+const {User}=require('../../model/usuarios');
+const {Operation,Subscription,Office,Request}=require('../../model/comercial');
+const {need,text}=require('../../utils/http');const {oab,academic}=require('../../integrations/verification');const {officeInvite}=require('../../integrations/mail');
+const officeView=o=>{const address=Object.fromEntries(['street','number','zip','neighborhood','district','city','uf'].map(k=>[k,o.address?.[k]||'']));return {id:o.id,name:o.name,modality:o.modality,distribution:o.distribution,address:Object.values(address).some(Boolean)?address:null,contact:o.contact||null,cnpj:o.cnpj||'',cnpjVerified:o.cnpjVerified===true,closedAt:o.closedAt||null,contactPending:{email:!!o.pendingContact?.email,phone:!!o.pendingContact?.phone,whatsapp:!!o.pendingContact?.whatsapp},members:o.members.map(m=>({id:String(m.user),name:m.name,role:m.role,joinedAt:m.joinedAt||o.createdAt}))};};
+function verificationKind(req){const k=req.params.kind;need(['oab','academic'].includes(k),'Tipo inválido');need(req.user.roles.includes(k==='oab'?'Advogado':'Estudante'),'Acesso não permitido',403);return k;}
+module.exports={User,Operation,Subscription,Office,Request,need,text,oab,academic,officeInvite,officeView,verificationKind};

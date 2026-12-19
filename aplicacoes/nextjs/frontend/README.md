@@ -1,44 +1,17 @@
-# Frontend Next.js — AdvogadoJá Plus
+# Frontend Next.js — AdvogadoJá Plus V1
 
-## Responsabilidade vigente
-Preservar App Router, page.tsx servidor, main.tsx, TypeScript, Styled Components, Context e Axios. Não copiar runtime HTML nem gerar StateN.tsx. Integrar exclusivamente ao Mock direto; não simular identidade ou confirmação externa no cliente. Preservar versões congeladas/COMP. Validar fluxos e responsividade; serviços externos são simulados no Mock.
+App Router mantém page.tsx como Server Component que renderiza main.tsx. Layouts de área compõem AreaGuard, gate de onboarding quando aplicável e CommercialShell. Cada Main usa MainContainer com variante explícita; título pertence à tela. Header e menu ficam em components/Headers e components/navigation. PublicPage usa estilos em styles/layouts.ts.
 
-## Fase atual
-Consultar [AGENTS.md](AGENTS.md) e [regras gerais](../../../AGENTS.md). Trabalho por tela ou jornada; homologação com Protótipo e Frontend + Mock. Backend opcional e integração real futura; Flutter suspenso. Acompanhar em `../../../central_execucao/JORNADAS.json`.
+Onboarding Cliente usa gate, hook e componentes de etapas; Advogado usa componente e hook próprios. Leitura e seleção de documentos jurídicos são separadas. services/onboarding.ts concentra o transporte das jornadas. services/gateways.ts mantém os contratos comuns e Axios é o único cliente HTTP. LocationMap é o mapa Leaflet compartilhado.
 
-## Operação independente nesta fase
-
-Instale com `npm ci`, copie `.env.example` para `.env.local`, configure `NEXT_PUBLIC_MOCK_API_URL` e inicie com `npm run dev`. Testes disponíveis: `npm run typecheck` e `npm run lint`; build nativo: `npm run build`, execução do build: `npm start`. O frontend usa somente o Mock; backend e MongoDB não são necessários. Para deploy independente no Netlify, selecione a pasta `aplicacoes/nextjs/frontend` como base, execute `npm run build` e use a integração nativa Next.js. Configure `NEXT_PUBLIC_API_MODE=mock` e `NEXT_PUBLIC_MOCK_API_URL` com a URL HTTPS do Mock de homologação antes do build: variáveis `NEXT_PUBLIC_` são incorporadas durante a compilação. Não coloque segredos nelas. O tempo de espera da API contempla o despertar do Render Free. O frontend está publicado no Netlify, na main, com base aplicacoes/nextjs/frontend. Uma resposta de credenciais fictícias inválidas do Mock foi verificada no navegador; login autenticado permanece pendente.
-
-## Referência anterior — histórica, não normativa
-Os comandos e detalhes abaixo são preservados para consulta; instruções de integração real, sequência, governança e estados anteriores não autorizam execução nesta fase.
-O texto abaixo é preservado para consulta. Afirmações sobre governança obrigatória, aprovação na Central de Padrões Visuais e status de implementação são históricas, não substituem a responsabilidade vigente.
-
-> Atualização: a topologia vigente e a cobertura deste incremento estão em `aplicacoes/docs/API_DUPLA.md`. Instruções anteriores de proxy e NEXT_PUBLIC_API_URL são históricas e não devem ser usadas.
-
-# AdvogadoJá Plus — Next.js nativo
-
-Incremento funcional **parcial**, derivado da base compilada enviada pelo responsável. 33 rotas: 11 públicas preservadas e 22 novas. Não é a aplicação completa. Não contém StateN, conversão de HTML ou runtime de protótipo. Os 17 assets originais estão em `public/assets/`.
-
-## Executar localmente
-
-1. Inicie o Mock central e o backend conforme `../../README.md`.
-2. Copie `.env.example` para `.env.local`.
-3. Execute `npm ci` (lockfile original preservado) e `npm run dev`. Use `http://localhost:3000`, não misture `localhost` e `127.0.0.1` no navegador.
-4. `npm run typecheck`, `npm run lint`, `npm run build` para homologação local.
-
-Contas fictícias e painel: veja `../../README.md`. A camada `auth/` contém interfaces de domínio; `services/gateways.ts` conecta as operações implementadas à API comercial de desenvolvimento. O servidor é a autoridade; nenhum dado operacional é fabricado pelo React.
-
-Consulte `docs/VALIDACAO.md` e `../../docs/INCREMENTO_NEXT_MOCK.md` para cobertura e limitações. A IA permanece futura. Não usar em produção.
+NEXT_PUBLIC_API_MODE=backend é o padrão, com NEXT_PUBLIC_BACKEND_API_URL. Modo mock exige NEXT_PUBLIC_MOCK_API_URL e NEXT_PUBLIC_APP_ENV=homologation quando compilado para homologação. Não há fallback nem fixtures operacionais no cliente. Google/Apple simulados passam pelo Backend. Código escrito sem testes, build, servidor ou homologação nesta tarefa.
 
 
-## Instruções locais antigas — histórico não normativo
+## B00-R2
+MainContainer é a origem única de Title e main; PublicPage conserva apenas header e Frame. As variantes semânticas de Main são independentes da aparência de entrada. O fluxo jurídico compartilha leitura em tela própria, seleção e estados de carregamento; a rota existente cadastro/documento-legal reutiliza o leitor. O domínio auth/onboarding concentra as operações HTTP. O mapa mantém a instância ao atualizar seleção e camadas. EntryIntro/EntryActions permanecem exportados por PublicPage a partir dos estilos compartilhados. Splash e boas-vindas preservam composição integral própria.
 
-Trecho histórico abaixo; em conflito com o ciclo atual, prevalecem as regras acima e da raiz. Restrições técnicas e de segurança continuam aplicáveis.
+## Fluxos funcionais escritos nesta etapa
+A navegação usa MainContainer, CommercialShell, AreaGuard, ConfirmAction e Axios compartilhados. Perfil agora contém nome, nascimento, troca confirmada de e-mail/telefone e pedido de exclusão. Planos apresentam checkout, operações e assinaturas; IA Jurídica em /advogado/ia informa que todos os julgados do Mock são fictícios. Cursos usam acesso e progresso simulados pelo Backend/Mock. Nenhuma tela foi executada ou homologada.
 
-# Regras do frontend
-Leia docs/Padrao_Generico_NextJS_Node_MongoDB_v1.1.md e os contratos originais do Projeto 16. Cada página tem page.tsx servidor e main.tsx para conteúdo. Estados React, componentes semânticos, Styled Components, Context e Axios. Não copiar o runtime do protótipo nem gerar StateN.tsx. Não simular identidade ou confirmações externas. Preservar a versão congelada. Build e homologação local foram adiados pelo usuário. Não declarar funcionalidades completas sem evidência.
-
-## Layouts da J01
-
-Boas-vindas usa o Layout A com duas colunas iguais a partir de 768 px. A classificação específica de `j01_macro_layout` na Central de Padrões Visuais define quais telas usam `PublicPage layoutB`. Login, tipo de conta, identificação, termos, documento do cadastro, revisão e conclusão usam margens laterais de 18 px e container fluido de até 640 px. O card ocupa a largura disponível e inclui o padding de 18 px, ou 24 px a partir de 700 px. A configuração do cabeçalho é independente.
+## Telas concluídas em escrita
+A tela existente de escritório reutiliza OfficeAddressFields, OfficeDataForm, OfficeContactForm, OfficeOwnership e OfficeRequests para cadastro, contato, equipe, distribuição e titularidade. Disponibilidade inclui atendimento presencial. Perfil apresenta prazo de exclusão e exigência de resolver titularidade. Todos consomem Backend por padrão. Código não executado nesta etapa.

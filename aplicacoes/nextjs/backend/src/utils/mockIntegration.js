@@ -1,0 +1,2 @@
+async function call(path,body){const base=process.env.MOCK_INTEGRATION_URL||'http://localhost:3003',key=process.env.MOCK_INTEGRATION_KEY;if(!key||key.length<24)throw Object.assign(new Error('Mock não configurado'),{status:503});const response=await fetch(new URL('/integrations/'+path,base),{method:'POST',headers:{'content-type':'application/json','x-integration-key':key},body:JSON.stringify(body),signal:AbortSignal.timeout(10000)});if(!response.ok)throw Object.assign(new Error('Integração simulada indisponível'),{status:503});return response.json();}
+module.exports={call};

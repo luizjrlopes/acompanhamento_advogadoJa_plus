@@ -1,0 +1,6 @@
+const {User}=require('../../model/usuarios');const {need}=require('../../utils/http');const legal=require('../../utils/legal');const maps=require('../../integrations/maps');
+const channels=['WhatsApp','Ligação','E-mail'];
+exports.ready=async u=>!!(u.clientOnboarding?.completedAt&&await legal.accepted(u.id,'Cliente'));
+exports.status=async(req,res)=>res.json({complete:await exports.ready(req.user),location:req.user.location||null,preferences:req.user.preferences});
+exports.geocode=async(req,res)=>{const {city,uf}=req.body||{};need(typeof city==='string'&&city.trim().length>1&&city.length<=120&&/^[A-Z]{2}$/.test(uf),'Município inválido');res.json(await maps.geocode(city+', '+uf+', Brasil'));};
+exports.complete=async(req,res)=>{const u=await User.findById(req.user.id);need(await legal.accepted(u.id,'Cliente'),'Aceites legais obrigatórios',409);need(Number.isFinite(u.location?.lat)&&Number.isFinite(u.location?.lon),'Confirme a localização',409);need(u.preferences?.channels?.length&&u.preferences.channels.every(c=>channels.includes(c))&&u.preferences.time,'Defina preferências de contato',409);await User.updateOne({_id:u.id},{$set:{'clientOnboarding.completedAt':new Date()}});res.json({complete:true});};
