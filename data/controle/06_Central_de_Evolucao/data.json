@@ -2524,9 +2524,9 @@
         "data": "2026-12-19",
         "titulo": "Ajuste visual do Frontend autenticado",
         "motivo": "A Home Cliente e o menu publicado divergiam da composição do protótipo aprovado.",
-        "descricao": "O Frontend usa um painel lateral sobreposto no menu compartilhado e organiza a Home Cliente com introdução, filtros compactos, mapa e cartões de profissionais. O protótipo e as fontes canônicas de aparência permanecem como referência.",
+        "descricao": "O Frontend usa um painel lateral sobreposto no menu compartilhado e organiza a Home Cliente com introdução, filtros compactos, mapa e cartões de profissionais. A lista compartilhada de solicitações apresenta filtros, cartões e estado vazio. O protótipo e as fontes canônicas de aparência permanecem como referência.",
         "decisoes": [],
-        "entidades": ["client_home", "menu_drawer", "header"],
+        "entidades": ["client_home", "client_requests", "menu_drawer", "header"],
         "ambientes": {
           "react": {"status": "implementado", "nota": "Componentes compartilhados e Home Cliente atualizados; publicação e conferência visual pendentes."},
           "prototipo": {"status": "referencia", "nota": "Sem alteração da composição aprovada."}
