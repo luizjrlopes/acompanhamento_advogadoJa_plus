@@ -2,9 +2,9 @@
 
 ## Homologação integrada preparada
 
-`scripts/homologacao.cjs` implementa seed idempotente, verificação, status e restauração por jornada ou total no banco Atlas `advogadoja` já usado pelo Backend. O script recusa outro banco e preserva registros alheios. `src/routes/homologacao.js` expõe decisões OAB/acadêmicas apenas ao Mock autenticado por chave de serviço separada. Consulte [manual operacional](../../docs/HOMOLOGACAO_OPERACIONAL.md). Esta entrega não executou seed nem testes por instrução do usuário.
+`scripts/homologacao.cjs` implementa seed idempotente, verificação, status e restauração por jornada ou total no banco Atlas `advogadoja` já usado pelo Backend. O script recusa outro banco e preserva registros alheios. `src/routes/homologacao.js` expõe decisões OAB/acadêmicas apenas ao Mock autenticado por chave de serviço separada. Consulte [manual operacional](../../docs/HOMOLOGACAO_OPERACIONAL.md). O seed local foi executado em 19/12/2026; os fluxos da aplicação não foram homologados.
 
-Para popular o Atlas atual sem copiar credenciais para `.env`, execute `npm run seed:local` e use a página temporária em `127.0.0.1:3039`. A rota local recebe o comando e chama o seed com a URI e a senha de teste somente em memória; encerra após sucesso. O Frontend não participa desse processo.
+Para popular o Atlas atual sem copiar credenciais para `.env`, execute `npm run seed:local` e use a página temporária em `127.0.0.1:3039`. A rota local recebe o comando e chama o seed com a URI e a senha de teste somente em memória; encerra após sucesso. O Frontend não participa desse processo. Na máquina local com inspeção TLS, o processo filho usa os certificados confiáveis do sistema via `--use-system-ca`; a validação TLS permanece ativa. O campo `externalIds` não recebe array vazio por padrão porque o índice único esparso da coleção impede múltiplos usuários sem vínculo social nesse formato.
 
 API Express/CommonJS /v1 com persistência MongoDB/Mongoose. routes/index.js monta usuários públicos, aplica autenticação e monta conta e comércio. controller/usuarios separa sessão, cadastro/recuperação e autenticação social. controller/comercial separa recursos. Preserve autorização, propriedade, transições condicionais e ordem das rotas.
 

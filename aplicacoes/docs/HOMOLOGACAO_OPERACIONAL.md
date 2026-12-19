@@ -2,7 +2,7 @@
 
 ## Estado desta entrega
 
-O código do Backend e do Mock foi preparado. O Frontend não foi alterado e nenhum teste, seed, deploy ou acesso ao banco foi executado nesta entrega, conforme a orientação mais recente de Luiz. Portanto, nenhum registro MongoDB é declarado como populado e nenhum fluxo novo é declarado como homologado. Os artefatos derivados são [roteiros](ROTEIROS_HOMOLOGACAO.md), [central](CENTRAL_HOMOLOGACAO.html) e [manifesto](MANIFESTO_SEED_HOMOLOGACAO.json). A matriz [AJ01](AJ01_TELAS_ESTADOS.csv) contém 130 telas e 332 estados candidatos; os contratos canônicos atuais apresentam 130 caminhos e 393 passos em J01–J11 e H01. Esses números descrevem referências, não cobertura funcional comprovada.
+O código do Backend e do Mock foi preparado. O Frontend não foi alterado nesta etapa. Em 19/12/2026, o seed local foi aplicado ao banco Atlas `advogadoja`: 29 registros inseridos e o registro próprio `users/cliente-pendente` preservado; o Atlas mostrou 11 documentos em `users`. Isso confirma a população inicial, não a homologação dos fluxos da aplicação. Os artefatos derivados são [roteiros](ROTEIROS_HOMOLOGACAO.md), [central](CENTRAL_HOMOLOGACAO.html) e [manifesto](MANIFESTO_SEED_HOMOLOGACAO.json). A matriz [AJ01](AJ01_TELAS_ESTADOS.csv) contém 130 telas e 332 estados candidatos; os contratos canônicos atuais apresentam 130 caminhos e 393 passos em J01–J11 e H01. Esses números descrevem referências, não cobertura funcional comprovada.
 
 ## Preparação segura
 
@@ -86,7 +86,7 @@ Os 130 roteiros por caminho, inclusive variantes oficiais, passos, tela/estado, 
 - O painel Mock anterior ainda contém operações da base própria; somente **Análises Backend** decide pendências reais MongoDB. Não confundir as duas bases.
 - `name-review`, exclusão e demais operações administrativas sem contrato de decisão aprovado não foram adicionadas à API administrativa. A transição de OAB/acadêmico foi limitada aos estados previstos.
 - Rotas AJ01 e a referência visual V8/V9 não provam renderização real nem paridade. Sem teste de Frontend, Backend, Mock ou MongoDB nesta entrega, a cobertura funcional e visual permanece **não verificada**.
-- A população real do banco Atlas atual, a configuração da chave administrativa nos dois serviços e o deploy deste código ainda não foram efetuados. Nenhuma integração externa real deve ser configurada para a homologação.
+- A população inicial do Atlas foi concluída em 19/12/2026. A configuração da chave administrativa nos dois serviços e a publicação deste código ainda não foram verificadas. Nenhuma integração externa real deve ser configurada para a homologação.
 
 ## Substituição dos adaptadores
 

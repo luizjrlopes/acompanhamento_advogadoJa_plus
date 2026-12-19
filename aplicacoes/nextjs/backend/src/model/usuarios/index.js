@@ -4,7 +4,7 @@ const schema = new Schema(
     name: { type: String, required: true },
     homologationSeed: { type: String, select: false },
     registrationComplete: { type: Boolean, default: true },
-    externalIds: { type: [String], default: [] },
+    externalIds: { type: [String], default: undefined },
     socialVerifiedEmail: { type: String, select: false },
     socialLinkChallenge: { type: Schema.Types.Mixed, select: false },
     email: { type: String, required: true, unique: true },
