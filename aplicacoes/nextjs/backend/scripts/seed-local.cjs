@@ -31,6 +31,23 @@ async function bodyOf(req) {
   return JSON.parse(raw);
 }
 
+function failure(error) {
+  const details = String(error?.stderr || error?.message || '');
+  if (/authentication failed|bad auth|auth failed|user is not allowed/i.test(details))
+    return { code: 'atlas_auth', message: 'O Atlas recusou a autenticação ou a permissão desse usuário.' };
+  if (/ENOTFOUND|querySrv|DNS/i.test(details))
+    return { code: 'atlas_dns', message: 'Não foi possível localizar o cluster Atlas pela URI.' };
+  if (/IP access|IP address|whitelist|Server selection timed out|Could not connect|ReplicaSetNoPrimary|ETIMEDOUT/i.test(details))
+    return { code: 'atlas_network', message: 'O computador local não conseguiu alcançar o Atlas; confira o acesso de rede para o IP atual.' };
+  if (/não existe ou não contém coleções/i.test(details))
+    return { code: 'database_missing', message: 'O banco advogadoja não foi encontrado com coleções nesse cluster.' };
+  if (/ID reservado|identificador fictício já ocupado|E11000/i.test(details))
+    return { code: 'seed_conflict', message: 'Há um conflito com um registro existente; nenhum dado alheio foi substituído.' };
+  if (/banco da URI|MONGODB_URI inválida/i.test(details))
+    return { code: 'wrong_database', message: 'A URI não identifica o banco advogadoja esperado.' };
+  return { code: 'seed_error', message: 'O seed foi interrompido. Os registros próprios já inseridos podem ser preservados para uma repetição idempotente.' };
+}
+
 const server = http.createServer(async (req, res) => {
   if (!['127.0.0.1', '::ffff:127.0.0.1', '::1'].includes(req.socket.remoteAddress)) return send(res, 403, { message: 'Acesso local obrigatório' });
   if (req.method === 'GET' && req.url === '/') {
@@ -58,8 +75,10 @@ const server = http.createServer(async (req, res) => {
     });
     send(res, 200, JSON.parse(stdout));
     server.close();
-  } catch {
-    send(res, 503, { message: 'População interrompida. O seed pode ser repetido sem duplicar registros próprios.' });
+  } catch (error) {
+    const result = failure(error);
+    console.error(`Seed local interrompido: ${result.code}`);
+    send(res, 503, result);
   } finally { busy = false; }
 });
 
