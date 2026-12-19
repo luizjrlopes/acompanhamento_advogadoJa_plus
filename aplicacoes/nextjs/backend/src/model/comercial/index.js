@@ -12,6 +12,7 @@ const notification = new Schema(
 );
 const subscription = new Schema(
   {
+    homologationSeed: String,
     user: { type: oid, required: true, index: true },
     plan: String,
     status: String,
@@ -22,11 +23,13 @@ const subscription = new Schema(
   { timestamps: true },
 );
 const course = new Schema({
+  homologationSeed: String,
   name: String,
   description: String,
   modules: [String],
 });
 const office = new Schema({
+  homologationSeed: String,
   name: String,
   modality: String,
   members: [{ user: oid, name: String, role: String, joinedAt:{type:Date,default:Date.now} }],
@@ -40,6 +43,7 @@ const office = new Schema({
 });
 const request = new Schema(
   {
+    homologationSeed: String,
     client: { type: oid, required: true, index: true },
     lawyer: { type: oid, required: true, index: true },
     office: {type:oid,index:true}, assignee:{type:oid,index:true}, queued:{type:Boolean,default:false},
@@ -69,7 +73,7 @@ module.exports = {
   Office: model("Office", office),
   Request: model("Request", request),
 };
-const operation = new Schema({user:{type:oid,required:true,index:true},type:{type:String,required:true},data:{type:Schema.Types.Mixed,required:true},status:{type:String,default:'pendente'}},{timestamps:true});
+const operation = new Schema({homologationSeed:String,user:{type:oid,required:true,index:true},type:{type:String,required:true},data:{type:Schema.Types.Mixed,required:true},status:{type:String,default:'pendente'}},{timestamps:true});
 operation.index({user:1,type:1,status:1});
 operation.index({user:1,type:1,'data.courseId':1},{unique:true,partialFilterExpression:{type:'course-progress'}});
 module.exports.Operation=model('Operation',operation);

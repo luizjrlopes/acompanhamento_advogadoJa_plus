@@ -3,7 +3,12 @@
   "private": true,
   "scripts": {
     "start": "node src/index.js",
-    "dev": "nodemon src/index.js"
+    "dev": "nodemon src/index.js",
+    "seed:homologacao": "node scripts/homologacao.cjs seed",
+    "seed:verificar": "node scripts/homologacao.cjs verify",
+    "seed:status": "node scripts/homologacao.cjs status",
+    "seed:reset:jornada": "node scripts/homologacao.cjs reset-journey",
+    "seed:reset:all": "node scripts/homologacao.cjs reset-all"
   },
   "dependencies": {
     "express": "5.x",

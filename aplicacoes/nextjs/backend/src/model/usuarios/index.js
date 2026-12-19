@@ -2,6 +2,7 @@ const { Schema, model } = require("mongoose");
 const schema = new Schema(
   {
     name: { type: String, required: true },
+    homologationSeed: { type: String, select: false },
     registrationComplete: { type: Boolean, default: true },
     externalIds: { type: [String], default: [] },
     socialVerifiedEmail: { type: String, select: false },
@@ -80,6 +81,7 @@ const legalDocumentSchema = new Schema({
 });
 legalDocumentSchema.index({profile:1,kind:1,version:1},{unique:true});
 const userConsentSchema = new Schema({
+  homologationSeed: String,
   user: { type: Schema.Types.ObjectId, ref:'User', required:true },
   profile: { type:String, enum:['Cliente','Advogado'], required:true },
   terms: { version:{type:String,required:true}, at:{type:Date,required:true} },

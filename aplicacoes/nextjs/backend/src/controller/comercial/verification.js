@@ -5,7 +5,11 @@ exports.submitVerification=async(req,res)=>{const k=verificationKind(req),b=req.
 exports.refreshVerification=async(req,res)=>{
  const k=verificationKind(req);
  const op=await Operation.findOne({user:req.user.id,type:k,status:'pendente'}).sort({createdAt:-1});
- need(op,'Nenhuma análise pendente',404);
+ if(!op){
+  const latest=await Operation.findOne({user:req.user.id,type:k}).sort({createdAt:-1});
+  need(latest,'Nenhuma análise encontrada',404);
+  return res.json({status:latest.status});
+ }
  const d=op.data;
  const result=k==='oab'?await oab({number:d.number,uf:d.uf,scenario:process.env.MOCK_OAB_SCENARIO||'pending'}):await academic({institution:d.institution,enrollment:d.enrollment,scenario:process.env.MOCK_ACADEMIC_SCENARIO||'pending'});
  need(result.simulated===true&&['pending','approved','rejected'].includes(result.status),'Resposta de verificação inválida',503);

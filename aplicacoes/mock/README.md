@@ -1,5 +1,9 @@
 # Mock — AdvogadoJá Plus V1
 
+## Operações administrativas do Backend
+
+O painel preservado recebeu **Análises Backend** para OAB e acadêmico reais via API de serviço protegida e **Caixa de testes** para links emitidos pelos adaptadores simulados. O Mock não acessa MongoDB diretamente. Configuração e limitações em [manual operacional](../docs/HOMOLOGACAO_OPERACIONAL.md). Esta entrega não executou testes nem deploy por instrução do usuário.
+
 O Mock simula integrações externas consumidas pelo Backend. src/integrations.cjs aplica chave privada antes de montar identidade, e-mail, mapas e verificações. Google/Apple cobrem primeiro acesso, retorno, e-mail coincidente, atributos ausentes, relay Apple, não verificado, cancelamento e falha. Produção real recusa a identidade simulada.
 
 src/domain.cjs preserva instância única de persistência, sessões e eventos. src/domain/ organiza conta, onboarding, profissionais, solicitações, disponibilidade, faturamento, escritório, cursos e verificações. src/legal-documents.json espelha os textos v0.1 aprovados. O painel existente permanece protegido e usa a API única, preservando IDs e estados.

@@ -24,8 +24,10 @@ app.get(['/painel','/painel/','/painel/index.html','/painel/central.html'],panel
  const html=require('node:fs').readFileSync(path.join(__dirname,'../public/painel/index.html'),'utf8').replace('__MOCK_FRONTEND_ORIGIN__',JSON.stringify(origin).replaceAll('<','\\u003c'));
  return res.type('html').send(html);
 });
-for(const asset of ['projecao.js','app.js'])app.get('/painel/'+asset,panelAuth,(_req,res)=>res.sendFile(path.join(__dirname,'../public/painel',asset)));
+for(const asset of ['projecao.js','app.js','admin-backend.js'])app.get('/painel/'+asset,panelAuth,(_req,res)=>res.sendFile(path.join(__dirname,'../public/painel',asset)));
 app.use('/admin',(req,res,next)=>{res.set('Cache-Control','no-store');if(!equal(req.headers['x-admin-key'],admin))return res.status(403).json({message:'Acesso negado'});next();});
+app.get('/admin/outbox',(_req,res)=>res.json(require('./integrations/mail.cjs').outbox.slice(-100).reverse()));
+app.use('/admin/backend',require('./backendAdmin.cjs'));
 app.get('/admin/state',async(_req,res,next)=>{try{res.json(await domain.adminSnapshot());}catch(e){next(e);}});
 app.post('/admin/migrate',async(req,res,next)=>{try{res.json(await domain.migrateLegacy(req.body));}catch(e){next(e);}});
 app.post('/admin/action',async(req,res,next)=>{try{res.json(await domain.adminActAs(req.body));}catch(e){next(e);}});
