@@ -3,15 +3,7 @@ import styled from 'styled-components';
 import {Button,Card,Content,Frame} from './forms';
 export const EntryFrame = styled(Frame)`
   > header { justify-content: flex-start; padding: 10px var(--entry-gutter); }
-  > h1 {
-    display: flex;
-    align-items: center;
-    min-height: 40px;
-    padding: 9px var(--entry-gutter);
-    font-size: var(--entry-title-size);
-    line-height: var(--entry-title-line);
-    text-align: start;
-  }
+
 `;
 
 export const EntryContent = styled(Content)`

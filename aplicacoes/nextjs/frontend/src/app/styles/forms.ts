@@ -1,11 +1,11 @@
 'use client';
 import styled from 'styled-components';
 export const Frame=styled.div`min-height:100dvh;display:flex;flex-direction:column;`;
-export const Title=styled.h1`font-size:var(--title-size);padding:16px;text-align:center;background:var(--surface);border-bottom:1px solid var(--border);`;
-export const Content=styled.main`width:100%;max-width:var(--main-width,640px);margin:0 auto;padding:var(--main-y) var(--main-x);display:grid;gap:var(--section-gap);min-width:0;`;
-export const Card=styled.section`background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);padding:var(--card-padding);display:grid;gap:var(--element-gap);`;
-export const Form=styled.form`display:grid;gap:14px;`;
-export const Field=styled.label`display:grid;gap:6px;font-size:14px;`;
+export const Title=styled.h1`width:100%;min-height:40px;display:flex;align-items:center;flex-shrink:0;padding:9px 18px;font-size:var(--title-size);font-weight:700;line-height:19px;text-align:start;overflow-wrap:anywhere;color:var(--navy);background:var(--surface);border-bottom:1px solid #dbe3ee;`;
+export const Content=styled.main`width:100%;max-width:var(--main-width,640px);margin:0 auto;padding:var(--main-y) var(--main-x);display:grid;grid-template-columns:minmax(0,1fr);gap:var(--section-gap);min-width:0;overflow-wrap:anywhere;`;
+export const Card=styled.section`background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);padding:var(--card-padding);display:grid;grid-template-columns:minmax(0,1fr);gap:var(--element-gap);min-width:0;`;
+export const Form=styled.form`display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:14px;`;
+export const Field=styled.label`display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:6px;font-size:14px;`;
 export const Input=styled.input`width:100%;min-height:var(--control-height);border:1px solid var(--input-border);border-radius:var(--radius-control);padding:10px 12px;background:var(--surface);color:var(--navy);`;
 export const Select=styled.select`width:100%;min-height:var(--control-height);border:1px solid var(--input-border);border-radius:var(--radius-control);padding:10px;background:var(--surface);`;
 export const Button=styled.button`min-height:var(--control-height);padding:12px 16px;border-radius:var(--radius-control);border:1px solid var(--navy);background:var(--navy);color:var(--surface);font-weight:700;`;

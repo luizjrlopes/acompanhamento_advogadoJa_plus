@@ -6,7 +6,7 @@ export const GlobalStyle=createGlobalStyle`
  --border:#dbe2eb;--input-border:#cbd5e1;--muted:#667085;--danger:#9d2525;--focus:#397ec8;--drawer-divider:#ffffff24;
  --radius-card:12px;--radius-control:8px;--radius-entry-card:18px;--radius-entry-control:12px;
  --control-height:48px;--entry-control-height:54px;--header-height:64px;--header-pad-x:16px;--header-pad-y:12px;--map-height:240px;
- --title-size:18px;--entry-heading-size:27px;--entry-title-size:13px;--entry-title-line:19px;
+ --title-size:13px;--entry-heading-size:27px;--entry-title-size:13px;--entry-title-line:19px;
  --entry-width:676px;--entry-gutter:18px;--entry-top:20px;--entry-top-large:40px;--entry-card-padding:18px;--entry-card-padding-large:24px;--entry-actions-gap:12px;
  --main-x:16px;--main-y:20px;--section-gap:24px;--element-gap:12px;--card-padding:16px;
 }
