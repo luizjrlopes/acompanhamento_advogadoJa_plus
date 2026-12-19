@@ -29,13 +29,13 @@ Inventário anterior (não é prova de implementação nem schema atual; conferi
 | PATCH | /v1/office | name,modality,distribution | Office ou null | Advogado |
 | POST | /v1/office/create | name,modality | Office | Advogado/elegível |
 
-Toda mutação: validar entrada, autorização, titularidade, pré-condição e concorrência no servidor; documentar resposta e erros realmente retornados. Atualizar ambas as APIs e consumidores juntos.
+Toda mutação: validar entrada, autorização, titularidade, pré-condição e concorrência no servidor; documentar resposta e erros realmente retornados. Atualizar contratos do Backend e consumidores juntos; não duplicar regras de negócio no Mock.
 
 ## Referência visual e rastreabilidade
 IDs: office_create, office_created, office_data, office_edit, office_home, office_link, office_saved. Estados e caminhos em `referencias/AJ-18.json`. Consultar somente os IDs necessários em `prototipo/` e o mapeamento candidato existente; não converter HTML.
 
 ## Regras vinculadas
-`referencias/AJ-18.json` contém os registros integrais das decisões Q052, Q072, Q073, Q075, Q077, Q078 (incluindo notas/provisoriedade), extraídos do questionário. Q094–096 têm adendo de topologia em API_DUPLA.md; não restaurar arquitetura antiga. Conflitos: consultar a fonte normativa e registrar, não improvisar.
+`referencias/AJ-18.json` contém os registros integrais das decisões Q052, Q072, Q073, Q075, Q077, Q078 (incluindo notas/provisoriedade), extraídos do questionário. Q094–096 são históricos quanto à topologia; aplicar DEC-V9-02/04/05/06/08/11. Conflitos: consultar a fonte normativa e registrar, não improvisar.
 
 ## Testes e aceite
 - [ ] AJ-18-T01: Dois escritórios concorrentes não geram dois vínculos.
@@ -44,3 +44,6 @@ IDs: office_create, office_created, office_data, office_edit, office_home, offic
 - [ ] AJ-18-T04: histórico de mudança.
 
 Execute os gates específicos em `testes/GATES.md`; registre esperado/obtido, comando, resultado e artefato. Atualize `FILA.json`, `aplicacoes/docs/CHECKLIST_CONCLUSAO.md` e `evidencias/AJ-18.md`. Faça commit pequeno; não marcar concluído se faltar código.
+
+
+**Decisões V9 vinculadas:** DEC-V9-03, DEC-V9-11. Consultar a projeção atualizada em `data/central_execucao/referencias/AJ-18.json`.

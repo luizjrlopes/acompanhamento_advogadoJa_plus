@@ -8,7 +8,7 @@ Consulte [MIGRACAO_V2.md](../MIGRACAO_V2.md). Use os caminhos de `data/index.jso
 Primeira etapa visual. Manter data.json único, navegador somente leitura, todas as telas como seções com subseções colapsáveis e numeração automática sem símbolos Markdown. Consolidar padrões compartilhados e referenciar por tela. Preencher antecipadamente com fontes existentes; distinguir aprovado, identificado e pendente. Documentar identificação, herança, main, textos, particularidades, responsividade, estados e aceite. Não inventar especificações.
 
 ## Fase atual
-Consultar [AGENTS.md](AGENTS.md) e [regras gerais](../AGENTS.md). Trabalho por tela ou jornada; homologação com Protótipo e Frontend + Mock. Backend opcional e integração real futura; Flutter suspenso. Acompanhar em `../central_execucao/JORNADAS.json`.
+Consultar [AGENTS.md](AGENTS.md) e [regras gerais](../AGENTS.md). Trabalho por tela ou jornada; homologação com Protótipo e Frontend + Mock. Frontend Next.js e Backend Node.js com MongoDB real; Mock auxiliar consome APIs normais do Backend, sem persistência paralela do domínio ou rotas exclusivas de reset; Flutter suspenso. Acompanhar em `../central_execucao/JORNADAS.json`.
 
 ## Conteúdo dirigido por JSON
 `data.json` é a fonte textual: `padroes_compartilhados` e `telas` aceitam seções e subseções recursivas com `title`, `content` e `children` (ou os nomes equivalentes previstos pelo motor). IDs estáveis referenciam padrões; a navegação, numeração e contagens são geradas a partir dos dados. Uma tela é adicionada atualizando o JSON; não é necessário alterar o motor. Identificação na referência e aprovação são situações distintas.

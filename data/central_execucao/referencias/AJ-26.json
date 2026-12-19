@@ -1,7 +1,7 @@
 {
   "item": "AJ-26",
   "fonte": "controle/04_Questionario/data.json",
-  "hash_questionario": "242ee959d0df52858fa845119dad0b6ba63d651d0a21262727bb41cad4e75005",
+  "hash_questionario": "d9acc1b3b644b74add516b28e5c56570948beadb6c0e6d27877a9eab4e5712f8",
   "decisoes": {
     "Q094": [
       {
@@ -35,24 +35,51 @@
         "category": "arquitetura",
         "title": "React Mock e API Node",
         "status": "approved",
-        "date": "2026-12-12",
+        "date": "2026-12-19",
         "sourceRefs": [
           "Q095",
-          "Aprovação em conversa de 2026-12-12"
+          "Aprovação em conversa de 2026-12-12",
+          "QV9-05"
         ],
         "scopes": [
           "geral"
         ],
-        "decision": "Aplicação React/Next única; Mock/API por configuração, contratos TypeScript comuns e integração progressiva por módulo.",
+        "decision": "Frontend Next.js usa Backend Node e MongoDB reais. Mock separado consome APIs normais para assistência multiator e operações administrativas, além de simular serviços externos.",
         "rules": [
-          "Mock simula regras e ações de outros atores/eventos externos; separar dados, regras, eventos, cenários e painel central exclusivo de desenvolvimento/testes. Selecionar ator, registro e evento; rastrear origem/transição; notificações e estado compartilhado consistentes. Pagamento, OAB, convite, estudante e vencimento simuláveis. Impedir Mock/painel em produção.",
-          "Aplicar DEC-ARQ-001/002/003/004 e política de testes; preservar padrão visual; HTML simulado, React/Node/MongoDB e Flutter/Firebase com validação autoritativa e economia de operações."
+          "Não duplicar regras, dados operacionais ou estados do produto no Mock.",
+          "Não acessar MongoDB diretamente nem criar rotas artificiais de teste/reset.",
+          "Impedir acesso ao Mock em produção; respeitar autenticação e autorização.",
+          "Preservar contratos comuns e adaptadores de serviços externos."
         ],
         "acceptance": [
-          "Testar cliente envia e advogado específico aceita/recusa, pagamento, validações, convites, rastreabilidade, troca de adaptador e bloqueio em produção."
+          "Testar jornadas reais e assistidas, persistência e autorização; verificar bloqueio em produção."
         ],
-        "notes": "Implementação e testes funcionais pendentes.",
-        "provisional": false
+        "notes": "Implementação e testes funcionais pendentes.\nRevisão V9: DEC-V9-05; implementação não comprovada.",
+        "provisional": false,
+        "historico_v9_anterior": {
+          "id": "DEC-ARQ-006",
+          "category": "arquitetura",
+          "title": "React Mock e API Node",
+          "status": "approved",
+          "date": "2026-12-12",
+          "sourceRefs": [
+            "Q095",
+            "Aprovação em conversa de 2026-12-12"
+          ],
+          "scopes": [
+            "geral"
+          ],
+          "decision": "Aplicação React/Next única; Mock/API por configuração, contratos TypeScript comuns e integração progressiva por módulo.",
+          "rules": [
+            "Mock simula regras e ações de outros atores/eventos externos; separar dados, regras, eventos, cenários e painel central exclusivo de desenvolvimento/testes. Selecionar ator, registro e evento; rastrear origem/transição; notificações e estado compartilhado consistentes. Pagamento, OAB, convite, estudante e vencimento simuláveis. Impedir Mock/painel em produção.",
+            "Aplicar DEC-ARQ-001/002/003/004 e política de testes; preservar padrão visual; HTML simulado, React/Node/MongoDB e Flutter/Firebase com validação autoritativa e economia de operações."
+          ],
+          "acceptance": [
+            "Testar cliente envia e advogado específico aceita/recusa, pagamento, validações, convites, rastreabilidade, troca de adaptador e bloqueio em produção."
+          ],
+          "notes": "Implementação e testes funcionais pendentes.",
+          "provisional": false
+        }
       }
     ],
     "Q096": [
@@ -87,24 +114,353 @@
         "category": "arquitetura",
         "title": "Equivalência automatizada",
         "status": "approved",
-        "date": "2026-12-12",
+        "date": "2026-12-19",
         "sourceRefs": [
           "Q097",
-          "Aprovação em conversa de 2026-12-12"
+          "Aprovação em conversa de 2026-12-12",
+          "QV9-12"
         ],
         "scopes": [
           "geral"
         ],
-        "decision": "HTML como referência visual e comportamental; IDs comuns, especificação central e motores independentes.",
+        "decision": "Conciliação progressiva HTML/JSON e Next.js, sem precedência visual automática; IDs comuns e componentes conceitualmente alinhados.",
         "rules": [
-          "Mesmos cenários fictícios, eventos e jornadas; capturas nas mesmas resoluções, tolerâncias justificadas; evidências, divergências e regressões centralizadas no Controle. Ferramentas e tolerâncias a definir.",
-          "Aplicar DEC-ARQ-001/002/003/004 e política de testes; preservar padrão visual; HTML simulado, React/Node/MongoDB e Flutter/Firebase com validação autoritativa e economia de operações."
+          "Comparar componentes compartilhados e telas efetivamente renderizadas antes de aprovar mudanças.",
+          "Preservar referências até aprovação; manter evidências e critérios comuns.",
+          "Ferramentas e tolerâncias permanecem a definir."
         ],
         "acceptance": [
           "Comparar IDs, resultados funcionais, capturas e evidências; falha de paridade impede homologação."
         ],
-        "notes": "Implementação e testes funcionais pendentes.",
-        "provisional": false
+        "notes": "Implementação e testes funcionais pendentes.\nRevisão V9: DEC-V9-12; implementação não comprovada.",
+        "provisional": false,
+        "historico_v9_anterior": {
+          "id": "DEC-ARQ-008",
+          "category": "arquitetura",
+          "title": "Equivalência automatizada",
+          "status": "approved",
+          "date": "2026-12-12",
+          "sourceRefs": [
+            "Q097",
+            "Aprovação em conversa de 2026-12-12"
+          ],
+          "scopes": [
+            "geral"
+          ],
+          "decision": "HTML como referência visual e comportamental; IDs comuns, especificação central e motores independentes.",
+          "rules": [
+            "Mesmos cenários fictícios, eventos e jornadas; capturas nas mesmas resoluções, tolerâncias justificadas; evidências, divergências e regressões centralizadas no Controle. Ferramentas e tolerâncias a definir.",
+            "Aplicar DEC-ARQ-001/002/003/004 e política de testes; preservar padrão visual; HTML simulado, React/Node/MongoDB e Flutter/Firebase com validação autoritativa e economia de operações."
+          ],
+          "acceptance": [
+            "Comparar IDs, resultados funcionais, capturas e evidências; falha de paridade impede homologação."
+          ],
+          "notes": "Implementação e testes funcionais pendentes.",
+          "provisional": false
+        }
+      }
+    ],
+    "QV9-02": [
+      {
+        "id": "DEC-V9-02",
+        "category": "arquitetura",
+        "title": "Arquitetura definitiva e ambientes isolados (C)",
+        "status": "approved",
+        "date": "2026-12-19",
+        "sourceRefs": [
+          "QV9-02",
+          "AdvogadoJa_V9_Definicoes_01_a_15.md"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Frontend Next.js, Backend Node.js e MongoDB com persistência real constituem a arquitetura preparada para produção. O Mock é uma aplicação auxiliar temporária para integrações externas, operações administrativas e assistência aos testes. Separar homologação e produção, incluindo configuração, credenciais e dados.",
+        "rules": [
+          "O usuário que recebe o endereço do Frontend deve poder utilizar o produto normalmente, sem conhecer o Mock. Cadastro, autenticação, onboarding, validações, interações e persistência devem seguir os fluxos normais. A substituição futura das integrações externas e da interface administrativa não deve exigir reconstrução do produto."
+        ],
+        "acceptance": [
+          "um novo usuário consegue percorrer as jornadas aplicáveis sem atalhos de teste; controles de homologação não aparecem no Frontend; dados e credenciais dos ambientes não se misturam."
+        ],
+        "notes": "Deliberação final V9. Implementação e homologação pendentes.",
+        "relatedDecisions": [
+          "DEC-ARQ-002"
+        ]
+      },
+      {
+        "id": "DEC-ARQ-002",
+        "category": "arquitetura",
+        "title": "Três implementações e estratégia por tecnologia",
+        "status": "approved",
+        "date": "2026-12-19",
+        "sourceRefs": [
+          "Aprovação em conversa de 2026-12-11",
+          "QV9-02"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Next.js/Node/MongoDB constitui a arquitetura funcional preparada para produção, com homologação isolada. HTML/JSON preservado como referência em conciliação; Flutter/Firebase permanece estratégia futura, sem reconstrução obrigatória do produto.",
+        "rules": [
+          "Cada nova decisão deve declarar regra comum e estratégia apropriada para cada uma das três tecnologias, considerando custo, desempenho, segurança, escala e manutenção.",
+          "HTML/JSON/JS: contrato declarativo, motores independentes, simulação e dados locais. React/Node/MongoDB: componentes, estado, APIs e persistência próprios. Flutter/Firebase: widgets, estado, serviços e persistência próprios.",
+          "Não duplicar regras comuns nem forçar uma biblioteca ou formato de implementação nas três plataformas.",
+          "Priorizar a aplicação funcional e conciliar HTML/JSON conforme DEC-V9-12."
+        ],
+        "acceptance": [
+          "Definir critérios de aceite comuns por tela, estado, contexto e resolução; registrar evidência de cada plataforma separadamente."
+        ],
+        "notes": "Estratégias de cenários, Mock/API, Firebase e paridade: DEC-ARQ-005 a 008. Biblioteca de estado, fornecedor de mapas, ferramentas e parâmetros técnicos específicos permanecem pendentes.\nRevisão V9: DEC-V9-02; implementação não comprovada.",
+        "historico_v9_anterior": {
+          "id": "DEC-ARQ-002",
+          "category": "arquitetura",
+          "title": "Três implementações e estratégia por tecnologia",
+          "status": "approved",
+          "date": "2026-12-11",
+          "sourceRefs": [
+            "Aprovação em conversa de 2026-12-11"
+          ],
+          "scopes": [
+            "geral"
+          ],
+          "decision": "Manter HTML/JSON/JavaScript, React/Node/MongoDB e Flutter/Firebase como implementações independentes, com mesma definição de produto, design e estados; protótipos servirão de base para a produção.",
+          "rules": [
+            "Cada nova decisão deve declarar regra comum e estratégia apropriada para cada uma das três tecnologias, considerando custo, desempenho, segurança, escala e manutenção.",
+            "HTML/JSON/JS: contrato declarativo, motores independentes, simulação e dados locais. React/Node/MongoDB: componentes, estado, APIs e persistência próprios. Flutter/Firebase: widgets, estado, serviços e persistência próprios.",
+            "Não duplicar regras comuns nem forçar uma biblioteca ou formato de implementação nas três plataformas."
+          ],
+          "acceptance": [
+            "Definir critérios de aceite comuns por tela, estado, contexto e resolução; registrar evidência de cada plataforma separadamente."
+          ],
+          "notes": "Estratégias de cenários, Mock/API, Firebase e paridade: DEC-ARQ-005 a 008. Biblioteca de estado, fornecedor de mapas, ferramentas e parâmetros técnicos específicos permanecem pendentes."
+        }
+      }
+    ],
+    "QV9-03": [
+      {
+        "id": "DEC-V9-03",
+        "category": "dados",
+        "title": "População inicial fictícia e realista (definição personalizada)",
+        "status": "approved",
+        "date": "2026-12-19",
+        "sourceRefs": [
+          "QV9-03",
+          "AdvogadoJa_V9_Definicoes_01_a_15.md"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Criar uma população coerente de usuários e entidades persistidos no MongoDB. Não limitar a base às contas usadas pelo responsável pelos testes. Aproveitar preferencialmente os nomes e personagens já apresentados nas telas, inclusive os advogados da Home do Cliente. Preservar registros existentes adequados e substituir ou complementar os demais conforme necessário.",
+        "rules": [
+          "- Utilizar nomes e sobrenomes plausíveis, sem rótulos visíveis como “Advogado Teste 01”.\n- Todos os profissionais exibidos devem possuir registros reais no banco de homologação, mesmo que nunca façam login.\n- Preencher perfis, fotos adequadas, OAB fictícia, especialidades, localização, disponibilidade e demais atributos previstos.\n- Manter relações coerentes entre clientes, advogados, escritórios, planos, solicitações, atendimentos, avaliações e históricos, conforme o modelo aprovado.\n- Dados pessoais devem ser fictícios; não copiar dados pessoais reais para simular realismo. Credenciais e chaves continuam protegidas.\n- Frontend consulta o Backend; não manter listas paralelas fixas de profissionais.\n- Identificar inequivocamente os integrantes da população inicial para permitir o reset restrito da questão 06. Novos cadastros não integram automaticamente essa população."
+        ],
+        "acceptance": [
+          "abrir um profissional da Home apresenta seu perfil persistido e permite interações reais; as relações são consistentes; nomes e dados visíveis parecem naturais; usuários novos coexistem com a população inicial."
+        ],
+        "notes": "Deliberação final V9. Implementação e homologação pendentes.",
+        "relatedDecisions": []
+      }
+    ],
+    "QV9-04": [
+      {
+        "id": "DEC-V9-04",
+        "category": "arquitetura",
+        "title": "Mock ampliado (B)",
+        "status": "approved",
+        "date": "2026-12-19",
+        "sourceRefs": [
+          "QV9-04",
+          "AdvogadoJa_V9_Definicoes_01_a_15.md"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "O Mock simula serviços externos (por exemplo, pagamentos, e-mails e Google), executa operações administrativas temporárias e permite representar participantes de jornadas para facilitar testes. A assistência não substitui a homologação completa entre usuários reais do Frontend.",
+        "rules": [
+          "A ampliação não autoriza duplicar o produto dentro do Mock, criar regras de negócio alternativas ou falsificar resultados locais. As ações que afetam o produto devem passar pelo Backend."
+        ],
+        "acceptance": [
+          "uma ação assistida produz o mesmo efeito de negócio e persistência que a ação equivalente normal, respeitando autorização e validação."
+        ],
+        "notes": "Deliberação final V9. Implementação e homologação pendentes.",
+        "relatedDecisions": []
+      }
+    ],
+    "QV9-05": [
+      {
+        "id": "DEC-V9-05",
+        "category": "api",
+        "title": "Mock como consumidor das APIs do Backend (definição personalizada)",
+        "status": "approved",
+        "date": "2026-12-19",
+        "sourceRefs": [
+          "QV9-05",
+          "AdvogadoJa_V9_Definicoes_01_a_15.md"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "A camada de assistência fica no Mock. Ele consulta registros existentes, permite escolher o participante representado e executa requisições necessárias às jornadas usando as APIs normais do Backend. Não acessa diretamente o MongoDB, não mantém uma base operacional paralela e não exige rotas exclusivas para simular ações dos usuários.",
+        "rules": [
+          "Exemplo:\n1. Um cliente entra normalmente no Frontend e solicita contato a um advogado da Home.\n2. O Backend persiste a solicitação.\n3. O Mock consulta a solicitação pela API e permite representar o advogado.\n4. O operador aceita a solicitação pelo Mock usando a operação normal correspondente.\n5. O Backend aplica as regras, persiste a mudança e o Frontend apresenta o novo estado e os contatos conforme as permissões aprovadas.",
+          "Não presumir que a atualização precisa ser por WebSocket: verificar o mecanismo existente e a necessidade real. A autenticação e a representação do participante devem respeitar os contratos e permissões do Backend; não contornar autorização."
+        ],
+        "acceptance": [
+          "o fluxo funciona com registros existentes e novos usuários; o Mock não precisa reproduzir todas as telas do produto; a mudança é observável no Frontend e no banco."
+        ],
+        "notes": "Deliberação final V9. Implementação e homologação pendentes.",
+        "relatedDecisions": [
+          "DEC-ARQ-006"
+        ]
+      },
+      {
+        "id": "DEC-ARQ-006",
+        "category": "arquitetura",
+        "title": "React Mock e API Node",
+        "status": "approved",
+        "date": "2026-12-19",
+        "sourceRefs": [
+          "Q095",
+          "Aprovação em conversa de 2026-12-12",
+          "QV9-05"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Frontend Next.js usa Backend Node e MongoDB reais. Mock separado consome APIs normais para assistência multiator e operações administrativas, além de simular serviços externos.",
+        "rules": [
+          "Não duplicar regras, dados operacionais ou estados do produto no Mock.",
+          "Não acessar MongoDB diretamente nem criar rotas artificiais de teste/reset.",
+          "Impedir acesso ao Mock em produção; respeitar autenticação e autorização.",
+          "Preservar contratos comuns e adaptadores de serviços externos."
+        ],
+        "acceptance": [
+          "Testar jornadas reais e assistidas, persistência e autorização; verificar bloqueio em produção."
+        ],
+        "notes": "Implementação e testes funcionais pendentes.\nRevisão V9: DEC-V9-05; implementação não comprovada.",
+        "provisional": false,
+        "historico_v9_anterior": {
+          "id": "DEC-ARQ-006",
+          "category": "arquitetura",
+          "title": "React Mock e API Node",
+          "status": "approved",
+          "date": "2026-12-12",
+          "sourceRefs": [
+            "Q095",
+            "Aprovação em conversa de 2026-12-12"
+          ],
+          "scopes": [
+            "geral"
+          ],
+          "decision": "Aplicação React/Next única; Mock/API por configuração, contratos TypeScript comuns e integração progressiva por módulo.",
+          "rules": [
+            "Mock simula regras e ações de outros atores/eventos externos; separar dados, regras, eventos, cenários e painel central exclusivo de desenvolvimento/testes. Selecionar ator, registro e evento; rastrear origem/transição; notificações e estado compartilhado consistentes. Pagamento, OAB, convite, estudante e vencimento simuláveis. Impedir Mock/painel em produção.",
+            "Aplicar DEC-ARQ-001/002/003/004 e política de testes; preservar padrão visual; HTML simulado, React/Node/MongoDB e Flutter/Firebase com validação autoritativa e economia de operações."
+          ],
+          "acceptance": [
+            "Testar cliente envia e advogado específico aceita/recusa, pagamento, validações, convites, rastreabilidade, troca de adaptador e bloqueio em produção."
+          ],
+          "notes": "Implementação e testes funcionais pendentes.",
+          "provisional": false
+        }
+      }
+    ],
+    "QV9-06": [
+      {
+        "id": "DEC-V9-06",
+        "category": "dados",
+        "title": "Restauração individual coordenada pelo Mock (definição personalizada)",
+        "status": "approved",
+        "date": "2026-12-19",
+        "sourceRefs": [
+          "QV9-06",
+          "AdvogadoJa_V9_Definicoes_01_a_15.md"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Cada integrante da população inicial terá no Mock um botão “Restaurar estado inicial”. O Mock preserva uma referência dos dados originais e coordena consultas e atualizações pelas APIs normais do Backend. Para o Backend, são operações usuais de atualização, não uma nova regra de negócio.",
+        "rules": [
+          "- Restaurar os valores originais, mantendo os IDs dos registros quando suportado pelos contratos.\n- Estado inicial não significa necessariamente vazio: preservar o histórico e os relacionamentos que já existiam na referência original.\n- Tratar os relacionamentos afetados sem sobrescrever indiscriminadamente dados de terceiros.\n- Somente usuários da população inicial podem ser resetados. Usuários cadastrados posteriormente podem aparecer no Mock e participar de operações, mas não recebem essa funcionalidade.\n- Não criar endpoint de reset, estados artificiais, acesso direto ao banco ou lógica específica de restauração no Backend.\n- Não foi aprovada uma restauração geral da base.",
+          "**Limite técnico:** atualizações comuns podem não permitir desfazer transições irreversíveis, recriar registros com o mesmo ID ou remover relações posteriores. Inventariar a cobertura das APIs e relatar impedimentos antes de executar restaurações parciais ou destrutivas. Não contornar validações nem prometer restauração integral sem comprovação."
+        ],
+        "acceptance": [
+          "restaurar um usuário elegível por operações normais, verificar os valores e relações resultantes e comprovar que novos usuários e seus dados não foram indevidamente alterados."
+        ],
+        "notes": "Deliberação final V9. Implementação e homologação pendentes.",
+        "relatedDecisions": []
+      }
+    ],
+    "QV9-07": [
+      {
+        "id": "DEC-V9-07",
+        "category": "jornadas",
+        "title": "Cobertura das etapas de cadastro e validação (C)",
+        "status": "approved",
+        "date": "2026-12-19",
+        "sourceRefs": [
+          "QV9-07",
+          "AdvogadoJa_V9_Definicoes_01_a_15.md"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Combinar população inicial posicionada em diferentes etapas das jornadas existentes com cadastros novos realizados pelo Frontend. Distinguir cadastro incompleto, onboarding pendente, validação profissional pendente, aprovada ou rejeitada e demais estados efetivamente previstos. Não criar estados exclusivos de homologação.",
+        "rules": [],
+        "acceptance": [
+          "testar etapas isoladas com usuários preparados e percorrer jornadas completas a partir de um cadastro novo, inclusive o onboarding do advogado antes da validação da OAB."
+        ],
+        "notes": "Deliberação final V9. Implementação e homologação pendentes.",
+        "relatedDecisions": []
+      }
+    ],
+    "QV9-08": [
+      {
+        "id": "DEC-V9-08",
+        "category": "infra",
+        "title": "Duas modalidades de homologação (C)",
+        "status": "approved",
+        "date": "2026-12-19",
+        "sourceRefs": [
+          "QV9-08",
+          "AdvogadoJa_V9_Definicoes_01_a_15.md"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Permitir tanto sessões independentes do Frontend (por exemplo, navegador normal e anônimo) quanto testes assistidos pelo Mock. Ambas utilizam o mesmo Backend, MongoDB e regras de negócio.",
+        "rules": [
+          "Qualquer pessoa que receba o endereço da aplicação deve conseguir utilizá-la normalmente, sem instruções sobre o Mock. Novos usuários podem ser consultados pelo Mock, mas nunca resetados. A população inicial serve para facilitar os testes, não para limitar o produto."
+        ],
+        "acceptance": [
+          "executar solicitação e resposta entre duas sessões reais e repetir em modalidade assistida; verificar persistência, permissões e atualização das telas de ambos os participantes."
+        ],
+        "notes": "Deliberação final V9. Implementação e homologação pendentes.",
+        "relatedDecisions": []
+      }
+    ],
+    "QV9-11": [
+      {
+        "id": "DEC-V9-11",
+        "category": "api",
+        "title": "Operações administrativas necessárias às jornadas (B)",
+        "status": "approved",
+        "date": "2026-12-19",
+        "sourceRefs": [
+          "QV9-11",
+          "AdvogadoJa_V9_Definicoes_01_a_15.md"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Disponibilizar no Mock as operações administrativas previstas nas jornadas aprovadas, não apenas aprovação/rejeição de OAB e validação acadêmica. A aplicação administrativa definitiva será desenvolvida posteriormente.",
+        "rules": [
+          "Distinguir operações administrativas legítimas do produto, que devem existir no Backend quando necessárias, de endpoints artificiais de teste, que não foram autorizados. Se uma operação legítima ainda não existir, identificar o contrato e a decisão que a fundamentam antes de implementar. Não inventar funcionalidades administrativas fora das jornadas aprovadas."
+        ],
+        "acceptance": [
+          "inventário das intervenções administrativas por jornada, cobertura das APIs correspondentes e execução pelo Mock com permissões adequadas."
+        ],
+        "notes": "Deliberação final V9. Implementação e homologação pendentes.",
+        "relatedDecisions": []
       }
     ]
   },

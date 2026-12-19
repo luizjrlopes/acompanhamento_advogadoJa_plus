@@ -1,7 +1,7 @@
 {
   "item": "AJ-04",
   "fonte": "controle/04_Questionario/data.json",
-  "hash_questionario": "242ee959d0df52858fa845119dad0b6ba63d651d0a21262727bb41cad4e75005",
+  "hash_questionario": "d9acc1b3b644b74add516b28e5c56570948beadb6c0e6d27877a9eab4e5712f8",
   "decisoes": {
     "Q007": [
       {
@@ -25,7 +25,7 @@
         "acceptance": [
           "Conta com Cliente, Advogado ou ambos; acesso a Escritório e Estudante conforme elegibilidade."
         ],
-        "notes": "Campos obrigatórios definidos em DEC-CAD-001 a DEC-CAD-010. Autorização interna de escritório e contratação de IA não definidas.",
+        "notes": "Campos obrigatórios DEC-CAD-001 a DEC-CAD-010. Permissões de escritório: DEC-ESC-005 a 008; catálogo e IA: DEC-PLA-001/007 e DEC-IA-001 a 006 (provisórias).",
         "visual": "identity"
       },
       {
@@ -101,7 +101,7 @@
         "acceptance": [
           "Conta com Cliente, Advogado ou ambos; acesso a Escritório e Estudante conforme elegibilidade."
         ],
-        "notes": "Campos obrigatórios definidos em DEC-CAD-001 a DEC-CAD-010. Autorização interna de escritório e contratação de IA não definidas.",
+        "notes": "Campos obrigatórios DEC-CAD-001 a DEC-CAD-010. Permissões de escritório: DEC-ESC-005 a 008; catálogo e IA: DEC-PLA-001/007 e DEC-IA-001 a 006 (provisórias).",
         "visual": "identity"
       }
     ],
@@ -129,6 +129,205 @@
         ],
         "notes": "Implementação e testes funcionais pendentes.",
         "provisional": false
+      }
+    ],
+    "QV9-02": [
+      {
+        "id": "DEC-V9-02",
+        "category": "arquitetura",
+        "title": "Arquitetura definitiva e ambientes isolados (C)",
+        "status": "approved",
+        "date": "2026-12-19",
+        "sourceRefs": [
+          "QV9-02",
+          "AdvogadoJa_V9_Definicoes_01_a_15.md"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Frontend Next.js, Backend Node.js e MongoDB com persistência real constituem a arquitetura preparada para produção. O Mock é uma aplicação auxiliar temporária para integrações externas, operações administrativas e assistência aos testes. Separar homologação e produção, incluindo configuração, credenciais e dados.",
+        "rules": [
+          "O usuário que recebe o endereço do Frontend deve poder utilizar o produto normalmente, sem conhecer o Mock. Cadastro, autenticação, onboarding, validações, interações e persistência devem seguir os fluxos normais. A substituição futura das integrações externas e da interface administrativa não deve exigir reconstrução do produto."
+        ],
+        "acceptance": [
+          "um novo usuário consegue percorrer as jornadas aplicáveis sem atalhos de teste; controles de homologação não aparecem no Frontend; dados e credenciais dos ambientes não se misturam."
+        ],
+        "notes": "Deliberação final V9. Implementação e homologação pendentes.",
+        "relatedDecisions": [
+          "DEC-ARQ-002"
+        ]
+      },
+      {
+        "id": "DEC-ARQ-002",
+        "category": "arquitetura",
+        "title": "Três implementações e estratégia por tecnologia",
+        "status": "approved",
+        "date": "2026-12-19",
+        "sourceRefs": [
+          "Aprovação em conversa de 2026-12-11",
+          "QV9-02"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Next.js/Node/MongoDB constitui a arquitetura funcional preparada para produção, com homologação isolada. HTML/JSON preservado como referência em conciliação; Flutter/Firebase permanece estratégia futura, sem reconstrução obrigatória do produto.",
+        "rules": [
+          "Cada nova decisão deve declarar regra comum e estratégia apropriada para cada uma das três tecnologias, considerando custo, desempenho, segurança, escala e manutenção.",
+          "HTML/JSON/JS: contrato declarativo, motores independentes, simulação e dados locais. React/Node/MongoDB: componentes, estado, APIs e persistência próprios. Flutter/Firebase: widgets, estado, serviços e persistência próprios.",
+          "Não duplicar regras comuns nem forçar uma biblioteca ou formato de implementação nas três plataformas.",
+          "Priorizar a aplicação funcional e conciliar HTML/JSON conforme DEC-V9-12."
+        ],
+        "acceptance": [
+          "Definir critérios de aceite comuns por tela, estado, contexto e resolução; registrar evidência de cada plataforma separadamente."
+        ],
+        "notes": "Estratégias de cenários, Mock/API, Firebase e paridade: DEC-ARQ-005 a 008. Biblioteca de estado, fornecedor de mapas, ferramentas e parâmetros técnicos específicos permanecem pendentes.\nRevisão V9: DEC-V9-02; implementação não comprovada.",
+        "historico_v9_anterior": {
+          "id": "DEC-ARQ-002",
+          "category": "arquitetura",
+          "title": "Três implementações e estratégia por tecnologia",
+          "status": "approved",
+          "date": "2026-12-11",
+          "sourceRefs": [
+            "Aprovação em conversa de 2026-12-11"
+          ],
+          "scopes": [
+            "geral"
+          ],
+          "decision": "Manter HTML/JSON/JavaScript, React/Node/MongoDB e Flutter/Firebase como implementações independentes, com mesma definição de produto, design e estados; protótipos servirão de base para a produção.",
+          "rules": [
+            "Cada nova decisão deve declarar regra comum e estratégia apropriada para cada uma das três tecnologias, considerando custo, desempenho, segurança, escala e manutenção.",
+            "HTML/JSON/JS: contrato declarativo, motores independentes, simulação e dados locais. React/Node/MongoDB: componentes, estado, APIs e persistência próprios. Flutter/Firebase: widgets, estado, serviços e persistência próprios.",
+            "Não duplicar regras comuns nem forçar uma biblioteca ou formato de implementação nas três plataformas."
+          ],
+          "acceptance": [
+            "Definir critérios de aceite comuns por tela, estado, contexto e resolução; registrar evidência de cada plataforma separadamente."
+          ],
+          "notes": "Estratégias de cenários, Mock/API, Firebase e paridade: DEC-ARQ-005 a 008. Biblioteca de estado, fornecedor de mapas, ferramentas e parâmetros técnicos específicos permanecem pendentes."
+        }
+      }
+    ],
+    "QV9-07": [
+      {
+        "id": "DEC-V9-07",
+        "category": "jornadas",
+        "title": "Cobertura das etapas de cadastro e validação (C)",
+        "status": "approved",
+        "date": "2026-12-19",
+        "sourceRefs": [
+          "QV9-07",
+          "AdvogadoJa_V9_Definicoes_01_a_15.md"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Combinar população inicial posicionada em diferentes etapas das jornadas existentes com cadastros novos realizados pelo Frontend. Distinguir cadastro incompleto, onboarding pendente, validação profissional pendente, aprovada ou rejeitada e demais estados efetivamente previstos. Não criar estados exclusivos de homologação.",
+        "rules": [],
+        "acceptance": [
+          "testar etapas isoladas com usuários preparados e percorrer jornadas completas a partir de um cadastro novo, inclusive o onboarding do advogado antes da validação da OAB."
+        ],
+        "notes": "Deliberação final V9. Implementação e homologação pendentes.",
+        "relatedDecisions": []
+      }
+    ],
+    "QV9-14": [
+      {
+        "id": "DEC-V9-14",
+        "category": "design",
+        "title": "Preservação das decisões originais de menu e navegação (A)",
+        "status": "approved",
+        "date": "2026-12-19",
+        "sourceRefs": [
+          "QV9-14",
+          "AdvogadoJa_V9_Definicoes_01_a_15.md"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Corrigir o Next.js conforme as regras originais aprovadas de menu, ordenação, visibilidade, perfil, validação profissional e benefícios contratados. Não promover o menu atual a referência oficial por conveniência.",
+        "rules": [
+          "Recuperar as decisões aplicáveis (incluindo DEC-ID-001, DEC-NAV-003 e DEC-SEG-001) e construir matriz de visibilidade por perfil e condição. Preservar a estrutura visual aprovada. A ocultação de itens não substitui autorização no Backend."
+        ],
+        "acceptance": [
+          "comparar menus de cada perfil e condição com a matriz oficial, incluindo validação OAB e benefícios ativos; verificar acesso direto às rotas e permissões de API."
+        ],
+        "notes": "Deliberação final V9. Implementação e homologação pendentes.",
+        "relatedDecisions": [
+          "DEC-ID-001",
+          "DEC-NAV-003",
+          "DEC-SEG-001"
+        ]
+      },
+      {
+        "id": "DEC-ID-001",
+        "category": "identidade",
+        "title": "Identidade única e perfis simultâneos",
+        "status": "approved",
+        "date": "2026-12-08",
+        "sourceRefs": [
+          "Q007"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Uma identidade, com perfis Cliente e Advogado simultâneos, menu dinâmico, Escritório dentro da Área Profissional e Área Estudante independente condicionada ao plano ativo.",
+        "rules": [
+          "Uma conta, uma sessão, sem duplicação de identidade ou credenciais.",
+          "Escritório é subordinado à Área Profissional; Estudante é uma área independente por direito de acesso.",
+          "Ativar outro perfil não altera a identidade."
+        ],
+        "acceptance": [
+          "Conta com Cliente, Advogado ou ambos; acesso a Escritório e Estudante conforme elegibilidade."
+        ],
+        "notes": "Campos obrigatórios DEC-CAD-001 a DEC-CAD-010. Permissões de escritório: DEC-ESC-005 a 008; catálogo e IA: DEC-PLA-001/007 e DEC-IA-001 a 006 (provisórias).",
+        "visual": "identity"
+      },
+      {
+        "id": "DEC-NAV-003",
+        "category": "design",
+        "title": "Header contextual, sem soma de perfis",
+        "status": "approved",
+        "date": "2026-12-08",
+        "sourceRefs": [
+          "Discussão posterior à Q007.2",
+          "C01-D03"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "O header identifica a área atual: Cliente em telas Cliente, Advogado em telas profissionais e Estudante em telas acadêmicas. Não usar Cliente + Advogado como subtítulo.",
+        "rules": [
+          "Menu representa todos os acessos autorizados; header representa a tela corrente.",
+          "Estudante não aparece no onboarding de Cliente/Advogado.",
+          "Preservar cores, fundos, marca, ícones e componentes visuais existentes.",
+          "Reutilizar os headers oficiais e o Plus do componente oficial; Splash e Boas-vindas sem header de navegação. Onboarding Cliente usa variante autenticada sem menu/notificações e faixa de título; não repetir o título da faixa em localização manual e conclusão."
+        ],
+        "acceptance": [
+          "Navegar pelas três áreas, mantendo a mesma conta e Home inicial; conferir a mudança do subtítulo."
+        ],
+        "notes": "Escritório e telas compartilhadas ainda não têm rótulo aprovado. A preferência discutida para onboarding é exibir somente o perfil em ativação; não promover essa preferência a regra fechada.",
+        "visual": "header"
+      },
+      {
+        "id": "DEC-SEG-001",
+        "category": "seguranca",
+        "title": "Permissões independentes por área",
+        "status": "approved",
+        "date": "2026-12-08",
+        "sourceRefs": [
+          "Discussão posterior à Q007.2"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "O acesso e as operações dependem das permissões da respectiva área; possuir um perfil não concede todos os direitos de outra área ou de administração de escritório.",
+        "rules": [
+          "Distinguir identidade, perfil inicial, contexto atual, vínculo, plano e permissão.",
+          "Menu/header não substituem autorização da operação no sistema."
+        ],
+        "acceptance": [
+          "Verificar acesso direto não autorizado e restrição de operações internas de escritório."
+        ],
+        "notes": "Matriz sem OAB: DEC-OAB-002; vínculo exclusivo: DEC-ESC-003; gestão e permissões: DEC-ESC-005 a 008. Endpoints e regras físicas pendentes."
       }
     ]
   },

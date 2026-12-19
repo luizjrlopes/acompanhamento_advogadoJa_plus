@@ -1,7 +1,7 @@
 {
   "item": "AJ-02",
   "fonte": "controle/04_Questionario/data.json",
-  "hash_questionario": "242ee959d0df52858fa845119dad0b6ba63d651d0a21262727bb41cad4e75005",
+  "hash_questionario": "d9acc1b3b644b74add516b28e5c56570948beadb6c0e6d27877a9eab4e5712f8",
   "decisoes": {
     "Q007": [
       {
@@ -25,7 +25,7 @@
         "acceptance": [
           "Conta com Cliente, Advogado ou ambos; acesso a Escritório e Estudante conforme elegibilidade."
         ],
-        "notes": "Campos obrigatórios definidos em DEC-CAD-001 a DEC-CAD-010. Autorização interna de escritório e contratação de IA não definidas.",
+        "notes": "Campos obrigatórios DEC-CAD-001 a DEC-CAD-010. Permissões de escritório: DEC-ESC-005 a 008; catálogo e IA: DEC-PLA-001/007 e DEC-IA-001 a 006 (provisórias).",
         "visual": "identity"
       },
       {
@@ -258,7 +258,8 @@
         "date": "2026-12-08",
         "sourceRefs": [
           "Q015",
-          "C01-P05"
+          "C01-P05",
+          "C01-D12"
         ],
         "scopes": [
           "geral"
@@ -266,7 +267,8 @@
         "decision": "Mínimo de oito caracteres, sem exigências de composição e sem troca periódica obrigatória; 2FA fora da V1.",
         "rules": [
           "Permitir colar, mostrar/ocultar, usar gerenciadores e confirmar a senha.",
-          "Manter recuperação por e-mail conforme decisões de autenticação."
+          "Manter recuperação por e-mail conforme decisões de autenticação.",
+          "V1 somente e-mail e senha; preservar botões Google e Apple, separador, textos e layout, desabilitados e sem chamadas externas. Login social adiado, não autorizado nesta versão."
         ],
         "acceptance": [
           "Validar limite mínimo e confirmação; não bloquear senha válida por ausência de símbolos."
@@ -280,7 +282,7 @@
         "category": "seguranca",
         "title": "Aceites obrigatórios e versionados",
         "status": "approved",
-        "date": "2026-12-08",
+        "date": "2026-12-14",
         "sourceRefs": [
           "Q016",
           "C01-P05"
@@ -288,16 +290,38 @@
         "scopes": [
           "geral"
         ],
-        "decision": "Termos e Política de Privacidade obrigatórios; exibir cada documento em modal e registrar aceites separadamente.",
+        "decision": "Os Termos de Uso e a ciência da Política de Privacidade são obrigatórios no onboarding especializado (J03 Cliente e J05 Advogado), após autenticação e antes de concluir o onboarding. O cadastro comum J01 não exige esses aceites. Exibir os documentos específicos do perfil e registrar os aceites separadamente.",
         "rules": [
           "Botão de aceite disponível sem exigir rolagem; marcar checkbox ao aceitar.",
           "Registrar versão, data/hora e conta para cada documento.",
-          "Sem marketing, notícias ou ofertas na V1."
+          "Sem marketing, notícias ou ofertas na V1.",
+          "Aplicar após login, no onboarding correspondente ao perfil; não bloquear criação da conta."
         ],
         "acceptance": [
-          "Impedir conclusão sem ambos os aceites; verificar versões e registros separados."
+          "Permitir criar a conta sem aceites dos documentos do onboarding.",
+          "Impedir conclusão do onboarding sem ambos os aceites do perfil; verificar versões e registros separados."
         ],
-        "notes": ""
+        "notes": "Alteração expressa do usuário em 2026-12-14: os aceites foram transferidos do cadastro comum para o onboarding especializado. Preservados versionamento, registro individual e ausência de marketing na V1. Aviso de tratamento inicial de dados no cadastro permanece a detalhar; não pressupõe aceite obrigatório dos documentos. Minutas jurídicas não vigentes; implementação funcional ainda pendente.",
+        "historico_anterior": {
+          "date": "2026-12-08",
+          "decision": "Termos e Política de Privacidade obrigatórios; exibir cada documento em modal e registrar aceites separadamente.",
+          "rules": [
+            "Botão de aceite disponível sem exigir rolagem; marcar checkbox ao aceitar.",
+            "Registrar versão, data/hora e conta para cada documento.",
+            "Sem marketing, notícias ou ofertas na V1."
+          ],
+          "acceptance": [
+            "Impedir conclusão sem ambos os aceites; verificar versões e registros separados."
+          ],
+          "notes": ""
+        },
+        "questionJourneys": [
+          "J03",
+          "J05",
+          "J04",
+          "J06",
+          "J07"
+        ]
       }
     ],
     "Q017": [
@@ -371,6 +395,125 @@
           "Simular falha transitória, erro de campo e envio duplo."
         ],
         "notes": ""
+      }
+    ],
+    "QV9-03": [
+      {
+        "id": "DEC-V9-03",
+        "category": "dados",
+        "title": "População inicial fictícia e realista (definição personalizada)",
+        "status": "approved",
+        "date": "2026-12-19",
+        "sourceRefs": [
+          "QV9-03",
+          "AdvogadoJa_V9_Definicoes_01_a_15.md"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Criar uma população coerente de usuários e entidades persistidos no MongoDB. Não limitar a base às contas usadas pelo responsável pelos testes. Aproveitar preferencialmente os nomes e personagens já apresentados nas telas, inclusive os advogados da Home do Cliente. Preservar registros existentes adequados e substituir ou complementar os demais conforme necessário.",
+        "rules": [
+          "- Utilizar nomes e sobrenomes plausíveis, sem rótulos visíveis como “Advogado Teste 01”.\n- Todos os profissionais exibidos devem possuir registros reais no banco de homologação, mesmo que nunca façam login.\n- Preencher perfis, fotos adequadas, OAB fictícia, especialidades, localização, disponibilidade e demais atributos previstos.\n- Manter relações coerentes entre clientes, advogados, escritórios, planos, solicitações, atendimentos, avaliações e históricos, conforme o modelo aprovado.\n- Dados pessoais devem ser fictícios; não copiar dados pessoais reais para simular realismo. Credenciais e chaves continuam protegidas.\n- Frontend consulta o Backend; não manter listas paralelas fixas de profissionais.\n- Identificar inequivocamente os integrantes da população inicial para permitir o reset restrito da questão 06. Novos cadastros não integram automaticamente essa população."
+        ],
+        "acceptance": [
+          "abrir um profissional da Home apresenta seu perfil persistido e permite interações reais; as relações são consistentes; nomes e dados visíveis parecem naturais; usuários novos coexistem com a população inicial."
+        ],
+        "notes": "Deliberação final V9. Implementação e homologação pendentes.",
+        "relatedDecisions": []
+      }
+    ],
+    "QV9-07": [
+      {
+        "id": "DEC-V9-07",
+        "category": "jornadas",
+        "title": "Cobertura das etapas de cadastro e validação (C)",
+        "status": "approved",
+        "date": "2026-12-19",
+        "sourceRefs": [
+          "QV9-07",
+          "AdvogadoJa_V9_Definicoes_01_a_15.md"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Combinar população inicial posicionada em diferentes etapas das jornadas existentes com cadastros novos realizados pelo Frontend. Distinguir cadastro incompleto, onboarding pendente, validação profissional pendente, aprovada ou rejeitada e demais estados efetivamente previstos. Não criar estados exclusivos de homologação.",
+        "rules": [],
+        "acceptance": [
+          "testar etapas isoladas com usuários preparados e percorrer jornadas completas a partir de um cadastro novo, inclusive o onboarding do advogado antes da validação da OAB."
+        ],
+        "notes": "Deliberação final V9. Implementação e homologação pendentes.",
+        "relatedDecisions": []
+      }
+    ],
+    "QV9-15": [
+      {
+        "id": "DEC-V9-15",
+        "category": "seguranca",
+        "title": "Aceites legais durante o onboarding (A)",
+        "status": "approved",
+        "date": "2026-12-19",
+        "sourceRefs": [
+          "QV9-15",
+          "AdvogadoJa_V9_Definicoes_01_a_15.md"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Preservar DEC-CAD-009. Cadastro comum sem aceite obrigatório; após autenticação, durante o onboarding aplicável, exigir separadamente Termos de Uso e Política de Privacidade. Persistir cada aceite individualmente e de forma versionada no MongoDB.",
+        "rules": [],
+        "acceptance": [
+          "cadastro comum não exige os aceites; onboarding não é concluído sem os aceites exigidos; cada documento possui registro de aceite e versão; verificar jornadas de cliente e advogado e comportamento após novo login."
+        ],
+        "notes": "Deliberação final V9. Implementação e homologação pendentes.",
+        "relatedDecisions": [
+          "DEC-CAD-009"
+        ]
+      },
+      {
+        "id": "DEC-CAD-009",
+        "category": "seguranca",
+        "title": "Aceites obrigatórios e versionados",
+        "status": "approved",
+        "date": "2026-12-14",
+        "sourceRefs": [
+          "Q016",
+          "C01-P05"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Os Termos de Uso e a ciência da Política de Privacidade são obrigatórios no onboarding especializado (J03 Cliente e J05 Advogado), após autenticação e antes de concluir o onboarding. O cadastro comum J01 não exige esses aceites. Exibir os documentos específicos do perfil e registrar os aceites separadamente.",
+        "rules": [
+          "Botão de aceite disponível sem exigir rolagem; marcar checkbox ao aceitar.",
+          "Registrar versão, data/hora e conta para cada documento.",
+          "Sem marketing, notícias ou ofertas na V1.",
+          "Aplicar após login, no onboarding correspondente ao perfil; não bloquear criação da conta."
+        ],
+        "acceptance": [
+          "Permitir criar a conta sem aceites dos documentos do onboarding.",
+          "Impedir conclusão do onboarding sem ambos os aceites do perfil; verificar versões e registros separados."
+        ],
+        "notes": "Alteração expressa do usuário em 2026-12-14: os aceites foram transferidos do cadastro comum para o onboarding especializado. Preservados versionamento, registro individual e ausência de marketing na V1. Aviso de tratamento inicial de dados no cadastro permanece a detalhar; não pressupõe aceite obrigatório dos documentos. Minutas jurídicas não vigentes; implementação funcional ainda pendente.",
+        "historico_anterior": {
+          "date": "2026-12-08",
+          "decision": "Termos e Política de Privacidade obrigatórios; exibir cada documento em modal e registrar aceites separadamente.",
+          "rules": [
+            "Botão de aceite disponível sem exigir rolagem; marcar checkbox ao aceitar.",
+            "Registrar versão, data/hora e conta para cada documento.",
+            "Sem marketing, notícias ou ofertas na V1."
+          ],
+          "acceptance": [
+            "Impedir conclusão sem ambos os aceites; verificar versões e registros separados."
+          ],
+          "notes": ""
+        },
+        "questionJourneys": [
+          "J03",
+          "J05",
+          "J04",
+          "J06",
+          "J07"
+        ]
       }
     ]
   },

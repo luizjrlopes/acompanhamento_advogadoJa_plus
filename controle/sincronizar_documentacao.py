@@ -31,7 +31,7 @@ def sync():
   refs=[k for k in block['decisionRefs'] if k in rec];refs += [k for p in block['pageRefs'] if p not in retired for k in s['pageMeta'][p].get('decisionRefs',[])];block['decisionRefs']=uniq(refs);block['pageRefs']=[p for p in block['pageRefs'] if p not in retired]
   block['definition']='## Regras vigentes no recorte\n'+'\n'.join(summary(k,rec[k]) for k in block['decisionRefs'])+'\n\nOs detalhes, regras, critérios de aceite e pendências são consultados na seção Decisões vinculadas. Implementação e homologação são estados independentes.'
   if block['id']=='settings':block['definition']+='\nO suporte por e-mail substitui o sistema interno; as duas telas legadas estão fora dos roteiros vigentes.'
-  if block['id']=='paridade-prototipos':block['definition']+='\nHTML: cenários locais versionados. React: Mock/API por configuração e migração por módulo. Flutter: repositórios simulados/reais. Painéis multiator somente em desenvolvimento/testes; contratos e evidências comuns, motores independentes.'
+  if block['id']=='paridade-prototipos':block['definition']+='\nHTML: cenários locais versionados. Next.js: API Node e MongoDB reais; Mock auxiliar consome APIs normais. Flutter: repositórios simulados/reais. Painéis multiator somente em desenvolvimento/testes; contratos e evidências comuns, motores independentes.'
  # rebuild page projection preserving the required frontend fields
  pages={k:copy.deepcopy(m) for k,m in s['pageMeta'].items()};
  for k,m in pages.items():

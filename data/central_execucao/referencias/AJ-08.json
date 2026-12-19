@@ -1,7 +1,7 @@
 {
   "item": "AJ-08",
   "fonte": "controle/04_Questionario/data.json",
-  "hash_questionario": "242ee959d0df52858fa845119dad0b6ba63d651d0a21262727bb41cad4e75005",
+  "hash_questionario": "d9acc1b3b644b74add516b28e5c56570948beadb6c0e6d27877a9eab4e5712f8",
   "decisoes": {
     "Q020": [
       {
@@ -170,6 +170,100 @@
           "Pular etapa, bloquear criação sem validação, liberar módulo após vínculo."
         ],
         "notes": ""
+      }
+    ],
+    "QV9-07": [
+      {
+        "id": "DEC-V9-07",
+        "category": "jornadas",
+        "title": "Cobertura das etapas de cadastro e validação (C)",
+        "status": "approved",
+        "date": "2026-12-19",
+        "sourceRefs": [
+          "QV9-07",
+          "AdvogadoJa_V9_Definicoes_01_a_15.md"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Combinar população inicial posicionada em diferentes etapas das jornadas existentes com cadastros novos realizados pelo Frontend. Distinguir cadastro incompleto, onboarding pendente, validação profissional pendente, aprovada ou rejeitada e demais estados efetivamente previstos. Não criar estados exclusivos de homologação.",
+        "rules": [],
+        "acceptance": [
+          "testar etapas isoladas com usuários preparados e percorrer jornadas completas a partir de um cadastro novo, inclusive o onboarding do advogado antes da validação da OAB."
+        ],
+        "notes": "Deliberação final V9. Implementação e homologação pendentes.",
+        "relatedDecisions": []
+      }
+    ],
+    "QV9-15": [
+      {
+        "id": "DEC-V9-15",
+        "category": "seguranca",
+        "title": "Aceites legais durante o onboarding (A)",
+        "status": "approved",
+        "date": "2026-12-19",
+        "sourceRefs": [
+          "QV9-15",
+          "AdvogadoJa_V9_Definicoes_01_a_15.md"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Preservar DEC-CAD-009. Cadastro comum sem aceite obrigatório; após autenticação, durante o onboarding aplicável, exigir separadamente Termos de Uso e Política de Privacidade. Persistir cada aceite individualmente e de forma versionada no MongoDB.",
+        "rules": [],
+        "acceptance": [
+          "cadastro comum não exige os aceites; onboarding não é concluído sem os aceites exigidos; cada documento possui registro de aceite e versão; verificar jornadas de cliente e advogado e comportamento após novo login."
+        ],
+        "notes": "Deliberação final V9. Implementação e homologação pendentes.",
+        "relatedDecisions": [
+          "DEC-CAD-009"
+        ]
+      },
+      {
+        "id": "DEC-CAD-009",
+        "category": "seguranca",
+        "title": "Aceites obrigatórios e versionados",
+        "status": "approved",
+        "date": "2026-12-14",
+        "sourceRefs": [
+          "Q016",
+          "C01-P05"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Os Termos de Uso e a ciência da Política de Privacidade são obrigatórios no onboarding especializado (J03 Cliente e J05 Advogado), após autenticação e antes de concluir o onboarding. O cadastro comum J01 não exige esses aceites. Exibir os documentos específicos do perfil e registrar os aceites separadamente.",
+        "rules": [
+          "Botão de aceite disponível sem exigir rolagem; marcar checkbox ao aceitar.",
+          "Registrar versão, data/hora e conta para cada documento.",
+          "Sem marketing, notícias ou ofertas na V1.",
+          "Aplicar após login, no onboarding correspondente ao perfil; não bloquear criação da conta."
+        ],
+        "acceptance": [
+          "Permitir criar a conta sem aceites dos documentos do onboarding.",
+          "Impedir conclusão do onboarding sem ambos os aceites do perfil; verificar versões e registros separados."
+        ],
+        "notes": "Alteração expressa do usuário em 2026-12-14: os aceites foram transferidos do cadastro comum para o onboarding especializado. Preservados versionamento, registro individual e ausência de marketing na V1. Aviso de tratamento inicial de dados no cadastro permanece a detalhar; não pressupõe aceite obrigatório dos documentos. Minutas jurídicas não vigentes; implementação funcional ainda pendente.",
+        "historico_anterior": {
+          "date": "2026-12-08",
+          "decision": "Termos e Política de Privacidade obrigatórios; exibir cada documento em modal e registrar aceites separadamente.",
+          "rules": [
+            "Botão de aceite disponível sem exigir rolagem; marcar checkbox ao aceitar.",
+            "Registrar versão, data/hora e conta para cada documento.",
+            "Sem marketing, notícias ou ofertas na V1."
+          ],
+          "acceptance": [
+            "Impedir conclusão sem ambos os aceites; verificar versões e registros separados."
+          ],
+          "notes": ""
+        },
+        "questionJourneys": [
+          "J03",
+          "J05",
+          "J04",
+          "J06",
+          "J07"
+        ]
       }
     ]
   },

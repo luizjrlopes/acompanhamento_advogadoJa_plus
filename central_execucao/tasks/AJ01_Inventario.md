@@ -25,13 +25,13 @@ Usar operações existentes das áreas citadas; formalizar contratos faltantes n
 
 Para identidade, prevalece o contrato atualizado em `contratos/IDENTIDADE_ATUAL.md` sobre as linhas antigas do CSV.
 
-Toda mutação: validar entrada, autorização, titularidade, pré-condição e concorrência no servidor; documentar resposta e erros realmente retornados. Atualizar ambas as APIs e consumidores juntos.
+Toda mutação: validar entrada, autorização, titularidade, pré-condição e concorrência no servidor; documentar resposta e erros realmente retornados. Atualizar contratos do Backend e consumidores juntos; não duplicar regras de negócio no Mock.
 
 ## Referência visual e rastreabilidade
 IDs: splash, welcome. Estados e caminhos em `referencias/AJ-01.json`. Consultar somente os IDs necessários em `prototipo/` e o mapeamento candidato existente; não converter HTML.
 
 ## Regras vinculadas
-`referencias/AJ-01.json` contém os registros integrais das decisões Q094, Q095, Q096, Q097 (incluindo notas/provisoriedade), extraídos do questionário. Q094–096 têm adendo de topologia em API_DUPLA.md; não restaurar arquitetura antiga. Conflitos: consultar a fonte normativa e registrar, não improvisar.
+`referencias/AJ-01.json` contém os registros integrais das decisões Q094, Q095, Q096, Q097 (incluindo notas/provisoriedade), extraídos do questionário. Q094–096 são históricos quanto à topologia; aplicar DEC-V9-02/04/05/06/08/11. Conflitos: consultar a fonte normativa e registrar, não improvisar.
 
 ## Testes e aceite
 - [ ] AJ-01-T01: Matriz atualizada, nenhuma rota inexistente.
@@ -39,3 +39,6 @@ IDs: splash, welcome. Estados e caminhos em `referencias/AJ-01.json`. Consultar 
 - [ ] AJ-01-T03: divergências rastreadas sem mascarar gaps de domínio.
 
 Execute os gates específicos em `testes/GATES.md`; registre esperado/obtido, comando, resultado e artefato. Atualize `FILA.json`, `aplicacoes/docs/CHECKLIST_CONCLUSAO.md` e `evidencias/AJ-01.md`. Faça commit pequeno; não marcar concluído se faltar código.
+
+
+**Decisões V9 vinculadas:** DEC-V9-01, DEC-V9-02. Consultar a projeção atualizada em `data/central_execucao/referencias/AJ-01.json`.

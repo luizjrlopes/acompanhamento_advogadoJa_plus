@@ -33,15 +33,18 @@ Inventário anterior (não é prova de implementação nem schema atual; conferi
 | GET | /v1/availability | — | GET: flags; PATCH: {} | Advogado |
 | PATCH | /v1/availability | online,priority,consultation | GET: flags; PATCH: {} | Advogado |
 
-Toda mutação: validar entrada, autorização, titularidade, pré-condição e concorrência no servidor; documentar resposta e erros realmente retornados. Atualizar ambas as APIs e consumidores juntos.
+Toda mutação: validar entrada, autorização, titularidade, pré-condição e concorrência no servidor; documentar resposta e erros realmente retornados. Atualizar contratos do Backend e consumidores juntos; não duplicar regras de negócio no Mock.
 
 ## Referência visual e rastreabilidade
 IDs: availability_ok, home_empty, lawyer_agenda_semanal, lawyer_disponibilidade, lawyer_home, lawyer_preferencias_de_atendimento, radius. Estados e caminhos em `referencias/AJ-10.json`. Consultar somente os IDs necessários em `prototipo/` e o mapeamento candidato existente; não converter HTML.
 
 ## Regras vinculadas
-`referencias/AJ-10.json` contém os registros integrais das decisões Q027, Q057, Q058, Q059, Q060 (incluindo notas/provisoriedade), extraídos do questionário. Q094–096 têm adendo de topologia em API_DUPLA.md; não restaurar arquitetura antiga. Conflitos: consultar a fonte normativa e registrar, não improvisar.
+`referencias/AJ-10.json` contém os registros integrais das decisões Q027, Q057, Q058, Q059, Q060 (incluindo notas/provisoriedade), extraídos do questionário. Q094–096 são históricos quanto à topologia; aplicar DEC-V9-02/04/05/06/08/11. Conflitos: consultar a fonte normativa e registrar, não improvisar.
 
 ## Testes e aceite
 - [ ] AJ-10-T01: Testar transições antes/no limite/depois, fuso, override até próxima transição, intervalo inválido e plano vencido.
 
 Execute os gates específicos em `testes/GATES.md`; registre esperado/obtido, comando, resultado e artefato. Atualize `FILA.json`, `aplicacoes/docs/CHECKLIST_CONCLUSAO.md` e `evidencias/AJ-10.md`. Faça commit pequeno; não marcar concluído se faltar código.
+
+
+**Decisões V9 vinculadas:** DEC-V9-14. Consultar a projeção atualizada em `data/central_execucao/referencias/AJ-10.json`.

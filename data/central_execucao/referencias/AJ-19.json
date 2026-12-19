@@ -1,7 +1,7 @@
 {
   "item": "AJ-19",
   "fonte": "controle/04_Questionario/data.json",
-  "hash_questionario": "242ee959d0df52858fa845119dad0b6ba63d651d0a21262727bb41cad4e75005",
+  "hash_questionario": "d9acc1b3b644b74add516b28e5c56570948beadb6c0e6d27877a9eab4e5712f8",
   "decisoes": {
     "Q073": [
       {
@@ -24,7 +24,7 @@
         "acceptance": [
           "Impedir segundo vínculo ativo inclusive em concorrência."
         ],
-        "notes": "Matriz granular, saída do proprietário e transferência não aprovadas (Q075)."
+        "notes": "Papéis, saída do proprietário e transferência: DEC-ESC-005; acesso a solicitações: DEC-ESC-007."
       }
     ],
     "Q074": [
@@ -52,7 +52,7 @@
         "acceptance": [
           "Testar não cadastrado, já validado, inscrição suplementar, expiração, cancelamento, reenvio, inscrição divergente e vínculo concorrente."
         ],
-        "notes": "Permissões detalhadas de envio e gestão de integrantes permanecem para Q075. Como proteção técnica a validar, ingresso deve exigir identidade autenticada e vínculo inequívoco com inscrição validada; não confiar no e-mail ou número isolado."
+        "notes": "Envio e gestão: DEC-ESC-005/007. Validar identidade autenticada e correspondência da inscrição; não confiar no e-mail ou número isolado."
       }
     ],
     "Q075": [
@@ -104,6 +104,56 @@
           "Acesso direto indevido, antes/depois do aceite, redistribuição, desligamento e auditoria."
         ],
         "notes": ""
+      }
+    ],
+    "QV9-03": [
+      {
+        "id": "DEC-V9-03",
+        "category": "dados",
+        "title": "População inicial fictícia e realista (definição personalizada)",
+        "status": "approved",
+        "date": "2026-12-19",
+        "sourceRefs": [
+          "QV9-03",
+          "AdvogadoJa_V9_Definicoes_01_a_15.md"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Criar uma população coerente de usuários e entidades persistidos no MongoDB. Não limitar a base às contas usadas pelo responsável pelos testes. Aproveitar preferencialmente os nomes e personagens já apresentados nas telas, inclusive os advogados da Home do Cliente. Preservar registros existentes adequados e substituir ou complementar os demais conforme necessário.",
+        "rules": [
+          "- Utilizar nomes e sobrenomes plausíveis, sem rótulos visíveis como “Advogado Teste 01”.\n- Todos os profissionais exibidos devem possuir registros reais no banco de homologação, mesmo que nunca façam login.\n- Preencher perfis, fotos adequadas, OAB fictícia, especialidades, localização, disponibilidade e demais atributos previstos.\n- Manter relações coerentes entre clientes, advogados, escritórios, planos, solicitações, atendimentos, avaliações e históricos, conforme o modelo aprovado.\n- Dados pessoais devem ser fictícios; não copiar dados pessoais reais para simular realismo. Credenciais e chaves continuam protegidas.\n- Frontend consulta o Backend; não manter listas paralelas fixas de profissionais.\n- Identificar inequivocamente os integrantes da população inicial para permitir o reset restrito da questão 06. Novos cadastros não integram automaticamente essa população."
+        ],
+        "acceptance": [
+          "abrir um profissional da Home apresenta seu perfil persistido e permite interações reais; as relações são consistentes; nomes e dados visíveis parecem naturais; usuários novos coexistem com a população inicial."
+        ],
+        "notes": "Deliberação final V9. Implementação e homologação pendentes.",
+        "relatedDecisions": []
+      }
+    ],
+    "QV9-08": [
+      {
+        "id": "DEC-V9-08",
+        "category": "infra",
+        "title": "Duas modalidades de homologação (C)",
+        "status": "approved",
+        "date": "2026-12-19",
+        "sourceRefs": [
+          "QV9-08",
+          "AdvogadoJa_V9_Definicoes_01_a_15.md"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Permitir tanto sessões independentes do Frontend (por exemplo, navegador normal e anônimo) quanto testes assistidos pelo Mock. Ambas utilizam o mesmo Backend, MongoDB e regras de negócio.",
+        "rules": [
+          "Qualquer pessoa que receba o endereço da aplicação deve conseguir utilizá-la normalmente, sem instruções sobre o Mock. Novos usuários podem ser consultados pelo Mock, mas nunca resetados. A população inicial serve para facilitar os testes, não para limitar o produto."
+        ],
+        "acceptance": [
+          "executar solicitação e resposta entre duas sessões reais e repetir em modalidade assistida; verificar persistência, permissões e atualização das telas de ambos os participantes."
+        ],
+        "notes": "Deliberação final V9. Implementação e homologação pendentes.",
+        "relatedDecisions": []
       }
     ]
   },

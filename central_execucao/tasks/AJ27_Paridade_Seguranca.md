@@ -26,15 +26,18 @@ Abra somente os arquivos relevantes dentro dos padrões `**`. Se necessário cri
 ## Contratos
 Usar operações existentes das áreas citadas; formalizar contratos faltantes no registro do item, sem inventar requisitos nem criar endpoints genéricos.
 
-Toda mutação: validar entrada, autorização, titularidade, pré-condição e concorrência no servidor; documentar resposta e erros realmente retornados. Atualizar ambas as APIs e consumidores juntos.
+Toda mutação: validar entrada, autorização, titularidade, pré-condição e concorrência no servidor; documentar resposta e erros realmente retornados. Atualizar contratos do Backend e consumidores juntos; não duplicar regras de negócio no Mock.
 
 ## Referência visual e rastreabilidade
 Tarefa transversal; usar matrizes AJ01 existentes e os IDs afetados pelos itens de domínio.
 
 ## Regras vinculadas
-`referencias/AJ-27.json` contém os registros integrais das decisões Q043, Q077, Q094, Q095, Q096, Q097 (incluindo notas/provisoriedade), extraídos do questionário. Q094–096 têm adendo de topologia em API_DUPLA.md; não restaurar arquitetura antiga. Conflitos: consultar a fonte normativa e registrar, não improvisar.
+`referencias/AJ-27.json` contém os registros integrais das decisões Q043, Q077, Q094, Q095, Q096, Q097 (incluindo notas/provisoriedade), extraídos do questionário. Q094–096 são históricos quanto à topologia; aplicar DEC-V9-02/04/05/06/08/11. Conflitos: consultar a fonte normativa e registrar, não improvisar.
 
 ## Testes e aceite
 - [ ] AJ-27-T01: Mesma suíte contrato nos dois servidores, acesso cruzado negado, mutação inválida sem efeito, backend não importa Mock, falha de provedor segura.
 
 Execute os gates específicos em `testes/GATES.md`; registre esperado/obtido, comando, resultado e artefato. Atualize `FILA.json`, `aplicacoes/docs/CHECKLIST_CONCLUSAO.md` e `evidencias/AJ-27.md`. Faça commit pequeno; não marcar concluído se faltar código.
+
+
+**Decisões V9 vinculadas:** DEC-V9-02, DEC-V9-05, DEC-V9-08, DEC-V9-14. Consultar a projeção atualizada em `data/central_execucao/referencias/AJ-27.json`.

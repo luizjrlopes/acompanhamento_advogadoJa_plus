@@ -41,15 +41,18 @@ Inventário anterior (não é prova de implementação nem schema atual; conferi
 
 Para identidade, prevalece o contrato atualizado em `contratos/IDENTIDADE_ATUAL.md` sobre as linhas antigas do CSV.
 
-Toda mutação: validar entrada, autorização, titularidade, pré-condição e concorrência no servidor; documentar resposta e erros realmente retornados. Atualizar ambas as APIs e consumidores juntos.
+Toda mutação: validar entrada, autorização, titularidade, pré-condição e concorrência no servidor; documentar resposta e erros realmente retornados. Atualizar contratos do Backend e consumidores juntos; não duplicar regras de negócio no Mock.
 
 ## Referência visual e rastreabilidade
 IDs: login, password_recovery, password_reset. Estados e caminhos em `referencias/AJ-03.json`. Consultar somente os IDs necessários em `prototipo/` e o mapeamento candidato existente; não converter HTML.
 
 ## Regras vinculadas
-`referencias/AJ-03.json` contém os registros integrais das decisões Q001, Q002, Q003, Q004, Q005, Q006, Q007 (incluindo notas/provisoriedade), extraídos do questionário. Q094–096 têm adendo de topologia em API_DUPLA.md; não restaurar arquitetura antiga. Conflitos: consultar a fonte normativa e registrar, não improvisar.
+`referencias/AJ-03.json` contém os registros integrais das decisões Q001, Q002, Q003, Q004, Q005, Q006, Q007 (incluindo notas/provisoriedade), extraídos do questionário. Q094–096 são históricos quanto à topologia; aplicar DEC-V9-02/04/05/06/08/11. Conflitos: consultar a fonte normativa e registrar, não improvisar.
 
 ## Testes e aceite
 - [ ] AJ-03-T01: Testar 59/60s, sexta tentativa/h, expiração e concorrência do token, credenciais inválidas, conta pendente, recuperação indistinguível, reset revoga sessões.
 
 Execute os gates específicos em `testes/GATES.md`; registre esperado/obtido, comando, resultado e artefato. Atualize `FILA.json`, `aplicacoes/docs/CHECKLIST_CONCLUSAO.md` e `evidencias/AJ-03.md`. Faça commit pequeno; não marcar concluído se faltar código.
+
+
+**Decisões V9 vinculadas:** DEC-V9-07, DEC-V9-08. Consultar a projeção atualizada em `data/central_execucao/referencias/AJ-03.json`.

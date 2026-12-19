@@ -15,3 +15,7 @@ O conteúdo de telas, jornadas, categorias e situações deve evoluir nos JSONs 
 Preservar associações explícitas de jornadas de uma decisão em `questionJourneys` ao regenerar o questionário. Consulte o README local.
 
 Ao alterar o pacote offline, validar a abertura local, a árvore de jornadas, a exportação e a leitura HTTP. Usar a verificação de inventário e conteúdo de `gerar_offline.py`.
+
+
+## Vigencia V9
+Consultar `data/controle/03_Central_de_Decisoes/data.json` (DEC-V9-01 a 15) e `aplicacoes/docs/DEFINICOES_V9_APROVADAS.md`. As deliberações expressas prevalecem sobre instruções anteriores conflitantes; não inferir implementação ou aprovação visual. Frontend Next.js e Backend Node.js com MongoDB real; Mock auxiliar consome APIs normais do Backend, sem persistência paralela do domínio ou rotas exclusivas de reset; Flutter suspenso.

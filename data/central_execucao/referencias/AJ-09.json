@@ -1,7 +1,7 @@
 {
   "item": "AJ-09",
   "fonte": "controle/04_Questionario/data.json",
-  "hash_questionario": "242ee959d0df52858fa845119dad0b6ba63d651d0a21262727bb41cad4e75005",
+  "hash_questionario": "d9acc1b3b644b74add516b28e5c56570948beadb6c0e6d27877a9eab4e5712f8",
   "decisoes": {
     "Q044": [
       {
@@ -110,23 +110,48 @@
         "category": "jornadas",
         "title": "Resultado, correção e reenvio da OAB",
         "status": "approved",
-        "date": "2026-12-08",
+        "date": "2026-12-19",
         "sourceRefs": [
           "Q055",
-          "A02"
+          "A02",
+          "QV9-09"
         ],
         "scopes": [
           "geral"
         ],
-        "decision": "Notificar aprovação ou reprovação; motivo da reprovação é opcional para a administração e exibido quando informado.",
+        "decision": "Notificar aprovação ou reprovação; justificativa de reprovação obrigatória e exibida ao advogado.",
         "rules": [
           "Notificação direciona à validação; preservar dados, permitir correção e reenvio sem novo onboarding.",
-          "Manter restrições até aprovação."
+          "Manter restrições até aprovação.",
+          "Justificativa de 3 a 500 caracteres, conforme contrato auditado."
         ],
         "acceptance": [
-          "Testar aprovação, reprovação com e sem motivo e reenvio."
+          "Testar aprovação, rejeição sem justificativa (bloqueada), rejeição válida e reenvio."
         ],
-        "notes": ""
+        "notes": "\nRevisão V9: DEC-V9-09; implementação não comprovada.",
+        "historico_v9_anterior": {
+          "id": "DEC-OAB-003",
+          "category": "jornadas",
+          "title": "Resultado, correção e reenvio da OAB",
+          "status": "approved",
+          "date": "2026-12-08",
+          "sourceRefs": [
+            "Q055",
+            "A02"
+          ],
+          "scopes": [
+            "geral"
+          ],
+          "decision": "Notificar aprovação ou reprovação; motivo da reprovação é opcional para a administração e exibido quando informado.",
+          "rules": [
+            "Notificação direciona à validação; preservar dados, permitir correção e reenvio sem novo onboarding.",
+            "Manter restrições até aprovação."
+          ],
+          "acceptance": [
+            "Testar aprovação, reprovação com e sem motivo e reenvio."
+          ],
+          "notes": ""
+        }
       }
     ],
     "Q056": [
@@ -135,24 +160,225 @@
         "category": "seguranca",
         "title": "Revalidação e revogação da OAB",
         "status": "approved",
-        "date": "2026-12-08",
+        "date": "2026-12-19",
         "sourceRefs": [
           "Q056",
-          "A02/A08"
+          "A02/A08",
+          "QV9-10"
         ],
         "scopes": [
           "geral"
         ],
-        "decision": "Alteração de número/UF principal exige revalidação; alteração suplementar revalida somente essa inscrição. Administração pode revogar validação manualmente, com notificação.",
+        "decision": "Alteração de número/UF principal exige revalidação; alteração suplementar revalida somente essa inscrição. Administração pode revogar validação manualmente, com notificação. Administração também pode solicitar nova validação manualmente; ambas as operações administrativas exigem justificativa.",
         "rules": [
           "Alterar foto/biografia não exige revalidação.",
           "Irregularidade da principal suspende permissões profissionais; nova aprovação restabelece permissões aplicáveis.",
-          "Sem consulta automática periódica na V1."
+          "Sem consulta automática periódica na V1.",
+          "Mock opera temporariamente via API administrativa legítima."
         ],
         "acceptance": [
           "Testar alterações, suspensão, notificação e restabelecimento."
         ],
-        "notes": ""
+        "notes": "\nRevisão V9: DEC-V9-10; implementação não comprovada.",
+        "historico_v9_anterior": {
+          "id": "DEC-OAB-004",
+          "category": "seguranca",
+          "title": "Revalidação e revogação da OAB",
+          "status": "approved",
+          "date": "2026-12-08",
+          "sourceRefs": [
+            "Q056",
+            "A02/A08"
+          ],
+          "scopes": [
+            "geral"
+          ],
+          "decision": "Alteração de número/UF principal exige revalidação; alteração suplementar revalida somente essa inscrição. Administração pode revogar validação manualmente, com notificação.",
+          "rules": [
+            "Alterar foto/biografia não exige revalidação.",
+            "Irregularidade da principal suspende permissões profissionais; nova aprovação restabelece permissões aplicáveis.",
+            "Sem consulta automática periódica na V1."
+          ],
+          "acceptance": [
+            "Testar alterações, suspensão, notificação e restabelecimento."
+          ],
+          "notes": ""
+        }
+      }
+    ],
+    "QV9-09": [
+      {
+        "id": "DEC-V9-09",
+        "category": "jornadas",
+        "title": "Justificativa obrigatória de rejeição da OAB (B, resposta final)",
+        "status": "approved",
+        "date": "2026-12-19",
+        "sourceRefs": [
+          "QV9-09",
+          "AdvogadoJa_V9_Definicoes_01_a_15.md"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "A resposta inicial A foi substituída por B. Atualizar DEC-OAB-003 para tornar a justificativa obrigatória, mantendo a regra auditada do Backend (3 a 500 caracteres) e apresentando o motivo ao advogado. O Mock deve respeitar o mesmo contrato.",
+        "rules": [],
+        "acceptance": [
+          "rejeição sem justificativa válida não é concluída; rejeição válida é persistida e o motivo é apresentado ao advogado. Verificar os limites e mensagens efetivamente implementados."
+        ],
+        "notes": "Deliberação final V9. Implementação e homologação pendentes.",
+        "relatedDecisions": [
+          "DEC-OAB-003"
+        ]
+      },
+      {
+        "id": "DEC-OAB-003",
+        "category": "jornadas",
+        "title": "Resultado, correção e reenvio da OAB",
+        "status": "approved",
+        "date": "2026-12-19",
+        "sourceRefs": [
+          "Q055",
+          "A02",
+          "QV9-09"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Notificar aprovação ou reprovação; justificativa de reprovação obrigatória e exibida ao advogado.",
+        "rules": [
+          "Notificação direciona à validação; preservar dados, permitir correção e reenvio sem novo onboarding.",
+          "Manter restrições até aprovação.",
+          "Justificativa de 3 a 500 caracteres, conforme contrato auditado."
+        ],
+        "acceptance": [
+          "Testar aprovação, rejeição sem justificativa (bloqueada), rejeição válida e reenvio."
+        ],
+        "notes": "\nRevisão V9: DEC-V9-09; implementação não comprovada.",
+        "historico_v9_anterior": {
+          "id": "DEC-OAB-003",
+          "category": "jornadas",
+          "title": "Resultado, correção e reenvio da OAB",
+          "status": "approved",
+          "date": "2026-12-08",
+          "sourceRefs": [
+            "Q055",
+            "A02"
+          ],
+          "scopes": [
+            "geral"
+          ],
+          "decision": "Notificar aprovação ou reprovação; motivo da reprovação é opcional para a administração e exibido quando informado.",
+          "rules": [
+            "Notificação direciona à validação; preservar dados, permitir correção e reenvio sem novo onboarding.",
+            "Manter restrições até aprovação."
+          ],
+          "acceptance": [
+            "Testar aprovação, reprovação com e sem motivo e reenvio."
+          ],
+          "notes": ""
+        }
+      }
+    ],
+    "QV9-10": [
+      {
+        "id": "DEC-V9-10",
+        "category": "seguranca",
+        "title": "Revalidação e revogação administrativa manual da OAB (B)",
+        "status": "approved",
+        "date": "2026-12-19",
+        "sourceRefs": [
+          "QV9-10",
+          "AdvogadoJa_V9_Definicoes_01_a_15.md"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Permitir à administração solicitar nova validação ou revogar uma aprovação anterior mediante justificativa. A operação será disponibilizada temporariamente pelo Mock e posteriormente pela aplicação administrativa definitiva. Atualizar ou complementar DEC-OAB-004 conforme a decisão aprovada.",
+        "rules": [
+          "Não foi aprovada revalidação periódica automática. As consequências sobre disponibilidade, acesso e atendimentos devem respeitar as regras já aprovadas; lacunas devem ser submetidas à deliberação."
+        ],
+        "acceptance": [
+          "testar solicitação de revalidação e revogação com justificativa, persistência, autorização administrativa e reflexos nos acessos aplicáveis."
+        ],
+        "notes": "Deliberação final V9. Implementação e homologação pendentes.",
+        "relatedDecisions": [
+          "DEC-OAB-004"
+        ]
+      },
+      {
+        "id": "DEC-OAB-004",
+        "category": "seguranca",
+        "title": "Revalidação e revogação da OAB",
+        "status": "approved",
+        "date": "2026-12-19",
+        "sourceRefs": [
+          "Q056",
+          "A02/A08",
+          "QV9-10"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Alteração de número/UF principal exige revalidação; alteração suplementar revalida somente essa inscrição. Administração pode revogar validação manualmente, com notificação. Administração também pode solicitar nova validação manualmente; ambas as operações administrativas exigem justificativa.",
+        "rules": [
+          "Alterar foto/biografia não exige revalidação.",
+          "Irregularidade da principal suspende permissões profissionais; nova aprovação restabelece permissões aplicáveis.",
+          "Sem consulta automática periódica na V1.",
+          "Mock opera temporariamente via API administrativa legítima."
+        ],
+        "acceptance": [
+          "Testar alterações, suspensão, notificação e restabelecimento."
+        ],
+        "notes": "\nRevisão V9: DEC-V9-10; implementação não comprovada.",
+        "historico_v9_anterior": {
+          "id": "DEC-OAB-004",
+          "category": "seguranca",
+          "title": "Revalidação e revogação da OAB",
+          "status": "approved",
+          "date": "2026-12-08",
+          "sourceRefs": [
+            "Q056",
+            "A02/A08"
+          ],
+          "scopes": [
+            "geral"
+          ],
+          "decision": "Alteração de número/UF principal exige revalidação; alteração suplementar revalida somente essa inscrição. Administração pode revogar validação manualmente, com notificação.",
+          "rules": [
+            "Alterar foto/biografia não exige revalidação.",
+            "Irregularidade da principal suspende permissões profissionais; nova aprovação restabelece permissões aplicáveis.",
+            "Sem consulta automática periódica na V1."
+          ],
+          "acceptance": [
+            "Testar alterações, suspensão, notificação e restabelecimento."
+          ],
+          "notes": ""
+        }
+      }
+    ],
+    "QV9-11": [
+      {
+        "id": "DEC-V9-11",
+        "category": "api",
+        "title": "Operações administrativas necessárias às jornadas (B)",
+        "status": "approved",
+        "date": "2026-12-19",
+        "sourceRefs": [
+          "QV9-11",
+          "AdvogadoJa_V9_Definicoes_01_a_15.md"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Disponibilizar no Mock as operações administrativas previstas nas jornadas aprovadas, não apenas aprovação/rejeição de OAB e validação acadêmica. A aplicação administrativa definitiva será desenvolvida posteriormente.",
+        "rules": [
+          "Distinguir operações administrativas legítimas do produto, que devem existir no Backend quando necessárias, de endpoints artificiais de teste, que não foram autorizados. Se uma operação legítima ainda não existir, identificar o contrato e a decisão que a fundamentam antes de implementar. Não inventar funcionalidades administrativas fora das jornadas aprovadas."
+        ],
+        "acceptance": [
+          "inventário das intervenções administrativas por jornada, cobertura das APIs correspondentes e execução pelo Mock com permissões adequadas."
+        ],
+        "notes": "Deliberação final V9. Implementação e homologação pendentes.",
+        "relatedDecisions": []
       }
     ]
   },

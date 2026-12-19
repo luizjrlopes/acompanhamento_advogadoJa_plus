@@ -33,13 +33,13 @@ Inventário anterior (não é prova de implementação nem schema atual; conferi
 | GET | /v1/notifications | — | Notification[] | sessão |
 | POST | /v1/notifications/read | ids[] | {} | sessão |
 
-Toda mutação: validar entrada, autorização, titularidade, pré-condição e concorrência no servidor; documentar resposta e erros realmente retornados. Atualizar ambas as APIs e consumidores juntos.
+Toda mutação: validar entrada, autorização, titularidade, pré-condição e concorrência no servidor; documentar resposta e erros realmente retornados. Atualizar contratos do Backend e consumidores juntos; não duplicar regras de negócio no Mock.
 
 ## Referência visual e rastreabilidade
 IDs: client_settings, consents_saved, lawyer_configuracoes, lawyer_consentimentos, notifications, settings_saved. Estados e caminhos em `referencias/AJ-23.json`. Consultar somente os IDs necessários em `prototipo/` e o mapeamento candidato existente; não converter HTML.
 
 ## Regras vinculadas
-`referencias/AJ-23.json` contém os registros integrais das decisões Q027, Q085, Q086, Q087, Q088 (incluindo notas/provisoriedade), extraídos do questionário. Q094–096 têm adendo de topologia em API_DUPLA.md; não restaurar arquitetura antiga. Conflitos: consultar a fonte normativa e registrar, não improvisar.
+`referencias/AJ-23.json` contém os registros integrais das decisões Q027, Q085, Q086, Q087, Q088 (incluindo notas/provisoriedade), extraídos do questionário. Q094–096 são históricos quanto à topologia; aplicar DEC-V9-02/04/05/06/08/11. Conflitos: consultar a fonte normativa e registrar, não improvisar.
 
 ## Testes e aceite
 - [ ] AJ-23-T01: Salvar sem alteração zero requests.

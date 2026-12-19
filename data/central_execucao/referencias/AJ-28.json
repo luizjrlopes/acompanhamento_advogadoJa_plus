@@ -1,7 +1,7 @@
 {
   "item": "AJ-28",
   "fonte": "controle/04_Questionario/data.json",
-  "hash_questionario": "242ee959d0df52858fa845119dad0b6ba63d651d0a21262727bb41cad4e75005",
+  "hash_questionario": "d9acc1b3b644b74add516b28e5c56570948beadb6c0e6d27877a9eab4e5712f8",
   "decisoes": {
     "Q097": [
       {
@@ -9,24 +9,279 @@
         "category": "arquitetura",
         "title": "Equivalência automatizada",
         "status": "approved",
-        "date": "2026-12-12",
+        "date": "2026-12-19",
         "sourceRefs": [
           "Q097",
-          "Aprovação em conversa de 2026-12-12"
+          "Aprovação em conversa de 2026-12-12",
+          "QV9-12"
         ],
         "scopes": [
           "geral"
         ],
-        "decision": "HTML como referência visual e comportamental; IDs comuns, especificação central e motores independentes.",
+        "decision": "Conciliação progressiva HTML/JSON e Next.js, sem precedência visual automática; IDs comuns e componentes conceitualmente alinhados.",
         "rules": [
-          "Mesmos cenários fictícios, eventos e jornadas; capturas nas mesmas resoluções, tolerâncias justificadas; evidências, divergências e regressões centralizadas no Controle. Ferramentas e tolerâncias a definir.",
-          "Aplicar DEC-ARQ-001/002/003/004 e política de testes; preservar padrão visual; HTML simulado, React/Node/MongoDB e Flutter/Firebase com validação autoritativa e economia de operações."
+          "Comparar componentes compartilhados e telas efetivamente renderizadas antes de aprovar mudanças.",
+          "Preservar referências até aprovação; manter evidências e critérios comuns.",
+          "Ferramentas e tolerâncias permanecem a definir."
         ],
         "acceptance": [
           "Comparar IDs, resultados funcionais, capturas e evidências; falha de paridade impede homologação."
         ],
-        "notes": "Implementação e testes funcionais pendentes.",
-        "provisional": false
+        "notes": "Implementação e testes funcionais pendentes.\nRevisão V9: DEC-V9-12; implementação não comprovada.",
+        "provisional": false,
+        "historico_v9_anterior": {
+          "id": "DEC-ARQ-008",
+          "category": "arquitetura",
+          "title": "Equivalência automatizada",
+          "status": "approved",
+          "date": "2026-12-12",
+          "sourceRefs": [
+            "Q097",
+            "Aprovação em conversa de 2026-12-12"
+          ],
+          "scopes": [
+            "geral"
+          ],
+          "decision": "HTML como referência visual e comportamental; IDs comuns, especificação central e motores independentes.",
+          "rules": [
+            "Mesmos cenários fictícios, eventos e jornadas; capturas nas mesmas resoluções, tolerâncias justificadas; evidências, divergências e regressões centralizadas no Controle. Ferramentas e tolerâncias a definir.",
+            "Aplicar DEC-ARQ-001/002/003/004 e política de testes; preservar padrão visual; HTML simulado, React/Node/MongoDB e Flutter/Firebase com validação autoritativa e economia de operações."
+          ],
+          "acceptance": [
+            "Comparar IDs, resultados funcionais, capturas e evidências; falha de paridade impede homologação."
+          ],
+          "notes": "Implementação e testes funcionais pendentes.",
+          "provisional": false
+        }
+      }
+    ],
+    "QV9-01": [
+      {
+        "id": "DEC-V9-01",
+        "category": "arquitetura",
+        "title": "Conciliação individual das fontes (D)",
+        "status": "approved",
+        "date": "2026-12-19",
+        "sourceRefs": [
+          "QV9-01",
+          "AdvogadoJa_V9_Definicoes_01_a_15.md"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Comparar planejamento, decisões, catálogo HTML/JSON e implementação existente, discutindo a melhor solução entre as disponíveis. Nenhuma fonte tem precedência absoluta por padrão. Preservar decisões expressamente mantidas neste documento.",
+        "rules": [
+          "**Execução:** identificar divergências por ID de decisão, componente, tela e jornada; apresentar evidências e impactos; registrar a solução aprovada e sincronizar as representações correspondentes. Não promover uma divergência de código a decisão oficial automaticamente."
+        ],
+        "acceptance": [
+          "cada divergência resolvida possui origem, justificativa, solução e referências rastreáveis; pendências permanecem explícitas."
+        ],
+        "notes": "Deliberação final V9. Implementação e homologação pendentes.",
+        "relatedDecisions": []
+      }
+    ],
+    "QV9-12": [
+      {
+        "id": "DEC-V9-12",
+        "category": "design",
+        "title": "Conciliação visual e estrutural HTML/JSON e Next.js (D)",
+        "status": "approved",
+        "date": "2026-12-19",
+        "sourceRefs": [
+          "QV9-12",
+          "AdvogadoJa_V9_Definicoes_01_a_15.md"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Não escolher antecipadamente uma versão como superior. O HTML/JSON possui soluções visuais aprovadas; o Next.js possui organização funcional e componentes reutilizáveis. A correspondência estrutural entre eles ainda precisa ser auditada.",
+        "rules": [
+          "Processo aprovado:\n1. Inventariar componentes, variantes e telas das duas representações.\n2. Comparar primeiro componentes compartilhados e depois telas individuais, usando renderização real do Next.js.\n3. Apresentar diferenças visuais, estruturais e funcionais para escolha do usuário, permitindo combinar soluções.\n4. Consolidar componentes e padrões aprovados, evitando ajustes repetidos por tela.\n5. Reorganizar progressivamente o HTML/JSON conforme a estrutura conceitual consolidada e sincronizar o Next.js, preservando o caráter autocontido do visualizador.",
+          "Não substituir o design do HTML pelo Next.js nem reconstruir o Next.js a partir do HTML sem análise. Preservar versões de referência até a aprovação da conciliação."
+        ],
+        "acceptance": [
+          "comparações rastreáveis, escolhas aprovadas, componentes equivalentes documentados e uma referência visual consolidada, sem versões finais concorrentes."
+        ],
+        "notes": "Deliberação final V9. Implementação e homologação pendentes.",
+        "relatedDecisions": [
+          "DEC-ARQ-008"
+        ]
+      },
+      {
+        "id": "DEC-ARQ-008",
+        "category": "arquitetura",
+        "title": "Equivalência automatizada",
+        "status": "approved",
+        "date": "2026-12-19",
+        "sourceRefs": [
+          "Q097",
+          "Aprovação em conversa de 2026-12-12",
+          "QV9-12"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Conciliação progressiva HTML/JSON e Next.js, sem precedência visual automática; IDs comuns e componentes conceitualmente alinhados.",
+        "rules": [
+          "Comparar componentes compartilhados e telas efetivamente renderizadas antes de aprovar mudanças.",
+          "Preservar referências até aprovação; manter evidências e critérios comuns.",
+          "Ferramentas e tolerâncias permanecem a definir."
+        ],
+        "acceptance": [
+          "Comparar IDs, resultados funcionais, capturas e evidências; falha de paridade impede homologação."
+        ],
+        "notes": "Implementação e testes funcionais pendentes.\nRevisão V9: DEC-V9-12; implementação não comprovada.",
+        "provisional": false,
+        "historico_v9_anterior": {
+          "id": "DEC-ARQ-008",
+          "category": "arquitetura",
+          "title": "Equivalência automatizada",
+          "status": "approved",
+          "date": "2026-12-12",
+          "sourceRefs": [
+            "Q097",
+            "Aprovação em conversa de 2026-12-12"
+          ],
+          "scopes": [
+            "geral"
+          ],
+          "decision": "HTML como referência visual e comportamental; IDs comuns, especificação central e motores independentes.",
+          "rules": [
+            "Mesmos cenários fictícios, eventos e jornadas; capturas nas mesmas resoluções, tolerâncias justificadas; evidências, divergências e regressões centralizadas no Controle. Ferramentas e tolerâncias a definir.",
+            "Aplicar DEC-ARQ-001/002/003/004 e política de testes; preservar padrão visual; HTML simulado, React/Node/MongoDB e Flutter/Firebase com validação autoritativa e economia de operações."
+          ],
+          "acceptance": [
+            "Comparar IDs, resultados funcionais, capturas e evidências; falha de paridade impede homologação."
+          ],
+          "notes": "Implementação e testes funcionais pendentes.",
+          "provisional": false
+        }
+      }
+    ],
+    "QV9-13": [
+      {
+        "id": "DEC-V9-13",
+        "category": "design",
+        "title": "Componentes compartilhados com variantes (C)",
+        "status": "approved",
+        "date": "2026-12-19",
+        "sourceRefs": [
+          "QV9-13",
+          "AdvogadoJa_V9_Definicoes_01_a_15.md"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Adotar padrões reutilizáveis de tipografia, cores, espaçamento, títulos, containers, formulários, cards, botões, listas e demais elementos. Permitir variantes conforme finalidade: cadastro, listagem, detalhes, dashboard, confirmação e outras existentes.",
+        "rules": [
+          "Priorizar a área Main e a organização compartilhada. Preservar Header e Menu aprovados, salvo alterações expressamente deliberadas. Alinhar conceitualmente o catálogo HTML/JSON e o Next.js sem presumir que precisam compartilhar literalmente o mesmo código."
+        ],
+        "acceptance": [
+          "alterações de um padrão compartilhado propagam-se às telas correspondentes; variantes têm finalidade definida; verificar responsividade, alinhamento, hierarquia e ausência de regressões funcionais."
+        ],
+        "notes": "Deliberação final V9. Implementação e homologação pendentes.",
+        "relatedDecisions": []
+      }
+    ],
+    "QV9-14": [
+      {
+        "id": "DEC-V9-14",
+        "category": "design",
+        "title": "Preservação das decisões originais de menu e navegação (A)",
+        "status": "approved",
+        "date": "2026-12-19",
+        "sourceRefs": [
+          "QV9-14",
+          "AdvogadoJa_V9_Definicoes_01_a_15.md"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Corrigir o Next.js conforme as regras originais aprovadas de menu, ordenação, visibilidade, perfil, validação profissional e benefícios contratados. Não promover o menu atual a referência oficial por conveniência.",
+        "rules": [
+          "Recuperar as decisões aplicáveis (incluindo DEC-ID-001, DEC-NAV-003 e DEC-SEG-001) e construir matriz de visibilidade por perfil e condição. Preservar a estrutura visual aprovada. A ocultação de itens não substitui autorização no Backend."
+        ],
+        "acceptance": [
+          "comparar menus de cada perfil e condição com a matriz oficial, incluindo validação OAB e benefícios ativos; verificar acesso direto às rotas e permissões de API."
+        ],
+        "notes": "Deliberação final V9. Implementação e homologação pendentes.",
+        "relatedDecisions": [
+          "DEC-ID-001",
+          "DEC-NAV-003",
+          "DEC-SEG-001"
+        ]
+      },
+      {
+        "id": "DEC-ID-001",
+        "category": "identidade",
+        "title": "Identidade única e perfis simultâneos",
+        "status": "approved",
+        "date": "2026-12-08",
+        "sourceRefs": [
+          "Q007"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Uma identidade, com perfis Cliente e Advogado simultâneos, menu dinâmico, Escritório dentro da Área Profissional e Área Estudante independente condicionada ao plano ativo.",
+        "rules": [
+          "Uma conta, uma sessão, sem duplicação de identidade ou credenciais.",
+          "Escritório é subordinado à Área Profissional; Estudante é uma área independente por direito de acesso.",
+          "Ativar outro perfil não altera a identidade."
+        ],
+        "acceptance": [
+          "Conta com Cliente, Advogado ou ambos; acesso a Escritório e Estudante conforme elegibilidade."
+        ],
+        "notes": "Campos obrigatórios DEC-CAD-001 a DEC-CAD-010. Permissões de escritório: DEC-ESC-005 a 008; catálogo e IA: DEC-PLA-001/007 e DEC-IA-001 a 006 (provisórias).",
+        "visual": "identity"
+      },
+      {
+        "id": "DEC-NAV-003",
+        "category": "design",
+        "title": "Header contextual, sem soma de perfis",
+        "status": "approved",
+        "date": "2026-12-08",
+        "sourceRefs": [
+          "Discussão posterior à Q007.2",
+          "C01-D03"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "O header identifica a área atual: Cliente em telas Cliente, Advogado em telas profissionais e Estudante em telas acadêmicas. Não usar Cliente + Advogado como subtítulo.",
+        "rules": [
+          "Menu representa todos os acessos autorizados; header representa a tela corrente.",
+          "Estudante não aparece no onboarding de Cliente/Advogado.",
+          "Preservar cores, fundos, marca, ícones e componentes visuais existentes.",
+          "Reutilizar os headers oficiais e o Plus do componente oficial; Splash e Boas-vindas sem header de navegação. Onboarding Cliente usa variante autenticada sem menu/notificações e faixa de título; não repetir o título da faixa em localização manual e conclusão."
+        ],
+        "acceptance": [
+          "Navegar pelas três áreas, mantendo a mesma conta e Home inicial; conferir a mudança do subtítulo."
+        ],
+        "notes": "Escritório e telas compartilhadas ainda não têm rótulo aprovado. A preferência discutida para onboarding é exibir somente o perfil em ativação; não promover essa preferência a regra fechada.",
+        "visual": "header"
+      },
+      {
+        "id": "DEC-SEG-001",
+        "category": "seguranca",
+        "title": "Permissões independentes por área",
+        "status": "approved",
+        "date": "2026-12-08",
+        "sourceRefs": [
+          "Discussão posterior à Q007.2"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "O acesso e as operações dependem das permissões da respectiva área; possuir um perfil não concede todos os direitos de outra área ou de administração de escritório.",
+        "rules": [
+          "Distinguir identidade, perfil inicial, contexto atual, vínculo, plano e permissão.",
+          "Menu/header não substituem autorização da operação no sistema."
+        ],
+        "acceptance": [
+          "Verificar acesso direto não autorizado e restrição de operações internas de escritório."
+        ],
+        "notes": "Matriz sem OAB: DEC-OAB-002; vínculo exclusivo: DEC-ESC-003; gestão e permissões: DEC-ESC-005 a 008. Endpoints e regras físicas pendentes."
       }
     ]
   },

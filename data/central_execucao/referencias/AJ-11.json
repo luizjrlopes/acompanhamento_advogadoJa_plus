@@ -1,7 +1,7 @@
 {
   "item": "AJ-11",
   "fonte": "controle/04_Questionario/data.json",
-  "hash_questionario": "242ee959d0df52858fa845119dad0b6ba63d651d0a21262727bb41cad4e75005",
+  "hash_questionario": "d9acc1b3b644b74add516b28e5c56570948beadb6c0e6d27877a9eab4e5712f8",
   "decisoes": {
     "Q031": [
       {
@@ -206,6 +206,135 @@
           "Aceite versus cancelamento, expiração no limite e encerramentos concorrentes."
         ],
         "notes": ""
+      }
+    ],
+    "QV9-04": [
+      {
+        "id": "DEC-V9-04",
+        "category": "arquitetura",
+        "title": "Mock ampliado (B)",
+        "status": "approved",
+        "date": "2026-12-19",
+        "sourceRefs": [
+          "QV9-04",
+          "AdvogadoJa_V9_Definicoes_01_a_15.md"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "O Mock simula serviços externos (por exemplo, pagamentos, e-mails e Google), executa operações administrativas temporárias e permite representar participantes de jornadas para facilitar testes. A assistência não substitui a homologação completa entre usuários reais do Frontend.",
+        "rules": [
+          "A ampliação não autoriza duplicar o produto dentro do Mock, criar regras de negócio alternativas ou falsificar resultados locais. As ações que afetam o produto devem passar pelo Backend."
+        ],
+        "acceptance": [
+          "uma ação assistida produz o mesmo efeito de negócio e persistência que a ação equivalente normal, respeitando autorização e validação."
+        ],
+        "notes": "Deliberação final V9. Implementação e homologação pendentes.",
+        "relatedDecisions": []
+      }
+    ],
+    "QV9-05": [
+      {
+        "id": "DEC-V9-05",
+        "category": "api",
+        "title": "Mock como consumidor das APIs do Backend (definição personalizada)",
+        "status": "approved",
+        "date": "2026-12-19",
+        "sourceRefs": [
+          "QV9-05",
+          "AdvogadoJa_V9_Definicoes_01_a_15.md"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "A camada de assistência fica no Mock. Ele consulta registros existentes, permite escolher o participante representado e executa requisições necessárias às jornadas usando as APIs normais do Backend. Não acessa diretamente o MongoDB, não mantém uma base operacional paralela e não exige rotas exclusivas para simular ações dos usuários.",
+        "rules": [
+          "Exemplo:\n1. Um cliente entra normalmente no Frontend e solicita contato a um advogado da Home.\n2. O Backend persiste a solicitação.\n3. O Mock consulta a solicitação pela API e permite representar o advogado.\n4. O operador aceita a solicitação pelo Mock usando a operação normal correspondente.\n5. O Backend aplica as regras, persiste a mudança e o Frontend apresenta o novo estado e os contatos conforme as permissões aprovadas.",
+          "Não presumir que a atualização precisa ser por WebSocket: verificar o mecanismo existente e a necessidade real. A autenticação e a representação do participante devem respeitar os contratos e permissões do Backend; não contornar autorização."
+        ],
+        "acceptance": [
+          "o fluxo funciona com registros existentes e novos usuários; o Mock não precisa reproduzir todas as telas do produto; a mudança é observável no Frontend e no banco."
+        ],
+        "notes": "Deliberação final V9. Implementação e homologação pendentes.",
+        "relatedDecisions": [
+          "DEC-ARQ-006"
+        ]
+      },
+      {
+        "id": "DEC-ARQ-006",
+        "category": "arquitetura",
+        "title": "React Mock e API Node",
+        "status": "approved",
+        "date": "2026-12-19",
+        "sourceRefs": [
+          "Q095",
+          "Aprovação em conversa de 2026-12-12",
+          "QV9-05"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Frontend Next.js usa Backend Node e MongoDB reais. Mock separado consome APIs normais para assistência multiator e operações administrativas, além de simular serviços externos.",
+        "rules": [
+          "Não duplicar regras, dados operacionais ou estados do produto no Mock.",
+          "Não acessar MongoDB diretamente nem criar rotas artificiais de teste/reset.",
+          "Impedir acesso ao Mock em produção; respeitar autenticação e autorização.",
+          "Preservar contratos comuns e adaptadores de serviços externos."
+        ],
+        "acceptance": [
+          "Testar jornadas reais e assistidas, persistência e autorização; verificar bloqueio em produção."
+        ],
+        "notes": "Implementação e testes funcionais pendentes.\nRevisão V9: DEC-V9-05; implementação não comprovada.",
+        "provisional": false,
+        "historico_v9_anterior": {
+          "id": "DEC-ARQ-006",
+          "category": "arquitetura",
+          "title": "React Mock e API Node",
+          "status": "approved",
+          "date": "2026-12-12",
+          "sourceRefs": [
+            "Q095",
+            "Aprovação em conversa de 2026-12-12"
+          ],
+          "scopes": [
+            "geral"
+          ],
+          "decision": "Aplicação React/Next única; Mock/API por configuração, contratos TypeScript comuns e integração progressiva por módulo.",
+          "rules": [
+            "Mock simula regras e ações de outros atores/eventos externos; separar dados, regras, eventos, cenários e painel central exclusivo de desenvolvimento/testes. Selecionar ator, registro e evento; rastrear origem/transição; notificações e estado compartilhado consistentes. Pagamento, OAB, convite, estudante e vencimento simuláveis. Impedir Mock/painel em produção.",
+            "Aplicar DEC-ARQ-001/002/003/004 e política de testes; preservar padrão visual; HTML simulado, React/Node/MongoDB e Flutter/Firebase com validação autoritativa e economia de operações."
+          ],
+          "acceptance": [
+            "Testar cliente envia e advogado específico aceita/recusa, pagamento, validações, convites, rastreabilidade, troca de adaptador e bloqueio em produção."
+          ],
+          "notes": "Implementação e testes funcionais pendentes.",
+          "provisional": false
+        }
+      }
+    ],
+    "QV9-08": [
+      {
+        "id": "DEC-V9-08",
+        "category": "infra",
+        "title": "Duas modalidades de homologação (C)",
+        "status": "approved",
+        "date": "2026-12-19",
+        "sourceRefs": [
+          "QV9-08",
+          "AdvogadoJa_V9_Definicoes_01_a_15.md"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Permitir tanto sessões independentes do Frontend (por exemplo, navegador normal e anônimo) quanto testes assistidos pelo Mock. Ambas utilizam o mesmo Backend, MongoDB e regras de negócio.",
+        "rules": [
+          "Qualquer pessoa que receba o endereço da aplicação deve conseguir utilizá-la normalmente, sem instruções sobre o Mock. Novos usuários podem ser consultados pelo Mock, mas nunca resetados. A população inicial serve para facilitar os testes, não para limitar o produto."
+        ],
+        "acceptance": [
+          "executar solicitação e resposta entre duas sessões reais e repetir em modalidade assistida; verificar persistência, permissões e atualização das telas de ambos os participantes."
+        ],
+        "notes": "Deliberação final V9. Implementação e homologação pendentes.",
+        "relatedDecisions": []
       }
     ]
   },

@@ -1,7 +1,7 @@
 {
   "item": "AJ-21",
   "fonte": "controle/04_Questionario/data.json",
-  "hash_questionario": "242ee959d0df52858fa845119dad0b6ba63d651d0a21262727bb41cad4e75005",
+  "hash_questionario": "d9acc1b3b644b74add516b28e5c56570948beadb6c0e6d27877a9eab4e5712f8",
   "decisoes": {
     "Q067": [
       {
@@ -25,7 +25,7 @@
         "acceptance": [
           "Conta com Cliente, Advogado ou ambos; acesso a Escritório e Estudante conforme elegibilidade."
         ],
-        "notes": "Campos obrigatórios definidos em DEC-CAD-001 a DEC-CAD-010. Autorização interna de escritório e contratação de IA não definidas.",
+        "notes": "Campos obrigatórios DEC-CAD-001 a DEC-CAD-010. Permissões de escritório: DEC-ESC-005 a 008; catálogo e IA: DEC-PLA-001/007 e DEC-IA-001 a 006 (provisórias).",
         "visual": "identity"
       }
     ],
@@ -52,6 +52,31 @@
           "Sem comprovante, análise, recusa, aprovação, renovação sem nova análise."
         ],
         "notes": ""
+      }
+    ],
+    "QV9-11": [
+      {
+        "id": "DEC-V9-11",
+        "category": "api",
+        "title": "Operações administrativas necessárias às jornadas (B)",
+        "status": "approved",
+        "date": "2026-12-19",
+        "sourceRefs": [
+          "QV9-11",
+          "AdvogadoJa_V9_Definicoes_01_a_15.md"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Disponibilizar no Mock as operações administrativas previstas nas jornadas aprovadas, não apenas aprovação/rejeição de OAB e validação acadêmica. A aplicação administrativa definitiva será desenvolvida posteriormente.",
+        "rules": [
+          "Distinguir operações administrativas legítimas do produto, que devem existir no Backend quando necessárias, de endpoints artificiais de teste, que não foram autorizados. Se uma operação legítima ainda não existir, identificar o contrato e a decisão que a fundamentam antes de implementar. Não inventar funcionalidades administrativas fora das jornadas aprovadas."
+        ],
+        "acceptance": [
+          "inventário das intervenções administrativas por jornada, cobertura das APIs correspondentes e execução pelo Mock com permissões adequadas."
+        ],
+        "notes": "Deliberação final V9. Implementação e homologação pendentes.",
+        "relatedDecisions": []
       }
     ]
   },

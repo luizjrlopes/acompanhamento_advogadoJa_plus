@@ -1,7 +1,7 @@
 {
   "item": "AJ-01",
   "fonte": "controle/04_Questionario/data.json",
-  "hash_questionario": "242ee959d0df52858fa845119dad0b6ba63d651d0a21262727bb41cad4e75005",
+  "hash_questionario": "d9acc1b3b644b74add516b28e5c56570948beadb6c0e6d27877a9eab4e5712f8",
   "decisoes": {
     "Q094": [
       {
@@ -35,24 +35,51 @@
         "category": "arquitetura",
         "title": "React Mock e API Node",
         "status": "approved",
-        "date": "2026-12-12",
+        "date": "2026-12-19",
         "sourceRefs": [
           "Q095",
-          "Aprovação em conversa de 2026-12-12"
+          "Aprovação em conversa de 2026-12-12",
+          "QV9-05"
         ],
         "scopes": [
           "geral"
         ],
-        "decision": "Aplicação React/Next única; Mock/API por configuração, contratos TypeScript comuns e integração progressiva por módulo.",
+        "decision": "Frontend Next.js usa Backend Node e MongoDB reais. Mock separado consome APIs normais para assistência multiator e operações administrativas, além de simular serviços externos.",
         "rules": [
-          "Mock simula regras e ações de outros atores/eventos externos; separar dados, regras, eventos, cenários e painel central exclusivo de desenvolvimento/testes. Selecionar ator, registro e evento; rastrear origem/transição; notificações e estado compartilhado consistentes. Pagamento, OAB, convite, estudante e vencimento simuláveis. Impedir Mock/painel em produção.",
-          "Aplicar DEC-ARQ-001/002/003/004 e política de testes; preservar padrão visual; HTML simulado, React/Node/MongoDB e Flutter/Firebase com validação autoritativa e economia de operações."
+          "Não duplicar regras, dados operacionais ou estados do produto no Mock.",
+          "Não acessar MongoDB diretamente nem criar rotas artificiais de teste/reset.",
+          "Impedir acesso ao Mock em produção; respeitar autenticação e autorização.",
+          "Preservar contratos comuns e adaptadores de serviços externos."
         ],
         "acceptance": [
-          "Testar cliente envia e advogado específico aceita/recusa, pagamento, validações, convites, rastreabilidade, troca de adaptador e bloqueio em produção."
+          "Testar jornadas reais e assistidas, persistência e autorização; verificar bloqueio em produção."
         ],
-        "notes": "Implementação e testes funcionais pendentes.",
-        "provisional": false
+        "notes": "Implementação e testes funcionais pendentes.\nRevisão V9: DEC-V9-05; implementação não comprovada.",
+        "provisional": false,
+        "historico_v9_anterior": {
+          "id": "DEC-ARQ-006",
+          "category": "arquitetura",
+          "title": "React Mock e API Node",
+          "status": "approved",
+          "date": "2026-12-12",
+          "sourceRefs": [
+            "Q095",
+            "Aprovação em conversa de 2026-12-12"
+          ],
+          "scopes": [
+            "geral"
+          ],
+          "decision": "Aplicação React/Next única; Mock/API por configuração, contratos TypeScript comuns e integração progressiva por módulo.",
+          "rules": [
+            "Mock simula regras e ações de outros atores/eventos externos; separar dados, regras, eventos, cenários e painel central exclusivo de desenvolvimento/testes. Selecionar ator, registro e evento; rastrear origem/transição; notificações e estado compartilhado consistentes. Pagamento, OAB, convite, estudante e vencimento simuláveis. Impedir Mock/painel em produção.",
+            "Aplicar DEC-ARQ-001/002/003/004 e política de testes; preservar padrão visual; HTML simulado, React/Node/MongoDB e Flutter/Firebase com validação autoritativa e economia de operações."
+          ],
+          "acceptance": [
+            "Testar cliente envia e advogado específico aceita/recusa, pagamento, validações, convites, rastreabilidade, troca de adaptador e bloqueio em produção."
+          ],
+          "notes": "Implementação e testes funcionais pendentes.",
+          "provisional": false
+        }
       }
     ],
     "Q096": [
@@ -87,24 +114,150 @@
         "category": "arquitetura",
         "title": "Equivalência automatizada",
         "status": "approved",
-        "date": "2026-12-12",
+        "date": "2026-12-19",
         "sourceRefs": [
           "Q097",
-          "Aprovação em conversa de 2026-12-12"
+          "Aprovação em conversa de 2026-12-12",
+          "QV9-12"
         ],
         "scopes": [
           "geral"
         ],
-        "decision": "HTML como referência visual e comportamental; IDs comuns, especificação central e motores independentes.",
+        "decision": "Conciliação progressiva HTML/JSON e Next.js, sem precedência visual automática; IDs comuns e componentes conceitualmente alinhados.",
         "rules": [
-          "Mesmos cenários fictícios, eventos e jornadas; capturas nas mesmas resoluções, tolerâncias justificadas; evidências, divergências e regressões centralizadas no Controle. Ferramentas e tolerâncias a definir.",
-          "Aplicar DEC-ARQ-001/002/003/004 e política de testes; preservar padrão visual; HTML simulado, React/Node/MongoDB e Flutter/Firebase com validação autoritativa e economia de operações."
+          "Comparar componentes compartilhados e telas efetivamente renderizadas antes de aprovar mudanças.",
+          "Preservar referências até aprovação; manter evidências e critérios comuns.",
+          "Ferramentas e tolerâncias permanecem a definir."
         ],
         "acceptance": [
           "Comparar IDs, resultados funcionais, capturas e evidências; falha de paridade impede homologação."
         ],
-        "notes": "Implementação e testes funcionais pendentes.",
-        "provisional": false
+        "notes": "Implementação e testes funcionais pendentes.\nRevisão V9: DEC-V9-12; implementação não comprovada.",
+        "provisional": false,
+        "historico_v9_anterior": {
+          "id": "DEC-ARQ-008",
+          "category": "arquitetura",
+          "title": "Equivalência automatizada",
+          "status": "approved",
+          "date": "2026-12-12",
+          "sourceRefs": [
+            "Q097",
+            "Aprovação em conversa de 2026-12-12"
+          ],
+          "scopes": [
+            "geral"
+          ],
+          "decision": "HTML como referência visual e comportamental; IDs comuns, especificação central e motores independentes.",
+          "rules": [
+            "Mesmos cenários fictícios, eventos e jornadas; capturas nas mesmas resoluções, tolerâncias justificadas; evidências, divergências e regressões centralizadas no Controle. Ferramentas e tolerâncias a definir.",
+            "Aplicar DEC-ARQ-001/002/003/004 e política de testes; preservar padrão visual; HTML simulado, React/Node/MongoDB e Flutter/Firebase com validação autoritativa e economia de operações."
+          ],
+          "acceptance": [
+            "Comparar IDs, resultados funcionais, capturas e evidências; falha de paridade impede homologação."
+          ],
+          "notes": "Implementação e testes funcionais pendentes.",
+          "provisional": false
+        }
+      }
+    ],
+    "QV9-01": [
+      {
+        "id": "DEC-V9-01",
+        "category": "arquitetura",
+        "title": "Conciliação individual das fontes (D)",
+        "status": "approved",
+        "date": "2026-12-19",
+        "sourceRefs": [
+          "QV9-01",
+          "AdvogadoJa_V9_Definicoes_01_a_15.md"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Comparar planejamento, decisões, catálogo HTML/JSON e implementação existente, discutindo a melhor solução entre as disponíveis. Nenhuma fonte tem precedência absoluta por padrão. Preservar decisões expressamente mantidas neste documento.",
+        "rules": [
+          "**Execução:** identificar divergências por ID de decisão, componente, tela e jornada; apresentar evidências e impactos; registrar a solução aprovada e sincronizar as representações correspondentes. Não promover uma divergência de código a decisão oficial automaticamente."
+        ],
+        "acceptance": [
+          "cada divergência resolvida possui origem, justificativa, solução e referências rastreáveis; pendências permanecem explícitas."
+        ],
+        "notes": "Deliberação final V9. Implementação e homologação pendentes.",
+        "relatedDecisions": []
+      }
+    ],
+    "QV9-02": [
+      {
+        "id": "DEC-V9-02",
+        "category": "arquitetura",
+        "title": "Arquitetura definitiva e ambientes isolados (C)",
+        "status": "approved",
+        "date": "2026-12-19",
+        "sourceRefs": [
+          "QV9-02",
+          "AdvogadoJa_V9_Definicoes_01_a_15.md"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Frontend Next.js, Backend Node.js e MongoDB com persistência real constituem a arquitetura preparada para produção. O Mock é uma aplicação auxiliar temporária para integrações externas, operações administrativas e assistência aos testes. Separar homologação e produção, incluindo configuração, credenciais e dados.",
+        "rules": [
+          "O usuário que recebe o endereço do Frontend deve poder utilizar o produto normalmente, sem conhecer o Mock. Cadastro, autenticação, onboarding, validações, interações e persistência devem seguir os fluxos normais. A substituição futura das integrações externas e da interface administrativa não deve exigir reconstrução do produto."
+        ],
+        "acceptance": [
+          "um novo usuário consegue percorrer as jornadas aplicáveis sem atalhos de teste; controles de homologação não aparecem no Frontend; dados e credenciais dos ambientes não se misturam."
+        ],
+        "notes": "Deliberação final V9. Implementação e homologação pendentes.",
+        "relatedDecisions": [
+          "DEC-ARQ-002"
+        ]
+      },
+      {
+        "id": "DEC-ARQ-002",
+        "category": "arquitetura",
+        "title": "Três implementações e estratégia por tecnologia",
+        "status": "approved",
+        "date": "2026-12-19",
+        "sourceRefs": [
+          "Aprovação em conversa de 2026-12-11",
+          "QV9-02"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Next.js/Node/MongoDB constitui a arquitetura funcional preparada para produção, com homologação isolada. HTML/JSON preservado como referência em conciliação; Flutter/Firebase permanece estratégia futura, sem reconstrução obrigatória do produto.",
+        "rules": [
+          "Cada nova decisão deve declarar regra comum e estratégia apropriada para cada uma das três tecnologias, considerando custo, desempenho, segurança, escala e manutenção.",
+          "HTML/JSON/JS: contrato declarativo, motores independentes, simulação e dados locais. React/Node/MongoDB: componentes, estado, APIs e persistência próprios. Flutter/Firebase: widgets, estado, serviços e persistência próprios.",
+          "Não duplicar regras comuns nem forçar uma biblioteca ou formato de implementação nas três plataformas.",
+          "Priorizar a aplicação funcional e conciliar HTML/JSON conforme DEC-V9-12."
+        ],
+        "acceptance": [
+          "Definir critérios de aceite comuns por tela, estado, contexto e resolução; registrar evidência de cada plataforma separadamente."
+        ],
+        "notes": "Estratégias de cenários, Mock/API, Firebase e paridade: DEC-ARQ-005 a 008. Biblioteca de estado, fornecedor de mapas, ferramentas e parâmetros técnicos específicos permanecem pendentes.\nRevisão V9: DEC-V9-02; implementação não comprovada.",
+        "historico_v9_anterior": {
+          "id": "DEC-ARQ-002",
+          "category": "arquitetura",
+          "title": "Três implementações e estratégia por tecnologia",
+          "status": "approved",
+          "date": "2026-12-11",
+          "sourceRefs": [
+            "Aprovação em conversa de 2026-12-11"
+          ],
+          "scopes": [
+            "geral"
+          ],
+          "decision": "Manter HTML/JSON/JavaScript, React/Node/MongoDB e Flutter/Firebase como implementações independentes, com mesma definição de produto, design e estados; protótipos servirão de base para a produção.",
+          "rules": [
+            "Cada nova decisão deve declarar regra comum e estratégia apropriada para cada uma das três tecnologias, considerando custo, desempenho, segurança, escala e manutenção.",
+            "HTML/JSON/JS: contrato declarativo, motores independentes, simulação e dados locais. React/Node/MongoDB: componentes, estado, APIs e persistência próprios. Flutter/Firebase: widgets, estado, serviços e persistência próprios.",
+            "Não duplicar regras comuns nem forçar uma biblioteca ou formato de implementação nas três plataformas."
+          ],
+          "acceptance": [
+            "Definir critérios de aceite comuns por tela, estado, contexto e resolução; registrar evidência de cada plataforma separadamente."
+          ],
+          "notes": "Estratégias de cenários, Mock/API, Firebase e paridade: DEC-ARQ-005 a 008. Biblioteca de estado, fornecedor de mapas, ferramentas e parâmetros técnicos específicos permanecem pendentes."
+        }
       }
     ]
   },

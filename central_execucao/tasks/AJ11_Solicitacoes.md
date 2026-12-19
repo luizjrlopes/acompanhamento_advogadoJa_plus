@@ -31,13 +31,13 @@ Inventário anterior (não é prova de implementação nem schema atual; conferi
 | GET | /v1/requests | role | Request[] | sessão/titular |
 | POST | /v1/requests | lawyerId,area,type,description,channels | Request | Cliente |
 
-Toda mutação: validar entrada, autorização, titularidade, pré-condição e concorrência no servidor; documentar resposta e erros realmente retornados. Atualizar ambas as APIs e consumidores juntos.
+Toda mutação: validar entrada, autorização, titularidade, pré-condição e concorrência no servidor; documentar resposta e erros realmente retornados. Atualizar contratos do Backend e consumidores juntos; não duplicar regras de negócio no Mock.
 
 ## Referência visual e rastreabilidade
 IDs: client_requests, lawyer_atendimentos, lawyer_solicitacoes_recebidas, no_attend, requests_accepted, requests_refused. Estados e caminhos em `referencias/AJ-11.json`. Consultar somente os IDs necessários em `prototipo/` e o mapeamento candidato existente; não converter HTML.
 
 ## Regras vinculadas
-`referencias/AJ-11.json` contém os registros integrais das decisões Q031, Q032, Q033, Q034, Q035, Q036, Q043 (incluindo notas/provisoriedade), extraídos do questionário. Q094–096 têm adendo de topologia em API_DUPLA.md; não restaurar arquitetura antiga. Conflitos: consultar a fonte normativa e registrar, não improvisar.
+`referencias/AJ-11.json` contém os registros integrais das decisões Q031, Q032, Q033, Q034, Q035, Q036, Q043 (incluindo notas/provisoriedade), extraídos do questionário. Q094–096 são históricos quanto à topologia; aplicar DEC-V9-02/04/05/06/08/11. Conflitos: consultar a fonte normativa e registrar, não improvisar.
 
 ## Testes e aceite
 - [ ] AJ-11-T01: Criações concorrentes mesmo par resultam em uma.
@@ -46,3 +46,6 @@ IDs: client_requests, lawyer_atendimentos, lawyer_solicitacoes_recebidas, no_att
 - [ ] AJ-11-T04: ordenação e paginação sem duplicar.
 
 Execute os gates específicos em `testes/GATES.md`; registre esperado/obtido, comando, resultado e artefato. Atualize `FILA.json`, `aplicacoes/docs/CHECKLIST_CONCLUSAO.md` e `evidencias/AJ-11.md`. Faça commit pequeno; não marcar concluído se faltar código.
+
+
+**Decisões V9 vinculadas:** DEC-V9-04, DEC-V9-05, DEC-V9-08. Consultar a projeção atualizada em `data/central_execucao/referencias/AJ-11.json`.

@@ -8,7 +8,7 @@ Consulte [MIGRACAO_V2.md](../MIGRACAO_V2.md). Use os caminhos de `data/index.jso
 Preservar scripts, manifesto e histórico como diagnóstico legado. Sem fluxo administrativo obrigatório, instalação de hooks, gravação automática ou declaração de hashes conciliados. Não excluir ferramentas sem autorização.
 
 ## Fase atual
-Consultar [AGENTS.md](AGENTS.md) e [regras gerais](../AGENTS.md). Trabalho por tela ou jornada; homologação com Protótipo e Frontend + Mock. Backend opcional e integração real futura; Flutter suspenso. Acompanhar em `../central_execucao/JORNADAS.json`.
+Consultar [AGENTS.md](AGENTS.md) e [regras gerais](../AGENTS.md). Trabalho por tela ou jornada; homologação com Protótipo e Frontend + Mock. Frontend Next.js e Backend Node.js com MongoDB real; Mock auxiliar consome APIs normais do Backend, sem persistência paralela do domínio ou rotas exclusivas de reset; Flutter suspenso. Acompanhar em `../central_execucao/JORNADAS.json`.
 
 A conferência da cópia offline usa o validador de `controle/gerar_offline.py` para comparar o inventário e os textos recuperados com as fontes, inclusive as jornadas indicadas pelo índice.
 

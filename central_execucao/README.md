@@ -8,7 +8,7 @@ Consulte [MIGRACAO_V2.md](../MIGRACAO_V2.md). Use os caminhos de `data/index.jso
 Acompanhar J01–J11 e H01, telas únicas, evidências e pendências em JORNADAS.json. Preservar FILA.json e tarefas AJ como detalhamento, sem impor ordem antiga. Conclusão da fase Mock não exige backend real nem Flutter; não declarar teste ou aprovação fictícios. Suspender desenvolvimento em caso de regra de negócio indefinida.
 
 ## Fase atual
-Consultar [AGENTS.md](AGENTS.md) e [regras gerais](../AGENTS.md). Trabalho por tela ou jornada; homologação com Protótipo e Frontend + Mock. Backend opcional e integração real futura; Flutter suspenso. Acompanhar em `JORNADAS.json`.
+Consultar [AGENTS.md](AGENTS.md) e [regras gerais](../AGENTS.md). Trabalho por tela ou jornada; homologação com Protótipo e Frontend + Mock. Frontend Next.js e Backend Node.js com MongoDB real; Mock auxiliar consome APIs normais do Backend, sem persistência paralela do domínio ou rotas exclusivas de reset; Flutter suspenso. Acompanhar em `JORNADAS.json`.
 
 ## Acompanhamento dirigido por JSON
 `JORNADAS.json` fornece `jornadas` (com `id`, `titulo`, `grupo`, `estado` e referências em `telas`) e o objeto `telas` (registros por ID, com situações por ambiente). A interface carrega essas estruturas em tempo de execução e mostra propriedades adicionais de forma recursiva. Novas jornadas e situações aparecem após atualizar o JSON, sem editar o motor. Não inferir aprovação ou validação de uma implementação existente. `FILA.json` mantém o detalhamento anterior. Para uso da interface, abra por servidor HTTP local.

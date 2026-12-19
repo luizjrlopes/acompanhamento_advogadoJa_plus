@@ -1,7 +1,7 @@
 {
   "item": "AJ-18",
   "fonte": "controle/04_Questionario/data.json",
-  "hash_questionario": "242ee959d0df52858fa845119dad0b6ba63d651d0a21262727bb41cad4e75005",
+  "hash_questionario": "d9acc1b3b644b74add516b28e5c56570948beadb6c0e6d27877a9eab4e5712f8",
   "decisoes": {
     "Q052": [
       {
@@ -76,7 +76,7 @@
         "acceptance": [
           "Impedir segundo vínculo ativo inclusive em concorrência."
         ],
-        "notes": "Matriz granular, saída do proprietário e transferência não aprovadas (Q075)."
+        "notes": "Papéis, saída do proprietário e transferência: DEC-ESC-005; acesso a solicitações: DEC-ESC-007."
       }
     ],
     "Q075": [
@@ -154,6 +154,56 @@
         ],
         "notes": "Implementação e testes funcionais pendentes.",
         "provisional": false
+      }
+    ],
+    "QV9-03": [
+      {
+        "id": "DEC-V9-03",
+        "category": "dados",
+        "title": "População inicial fictícia e realista (definição personalizada)",
+        "status": "approved",
+        "date": "2026-12-19",
+        "sourceRefs": [
+          "QV9-03",
+          "AdvogadoJa_V9_Definicoes_01_a_15.md"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Criar uma população coerente de usuários e entidades persistidos no MongoDB. Não limitar a base às contas usadas pelo responsável pelos testes. Aproveitar preferencialmente os nomes e personagens já apresentados nas telas, inclusive os advogados da Home do Cliente. Preservar registros existentes adequados e substituir ou complementar os demais conforme necessário.",
+        "rules": [
+          "- Utilizar nomes e sobrenomes plausíveis, sem rótulos visíveis como “Advogado Teste 01”.\n- Todos os profissionais exibidos devem possuir registros reais no banco de homologação, mesmo que nunca façam login.\n- Preencher perfis, fotos adequadas, OAB fictícia, especialidades, localização, disponibilidade e demais atributos previstos.\n- Manter relações coerentes entre clientes, advogados, escritórios, planos, solicitações, atendimentos, avaliações e históricos, conforme o modelo aprovado.\n- Dados pessoais devem ser fictícios; não copiar dados pessoais reais para simular realismo. Credenciais e chaves continuam protegidas.\n- Frontend consulta o Backend; não manter listas paralelas fixas de profissionais.\n- Identificar inequivocamente os integrantes da população inicial para permitir o reset restrito da questão 06. Novos cadastros não integram automaticamente essa população."
+        ],
+        "acceptance": [
+          "abrir um profissional da Home apresenta seu perfil persistido e permite interações reais; as relações são consistentes; nomes e dados visíveis parecem naturais; usuários novos coexistem com a população inicial."
+        ],
+        "notes": "Deliberação final V9. Implementação e homologação pendentes.",
+        "relatedDecisions": []
+      }
+    ],
+    "QV9-11": [
+      {
+        "id": "DEC-V9-11",
+        "category": "api",
+        "title": "Operações administrativas necessárias às jornadas (B)",
+        "status": "approved",
+        "date": "2026-12-19",
+        "sourceRefs": [
+          "QV9-11",
+          "AdvogadoJa_V9_Definicoes_01_a_15.md"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Disponibilizar no Mock as operações administrativas previstas nas jornadas aprovadas, não apenas aprovação/rejeição de OAB e validação acadêmica. A aplicação administrativa definitiva será desenvolvida posteriormente.",
+        "rules": [
+          "Distinguir operações administrativas legítimas do produto, que devem existir no Backend quando necessárias, de endpoints artificiais de teste, que não foram autorizados. Se uma operação legítima ainda não existir, identificar o contrato e a decisão que a fundamentam antes de implementar. Não inventar funcionalidades administrativas fora das jornadas aprovadas."
+        ],
+        "acceptance": [
+          "inventário das intervenções administrativas por jornada, cobertura das APIs correspondentes e execução pelo Mock com permissões adequadas."
+        ],
+        "notes": "Deliberação final V9. Implementação e homologação pendentes.",
+        "relatedDecisions": []
       }
     ]
   },

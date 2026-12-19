@@ -1,7 +1,7 @@
 {
   "item": "AJ-03",
   "fonte": "controle/04_Questionario/data.json",
-  "hash_questionario": "242ee959d0df52858fa845119dad0b6ba63d651d0a21262727bb41cad4e75005",
+  "hash_questionario": "d9acc1b3b644b74add516b28e5c56570948beadb6c0e6d27877a9eab4e5712f8",
   "decisoes": {
     "Q001": [
       {
@@ -72,7 +72,8 @@
         "decision": "Link de confirmação de e-mail válido por 24 horas no Node.",
         "rules": [
           "Separar confirmação de e-mail da recuperação de senha.",
-          "Não liberar acesso protegido sem confirmação válida."
+          "Não liberar acesso protegido sem confirmação válida.",
+          "Confirmação obrigatória antes do primeiro acesso, inclusive onboarding e Home. Após confirmar o e-mail, retornar ao Login e autenticar normalmente, sem login automático ou escolha de perfil adicional."
         ],
         "acceptance": [
           "Conferir o tratamento de links válidos e expirados."
@@ -89,7 +90,8 @@
         "date": "2026-12-08",
         "sourceRefs": [
           "Q004",
-          "C01-D13"
+          "C01-D13",
+          "C01-D11"
         ],
         "scopes": [
           "geral"
@@ -97,7 +99,8 @@
         "decision": "Informar envio aceito, orientar caixa de entrada e spam e tratar erro com nova tentativa.",
         "rules": [
           "Não afirmar entrega efetiva do e-mail apenas pela aceitação da solicitação.",
-          "Nova tentativa respeita intervalo e limite."
+          "Nova tentativa respeita intervalo e limite.",
+          "Preservar formulário e mensagens aprovadas: e-mail vazio “Informe seu e-mail.”; e-mail inválido “Informe um e-mail válido.”; senha vazia “Informe sua senha.”; credenciais incorretas “E-mail ou senha incorretos.”; conta não confirmada após credenciais válidas “Confirme seu e-mail para acessar sua conta.”; falha de conexão “Não foi possível conectar. Tente novamente.”; carregamento bloqueia cliques repetidos. Não revelar existência da conta; permitir reenvio após credenciais válidas."
         ],
         "acceptance": [
           "Simular sucesso, falha e nova tentativa."
@@ -178,7 +181,7 @@
         "acceptance": [
           "Conta com Cliente, Advogado ou ambos; acesso a Escritório e Estudante conforme elegibilidade."
         ],
-        "notes": "Campos obrigatórios definidos em DEC-CAD-001 a DEC-CAD-010. Autorização interna de escritório e contratação de IA não definidas.",
+        "notes": "Campos obrigatórios DEC-CAD-001 a DEC-CAD-010. Permissões de escritório: DEC-ESC-005 a 008; catálogo e IA: DEC-PLA-001/007 e DEC-IA-001 a 006 (provisórias).",
         "visual": "identity"
       },
       {
@@ -230,6 +233,54 @@
         ],
         "notes": "Conteúdo exato das configurações comuns e de Escritório, centralização de Planos/Meu perfil e novos identificadores não foram aprovados.",
         "visual": "menu"
+      }
+    ],
+    "QV9-07": [
+      {
+        "id": "DEC-V9-07",
+        "category": "jornadas",
+        "title": "Cobertura das etapas de cadastro e validação (C)",
+        "status": "approved",
+        "date": "2026-12-19",
+        "sourceRefs": [
+          "QV9-07",
+          "AdvogadoJa_V9_Definicoes_01_a_15.md"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Combinar população inicial posicionada em diferentes etapas das jornadas existentes com cadastros novos realizados pelo Frontend. Distinguir cadastro incompleto, onboarding pendente, validação profissional pendente, aprovada ou rejeitada e demais estados efetivamente previstos. Não criar estados exclusivos de homologação.",
+        "rules": [],
+        "acceptance": [
+          "testar etapas isoladas com usuários preparados e percorrer jornadas completas a partir de um cadastro novo, inclusive o onboarding do advogado antes da validação da OAB."
+        ],
+        "notes": "Deliberação final V9. Implementação e homologação pendentes.",
+        "relatedDecisions": []
+      }
+    ],
+    "QV9-08": [
+      {
+        "id": "DEC-V9-08",
+        "category": "infra",
+        "title": "Duas modalidades de homologação (C)",
+        "status": "approved",
+        "date": "2026-12-19",
+        "sourceRefs": [
+          "QV9-08",
+          "AdvogadoJa_V9_Definicoes_01_a_15.md"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Permitir tanto sessões independentes do Frontend (por exemplo, navegador normal e anônimo) quanto testes assistidos pelo Mock. Ambas utilizam o mesmo Backend, MongoDB e regras de negócio.",
+        "rules": [
+          "Qualquer pessoa que receba o endereço da aplicação deve conseguir utilizá-la normalmente, sem instruções sobre o Mock. Novos usuários podem ser consultados pelo Mock, mas nunca resetados. A população inicial serve para facilitar os testes, não para limitar o produto."
+        ],
+        "acceptance": [
+          "executar solicitação e resposta entre duas sessões reais e repetir em modalidade assistida; verificar persistência, permissões e atualização das telas de ambos os participantes."
+        ],
+        "notes": "Deliberação final V9. Implementação e homologação pendentes.",
+        "relatedDecisions": []
       }
     ]
   },

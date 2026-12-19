@@ -1,8 +1,8 @@
 {
   "embedded-data": {
     "version": "1.0",
-    "studyVersion": "Projeto 16 · Questionário concluído em 2026-12-12 · aprovações provisórias identificadas",
-    "hash": "24bac29c5ae7541412bd434c38941b509c43053de564492b744fc02c2fd7bbc6",
+    "studyVersion": "Projeto 16 · Questionário concluído em 2026-12-12 · aprovações provisórias identificadas · V9: 15 deliberações adicionais concluídas em 2026-12-19",
+    "hash": "d9acc1b3b644b74add516b28e5c56570948beadb6c0e6d27877a9eab4e5712f8",
     "source": "Projeto 16 vigente: contrato do Protótipo HTML/JSON, documentação do Controle, Central de decisões e governança; observação visual não equivale a aprovação.",
     "groups": [
       {
@@ -79,6 +79,11 @@
         "id": "prototypes",
         "name": "15 · Construção técnica dos protótipos",
         "note": "Arquitetura aprovada em DEC-ARQ-005 a 008; detalhes e homologação pendentes."
+      },
+      {
+        "id": "v9",
+        "name": "V9 · Deliberações aprovadas",
+        "note": "15 definições finais; aprovação não equivale a implementação."
       }
     ],
     "questions": [
@@ -2766,12 +2771,373 @@
         "approvalStatus": "approved",
         "specificationStatus": "pending_details",
         "pendingDetails": "Ferramentas e tolerâncias visuais."
+      },
+      {
+        "id": "QV9-01",
+        "group": "v9",
+        "ref": "DEC-V9-01",
+        "technicalScope": "common",
+        "pages": [],
+        "question": "Conciliação individual das fontes (D)",
+        "options": [
+          "Comparar planejamento, decisões, catálogo HTML/JSON e implementação existente, discutindo a melhor solução entre as disponíveis. Nenhuma fonte tem precedência absoluta por padrão. Preservar decisões expressamente mantidas neste documento."
+        ],
+        "journeys": [],
+        "contextNote": "Decisão vigente: DEC-V9-01. Aprovação registrada. Opções originais são históricas; aprovação não comprova implementação.",
+        "approvedRefs": [
+          "DEC-V9-01"
+        ],
+        "approvalStatus": "approved",
+        "specificationStatus": "approved_scope",
+        "pendingDetails": ""
+      },
+      {
+        "id": "QV9-02",
+        "group": "v9",
+        "ref": "DEC-V9-02",
+        "technicalScope": "common",
+        "pages": [],
+        "question": "Arquitetura definitiva e ambientes isolados (C)",
+        "options": [
+          "Frontend Next.js, Backend Node.js e MongoDB com persistência real constituem a arquitetura preparada para produção. O Mock é uma aplicação auxiliar temporária para integrações externas, operações administrativas e assistência aos testes. Separar homologação e produção, incluindo configuração, credenciais e dados."
+        ],
+        "journeys": [],
+        "contextNote": "Decisão vigente: DEC-V9-02, DEC-ARQ-002. Aprovação registrada. Opções originais são históricas; aprovação não comprova implementação.",
+        "approvedRefs": [
+          "DEC-V9-02",
+          "DEC-ARQ-002"
+        ],
+        "approvalStatus": "approved",
+        "specificationStatus": "approved_scope",
+        "pendingDetails": ""
+      },
+      {
+        "id": "QV9-03",
+        "group": "v9",
+        "ref": "DEC-V9-03",
+        "technicalScope": "common",
+        "pages": [
+          "client_home"
+        ],
+        "question": "População inicial fictícia e realista (definição personalizada)",
+        "options": [
+          "Criar uma população coerente de usuários e entidades persistidos no MongoDB. Não limitar a base às contas usadas pelo responsável pelos testes. Aproveitar preferencialmente os nomes e personagens já apresentados nas telas, inclusive os advogados da Home do Cliente. Preservar registros existentes adequados e substituir ou complementar os demais conforme necessário."
+        ],
+        "journeys": [
+          "J03",
+          "J04",
+          "H01"
+        ],
+        "contextNote": "Decisão vigente: DEC-V9-03. Aprovação registrada. Opções originais são históricas; aprovação não comprova implementação.",
+        "approvedRefs": [
+          "DEC-V9-03"
+        ],
+        "approvalStatus": "approved",
+        "specificationStatus": "approved_scope",
+        "pendingDetails": ""
+      },
+      {
+        "id": "QV9-04",
+        "group": "v9",
+        "ref": "DEC-V9-04",
+        "technicalScope": "common",
+        "pages": [],
+        "question": "Mock ampliado (B)",
+        "options": [
+          "O Mock simula serviços externos (por exemplo, pagamentos, e-mails e Google), executa operações administrativas temporárias e permite representar participantes de jornadas para facilitar testes. A assistência não substitui a homologação completa entre usuários reais do Frontend."
+        ],
+        "journeys": [],
+        "contextNote": "Decisão vigente: DEC-V9-04. Aprovação registrada. Opções originais são históricas; aprovação não comprova implementação.",
+        "approvedRefs": [
+          "DEC-V9-04"
+        ],
+        "approvalStatus": "approved",
+        "specificationStatus": "approved_scope",
+        "pendingDetails": ""
+      },
+      {
+        "id": "QV9-05",
+        "group": "v9",
+        "ref": "DEC-V9-05",
+        "technicalScope": "common",
+        "pages": [],
+        "question": "Mock como consumidor das APIs do Backend (definição personalizada)",
+        "options": [
+          "A camada de assistência fica no Mock. Ele consulta registros existentes, permite escolher o participante representado e executa requisições necessárias às jornadas usando as APIs normais do Backend. Não acessa diretamente o MongoDB, não mantém uma base operacional paralela e não exige rotas exclusivas para simular ações dos usuários."
+        ],
+        "journeys": [],
+        "contextNote": "Decisão vigente: DEC-V9-05, DEC-ARQ-006. Aprovação registrada. Opções originais são históricas; aprovação não comprova implementação.",
+        "approvedRefs": [
+          "DEC-V9-05",
+          "DEC-ARQ-006"
+        ],
+        "approvalStatus": "approved",
+        "specificationStatus": "approved_scope",
+        "pendingDetails": ""
+      },
+      {
+        "id": "QV9-06",
+        "group": "v9",
+        "ref": "DEC-V9-06",
+        "technicalScope": "common",
+        "pages": [],
+        "question": "Restauração individual coordenada pelo Mock (definição personalizada)",
+        "options": [
+          "Cada integrante da população inicial terá no Mock um botão “Restaurar estado inicial”. O Mock preserva uma referência dos dados originais e coordena consultas e atualizações pelas APIs normais do Backend. Para o Backend, são operações usuais de atualização, não uma nova regra de negócio."
+        ],
+        "journeys": [],
+        "contextNote": "Decisão vigente: DEC-V9-06. Aprovação registrada. Opções originais são históricas; aprovação não comprova implementação.",
+        "approvedRefs": [
+          "DEC-V9-06"
+        ],
+        "approvalStatus": "approved",
+        "specificationStatus": "approved_scope",
+        "pendingDetails": ""
+      },
+      {
+        "id": "QV9-07",
+        "group": "v9",
+        "ref": "DEC-V9-07",
+        "technicalScope": "common",
+        "pages": [
+          "login",
+          "client_home",
+          "lawyer_home"
+        ],
+        "question": "Cobertura das etapas de cadastro e validação (C)",
+        "options": [
+          "Combinar população inicial posicionada em diferentes etapas das jornadas existentes com cadastros novos realizados pelo Frontend. Distinguir cadastro incompleto, onboarding pendente, validação profissional pendente, aprovada ou rejeitada e demais estados efetivamente previstos. Não criar estados exclusivos de homologação."
+        ],
+        "journeys": [
+          "J01",
+          "J02",
+          "J03",
+          "J04",
+          "J05",
+          "J06",
+          "J07",
+          "H01"
+        ],
+        "contextNote": "Decisão vigente: DEC-V9-07. Aprovação registrada. Opções originais são históricas; aprovação não comprova implementação.",
+        "approvedRefs": [
+          "DEC-V9-07"
+        ],
+        "approvalStatus": "approved",
+        "specificationStatus": "approved_scope",
+        "pendingDetails": ""
+      },
+      {
+        "id": "QV9-08",
+        "group": "v9",
+        "ref": "DEC-V9-08",
+        "technicalScope": "common",
+        "pages": [
+          "client_home",
+          "lawyer_home"
+        ],
+        "question": "Duas modalidades de homologação (C)",
+        "options": [
+          "Permitir tanto sessões independentes do Frontend (por exemplo, navegador normal e anônimo) quanto testes assistidos pelo Mock. Ambas utilizam o mesmo Backend, MongoDB e regras de negócio."
+        ],
+        "journeys": [
+          "J03",
+          "J04",
+          "J05",
+          "J06",
+          "J07",
+          "H01"
+        ],
+        "contextNote": "Decisão vigente: DEC-V9-08. Aprovação registrada. Opções originais são históricas; aprovação não comprova implementação.",
+        "approvedRefs": [
+          "DEC-V9-08"
+        ],
+        "approvalStatus": "approved",
+        "specificationStatus": "approved_scope",
+        "pendingDetails": ""
+      },
+      {
+        "id": "QV9-09",
+        "group": "v9",
+        "ref": "DEC-V9-09",
+        "technicalScope": "common",
+        "pages": [],
+        "question": "Justificativa obrigatória de rejeição da OAB (B, resposta final)",
+        "options": [
+          "A resposta inicial A foi substituída por B. Atualizar DEC-OAB-003 para tornar a justificativa obrigatória, mantendo a regra auditada do Backend (3 a 500 caracteres) e apresentando o motivo ao advogado. O Mock deve respeitar o mesmo contrato."
+        ],
+        "journeys": [],
+        "contextNote": "Decisão vigente: DEC-V9-09, DEC-OAB-003. Aprovação registrada. Opções originais são históricas; aprovação não comprova implementação.",
+        "approvedRefs": [
+          "DEC-V9-09",
+          "DEC-OAB-003"
+        ],
+        "approvalStatus": "approved",
+        "specificationStatus": "approved_scope",
+        "pendingDetails": ""
+      },
+      {
+        "id": "QV9-10",
+        "group": "v9",
+        "ref": "DEC-V9-10",
+        "technicalScope": "common",
+        "pages": [],
+        "question": "Revalidação e revogação administrativa manual da OAB (B)",
+        "options": [
+          "Permitir à administração solicitar nova validação ou revogar uma aprovação anterior mediante justificativa. A operação será disponibilizada temporariamente pelo Mock e posteriormente pela aplicação administrativa definitiva. Atualizar ou complementar DEC-OAB-004 conforme a decisão aprovada."
+        ],
+        "journeys": [],
+        "contextNote": "Decisão vigente: DEC-V9-10, DEC-OAB-004. Aprovação registrada. Opções originais são históricas; aprovação não comprova implementação.",
+        "approvedRefs": [
+          "DEC-V9-10",
+          "DEC-OAB-004"
+        ],
+        "approvalStatus": "approved",
+        "specificationStatus": "approved_scope",
+        "pendingDetails": ""
+      },
+      {
+        "id": "QV9-11",
+        "group": "v9",
+        "ref": "DEC-V9-11",
+        "technicalScope": "common",
+        "pages": [],
+        "question": "Operações administrativas necessárias às jornadas (B)",
+        "options": [
+          "Disponibilizar no Mock as operações administrativas previstas nas jornadas aprovadas, não apenas aprovação/rejeição de OAB e validação acadêmica. A aplicação administrativa definitiva será desenvolvida posteriormente."
+        ],
+        "journeys": [],
+        "contextNote": "Decisão vigente: DEC-V9-11. Aprovação registrada. Opções originais são históricas; aprovação não comprova implementação.",
+        "approvedRefs": [
+          "DEC-V9-11"
+        ],
+        "approvalStatus": "approved",
+        "specificationStatus": "approved_scope",
+        "pendingDetails": ""
+      },
+      {
+        "id": "QV9-12",
+        "group": "v9",
+        "ref": "DEC-V9-12",
+        "technicalScope": "common",
+        "pages": [
+          "client_home",
+          "lawyer_home"
+        ],
+        "question": "Conciliação visual e estrutural HTML/JSON e Next.js (D)",
+        "options": [
+          "Não escolher antecipadamente uma versão como superior. O HTML/JSON possui soluções visuais aprovadas; o Next.js possui organização funcional e componentes reutilizáveis. A correspondência estrutural entre eles ainda precisa ser auditada."
+        ],
+        "journeys": [
+          "J03",
+          "J04",
+          "J05",
+          "J06",
+          "J07",
+          "H01"
+        ],
+        "contextNote": "Decisão vigente: DEC-V9-12, DEC-ARQ-008. Aprovação registrada. Opções originais são históricas; aprovação não comprova implementação.",
+        "approvedRefs": [
+          "DEC-V9-12",
+          "DEC-ARQ-008"
+        ],
+        "approvalStatus": "approved",
+        "specificationStatus": "approved_scope",
+        "pendingDetails": ""
+      },
+      {
+        "id": "QV9-13",
+        "group": "v9",
+        "ref": "DEC-V9-13",
+        "technicalScope": "common",
+        "pages": [
+          "login",
+          "client_home",
+          "lawyer_home"
+        ],
+        "question": "Componentes compartilhados com variantes (C)",
+        "options": [
+          "Adotar padrões reutilizáveis de tipografia, cores, espaçamento, títulos, containers, formulários, cards, botões, listas e demais elementos. Permitir variantes conforme finalidade: cadastro, listagem, detalhes, dashboard, confirmação e outras existentes."
+        ],
+        "journeys": [
+          "J01",
+          "J02",
+          "J03",
+          "J04",
+          "J05",
+          "J06",
+          "J07",
+          "H01"
+        ],
+        "contextNote": "Decisão vigente: DEC-V9-13. Aprovação registrada. Opções originais são históricas; aprovação não comprova implementação.",
+        "approvedRefs": [
+          "DEC-V9-13"
+        ],
+        "approvalStatus": "approved",
+        "specificationStatus": "approved_scope",
+        "pendingDetails": ""
+      },
+      {
+        "id": "QV9-14",
+        "group": "v9",
+        "ref": "DEC-V9-14",
+        "technicalScope": "common",
+        "pages": [
+          "client_home",
+          "lawyer_home"
+        ],
+        "question": "Preservação das decisões originais de menu e navegação (A)",
+        "options": [
+          "Corrigir o Next.js conforme as regras originais aprovadas de menu, ordenação, visibilidade, perfil, validação profissional e benefícios contratados. Não promover o menu atual a referência oficial por conveniência."
+        ],
+        "journeys": [
+          "J03",
+          "J04",
+          "J05",
+          "J06",
+          "J07",
+          "H01"
+        ],
+        "contextNote": "Decisão vigente: DEC-V9-14, DEC-ID-001, DEC-NAV-003, DEC-SEG-001. Aprovação registrada. Opções originais são históricas; aprovação não comprova implementação.",
+        "approvedRefs": [
+          "DEC-V9-14",
+          "DEC-ID-001",
+          "DEC-NAV-003",
+          "DEC-SEG-001"
+        ],
+        "approvalStatus": "approved",
+        "specificationStatus": "approved_scope",
+        "pendingDetails": ""
+      },
+      {
+        "id": "QV9-15",
+        "group": "v9",
+        "ref": "DEC-V9-15",
+        "technicalScope": "common",
+        "pages": [
+          "consents"
+        ],
+        "question": "Aceites legais durante o onboarding (A)",
+        "options": [
+          "Preservar DEC-CAD-009. Cadastro comum sem aceite obrigatório; após autenticação, durante o onboarding aplicável, exigir separadamente Termos de Uso e Política de Privacidade. Persistir cada aceite individualmente e de forma versionada no MongoDB."
+        ],
+        "journeys": [
+          "J03",
+          "J05"
+        ],
+        "contextNote": "Decisão vigente: DEC-V9-15, DEC-CAD-009. Aprovação registrada. Opções originais são históricas; aprovação não comprova implementação.",
+        "approvedRefs": [
+          "DEC-V9-15",
+          "DEC-CAD-009"
+        ],
+        "approvalStatus": "approved",
+        "specificationStatus": "approved_scope",
+        "pendingDetails": ""
       }
     ],
     "pages": {
       "splash": {
         "current": "Exibe a marca por 2 segundos; hoje sempre redireciona para Boas-vindas.",
-        "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-NAV-002: A Home inicial após o Login corresponde ao primeiro perfil cadastrado. Adicionar perfis, módulos ou mudar de área não altera a Home padrão.\n- DEC-JOR-002: Salvar somente etapas concluídas e retomar a primeira etapa incompleta, sem autosave de rascunho adicional.\n- DEC-ARQ-008: HTML como referência visual e comportamental; IDs comuns, especificação central e motores independentes.",
+        "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-NAV-002: A Home inicial após o Login corresponde ao primeiro perfil cadastrado. Adicionar perfis, módulos ou mudar de área não altera a Home padrão.\n- DEC-JOR-002: Salvar somente etapas concluídas e retomar a primeira etapa incompleta, sem autosave de rascunho adicional.\n- DEC-ARQ-008: Conciliação progressiva HTML/JSON e Next.js, sem precedência visual automática; IDs comuns e componentes conceitualmente alinhados.",
         "vars": "Sessão válida; accountType",
         "next": "Boas-vindas ou Home correspondente",
         "status": "Definida · implementar",
@@ -2919,7 +3285,7 @@
       },
       "login": {
         "current": "E-mail e senha; autentica, identifica perfil e vai à Home. Guard verifica onboardingComplete. Google e Apple desabilitados.",
-        "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-AUTH-001: Intervalo mínimo de 60 segundos entre reenvios de confirmação de e-mail.\n- DEC-AUTH-002: Limite de 5 envios por hora por conta no Node.js, respeitando os limites nativos no Firebase.\n- DEC-AUTH-003: Link de confirmação de e-mail válido por 24 horas no Node.\n- DEC-AUTH-004: Informar envio aceito, orientar caixa de entrada e spam e tratar erro com nova tentativa.\n- DEC-AUTH-005: Link vencido/inválido: retornar ao Login e reenviar após credenciais válidas. E-mail já confirmado: orientar Login.\n- DEC-NAV-002: A Home inicial após o Login corresponde ao primeiro perfil cadastrado. Adicionar perfis, módulos ou mudar de área não altera a Home padrão.\n- DEC-ARQ-006: Aplicação React/Next única; Mock/API por configuração, contratos TypeScript comuns e integração progressiva por módulo.\n- DEC-ARQ-007: Aplicação Flutter única com repositórios simulados/reais e integração progressiva Firebase; estado atualiza só componentes afetados.\n- DEC-ARQ-008: HTML como referência visual e comportamental; IDs comuns, especificação central e motores independentes.\n- DEC-JOR-002: Salvar somente etapas concluídas e retomar a primeira etapa incompleta, sem autosave de rascunho adicional.\n- DEC-CAD-008: Mínimo de oito caracteres, sem exigências de composição e sem troca periódica obrigatória; 2FA fora da V1.\n- DEC-VIS-J01-001: Boas-vindas utiliza o Layout A. Login, Criar conta e telas compactas da J01 compartilham o Layout B.",
+        "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-AUTH-001: Intervalo mínimo de 60 segundos entre reenvios de confirmação de e-mail.\n- DEC-AUTH-002: Limite de 5 envios por hora por conta no Node.js, respeitando os limites nativos no Firebase.\n- DEC-AUTH-003: Link de confirmação de e-mail válido por 24 horas no Node.\n- DEC-AUTH-004: Informar envio aceito, orientar caixa de entrada e spam e tratar erro com nova tentativa.\n- DEC-AUTH-005: Link vencido/inválido: retornar ao Login e reenviar após credenciais válidas. E-mail já confirmado: orientar Login.\n- DEC-NAV-002: A Home inicial após o Login corresponde ao primeiro perfil cadastrado. Adicionar perfis, módulos ou mudar de área não altera a Home padrão.\n- DEC-ARQ-006: Frontend Next.js usa Backend Node e MongoDB reais. Mock separado consome APIs normais para assistência multiator e operações administrativas, além de simular serviços externos.\n- DEC-ARQ-007: Aplicação Flutter única com repositórios simulados/reais e integração progressiva Firebase; estado atualiza só componentes afetados.\n- DEC-ARQ-008: Conciliação progressiva HTML/JSON e Next.js, sem precedência visual automática; IDs comuns e componentes conceitualmente alinhados.\n- DEC-JOR-002: Salvar somente etapas concluídas e retomar a primeira etapa incompleta, sem autosave de rascunho adicional.\n- DEC-CAD-008: Mínimo de oito caracteres, sem exigências de composição e sem troca periódica obrigatória; 2FA fora da V1.\n- DEC-VIS-J01-001: Boas-vindas utiliza o Layout A. Login, Criar conta e telas compactas da J01 compartilham o Layout B.\n- DEC-V9-07: Combinar população inicial posicionada em diferentes etapas das jornadas existentes com cadastros novos realizados pelo Frontend. Distinguir cadastro incompleto, onboarding pendente, validação profissional pendente, aprovada ou rejeitada e demais estados efetivamente previstos. Não criar estados exclusivos de homologação.\n- DEC-V9-13: Adotar padrões reutilizáveis de tipografia, cores, espaçamento, títulos, containers, formulários, cards, botões, listas e demais elementos. Permitir variantes conforme finalidade: cadastro, listagem, detalhes, dashboard, confirmação e outras existentes.",
         "vars": "accountType, onboardingComplete, sessão, emailVerified",
         "next": "Onboarding / Home / Criar conta / recuperação",
         "status": "Em revisão",
@@ -3022,7 +3388,9 @@
           "DEC-ARQ-008",
           "DEC-JOR-002",
           "DEC-CAD-008",
-          "DEC-VIS-J01-001"
+          "DEC-VIS-J01-001",
+          "DEC-V9-07",
+          "DEC-V9-13"
         ],
         "states": 5,
         "occ": [
@@ -3137,7 +3505,9 @@
           "Q020",
           "Q095",
           "Q096",
-          "Q097"
+          "Q097",
+          "QV9-07",
+          "QV9-13"
         ],
         "observed": []
       },
@@ -3283,7 +3653,7 @@
       },
       "consents": {
         "current": "J03 e J05 após autenticação. Aceites independentes de Termos e Política do perfil, com conta, versão e data e hora. Ambos são obrigatórios para concluir o onboarding.",
-        "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-CAD-009: Os Termos de Uso e a ciência da Política de Privacidade são obrigatórios no onboarding especializado (J03 Cliente e J05 Advogado), após autenticação e antes de concluir o onboarding. O cadastro comum J01 não exige esses aceites. Exibir os documentos específicos do perfil e registrar os aceites separadamente.\n- DEC-CAD-010: Dispensar uma definição funcional adicional para autoria/publicação de documentos legais: o responsável pelo produto escreverá e alterará os textos.\n- DEC-CAD-011: Abrir a tela original do bloco escolhido na revisão; ao continuar com dados válidos, retornar diretamente à revisão.\n- DEC-VIS-J01-001: Boas-vindas utiliza o Layout A. Login, Criar conta e telas compactas da J01 compartilham o Layout B.",
+        "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-CAD-009: Os Termos de Uso e a ciência da Política de Privacidade são obrigatórios no onboarding especializado (J03 Cliente e J05 Advogado), após autenticação e antes de concluir o onboarding. O cadastro comum J01 não exige esses aceites. Exibir os documentos específicos do perfil e registrar os aceites separadamente.\n- DEC-CAD-010: Dispensar uma definição funcional adicional para autoria/publicação de documentos legais: o responsável pelo produto escreverá e alterará os textos.\n- DEC-CAD-011: Abrir a tela original do bloco escolhido na revisão; ao continuar com dados válidos, retornar diretamente à revisão.\n- DEC-VIS-J01-001: Boas-vindas utiliza o Layout A. Login, Criar conta e telas compactas da J01 compartilham o Layout B.\n- DEC-V9-15: Preservar DEC-CAD-009. Cadastro comum sem aceite obrigatório; após autenticação, durante o onboarding aplicável, exigir separadamente Termos de Uso e Política de Privacidade. Persistir cada aceite individualmente e de forma versionada no MongoDB.",
         "vars": "termsAccepted, privacyAccepted, version, account, acceptedAt",
         "next": "Conclusão do onboarding do perfil",
         "status": "A revisar",
@@ -3305,7 +3675,8 @@
           "DEC-CAD-009",
           "DEC-CAD-010",
           "DEC-CAD-011",
-          "DEC-VIS-J01-001"
+          "DEC-VIS-J01-001",
+          "DEC-V9-15"
         ],
         "states": 1,
         "occ": [
@@ -3367,7 +3738,8 @@
         "questions": [
           "Q016",
           "Q017",
-          "Q018"
+          "Q018",
+          "QV9-15"
         ],
         "observed": []
       },
@@ -4105,7 +4477,7 @@
       },
       "client_home": {
         "current": "Home do Cliente, com busca de profissionais.",
-        "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-ID-001: Uma identidade, com perfis Cliente e Advogado simultâneos, menu dinâmico, Escritório dentro da Área Profissional e Área Estudante independente condicionada ao plano ativo.\n- DEC-NAV-002: A Home inicial após o Login corresponde ao primeiro perfil cadastrado. Adicionar perfis, módulos ou mudar de área não altera a Home padrão.\n- DEC-NAV-003: O header identifica a área atual: Cliente em telas Cliente, Advogado em telas profissionais e Estudante em telas acadêmicas. Não usar Cliente + Advogado como subtítulo.\n- DEC-BUS-001: Ao entrar ou retornar à Home, atualizar os resultados conforme necessidade e validade dos dados, mantendo localização e filtros. Enquanto visível, atualizar disponibilidade por consultas leves a cada 30 segundos, intervalo inicial configurável, quando não houver comunicação por eventos.\n- DEC-BUS-002: Combinar áreas jurídicas por OU, tipo de atendimento e raio com os demais critérios por E, preservando filtros durante a sessão.\n- DEC-BUS-003: Manter opções 5, 10 e 20 km, com 10 km inicial. Usar distância geográfica em linha reta, sem API de rotas; sugerir ampliação explícita quando não houver resultados, sem modificar automaticamente o raio.\n- DEC-BUS-004: Online representa disponibilidade profissional, não conexão do aplicativo. Exibir profissionais elegíveis Online e Offline; Offline impede novas solicitações, mas não interrompe atendimentos iniciados.\n- DEC-BUS-005: Verificar GPS somente ao abrir ou retornar ao aplicativo no contexto Cliente, se modo GPS autorizado e última medição válida tiver idade de pelo menos 5 minutos; nunca monitorar continuamente.\n- DEC-BUS-006: Oferecer sugestões progressivas sem alterar filtros nem executar nova busca até escolha do Cliente.\n- DEC-ARQ-005: Sessão simulada em memória; importação/exportação manual JSON de cenários fictícios; manter reinício de sessão.\n- DEC-ARQ-006: Aplicação React/Next única; Mock/API por configuração, contratos TypeScript comuns e integração progressiva por módulo.\n- DEC-ARQ-007: Aplicação Flutter única com repositórios simulados/reais e integração progressiva Firebase; estado atualiza só componentes afetados.\n- DEC-ARQ-008: HTML como referência visual e comportamental; IDs comuns, especificação central e motores independentes.\n- DEC-LOC-002: Utilizar coordenadas do GPS ou geocodificação de endereço completo; não adotar o centro do município como referência padrão.\n- DEC-ARQ-004: Não considerar uma questão concluída enquanto houver parâmetro, limite ou comportamento funcional necessário indefinido.\n- DEC-DISP-004: Utilizar endereço profissional cadastrado, GPS ou outro endereço manual como referência do raio presencial.",
+        "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-ID-001: Uma identidade, com perfis Cliente e Advogado simultâneos, menu dinâmico, Escritório dentro da Área Profissional e Área Estudante independente condicionada ao plano ativo.\n- DEC-NAV-002: A Home inicial após o Login corresponde ao primeiro perfil cadastrado. Adicionar perfis, módulos ou mudar de área não altera a Home padrão.\n- DEC-NAV-003: O header identifica a área atual: Cliente em telas Cliente, Advogado em telas profissionais e Estudante em telas acadêmicas. Não usar Cliente + Advogado como subtítulo.\n- DEC-BUS-001: Ao entrar ou retornar à Home, atualizar os resultados conforme necessidade e validade dos dados, mantendo localização e filtros. Enquanto visível, atualizar disponibilidade por consultas leves a cada 30 segundos, intervalo inicial configurável, quando não houver comunicação por eventos.\n- DEC-BUS-002: Combinar áreas jurídicas por OU, tipo de atendimento e raio com os demais critérios por E, preservando filtros durante a sessão.\n- DEC-BUS-003: Manter opções 5, 10 e 20 km, com 10 km inicial. Usar distância geográfica em linha reta, sem API de rotas; sugerir ampliação explícita quando não houver resultados, sem modificar automaticamente o raio.\n- DEC-BUS-004: Online representa disponibilidade profissional, não conexão do aplicativo. Exibir profissionais elegíveis Online e Offline; Offline impede novas solicitações, mas não interrompe atendimentos iniciados.\n- DEC-BUS-005: Verificar GPS somente ao abrir ou retornar ao aplicativo no contexto Cliente, se modo GPS autorizado e última medição válida tiver idade de pelo menos 5 minutos; nunca monitorar continuamente.\n- DEC-BUS-006: Oferecer sugestões progressivas sem alterar filtros nem executar nova busca até escolha do Cliente.\n- DEC-ARQ-005: Sessão simulada em memória; importação/exportação manual JSON de cenários fictícios; manter reinício de sessão.\n- DEC-ARQ-006: Frontend Next.js usa Backend Node e MongoDB reais. Mock separado consome APIs normais para assistência multiator e operações administrativas, além de simular serviços externos.\n- DEC-ARQ-007: Aplicação Flutter única com repositórios simulados/reais e integração progressiva Firebase; estado atualiza só componentes afetados.\n- DEC-ARQ-008: Conciliação progressiva HTML/JSON e Next.js, sem precedência visual automática; IDs comuns e componentes conceitualmente alinhados.\n- DEC-LOC-002: Utilizar coordenadas do GPS ou geocodificação de endereço completo; não adotar o centro do município como referência padrão.\n- DEC-ARQ-004: Não considerar uma questão concluída enquanto houver parâmetro, limite ou comportamento funcional necessário indefinido.\n- DEC-DISP-004: Utilizar endereço profissional cadastrado, GPS ou outro endereço manual como referência do raio presencial.\n- DEC-V9-03: Criar uma população coerente de usuários e entidades persistidos no MongoDB. Não limitar a base às contas usadas pelo responsável pelos testes. Aproveitar preferencialmente os nomes e personagens já apresentados nas telas, inclusive os advogados da Home do Cliente. Preservar registros existentes adequados e substituir ou complementar os demais conforme necessário.\n- DEC-V9-07: Combinar população inicial posicionada em diferentes etapas das jornadas existentes com cadastros novos realizados pelo Frontend. Distinguir cadastro incompleto, onboarding pendente, validação profissional pendente, aprovada ou rejeitada e demais estados efetivamente previstos. Não criar estados exclusivos de homologação.\n- DEC-V9-08: Permitir tanto sessões independentes do Frontend (por exemplo, navegador normal e anônimo) quanto testes assistidos pelo Mock. Ambas utilizam o mesmo Backend, MongoDB e regras de negócio.\n- DEC-V9-12: Não escolher antecipadamente uma versão como superior. O HTML/JSON possui soluções visuais aprovadas; o Next.js possui organização funcional e componentes reutilizáveis. A correspondência estrutural entre eles ainda precisa ser auditada.\n- DEC-V9-13: Adotar padrões reutilizáveis de tipografia, cores, espaçamento, títulos, containers, formulários, cards, botões, listas e demais elementos. Permitir variantes conforme finalidade: cadastro, listagem, detalhes, dashboard, confirmação e outras existentes.\n- DEC-V9-14: Corrigir o Next.js conforme as regras originais aprovadas de menu, ordenação, visibilidade, perfil, validação profissional e benefícios contratados. Não promover o menu atual a referência oficial por conveniência.\n- DEC-SEG-001: O acesso e as operações dependem das permissões da respectiva área; possuir um perfil não concede todos os direitos de outra área ou de administração de escritório.",
         "vars": "accountType=cliente; onboardingComplete=true",
         "next": "Próxima jornada",
         "status": "Destino definido · tela em revisão",
@@ -4139,7 +4511,14 @@
           "DEC-ARQ-008",
           "DEC-LOC-002",
           "DEC-ARQ-004",
-          "DEC-DISP-004"
+          "DEC-DISP-004",
+          "DEC-V9-03",
+          "DEC-V9-07",
+          "DEC-V9-08",
+          "DEC-V9-12",
+          "DEC-V9-13",
+          "DEC-V9-14",
+          "DEC-SEG-001"
         ],
         "states": 5,
         "occ": [
@@ -4204,7 +4583,13 @@
           "Q094",
           "Q095",
           "Q096",
-          "Q097"
+          "Q097",
+          "QV9-03",
+          "QV9-07",
+          "QV9-08",
+          "QV9-12",
+          "QV9-13",
+          "QV9-14"
         ],
         "observed": []
       },
@@ -4455,7 +4840,7 @@
         "title": "Home Advogado",
         "route": "/advogado/home",
         "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
-        "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-OAB-002: Permitir Home Advogado, edição do perfil, validação/correção, configurações, contratação de planos e Área Estudante com plano ativo; bloquear visibilidade na busca, Online, criação/recebimento de atendimentos e criação/ingresso em escritório.\n- DEC-NAV-002: A Home inicial após o Login corresponde ao primeiro perfil cadastrado. Adicionar perfis, módulos ou mudar de área não altera a Home padrão.\n- DEC-NAV-003: O header identifica a área atual: Cliente em telas Cliente, Advogado em telas profissionais e Estudante em telas acadêmicas. Não usar Cliente + Advogado como subtítulo.\n- DEC-SOL-005: Contato prioritário primeiro, depois Consultoria; em cada grupo, mais antigas primeiro. Expiradas saem das pendências e permanecem no histórico.\n- DEC-BUS-004: Online representa disponibilidade profissional, não conexão do aplicativo. Exibir profissionais elegíveis Online e Offline; Offline impede novas solicitações, mas não interrompe atendimentos iniciados.\n- DEC-ARQ-005: Sessão simulada em memória; importação/exportação manual JSON de cenários fictícios; manter reinício de sessão.\n- DEC-ARQ-006: Aplicação React/Next única; Mock/API por configuração, contratos TypeScript comuns e integração progressiva por módulo.\n- DEC-ARQ-007: Aplicação Flutter única com repositórios simulados/reais e integração progressiva Firebase; estado atualiza só componentes afetados.\n- DEC-ARQ-008: HTML como referência visual e comportamental; IDs comuns, especificação central e motores independentes.",
+        "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-OAB-002: Permitir Home Advogado, edição do perfil, validação/correção, configurações, contratação de planos e Área Estudante com plano ativo; bloquear visibilidade na busca, Online, criação/recebimento de atendimentos e criação/ingresso em escritório.\n- DEC-NAV-002: A Home inicial após o Login corresponde ao primeiro perfil cadastrado. Adicionar perfis, módulos ou mudar de área não altera a Home padrão.\n- DEC-NAV-003: O header identifica a área atual: Cliente em telas Cliente, Advogado em telas profissionais e Estudante em telas acadêmicas. Não usar Cliente + Advogado como subtítulo.\n- DEC-SOL-005: Contato prioritário primeiro, depois Consultoria; em cada grupo, mais antigas primeiro. Expiradas saem das pendências e permanecem no histórico.\n- DEC-BUS-004: Online representa disponibilidade profissional, não conexão do aplicativo. Exibir profissionais elegíveis Online e Offline; Offline impede novas solicitações, mas não interrompe atendimentos iniciados.\n- DEC-ARQ-005: Sessão simulada em memória; importação/exportação manual JSON de cenários fictícios; manter reinício de sessão.\n- DEC-ARQ-006: Frontend Next.js usa Backend Node e MongoDB reais. Mock separado consome APIs normais para assistência multiator e operações administrativas, além de simular serviços externos.\n- DEC-ARQ-007: Aplicação Flutter única com repositórios simulados/reais e integração progressiva Firebase; estado atualiza só componentes afetados.\n- DEC-ARQ-008: Conciliação progressiva HTML/JSON e Next.js, sem precedência visual automática; IDs comuns e componentes conceitualmente alinhados.\n- DEC-V9-07: Combinar população inicial posicionada em diferentes etapas das jornadas existentes com cadastros novos realizados pelo Frontend. Distinguir cadastro incompleto, onboarding pendente, validação profissional pendente, aprovada ou rejeitada e demais estados efetivamente previstos. Não criar estados exclusivos de homologação.\n- DEC-V9-08: Permitir tanto sessões independentes do Frontend (por exemplo, navegador normal e anônimo) quanto testes assistidos pelo Mock. Ambas utilizam o mesmo Backend, MongoDB e regras de negócio.\n- DEC-V9-12: Não escolher antecipadamente uma versão como superior. O HTML/JSON possui soluções visuais aprovadas; o Next.js possui organização funcional e componentes reutilizáveis. A correspondência estrutural entre eles ainda precisa ser auditada.\n- DEC-V9-13: Adotar padrões reutilizáveis de tipografia, cores, espaçamento, títulos, containers, formulários, cards, botões, listas e demais elementos. Permitir variantes conforme finalidade: cadastro, listagem, detalhes, dashboard, confirmação e outras existentes.\n- DEC-V9-14: Corrigir o Next.js conforme as regras originais aprovadas de menu, ordenação, visibilidade, perfil, validação profissional e benefícios contratados. Não promover o menu atual a referência oficial por conveniência.\n- DEC-ID-001: Uma identidade, com perfis Cliente e Advogado simultâneos, menu dinâmico, Escritório dentro da Área Profissional e Área Estudante independente condicionada ao plano ativo.\n- DEC-SEG-001: O acesso e as operações dependem das permissões da respectiva área; possuir um perfil não concede todos os direitos de outra área ou de administração de escritório.",
         "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
         "next": "Consultar a sequência selecionada.",
         "status": "Referência existente",
@@ -4513,7 +4898,14 @@
           "DEC-ARQ-005",
           "DEC-ARQ-006",
           "DEC-ARQ-007",
-          "DEC-ARQ-008"
+          "DEC-ARQ-008",
+          "DEC-V9-07",
+          "DEC-V9-08",
+          "DEC-V9-12",
+          "DEC-V9-13",
+          "DEC-V9-14",
+          "DEC-ID-001",
+          "DEC-SEG-001"
         ],
         "states": 4,
         "occ": [
@@ -4550,7 +4942,12 @@
           "Q094",
           "Q095",
           "Q096",
-          "Q097"
+          "Q097",
+          "QV9-07",
+          "QV9-08",
+          "QV9-12",
+          "QV9-13",
+          "QV9-14"
         ],
         "observed": [
           "AdvogadoJáPlus\nADVOGADO\nInício\nInício\nOlá, Advogado\n\nDisponível para novas solicitações\n\nFicar offline\nNovas solicitações (2)\nSolicitação de contato\nPendente\n\nSolicitação fictícia para testar transições\n\nSOL-DEMO-001\nVer detalhes ›\nCriminal\nPendente\n\nResumo enviado pelo Cliente para triagem de contato.\n\nAJ-1042\nVer detalhes ›\nVer todos os atendimentos ›",
@@ -6982,7 +7379,7 @@
         "title": "Notificações",
         "route": "/cliente/notificacoes",
         "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
-        "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-OAB-003: Notificar aprovação ou reprovação; motivo da reprovação é opcional para a administração e exibido quando informado.\n- DEC-OAB-004: Alteração de número/UF principal exige revalidação; alteração suplementar revalida somente essa inscrição. Administração pode revogar validação manualmente, com notificação.\n- DEC-NOT-001: Internas como canal principal; e-mail para eventos essenciais/obrigatórios; preferências para opcionais.\n- DEC-NOT-002: Marcar como lida ao abrir ou individualmente; marcar todas em lote; persistir por conta.\n- DEC-ARQ-005: Sessão simulada em memória; importação/exportação manual JSON de cenários fictícios; manter reinício de sessão.\n- DEC-ARQ-008: HTML como referência visual e comportamental; IDs comuns, especificação central e motores independentes.",
+        "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-OAB-003: Notificar aprovação ou reprovação; justificativa de reprovação obrigatória e exibida ao advogado.\n- DEC-OAB-004: Alteração de número/UF principal exige revalidação; alteração suplementar revalida somente essa inscrição. Administração pode revogar validação manualmente, com notificação. Administração também pode solicitar nova validação manualmente; ambas as operações administrativas exigem justificativa.\n- DEC-NOT-001: Internas como canal principal; e-mail para eventos essenciais/obrigatórios; preferências para opcionais.\n- DEC-NOT-002: Marcar como lida ao abrir ou individualmente; marcar todas em lote; persistir por conta.\n- DEC-ARQ-005: Sessão simulada em memória; importação/exportação manual JSON de cenários fictícios; manter reinício de sessão.\n- DEC-ARQ-008: Conciliação progressiva HTML/JSON e Next.js, sem precedência visual automática; IDs comuns e componentes conceitualmente alinhados.",
         "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
         "next": "Consultar a sequência selecionada.",
         "status": "Referência existente",
@@ -7374,7 +7771,7 @@
         "title": "Validação da OAB",
         "route": "/advogado/validacao-oab/validacao-da-oab",
         "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
-        "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-PRO-003: A inscrição principal é necessária para validar e habilitar operações profissionais, mas pode ser informada após onboarding. Inscrições suplementares são opcionais, múltiplas e validadas individualmente.\n- DEC-OAB-001: Administração realiza validação manual por fonte oficial gratuita, sem contratação de serviços pagos na V1.\n- DEC-OAB-002: Permitir Home Advogado, edição do perfil, validação/correção, configurações, contratação de planos e Área Estudante com plano ativo; bloquear visibilidade na busca, Online, criação/recebimento de atendimentos e criação/ingresso em escritório.\n- DEC-OAB-003: Notificar aprovação ou reprovação; motivo da reprovação é opcional para a administração e exibido quando informado.\n- DEC-OAB-004: Alteração de número/UF principal exige revalidação; alteração suplementar revalida somente essa inscrição. Administração pode revogar validação manualmente, com notificação.",
+        "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-PRO-003: A inscrição principal é necessária para validar e habilitar operações profissionais, mas pode ser informada após onboarding. Inscrições suplementares são opcionais, múltiplas e validadas individualmente.\n- DEC-OAB-001: Administração realiza validação manual por fonte oficial gratuita, sem contratação de serviços pagos na V1.\n- DEC-OAB-002: Permitir Home Advogado, edição do perfil, validação/correção, configurações, contratação de planos e Área Estudante com plano ativo; bloquear visibilidade na busca, Online, criação/recebimento de atendimentos e criação/ingresso em escritório.\n- DEC-OAB-003: Notificar aprovação ou reprovação; justificativa de reprovação obrigatória e exibida ao advogado.\n- DEC-OAB-004: Alteração de número/UF principal exige revalidação; alteração suplementar revalida somente essa inscrição. Administração pode revogar validação manualmente, com notificação. Administração também pode solicitar nova validação manualmente; ambas as operações administrativas exigem justificativa.",
         "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
         "next": "Consultar a sequência selecionada.",
         "status": "Referência existente",
@@ -7429,7 +7826,7 @@
         "title": "Em análise",
         "route": "/advogado/validacao-oab/em-analise",
         "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
-        "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-OAB-001: Administração realiza validação manual por fonte oficial gratuita, sem contratação de serviços pagos na V1.\n- DEC-OAB-002: Permitir Home Advogado, edição do perfil, validação/correção, configurações, contratação de planos e Área Estudante com plano ativo; bloquear visibilidade na busca, Online, criação/recebimento de atendimentos e criação/ingresso em escritório.\n- DEC-OAB-003: Notificar aprovação ou reprovação; motivo da reprovação é opcional para a administração e exibido quando informado.\n- DEC-PRO-003: A inscrição principal é necessária para validar e habilitar operações profissionais, mas pode ser informada após onboarding. Inscrições suplementares são opcionais, múltiplas e validadas individualmente.",
+        "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-OAB-001: Administração realiza validação manual por fonte oficial gratuita, sem contratação de serviços pagos na V1.\n- DEC-OAB-002: Permitir Home Advogado, edição do perfil, validação/correção, configurações, contratação de planos e Área Estudante com plano ativo; bloquear visibilidade na busca, Online, criação/recebimento de atendimentos e criação/ingresso em escritório.\n- DEC-OAB-003: Notificar aprovação ou reprovação; justificativa de reprovação obrigatória e exibida ao advogado.\n- DEC-PRO-003: A inscrição principal é necessária para validar e habilitar operações profissionais, mas pode ser informada após onboarding. Inscrições suplementares são opcionais, múltiplas e validadas individualmente.",
         "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
         "next": "Consultar a sequência selecionada.",
         "status": "Referência existente",
@@ -7479,7 +7876,7 @@
         "title": "Correção necessária",
         "route": "/advogado/validacao-oab/correcao-necessaria",
         "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
-        "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-PRO-003: A inscrição principal é necessária para validar e habilitar operações profissionais, mas pode ser informada após onboarding. Inscrições suplementares são opcionais, múltiplas e validadas individualmente.\n- DEC-OAB-001: Administração realiza validação manual por fonte oficial gratuita, sem contratação de serviços pagos na V1.\n- DEC-OAB-002: Permitir Home Advogado, edição do perfil, validação/correção, configurações, contratação de planos e Área Estudante com plano ativo; bloquear visibilidade na busca, Online, criação/recebimento de atendimentos e criação/ingresso em escritório.\n- DEC-OAB-003: Notificar aprovação ou reprovação; motivo da reprovação é opcional para a administração e exibido quando informado.\n- DEC-OAB-004: Alteração de número/UF principal exige revalidação; alteração suplementar revalida somente essa inscrição. Administração pode revogar validação manualmente, com notificação.",
+        "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-PRO-003: A inscrição principal é necessária para validar e habilitar operações profissionais, mas pode ser informada após onboarding. Inscrições suplementares são opcionais, múltiplas e validadas individualmente.\n- DEC-OAB-001: Administração realiza validação manual por fonte oficial gratuita, sem contratação de serviços pagos na V1.\n- DEC-OAB-002: Permitir Home Advogado, edição do perfil, validação/correção, configurações, contratação de planos e Área Estudante com plano ativo; bloquear visibilidade na busca, Online, criação/recebimento de atendimentos e criação/ingresso em escritório.\n- DEC-OAB-003: Notificar aprovação ou reprovação; justificativa de reprovação obrigatória e exibida ao advogado.\n- DEC-OAB-004: Alteração de número/UF principal exige revalidação; alteração suplementar revalida somente essa inscrição. Administração pode revogar validação manualmente, com notificação. Administração também pode solicitar nova validação manualmente; ambas as operações administrativas exigem justificativa.",
         "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
         "next": "Consultar a sequência selecionada.",
         "status": "Referência existente",
@@ -7524,7 +7921,7 @@
         "title": "OAB validada",
         "route": "/advogado/validacao-oab/oab-validada",
         "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
-        "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-OAB-002: Permitir Home Advogado, edição do perfil, validação/correção, configurações, contratação de planos e Área Estudante com plano ativo; bloquear visibilidade na busca, Online, criação/recebimento de atendimentos e criação/ingresso em escritório.\n- DEC-OAB-003: Notificar aprovação ou reprovação; motivo da reprovação é opcional para a administração e exibido quando informado.\n- DEC-OAB-004: Alteração de número/UF principal exige revalidação; alteração suplementar revalida somente essa inscrição. Administração pode revogar validação manualmente, com notificação.\n- DEC-ESC-004: Convite por número da OAB + UF (principal ou suplementar validada) e e-mail, válido por 72 horas a partir do envio; ingresso automático quando requisitos são atendidos dentro do prazo.\n- DEC-OAB-001: Administração realiza validação manual por fonte oficial gratuita, sem contratação de serviços pagos na V1.",
+        "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-OAB-002: Permitir Home Advogado, edição do perfil, validação/correção, configurações, contratação de planos e Área Estudante com plano ativo; bloquear visibilidade na busca, Online, criação/recebimento de atendimentos e criação/ingresso em escritório.\n- DEC-OAB-003: Notificar aprovação ou reprovação; justificativa de reprovação obrigatória e exibida ao advogado.\n- DEC-OAB-004: Alteração de número/UF principal exige revalidação; alteração suplementar revalida somente essa inscrição. Administração pode revogar validação manualmente, com notificação. Administração também pode solicitar nova validação manualmente; ambas as operações administrativas exigem justificativa.\n- DEC-ESC-004: Convite por número da OAB + UF (principal ou suplementar validada) e e-mail, válido por 72 horas a partir do envio; ingresso automático quando requisitos são atendidos dentro do prazo.\n- DEC-OAB-001: Administração realiza validação manual por fonte oficial gratuita, sem contratação de serviços pagos na V1.",
         "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
         "next": "Consultar a sequência selecionada.",
         "status": "Referência existente",
@@ -8836,7 +9233,7 @@
         "title": "Meu perfil",
         "route": "/advogado/perfil/meu-perfil",
         "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
-        "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-PER-001: Validação inicial da OAB manual e revalidação quando necessária; demais alterações ordinárias automatizadas.\n- DEC-PER-003: Publicar automaticamente campos públicos autorizados após salvar; campos validados somente após aprovação.\n- DEC-OAB-004: Alteração de número/UF principal exige revalidação; alteração suplementar revalida somente essa inscrição. Administração pode revogar validação manualmente, com notificação.",
+        "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-PER-001: Validação inicial da OAB manual e revalidação quando necessária; demais alterações ordinárias automatizadas.\n- DEC-PER-003: Publicar automaticamente campos públicos autorizados após salvar; campos validados somente após aprovação.\n- DEC-OAB-004: Alteração de número/UF principal exige revalidação; alteração suplementar revalida somente essa inscrição. Administração pode revogar validação manualmente, com notificação. Administração também pode solicitar nova validação manualmente; ambas as operações administrativas exigem justificativa.",
         "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
         "next": "Consultar a sequência selecionada.",
         "status": "Referência existente",
@@ -9033,7 +9430,7 @@
         "title": "Profissional",
         "route": "/advogado/perfil/profissional",
         "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
-        "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-PER-001: Validação inicial da OAB manual e revalidação quando necessária; demais alterações ordinárias automatizadas.\n- DEC-PER-002: Manter login antigo até novo e-mail confirmado e disponível.\n- DEC-PER-003: Publicar automaticamente campos públicos autorizados após salvar; campos validados somente após aprovação.\n- DEC-OAB-004: Alteração de número/UF principal exige revalidação; alteração suplementar revalida somente essa inscrição. Administração pode revogar validação manualmente, com notificação.",
+        "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-PER-001: Validação inicial da OAB manual e revalidação quando necessária; demais alterações ordinárias automatizadas.\n- DEC-PER-002: Manter login antigo até novo e-mail confirmado e disponível.\n- DEC-PER-003: Publicar automaticamente campos públicos autorizados após salvar; campos validados somente após aprovação.\n- DEC-OAB-004: Alteração de número/UF principal exige revalidação; alteração suplementar revalida somente essa inscrição. Administração pode revogar validação manualmente, com notificação. Administração também pode solicitar nova validação manualmente; ambas as operações administrativas exigem justificativa.",
         "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
         "next": "Consultar a sequência selecionada.",
         "status": "Referência existente",
@@ -11516,13 +11913,13 @@
         "id": "DEC-OAB-003",
         "title": "Resultado, correção e reenvio da OAB",
         "status": "approved",
-        "text": "Notificar aprovação ou reprovação; motivo da reprovação é opcional para a administração e exibido quando informado.\n\n- Notificação direciona à validação; preservar dados, permitir correção e reenvio sem novo onboarding.\n- Manter restrições até aprovação.\n\n## Critérios de aceite\n- Testar aprovação, reprovação com e sem motivo e reenvio.\n\n"
+        "text": "Notificar aprovação ou reprovação; justificativa de reprovação obrigatória e exibida ao advogado.\n\n- Notificação direciona à validação; preservar dados, permitir correção e reenvio sem novo onboarding.\n- Manter restrições até aprovação.\n- Justificativa de 3 a 500 caracteres, conforme contrato auditado.\n\n## Critérios de aceite\n- Testar aprovação, rejeição sem justificativa (bloqueada), rejeição válida e reenvio.\n\n\nRevisão V9: DEC-V9-09; implementação não comprovada."
       },
       {
         "id": "DEC-OAB-004",
         "title": "Revalidação e revogação da OAB",
         "status": "approved",
-        "text": "Alteração de número/UF principal exige revalidação; alteração suplementar revalida somente essa inscrição. Administração pode revogar validação manualmente, com notificação.\n\n- Alterar foto/biografia não exige revalidação.\n- Irregularidade da principal suspende permissões profissionais; nova aprovação restabelece permissões aplicáveis.\n- Sem consulta automática periódica na V1.\n\n## Critérios de aceite\n- Testar alterações, suspensão, notificação e restabelecimento.\n\n"
+        "text": "Alteração de número/UF principal exige revalidação; alteração suplementar revalida somente essa inscrição. Administração pode revogar validação manualmente, com notificação. Administração também pode solicitar nova validação manualmente; ambas as operações administrativas exigem justificativa.\n\n- Alterar foto/biografia não exige revalidação.\n- Irregularidade da principal suspende permissões profissionais; nova aprovação restabelece permissões aplicáveis.\n- Sem consulta automática periódica na V1.\n- Mock opera temporariamente via API administrativa legítima.\n\n## Critérios de aceite\n- Testar alterações, suspensão, notificação e restabelecimento.\n\n\nRevisão V9: DEC-V9-10; implementação não comprovada."
       },
       {
         "id": "DEC-DISP-001",
@@ -11594,7 +11991,7 @@
         "id": "DEC-ARQ-002",
         "title": "Três implementações e estratégia por tecnologia",
         "status": "approved",
-        "text": "Manter HTML/JSON/JavaScript, React/Node/MongoDB e Flutter/Firebase como implementações independentes, com mesma definição de produto, design e estados; protótipos servirão de base para a produção.\n\n- Cada nova decisão deve declarar regra comum e estratégia apropriada para cada uma das três tecnologias, considerando custo, desempenho, segurança, escala e manutenção.\n- HTML/JSON/JS: contrato declarativo, motores independentes, simulação e dados locais. React/Node/MongoDB: componentes, estado, APIs e persistência próprios. Flutter/Firebase: widgets, estado, serviços e persistência próprios.\n- Não duplicar regras comuns nem forçar uma biblioteca ou formato de implementação nas três plataformas.\n\n## Critérios de aceite\n- Definir critérios de aceite comuns por tela, estado, contexto e resolução; registrar evidência de cada plataforma separadamente.\n\nEstratégias de cenários, Mock/API, Firebase e paridade: DEC-ARQ-005 a 008. Biblioteca de estado, fornecedor de mapas, ferramentas e parâmetros técnicos específicos permanecem pendentes."
+        "text": "Next.js/Node/MongoDB constitui a arquitetura funcional preparada para produção, com homologação isolada. HTML/JSON preservado como referência em conciliação; Flutter/Firebase permanece estratégia futura, sem reconstrução obrigatória do produto.\n\n- Cada nova decisão deve declarar regra comum e estratégia apropriada para cada uma das três tecnologias, considerando custo, desempenho, segurança, escala e manutenção.\n- HTML/JSON/JS: contrato declarativo, motores independentes, simulação e dados locais. React/Node/MongoDB: componentes, estado, APIs e persistência próprios. Flutter/Firebase: widgets, estado, serviços e persistência próprios.\n- Não duplicar regras comuns nem forçar uma biblioteca ou formato de implementação nas três plataformas.\n- Priorizar a aplicação funcional e conciliar HTML/JSON conforme DEC-V9-12.\n\n## Critérios de aceite\n- Definir critérios de aceite comuns por tela, estado, contexto e resolução; registrar evidência de cada plataforma separadamente.\n\nEstratégias de cenários, Mock/API, Firebase e paridade: DEC-ARQ-005 a 008. Biblioteca de estado, fornecedor de mapas, ferramentas e parâmetros técnicos específicos permanecem pendentes.\nRevisão V9: DEC-V9-02; implementação não comprovada."
       },
       {
         "id": "DEC-ARQ-003",
@@ -11918,7 +12315,7 @@
         "id": "DEC-ARQ-006",
         "title": "React Mock e API Node",
         "status": "approved",
-        "text": "Aplicação React/Next única; Mock/API por configuração, contratos TypeScript comuns e integração progressiva por módulo.\n\n- Mock simula regras e ações de outros atores/eventos externos; separar dados, regras, eventos, cenários e painel central exclusivo de desenvolvimento/testes. Selecionar ator, registro e evento; rastrear origem/transição; notificações e estado compartilhado consistentes. Pagamento, OAB, convite, estudante e vencimento simuláveis. Impedir Mock/painel em produção.\n- Aplicar DEC-ARQ-001/002/003/004 e política de testes; preservar padrão visual; HTML simulado, React/Node/MongoDB e Flutter/Firebase com validação autoritativa e economia de operações.\n\n## Critérios de aceite\n- Testar cliente envia e advogado específico aceita/recusa, pagamento, validações, convites, rastreabilidade, troca de adaptador e bloqueio em produção.\n\nImplementação e testes funcionais pendentes."
+        "text": "Frontend Next.js usa Backend Node e MongoDB reais. Mock separado consome APIs normais para assistência multiator e operações administrativas, além de simular serviços externos.\n\n- Não duplicar regras, dados operacionais ou estados do produto no Mock.\n- Não acessar MongoDB diretamente nem criar rotas artificiais de teste/reset.\n- Impedir acesso ao Mock em produção; respeitar autenticação e autorização.\n- Preservar contratos comuns e adaptadores de serviços externos.\n\n## Critérios de aceite\n- Testar jornadas reais e assistidas, persistência e autorização; verificar bloqueio em produção.\n\nImplementação e testes funcionais pendentes.\nRevisão V9: DEC-V9-05; implementação não comprovada."
       },
       {
         "id": "DEC-ARQ-007",
@@ -11930,7 +12327,7 @@
         "id": "DEC-ARQ-008",
         "title": "Equivalência automatizada",
         "status": "approved",
-        "text": "HTML como referência visual e comportamental; IDs comuns, especificação central e motores independentes.\n\n- Mesmos cenários fictícios, eventos e jornadas; capturas nas mesmas resoluções, tolerâncias justificadas; evidências, divergências e regressões centralizadas no Controle. Ferramentas e tolerâncias a definir.\n- Aplicar DEC-ARQ-001/002/003/004 e política de testes; preservar padrão visual; HTML simulado, React/Node/MongoDB e Flutter/Firebase com validação autoritativa e economia de operações.\n\n## Critérios de aceite\n- Comparar IDs, resultados funcionais, capturas e evidências; falha de paridade impede homologação.\n\nImplementação e testes funcionais pendentes."
+        "text": "Conciliação progressiva HTML/JSON e Next.js, sem precedência visual automática; IDs comuns e componentes conceitualmente alinhados.\n\n- Comparar componentes compartilhados e telas efetivamente renderizadas antes de aprovar mudanças.\n- Preservar referências até aprovação; manter evidências e critérios comuns.\n- Ferramentas e tolerâncias permanecem a definir.\n\n## Critérios de aceite\n- Comparar IDs, resultados funcionais, capturas e evidências; falha de paridade impede homologação.\n\nImplementação e testes funcionais pendentes.\nRevisão V9: DEC-V9-12; implementação não comprovada."
       },
       {
         "id": "DEC-JOR-003",
@@ -11943,6 +12340,96 @@
         "title": "Layouts de apresentação e entrada compacta da J01",
         "status": "approved",
         "text": "Boas-vindas utiliza o Layout A. Login, Criar conta e telas compactas da J01 compartilham o Layout B.\n\n- Apresentação em duas colunas iguais a partir de 768 px. A imagem ocupa a metade esquerda e a mensagem e a ação ocupam a metade direita. Em larguras menores, a imagem precede o conteúdo em uma coluna.\n- A Central de Padrões Visuais define o Layout B da J01. O container é fluido e centralizado, com largura máxima de 640 px. A main reserva 18 px de cada lado. O card ocupa toda a largura disponível do container e inclui borda e padding nessa medida.\n- Aplicar apenas às telas do Layout B. Preservar Header, Menu, cores, funcionalidades e as demais famílias.\n\n## Critérios de aceite\n- Verificar duas metades no desktop em Boas-vindas. Em Login e Criar conta, conferir o mesmo início de conteúdo, a largura fluida até 640 px e as margens em telas pequenas.\n\nReferência de implementação escolhida em 15/12/2026. A homologação visual permanece pendente."
+      },
+      {
+        "id": "DEC-V9-01",
+        "title": "Conciliação individual das fontes (D)",
+        "status": "approved",
+        "text": "Comparar planejamento, decisões, catálogo HTML/JSON e implementação existente, discutindo a melhor solução entre as disponíveis. Nenhuma fonte tem precedência absoluta por padrão. Preservar decisões expressamente mantidas neste documento.\n\n- **Execução:** identificar divergências por ID de decisão, componente, tela e jornada; apresentar evidências e impactos; registrar a solução aprovada e sincronizar as representações correspondentes. Não promover uma divergência de código a decisão oficial automaticamente.\n\n## Critérios de aceite\n- cada divergência resolvida possui origem, justificativa, solução e referências rastreáveis; pendências permanecem explícitas.\n\nDeliberação final V9. Implementação e homologação pendentes."
+      },
+      {
+        "id": "DEC-V9-02",
+        "title": "Arquitetura definitiva e ambientes isolados (C)",
+        "status": "approved",
+        "text": "Frontend Next.js, Backend Node.js e MongoDB com persistência real constituem a arquitetura preparada para produção. O Mock é uma aplicação auxiliar temporária para integrações externas, operações administrativas e assistência aos testes. Separar homologação e produção, incluindo configuração, credenciais e dados.\n\n- O usuário que recebe o endereço do Frontend deve poder utilizar o produto normalmente, sem conhecer o Mock. Cadastro, autenticação, onboarding, validações, interações e persistência devem seguir os fluxos normais. A substituição futura das integrações externas e da interface administrativa não deve exigir reconstrução do produto.\n\n## Critérios de aceite\n- um novo usuário consegue percorrer as jornadas aplicáveis sem atalhos de teste; controles de homologação não aparecem no Frontend; dados e credenciais dos ambientes não se misturam.\n\nDeliberação final V9. Implementação e homologação pendentes."
+      },
+      {
+        "id": "DEC-V9-03",
+        "title": "População inicial fictícia e realista (definição personalizada)",
+        "status": "approved",
+        "text": "Criar uma população coerente de usuários e entidades persistidos no MongoDB. Não limitar a base às contas usadas pelo responsável pelos testes. Aproveitar preferencialmente os nomes e personagens já apresentados nas telas, inclusive os advogados da Home do Cliente. Preservar registros existentes adequados e substituir ou complementar os demais conforme necessário.\n\n- - Utilizar nomes e sobrenomes plausíveis, sem rótulos visíveis como “Advogado Teste 01”.\n- Todos os profissionais exibidos devem possuir registros reais no banco de homologação, mesmo que nunca façam login.\n- Preencher perfis, fotos adequadas, OAB fictícia, especialidades, localização, disponibilidade e demais atributos previstos.\n- Manter relações coerentes entre clientes, advogados, escritórios, planos, solicitações, atendimentos, avaliações e históricos, conforme o modelo aprovado.\n- Dados pessoais devem ser fictícios; não copiar dados pessoais reais para simular realismo. Credenciais e chaves continuam protegidas.\n- Frontend consulta o Backend; não manter listas paralelas fixas de profissionais.\n- Identificar inequivocamente os integrantes da população inicial para permitir o reset restrito da questão 06. Novos cadastros não integram automaticamente essa população.\n\n## Critérios de aceite\n- abrir um profissional da Home apresenta seu perfil persistido e permite interações reais; as relações são consistentes; nomes e dados visíveis parecem naturais; usuários novos coexistem com a população inicial.\n\nDeliberação final V9. Implementação e homologação pendentes."
+      },
+      {
+        "id": "DEC-V9-04",
+        "title": "Mock ampliado (B)",
+        "status": "approved",
+        "text": "O Mock simula serviços externos (por exemplo, pagamentos, e-mails e Google), executa operações administrativas temporárias e permite representar participantes de jornadas para facilitar testes. A assistência não substitui a homologação completa entre usuários reais do Frontend.\n\n- A ampliação não autoriza duplicar o produto dentro do Mock, criar regras de negócio alternativas ou falsificar resultados locais. As ações que afetam o produto devem passar pelo Backend.\n\n## Critérios de aceite\n- uma ação assistida produz o mesmo efeito de negócio e persistência que a ação equivalente normal, respeitando autorização e validação.\n\nDeliberação final V9. Implementação e homologação pendentes."
+      },
+      {
+        "id": "DEC-V9-05",
+        "title": "Mock como consumidor das APIs do Backend (definição personalizada)",
+        "status": "approved",
+        "text": "A camada de assistência fica no Mock. Ele consulta registros existentes, permite escolher o participante representado e executa requisições necessárias às jornadas usando as APIs normais do Backend. Não acessa diretamente o MongoDB, não mantém uma base operacional paralela e não exige rotas exclusivas para simular ações dos usuários.\n\n- Exemplo:\n1. Um cliente entra normalmente no Frontend e solicita contato a um advogado da Home.\n2. O Backend persiste a solicitação.\n3. O Mock consulta a solicitação pela API e permite representar o advogado.\n4. O operador aceita a solicitação pelo Mock usando a operação normal correspondente.\n5. O Backend aplica as regras, persiste a mudança e o Frontend apresenta o novo estado e os contatos conforme as permissões aprovadas.\n- Não presumir que a atualização precisa ser por WebSocket: verificar o mecanismo existente e a necessidade real. A autenticação e a representação do participante devem respeitar os contratos e permissões do Backend; não contornar autorização.\n\n## Critérios de aceite\n- o fluxo funciona com registros existentes e novos usuários; o Mock não precisa reproduzir todas as telas do produto; a mudança é observável no Frontend e no banco.\n\nDeliberação final V9. Implementação e homologação pendentes."
+      },
+      {
+        "id": "DEC-V9-06",
+        "title": "Restauração individual coordenada pelo Mock (definição personalizada)",
+        "status": "approved",
+        "text": "Cada integrante da população inicial terá no Mock um botão “Restaurar estado inicial”. O Mock preserva uma referência dos dados originais e coordena consultas e atualizações pelas APIs normais do Backend. Para o Backend, são operações usuais de atualização, não uma nova regra de negócio.\n\n- - Restaurar os valores originais, mantendo os IDs dos registros quando suportado pelos contratos.\n- Estado inicial não significa necessariamente vazio: preservar o histórico e os relacionamentos que já existiam na referência original.\n- Tratar os relacionamentos afetados sem sobrescrever indiscriminadamente dados de terceiros.\n- Somente usuários da população inicial podem ser resetados. Usuários cadastrados posteriormente podem aparecer no Mock e participar de operações, mas não recebem essa funcionalidade.\n- Não criar endpoint de reset, estados artificiais, acesso direto ao banco ou lógica específica de restauração no Backend.\n- Não foi aprovada uma restauração geral da base.\n- **Limite técnico:** atualizações comuns podem não permitir desfazer transições irreversíveis, recriar registros com o mesmo ID ou remover relações posteriores. Inventariar a cobertura das APIs e relatar impedimentos antes de executar restaurações parciais ou destrutivas. Não contornar validações nem prometer restauração integral sem comprovação.\n\n## Critérios de aceite\n- restaurar um usuário elegível por operações normais, verificar os valores e relações resultantes e comprovar que novos usuários e seus dados não foram indevidamente alterados.\n\nDeliberação final V9. Implementação e homologação pendentes."
+      },
+      {
+        "id": "DEC-V9-07",
+        "title": "Cobertura das etapas de cadastro e validação (C)",
+        "status": "approved",
+        "text": "Combinar população inicial posicionada em diferentes etapas das jornadas existentes com cadastros novos realizados pelo Frontend. Distinguir cadastro incompleto, onboarding pendente, validação profissional pendente, aprovada ou rejeitada e demais estados efetivamente previstos. Não criar estados exclusivos de homologação.\n\n\n\n## Critérios de aceite\n- testar etapas isoladas com usuários preparados e percorrer jornadas completas a partir de um cadastro novo, inclusive o onboarding do advogado antes da validação da OAB.\n\nDeliberação final V9. Implementação e homologação pendentes."
+      },
+      {
+        "id": "DEC-V9-08",
+        "title": "Duas modalidades de homologação (C)",
+        "status": "approved",
+        "text": "Permitir tanto sessões independentes do Frontend (por exemplo, navegador normal e anônimo) quanto testes assistidos pelo Mock. Ambas utilizam o mesmo Backend, MongoDB e regras de negócio.\n\n- Qualquer pessoa que receba o endereço da aplicação deve conseguir utilizá-la normalmente, sem instruções sobre o Mock. Novos usuários podem ser consultados pelo Mock, mas nunca resetados. A população inicial serve para facilitar os testes, não para limitar o produto.\n\n## Critérios de aceite\n- executar solicitação e resposta entre duas sessões reais e repetir em modalidade assistida; verificar persistência, permissões e atualização das telas de ambos os participantes.\n\nDeliberação final V9. Implementação e homologação pendentes."
+      },
+      {
+        "id": "DEC-V9-09",
+        "title": "Justificativa obrigatória de rejeição da OAB (B, resposta final)",
+        "status": "approved",
+        "text": "A resposta inicial A foi substituída por B. Atualizar DEC-OAB-003 para tornar a justificativa obrigatória, mantendo a regra auditada do Backend (3 a 500 caracteres) e apresentando o motivo ao advogado. O Mock deve respeitar o mesmo contrato.\n\n\n\n## Critérios de aceite\n- rejeição sem justificativa válida não é concluída; rejeição válida é persistida e o motivo é apresentado ao advogado. Verificar os limites e mensagens efetivamente implementados.\n\nDeliberação final V9. Implementação e homologação pendentes."
+      },
+      {
+        "id": "DEC-V9-10",
+        "title": "Revalidação e revogação administrativa manual da OAB (B)",
+        "status": "approved",
+        "text": "Permitir à administração solicitar nova validação ou revogar uma aprovação anterior mediante justificativa. A operação será disponibilizada temporariamente pelo Mock e posteriormente pela aplicação administrativa definitiva. Atualizar ou complementar DEC-OAB-004 conforme a decisão aprovada.\n\n- Não foi aprovada revalidação periódica automática. As consequências sobre disponibilidade, acesso e atendimentos devem respeitar as regras já aprovadas; lacunas devem ser submetidas à deliberação.\n\n## Critérios de aceite\n- testar solicitação de revalidação e revogação com justificativa, persistência, autorização administrativa e reflexos nos acessos aplicáveis.\n\nDeliberação final V9. Implementação e homologação pendentes."
+      },
+      {
+        "id": "DEC-V9-11",
+        "title": "Operações administrativas necessárias às jornadas (B)",
+        "status": "approved",
+        "text": "Disponibilizar no Mock as operações administrativas previstas nas jornadas aprovadas, não apenas aprovação/rejeição de OAB e validação acadêmica. A aplicação administrativa definitiva será desenvolvida posteriormente.\n\n- Distinguir operações administrativas legítimas do produto, que devem existir no Backend quando necessárias, de endpoints artificiais de teste, que não foram autorizados. Se uma operação legítima ainda não existir, identificar o contrato e a decisão que a fundamentam antes de implementar. Não inventar funcionalidades administrativas fora das jornadas aprovadas.\n\n## Critérios de aceite\n- inventário das intervenções administrativas por jornada, cobertura das APIs correspondentes e execução pelo Mock com permissões adequadas.\n\nDeliberação final V9. Implementação e homologação pendentes."
+      },
+      {
+        "id": "DEC-V9-12",
+        "title": "Conciliação visual e estrutural HTML/JSON e Next.js (D)",
+        "status": "approved",
+        "text": "Não escolher antecipadamente uma versão como superior. O HTML/JSON possui soluções visuais aprovadas; o Next.js possui organização funcional e componentes reutilizáveis. A correspondência estrutural entre eles ainda precisa ser auditada.\n\n- Processo aprovado:\n1. Inventariar componentes, variantes e telas das duas representações.\n2. Comparar primeiro componentes compartilhados e depois telas individuais, usando renderização real do Next.js.\n3. Apresentar diferenças visuais, estruturais e funcionais para escolha do usuário, permitindo combinar soluções.\n4. Consolidar componentes e padrões aprovados, evitando ajustes repetidos por tela.\n5. Reorganizar progressivamente o HTML/JSON conforme a estrutura conceitual consolidada e sincronizar o Next.js, preservando o caráter autocontido do visualizador.\n- Não substituir o design do HTML pelo Next.js nem reconstruir o Next.js a partir do HTML sem análise. Preservar versões de referência até a aprovação da conciliação.\n\n## Critérios de aceite\n- comparações rastreáveis, escolhas aprovadas, componentes equivalentes documentados e uma referência visual consolidada, sem versões finais concorrentes.\n\nDeliberação final V9. Implementação e homologação pendentes."
+      },
+      {
+        "id": "DEC-V9-13",
+        "title": "Componentes compartilhados com variantes (C)",
+        "status": "approved",
+        "text": "Adotar padrões reutilizáveis de tipografia, cores, espaçamento, títulos, containers, formulários, cards, botões, listas e demais elementos. Permitir variantes conforme finalidade: cadastro, listagem, detalhes, dashboard, confirmação e outras existentes.\n\n- Priorizar a área Main e a organização compartilhada. Preservar Header e Menu aprovados, salvo alterações expressamente deliberadas. Alinhar conceitualmente o catálogo HTML/JSON e o Next.js sem presumir que precisam compartilhar literalmente o mesmo código.\n\n## Critérios de aceite\n- alterações de um padrão compartilhado propagam-se às telas correspondentes; variantes têm finalidade definida; verificar responsividade, alinhamento, hierarquia e ausência de regressões funcionais.\n\nDeliberação final V9. Implementação e homologação pendentes."
+      },
+      {
+        "id": "DEC-V9-14",
+        "title": "Preservação das decisões originais de menu e navegação (A)",
+        "status": "approved",
+        "text": "Corrigir o Next.js conforme as regras originais aprovadas de menu, ordenação, visibilidade, perfil, validação profissional e benefícios contratados. Não promover o menu atual a referência oficial por conveniência.\n\n- Recuperar as decisões aplicáveis (incluindo DEC-ID-001, DEC-NAV-003 e DEC-SEG-001) e construir matriz de visibilidade por perfil e condição. Preservar a estrutura visual aprovada. A ocultação de itens não substitui autorização no Backend.\n\n## Critérios de aceite\n- comparar menus de cada perfil e condição com a matriz oficial, incluindo validação OAB e benefícios ativos; verificar acesso direto às rotas e permissões de API.\n\nDeliberação final V9. Implementação e homologação pendentes."
+      },
+      {
+        "id": "DEC-V9-15",
+        "title": "Aceites legais durante o onboarding (A)",
+        "status": "approved",
+        "text": "Preservar DEC-CAD-009. Cadastro comum sem aceite obrigatório; após autenticação, durante o onboarding aplicável, exigir separadamente Termos de Uso e Política de Privacidade. Persistir cada aceite individualmente e de forma versionada no MongoDB.\n\n\n\n## Critérios de aceite\n- cadastro comum não exige os aceites; onboarding não é concluído sem os aceites exigidos; cada documento possui registro de aceite e versão; verificar jornadas de cliente e advogado e comportamento após novo login.\n\nDeliberação final V9. Implementação e homologação pendentes."
       }
     ],
     "blocks": [
@@ -11969,7 +12456,9 @@
           "DEC-ARQ-006",
           "DEC-ARQ-007",
           "DEC-CAD-008",
-          "DEC-VIS-J01-001"
+          "DEC-VIS-J01-001",
+          "DEC-V9-07",
+          "DEC-V9-13"
         ]
       },
       {
@@ -12004,7 +12493,8 @@
           "DEC-AUTH-005",
           "DEC-NAV-001",
           "DEC-AUTH-004",
-          "DEC-VIS-J01-001"
+          "DEC-VIS-J01-001",
+          "DEC-V9-15"
         ]
       },
       {
@@ -12051,7 +12541,14 @@
           "DEC-ARQ-008",
           "DEC-LOC-002",
           "DEC-ARQ-004",
-          "DEC-DISP-004"
+          "DEC-DISP-004",
+          "DEC-V9-03",
+          "DEC-V9-07",
+          "DEC-V9-08",
+          "DEC-V9-12",
+          "DEC-V9-13",
+          "DEC-V9-14",
+          "DEC-SEG-001"
         ]
       },
       {
@@ -12122,7 +12619,14 @@
           "DEC-CAD-005",
           "DEC-CAD-006",
           "DEC-CAD-007",
-          "DEC-VIS-J01-001"
+          "DEC-VIS-J01-001",
+          "DEC-V9-07",
+          "DEC-V9-13",
+          "DEC-V9-03",
+          "DEC-V9-08",
+          "DEC-V9-12",
+          "DEC-V9-14",
+          "DEC-SEG-001"
         ]
       },
       {
@@ -12169,7 +12673,14 @@
           "DEC-ARQ-004",
           "DEC-SOL-008",
           "DEC-SOL-009",
-          "DEC-SOL-011"
+          "DEC-SOL-011",
+          "DEC-V9-03",
+          "DEC-V9-07",
+          "DEC-V9-08",
+          "DEC-V9-12",
+          "DEC-V9-13",
+          "DEC-V9-14",
+          "DEC-SEG-001"
         ]
       },
       {
@@ -12244,7 +12755,14 @@
           "DEC-PLA-003",
           "DEC-PLA-004",
           "DEC-PLA-005",
-          "DEC-ACC-002"
+          "DEC-ACC-002",
+          "DEC-V9-03",
+          "DEC-V9-07",
+          "DEC-V9-08",
+          "DEC-V9-12",
+          "DEC-V9-13",
+          "DEC-V9-14",
+          "DEC-SEG-001"
         ]
       },
       {
@@ -12310,7 +12828,14 @@
           "DEC-ARQ-007",
           "DEC-NAV-001",
           "DEC-ARQ-005",
-          "DEC-VIS-J01-001"
+          "DEC-VIS-J01-001",
+          "DEC-V9-07",
+          "DEC-V9-13",
+          "DEC-V9-15",
+          "DEC-V9-08",
+          "DEC-V9-12",
+          "DEC-V9-14",
+          "DEC-SEG-001"
         ]
       },
       {
@@ -12515,7 +13040,13 @@
           "DEC-LOC-002",
           "DEC-ARQ-004",
           "DEC-DISP-004",
-          "DEC-VIS-J01-001"
+          "DEC-VIS-J01-001",
+          "DEC-V9-03",
+          "DEC-V9-07",
+          "DEC-V9-08",
+          "DEC-V9-12",
+          "DEC-V9-13",
+          "DEC-V9-14"
         ]
       },
       {
@@ -12584,7 +13115,13 @@
           "DEC-NOT-001",
           "DEC-NOT-002",
           "DEC-JOR-003",
-          "DEC-VIS-J01-001"
+          "DEC-VIS-J01-001",
+          "DEC-V9-07",
+          "DEC-V9-13",
+          "DEC-V9-03",
+          "DEC-V9-08",
+          "DEC-V9-12",
+          "DEC-V9-14"
         ]
       }
     ],
@@ -12611,7 +13148,8 @@
       "c71240acb2d1dad790fdd54ee6caa59cd36bb267a4efe7ed808107da1d3c1a36",
       "e413d8683b4a21261848d9d062c3df7a47e461bf9fda8306b839bd1e376cf0ad",
       "93eb534c0e1d8cd9b4531c017103782cedf93d730fc157b7487240fdcbd5546e",
-      "3f2aed16b4986bade45a1282d90e5af5f78157e2df72d2dff6a17dacb01a88a3"
+      "3f2aed16b4986bade45a1282d90e5af5f78157e2df72d2dff6a17dacb01a88a3",
+      "24bac29c5ae7541412bd434c38941b509c43053de564492b744fc02c2fd7bbc6"
     ],
     "approved": {
       "Q001": [
@@ -14139,23 +14677,48 @@
           "category": "jornadas",
           "title": "Resultado, correção e reenvio da OAB",
           "status": "approved",
-          "date": "2026-12-08",
+          "date": "2026-12-19",
           "sourceRefs": [
             "Q055",
-            "A02"
+            "A02",
+            "QV9-09"
           ],
           "scopes": [
             "geral"
           ],
-          "decision": "Notificar aprovação ou reprovação; motivo da reprovação é opcional para a administração e exibido quando informado.",
+          "decision": "Notificar aprovação ou reprovação; justificativa de reprovação obrigatória e exibida ao advogado.",
           "rules": [
             "Notificação direciona à validação; preservar dados, permitir correção e reenvio sem novo onboarding.",
-            "Manter restrições até aprovação."
+            "Manter restrições até aprovação.",
+            "Justificativa de 3 a 500 caracteres, conforme contrato auditado."
           ],
           "acceptance": [
-            "Testar aprovação, reprovação com e sem motivo e reenvio."
+            "Testar aprovação, rejeição sem justificativa (bloqueada), rejeição válida e reenvio."
           ],
-          "notes": ""
+          "notes": "\nRevisão V9: DEC-V9-09; implementação não comprovada.",
+          "historico_v9_anterior": {
+            "id": "DEC-OAB-003",
+            "category": "jornadas",
+            "title": "Resultado, correção e reenvio da OAB",
+            "status": "approved",
+            "date": "2026-12-08",
+            "sourceRefs": [
+              "Q055",
+              "A02"
+            ],
+            "scopes": [
+              "geral"
+            ],
+            "decision": "Notificar aprovação ou reprovação; motivo da reprovação é opcional para a administração e exibido quando informado.",
+            "rules": [
+              "Notificação direciona à validação; preservar dados, permitir correção e reenvio sem novo onboarding.",
+              "Manter restrições até aprovação."
+            ],
+            "acceptance": [
+              "Testar aprovação, reprovação com e sem motivo e reenvio."
+            ],
+            "notes": ""
+          }
         }
       ],
       "Q056": [
@@ -14164,24 +14727,50 @@
           "category": "seguranca",
           "title": "Revalidação e revogação da OAB",
           "status": "approved",
-          "date": "2026-12-08",
+          "date": "2026-12-19",
           "sourceRefs": [
             "Q056",
-            "A02/A08"
+            "A02/A08",
+            "QV9-10"
           ],
           "scopes": [
             "geral"
           ],
-          "decision": "Alteração de número/UF principal exige revalidação; alteração suplementar revalida somente essa inscrição. Administração pode revogar validação manualmente, com notificação.",
+          "decision": "Alteração de número/UF principal exige revalidação; alteração suplementar revalida somente essa inscrição. Administração pode revogar validação manualmente, com notificação. Administração também pode solicitar nova validação manualmente; ambas as operações administrativas exigem justificativa.",
           "rules": [
             "Alterar foto/biografia não exige revalidação.",
             "Irregularidade da principal suspende permissões profissionais; nova aprovação restabelece permissões aplicáveis.",
-            "Sem consulta automática periódica na V1."
+            "Sem consulta automática periódica na V1.",
+            "Mock opera temporariamente via API administrativa legítima."
           ],
           "acceptance": [
             "Testar alterações, suspensão, notificação e restabelecimento."
           ],
-          "notes": ""
+          "notes": "\nRevisão V9: DEC-V9-10; implementação não comprovada.",
+          "historico_v9_anterior": {
+            "id": "DEC-OAB-004",
+            "category": "seguranca",
+            "title": "Revalidação e revogação da OAB",
+            "status": "approved",
+            "date": "2026-12-08",
+            "sourceRefs": [
+              "Q056",
+              "A02/A08"
+            ],
+            "scopes": [
+              "geral"
+            ],
+            "decision": "Alteração de número/UF principal exige revalidação; alteração suplementar revalida somente essa inscrição. Administração pode revogar validação manualmente, com notificação.",
+            "rules": [
+              "Alterar foto/biografia não exige revalidação.",
+              "Irregularidade da principal suspende permissões profissionais; nova aprovação restabelece permissões aplicáveis.",
+              "Sem consulta automática periódica na V1."
+            ],
+            "acceptance": [
+              "Testar alterações, suspensão, notificação e restabelecimento."
+            ],
+            "notes": ""
+          }
         }
       ],
       "Q057": [
@@ -15191,24 +15780,51 @@
           "category": "arquitetura",
           "title": "React Mock e API Node",
           "status": "approved",
-          "date": "2026-12-12",
+          "date": "2026-12-19",
           "sourceRefs": [
             "Q095",
-            "Aprovação em conversa de 2026-12-12"
+            "Aprovação em conversa de 2026-12-12",
+            "QV9-05"
           ],
           "scopes": [
             "geral"
           ],
-          "decision": "Aplicação React/Next única; Mock/API por configuração, contratos TypeScript comuns e integração progressiva por módulo.",
+          "decision": "Frontend Next.js usa Backend Node e MongoDB reais. Mock separado consome APIs normais para assistência multiator e operações administrativas, além de simular serviços externos.",
           "rules": [
-            "Mock simula regras e ações de outros atores/eventos externos; separar dados, regras, eventos, cenários e painel central exclusivo de desenvolvimento/testes. Selecionar ator, registro e evento; rastrear origem/transição; notificações e estado compartilhado consistentes. Pagamento, OAB, convite, estudante e vencimento simuláveis. Impedir Mock/painel em produção.",
-            "Aplicar DEC-ARQ-001/002/003/004 e política de testes; preservar padrão visual; HTML simulado, React/Node/MongoDB e Flutter/Firebase com validação autoritativa e economia de operações."
+            "Não duplicar regras, dados operacionais ou estados do produto no Mock.",
+            "Não acessar MongoDB diretamente nem criar rotas artificiais de teste/reset.",
+            "Impedir acesso ao Mock em produção; respeitar autenticação e autorização.",
+            "Preservar contratos comuns e adaptadores de serviços externos."
           ],
           "acceptance": [
-            "Testar cliente envia e advogado específico aceita/recusa, pagamento, validações, convites, rastreabilidade, troca de adaptador e bloqueio em produção."
+            "Testar jornadas reais e assistidas, persistência e autorização; verificar bloqueio em produção."
           ],
-          "notes": "Implementação e testes funcionais pendentes.",
-          "provisional": false
+          "notes": "Implementação e testes funcionais pendentes.\nRevisão V9: DEC-V9-05; implementação não comprovada.",
+          "provisional": false,
+          "historico_v9_anterior": {
+            "id": "DEC-ARQ-006",
+            "category": "arquitetura",
+            "title": "React Mock e API Node",
+            "status": "approved",
+            "date": "2026-12-12",
+            "sourceRefs": [
+              "Q095",
+              "Aprovação em conversa de 2026-12-12"
+            ],
+            "scopes": [
+              "geral"
+            ],
+            "decision": "Aplicação React/Next única; Mock/API por configuração, contratos TypeScript comuns e integração progressiva por módulo.",
+            "rules": [
+              "Mock simula regras e ações de outros atores/eventos externos; separar dados, regras, eventos, cenários e painel central exclusivo de desenvolvimento/testes. Selecionar ator, registro e evento; rastrear origem/transição; notificações e estado compartilhado consistentes. Pagamento, OAB, convite, estudante e vencimento simuláveis. Impedir Mock/painel em produção.",
+              "Aplicar DEC-ARQ-001/002/003/004 e política de testes; preservar padrão visual; HTML simulado, React/Node/MongoDB e Flutter/Firebase com validação autoritativa e economia de operações."
+            ],
+            "acceptance": [
+              "Testar cliente envia e advogado específico aceita/recusa, pagamento, validações, convites, rastreabilidade, troca de adaptador e bloqueio em produção."
+            ],
+            "notes": "Implementação e testes funcionais pendentes.",
+            "provisional": false
+          }
         }
       ],
       "Q096": [
@@ -15243,29 +15859,808 @@
           "category": "arquitetura",
           "title": "Equivalência automatizada",
           "status": "approved",
-          "date": "2026-12-12",
+          "date": "2026-12-19",
           "sourceRefs": [
             "Q097",
-            "Aprovação em conversa de 2026-12-12"
+            "Aprovação em conversa de 2026-12-12",
+            "QV9-12"
           ],
           "scopes": [
             "geral"
           ],
-          "decision": "HTML como referência visual e comportamental; IDs comuns, especificação central e motores independentes.",
+          "decision": "Conciliação progressiva HTML/JSON e Next.js, sem precedência visual automática; IDs comuns e componentes conceitualmente alinhados.",
           "rules": [
-            "Mesmos cenários fictícios, eventos e jornadas; capturas nas mesmas resoluções, tolerâncias justificadas; evidências, divergências e regressões centralizadas no Controle. Ferramentas e tolerâncias a definir.",
-            "Aplicar DEC-ARQ-001/002/003/004 e política de testes; preservar padrão visual; HTML simulado, React/Node/MongoDB e Flutter/Firebase com validação autoritativa e economia de operações."
+            "Comparar componentes compartilhados e telas efetivamente renderizadas antes de aprovar mudanças.",
+            "Preservar referências até aprovação; manter evidências e critérios comuns.",
+            "Ferramentas e tolerâncias permanecem a definir."
           ],
           "acceptance": [
             "Comparar IDs, resultados funcionais, capturas e evidências; falha de paridade impede homologação."
           ],
-          "notes": "Implementação e testes funcionais pendentes.",
-          "provisional": false
+          "notes": "Implementação e testes funcionais pendentes.\nRevisão V9: DEC-V9-12; implementação não comprovada.",
+          "provisional": false,
+          "historico_v9_anterior": {
+            "id": "DEC-ARQ-008",
+            "category": "arquitetura",
+            "title": "Equivalência automatizada",
+            "status": "approved",
+            "date": "2026-12-12",
+            "sourceRefs": [
+              "Q097",
+              "Aprovação em conversa de 2026-12-12"
+            ],
+            "scopes": [
+              "geral"
+            ],
+            "decision": "HTML como referência visual e comportamental; IDs comuns, especificação central e motores independentes.",
+            "rules": [
+              "Mesmos cenários fictícios, eventos e jornadas; capturas nas mesmas resoluções, tolerâncias justificadas; evidências, divergências e regressões centralizadas no Controle. Ferramentas e tolerâncias a definir.",
+              "Aplicar DEC-ARQ-001/002/003/004 e política de testes; preservar padrão visual; HTML simulado, React/Node/MongoDB e Flutter/Firebase com validação autoritativa e economia de operações."
+            ],
+            "acceptance": [
+              "Comparar IDs, resultados funcionais, capturas e evidências; falha de paridade impede homologação."
+            ],
+            "notes": "Implementação e testes funcionais pendentes.",
+            "provisional": false
+          }
+        }
+      ],
+      "QV9-01": [
+        {
+          "id": "DEC-V9-01",
+          "category": "arquitetura",
+          "title": "Conciliação individual das fontes (D)",
+          "status": "approved",
+          "date": "2026-12-19",
+          "sourceRefs": [
+            "QV9-01",
+            "AdvogadoJa_V9_Definicoes_01_a_15.md"
+          ],
+          "scopes": [
+            "geral"
+          ],
+          "decision": "Comparar planejamento, decisões, catálogo HTML/JSON e implementação existente, discutindo a melhor solução entre as disponíveis. Nenhuma fonte tem precedência absoluta por padrão. Preservar decisões expressamente mantidas neste documento.",
+          "rules": [
+            "**Execução:** identificar divergências por ID de decisão, componente, tela e jornada; apresentar evidências e impactos; registrar a solução aprovada e sincronizar as representações correspondentes. Não promover uma divergência de código a decisão oficial automaticamente."
+          ],
+          "acceptance": [
+            "cada divergência resolvida possui origem, justificativa, solução e referências rastreáveis; pendências permanecem explícitas."
+          ],
+          "notes": "Deliberação final V9. Implementação e homologação pendentes.",
+          "relatedDecisions": []
+        }
+      ],
+      "QV9-02": [
+        {
+          "id": "DEC-V9-02",
+          "category": "arquitetura",
+          "title": "Arquitetura definitiva e ambientes isolados (C)",
+          "status": "approved",
+          "date": "2026-12-19",
+          "sourceRefs": [
+            "QV9-02",
+            "AdvogadoJa_V9_Definicoes_01_a_15.md"
+          ],
+          "scopes": [
+            "geral"
+          ],
+          "decision": "Frontend Next.js, Backend Node.js e MongoDB com persistência real constituem a arquitetura preparada para produção. O Mock é uma aplicação auxiliar temporária para integrações externas, operações administrativas e assistência aos testes. Separar homologação e produção, incluindo configuração, credenciais e dados.",
+          "rules": [
+            "O usuário que recebe o endereço do Frontend deve poder utilizar o produto normalmente, sem conhecer o Mock. Cadastro, autenticação, onboarding, validações, interações e persistência devem seguir os fluxos normais. A substituição futura das integrações externas e da interface administrativa não deve exigir reconstrução do produto."
+          ],
+          "acceptance": [
+            "um novo usuário consegue percorrer as jornadas aplicáveis sem atalhos de teste; controles de homologação não aparecem no Frontend; dados e credenciais dos ambientes não se misturam."
+          ],
+          "notes": "Deliberação final V9. Implementação e homologação pendentes.",
+          "relatedDecisions": [
+            "DEC-ARQ-002"
+          ]
+        },
+        {
+          "id": "DEC-ARQ-002",
+          "category": "arquitetura",
+          "title": "Três implementações e estratégia por tecnologia",
+          "status": "approved",
+          "date": "2026-12-19",
+          "sourceRefs": [
+            "Aprovação em conversa de 2026-12-11",
+            "QV9-02"
+          ],
+          "scopes": [
+            "geral"
+          ],
+          "decision": "Next.js/Node/MongoDB constitui a arquitetura funcional preparada para produção, com homologação isolada. HTML/JSON preservado como referência em conciliação; Flutter/Firebase permanece estratégia futura, sem reconstrução obrigatória do produto.",
+          "rules": [
+            "Cada nova decisão deve declarar regra comum e estratégia apropriada para cada uma das três tecnologias, considerando custo, desempenho, segurança, escala e manutenção.",
+            "HTML/JSON/JS: contrato declarativo, motores independentes, simulação e dados locais. React/Node/MongoDB: componentes, estado, APIs e persistência próprios. Flutter/Firebase: widgets, estado, serviços e persistência próprios.",
+            "Não duplicar regras comuns nem forçar uma biblioteca ou formato de implementação nas três plataformas.",
+            "Priorizar a aplicação funcional e conciliar HTML/JSON conforme DEC-V9-12."
+          ],
+          "acceptance": [
+            "Definir critérios de aceite comuns por tela, estado, contexto e resolução; registrar evidência de cada plataforma separadamente."
+          ],
+          "notes": "Estratégias de cenários, Mock/API, Firebase e paridade: DEC-ARQ-005 a 008. Biblioteca de estado, fornecedor de mapas, ferramentas e parâmetros técnicos específicos permanecem pendentes.\nRevisão V9: DEC-V9-02; implementação não comprovada.",
+          "historico_v9_anterior": {
+            "id": "DEC-ARQ-002",
+            "category": "arquitetura",
+            "title": "Três implementações e estratégia por tecnologia",
+            "status": "approved",
+            "date": "2026-12-11",
+            "sourceRefs": [
+              "Aprovação em conversa de 2026-12-11"
+            ],
+            "scopes": [
+              "geral"
+            ],
+            "decision": "Manter HTML/JSON/JavaScript, React/Node/MongoDB e Flutter/Firebase como implementações independentes, com mesma definição de produto, design e estados; protótipos servirão de base para a produção.",
+            "rules": [
+              "Cada nova decisão deve declarar regra comum e estratégia apropriada para cada uma das três tecnologias, considerando custo, desempenho, segurança, escala e manutenção.",
+              "HTML/JSON/JS: contrato declarativo, motores independentes, simulação e dados locais. React/Node/MongoDB: componentes, estado, APIs e persistência próprios. Flutter/Firebase: widgets, estado, serviços e persistência próprios.",
+              "Não duplicar regras comuns nem forçar uma biblioteca ou formato de implementação nas três plataformas."
+            ],
+            "acceptance": [
+              "Definir critérios de aceite comuns por tela, estado, contexto e resolução; registrar evidência de cada plataforma separadamente."
+            ],
+            "notes": "Estratégias de cenários, Mock/API, Firebase e paridade: DEC-ARQ-005 a 008. Biblioteca de estado, fornecedor de mapas, ferramentas e parâmetros técnicos específicos permanecem pendentes."
+          }
+        }
+      ],
+      "QV9-03": [
+        {
+          "id": "DEC-V9-03",
+          "category": "dados",
+          "title": "População inicial fictícia e realista (definição personalizada)",
+          "status": "approved",
+          "date": "2026-12-19",
+          "sourceRefs": [
+            "QV9-03",
+            "AdvogadoJa_V9_Definicoes_01_a_15.md"
+          ],
+          "scopes": [
+            "geral"
+          ],
+          "decision": "Criar uma população coerente de usuários e entidades persistidos no MongoDB. Não limitar a base às contas usadas pelo responsável pelos testes. Aproveitar preferencialmente os nomes e personagens já apresentados nas telas, inclusive os advogados da Home do Cliente. Preservar registros existentes adequados e substituir ou complementar os demais conforme necessário.",
+          "rules": [
+            "- Utilizar nomes e sobrenomes plausíveis, sem rótulos visíveis como “Advogado Teste 01”.\n- Todos os profissionais exibidos devem possuir registros reais no banco de homologação, mesmo que nunca façam login.\n- Preencher perfis, fotos adequadas, OAB fictícia, especialidades, localização, disponibilidade e demais atributos previstos.\n- Manter relações coerentes entre clientes, advogados, escritórios, planos, solicitações, atendimentos, avaliações e históricos, conforme o modelo aprovado.\n- Dados pessoais devem ser fictícios; não copiar dados pessoais reais para simular realismo. Credenciais e chaves continuam protegidas.\n- Frontend consulta o Backend; não manter listas paralelas fixas de profissionais.\n- Identificar inequivocamente os integrantes da população inicial para permitir o reset restrito da questão 06. Novos cadastros não integram automaticamente essa população."
+          ],
+          "acceptance": [
+            "abrir um profissional da Home apresenta seu perfil persistido e permite interações reais; as relações são consistentes; nomes e dados visíveis parecem naturais; usuários novos coexistem com a população inicial."
+          ],
+          "notes": "Deliberação final V9. Implementação e homologação pendentes.",
+          "relatedDecisions": []
+        }
+      ],
+      "QV9-04": [
+        {
+          "id": "DEC-V9-04",
+          "category": "arquitetura",
+          "title": "Mock ampliado (B)",
+          "status": "approved",
+          "date": "2026-12-19",
+          "sourceRefs": [
+            "QV9-04",
+            "AdvogadoJa_V9_Definicoes_01_a_15.md"
+          ],
+          "scopes": [
+            "geral"
+          ],
+          "decision": "O Mock simula serviços externos (por exemplo, pagamentos, e-mails e Google), executa operações administrativas temporárias e permite representar participantes de jornadas para facilitar testes. A assistência não substitui a homologação completa entre usuários reais do Frontend.",
+          "rules": [
+            "A ampliação não autoriza duplicar o produto dentro do Mock, criar regras de negócio alternativas ou falsificar resultados locais. As ações que afetam o produto devem passar pelo Backend."
+          ],
+          "acceptance": [
+            "uma ação assistida produz o mesmo efeito de negócio e persistência que a ação equivalente normal, respeitando autorização e validação."
+          ],
+          "notes": "Deliberação final V9. Implementação e homologação pendentes.",
+          "relatedDecisions": []
+        }
+      ],
+      "QV9-05": [
+        {
+          "id": "DEC-V9-05",
+          "category": "api",
+          "title": "Mock como consumidor das APIs do Backend (definição personalizada)",
+          "status": "approved",
+          "date": "2026-12-19",
+          "sourceRefs": [
+            "QV9-05",
+            "AdvogadoJa_V9_Definicoes_01_a_15.md"
+          ],
+          "scopes": [
+            "geral"
+          ],
+          "decision": "A camada de assistência fica no Mock. Ele consulta registros existentes, permite escolher o participante representado e executa requisições necessárias às jornadas usando as APIs normais do Backend. Não acessa diretamente o MongoDB, não mantém uma base operacional paralela e não exige rotas exclusivas para simular ações dos usuários.",
+          "rules": [
+            "Exemplo:\n1. Um cliente entra normalmente no Frontend e solicita contato a um advogado da Home.\n2. O Backend persiste a solicitação.\n3. O Mock consulta a solicitação pela API e permite representar o advogado.\n4. O operador aceita a solicitação pelo Mock usando a operação normal correspondente.\n5. O Backend aplica as regras, persiste a mudança e o Frontend apresenta o novo estado e os contatos conforme as permissões aprovadas.",
+            "Não presumir que a atualização precisa ser por WebSocket: verificar o mecanismo existente e a necessidade real. A autenticação e a representação do participante devem respeitar os contratos e permissões do Backend; não contornar autorização."
+          ],
+          "acceptance": [
+            "o fluxo funciona com registros existentes e novos usuários; o Mock não precisa reproduzir todas as telas do produto; a mudança é observável no Frontend e no banco."
+          ],
+          "notes": "Deliberação final V9. Implementação e homologação pendentes.",
+          "relatedDecisions": [
+            "DEC-ARQ-006"
+          ]
+        },
+        {
+          "id": "DEC-ARQ-006",
+          "category": "arquitetura",
+          "title": "React Mock e API Node",
+          "status": "approved",
+          "date": "2026-12-19",
+          "sourceRefs": [
+            "Q095",
+            "Aprovação em conversa de 2026-12-12",
+            "QV9-05"
+          ],
+          "scopes": [
+            "geral"
+          ],
+          "decision": "Frontend Next.js usa Backend Node e MongoDB reais. Mock separado consome APIs normais para assistência multiator e operações administrativas, além de simular serviços externos.",
+          "rules": [
+            "Não duplicar regras, dados operacionais ou estados do produto no Mock.",
+            "Não acessar MongoDB diretamente nem criar rotas artificiais de teste/reset.",
+            "Impedir acesso ao Mock em produção; respeitar autenticação e autorização.",
+            "Preservar contratos comuns e adaptadores de serviços externos."
+          ],
+          "acceptance": [
+            "Testar jornadas reais e assistidas, persistência e autorização; verificar bloqueio em produção."
+          ],
+          "notes": "Implementação e testes funcionais pendentes.\nRevisão V9: DEC-V9-05; implementação não comprovada.",
+          "provisional": false,
+          "historico_v9_anterior": {
+            "id": "DEC-ARQ-006",
+            "category": "arquitetura",
+            "title": "React Mock e API Node",
+            "status": "approved",
+            "date": "2026-12-12",
+            "sourceRefs": [
+              "Q095",
+              "Aprovação em conversa de 2026-12-12"
+            ],
+            "scopes": [
+              "geral"
+            ],
+            "decision": "Aplicação React/Next única; Mock/API por configuração, contratos TypeScript comuns e integração progressiva por módulo.",
+            "rules": [
+              "Mock simula regras e ações de outros atores/eventos externos; separar dados, regras, eventos, cenários e painel central exclusivo de desenvolvimento/testes. Selecionar ator, registro e evento; rastrear origem/transição; notificações e estado compartilhado consistentes. Pagamento, OAB, convite, estudante e vencimento simuláveis. Impedir Mock/painel em produção.",
+              "Aplicar DEC-ARQ-001/002/003/004 e política de testes; preservar padrão visual; HTML simulado, React/Node/MongoDB e Flutter/Firebase com validação autoritativa e economia de operações."
+            ],
+            "acceptance": [
+              "Testar cliente envia e advogado específico aceita/recusa, pagamento, validações, convites, rastreabilidade, troca de adaptador e bloqueio em produção."
+            ],
+            "notes": "Implementação e testes funcionais pendentes.",
+            "provisional": false
+          }
+        }
+      ],
+      "QV9-06": [
+        {
+          "id": "DEC-V9-06",
+          "category": "dados",
+          "title": "Restauração individual coordenada pelo Mock (definição personalizada)",
+          "status": "approved",
+          "date": "2026-12-19",
+          "sourceRefs": [
+            "QV9-06",
+            "AdvogadoJa_V9_Definicoes_01_a_15.md"
+          ],
+          "scopes": [
+            "geral"
+          ],
+          "decision": "Cada integrante da população inicial terá no Mock um botão “Restaurar estado inicial”. O Mock preserva uma referência dos dados originais e coordena consultas e atualizações pelas APIs normais do Backend. Para o Backend, são operações usuais de atualização, não uma nova regra de negócio.",
+          "rules": [
+            "- Restaurar os valores originais, mantendo os IDs dos registros quando suportado pelos contratos.\n- Estado inicial não significa necessariamente vazio: preservar o histórico e os relacionamentos que já existiam na referência original.\n- Tratar os relacionamentos afetados sem sobrescrever indiscriminadamente dados de terceiros.\n- Somente usuários da população inicial podem ser resetados. Usuários cadastrados posteriormente podem aparecer no Mock e participar de operações, mas não recebem essa funcionalidade.\n- Não criar endpoint de reset, estados artificiais, acesso direto ao banco ou lógica específica de restauração no Backend.\n- Não foi aprovada uma restauração geral da base.",
+            "**Limite técnico:** atualizações comuns podem não permitir desfazer transições irreversíveis, recriar registros com o mesmo ID ou remover relações posteriores. Inventariar a cobertura das APIs e relatar impedimentos antes de executar restaurações parciais ou destrutivas. Não contornar validações nem prometer restauração integral sem comprovação."
+          ],
+          "acceptance": [
+            "restaurar um usuário elegível por operações normais, verificar os valores e relações resultantes e comprovar que novos usuários e seus dados não foram indevidamente alterados."
+          ],
+          "notes": "Deliberação final V9. Implementação e homologação pendentes.",
+          "relatedDecisions": []
+        }
+      ],
+      "QV9-07": [
+        {
+          "id": "DEC-V9-07",
+          "category": "jornadas",
+          "title": "Cobertura das etapas de cadastro e validação (C)",
+          "status": "approved",
+          "date": "2026-12-19",
+          "sourceRefs": [
+            "QV9-07",
+            "AdvogadoJa_V9_Definicoes_01_a_15.md"
+          ],
+          "scopes": [
+            "geral"
+          ],
+          "decision": "Combinar população inicial posicionada em diferentes etapas das jornadas existentes com cadastros novos realizados pelo Frontend. Distinguir cadastro incompleto, onboarding pendente, validação profissional pendente, aprovada ou rejeitada e demais estados efetivamente previstos. Não criar estados exclusivos de homologação.",
+          "rules": [],
+          "acceptance": [
+            "testar etapas isoladas com usuários preparados e percorrer jornadas completas a partir de um cadastro novo, inclusive o onboarding do advogado antes da validação da OAB."
+          ],
+          "notes": "Deliberação final V9. Implementação e homologação pendentes.",
+          "relatedDecisions": []
+        }
+      ],
+      "QV9-08": [
+        {
+          "id": "DEC-V9-08",
+          "category": "infra",
+          "title": "Duas modalidades de homologação (C)",
+          "status": "approved",
+          "date": "2026-12-19",
+          "sourceRefs": [
+            "QV9-08",
+            "AdvogadoJa_V9_Definicoes_01_a_15.md"
+          ],
+          "scopes": [
+            "geral"
+          ],
+          "decision": "Permitir tanto sessões independentes do Frontend (por exemplo, navegador normal e anônimo) quanto testes assistidos pelo Mock. Ambas utilizam o mesmo Backend, MongoDB e regras de negócio.",
+          "rules": [
+            "Qualquer pessoa que receba o endereço da aplicação deve conseguir utilizá-la normalmente, sem instruções sobre o Mock. Novos usuários podem ser consultados pelo Mock, mas nunca resetados. A população inicial serve para facilitar os testes, não para limitar o produto."
+          ],
+          "acceptance": [
+            "executar solicitação e resposta entre duas sessões reais e repetir em modalidade assistida; verificar persistência, permissões e atualização das telas de ambos os participantes."
+          ],
+          "notes": "Deliberação final V9. Implementação e homologação pendentes.",
+          "relatedDecisions": []
+        }
+      ],
+      "QV9-09": [
+        {
+          "id": "DEC-V9-09",
+          "category": "jornadas",
+          "title": "Justificativa obrigatória de rejeição da OAB (B, resposta final)",
+          "status": "approved",
+          "date": "2026-12-19",
+          "sourceRefs": [
+            "QV9-09",
+            "AdvogadoJa_V9_Definicoes_01_a_15.md"
+          ],
+          "scopes": [
+            "geral"
+          ],
+          "decision": "A resposta inicial A foi substituída por B. Atualizar DEC-OAB-003 para tornar a justificativa obrigatória, mantendo a regra auditada do Backend (3 a 500 caracteres) e apresentando o motivo ao advogado. O Mock deve respeitar o mesmo contrato.",
+          "rules": [],
+          "acceptance": [
+            "rejeição sem justificativa válida não é concluída; rejeição válida é persistida e o motivo é apresentado ao advogado. Verificar os limites e mensagens efetivamente implementados."
+          ],
+          "notes": "Deliberação final V9. Implementação e homologação pendentes.",
+          "relatedDecisions": [
+            "DEC-OAB-003"
+          ]
+        },
+        {
+          "id": "DEC-OAB-003",
+          "category": "jornadas",
+          "title": "Resultado, correção e reenvio da OAB",
+          "status": "approved",
+          "date": "2026-12-19",
+          "sourceRefs": [
+            "Q055",
+            "A02",
+            "QV9-09"
+          ],
+          "scopes": [
+            "geral"
+          ],
+          "decision": "Notificar aprovação ou reprovação; justificativa de reprovação obrigatória e exibida ao advogado.",
+          "rules": [
+            "Notificação direciona à validação; preservar dados, permitir correção e reenvio sem novo onboarding.",
+            "Manter restrições até aprovação.",
+            "Justificativa de 3 a 500 caracteres, conforme contrato auditado."
+          ],
+          "acceptance": [
+            "Testar aprovação, rejeição sem justificativa (bloqueada), rejeição válida e reenvio."
+          ],
+          "notes": "\nRevisão V9: DEC-V9-09; implementação não comprovada.",
+          "historico_v9_anterior": {
+            "id": "DEC-OAB-003",
+            "category": "jornadas",
+            "title": "Resultado, correção e reenvio da OAB",
+            "status": "approved",
+            "date": "2026-12-08",
+            "sourceRefs": [
+              "Q055",
+              "A02"
+            ],
+            "scopes": [
+              "geral"
+            ],
+            "decision": "Notificar aprovação ou reprovação; motivo da reprovação é opcional para a administração e exibido quando informado.",
+            "rules": [
+              "Notificação direciona à validação; preservar dados, permitir correção e reenvio sem novo onboarding.",
+              "Manter restrições até aprovação."
+            ],
+            "acceptance": [
+              "Testar aprovação, reprovação com e sem motivo e reenvio."
+            ],
+            "notes": ""
+          }
+        }
+      ],
+      "QV9-10": [
+        {
+          "id": "DEC-V9-10",
+          "category": "seguranca",
+          "title": "Revalidação e revogação administrativa manual da OAB (B)",
+          "status": "approved",
+          "date": "2026-12-19",
+          "sourceRefs": [
+            "QV9-10",
+            "AdvogadoJa_V9_Definicoes_01_a_15.md"
+          ],
+          "scopes": [
+            "geral"
+          ],
+          "decision": "Permitir à administração solicitar nova validação ou revogar uma aprovação anterior mediante justificativa. A operação será disponibilizada temporariamente pelo Mock e posteriormente pela aplicação administrativa definitiva. Atualizar ou complementar DEC-OAB-004 conforme a decisão aprovada.",
+          "rules": [
+            "Não foi aprovada revalidação periódica automática. As consequências sobre disponibilidade, acesso e atendimentos devem respeitar as regras já aprovadas; lacunas devem ser submetidas à deliberação."
+          ],
+          "acceptance": [
+            "testar solicitação de revalidação e revogação com justificativa, persistência, autorização administrativa e reflexos nos acessos aplicáveis."
+          ],
+          "notes": "Deliberação final V9. Implementação e homologação pendentes.",
+          "relatedDecisions": [
+            "DEC-OAB-004"
+          ]
+        },
+        {
+          "id": "DEC-OAB-004",
+          "category": "seguranca",
+          "title": "Revalidação e revogação da OAB",
+          "status": "approved",
+          "date": "2026-12-19",
+          "sourceRefs": [
+            "Q056",
+            "A02/A08",
+            "QV9-10"
+          ],
+          "scopes": [
+            "geral"
+          ],
+          "decision": "Alteração de número/UF principal exige revalidação; alteração suplementar revalida somente essa inscrição. Administração pode revogar validação manualmente, com notificação. Administração também pode solicitar nova validação manualmente; ambas as operações administrativas exigem justificativa.",
+          "rules": [
+            "Alterar foto/biografia não exige revalidação.",
+            "Irregularidade da principal suspende permissões profissionais; nova aprovação restabelece permissões aplicáveis.",
+            "Sem consulta automática periódica na V1.",
+            "Mock opera temporariamente via API administrativa legítima."
+          ],
+          "acceptance": [
+            "Testar alterações, suspensão, notificação e restabelecimento."
+          ],
+          "notes": "\nRevisão V9: DEC-V9-10; implementação não comprovada.",
+          "historico_v9_anterior": {
+            "id": "DEC-OAB-004",
+            "category": "seguranca",
+            "title": "Revalidação e revogação da OAB",
+            "status": "approved",
+            "date": "2026-12-08",
+            "sourceRefs": [
+              "Q056",
+              "A02/A08"
+            ],
+            "scopes": [
+              "geral"
+            ],
+            "decision": "Alteração de número/UF principal exige revalidação; alteração suplementar revalida somente essa inscrição. Administração pode revogar validação manualmente, com notificação.",
+            "rules": [
+              "Alterar foto/biografia não exige revalidação.",
+              "Irregularidade da principal suspende permissões profissionais; nova aprovação restabelece permissões aplicáveis.",
+              "Sem consulta automática periódica na V1."
+            ],
+            "acceptance": [
+              "Testar alterações, suspensão, notificação e restabelecimento."
+            ],
+            "notes": ""
+          }
+        }
+      ],
+      "QV9-11": [
+        {
+          "id": "DEC-V9-11",
+          "category": "api",
+          "title": "Operações administrativas necessárias às jornadas (B)",
+          "status": "approved",
+          "date": "2026-12-19",
+          "sourceRefs": [
+            "QV9-11",
+            "AdvogadoJa_V9_Definicoes_01_a_15.md"
+          ],
+          "scopes": [
+            "geral"
+          ],
+          "decision": "Disponibilizar no Mock as operações administrativas previstas nas jornadas aprovadas, não apenas aprovação/rejeição de OAB e validação acadêmica. A aplicação administrativa definitiva será desenvolvida posteriormente.",
+          "rules": [
+            "Distinguir operações administrativas legítimas do produto, que devem existir no Backend quando necessárias, de endpoints artificiais de teste, que não foram autorizados. Se uma operação legítima ainda não existir, identificar o contrato e a decisão que a fundamentam antes de implementar. Não inventar funcionalidades administrativas fora das jornadas aprovadas."
+          ],
+          "acceptance": [
+            "inventário das intervenções administrativas por jornada, cobertura das APIs correspondentes e execução pelo Mock com permissões adequadas."
+          ],
+          "notes": "Deliberação final V9. Implementação e homologação pendentes.",
+          "relatedDecisions": []
+        }
+      ],
+      "QV9-12": [
+        {
+          "id": "DEC-V9-12",
+          "category": "design",
+          "title": "Conciliação visual e estrutural HTML/JSON e Next.js (D)",
+          "status": "approved",
+          "date": "2026-12-19",
+          "sourceRefs": [
+            "QV9-12",
+            "AdvogadoJa_V9_Definicoes_01_a_15.md"
+          ],
+          "scopes": [
+            "geral"
+          ],
+          "decision": "Não escolher antecipadamente uma versão como superior. O HTML/JSON possui soluções visuais aprovadas; o Next.js possui organização funcional e componentes reutilizáveis. A correspondência estrutural entre eles ainda precisa ser auditada.",
+          "rules": [
+            "Processo aprovado:\n1. Inventariar componentes, variantes e telas das duas representações.\n2. Comparar primeiro componentes compartilhados e depois telas individuais, usando renderização real do Next.js.\n3. Apresentar diferenças visuais, estruturais e funcionais para escolha do usuário, permitindo combinar soluções.\n4. Consolidar componentes e padrões aprovados, evitando ajustes repetidos por tela.\n5. Reorganizar progressivamente o HTML/JSON conforme a estrutura conceitual consolidada e sincronizar o Next.js, preservando o caráter autocontido do visualizador.",
+            "Não substituir o design do HTML pelo Next.js nem reconstruir o Next.js a partir do HTML sem análise. Preservar versões de referência até a aprovação da conciliação."
+          ],
+          "acceptance": [
+            "comparações rastreáveis, escolhas aprovadas, componentes equivalentes documentados e uma referência visual consolidada, sem versões finais concorrentes."
+          ],
+          "notes": "Deliberação final V9. Implementação e homologação pendentes.",
+          "relatedDecisions": [
+            "DEC-ARQ-008"
+          ]
+        },
+        {
+          "id": "DEC-ARQ-008",
+          "category": "arquitetura",
+          "title": "Equivalência automatizada",
+          "status": "approved",
+          "date": "2026-12-19",
+          "sourceRefs": [
+            "Q097",
+            "Aprovação em conversa de 2026-12-12",
+            "QV9-12"
+          ],
+          "scopes": [
+            "geral"
+          ],
+          "decision": "Conciliação progressiva HTML/JSON e Next.js, sem precedência visual automática; IDs comuns e componentes conceitualmente alinhados.",
+          "rules": [
+            "Comparar componentes compartilhados e telas efetivamente renderizadas antes de aprovar mudanças.",
+            "Preservar referências até aprovação; manter evidências e critérios comuns.",
+            "Ferramentas e tolerâncias permanecem a definir."
+          ],
+          "acceptance": [
+            "Comparar IDs, resultados funcionais, capturas e evidências; falha de paridade impede homologação."
+          ],
+          "notes": "Implementação e testes funcionais pendentes.\nRevisão V9: DEC-V9-12; implementação não comprovada.",
+          "provisional": false,
+          "historico_v9_anterior": {
+            "id": "DEC-ARQ-008",
+            "category": "arquitetura",
+            "title": "Equivalência automatizada",
+            "status": "approved",
+            "date": "2026-12-12",
+            "sourceRefs": [
+              "Q097",
+              "Aprovação em conversa de 2026-12-12"
+            ],
+            "scopes": [
+              "geral"
+            ],
+            "decision": "HTML como referência visual e comportamental; IDs comuns, especificação central e motores independentes.",
+            "rules": [
+              "Mesmos cenários fictícios, eventos e jornadas; capturas nas mesmas resoluções, tolerâncias justificadas; evidências, divergências e regressões centralizadas no Controle. Ferramentas e tolerâncias a definir.",
+              "Aplicar DEC-ARQ-001/002/003/004 e política de testes; preservar padrão visual; HTML simulado, React/Node/MongoDB e Flutter/Firebase com validação autoritativa e economia de operações."
+            ],
+            "acceptance": [
+              "Comparar IDs, resultados funcionais, capturas e evidências; falha de paridade impede homologação."
+            ],
+            "notes": "Implementação e testes funcionais pendentes.",
+            "provisional": false
+          }
+        }
+      ],
+      "QV9-13": [
+        {
+          "id": "DEC-V9-13",
+          "category": "design",
+          "title": "Componentes compartilhados com variantes (C)",
+          "status": "approved",
+          "date": "2026-12-19",
+          "sourceRefs": [
+            "QV9-13",
+            "AdvogadoJa_V9_Definicoes_01_a_15.md"
+          ],
+          "scopes": [
+            "geral"
+          ],
+          "decision": "Adotar padrões reutilizáveis de tipografia, cores, espaçamento, títulos, containers, formulários, cards, botões, listas e demais elementos. Permitir variantes conforme finalidade: cadastro, listagem, detalhes, dashboard, confirmação e outras existentes.",
+          "rules": [
+            "Priorizar a área Main e a organização compartilhada. Preservar Header e Menu aprovados, salvo alterações expressamente deliberadas. Alinhar conceitualmente o catálogo HTML/JSON e o Next.js sem presumir que precisam compartilhar literalmente o mesmo código."
+          ],
+          "acceptance": [
+            "alterações de um padrão compartilhado propagam-se às telas correspondentes; variantes têm finalidade definida; verificar responsividade, alinhamento, hierarquia e ausência de regressões funcionais."
+          ],
+          "notes": "Deliberação final V9. Implementação e homologação pendentes.",
+          "relatedDecisions": []
+        }
+      ],
+      "QV9-14": [
+        {
+          "id": "DEC-V9-14",
+          "category": "design",
+          "title": "Preservação das decisões originais de menu e navegação (A)",
+          "status": "approved",
+          "date": "2026-12-19",
+          "sourceRefs": [
+            "QV9-14",
+            "AdvogadoJa_V9_Definicoes_01_a_15.md"
+          ],
+          "scopes": [
+            "geral"
+          ],
+          "decision": "Corrigir o Next.js conforme as regras originais aprovadas de menu, ordenação, visibilidade, perfil, validação profissional e benefícios contratados. Não promover o menu atual a referência oficial por conveniência.",
+          "rules": [
+            "Recuperar as decisões aplicáveis (incluindo DEC-ID-001, DEC-NAV-003 e DEC-SEG-001) e construir matriz de visibilidade por perfil e condição. Preservar a estrutura visual aprovada. A ocultação de itens não substitui autorização no Backend."
+          ],
+          "acceptance": [
+            "comparar menus de cada perfil e condição com a matriz oficial, incluindo validação OAB e benefícios ativos; verificar acesso direto às rotas e permissões de API."
+          ],
+          "notes": "Deliberação final V9. Implementação e homologação pendentes.",
+          "relatedDecisions": [
+            "DEC-ID-001",
+            "DEC-NAV-003",
+            "DEC-SEG-001"
+          ]
+        },
+        {
+          "id": "DEC-ID-001",
+          "category": "identidade",
+          "title": "Identidade única e perfis simultâneos",
+          "status": "approved",
+          "date": "2026-12-08",
+          "sourceRefs": [
+            "Q007"
+          ],
+          "scopes": [
+            "geral"
+          ],
+          "decision": "Uma identidade, com perfis Cliente e Advogado simultâneos, menu dinâmico, Escritório dentro da Área Profissional e Área Estudante independente condicionada ao plano ativo.",
+          "rules": [
+            "Uma conta, uma sessão, sem duplicação de identidade ou credenciais.",
+            "Escritório é subordinado à Área Profissional; Estudante é uma área independente por direito de acesso.",
+            "Ativar outro perfil não altera a identidade."
+          ],
+          "acceptance": [
+            "Conta com Cliente, Advogado ou ambos; acesso a Escritório e Estudante conforme elegibilidade."
+          ],
+          "notes": "Campos obrigatórios DEC-CAD-001 a DEC-CAD-010. Permissões de escritório: DEC-ESC-005 a 008; catálogo e IA: DEC-PLA-001/007 e DEC-IA-001 a 006 (provisórias).",
+          "visual": "identity"
+        },
+        {
+          "id": "DEC-NAV-003",
+          "category": "design",
+          "title": "Header contextual, sem soma de perfis",
+          "status": "approved",
+          "date": "2026-12-08",
+          "sourceRefs": [
+            "Discussão posterior à Q007.2",
+            "C01-D03"
+          ],
+          "scopes": [
+            "geral"
+          ],
+          "decision": "O header identifica a área atual: Cliente em telas Cliente, Advogado em telas profissionais e Estudante em telas acadêmicas. Não usar Cliente + Advogado como subtítulo.",
+          "rules": [
+            "Menu representa todos os acessos autorizados; header representa a tela corrente.",
+            "Estudante não aparece no onboarding de Cliente/Advogado.",
+            "Preservar cores, fundos, marca, ícones e componentes visuais existentes.",
+            "Reutilizar os headers oficiais e o Plus do componente oficial; Splash e Boas-vindas sem header de navegação. Onboarding Cliente usa variante autenticada sem menu/notificações e faixa de título; não repetir o título da faixa em localização manual e conclusão."
+          ],
+          "acceptance": [
+            "Navegar pelas três áreas, mantendo a mesma conta e Home inicial; conferir a mudança do subtítulo."
+          ],
+          "notes": "Escritório e telas compartilhadas ainda não têm rótulo aprovado. A preferência discutida para onboarding é exibir somente o perfil em ativação; não promover essa preferência a regra fechada.",
+          "visual": "header"
+        },
+        {
+          "id": "DEC-SEG-001",
+          "category": "seguranca",
+          "title": "Permissões independentes por área",
+          "status": "approved",
+          "date": "2026-12-08",
+          "sourceRefs": [
+            "Discussão posterior à Q007.2"
+          ],
+          "scopes": [
+            "geral"
+          ],
+          "decision": "O acesso e as operações dependem das permissões da respectiva área; possuir um perfil não concede todos os direitos de outra área ou de administração de escritório.",
+          "rules": [
+            "Distinguir identidade, perfil inicial, contexto atual, vínculo, plano e permissão.",
+            "Menu/header não substituem autorização da operação no sistema."
+          ],
+          "acceptance": [
+            "Verificar acesso direto não autorizado e restrição de operações internas de escritório."
+          ],
+          "notes": "Matriz sem OAB: DEC-OAB-002; vínculo exclusivo: DEC-ESC-003; gestão e permissões: DEC-ESC-005 a 008. Endpoints e regras físicas pendentes."
+        }
+      ],
+      "QV9-15": [
+        {
+          "id": "DEC-V9-15",
+          "category": "seguranca",
+          "title": "Aceites legais durante o onboarding (A)",
+          "status": "approved",
+          "date": "2026-12-19",
+          "sourceRefs": [
+            "QV9-15",
+            "AdvogadoJa_V9_Definicoes_01_a_15.md"
+          ],
+          "scopes": [
+            "geral"
+          ],
+          "decision": "Preservar DEC-CAD-009. Cadastro comum sem aceite obrigatório; após autenticação, durante o onboarding aplicável, exigir separadamente Termos de Uso e Política de Privacidade. Persistir cada aceite individualmente e de forma versionada no MongoDB.",
+          "rules": [],
+          "acceptance": [
+            "cadastro comum não exige os aceites; onboarding não é concluído sem os aceites exigidos; cada documento possui registro de aceite e versão; verificar jornadas de cliente e advogado e comportamento após novo login."
+          ],
+          "notes": "Deliberação final V9. Implementação e homologação pendentes.",
+          "relatedDecisions": [
+            "DEC-CAD-009"
+          ]
+        },
+        {
+          "id": "DEC-CAD-009",
+          "category": "seguranca",
+          "title": "Aceites obrigatórios e versionados",
+          "status": "approved",
+          "date": "2026-12-14",
+          "sourceRefs": [
+            "Q016",
+            "C01-P05"
+          ],
+          "scopes": [
+            "geral"
+          ],
+          "decision": "Os Termos de Uso e a ciência da Política de Privacidade são obrigatórios no onboarding especializado (J03 Cliente e J05 Advogado), após autenticação e antes de concluir o onboarding. O cadastro comum J01 não exige esses aceites. Exibir os documentos específicos do perfil e registrar os aceites separadamente.",
+          "rules": [
+            "Botão de aceite disponível sem exigir rolagem; marcar checkbox ao aceitar.",
+            "Registrar versão, data/hora e conta para cada documento.",
+            "Sem marketing, notícias ou ofertas na V1.",
+            "Aplicar após login, no onboarding correspondente ao perfil; não bloquear criação da conta."
+          ],
+          "acceptance": [
+            "Permitir criar a conta sem aceites dos documentos do onboarding.",
+            "Impedir conclusão do onboarding sem ambos os aceites do perfil; verificar versões e registros separados."
+          ],
+          "notes": "Alteração expressa do usuário em 2026-12-14: os aceites foram transferidos do cadastro comum para o onboarding especializado. Preservados versionamento, registro individual e ausência de marketing na V1. Aviso de tratamento inicial de dados no cadastro permanece a detalhar; não pressupõe aceite obrigatório dos documentos. Minutas jurídicas não vigentes; implementação funcional ainda pendente.",
+          "historico_anterior": {
+            "date": "2026-12-08",
+            "decision": "Termos e Política de Privacidade obrigatórios; exibir cada documento em modal e registrar aceites separadamente.",
+            "rules": [
+              "Botão de aceite disponível sem exigir rolagem; marcar checkbox ao aceitar.",
+              "Registrar versão, data/hora e conta para cada documento.",
+              "Sem marketing, notícias ou ofertas na V1."
+            ],
+            "acceptance": [
+              "Impedir conclusão sem ambos os aceites; verificar versões e registros separados."
+            ],
+            "notes": ""
+          },
+          "questionJourneys": [
+            "J03",
+            "J05",
+            "J04",
+            "J06",
+            "J07"
+          ]
         }
       ]
     },
     "specificationSummary": {
-      "answered": 97,
+      "answered": 112,
       "provisionalQuestions": [
         "Q061",
         "Q079",

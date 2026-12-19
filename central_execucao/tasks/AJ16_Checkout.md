@@ -29,13 +29,13 @@ Inventário anterior (não é prova de implementação nem schema atual; conferi
 |---|---|---|---|
 | POST | /v1/checkout | plan,method | id,url opcional | sessão/elegibilidade |
 
-Toda mutação: validar entrada, autorização, titularidade, pré-condição e concorrência no servidor; documentar resposta e erros realmente retornados. Atualizar ambas as APIs e consumidores juntos.
+Toda mutação: validar entrada, autorização, titularidade, pré-condição e concorrência no servidor; documentar resposta e erros realmente retornados. Atualizar contratos do Backend e consumidores juntos; não duplicar regras de negócio no Mock.
 
 ## Referência visual e rastreabilidade
 IDs: lawyer_pagamento, student_checkout. Estados e caminhos em `referencias/AJ-16.json`. Consultar somente os IDs necessários em `prototipo/` e o mapeamento candidato existente; não converter HTML.
 
 ## Regras vinculadas
-`referencias/AJ-16.json` contém os registros integrais das decisões Q062, Q063, Q068 (incluindo notas/provisoriedade), extraídos do questionário. Q094–096 têm adendo de topologia em API_DUPLA.md; não restaurar arquitetura antiga. Conflitos: consultar a fonte normativa e registrar, não improvisar.
+`referencias/AJ-16.json` contém os registros integrais das decisões Q062, Q063, Q068 (incluindo notas/provisoriedade), extraídos do questionário. Q094–096 são históricos quanto à topologia; aplicar DEC-V9-02/04/05/06/08/11. Conflitos: consultar a fonte normativa e registrar, não improvisar.
 
 ## Testes e aceite
 - [ ] AJ-16-T01: Pendente/falha não libera.
@@ -45,3 +45,6 @@ IDs: lawyer_pagamento, student_checkout. Estados e caminhos em `referencias/AJ-1
 - [ ] AJ-16-T05: sem configuração falha segura.
 
 Execute os gates específicos em `testes/GATES.md`; registre esperado/obtido, comando, resultado e artefato. Atualize `FILA.json`, `aplicacoes/docs/CHECKLIST_CONCLUSAO.md` e `evidencias/AJ-16.md`. Faça commit pequeno; não marcar concluído se faltar código.
+
+
+**Decisões V9 vinculadas:** DEC-V9-04, DEC-V9-05. Consultar a projeção atualizada em `data/central_execucao/referencias/AJ-16.json`.

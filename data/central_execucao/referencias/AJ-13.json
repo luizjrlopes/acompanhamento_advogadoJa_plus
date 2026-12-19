@@ -1,7 +1,7 @@
 {
   "item": "AJ-13",
   "fonte": "controle/04_Questionario/data.json",
-  "hash_questionario": "242ee959d0df52858fa845119dad0b6ba63d651d0a21262727bb41cad4e75005",
+  "hash_questionario": "d9acc1b3b644b74add516b28e5c56570948beadb6c0e6d27877a9eab4e5712f8",
   "decisoes": {
     "Q037": [
       {
@@ -81,6 +81,31 @@
           "Bloquear antes do encerramento e duplicatas; editar/excluir próprias; comentário privado; limite 600; agregação correta."
         ],
         "notes": "Publicação comercial sujeita a revisão jurídica/TED-OAB; não constitui autorização jurídica. Moderação detalhada não definida."
+      }
+    ],
+    "QV9-08": [
+      {
+        "id": "DEC-V9-08",
+        "category": "infra",
+        "title": "Duas modalidades de homologação (C)",
+        "status": "approved",
+        "date": "2026-12-19",
+        "sourceRefs": [
+          "QV9-08",
+          "AdvogadoJa_V9_Definicoes_01_a_15.md"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Permitir tanto sessões independentes do Frontend (por exemplo, navegador normal e anônimo) quanto testes assistidos pelo Mock. Ambas utilizam o mesmo Backend, MongoDB e regras de negócio.",
+        "rules": [
+          "Qualquer pessoa que receba o endereço da aplicação deve conseguir utilizá-la normalmente, sem instruções sobre o Mock. Novos usuários podem ser consultados pelo Mock, mas nunca resetados. A população inicial serve para facilitar os testes, não para limitar o produto."
+        ],
+        "acceptance": [
+          "executar solicitação e resposta entre duas sessões reais e repetir em modalidade assistida; verificar persistência, permissões e atualização das telas de ambos os participantes."
+        ],
+        "notes": "Deliberação final V9. Implementação e homologação pendentes.",
+        "relatedDecisions": []
       }
     ]
   },
