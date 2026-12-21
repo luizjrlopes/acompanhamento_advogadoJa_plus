@@ -1,0 +1,56 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const os=require('node:os');
+const path=require('node:path');
+const {createDomain}=require('../src/domain.cjs');
+
+test('catálogo expõe acesso sem módulos ou progresso e respeita elegibilidade',t=>{
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'aj-courses-'));
+ t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+ const file=path.join(dir,'base.json');
+ createDomain(file,'Teste123!');
+ const db=JSON.parse(fs.readFileSync(file,'utf8'));
+ const student=db.users.find(u=>u.email==='pedro@example.test');
+ db.subscriptions=db.subscriptions.filter(s=>s.user!==student.id);
+ student.academicValidated=false;
+ fs.writeFileSync(file,JSON.stringify(db));
+ const domain=createDomain(file,'Teste123!');
+ const session=domain.dispatch('POST','/v1/login',{email:student.email,password:'Teste123!'}).cookie;
+ const call=(method,route)=>domain.dispatch(method,route,{},session).data;
+ const course=call('GET','/v1/courses')[0];
+ assert.deepEqual(Object.keys(course).sort(),['accessible','description','id','name']);
+ assert.equal(course.accessible,false);
+ assert.throws(()=>call('POST','/v1/courses/'+course.id+'/access'),{status:403});
+ db.users.find(u=>u.id===student.id).academicValidated=true;
+ db.subscriptions.push({id:'plano-teste',user:student.id,plan:'estudante',status:'ativo',until:'2099-01-01T00:00:00.000Z'});
+ fs.writeFileSync(file,JSON.stringify(db));
+ const eligible=createDomain(file,'Teste123!');
+ const eligibleSession=eligible.dispatch('POST','/v1/login',{email:student.email,password:'Teste123!'}).cookie;
+ assert.equal(eligible.dispatch('GET','/v1/courses/'+course.id,{},eligibleSession).data.accessible,true);
+ const access=eligible.dispatch('POST','/v1/courses/'+course.id+'/access',{},eligibleSession).data;
+ assert.equal(access.accessGranted,true);
+ assert.equal(access.simulated,true);
+ assert.equal(access.url,null);
+ assert.throws(()=>eligible.dispatch('POST','/v1/courses/'+course.id+'/modules/0/complete',{},eligibleSession),{status:404});
+});
+
+test('plano libera a área Estudante para advogado sem criar perfil Estudante',t=>{
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'aj-lawyer-student-'));
+ t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+ const file=path.join(dir,'base.json');
+ createDomain(file,'Teste123!');
+ const db=JSON.parse(fs.readFileSync(file,'utf8'));
+ const lawyer=db.users.find(u=>u.roles.includes('Advogado'));
+ lawyer.academicValidated=true;
+ db.subscriptions.push({id:'plano-advogado-estudante',user:lawyer.id,plan:'estudante',status:'ativo',until:'2099-01-01T00:00:00.000Z'});
+ fs.writeFileSync(file,JSON.stringify(db));
+ const domain=createDomain(file,'Teste123!');
+ const session=domain.dispatch('POST','/v1/login',{email:lawyer.email,password:'Teste123!'}).cookie;
+ const user=domain.dispatch('GET','/v1/session',{},session).data.user;
+ assert.deepEqual(user.roles,['Advogado']);
+ assert.equal(user.studentAccess,true);
+ const course=domain.dispatch('GET','/v1/courses',{},session).data[0];
+ assert.equal(course.accessible,true);
+ assert.equal(domain.dispatch('POST','/v1/courses/'+course.id+'/access',{},session).data.accessGranted,true);
+});

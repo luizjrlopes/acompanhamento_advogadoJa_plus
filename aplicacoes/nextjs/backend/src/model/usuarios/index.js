@@ -12,7 +12,7 @@ const schema = new Schema(
     passwordHash: { type: String, select: false },
     roles: {
       type: [String],
-      enum: ["Cliente", "Advogado", "Estudante"],
+      enum: ["Cliente", "Advogado"],
       default: [],
     },
     details: { type: Schema.Types.Mixed, select: false },

@@ -22,6 +22,20 @@ Object.assign(placeholder.style,{display:'block',width:'100%',height:'220px',min
 if(cfg.overlay){Object.assign(host.style,{position:'relative',overflow:'hidden',minHeight:'220px'});Object.assign(placeholder.style,{position:'absolute',inset:'0',height:'100%',zIndex:'2'});for(const child of host.children)child.style.display='none';}
 else placeholder.style.marginBottom='20px';
 host.prepend(placeholder);
+if(cfg.kind==='lawyers'){
+  const radius=pick('main_0_0_0_0_1_1_2_1_1'),area=pick('main_0_0_0_0_1_1_2_0_1_0');
+  const apply=pick('main_0_0_0_0_1_1_3_0'),clear=pick('main_0_0_0_0_1_1_3_1');
+  const rows=Array.from({length:10},(_,i)=>({card:pick('main_0_0_0_0_1_2_4_'+i),detail:pick('main_0_0_0_0_1_2_4_'+i+'_1_1')?.textContent||''})).filter(x=>x.card);
+  const normalize=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replaceAll('-',' ');
+  const sync=(reset=false)=>{
+    if(reset){if(radius)radius.value='10';if(area)area.value='todas'}
+    const km=Number(radius?.value)||10,wanted=normalize(area?.value||'todas');let count=0;
+    for(const row of rows){const distance=Number((row.detail.match(/([0-9]+(?:[,.][0-9]+)?)\s*km/)||[])[1]?.replace(',','.'));const show=distance<=km&&(wanted==='todas'||normalize(row.detail).includes(wanted));row.card.hidden=!show;if(show)count++;}
+    const counter=pick('main_0_0_0_0_1_2_0_1'),applied=pick('main_0_0_0_0_1_2_2_0'),summary=pick('main_0_0_0_0_1_2_3_1_1');
+    if(counter)counter.textContent=String(count);if(applied)applied.textContent=`Raio: ${km} km`;if(summary)summary.textContent=`Profissionais dentro de ${km} km, por proximidade.`;
+  };
+  radius?.addEventListener('change',()=>sync());apply?.addEventListener('click',()=>sync());clear?.addEventListener('click',()=>sync(true));sync();
+}
   if(cfg) {
   [placeholder].forEach(c=>{
     const holder=doc.createElement('div'); holder.style.cssText=c.style.cssText;
@@ -39,7 +53,7 @@ host.prepend(placeholder);
       if(cfg.kind!=='lawyers'){win.requestAnimationFrame(()=>map.invalidateSize()); if(win.ResizeObserver)new win.ResizeObserver(()=>map.invalidateSize()).observe(holder);return;}
       // Dados demonstrativos derivados dos cartões efetivamente renderizados.
       const prefix='main_0_0_0_0_1_2_4_';
-      const rows=Array.from({length:10},(_,i)=>({i,el:pick(prefix+i)})).filter(x=>x.el && x.el.getClientRects().length);
+      const rows=Array.from({length:10},(_,i)=>({i,el:pick(prefix+i)})).filter(x=>x.el);
       const bounds=L.latLngBounds([center]);
       const records=rows.map(({i,el})=>{
         const name=pick(prefix+i+'_1_0')?.textContent.trim()||el.textContent.trim();
@@ -70,8 +84,8 @@ host.prepend(placeholder);
       const clear=pick('main_0_0_0_0_1_1_3_1');
       const normalize=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
       const searchCircle=L.circle(center,{radius:10000,color:'#4285f4',weight:1,fillOpacity:.05}).addTo(map);
-      function filter(reset=false){const km=reset?10:Number(radius?.value)||10;const a=reset?'todas':normalize(area?.value||'todas').replaceAll('-',' ');searchCircle.setRadius(km*1000);const b=L.latLngBounds([center]);let count=0;records.forEach(r=>{const show=r.km<=km&&(a==='todas'||normalize(r.detail).includes(a));r.el.style.display=show?'':'none';if(show){r.marker.addTo(map);b.extend(r.marker.getLatLng());count++;}else r.marker.remove();});const counter=pick('main_0_0_0_0_1_2_0_1');if(counter)counter.textContent=count;map.fitBounds(b,{padding:[24,24],maxZoom:15});}
-      apply?.addEventListener('click',()=>filter());clear?.addEventListener('click',()=>{if(radius)radius.value='10';if(area)area.value='todas';filter(true);});
+      function filter(reset=false){const km=reset?10:Number(radius?.value)||10;const a=reset?'todas':normalize(area?.value||'todas').replaceAll('-',' ');searchCircle.setRadius(km*1000);const b=L.latLngBounds([center]);let count=0;records.forEach(r=>{const show=r.km<=km&&(a==='todas'||normalize(r.detail).includes(a));r.el.style.display=show?'':'none';if(show){r.marker.addTo(map);b.extend(r.marker.getLatLng());count++;}else r.marker.remove();});const counter=pick('main_0_0_0_0_1_2_0_1');if(counter)counter.textContent=count;const applied=pick('main_0_0_0_0_1_2_2_0');if(applied)applied.textContent=`Raio: ${km} km`;const summary=pick('main_0_0_0_0_1_2_3_1_1');if(summary)summary.textContent=`Profissionais dentro de ${km} km, por proximidade.`;map.fitBounds(b,{padding:[24,24],maxZoom:15});}
+      radius?.addEventListener('change',()=>filter());apply?.addEventListener('click',()=>filter());clear?.addEventListener('click',()=>{if(radius)radius.value='10';if(area)area.value='todas';filter(true);});filter();
       tiles.on('tileerror',()=>{holder.title='Não foi possível carregar alguns dados cartográficos. Verifique a conexão.';});
       win.requestAnimationFrame(()=>map.invalidateSize());
       if(win.ResizeObserver)new win.ResizeObserver(()=>map.invalidateSize()).observe(holder);

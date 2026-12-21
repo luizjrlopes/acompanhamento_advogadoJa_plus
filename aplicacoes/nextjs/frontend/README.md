@@ -11,10 +11,26 @@ NEXT_PUBLIC_API_MODE=backend é o padrão, com NEXT_PUBLIC_BACKEND_API_URL. Modo
 MainContainer é a origem única de Title e main; PublicPage conserva apenas header e Frame. As variantes semânticas de Main são independentes da aparência de entrada. O fluxo jurídico compartilha leitura em tela própria, seleção e estados de carregamento; a rota existente cadastro/documento-legal reutiliza o leitor. O domínio auth/onboarding concentra as operações HTTP. O mapa mantém a instância ao atualizar seleção e camadas. EntryIntro/EntryActions permanecem exportados por PublicPage a partir dos estilos compartilhados. Splash e boas-vindas preservam composição integral própria.
 
 ## Fluxos funcionais escritos nesta etapa
-A navegação usa MainContainer, CommercialShell, AreaGuard, ConfirmAction e Axios compartilhados. Perfil agora contém nome, nascimento, troca confirmada de e-mail/telefone e pedido de exclusão. Planos apresentam checkout, operações e assinaturas; IA Jurídica em /advogado/ia informa que todos os julgados do Mock são fictícios. Cursos usam acesso e progresso simulados pelo Backend/Mock. Nenhuma tela foi executada ou homologada.
+A navegação usa MainContainer, CommercialShell, AreaGuard, ConfirmAction e Axios compartilhados. Perfil agora contém nome, nascimento, troca confirmada de e-mail/telefone e pedido de exclusão. Planos apresentam checkout, operações e assinaturas; IA Jurídica em /advogado/ia informa que todos os julgados do Mock são fictícios. O fluxo educacional atual segue a DEC-EDU-005 descrita abaixo.
 
 ## Telas concluídas em escrita
 A tela existente de escritório reutiliza OfficeAddressFields, OfficeDataForm, OfficeContactForm, OfficeOwnership e OfficeRequests para cadastro, contato, equipe, distribuição e titularidade. Disponibilidade inclui atendimento presencial. Perfil apresenta prazo de exclusão e exigência de resolver titularidade. Todos consomem Backend por padrão. Código não executado nesta etapa.
 
 ## Ajuste visual da área autenticada
 CommercialShell apresenta o menu como painel lateral sobreposto, com fechamento pelo fundo e pela tecla Escape. CommercialHeader mantém marca, perfil e notificações alinhados à esquerda e à direita. A Home Cliente agrupa filtros e resultados conforme a tela canônica `client_home`, com controles compactos, mapa e lista responsiva. RequestList compartilha filtros por situação, cartões e estado vazio entre cliente e advogado. O menu e o cabeçalho são compartilhados pelas áreas autenticadas; os dados continuam vindo do Backend.
+
+## Área Estudante · DEC-EDU-005
+
+O plano Estudante é contratado em `/planos` no aplicativo. `/estudante` apresenta a jornada; `/estudante/catalogo` lista cursos; `/estudante/meus-cursos` lista cursos acessíveis; `/estudante/curso` mostra detalhes e prepara o acesso externo. Vídeos, materiais, módulos e progresso pertencem à The Members e não são apresentados nem gravados pelo frontend. `styles/education.ts` concentra a composição responsiva. A URL externa só aparece quando o serviço retorna um endereço HTTPS válido; sem configuração, a tela informa que a simulação confirmou o acesso, mas não há destino para abrir. O acesso exige validação acadêmica e plano ativo. O frontend compilou e as telas principais foram inspecionadas em desktop e celular; integração real com The Members e aceite visual final permanecem pendentes.
+
+## Menu e plano Estudante · DEC-EDU-006
+
+Estudante é uma área liberada por plano ativo para contas Cliente ou Advogado. A sessão fornece `studentAccess`; o menu mantém todas as seções dos perfis da conta e acrescenta Estudante somente com esse acesso. Antes da ativação, Planos oferece o caminho para dados acadêmicos. As rotas de estudo exigem o plano, enquanto dados acadêmicos continuam acessíveis para solicitar validação. A Home inicial segue o perfil base; o onboarding Cliente continua próprio.
+
+## Sessão em áreas protegidas
+
+`AreaGuard` reutiliza o layout público aprovado durante a verificação da sessão e em falhas de disponibilidade. Quando a sessão é anônima, pendente ou não confirmada, encaminha ao Login sem deixar uma mensagem solta na página. Uma resposta HTTP 401 de uma operação protegida solicita atualização da sessão; a rota protegida então encaminha ao Login. Falha de rede mantém uma ação de nova tentativa. Acesso a outro perfil e ausência de área autorizada também usam o layout compartilhado.
+
+## Home Cliente · DEC-VIS-J03-001
+
+A Home mantém `Início` como title header e apresenta uma introdução curta antes dos filtros. O seletor de raio aplica 5, 10 ou 20 km imediatamente; o indicador de filtros aplicados, a consulta de profissionais e o círculo do mapa recebem o mesmo valor. A lista e os marcadores são derivados da mesma resposta da API, com `mapPoint` por profissional. Tipo, área e disponibilidade continuam usando `Aplicar filtro`. A composição segue os padrões compartilhados de Home e foi aprovada pelo responsável; a equivalência visual final ainda requer conferência.

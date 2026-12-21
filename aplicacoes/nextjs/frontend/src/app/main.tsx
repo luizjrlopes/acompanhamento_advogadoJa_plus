@@ -9,7 +9,7 @@ const Plus=styled.i`color:#d6ac60;`;
 export default function Main(){
   const router=useRouter();
   const session=useContext(Context);
-  const destination=session.status==='authenticated'?loginDestination(session.user?.roles[0]==='Advogado'?'/advogado':session.user?.roles[0]==='Estudante'?'/estudante':session.user?.roles[0]==='Cliente'?'/cliente':null):session.status==='registration_pending'?'/cadastro/tipo-conta':session.status==='anonymous'||session.status==='unconfirmed'?'/boas-vindas':null;
+  const destination=session.status==='authenticated'?loginDestination(session.user?.roles[0]==='Advogado'?'/advogado':session.user?.roles[0]==='Cliente'?'/cliente':null):session.status==='registration_pending'?'/cadastro/tipo-conta':session.status==='anonymous'||session.status==='unconfirmed'?'/boas-vindas':null;
   useEffect(()=>{if(!destination)return;const timer=setTimeout(()=>router.replace(destination),1200);return()=>clearTimeout(timer);},[destination,router]);
   return <Splash><Start aria-label={session.status==='unavailable'?'Tentar novamente':'Toque para continuar'} onClick={()=>{if(destination)router.replace(destination);else if(session.status==='unavailable')window.dispatchEvent(new Event('aj-session-changed'));}}><SymbolBox><Symbol src="/assets/asset_00.svg" alt=""/></SymbolBox><Wordmark>AdvogadoJá<Plus>Plus</Plus></Wordmark></Start>{session.status==='unavailable'&&<p role="alert">Serviço indisponível. Toque para tentar novamente.</p>}{session.status==='authenticated'&&!destination&&<p role="alert">Destino de sessão inválido.</p>}</Splash>;
 }

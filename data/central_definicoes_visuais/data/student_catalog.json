@@ -4,9 +4,9 @@
   "fonte": "data/telas/estudante/student_catalog.json",
   "rota": "/cliente/estudante/cursos/catalogo-de-cursos",
   "situacao": "Referência existente",
-  "descricao": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
-  "regra": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-EDU-002: Acesso automático a todos os cursos incluídos no plano ativo, sem matrícula individual obrigatória ou limite de quantidade.",
-  "proximo": "Consultar a sequência selecionada.",
+  "descricao": "DEC-EDU-005: Cards de cursos com nome, descrição e detalhe. O catálogo não expõe módulos, vídeos ou progresso. As capturas em consolidacao_visual são referências históricas; aceite visual final pendente.",
+  "regra": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-EDU-002: Acesso automático a todos os cursos incluídos no plano ativo, sem matrícula individual obrigatória ou limite de quantidade.\n- DEC-EDU-005: Planos contratados no aplicativo; catálogo e ponte de acesso no aplicativo; vídeos, materiais, módulos e progresso exclusivamente na The Members.",
+  "proximo": "Validar a composição atual no protótipo e no frontend com o responsável.",
   "consolidacao_visual": {
     "fontes": [
       "controle/05_Revisao_Visual/visualizador_jornadas/data/",
@@ -297,7 +297,7 @@
     "divergencia_nota": "6 campos diferentes; caminhos JSON registrados para revisão; a diferença não comprova impacto visual.",
     "validacao_visual": "pendente",
     "validacao_funcional": "pendente",
-    "observacao": "Estilos das capturas são observações na prévia; não são regras universais. Conteúdo da main foi conservado; refinamento futuro.",
+    "observacao": "Estilos das capturas são observações na prévia; não são regras universais. Conteúdo da main foi conservado; refinamento futuro. DEC-EDU-005 aplicada às fontes atuais; capturas históricas não comprovam equivalência visual da composição nova.",
     "campos_divergentes_controle_prototipo": [
       "/structure/0/elements/children/0/properties/notificationIcon",
       "/structure/0/elements/children/2/children/0/children/0/children/0/children/0/children/1/children/2/children/0/children/0/properties/source",

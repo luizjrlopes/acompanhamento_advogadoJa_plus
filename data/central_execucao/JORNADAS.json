@@ -38,6 +38,15 @@
         "status": "implementado_para_revisao",
         "pendencia": "Homologação visual e funcional integral da jornada."
       },
+      "sessao_area_protegida_20261221": {
+        "status": "implementado_e_testado_no_frontend_mock",
+        "escopo": "Estado de carregamento, sessão anônima após saída e acesso direto a rota protegida.",
+        "evidencias": [
+          "Chrome: saída da conta fictícia Pedro e acesso direto a /estudante encaminharam ao Login.",
+          "Frontend: typecheck aprovado; estados de falha e permissão usam componentes visuais compartilhados."
+        ],
+        "pendencia": "Falha de rede e expiração espontânea do token não foram reproduzidas visualmente; homologação com Backend e MongoDB reais pendente."
+      },
       "layout_b_20261215": {
         "decisao": "DEC-VIS-J01-001",
         "fonte": "central_padroes_visuais/data.json#j01_macro_layout",
@@ -574,6 +583,57 @@
         "rotulos_catalogo": "EVO-000017",
         "cenarios": "EVO-000018",
         "estados_por_perfil": "EVO-000019"
+      },
+      "alinhamento_edu_005": {
+        "evolucao": "EVO-000022",
+        "estado": "implementado_para_revisao",
+        "telas_afetadas": [
+          "student_home",
+          "student_catalog",
+          "student_courses",
+          "student_course",
+          "course_external"
+        ],
+        "evidencias": [
+          "aplicacoes/nextjs/frontend/src/app/styles/education.ts",
+          "aplicacoes/mock/test/courses.test.cjs",
+          "prototipo/dist/contrato_aplicacao.json",
+          "C:/DEV/area_advogado/areas_de_tentativa_projetos/projeto_17/markdown/AdvogadoJa_Frontend_Universal.md"
+        ],
+        "validacoes": [
+          "Build Next.js e inspeção visual em desktop e celular.",
+          "Contrato Mock testado; validação do protótipo e do V5 sem avisos estruturais."
+        ],
+        "pendencias": [
+          "Aceite visual final.",
+          "URL e integração real da The Members.",
+          "Homologação completa dos fluxos e estados da J11."
+        ]
+      },
+      "navegacao_edu_006": {
+        "decisao": "DEC-EDU-006",
+        "estado": "implementado_para_revisao",
+        "telas_afetadas": [
+          "student_home",
+          "student_academic",
+          "student_catalog",
+          "student_courses"
+        ],
+        "evidencias": [
+          "aplicacoes/nextjs/frontend/src/app/components/navigation/CommercialMenu.tsx",
+          "aplicacoes/nextjs/frontend/src/app/estudante/layout.tsx",
+          "aplicacoes/mock/test/courses.test.cjs",
+          "C:/DEV/area_advogado/areas_de_tentativa_projetos/projeto_17/markdown/AdvogadoJa_Projeto_Universal_V5_Reestruturado.md"
+        ],
+        "validacoes": [
+          "Pedro Lima no Chrome: menu Cliente e Estudante com plano ativo; Cliente abre Home ou onboarding conforme o estado.",
+          "Visualizador V5: menu aberto e fechado em 390, 768 e 1440 px; estado sem plano mostra apenas Cliente.",
+          "Frontend: TypeScript; Mock: contratos acadêmicos com Cliente e Advogado."
+        ],
+        "pendencias": [
+          "Homologação com Backend e MongoDB reais não executada.",
+          "Três testes legados do Mock continuam falhando fora deste escopo."
+        ]
       }
     },
     {
@@ -2379,6 +2439,20 @@
     },
     "client_home": {
       "titulo": "Home Cliente",
+      "refinamento_20261221": {
+        "decisao": "DEC-VIS-J03-001",
+        "status": "implementado_para_conferencia_visual",
+        "escopo": "Introdução única, espaçamento entre blocos e sincronização do raio entre indicador, contagem, lista e mapa.",
+        "evidencias": [
+          "Frontend: mesmo resultado da API fornece os cartões e os pontos; raio aplicado imediatamente no seletor.",
+          "Mock: teste com 1 profissional em 10 km e 3 em 20 km, com coordenadas individuais coerentes com a distância.",
+          "Protótipo e V5: amostras de 12,1 e 18,7 km acrescentadas para conferir ampliação do raio."
+        ],
+        "pendencias": [
+          "Conferência visual responsiva final pelo responsável.",
+          "Homologação com Backend e MongoDB reais."
+        ]
+      },
       "jornadas": [
         "J03",
         "J04",
@@ -13604,24 +13678,40 @@
       ],
       "ambientes": {
         "controle": {
-          "estado": "a_verificar",
-          "evidencias": [],
-          "pendencias": []
+          "estado": "implementado",
+          "evidencias": [
+            "data/controle/03_Central_de_Decisoes/data.json#DEC-EDU-005"
+          ],
+          "pendencias": [
+            "Aceite visual final e homologação dos estados restantes."
+          ]
         },
         "central_padroes_visuais": {
-          "estado": "a_verificar",
-          "evidencias": [],
-          "pendencias": []
+          "estado": "implementado",
+          "evidencias": [
+            "data/central_padroes_visuais/data.json#student_home"
+          ],
+          "pendencias": [
+            "Aceite visual final e homologação dos estados restantes."
+          ]
         },
         "central_definicoes_visuais": {
-          "estado": "a_verificar",
-          "evidencias": [],
-          "pendencias": []
+          "estado": "implementado",
+          "evidencias": [
+            "data/central_definicoes_visuais/data/student_home.json"
+          ],
+          "pendencias": [
+            "Aceite visual final e homologação dos estados restantes."
+          ]
         },
         "prototipo": {
-          "estado": "a_verificar",
-          "evidencias": [],
-          "pendencias": []
+          "estado": "implementado",
+          "evidencias": [
+            "data/telas/estudante/student_home.json"
+          ],
+          "pendencias": [
+            "Aceite visual final e homologação dos estados restantes."
+          ]
         },
         "central_de_padroes_aplicacoes": {
           "estado": "a_verificar",
@@ -13629,9 +13719,13 @@
           "pendencias": []
         },
         "aplicacoes/nextjs/frontend": {
-          "estado": "a_verificar",
-          "evidencias": [],
-          "pendencias": []
+          "estado": "implementado",
+          "evidencias": [
+            "aplicacoes/nextjs/frontend/src/app/styles/education.ts"
+          ],
+          "pendencias": [
+            "Aceite visual final e homologação dos estados restantes."
+          ]
         },
         "aplicacoes/nextjs/backend": {
           "estado": "a_verificar",
@@ -13702,6 +13796,15 @@
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
         ]
+      },
+      "dec_edu_005": {
+        "decisao": "DEC-EDU-005",
+        "evolucao": "EVO-000022",
+        "estado": "implementado_para_revisao",
+        "pendencias": [
+          "Aceite visual final.",
+          "Integração real da The Members pendente."
+        ]
       }
     },
     "student_catalog": {
@@ -13711,24 +13814,40 @@
       ],
       "ambientes": {
         "controle": {
-          "estado": "a_verificar",
-          "evidencias": [],
-          "pendencias": []
+          "estado": "implementado",
+          "evidencias": [
+            "data/controle/03_Central_de_Decisoes/data.json#DEC-EDU-005"
+          ],
+          "pendencias": [
+            "Aceite visual final e homologação dos estados restantes."
+          ]
         },
         "central_padroes_visuais": {
-          "estado": "a_verificar",
-          "evidencias": [],
-          "pendencias": []
+          "estado": "implementado",
+          "evidencias": [
+            "data/central_padroes_visuais/data.json#student_catalog"
+          ],
+          "pendencias": [
+            "Aceite visual final e homologação dos estados restantes."
+          ]
         },
         "central_definicoes_visuais": {
-          "estado": "a_verificar",
-          "evidencias": [],
-          "pendencias": []
+          "estado": "implementado",
+          "evidencias": [
+            "data/central_definicoes_visuais/data/student_catalog.json"
+          ],
+          "pendencias": [
+            "Aceite visual final e homologação dos estados restantes."
+          ]
         },
         "prototipo": {
-          "estado": "a_verificar",
-          "evidencias": [],
-          "pendencias": []
+          "estado": "implementado",
+          "evidencias": [
+            "data/telas/estudante/student_catalog.json"
+          ],
+          "pendencias": [
+            "Aceite visual final e homologação dos estados restantes."
+          ]
         },
         "central_de_padroes_aplicacoes": {
           "estado": "a_verificar",
@@ -13736,9 +13855,13 @@
           "pendencias": []
         },
         "aplicacoes/nextjs/frontend": {
-          "estado": "a_verificar",
-          "evidencias": [],
-          "pendencias": []
+          "estado": "implementado",
+          "evidencias": [
+            "aplicacoes/nextjs/frontend/src/app/styles/education.ts"
+          ],
+          "pendencias": [
+            "Aceite visual final e homologação dos estados restantes."
+          ]
         },
         "aplicacoes/nextjs/backend": {
           "estado": "a_verificar",
@@ -13753,9 +13876,13 @@
           "exigencia_fase": "suspenso"
         },
         "aplicacoes/mock": {
-          "estado": "a_verificar",
-          "evidencias": [],
-          "pendencias": []
+          "estado": "implementado",
+          "evidencias": [
+            "aplicacoes/mock/test/courses.test.cjs"
+          ],
+          "pendencias": [
+            "Aceite visual final e homologação dos estados restantes."
+          ]
         }
       },
       "consolidacao_visual_20261214": {
@@ -13808,33 +13935,58 @@
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
         ]
+      },
+      "dec_edu_005": {
+        "decisao": "DEC-EDU-005",
+        "evolucao": "EVO-000022",
+        "estado": "implementado_para_revisao",
+        "pendencias": [
+          "Aceite visual final.",
+          "Integração real da The Members pendente."
+        ]
       }
     },
     "student_course": {
-      "titulo": "Módulos do curso",
+      "titulo": "Detalhes do curso",
       "jornadas": [
         "J11"
       ],
       "ambientes": {
         "controle": {
-          "estado": "a_verificar",
-          "evidencias": [],
-          "pendencias": []
+          "estado": "implementado",
+          "evidencias": [
+            "data/controle/03_Central_de_Decisoes/data.json#DEC-EDU-005"
+          ],
+          "pendencias": [
+            "Aceite visual final e homologação dos estados restantes."
+          ]
         },
         "central_padroes_visuais": {
-          "estado": "a_verificar",
-          "evidencias": [],
-          "pendencias": []
+          "estado": "implementado",
+          "evidencias": [
+            "data/central_padroes_visuais/data.json#student_course"
+          ],
+          "pendencias": [
+            "Aceite visual final e homologação dos estados restantes."
+          ]
         },
         "central_definicoes_visuais": {
-          "estado": "a_verificar",
-          "evidencias": [],
-          "pendencias": []
+          "estado": "implementado",
+          "evidencias": [
+            "data/central_definicoes_visuais/data/student_course.json"
+          ],
+          "pendencias": [
+            "Aceite visual final e homologação dos estados restantes."
+          ]
         },
         "prototipo": {
-          "estado": "a_verificar",
-          "evidencias": [],
-          "pendencias": []
+          "estado": "implementado",
+          "evidencias": [
+            "data/telas/estudante/student_course.json"
+          ],
+          "pendencias": [
+            "Aceite visual final e homologação dos estados restantes."
+          ]
         },
         "central_de_padroes_aplicacoes": {
           "estado": "a_verificar",
@@ -13842,9 +13994,13 @@
           "pendencias": []
         },
         "aplicacoes/nextjs/frontend": {
-          "estado": "a_verificar",
-          "evidencias": [],
-          "pendencias": []
+          "estado": "implementado",
+          "evidencias": [
+            "aplicacoes/nextjs/frontend/src/app/styles/education.ts"
+          ],
+          "pendencias": [
+            "Aceite visual final e homologação dos estados restantes."
+          ]
         },
         "aplicacoes/nextjs/backend": {
           "estado": "a_verificar",
@@ -13859,9 +14015,13 @@
           "exigencia_fase": "suspenso"
         },
         "aplicacoes/mock": {
-          "estado": "a_verificar",
-          "evidencias": [],
-          "pendencias": []
+          "estado": "implementado",
+          "evidencias": [
+            "aplicacoes/mock/test/courses.test.cjs"
+          ],
+          "pendencias": [
+            "Aceite visual final e homologação dos estados restantes."
+          ]
         }
       },
       "consolidacao_visual_20261214": {
@@ -13915,6 +14075,15 @@
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
         ]
+      },
+      "dec_edu_005": {
+        "decisao": "DEC-EDU-005",
+        "evolucao": "EVO-000022",
+        "estado": "implementado_para_revisao",
+        "pendencias": [
+          "Aceite visual final.",
+          "Integração real da The Members pendente."
+        ]
       }
     },
     "course_external": {
@@ -13924,24 +14093,40 @@
       ],
       "ambientes": {
         "controle": {
-          "estado": "a_verificar",
-          "evidencias": [],
-          "pendencias": []
+          "estado": "implementado",
+          "evidencias": [
+            "data/controle/03_Central_de_Decisoes/data.json#DEC-EDU-005"
+          ],
+          "pendencias": [
+            "Aceite visual final e homologação dos estados restantes."
+          ]
         },
         "central_padroes_visuais": {
-          "estado": "a_verificar",
-          "evidencias": [],
-          "pendencias": []
+          "estado": "implementado",
+          "evidencias": [
+            "data/central_padroes_visuais/data.json#course_external"
+          ],
+          "pendencias": [
+            "Aceite visual final e homologação dos estados restantes."
+          ]
         },
         "central_definicoes_visuais": {
-          "estado": "a_verificar",
-          "evidencias": [],
-          "pendencias": []
+          "estado": "implementado",
+          "evidencias": [
+            "data/central_definicoes_visuais/data/course_external.json"
+          ],
+          "pendencias": [
+            "Aceite visual final e homologação dos estados restantes."
+          ]
         },
         "prototipo": {
-          "estado": "a_verificar",
-          "evidencias": [],
-          "pendencias": []
+          "estado": "implementado",
+          "evidencias": [
+            "data/telas/estudante/course_external.json"
+          ],
+          "pendencias": [
+            "Aceite visual final e homologação dos estados restantes."
+          ]
         },
         "central_de_padroes_aplicacoes": {
           "estado": "a_verificar",
@@ -13949,9 +14134,13 @@
           "pendencias": []
         },
         "aplicacoes/nextjs/frontend": {
-          "estado": "a_verificar",
-          "evidencias": [],
-          "pendencias": []
+          "estado": "implementado",
+          "evidencias": [
+            "aplicacoes/nextjs/frontend/src/app/styles/education.ts"
+          ],
+          "pendencias": [
+            "Aceite visual final e homologação dos estados restantes."
+          ]
         },
         "aplicacoes/nextjs/backend": {
           "estado": "a_verificar",
@@ -13966,9 +14155,13 @@
           "exigencia_fase": "suspenso"
         },
         "aplicacoes/mock": {
-          "estado": "a_verificar",
-          "evidencias": [],
-          "pendencias": []
+          "estado": "implementado",
+          "evidencias": [
+            "aplicacoes/mock/test/courses.test.cjs"
+          ],
+          "pendencias": [
+            "Aceite visual final e homologação dos estados restantes."
+          ]
         }
       },
       "consolidacao_visual_20261214": {
@@ -14019,6 +14212,15 @@
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
         ]
+      },
+      "dec_edu_005": {
+        "decisao": "DEC-EDU-005",
+        "evolucao": "EVO-000022",
+        "estado": "implementado_para_revisao",
+        "pendencias": [
+          "Aceite visual final.",
+          "Integração real da The Members pendente."
+        ]
       }
     },
     "student_courses": {
@@ -14028,24 +14230,40 @@
       ],
       "ambientes": {
         "controle": {
-          "estado": "a_verificar",
-          "evidencias": [],
-          "pendencias": []
+          "estado": "implementado",
+          "evidencias": [
+            "data/controle/03_Central_de_Decisoes/data.json#DEC-EDU-005"
+          ],
+          "pendencias": [
+            "Aceite visual final e homologação dos estados restantes."
+          ]
         },
         "central_padroes_visuais": {
-          "estado": "a_verificar",
-          "evidencias": [],
-          "pendencias": []
+          "estado": "implementado",
+          "evidencias": [
+            "data/central_padroes_visuais/data.json#student_courses"
+          ],
+          "pendencias": [
+            "Aceite visual final e homologação dos estados restantes."
+          ]
         },
         "central_definicoes_visuais": {
-          "estado": "a_verificar",
-          "evidencias": [],
-          "pendencias": []
+          "estado": "implementado",
+          "evidencias": [
+            "data/central_definicoes_visuais/data/student_courses.json"
+          ],
+          "pendencias": [
+            "Aceite visual final e homologação dos estados restantes."
+          ]
         },
         "prototipo": {
-          "estado": "a_verificar",
-          "evidencias": [],
-          "pendencias": []
+          "estado": "implementado",
+          "evidencias": [
+            "data/telas/estudante/student_courses.json"
+          ],
+          "pendencias": [
+            "Aceite visual final e homologação dos estados restantes."
+          ]
         },
         "central_de_padroes_aplicacoes": {
           "estado": "a_verificar",
@@ -14053,9 +14271,13 @@
           "pendencias": []
         },
         "aplicacoes/nextjs/frontend": {
-          "estado": "a_verificar",
-          "evidencias": [],
-          "pendencias": []
+          "estado": "implementado",
+          "evidencias": [
+            "aplicacoes/nextjs/frontend/src/app/styles/education.ts"
+          ],
+          "pendencias": [
+            "Aceite visual final e homologação dos estados restantes."
+          ]
         },
         "aplicacoes/nextjs/backend": {
           "estado": "a_verificar",
@@ -14070,9 +14292,13 @@
           "exigencia_fase": "suspenso"
         },
         "aplicacoes/mock": {
-          "estado": "a_verificar",
-          "evidencias": [],
-          "pendencias": []
+          "estado": "implementado",
+          "evidencias": [
+            "aplicacoes/mock/test/courses.test.cjs"
+          ],
+          "pendencias": [
+            "Aceite visual final e homologação dos estados restantes."
+          ]
         }
       },
       "consolidacao_visual_20261214": {
@@ -14126,6 +14352,15 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
+        ]
+      },
+      "dec_edu_005": {
+        "decisao": "DEC-EDU-005",
+        "evolucao": "EVO-000022",
+        "estado": "implementado_para_revisao",
+        "pendencias": [
+          "Aceite visual final.",
+          "Integração real da The Members pendente."
         ]
       }
     },

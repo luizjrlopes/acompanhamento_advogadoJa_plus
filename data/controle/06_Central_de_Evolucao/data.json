@@ -2526,13 +2526,192 @@
         "motivo": "A Home Cliente e o menu publicado divergiam da composição do protótipo aprovado.",
         "descricao": "O Frontend usa um painel lateral sobreposto no menu compartilhado e organiza a Home Cliente com introdução, filtros compactos, mapa e cartões de profissionais. A lista compartilhada de solicitações apresenta filtros, cartões e estado vazio. O protótipo e as fontes canônicas de aparência permanecem como referência.",
         "decisoes": [],
-        "entidades": ["client_home", "client_requests", "menu_drawer", "header"],
+        "entidades": [
+          "client_home",
+          "client_requests",
+          "menu_drawer",
+          "header"
+        ],
         "ambientes": {
-          "react": {"status": "implementado", "nota": "Componentes compartilhados e Home Cliente atualizados; publicação e conferência visual pendentes."},
-          "prototipo": {"status": "referencia", "nota": "Sem alteração da composição aprovada."}
+          "react": {
+            "status": "implementado",
+            "nota": "Componentes compartilhados e Home Cliente atualizados; publicação e conferência visual pendentes."
+          },
+          "prototipo": {
+            "status": "referencia",
+            "nota": "Sem alteração da composição aprovada."
+          }
         },
-        "validacao": ["Comparação visual no navegador integrado em 390 e 1280 px."],
-        "pendencias": ["Conferir a publicação e as telas consumidoras do menu compartilhado."]
+        "validacao": [
+          "Comparação visual no navegador integrado em 390 e 1280 px."
+        ],
+        "pendencias": [
+          "Conferir a publicação e as telas consumidoras do menu compartilhado."
+        ]
+      },
+      {
+        "id": "EVO-000021",
+        "data": "2026-12-21",
+        "titulo": "Regra de cursos externos e lacuna no onboarding local",
+        "motivo": "O responsável esclareceu a localização do conteúdo educacional durante a comparação visual; a validação local também revelou uma rota de onboarding ausente no Mock.",
+        "descricao": "DEC-EDU-005 registra contratação de planos no aplicativo e cursos com módulos, materiais e progresso na The Members. A conversão V5 mantém o Next.js atual como evidência e identifica o conflito nas telas acadêmicas. O Mock direto recebeu GET e POST de conclusão do onboarding profissional, conforme o contrato já existente no Backend.",
+        "decisoes": [
+          "DEC-EDU-005"
+        ],
+        "entidades": [
+          "student_catalog",
+          "student_course",
+          "student_courses",
+          "lawyer_onboarding"
+        ],
+        "ambientes": {
+          "controle": {
+            "status": "implementado",
+            "nota": "Nova decisão aprovada registrada; projeções documentais sincronizadas."
+          },
+          "mock": {
+            "status": "implementado",
+            "nota": "Onboarding profissional local concluído e exercitado no Frontend."
+          },
+          "react": {
+            "status": "pendente",
+            "nota": "A tela de curso atual ainda exibe módulos e progresso; alinhamento à decisão é trabalho posterior à conversão estática."
+          },
+          "prototipo": {
+            "status": "pendente",
+            "nota": "A jornada acadêmica ainda contém referências a módulos e progresso."
+          }
+        },
+        "validacao": [
+          "Frontend e Mock locais: acesso e onboarding das contas fictícias de cliente e advogado; Home acadêmica e telas de cursos inspecionadas.",
+          "Visualizador V5: 39 rotas em seis larguras sem avisos estruturais."
+        ],
+        "pendencias": [
+          "Alinhar a jornada J11 e os contratos educacionais à DEC-EDU-005 antes de considerá-la homologada."
+        ]
+      },
+      {
+        "id": "EVO-000022",
+        "data": "2026-12-21",
+        "titulo": "Aplicação da DEC-EDU-005 e refinamento da área Estudante",
+        "motivo": "O responsável confirmou plano contratado no aplicativo e conteúdo educacional hospedado na The Members, e solicitou correção do conflito e melhoria visual.",
+        "descricao": "Home Estudante, catálogo, Meus cursos e detalhe receberam composição visual compartilhada; módulos e progresso deixaram interface e API. A passagem para The Members ganhou estado de elegibilidade e destino externo configurável. Protótipo, padrões e V5 foram atualizados para a nova regra.",
+        "decisoes": [
+          "DEC-EDU-005"
+        ],
+        "entidades": [
+          "student_home",
+          "student_catalog",
+          "student_courses",
+          "student_course",
+          "course_external"
+        ],
+        "ambientes": {
+          "padroes_visuais": {
+            "status": "implementado",
+            "nota": "Especificação textual da nova composição."
+          },
+          "definicoes_visuais": {
+            "status": "implementado",
+            "nota": "Regras atualizadas; capturas antigas permanecem identificadas como históricas."
+          },
+          "controle": {
+            "status": "implementado",
+            "nota": "J11 e projeções atualizadas."
+          },
+          "prototipo": {
+            "status": "implementado",
+            "nota": "Removidas listas internas de módulos e progresso das telas educacionais afetadas."
+          },
+          "frontend": {
+            "status": "implementado",
+            "nota": "Layout responsivo e contrato de cursos sem progresso interno."
+          },
+          "backend": {
+            "status": "preparado",
+            "nota": "Contrato de cursos ajustado; integração real com The Members não configurada."
+          },
+          "mock": {
+            "status": "implementado",
+            "nota": "Acesso simulado e elegibilidade sem módulos ou progresso."
+          },
+          "v5": {
+            "status": "implementado",
+            "nota": "Conversão regenerada do Next.js atualizado."
+          }
+        },
+        "validacao": [
+          "Frontend: build e typecheck; inspeção visual desktop e mobile das telas Estudante.",
+          "Mock: teste de contrato e elegibilidade.",
+          "Protótipo: contrato modular gerado e validação V2.",
+          "V5: 39 telas em seis larguras, sem avisos estruturais."
+        ],
+        "pendencias": [
+          "URL e integração real da The Members ainda não configuradas.",
+          "Aceite visual final do responsável e homologação ponta a ponta permanecem pendentes."
+        ]
+      },
+      {
+        "id": "EVO-000023",
+        "data": "2026-12-21",
+        "titulo": "Navegação Cliente/Estudante e alinhamento do menu V5",
+        "motivo": "O responsável apontou a ausência da Área Cliente para Pedro e o desalinhamento das linhas no visualizador; esclareceu que Estudante é acesso concedido por plano, não perfil.",
+        "descricao": "DEC-EDU-006 formaliza Cliente ou Advogado como perfis base e plano Estudante ativo como acesso adicional. Frontend, Mock e contrato preparado do Backend foram ajustados. O MD V5 recebeu alinhamento à esquerda no estilo compartilhado do menu, sem alterar itens ou sequência.",
+        "decisoes": [
+          "DEC-EDU-006",
+          "DEC-VIS-INC-0001"
+        ],
+        "entidades": [
+          "menu_drawer",
+          "student_home",
+          "student_academic",
+          "session",
+          "courses"
+        ],
+        "ambientes": {
+          "frontend": {"status": "implementado", "nota": "Menu por perfil base e acesso do plano; dados acadêmicos ligados a Planos."},
+          "backend": {"status": "preparado", "nota": "Sessão e elegibilidade alinhadas; MongoDB real não homologado."},
+          "mock": {"status": "implementado", "nota": "Conta fictícia Pedro com Cliente e plano ativo; conversão de papéis legados."},
+          "v5": {"status": "implementado", "nota": "Linhas do menu alinhadas à esquerda no MD compartilhado."}
+        },
+        "validacao": [
+          "Chrome: Pedro, acesso às áreas Cliente e Estudante e transição pelo menu.",
+          "Visualizador V5: abertura e fechamento em 390, 768 e 1440 px; estado sem plano sem seção Estudante.",
+          "TypeScript e testes de contrato acadêmico do Mock aprovados; três testes legados do Mock seguem falhando."
+        ],
+        "pendencias": [
+          "Homologação com Backend e MongoDB reais.",
+          "Aceite visual final do responsável."
+        ]
+      },
+      {
+        "id": "EVO-000024",
+        "data": "2026-12-21",
+        "titulo": "Estado de sessão em áreas protegidas",
+        "motivo": "O responsável apontou que a perda da sessão deixava uma mensagem de login sem formatação.",
+        "descricao": "O guard da área passou a usar o layout e os componentes públicos existentes para carregamento, indisponibilidade e permissão. Sessão anônima encaminha ao Login; respostas 401 atualizam a sessão no Context. A ausência de área no menu também apresenta estado formatado.",
+        "entidades": ["AreaGuard", "CommercialShell", "api", "login"],
+        "ambientes": {"frontend": {"status": "implementado", "nota": "Estados da sessão e retorno ao Login revisados."}},
+        "validacao": ["Typecheck do frontend aprovado.", "Chrome: acesso direto a /estudante após saída da conta fictícia Pedro encaminhou ao Login."],
+        "pendencias": ["Expiração espontânea de token e falha de rede não reproduzidas visualmente."]
+      },
+      {
+        "id": "EVO-000025",
+        "data": "2026-12-21",
+        "titulo": "Home Cliente e sincronização do raio",
+        "motivo": "O responsável aprovou simplificar a introdução da Home e pediu correspondência entre raio selecionado, lista de advogados e pontos do mapa.",
+        "descricao": "DEC-VIS-J03-001 registra a composição aprovada. Fontes visuais, protótipo, V5 e Next.js foram ajustados. O Mock ganhou profissionais fictícios a 12,1 e 18,7 km; as coordenadas dos profissionais do Mock e do contrato preparado do Backend preservam precisão para o mapa.",
+        "decisoes": ["DEC-VIS-J03-001", "DEC-VIS-INC-0002"],
+        "entidades": ["client_home", "location_map", "professionals"],
+        "ambientes": {
+          "frontend": {"status": "implementado", "nota": "Raio aplica imediatamente e lista e pontos vêm da mesma resposta."},
+          "prototipo": {"status": "implementado", "nota": "Composição e amostras de raio ampliadas."},
+          "v5": {"status": "implementado", "nota": "Controles demonstrativos sincronizam cartões, contagem e mapa."},
+          "mock": {"status": "implementado", "nota": "Três advogados fictícios elegíveis distribuídos entre 2,5 e 18,7 km."},
+          "backend": {"status": "preparado", "nota": "mapPoint com cinco casas decimais; MongoDB real não exercitado."}
+        },
+        "validacao": ["Typecheck do frontend, teste de raio do Mock e validador estrutural V5 aprovados."],
+        "pendencias": ["Inspeção visual final em 390, 768 e 1440 px e homologação com Backend real."]
       }
     ]
   }

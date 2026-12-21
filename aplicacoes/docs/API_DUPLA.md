@@ -1,5 +1,9 @@
 # Duas APIs — incremento de arquitetura
 
+## DEC-EDU-006 · contrato de sessão e acesso acadêmico
+
+As duas APIs retornam `user.studentAccess` em `GET /v1/session`, calculado da assinatura Estudante ativa. `roles` representa somente Cliente e Advogado. A validação acadêmica e o checkout Estudante atendem ambos os perfis; acesso a curso exige validação acadêmica e plano ativo. O frontend mostra Estudante no menu apenas com `studentAccess` e mantém dados acadêmicos acessíveis por Planos antes da ativação.
+
 ## Projeto 19 — contrato vigente da fase
 `NEXT_PUBLIC_API_MODE=backend` é o padrão. `/v1/social/:provider` inicia simulação; `/v1/social/complete` conclui J01; `/v1/social/link` vincula após autenticação da conta existente. Backend usa MongoDB e Mock privado `/integrations/social/:provider`, com `ALLOW_SOCIAL_SIMULATION=true` somente em desenvolvimento/homologação. Produção real rejeita a simulação. O modo Mock direto descrito historicamente abaixo permanece apenas por seleção explícita; não há fallback automático. DEC-V1-AUT-SOC-001 preserva vínculo por `provider + subject`, confirmação do e-mail pelo adaptador e senha inicial opcional.
 

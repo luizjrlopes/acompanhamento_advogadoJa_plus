@@ -26,7 +26,6 @@ const course = new Schema({
   homologationSeed: String,
   name: String,
   description: String,
-  modules: [String],
 });
 const office = new Schema({
   homologationSeed: String,
@@ -75,5 +74,4 @@ module.exports = {
 };
 const operation = new Schema({homologationSeed:String,user:{type:oid,required:true,index:true},type:{type:String,required:true},data:{type:Schema.Types.Mixed,required:true},status:{type:String,default:'pendente'}},{timestamps:true});
 operation.index({user:1,type:1,status:1});
-operation.index({user:1,type:1,'data.courseId':1},{unique:true,partialFilterExpression:{type:'course-progress'}});
 module.exports.Operation=model('Operation',operation);

@@ -11,4 +11,10 @@ api.interceptors.request.use(config => {
   config.baseURL = mockUrl;
   return config;
 });
+api.interceptors.response.use(response=>response,error=>{
+  if(error?.response?.status===401&&error.config?.url!=='/v1/session'&&typeof window!=='undefined'){
+    window.dispatchEvent(new Event('aj-session-changed'));
+  }
+  return Promise.reject(error);
+});
 export default api;

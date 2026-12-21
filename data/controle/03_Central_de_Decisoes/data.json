@@ -3141,6 +3141,81 @@
         "relatedDecisions": [
           "DEC-CAD-009"
         ]
+      },
+      {
+        "id": "DEC-EDU-005",
+        "category": "produto",
+        "title": "Catálogo no aplicativo e conteúdo na The Members",
+        "status": "approved",
+        "date": "2026-12-21",
+        "sourceRefs": [
+          "Definição do responsável nesta conversa em 2026-12-21"
+        ],
+        "scopes": [
+          "J11",
+          "frontend",
+          "backend",
+          "mock"
+        ],
+        "decision": "A contratação dos planos permanece no AdvogadoJá Plus. O aplicativo apresenta a lista de cursos e direciona o usuário autorizado à The Members. Vídeos, materiais, módulos e progresso dos cursos ficam na The Members, sem reprodução dessas funções no aplicativo.",
+        "rules": [
+          "Preservar a consulta ao catálogo no aplicativo e o controle de acesso ligado ao plano; retirar da interface interna a lista de módulos, a indicação de progresso e o registro de conclusão.",
+          "O destino externo depende da integração autorizada com a The Members; o Mock pode simular a resposta sem acessar o serviço real."
+        ],
+        "acceptance": [
+          "Catálogo consultável no aplicativo; contratação dos planos mantida; acesso autorizado encaminhado à The Members; nenhuma tela interna apresenta módulos, vídeos, materiais ou progresso do curso."
+        ],
+        "notes": "Revisa DEC-EDU-002 e DEC-EDU-003 apenas quanto à localização de módulos e progresso. Integração real, autenticação e sincronização com a The Members permanecem pendentes de homologação.",
+        "relatedDecisions": [
+          "DEC-EDU-002",
+          "DEC-EDU-003"
+        ]
+      },
+      {
+        "id": "DEC-EDU-006",
+        "category": "produto",
+        "title": "Área Estudante concedida pelo plano",
+        "status": "approved",
+        "date": "2026-12-21",
+        "sourceRefs": [
+          "Esclarecimento expresso do responsável nesta conversa em 2026-12-21"
+        ],
+        "scopes": [
+          "J11",
+          "navegação",
+          "frontend",
+          "backend",
+          "mock"
+        ],
+        "decision": "Estudante não é um perfil isolado. A conta mantém perfil Cliente ou Advogado; o plano Estudante ativo concede acesso à Área Estudante em qualquer dos dois casos.",
+        "rules": [
+          "Mostrar a seção Estudante no menu somente enquanto o plano Estudante estiver ativo; manter as seções dos perfis próprios da conta e a ordem visual aprovada.",
+          "Antes da ativação, permitir a consulta e o envio dos dados acadêmicos a partir de Planos, sem expor a Área Estudante no menu.",
+          "Preservar a validação acadêmica exigida para contratação e acesso aos cursos; verificar a vigência do plano na API e na sessão."
+        ],
+        "acceptance": [
+          "Cliente e Advogado com plano ativo alcançam a Área Estudante sem adquirir perfil Estudante; contas sem plano ativo não recebem a seção nem acesso aos cursos; dados acadêmicos continuam acessíveis pelos Planos."
+        ],
+        "notes": "Revisa a interpretação de perfil Estudante em DEC-ID-001 e complementa DEC-EDU-005. A prévia estática de estados do protótipo continua disponível para inspeção, sem conceder autorização comercial.",
+        "relatedDecisions": [
+          "DEC-ID-001",
+          "DEC-NAV-003",
+          "DEC-EDU-005"
+        ]
+      },
+      {
+        "id": "DEC-VIS-J03-001",
+        "category": "design",
+        "title": "Composição e atualização do raio na Home Cliente",
+        "status": "approved",
+        "date": "2026-12-21",
+        "sourceRefs": ["Proposta visual aprovada expressamente pelo responsável nesta conversa em 2026-12-21"],
+        "scopes": ["client_home", "J03", "J04", "H01", "frontend", "prototipo", "visualizador V5"],
+        "decision": "Manter Início como title header, usar uma única introdução curta, remover visualmente os dois textos explicativos repetidos e separar melhor filtros, mapa e resultados. Aplicar imediatamente a seleção do raio aos resultados apresentados.",
+        "rules": ["Preservar controles e ordem dos blocos da Home.", "Raio inicial 10 km, opções 5, 10 e 20 km; indicador, contagem, mapa e lista devem refletir o raio escolhido.", "Demais filtros preservam a ação Aplicar filtro."],
+        "acceptance": ["Conferir raio 5, 10 e 20 km, limpar filtros e estados da Home em larguras móvel, tablet e desktop."],
+        "notes": "Aprovação visual da composição não comprova homologação do Backend ou de dados reais.",
+        "relatedDecisions": ["DEC-BUS-002", "DEC-BUS-003", "DEC-V9-13"]
       }
     ],
     "prototypes": [

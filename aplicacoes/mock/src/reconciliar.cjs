@@ -111,7 +111,7 @@ function reconcileLegacy(remote, legacy, makeUser, makeId) {
     match = candidates[0];
     if (!match) {
       if (result.courses.some(c => c.id === course.id)) throw Error('ID de curso conflitante');
-      match = {id:course.id,name:course.name,description:'Curso fictício de homologação',modules:[]};
+      match = {id:course.id,name:course.name,description:'Curso fictício de homologação'};
       result.courses.push(match);
     }
     match.migrationSource = {localId:course.id,localSnapshot:structuredClone(course)};

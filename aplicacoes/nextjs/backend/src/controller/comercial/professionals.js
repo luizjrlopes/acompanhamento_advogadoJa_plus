@@ -6,7 +6,7 @@ const professionalView = (p, distanceKm) => ({
   areas: p.areas,
   online: p.availability.online,
   distanceKm,
-  mapPoint: Number.isFinite(p.location?.lat)&&Number.isFinite(p.location?.lon)?{lat:Math.round(p.location.lat*100)/100,lon:Math.round(p.location.lon*100)/100,simulated:p.location.simulated===true}:null,
+  mapPoint: Number.isFinite(p.location?.lat)&&Number.isFinite(p.location?.lon)?{lat:Math.round(p.location.lat*100000)/100000,lon:Math.round(p.location.lon*100000)/100000,simulated:p.location.simulated===true}:null,
   types: [
     p.availability.priority ? "Contato prioritário" : null,
     p.availability.consultation ? "Consultoria" : null,

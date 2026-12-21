@@ -14,8 +14,8 @@ const accounts = [
   { slug: 'advogado-offline', name: 'Breno Exemplo', roles: ['Advogado'], state: 'OAB aprovada; offline', journeys: ['J07'], lawyerReady: true, approved: true, online: false, lat: -10.975, lon: -37.09, areas: ['Família'], plan: 'advogado-essencial' },
   { slug: 'escritorio-proprietario', name: 'Sara Cenário', roles: ['Advogado'], state: 'escritório próprio; Sociedade Plus; IA ativa', journeys: ['J08', 'J09', 'J10'], lawyerReady: true, approved: true, online: true, lat: -10.936, lon: -37.06, areas: ['Cível'], plan: 'sociedade-plus' },
   { slug: 'escritorio-membro', name: 'Téo Simulação', roles: ['Advogado'], state: 'vínculo de escritório', journeys: ['J08', 'J09'], lawyerReady: true, approved: true, online: true, lat: -10.94, lon: -37.063, areas: ['Cível'] },
-  { slug: 'estudante-pendente', name: 'Ema Exemplo', roles: ['Estudante'], state: 'análise acadêmica pendente', journeys: ['J11'] },
-  { slug: 'estudante-ativo', name: 'Ivo Cenário', roles: ['Estudante'], state: 'benefício estudante ativo', journeys: ['J11'], academicApproved: true, plan: 'estudante' },
+  { slug: 'estudante-pendente', name: 'Ema Exemplo', roles: ['Cliente'], state: 'análise acadêmica pendente', journeys: ['J11'] },
+  { slug: 'estudante-ativo', name: 'Ivo Cenário', roles: ['Cliente'], state: 'benefício estudante ativo', journeys: ['J11'], academicApproved: true, plan: 'estudante' },
 ];
 
 function build(passwordHash) {
@@ -67,7 +67,7 @@ function build(passwordHash) {
   ].map(row => ({ slug: row.slug, journeys: row.journeys, doc: { _id: id('request', row.slug), client: userId('cliente-historico'), lawyer: userId('advogado-online'),
     assignee: userId('advogado-online'), area: 'Cível', type: 'Consultoria', status: row.status, deadline: row.deadline,
     description: 'Solicitação fictícia para homologação', channels: ['E-mail'], released: row.active ? [] : ['E-mail'], active: row.active, rating: row.rating } }));
-  const courses = [{ slug: 'curso-introducao', journeys: ['J11'], doc: { _id: id('course', 'introducao'), name: 'Introdução à prática jurídica (fictício)', description: 'Conteúdo simulado para homologação.', modules: ['Apresentação', 'Exercício simulado'] } }];
+  const courses = [{ slug: 'curso-introducao', journeys: ['J11'], doc: { _id: id('course', 'introducao'), name: 'Introdução à prática jurídica (fictício)', description: 'Conteúdo simulado para homologação.' } }];
   return { users, consents, subscriptions, operations, offices, requests, courses };
 }
 module.exports = { id, accounts, build };

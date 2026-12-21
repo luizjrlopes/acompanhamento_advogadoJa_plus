@@ -13,7 +13,19 @@ Google/Apple são simulados pelo Mock somente em ambientes autorizados; o Backen
 Configure MongoDB e segredos privados por .env.example antes de operar. Integrações externas usam chave privada do Mock. Implementação sem testes, build, servidor ou homologação nesta tarefa.
 
 ## Domínios funcionais escritos
-controller/comercial/paymentEvents.js recebe eventos simulados com HMAC antes da autenticação de usuário; checkout apenas cria operação, e o evento autenticado ativa assinatura idempotentemente. billingReconcile.js prepara renovação mensal de cartão; Pix requer nova operação. AI usa operações e aiQueryIds na assinatura para créditos individuais/compartilhados. Cursos preservam progresso em Operation. profileChanges.js implementa confirmação de contato e pedido de exclusão; deletionReconcile.js conclui após sete dias com anonimização e preservação de registros de terceiros e financeiros. Rotas continuam em /v1. Sem execução de MongoDB, webhook ou servidor nesta etapa.
+controller/comercial/paymentEvents.js recebe eventos simulados com HMAC antes da autenticação de usuário; checkout apenas cria operação, e o evento autenticado ativa assinatura idempotentemente. billingReconcile.js prepara renovação mensal de cartão; Pix requer nova operação. AI usa operações e aiQueryIds na assinatura para créditos individuais/compartilhados. O contrato atual de cursos segue a DEC-EDU-005 descrita abaixo. profileChanges.js implementa confirmação de contato e pedido de exclusão; deletionReconcile.js conclui após sete dias com anonimização e preservação de registros de terceiros e financeiros. Rotas continuam em /v1.
+
+## Contrato educacional · DEC-EDU-005
+
+`GET /v1/courses` e `GET /v1/courses/:id` devolvem apenas `id`, `name`, `description` e `accessible`. `POST /v1/courses/:id/access` verifica validação acadêmica e assinatura Estudante ativa para contas Cliente ou Advogado antes de consultar o simulador externo; o endpoint de conclusão de módulos foi removido. O modelo e os dados iniciais novos não criam módulos nem progresso. Dados legados no MongoDB não são apagados por esta mudança. A URL HTTPS da The Members ainda depende de integração e configuração futuras; não houve homologação com MongoDB real nesta alteração.
+
+## Acesso Estudante pelo plano · DEC-EDU-006
+
+`roles` aceita Cliente e Advogado. A sessão inclui `studentAccess`, calculado a partir da vigência da assinatura Estudante. Validação acadêmica e contratação estão disponíveis para ambos os perfis. As contas fictícias novas de homologação usam somente os perfis base; registros antigos com `roles: ["Estudante"]` requerem migração de dados antes de uso no Backend real.
+
+## Profissionais na Home Cliente
+
+`/v1/professionals` filtra os registros persistidos pela distância geográfica entre a localização do Cliente e a do profissional, respeitando 5, 10 ou 20 km. Cada item da lista contém seu próprio `mapPoint` derivado da mesma localização, arredondado a cinco casas decimais para manter a posição visual próxima da distância calculada. A alteração de raio no frontend consulta esta API novamente; Backend e MongoDB reais não foram executados nesta alteração.
 
 ## Escritório e disponibilidade
 Office usa a collection existente com campos institucionais, equipe e datas de ingresso. officeFields valida endereço e CNPJ; officeContacts confirma e-mail/telefone/WhatsApp via adaptadores privados do Mock; distribution aplica fila Manual, Especialidade por área, Disponibilidade por presença online e tipo, Rodízio por elegíveis, OAB validada, menor carga ativa e ingresso mais antigo. Proprietário pode transferir titularidade ou encerrar com reautenticação. Availability persiste modalidade, raio, cidade e UF. Código não executado nesta etapa.

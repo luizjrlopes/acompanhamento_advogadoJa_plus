@@ -5,7 +5,7 @@ exports.checkout=async(req,res)=>{
  const {need,Subscription}=require('./shared');
  need(!req.user.deletionRequestedAt&&!req.user.accountDeletedAt,'Exclusão da conta em andamento',403);
  need(Object.hasOwn(catalog,plan)&&['cartao','pix'].includes(method),'Plano ou método inválido');
- need(plan==='estudante'?req.user.roles.includes('Estudante')&&req.user.academicValidated:req.user.roles.includes('Advogado')&&req.user.oabValidated,'Elegibilidade não confirmada',403);
+ need(plan==='estudante'?req.user.academicValidated:req.user.roles.includes('Advogado')&&req.user.oabValidated,'Elegibilidade não confirmada',403);
  need(process.env.NODE_ENV!=='production'&&process.env.MOCK_PAYMENT_ENABLED==='true','Pagamento simulado não habilitado',503);
  need(method!=='cartao'||consent===true,'Consentimento de renovação obrigatório');
  need(!await Subscription.exists({user:req.user.id,plan,status:'ativo',until:{$gt:new Date()}}),'Plano já ativo',409);

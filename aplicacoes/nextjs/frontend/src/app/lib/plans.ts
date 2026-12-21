@@ -5,5 +5,5 @@ export const plans:ReadonlyArray<{id:PlanId;name:string;price:number;benefits:st
 {id:'advogado-plus',name:'Advogado Plus',price:99.90,benefits:['Benefícios do Advogado Essencial'],futureAI:true},
 {id:'sociedade',name:'Ouro/Sociedade',price:139.90,benefits:['Benefícios do Advogado Essencial','Escritório, equipe e distribuição']},
 {id:'sociedade-plus',name:'Sociedade Plus',price:199.90,benefits:['Benefícios do Ouro/Sociedade'],futureAI:true},
-{id:'estudante',name:'Estudante',price:19.90,benefits:['Catálogo e módulos','Meus cursos e meus acessos','Acesso educacional conforme elegibilidade']}];
+{id:'estudante',name:'Estudante',price:19.90,benefits:['Catálogo de cursos no aplicativo','Acesso aos cursos na The Members','Vídeos, materiais e progresso na The Members','Acesso educacional conforme elegibilidade']}];
 export const money=(v:number)=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});

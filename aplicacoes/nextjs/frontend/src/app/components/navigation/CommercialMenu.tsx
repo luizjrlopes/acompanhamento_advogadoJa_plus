@@ -24,7 +24,7 @@ const Exit=styled.button`padding:8px;border:0;background:none;color:#fff;text-al
 const ExitAll=styled.button`min-height:38px;padding:8px;border:0;border-radius:30px;background:#ffffff19;color:#fff;font-size:13px;font-weight:800;`;
 const Confirm=styled.div`display:grid;gap:8px;padding:10px;border-radius:10px;background:#243258;font-size:13px;button{min-height:36px;border:1px solid #ffffff55;border-radius:8px;background:#ffffff19;color:#fff;font-weight:700}`;
 
-export default function CommercialMenu({area,roles,userName,onClose}:{area:Area;roles:readonly string[];userName:string;onClose:()=>void}){
+export default function CommercialMenu({area,roles,studentAccess,userName,onClose}:{area:Area;roles:readonly string[];studentAccess:boolean;userName:string;onClose:()=>void}){
   const [error,setError]=useState('');
   const [pending,setPending]=useState<boolean|null>(null);
   const {clear}=useRegistrationDraft();
@@ -36,10 +36,13 @@ export default function CommercialMenu({area,roles,userName,onClose}:{area:Area;
     <Panel aria-label="Menu lateral">
       <Account><Initials aria-hidden="true">{initials}</Initials><AccountText><strong>{userName||'Minha conta'}</strong><small>Área {area}</small></AccountText></Account>
       <Navigation aria-label="Menu principal">
-        <Group>Área {area}</Group>
-        {[...links[area],['Configurações','/conta/configuracoes'],['Suporte','/conta/suporte']].map(([label,href])=><MenuLink key={href} href={href} aria-current={pathname===href?'page':undefined} onClick={onClose}>{label}</MenuLink>)}
-        {roles.filter((r):r is Area=>r!==area&&r in areaHome).length>0&&<Group>Outras áreas</Group>}
-        {roles.filter((r):r is Area=>r!==area&&r in areaHome).map(r=><MenuLink key={r} href={areaHome[r]} onClick={onClose}>Área {r}</MenuLink>)}
+        {(['Cliente','Advogado','Estudante'] as const).filter(r=>r==='Estudante'?studentAccess:roles.includes(r)).map(r=><div key={r}>
+          <Group>Área {r}</Group>
+          {links[r].map(([label,href])=><MenuLink key={`${r}-${href}`} href={href} aria-current={pathname===href?'page':undefined} onClick={onClose}>{label}</MenuLink>)}
+          {r==='Cliente'&&<MenuLink href="/conta/configuracoes" aria-current={pathname==='/conta/configuracoes'?'page':undefined} onClick={onClose}>Configurações</MenuLink>}
+        </div>)}
+        {!roles.includes('Cliente')&&<MenuLink href="/conta/configuracoes" aria-current={pathname==='/conta/configuracoes'?'page':undefined} onClick={onClose}>Configurações</MenuLink>}
+        <MenuLink href="/conta/suporte" aria-current={pathname==='/conta/suporte'?'page':undefined} onClick={onClose}>Suporte</MenuLink>
       </Navigation>
       <Footer>
         {pending===null?<><Exit onClick={()=>setPending(false)}>Sair</Exit><ExitAll onClick={()=>setPending(true)}>Sair de todos os dispositivos</ExitAll></>:<Confirm role="group" aria-label="Confirmar saída"><p>{pending?'Encerrar todas as sessões?':'Encerrar a sessão atual?'}</p><button onClick={()=>void leave(pending)}>Confirmar saída</button><button onClick={()=>setPending(null)}>Voltar</button></Confirm>}

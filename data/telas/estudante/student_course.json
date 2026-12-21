@@ -2,7 +2,7 @@
   "identity": {
     "id": "student_course",
     "type": "page",
-    "name": "Módulos do curso"
+    "name": "Detalhes do curso"
   },
   "classification": {
     "profileRef": "common",
@@ -45,7 +45,7 @@
             "id": "shared_title_0",
             "componentRef": "title_header",
             "properties": {
-              "title": "Módulos do curso",
+              "title": "Detalhes do curso",
               "layoutRegion": "title"
             }
           },
@@ -108,196 +108,89 @@
                                 ],
                                 "children": [
                                   {
-                                    "id": "text_s0_2_0_0_0_0_1_0",
-                                    "type": "text",
+                                    "id": "education_detail_s0",
+                                    "type": "container",
                                     "styleRefs": [
-                                      "style_21",
-                                      "responsive_text_s0_2_0_0_0_0_1_0",
-                                      "ux_v9_50"
+                                      "education_detail"
                                     ],
-                                    "text": "Introdução à prática jurídica",
-                                    "properties": {
-                                      "role": "heading",
-                                      "level": 2
-                                    }
-                                  },
-                                  {
-                                    "id": "text_s0_2_0_0_0_0_1_1",
-                                    "type": "text",
-                                    "styleRefs": [
-                                      "style_22",
-                                      "responsive_text_s0_2_0_0_0_0_1_1"
-                                    ],
-                                    "text": "Exemplo de curso · lista de módulos"
+                                    "children": [
+                                      {
+                                        "id": "text_s0_2_0_0_0_0_1_2_1",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "education_eyebrow"
+                                        ],
+                                        "text": "CURSO · THE MEMBERS"
+                                      },
+                                      {
+                                        "id": "text_s0_2_0_0_0_0_1_0",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "education_course_title"
+                                        ],
+                                        "text": "Introdução à prática jurídica (fictício)",
+                                        "properties": {
+                                          "role": "heading",
+                                          "level": 2
+                                        }
+                                      },
+                                      {
+                                        "id": "text_s0_2_0_0_0_0_1_1",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "education_muted"
+                                        ],
+                                        "text": "Curso de teste"
+                                      }
+                                    ]
                                   },
                                   {
                                     "id": "container_s0_2_0_0_0_0_1_2",
                                     "type": "container",
                                     "styleRefs": [
-                                      "style_23",
-                                      "responsive_container_s0_2_0_0_0_0_1_2"
+                                      "education_handoff"
                                     ],
                                     "children": [
-                                      {
-                                        "id": "row_s0_2_0_0_0_0_1_2_0",
-                                        "type": "row",
-                                        "styleRefs": [
-                                          "style_24",
-                                          "responsive_row_s0_2_0_0_0_0_1_2_0"
-                                        ],
-                                        "children": [
-                                          {
-                                            "id": "image_s0_2_0_0_0_0_1_2_0_0",
-                                            "type": "image",
-                                            "styleRefs": [
-                                              "style_25",
-                                              "responsive_image_s0_2_0_0_0_0_1_2_0_0"
-                                            ],
-                                            "properties": {
-                                              "source": "@AJ_ASSET:16",
-                                              "alt": ""
-                                            }
-                                          }
-                                        ]
-                                      },
-                                      {
-                                        "id": "text_s0_2_0_0_0_0_1_2_1",
-                                        "type": "text",
-                                        "styleRefs": [
-                                          "style_26",
-                                          "responsive_text_s0_2_0_0_0_0_1_2_1"
-                                        ],
-                                        "text": "Consulta livre"
-                                      },
                                       {
                                         "id": "text_s0_2_0_0_0_0_1_2_2",
                                         "type": "text",
                                         "styleRefs": [
-                                          "style_27",
-                                          "responsive_text_s0_2_0_0_0_0_1_2_2",
-                                          "ux_v9_51"
+                                          "education_handoff_title"
                                         ],
-                                        "text": "Módulos",
+                                        "text": "Continue na The Members",
                                         "properties": {
                                           "role": "heading",
                                           "level": 3
                                         }
                                       },
                                       {
-                                        "id": "row_s0_2_0_0_0_0_1_2_3",
-                                        "type": "row",
+                                        "id": "text_s0_2_0_0_0_0_1_3_0",
+                                        "type": "text",
+                                        "text": "As aulas, os materiais, os módulos e o progresso deste curso ficam na plataforma The Members.",
                                         "styleRefs": [
-                                          "style_28",
-                                          "responsive_row_s0_2_0_0_0_0_1_2_3"
-                                        ],
-                                        "children": [
-                                          {
-                                            "id": "text_s0_2_0_0_0_0_1_2_3_0",
-                                            "type": "text",
-                                            "styleRefs": [
-                                              "style_29",
-                                              "responsive_text_s0_2_0_0_0_0_1_2_3_0"
-                                            ],
-                                            "text": "01. Introdução"
-                                          },
-                                          {
-                                            "id": "text_s0_2_0_0_0_0_1_2_3_1",
-                                            "type": "text",
-                                            "styleRefs": [
-                                              "style_30",
-                                              "responsive_text_s0_2_0_0_0_0_1_2_3_1"
-                                            ],
-                                            "text": "🔒 Conteúdo"
-                                          }
+                                          "education_muted"
                                         ]
                                       },
                                       {
-                                        "id": "row_s0_2_0_0_0_0_1_2_4",
-                                        "type": "row",
+                                        "id": "education_eligibility_s0",
+                                        "type": "text",
                                         "styleRefs": [
-                                          "style_28",
-                                          "responsive_row_s0_2_0_0_0_0_1_2_4"
+                                          "education_muted"
                                         ],
-                                        "children": [
-                                          {
-                                            "id": "text_s0_2_0_0_0_0_1_2_4_0",
-                                            "type": "text",
-                                            "styleRefs": [
-                                              "style_29",
-                                              "responsive_text_s0_2_0_0_0_0_1_2_4_0"
-                                            ],
-                                            "text": "02. Organização do atendimento"
-                                          },
-                                          {
-                                            "id": "text_s0_2_0_0_0_0_1_2_4_1",
-                                            "type": "text",
-                                            "styleRefs": [
-                                              "style_30",
-                                              "responsive_text_s0_2_0_0_0_0_1_2_4_1"
-                                            ],
-                                            "text": "🔒 Conteúdo"
-                                          }
-                                        ]
-                                      },
-                                      {
-                                        "id": "row_s0_2_0_0_0_0_1_2_5",
-                                        "type": "row",
-                                        "styleRefs": [
-                                          "style_28",
-                                          "responsive_row_s0_2_0_0_0_0_1_2_5"
-                                        ],
-                                        "children": [
-                                          {
-                                            "id": "text_s0_2_0_0_0_0_1_2_5_0",
-                                            "type": "text",
-                                            "styleRefs": [
-                                              "style_29",
-                                              "responsive_text_s0_2_0_0_0_0_1_2_5_0"
-                                            ],
-                                            "text": "03. Prática e documentação"
-                                          },
-                                          {
-                                            "id": "text_s0_2_0_0_0_0_1_2_5_1",
-                                            "type": "text",
-                                            "styleRefs": [
-                                              "style_30",
-                                              "responsive_text_s0_2_0_0_0_0_1_2_5_1"
-                                            ],
-                                            "text": "🔒 Conteúdo"
-                                          }
-                                        ]
+                                        "text": "Para acessar o curso, é preciso ter validação acadêmica e um plano Estudante ativo."
                                       },
                                       {
                                         "id": "conhecer_plano_estudante_s0_2_0_0_0_0_1_2_6",
                                         "type": "button",
                                         "styleRefs": [
-                                          "style_31",
-                                          "responsive_conhecer_plano_estudante_s0_2_0_0_0_0_1_2_6"
+                                          "education_action"
                                         ],
-                                        "text": "Conhecer Plano Estudante"
+                                        "text": "Ver plano Estudante →"
                                       }
                                     ],
                                     "properties": {
                                       "role": "region"
                                     }
-                                  },
-                                  {
-                                    "id": "container_s0_2_0_0_0_0_1_3",
-                                    "type": "container",
-                                    "styleRefs": [
-                                      "style_32",
-                                      "responsive_container_s0_2_0_0_0_0_1_3"
-                                    ],
-                                    "children": [
-                                      {
-                                        "id": "text_s0_2_0_0_0_0_1_3_0",
-                                        "type": "text",
-                                        "text": "O AdvogadoJá Plus não hospeda as aulas. A liberação depende da autorização do curso.",
-                                        "styleRefs": [
-                                          "responsive_text_s0_2_0_0_0_0_1_3_0"
-                                        ]
-                                      }
-                                    ]
                                   }
                                 ],
                                 "properties": {
@@ -890,6 +783,95 @@
             "lineHeight": 1.3,
             "fontWeight": 700,
             "overflowWrap": "break-word"
+          },
+          "education_detail": {
+            "backgroundColor": "#ffffff",
+            "paddingTop": 24,
+            "paddingRight": 24,
+            "paddingBottom": 24,
+            "paddingLeft": 24,
+            "marginBottom": 24,
+            "borderTopLeftRadius": 16,
+            "borderTopRightRadius": 16,
+            "borderBottomLeftRadius": 16,
+            "borderBottomRightRadius": 16,
+            "borderTopWidth": 1,
+            "borderRightWidth": 1,
+            "borderBottomWidth": 1,
+            "borderLeftWidth": 1,
+            "borderTopColor": "#dbe2eb",
+            "borderRightColor": "#dbe2eb",
+            "borderBottomColor": "#dbe2eb",
+            "borderLeftColor": "#dbe2eb"
+          },
+          "education_handoff": {
+            "backgroundColor": "#fffdfa",
+            "paddingTop": 24,
+            "paddingRight": 24,
+            "paddingBottom": 24,
+            "paddingLeft": 24,
+            "borderTopLeftRadius": 16,
+            "borderTopRightRadius": 16,
+            "borderBottomLeftRadius": 16,
+            "borderBottomRightRadius": 16,
+            "borderTopWidth": 1,
+            "borderRightWidth": 1,
+            "borderBottomWidth": 1,
+            "borderLeftWidth": 1,
+            "borderTopColor": "#d8c791",
+            "borderRightColor": "#d8c791",
+            "borderBottomColor": "#d8c791",
+            "borderLeftColor": "#d8c791"
+          },
+          "education_eyebrow": {
+            "fontSize": 11,
+            "fontWeight": 800,
+            "color": "#71551e",
+            "backgroundColor": "#f8f1df",
+            "paddingTop": 6,
+            "paddingRight": 9,
+            "paddingBottom": 6,
+            "paddingLeft": 9,
+            "marginBottom": 18,
+            "block": true
+          },
+          "education_course_title": {
+            "fontSize": 24,
+            "fontWeight": 700,
+            "lineHeight": 30,
+            "color": "#10233f",
+            "marginBottom": 12,
+            "block": true
+          },
+          "education_handoff_title": {
+            "fontSize": 18,
+            "fontWeight": 700,
+            "color": "#10233f",
+            "marginBottom": 14,
+            "block": true
+          },
+          "education_muted": {
+            "fontSize": 14,
+            "lineHeight": 22,
+            "color": "#667085",
+            "marginBottom": 16,
+            "block": true
+          },
+          "education_action": {
+            "backgroundColor": "#d9b65b",
+            "color": "#10233f",
+            "fontSize": 14,
+            "fontWeight": 800,
+            "minHeight": 46,
+            "width": "100%",
+            "paddingTop": 11,
+            "paddingRight": 17,
+            "paddingBottom": 11,
+            "paddingLeft": 17,
+            "borderTopLeftRadius": 10,
+            "borderTopRightRadius": 10,
+            "borderBottomLeftRadius": 10,
+            "borderBottomRightRadius": 10
           }
         }
       }
@@ -926,7 +908,7 @@
             "id": "shared_title_1",
             "componentRef": "title_header",
             "properties": {
-              "title": "Módulos do curso",
+              "title": "Detalhes do curso",
               "layoutRegion": "title"
             }
           },
@@ -989,196 +971,89 @@
                                 ],
                                 "children": [
                                   {
-                                    "id": "text_s1_2_0_0_0_0_1_0",
-                                    "type": "text",
+                                    "id": "education_detail_s1",
+                                    "type": "container",
                                     "styleRefs": [
-                                      "style_21",
-                                      "responsive_text_s1_2_0_0_0_0_1_0",
-                                      "ux_v9_50"
+                                      "education_detail"
                                     ],
-                                    "text": "Introdução à prática jurídica",
-                                    "properties": {
-                                      "role": "heading",
-                                      "level": 2
-                                    }
-                                  },
-                                  {
-                                    "id": "text_s1_2_0_0_0_0_1_1",
-                                    "type": "text",
-                                    "styleRefs": [
-                                      "style_22",
-                                      "responsive_text_s1_2_0_0_0_0_1_1"
-                                    ],
-                                    "text": "Exemplo de curso · lista de módulos"
+                                    "children": [
+                                      {
+                                        "id": "text_s1_2_0_0_0_0_1_2_1",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "education_eyebrow"
+                                        ],
+                                        "text": "CURSO · THE MEMBERS"
+                                      },
+                                      {
+                                        "id": "text_s1_2_0_0_0_0_1_0",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "education_course_title"
+                                        ],
+                                        "text": "Introdução à prática jurídica (fictício)",
+                                        "properties": {
+                                          "role": "heading",
+                                          "level": 2
+                                        }
+                                      },
+                                      {
+                                        "id": "text_s1_2_0_0_0_0_1_1",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "education_muted"
+                                        ],
+                                        "text": "Curso de teste"
+                                      }
+                                    ]
                                   },
                                   {
                                     "id": "container_s1_2_0_0_0_0_1_2",
                                     "type": "container",
                                     "styleRefs": [
-                                      "style_23",
-                                      "responsive_container_s1_2_0_0_0_0_1_2"
+                                      "education_handoff"
                                     ],
                                     "children": [
-                                      {
-                                        "id": "row_s1_2_0_0_0_0_1_2_0",
-                                        "type": "row",
-                                        "styleRefs": [
-                                          "style_24",
-                                          "responsive_row_s1_2_0_0_0_0_1_2_0"
-                                        ],
-                                        "children": [
-                                          {
-                                            "id": "image_s1_2_0_0_0_0_1_2_0_0",
-                                            "type": "image",
-                                            "styleRefs": [
-                                              "style_25",
-                                              "responsive_image_s1_2_0_0_0_0_1_2_0_0"
-                                            ],
-                                            "properties": {
-                                              "source": "@AJ_ASSET:16",
-                                              "alt": ""
-                                            }
-                                          }
-                                        ]
-                                      },
-                                      {
-                                        "id": "text_s1_2_0_0_0_0_1_2_1",
-                                        "type": "text",
-                                        "styleRefs": [
-                                          "style_26",
-                                          "responsive_text_s1_2_0_0_0_0_1_2_1"
-                                        ],
-                                        "text": "Acesso autorizado"
-                                      },
                                       {
                                         "id": "text_s1_2_0_0_0_0_1_2_2",
                                         "type": "text",
                                         "styleRefs": [
-                                          "style_27",
-                                          "responsive_text_s1_2_0_0_0_0_1_2_2",
-                                          "ux_v9_51"
+                                          "education_handoff_title"
                                         ],
-                                        "text": "Módulos",
+                                        "text": "Continue na The Members",
                                         "properties": {
                                           "role": "heading",
                                           "level": 3
                                         }
                                       },
                                       {
-                                        "id": "row_s1_2_0_0_0_0_1_2_3",
-                                        "type": "row",
+                                        "id": "text_s1_2_0_0_0_0_1_3_0",
+                                        "type": "text",
+                                        "text": "As aulas, os materiais, os módulos e o progresso deste curso ficam na plataforma The Members.",
                                         "styleRefs": [
-                                          "style_28",
-                                          "responsive_row_s1_2_0_0_0_0_1_2_3"
-                                        ],
-                                        "children": [
-                                          {
-                                            "id": "text_s1_2_0_0_0_0_1_2_3_0",
-                                            "type": "text",
-                                            "styleRefs": [
-                                              "style_29",
-                                              "responsive_text_s1_2_0_0_0_0_1_2_3_0"
-                                            ],
-                                            "text": "01. Introdução"
-                                          },
-                                          {
-                                            "id": "text_s1_2_0_0_0_0_1_2_3_1",
-                                            "type": "text",
-                                            "styleRefs": [
-                                              "style_30",
-                                              "responsive_text_s1_2_0_0_0_0_1_2_3_1"
-                                            ],
-                                            "text": "Disponível"
-                                          }
+                                          "education_muted"
                                         ]
                                       },
                                       {
-                                        "id": "row_s1_2_0_0_0_0_1_2_4",
-                                        "type": "row",
+                                        "id": "education_eligibility_s1",
+                                        "type": "text",
                                         "styleRefs": [
-                                          "style_28",
-                                          "responsive_row_s1_2_0_0_0_0_1_2_4"
+                                          "education_muted"
                                         ],
-                                        "children": [
-                                          {
-                                            "id": "text_s1_2_0_0_0_0_1_2_4_0",
-                                            "type": "text",
-                                            "styleRefs": [
-                                              "style_29",
-                                              "responsive_text_s1_2_0_0_0_0_1_2_4_0"
-                                            ],
-                                            "text": "02. Organização do atendimento"
-                                          },
-                                          {
-                                            "id": "text_s1_2_0_0_0_0_1_2_4_1",
-                                            "type": "text",
-                                            "styleRefs": [
-                                              "style_30",
-                                              "responsive_text_s1_2_0_0_0_0_1_2_4_1"
-                                            ],
-                                            "text": "Disponível"
-                                          }
-                                        ]
-                                      },
-                                      {
-                                        "id": "row_s1_2_0_0_0_0_1_2_5",
-                                        "type": "row",
-                                        "styleRefs": [
-                                          "style_28",
-                                          "responsive_row_s1_2_0_0_0_0_1_2_5"
-                                        ],
-                                        "children": [
-                                          {
-                                            "id": "text_s1_2_0_0_0_0_1_2_5_0",
-                                            "type": "text",
-                                            "styleRefs": [
-                                              "style_29",
-                                              "responsive_text_s1_2_0_0_0_0_1_2_5_0"
-                                            ],
-                                            "text": "03. Prática e documentação"
-                                          },
-                                          {
-                                            "id": "text_s1_2_0_0_0_0_1_2_5_1",
-                                            "type": "text",
-                                            "styleRefs": [
-                                              "style_30",
-                                              "responsive_text_s1_2_0_0_0_0_1_2_5_1"
-                                            ],
-                                            "text": "Disponível"
-                                          }
-                                        ]
+                                        "text": "Seu acesso está disponível. Solicite o endereço para continuar na plataforma de cursos."
                                       },
                                       {
                                         "id": "acessar_na_the_members_s1_2_0_0_0_0_1_2_6",
                                         "type": "button",
                                         "styleRefs": [
-                                          "style_31",
-                                          "responsive_acessar_na_the_members_s1_2_0_0_0_0_1_2_6"
+                                          "education_action"
                                         ],
-                                        "text": "Acessar na The Members"
+                                        "text": "Preparar acesso à The Members"
                                       }
                                     ],
                                     "properties": {
                                       "role": "region"
                                     }
-                                  },
-                                  {
-                                    "id": "container_s1_2_0_0_0_0_1_3",
-                                    "type": "container",
-                                    "styleRefs": [
-                                      "style_32",
-                                      "responsive_container_s1_2_0_0_0_0_1_3"
-                                    ],
-                                    "children": [
-                                      {
-                                        "id": "text_s1_2_0_0_0_0_1_3_0",
-                                        "type": "text",
-                                        "text": "O AdvogadoJá Plus não hospeda as aulas. A liberação depende da autorização do curso.",
-                                        "styleRefs": [
-                                          "responsive_text_s1_2_0_0_0_0_1_3_0"
-                                        ]
-                                      }
-                                    ]
                                   }
                                 ],
                                 "properties": {
@@ -1771,6 +1646,95 @@
             "lineHeight": 1.3,
             "fontWeight": 700,
             "overflowWrap": "break-word"
+          },
+          "education_detail": {
+            "backgroundColor": "#ffffff",
+            "paddingTop": 24,
+            "paddingRight": 24,
+            "paddingBottom": 24,
+            "paddingLeft": 24,
+            "marginBottom": 24,
+            "borderTopLeftRadius": 16,
+            "borderTopRightRadius": 16,
+            "borderBottomLeftRadius": 16,
+            "borderBottomRightRadius": 16,
+            "borderTopWidth": 1,
+            "borderRightWidth": 1,
+            "borderBottomWidth": 1,
+            "borderLeftWidth": 1,
+            "borderTopColor": "#dbe2eb",
+            "borderRightColor": "#dbe2eb",
+            "borderBottomColor": "#dbe2eb",
+            "borderLeftColor": "#dbe2eb"
+          },
+          "education_handoff": {
+            "backgroundColor": "#fffdfa",
+            "paddingTop": 24,
+            "paddingRight": 24,
+            "paddingBottom": 24,
+            "paddingLeft": 24,
+            "borderTopLeftRadius": 16,
+            "borderTopRightRadius": 16,
+            "borderBottomLeftRadius": 16,
+            "borderBottomRightRadius": 16,
+            "borderTopWidth": 1,
+            "borderRightWidth": 1,
+            "borderBottomWidth": 1,
+            "borderLeftWidth": 1,
+            "borderTopColor": "#d8c791",
+            "borderRightColor": "#d8c791",
+            "borderBottomColor": "#d8c791",
+            "borderLeftColor": "#d8c791"
+          },
+          "education_eyebrow": {
+            "fontSize": 11,
+            "fontWeight": 800,
+            "color": "#71551e",
+            "backgroundColor": "#f8f1df",
+            "paddingTop": 6,
+            "paddingRight": 9,
+            "paddingBottom": 6,
+            "paddingLeft": 9,
+            "marginBottom": 18,
+            "block": true
+          },
+          "education_course_title": {
+            "fontSize": 24,
+            "fontWeight": 700,
+            "lineHeight": 30,
+            "color": "#10233f",
+            "marginBottom": 12,
+            "block": true
+          },
+          "education_handoff_title": {
+            "fontSize": 18,
+            "fontWeight": 700,
+            "color": "#10233f",
+            "marginBottom": 14,
+            "block": true
+          },
+          "education_muted": {
+            "fontSize": 14,
+            "lineHeight": 22,
+            "color": "#667085",
+            "marginBottom": 16,
+            "block": true
+          },
+          "education_action": {
+            "backgroundColor": "#d9b65b",
+            "color": "#10233f",
+            "fontSize": 14,
+            "fontWeight": 800,
+            "minHeight": 46,
+            "width": "100%",
+            "paddingTop": 11,
+            "paddingRight": 17,
+            "paddingBottom": 11,
+            "paddingLeft": 17,
+            "borderTopLeftRadius": 10,
+            "borderTopRightRadius": 10,
+            "borderBottomLeftRadius": 10,
+            "borderBottomRightRadius": 10
           }
         }
       }

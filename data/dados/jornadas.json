@@ -11470,7 +11470,7 @@
     "profile": "Compartilhada",
     "person": "Compartilhada",
     "title": "Área Estudante",
-    "scope": "Início Estudante → Catálogo → Meus cursos → Dados acadêmicos. Ordem de exploração; os roteiros são cenários independentes, não transições consecutivas comprovadas.",
+    "scope": "Início Estudante → Catálogo → Meus cursos → Dados acadêmicos → acesso externo à The Members. Planos são contratados no aplicativo; conteúdo e progresso dos cursos ficam na The Members. Os roteiros são cenários independentes.",
     "initial": {
       "condition": "Cliente ou Advogado; plano ativo para conteúdo protegido"
     },
@@ -11535,7 +11535,7 @@
             "id": "C11.01.03",
             "pageRef": "student_course",
             "stateRef": 0,
-            "title": "Módulos do curso",
+            "title": "Detalhes do curso",
             "context": {
               "profile": "client",
               "profileLabel": "Cliente"
@@ -11653,7 +11653,7 @@
             "id": "C11.02.03",
             "pageRef": "student_course",
             "stateRef": 0,
-            "title": "Módulos do curso",
+            "title": "Detalhes do curso",
             "context": {
               "profile": "client",
               "profileLabel": "Cliente"
@@ -12010,7 +12010,7 @@
             "id": "A12.01.03",
             "pageRef": "student_course",
             "stateRef": 0,
-            "title": "Módulos do curso",
+            "title": "Detalhes do curso",
             "context": {
               "profile": "lawyer",
               "profileLabel": "Advogado"
@@ -12128,7 +12128,7 @@
             "id": "A12.02.03",
             "pageRef": "student_course",
             "stateRef": 0,
-            "title": "Módulos do curso",
+            "title": "Detalhes do curso",
             "context": {
               "profile": "lawyer",
               "profileLabel": "Advogado"
@@ -12449,6 +12449,28 @@
     "catalog": {
       "person": "Beatriz e Larissa",
       "purpose": "Explorar cursos na Área Estudante"
+    },
+    "alinhamento_edu_005": {
+      "estado": "implementado_para_revisao",
+      "telas": [
+        "student_home",
+        "student_catalog",
+        "student_courses",
+        "student_course",
+        "course_external"
+      ],
+      "evidencias": [
+        "aplicacoes/nextjs/frontend/src/app/styles/education.ts",
+        "aplicacoes/mock/test/courses.test.cjs",
+        "prototipo/dist/contrato_aplicacao.json",
+        "areas_de_tentativa_projetos/projeto_17/markdown/AdvogadoJa_Frontend_Universal.md"
+      ],
+      "validacao": "Build Next.js, contrato do Mock, protótipo V2 e V5 estrutural; visual desktop e mobile conferido no navegador local.",
+      "pendencias": [
+        "Aceite visual final do responsável.",
+        "URL e integração real da The Members.",
+        "Homologação completa dos estados e fluxos entre perfis."
+      ]
     }
   },
   {

@@ -44,7 +44,7 @@ exports.decide = async (req, res) => {
       need(operation, 'Pendência inexistente ou já decidida', 409);
       const user = await User.findById(operation.user).session(session);
       need(user, 'Conta inexistente', 409);
-      need(user.roles.includes(operation.type === 'oab' ? 'Advogado' : 'Estudante'), 'Perfil incompatível', 409);
+      if (operation.type === 'oab') need(user.roles.includes('Advogado'), 'Perfil incompatível', 409);
       const status = decision === 'approve' ? 'aprovado' : 'reprovado';
       const at = new Date();
       const updated = await Operation.findOneAndUpdate(
