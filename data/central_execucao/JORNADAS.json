@@ -2388,6 +2388,17 @@
           "Frontend e protótipo removem Etapa 2 de 3 da main."
         ],
         "pendencias": []
+      },
+      "telefone_biblioteca_20261222": {
+        "estado": "implementado_para_validacao",
+        "escopo": "WhatsApp alternativo no onboarding e nas Configurações do Cliente; país e DDI selecionáveis, formatação nacional e E.164 no Frontend e protótipo.",
+        "evidencias": [
+          "Biblioteca react-phone-number-input integrada ao Frontend; Brasil +55 e Portugal +351 conferidos no navegador.",
+          "Visualizador usa metadados locais de libphonenumber-js para os mesmos DDIs e máscaras."
+        ],
+        "pendencias": [
+          "Homologação final com Backend/MongoDB reais."
+        ]
       }
     },
     "client_onboarding_complete": {

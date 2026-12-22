@@ -31,6 +31,7 @@ def export(path):
     compressed=base64.b64encode(gzip.compress(data,compresslevel=9,mtime=0)).decode('ascii')
     payload='<script id="lab-data-gzip" type="application/octet-stream">'+compressed+'</script>\n<script id="app-css" type="text/plain">'+base64.b64encode((ROOT/'../shared/renderer/tela.css').read_bytes()).decode()+'</script>\n'
     h=h.replace('<link rel="stylesheet" href="estilos/visualizador.css">','<style>'+text('estilos/visualizador.css')+'</style>')
+    h=h.replace('<script src="../shared/vendor/libphonenumber-min.js"></script>','<script id="phone-library">'+inline_script('../shared/vendor/libphonenumber-min.js')+'</script>')
     h=h.replace('<script src="../shared/renderer/motor_tela.js?v=20261216-lineheight"></script>',payload+'<script id="motor-tela">'+inline_script('../shared/renderer/motor_tela.js')+'</script>')
     h=h.replace('<script src="motores/apresentacao.js"></script>','<script id="apresentacao">'+inline_script('motores/apresentacao.js')+'</script>')
     h=h.replace('<script src="motores/motor_visualizador.js?v=20261216-nocache"></script>','<script id="motor-visualizador">'+inline_script('motores/motor_visualizador.js')+'</script>')

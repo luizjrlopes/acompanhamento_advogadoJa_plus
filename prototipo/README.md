@@ -6,6 +6,8 @@ Consulte [MIGRACAO_V2.md](../MIGRACAO_V2.md). Use os caminhos de `data/index.jso
 
 ## Exemplos para apresentar o aplicativo
 
+O campo de WhatsApp alternativo usa os metadados locais de `libphonenumber-js` em `shared/vendor/` para mostrar DDI e formatar o número no visualizador, sem consulta externa. O seletor começa em Brasil (+55), aceita outros países e limpa o número ao trocar o DDI. `exportar.py` incorpora a biblioteca ao HTML autocontido.
+
 Em **Jornada → Modo**, escolha como abrir as telas.
 
 - **Apresentação** é o padrão. A J01 mostra João Santos no cadastro de cliente e Helena Martins no de advogado. Os dados iniciais aparecem também na revisão. A J03 reutiliza João, a J02 e a J04 usam Maria, e a J05 retoma Helena. Ricardo está em validação na J06 e André atende na J07. Renata cria e administra o mesmo escritório na J08 e na J09. Paulo pesquisa na J10. Na J11, Beatriz e Larissa têm dados acadêmicos distintos.

@@ -3,11 +3,13 @@ import {useEffect,useState} from 'react';
 import styled from 'styled-components';
 import {accountGateway,type Channel,type ContactPeriod,type Profile} from '@/app/auth/conta';
 import {Field,Input,LinkButton} from '@/app/styles/forms';
+import {isPossiblePhoneNumber} from 'react-phone-number-input';
+import InternationalPhoneField from './InternationalPhoneField';
 
 export type ClientContactDraft={channels:Channel[];periods:ContactPeriod[];whatsappNumber:string;contactEmail:string};
 export const emptyClientContact:ClientContactDraft={channels:[],periods:[],whatsappNumber:'',contactEmail:''};
 export function contactFieldError(value:ClientContactDraft){
-  if(value.whatsappNumber.trim()&&!/^\+[1-9]\d{7,14}$/.test(value.whatsappNumber.trim()))return 'Informe o WhatsApp com DDI, por exemplo +5511999999999.';
+  if(value.whatsappNumber.trim()&&!isPossiblePhoneNumber(value.whatsappNumber.trim()))return 'Informe um número de WhatsApp válido para o país selecionado.';
   if(value.contactEmail.trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.contactEmail.trim()))return 'Informe um e-mail alternativo válido.';
   return '';
 }
@@ -34,7 +36,7 @@ export default function ClientContactPreferences({value,onChange}:{value:ClientC
   return <>
     <Intro><h2>Como prefere ser contatado?</h2><p>Escolha os canais que funcionam para você. Pode alterar depois em Configurações.</p></Intro>
     <Group role="group" aria-label="Canais de contato"><Grid>{channels.map(channel=><Choice key={channel} type="button" aria-pressed={value.channels.includes(channel)} onClick={()=>toggleChannel(channel)}><strong>{channel}</strong><small>{details[channel]}</small></Choice>)}</Grid></Group>
-    {value.channels.includes('WhatsApp')&&<ContactBox><strong>Número para WhatsApp</strong>{otherWhatsApp?<><Field>Outro número com DDI<Input type="tel" autoComplete="tel" value={value.whatsappNumber} onChange={e=>onChange({whatsappNumber:e.target.value})} placeholder="+5511999999999"/></Field><LinkButton type="button" onClick={()=>{onChange({whatsappNumber:''});setOtherWhatsApp(false);}}>Usar telefone da conta</LinkButton></>:<><p>{profile?.phone||'Telefone da conta não informado'}</p><LinkButton type="button" onClick={()=>setOtherWhatsApp(true)}>Usar outro</LinkButton></>}</ContactBox>}
+    {value.channels.includes('WhatsApp')&&<ContactBox><strong>Número para WhatsApp</strong>{otherWhatsApp?<><InternationalPhoneField value={value.whatsappNumber} onChange={number=>onChange({whatsappNumber:number})} ariaLabel="Número para WhatsApp"/><LinkButton type="button" onClick={()=>{onChange({whatsappNumber:''});setOtherWhatsApp(false);}}>Usar telefone da conta</LinkButton></>:<><p>{profile?.phone||'Telefone da conta não informado'}</p><LinkButton type="button" onClick={()=>setOtherWhatsApp(true)}>Usar outro</LinkButton></>}</ContactBox>}
     {value.channels.includes('E-mail')&&<ContactBox><strong>E-mail para contato</strong>{otherEmail?<><Field>Outro e-mail<Input type="email" autoComplete="email" value={value.contactEmail} onChange={e=>onChange({contactEmail:e.target.value})} placeholder="seu@email.com"/></Field><LinkButton type="button" onClick={()=>{onChange({contactEmail:''});setOtherEmail(false);}}>Usar e-mail da conta</LinkButton></>:<><p>{profile?.email||'E-mail da conta indisponível'}</p><LinkButton type="button" onClick={()=>setOtherEmail(true)}>Usar outro</LinkButton></>}</ContactBox>}
     <Group role="group" aria-label="Melhor período"><div><strong>Melhor período</strong><p>Selecione quantos períodos quiser.</p></div><PeriodGrid>{periods.map(period=><Period key={period} type="button" aria-pressed={value.periods.includes(period)} onClick={()=>togglePeriod(period)}><strong>{period}</strong></Period>)}</PeriodGrid></Group>
     <Privacy>Seus dados de contato só são compartilhados após o aceite da solicitação e a autorização do canal por ambas as pessoas.</Privacy>

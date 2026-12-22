@@ -302,23 +302,1277 @@
                                             }
                                           },
                                           {
-                                            "id": "contact_alt_input_whatsapp",
-                                            "type": "input",
+                                            "id": "contact_alt_phone_row_whatsapp",
+                                            "type": "row",
                                             "styleRefs": [
-                                              "main_field_input"
+                                              "main_phone_row"
                                             ],
-                                            "value": {
-                                              "ref": "data.whatsappNumber"
-                                            },
                                             "visibleWhen": {
                                               "ref": "local.contactAlternate.whatsapp"
                                             },
-                                            "properties": {
-                                              "type": "tel",
-                                              "placeholder": "+5511999999999",
-                                              "fieldName": "contact_alt_input_whatsapp"
-                                            },
-                                            "children": []
+                                            "children": [
+                                              {
+                                                "id": "contact_alt_country_whatsapp",
+                                                "type": "input",
+                                                "styleRefs": [
+                                                  "main_phone_country"
+                                                ],
+                                                "value": {
+                                                  "ref": "data.whatsappCountry"
+                                                },
+                                                "properties": {
+                                                  "type": "select",
+                                                  "fieldName": "contact_alt_country_whatsapp",
+                                                  "accessibleName": "País e DDI do telefone",
+                                                  "options": [
+                                                    {
+                                                      "label": "AC +247",
+                                                      "value": "AC",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "AD +376",
+                                                      "value": "AD",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "AE +971",
+                                                      "value": "AE",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "AF +93",
+                                                      "value": "AF",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "AG +1",
+                                                      "value": "AG",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "AI +1",
+                                                      "value": "AI",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "AL +355",
+                                                      "value": "AL",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "AM +374",
+                                                      "value": "AM",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "AO +244",
+                                                      "value": "AO",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "AR +54",
+                                                      "value": "AR",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "AS +1",
+                                                      "value": "AS",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "AT +43",
+                                                      "value": "AT",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "AU +61",
+                                                      "value": "AU",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "AW +297",
+                                                      "value": "AW",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "AX +358",
+                                                      "value": "AX",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "AZ +994",
+                                                      "value": "AZ",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "BA +387",
+                                                      "value": "BA",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "BB +1",
+                                                      "value": "BB",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "BD +880",
+                                                      "value": "BD",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "BE +32",
+                                                      "value": "BE",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "BF +226",
+                                                      "value": "BF",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "BG +359",
+                                                      "value": "BG",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "BH +973",
+                                                      "value": "BH",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "BI +257",
+                                                      "value": "BI",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "BJ +229",
+                                                      "value": "BJ",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "BL +590",
+                                                      "value": "BL",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "BM +1",
+                                                      "value": "BM",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "BN +673",
+                                                      "value": "BN",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "BO +591",
+                                                      "value": "BO",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "BQ +599",
+                                                      "value": "BQ",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "BR +55",
+                                                      "value": "BR",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "BS +1",
+                                                      "value": "BS",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "BT +975",
+                                                      "value": "BT",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "BW +267",
+                                                      "value": "BW",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "BY +375",
+                                                      "value": "BY",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "BZ +501",
+                                                      "value": "BZ",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "CA +1",
+                                                      "value": "CA",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "CC +61",
+                                                      "value": "CC",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "CD +243",
+                                                      "value": "CD",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "CF +236",
+                                                      "value": "CF",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "CG +242",
+                                                      "value": "CG",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "CH +41",
+                                                      "value": "CH",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "CI +225",
+                                                      "value": "CI",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "CK +682",
+                                                      "value": "CK",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "CL +56",
+                                                      "value": "CL",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "CM +237",
+                                                      "value": "CM",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "CN +86",
+                                                      "value": "CN",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "CO +57",
+                                                      "value": "CO",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "CR +506",
+                                                      "value": "CR",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "CU +53",
+                                                      "value": "CU",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "CV +238",
+                                                      "value": "CV",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "CW +599",
+                                                      "value": "CW",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "CX +61",
+                                                      "value": "CX",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "CY +357",
+                                                      "value": "CY",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "CZ +420",
+                                                      "value": "CZ",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "DE +49",
+                                                      "value": "DE",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "DJ +253",
+                                                      "value": "DJ",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "DK +45",
+                                                      "value": "DK",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "DM +1",
+                                                      "value": "DM",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "DO +1",
+                                                      "value": "DO",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "DZ +213",
+                                                      "value": "DZ",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "EC +593",
+                                                      "value": "EC",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "EE +372",
+                                                      "value": "EE",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "EG +20",
+                                                      "value": "EG",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "EH +212",
+                                                      "value": "EH",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "ER +291",
+                                                      "value": "ER",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "ES +34",
+                                                      "value": "ES",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "ET +251",
+                                                      "value": "ET",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "FI +358",
+                                                      "value": "FI",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "FJ +679",
+                                                      "value": "FJ",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "FK +500",
+                                                      "value": "FK",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "FM +691",
+                                                      "value": "FM",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "FO +298",
+                                                      "value": "FO",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "FR +33",
+                                                      "value": "FR",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "GA +241",
+                                                      "value": "GA",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "GB +44",
+                                                      "value": "GB",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "GD +1",
+                                                      "value": "GD",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "GE +995",
+                                                      "value": "GE",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "GF +594",
+                                                      "value": "GF",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "GG +44",
+                                                      "value": "GG",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "GH +233",
+                                                      "value": "GH",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "GI +350",
+                                                      "value": "GI",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "GL +299",
+                                                      "value": "GL",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "GM +220",
+                                                      "value": "GM",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "GN +224",
+                                                      "value": "GN",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "GP +590",
+                                                      "value": "GP",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "GQ +240",
+                                                      "value": "GQ",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "GR +30",
+                                                      "value": "GR",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "GT +502",
+                                                      "value": "GT",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "GU +1",
+                                                      "value": "GU",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "GW +245",
+                                                      "value": "GW",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "GY +592",
+                                                      "value": "GY",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "HK +852",
+                                                      "value": "HK",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "HN +504",
+                                                      "value": "HN",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "HR +385",
+                                                      "value": "HR",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "HT +509",
+                                                      "value": "HT",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "HU +36",
+                                                      "value": "HU",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "ID +62",
+                                                      "value": "ID",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "IE +353",
+                                                      "value": "IE",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "IL +972",
+                                                      "value": "IL",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "IM +44",
+                                                      "value": "IM",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "IN +91",
+                                                      "value": "IN",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "IO +246",
+                                                      "value": "IO",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "IQ +964",
+                                                      "value": "IQ",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "IR +98",
+                                                      "value": "IR",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "IS +354",
+                                                      "value": "IS",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "IT +39",
+                                                      "value": "IT",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "JE +44",
+                                                      "value": "JE",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "JM +1",
+                                                      "value": "JM",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "JO +962",
+                                                      "value": "JO",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "JP +81",
+                                                      "value": "JP",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "KE +254",
+                                                      "value": "KE",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "KG +996",
+                                                      "value": "KG",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "KH +855",
+                                                      "value": "KH",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "KI +686",
+                                                      "value": "KI",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "KM +269",
+                                                      "value": "KM",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "KN +1",
+                                                      "value": "KN",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "KP +850",
+                                                      "value": "KP",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "KR +82",
+                                                      "value": "KR",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "KW +965",
+                                                      "value": "KW",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "KY +1",
+                                                      "value": "KY",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "KZ +7",
+                                                      "value": "KZ",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "LA +856",
+                                                      "value": "LA",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "LB +961",
+                                                      "value": "LB",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "LC +1",
+                                                      "value": "LC",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "LI +423",
+                                                      "value": "LI",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "LK +94",
+                                                      "value": "LK",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "LR +231",
+                                                      "value": "LR",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "LS +266",
+                                                      "value": "LS",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "LT +370",
+                                                      "value": "LT",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "LU +352",
+                                                      "value": "LU",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "LV +371",
+                                                      "value": "LV",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "LY +218",
+                                                      "value": "LY",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "MA +212",
+                                                      "value": "MA",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "MC +377",
+                                                      "value": "MC",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "MD +373",
+                                                      "value": "MD",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "ME +382",
+                                                      "value": "ME",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "MF +590",
+                                                      "value": "MF",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "MG +261",
+                                                      "value": "MG",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "MH +692",
+                                                      "value": "MH",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "MK +389",
+                                                      "value": "MK",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "ML +223",
+                                                      "value": "ML",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "MM +95",
+                                                      "value": "MM",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "MN +976",
+                                                      "value": "MN",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "MO +853",
+                                                      "value": "MO",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "MP +1",
+                                                      "value": "MP",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "MQ +596",
+                                                      "value": "MQ",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "MR +222",
+                                                      "value": "MR",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "MS +1",
+                                                      "value": "MS",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "MT +356",
+                                                      "value": "MT",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "MU +230",
+                                                      "value": "MU",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "MV +960",
+                                                      "value": "MV",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "MW +265",
+                                                      "value": "MW",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "MX +52",
+                                                      "value": "MX",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "MY +60",
+                                                      "value": "MY",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "MZ +258",
+                                                      "value": "MZ",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "NA +264",
+                                                      "value": "NA",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "NC +687",
+                                                      "value": "NC",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "NE +227",
+                                                      "value": "NE",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "NF +672",
+                                                      "value": "NF",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "NG +234",
+                                                      "value": "NG",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "NI +505",
+                                                      "value": "NI",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "NL +31",
+                                                      "value": "NL",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "NO +47",
+                                                      "value": "NO",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "NP +977",
+                                                      "value": "NP",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "NR +674",
+                                                      "value": "NR",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "NU +683",
+                                                      "value": "NU",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "NZ +64",
+                                                      "value": "NZ",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "OM +968",
+                                                      "value": "OM",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "PA +507",
+                                                      "value": "PA",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "PE +51",
+                                                      "value": "PE",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "PF +689",
+                                                      "value": "PF",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "PG +675",
+                                                      "value": "PG",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "PH +63",
+                                                      "value": "PH",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "PK +92",
+                                                      "value": "PK",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "PL +48",
+                                                      "value": "PL",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "PM +508",
+                                                      "value": "PM",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "PR +1",
+                                                      "value": "PR",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "PS +970",
+                                                      "value": "PS",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "PT +351",
+                                                      "value": "PT",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "PW +680",
+                                                      "value": "PW",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "PY +595",
+                                                      "value": "PY",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "QA +974",
+                                                      "value": "QA",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "RE +262",
+                                                      "value": "RE",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "RO +40",
+                                                      "value": "RO",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "RS +381",
+                                                      "value": "RS",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "RU +7",
+                                                      "value": "RU",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "RW +250",
+                                                      "value": "RW",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "SA +966",
+                                                      "value": "SA",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "SB +677",
+                                                      "value": "SB",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "SC +248",
+                                                      "value": "SC",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "SD +249",
+                                                      "value": "SD",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "SE +46",
+                                                      "value": "SE",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "SG +65",
+                                                      "value": "SG",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "SH +290",
+                                                      "value": "SH",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "SI +386",
+                                                      "value": "SI",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "SJ +47",
+                                                      "value": "SJ",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "SK +421",
+                                                      "value": "SK",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "SL +232",
+                                                      "value": "SL",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "SM +378",
+                                                      "value": "SM",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "SN +221",
+                                                      "value": "SN",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "SO +252",
+                                                      "value": "SO",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "SR +597",
+                                                      "value": "SR",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "SS +211",
+                                                      "value": "SS",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "ST +239",
+                                                      "value": "ST",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "SV +503",
+                                                      "value": "SV",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "SX +1",
+                                                      "value": "SX",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "SY +963",
+                                                      "value": "SY",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "SZ +268",
+                                                      "value": "SZ",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "TA +290",
+                                                      "value": "TA",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "TC +1",
+                                                      "value": "TC",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "TD +235",
+                                                      "value": "TD",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "TG +228",
+                                                      "value": "TG",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "TH +66",
+                                                      "value": "TH",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "TJ +992",
+                                                      "value": "TJ",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "TK +690",
+                                                      "value": "TK",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "TL +670",
+                                                      "value": "TL",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "TM +993",
+                                                      "value": "TM",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "TN +216",
+                                                      "value": "TN",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "TO +676",
+                                                      "value": "TO",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "TR +90",
+                                                      "value": "TR",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "TT +1",
+                                                      "value": "TT",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "TV +688",
+                                                      "value": "TV",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "TW +886",
+                                                      "value": "TW",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "TZ +255",
+                                                      "value": "TZ",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "UA +380",
+                                                      "value": "UA",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "UG +256",
+                                                      "value": "UG",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "US +1",
+                                                      "value": "US",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "UY +598",
+                                                      "value": "UY",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "UZ +998",
+                                                      "value": "UZ",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "VA +39",
+                                                      "value": "VA",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "VC +1",
+                                                      "value": "VC",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "VE +58",
+                                                      "value": "VE",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "VG +1",
+                                                      "value": "VG",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "VI +1",
+                                                      "value": "VI",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "VN +84",
+                                                      "value": "VN",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "VU +678",
+                                                      "value": "VU",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "WF +681",
+                                                      "value": "WF",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "WS +685",
+                                                      "value": "WS",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "XK +383",
+                                                      "value": "XK",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "YE +967",
+                                                      "value": "YE",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "YT +262",
+                                                      "value": "YT",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "ZA +27",
+                                                      "value": "ZA",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "ZM +260",
+                                                      "value": "ZM",
+                                                      "disabled": false
+                                                    },
+                                                    {
+                                                      "label": "ZW +263",
+                                                      "value": "ZW",
+                                                      "disabled": false
+                                                    }
+                                                  ],
+                                                  "phoneTargetRef": "contact_alt_input_whatsapp",
+                                                  "phoneValueRef": "data.whatsappNumber"
+                                                },
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "contact_alt_input_whatsapp",
+                                                "type": "input",
+                                                "styleRefs": [
+                                                  "main_phone_number"
+                                                ],
+                                                "value": {
+                                                  "ref": "data.whatsappNumber"
+                                                },
+                                                "properties": {
+                                                  "type": "tel",
+                                                  "fieldName": "contact_alt_input_whatsapp",
+                                                  "phoneCountryRef": "data.whatsappCountry"
+                                                },
+                                                "children": []
+                                              }
+                                            ]
                                           },
                                           {
                                             "id": "contact_account_use_whatsapp",
@@ -2221,6 +3475,39 @@
                 }
               }
             ]
+          },
+          "main_phone_row": {
+            "direction": "row",
+            "width": "100%",
+            "minHeight": 43,
+            "borderWidth": 1,
+            "borderColor": "#c2d0e0",
+            "borderRadius": 10,
+            "backgroundColor": "#ffffff"
+          },
+          "main_phone_country": {
+            "width": 126,
+            "minWidth": 0,
+            "paddingLeft": 9,
+            "paddingRight": 5,
+            "borderWidth": 0,
+            "borderRightWidth": 1,
+            "borderRightColor": "#dbe4ef",
+            "borderRightStyle": "solid",
+            "backgroundColor": "#f5f8fc",
+            "color": "#10233f",
+            "fontSize": 13
+          },
+          "main_phone_number": {
+            "flexGrow": 1,
+            "minWidth": 0,
+            "minHeight": 41,
+            "paddingLeft": 11,
+            "paddingRight": 11,
+            "borderWidth": 0,
+            "backgroundColor": "#ffffff",
+            "color": "#10233f",
+            "fontSize": 13
           }
         }
       }
@@ -2249,7 +3536,8 @@
     "values": {
       "input_s0_1_0_1_1_0": "18h às 21h",
       "whatsappNumber": "",
-      "contactEmail": ""
+      "contactEmail": "",
+      "whatsappCountry": "BR"
     },
     "local": {
       "contactChannels": {
@@ -2268,6 +3556,14 @@
       }
     },
     "fields": [
+      {
+        "id": "field_contact_alt_country_whatsapp",
+        "nodeRef": "contact_alt_country_whatsapp",
+        "type": "select",
+        "required": false,
+        "retainDuringPreview": false,
+        "binding": "data.whatsappCountry"
+      },
       {
         "id": "field_contact_alt_whatsapp",
         "nodeRef": "contact_alt_input_whatsapp",

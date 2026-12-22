@@ -56,3 +56,5 @@ Após o separador “ou”, Google e Apple aparecem como dois botões de símbol
 Onboarding e Configurações compartilham cartões de WhatsApp, Ligação e E-mail, além de faixas múltiplas Manhã, Tarde e Noite. Todos são opcionais. WhatsApp e e-mail podem usar contatos alternativos; campos vazios usam os dados da conta. O onboarding permite salvar sem escolhas ou usar “Agora não”.
 
 A main da etapa de contato do onboarding Cliente usa uma composição compacta própria: canais com contato contextual, períodos em seleção múltipla e ações agrupadas. A tela de Configurações conserva sua composição anterior.
+
+O WhatsApp alternativo compartilha `InternationalPhoneField` nas duas telas. `react-phone-number-input` fornece os países, DDIs e a máscara nacional progressiva; Brasil é a seleção inicial. O valor enviado continua em E.164. Trocar o país limpa o número anterior para impedir uma combinação inválida de DDI e número.

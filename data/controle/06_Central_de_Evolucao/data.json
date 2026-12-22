@@ -3032,6 +3032,45 @@
           "Typecheck e contrato V2 a conferir após geração."
         ],
         "pendencias": []
+      },
+      {
+        "id": "EVO-000034",
+        "data": "2026-12-22",
+        "titulo": "Telefone internacional formatado nas preferências do Cliente",
+        "motivo": "Responsável pediu que o +55 venha da biblioteca de telefone e que o número seja formatado corretamente.",
+        "descricao": "Adiciona seleção de país e DDI com Brasil padrão, formatação nacional ao digitar e armazenamento E.164 no WhatsApp alternativo do onboarding e das Configurações. Atualiza o visualizador com os mesmos metadados telefônicos.",
+        "decisoes": [
+          "DEC-CAD-005",
+          "DEC-CLI-002"
+        ],
+        "entidades": [
+          "client_contact_preferences",
+          "client_settings"
+        ],
+        "ambientes": {
+          "padroes_visuais": {
+            "status": "atualizado"
+          },
+          "definicoes_visuais": {
+            "status": "atualizado"
+          },
+          "controle": {
+            "status": "atualizado"
+          },
+          "prototipo": {
+            "status": "atualizado"
+          },
+          "frontend": {
+            "status": "atualizado"
+          }
+        },
+        "validacao": [
+          "Brasil e Portugal conferidos no frontend.",
+          "Typecheck e validação V2 após geração."
+        ],
+        "pendencias": [
+          "Homologação real do fluxo completo ainda pendente."
+        ]
       }
     ]
   }
