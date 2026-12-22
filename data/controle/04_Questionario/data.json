@@ -2,7 +2,7 @@
   "embedded-data": {
     "version": "1.0",
     "studyVersion": "Projeto 16 · Questionário concluído em 2026-12-12 · aprovações provisórias identificadas · V9: 15 deliberações adicionais concluídas em 2026-12-19",
-    "hash": "2e1bb87c4c529a3ced09b03ab4614164b9165bee49f689979657765911c15859",
+    "hash": "977b6321d042693bf8ceae9eed398dec72535a9c05b12b97343d3327d53be9ec",
     "source": "Projeto 16 vigente: contrato do Protótipo HTML/JSON, documentação do Controle, Central de decisões e governança; observação visual não equivale a aprovação.",
     "groups": [
       {
@@ -3290,7 +3290,7 @@
         "next": "Onboarding / Home / Criar conta / recuperação",
         "status": "Em revisão",
         "heading": "Login — PARCIALMENTE DEFINIDA (C01-D01, D02, D09, D10, D11, D12)",
-        "notes": "Aprovação documental não implica implementação. Consultar critérios de aceite das decisões vinculadas; prévia e contrato visual podem exigir adequação.",
+        "notes": "Aprovação documental não implica implementação. Consultar critérios de aceite das decisões vinculadas; prévia e contrato visual podem exigir adequação. Ajuste visual aprovado em 2026-12-22: botões de símbolo de Google e Apple lado a lado, com nome acessível, e link Criar uma conta em linha própria abaixo da pergunta Ainda não tem conta?. Preservar comportamento vigente de autenticação.",
         "route": "/entrar",
         "title": "Login",
         "visualSource": "Controle · contrato visual vigente",
@@ -12449,6 +12449,12 @@
         "title": "Composição e atualização do raio na Home Cliente",
         "status": "approved",
         "text": "Manter Início como title header, usar uma única introdução curta, remover visualmente os dois textos explicativos repetidos e separar melhor filtros, mapa e resultados. Aplicar imediatamente a seleção do raio aos resultados apresentados.\n\n- Preservar controles e ordem dos blocos da Home.\n- Raio inicial 10 km, opções 5, 10 e 20 km; indicador, contagem, mapa e lista devem refletir o raio escolhido.\n- Demais filtros preservam a ação Aplicar filtro.\n\n## Critérios de aceite\n- Conferir raio 5, 10 e 20 km, limpar filtros e estados da Home em larguras móvel, tablet e desktop.\n\nAprovação visual da composição não comprova homologação do Backend ou de dados reais."
+      },
+      {
+        "id": "DEC-VIS-J05-001",
+        "title": "Hierarquia existente da Home Advogado",
+        "status": "approved",
+        "text": "Reproduzir na rota /advogado a composição existente de lawyer_home: Início como título da Home; saudação, disponibilidade e resumo de Novas solicitações na main. A lista completa permanece em Atendimentos. Não tratar Novas solicitações como título da Home.\n\n- Preservar a distinção entre o título Início e a seção Novas solicitações.\n- Preservar os estados existentes de OAB validada Online ou Offline e OAB pendente.\n- Usar as mesmas APIs e regras vigentes para disponibilidade e solicitações.\n\n## Critérios de aceite\n- Conferir a Home em 390, 768 e 1440 px e nos estados OAB validada e pendente.\n- Confirmar navegação para detalhe e lista de Atendimentos.\n\nConfirmação da hierarquia já existente no protótipo; não presume homologação visual integral nem integração real aprovada."
       }
     ],
     "blocks": [
@@ -13170,7 +13176,8 @@
       "3f2aed16b4986bade45a1282d90e5af5f78157e2df72d2dff6a17dacb01a88a3",
       "24bac29c5ae7541412bd434c38941b509c43053de564492b744fc02c2fd7bbc6",
       "d9acc1b3b644b74add516b28e5c56570948beadb6c0e6d27877a9eab4e5712f8",
-      "fa33ded4956e84ab3be0fcc836e5dee9132baaa9159702a48e3ac0d381265472"
+      "fa33ded4956e84ab3be0fcc836e5dee9132baaa9159702a48e3ac0d381265472",
+      "2e1bb87c4c529a3ced09b03ab4614164b9165bee49f689979657765911c15859"
     ],
     "approved": {
       "Q001": [

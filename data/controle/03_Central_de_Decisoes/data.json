@@ -758,6 +758,28 @@
         "notes": ""
       },
       {
+        "id": "DEC-CLI-002",
+        "category": "jornadas",
+        "title": "Contatos alternativos e períodos preferidos do Cliente",
+        "status": "approved",
+        "date": "2026-12-22",
+        "sourceRefs": ["Aprovação expressa do responsável em 2026-12-22"],
+        "scopes": ["J03", "Configurações do Cliente", "Solicitações"],
+        "decision": "O Cliente pode escolher vários períodos entre Manhã, Tarde e Noite. WhatsApp e e-mail alternativos são opcionais; quando vazios, usar telefone e e-mail da conta. O e-mail alternativo não exige confirmação adicional.",
+        "rules": [
+          "Canais e períodos são opcionais, sem pré-seleção; permitir Agora não.",
+          "Ligação continua usando o telefone da conta.",
+          "Contatos alternativos são privados e somente podem ser liberados após aceite e autorização bilateral do canal, conforme DEC-SOL-006.",
+          "Preservar valores legados de melhor horário sem usá-los para pré-selecionar períodos não reconhecidos."
+        ],
+        "acceptance": [
+          "Salvar nenhum, um ou vários canais e períodos; revisar nas Configurações do Cliente.",
+          "Liberar contato alternativo do Cliente somente no canal em comum após aceite; campo vazio usa o contato da conta.",
+          "Validar formato de e-mail alternativo e número internacional de WhatsApp, sem confirmação de e-mail adicional."
+        ],
+        "notes": "Composição visual aprovada: cartões de canais e períodos, campos alternativos condicionais, aviso de privacidade e ações Salvar e continuar, Agora não e Voltar."
+      },
+      {
         "id": "DEC-PRO-001",
         "category": "jornadas",
         "title": "Formação acadêmica opcional no onboarding",
@@ -3216,6 +3238,20 @@
         "acceptance": ["Conferir raio 5, 10 e 20 km, limpar filtros e estados da Home em larguras móvel, tablet e desktop."],
         "notes": "Aprovação visual da composição não comprova homologação do Backend ou de dados reais.",
         "relatedDecisions": ["DEC-BUS-002", "DEC-BUS-003", "DEC-V9-13"]
+      },
+      {
+        "id": "DEC-VIS-J05-001",
+        "category": "design",
+        "title": "Hierarquia existente da Home Advogado",
+        "status": "approved",
+        "date": "2026-12-21",
+        "sourceRefs": ["Confirmação do responsável nesta conversa: a main da Home no protótipo já está correta; Início é a Home e Novas solicitações tem outro papel"],
+        "scopes": ["lawyer_home", "J05", "J06", "J07", "frontend", "prototipo", "visualizador V5"],
+        "decision": "Reproduzir na rota /advogado a composição existente de lawyer_home: Início como título da Home; saudação, disponibilidade e resumo de Novas solicitações na main. A lista completa permanece em Atendimentos. Não tratar Novas solicitações como título da Home.",
+        "rules": ["Preservar a distinção entre o título Início e a seção Novas solicitações.", "Preservar os estados existentes de OAB validada Online ou Offline e OAB pendente.", "Usar as mesmas APIs e regras vigentes para disponibilidade e solicitações."],
+        "acceptance": ["Conferir a Home em 390, 768 e 1440 px e nos estados OAB validada e pendente.", "Confirmar navegação para detalhe e lista de Atendimentos."],
+        "notes": "Confirmação da hierarquia já existente no protótipo; não presume homologação visual integral nem integração real aprovada.",
+        "relatedDecisions": ["DEC-OAB-002", "DEC-SOL-005", "DEC-BUS-004", "DEC-V9-12", "DEC-V9-13"]
       }
     ],
     "prototypes": [

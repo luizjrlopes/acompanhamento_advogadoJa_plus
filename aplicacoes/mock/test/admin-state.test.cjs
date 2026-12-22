@@ -7,7 +7,8 @@ test('consulta administrativa usa usuários da API e oculta credenciais e tokens
  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
  const domain=createDomain(path.join(dir,'base.json'),'SenhaFicticia123');
  const state=domain.adminSnapshot();
- assert.equal(state.users.length,3);
+ assert.equal(state.users.length,5);
+ assert.deepEqual(new Set(state.users.map(u=>u.email)),new Set(['maria@example.test','carlos@example.test','caio@example.test','helena@example.test','pedro@example.test']));
  assert.ok(state.users.every(u=>!('hash' in u)&&!('salt' in u)));
  const login=domain.dispatch('POST','/v1/login',{email:'maria@example.test',password:'SenhaFicticia123'});
  assert.equal(login.data.kind,'authenticated');
@@ -23,9 +24,9 @@ test('migração na API preserva o ID da conta existente e pode ser repetida',t=
  const before=domain.adminSnapshot().users.find(u=>u.email==='maria@example.test');
  const input={users:[{id:'U1',name:'Maria Oliveira',email:'maria@example.test',roles:['Cliente'],confirmed:true},{id:'U2',name:'Outro',email:'outro@example.test',roles:['Cliente'],confirmed:true}],offices:[],ops:[],requests:[],notifications:[],mail:[],progress:[],history:[],courses:[],modes:{email:'manual'},clock:'2026-12-12T20:00:00-03:00',seq:1};
  const first=domain.migrateLegacy(input),second=domain.migrateLegacy(input);
- assert.deepEqual(first,second);assert.equal(first.users,4);
+ assert.deepEqual(first,second);assert.equal(first.users,6);
  assert.equal(domain.adminSnapshot().users.find(u=>u.email==='maria@example.test').id,before.id);
- assert.equal(createDomain(file,'SenhaFicticia123').adminSnapshot().users.length,4);
+ assert.equal(createDomain(file,'SenhaFicticia123').adminSnapshot().users.length,6);
  const snapshot=fs.readFileSync(file,'utf8');
  assert.throws(()=>domain.migrateLegacy({...input,history:[{id:'H1'}]}),/requer conciliação/);
  assert.equal(fs.readFileSync(file,'utf8'),snapshot);

@@ -17,7 +17,17 @@ exports.saveProfile=async(req,res)=>{
  res.json(profile(updated));
 };
 exports.preferences=(req,res)=>res.json(req.user.preferences);
-exports.savePreferences=async(req,res)=>{const b=req.body||{};const patch={};for(const [k,v] of Object.entries(b)){need(['channels','time','notifications','location','marketing'].includes(k),'Preferência inválida');need(k==='channels'?Array.isArray(v)&&(v.length===0||validChannels(v)):k==='time'?typeof v==='string'&&v.length<=100:typeof v==='boolean','Valor inválido');patch['preferences.'+k]=v;}const u=Object.keys(patch).length?await User.findByIdAndUpdate(req.user.id,{$set:patch},{new:true,runValidators:true}):req.user;res.json(u.preferences);};
+exports.savePreferences=async(req,res)=>{const b=req.body||{};const patch={};const periods=['Manhã','Tarde','Noite'];for(const [k,v] of Object.entries(b)){
+  need(['channels','time','periods','whatsappNumber','contactEmail','notifications','location','marketing'].includes(k),'Preferência inválida');
+  if(['periods','whatsappNumber','contactEmail'].includes(k))need(req.user.roles.includes('Cliente'),'Perfil Cliente obrigatório',403);
+  if(k==='channels')need(Array.isArray(v)&&(v.length===0||validChannels(v)),'Canais inválidos');
+  else if(k==='periods')need(Array.isArray(v)&&v.length<=3&&new Set(v).size===v.length&&v.every(x=>periods.includes(x)),'Períodos inválidos');
+  else if(k==='time')need(typeof v==='string'&&v.length<=100,'Horário inválido');
+  else if(k==='whatsappNumber')need(typeof v==='string'&&(!v.trim()||/^\+[1-9]\d{7,14}$/.test(v.trim())),'WhatsApp inválido');
+  else if(k==='contactEmail')need(typeof v==='string'&&v.length<=254&&(!v.trim()||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())),'E-mail alternativo inválido');
+  else need(typeof v==='boolean','Valor inválido');
+  patch['preferences.'+k]=k==='contactEmail'?v.trim().toLowerCase():k==='whatsappNumber'?v.trim():v;
+}const u=Object.keys(patch).length?await User.findByIdAndUpdate(req.user.id,{$set:patch},{new:true,runValidators:true}):req.user;res.json(u.preferences);};
 exports.agenda=(req,res)=>res.json(req.user.agenda);
 exports.saveAgenda=async(req,res)=>{const days=req.body?.days;const hh=/^([01]\d|2[0-3]):[0-5]\d$/;need(Array.isArray(days)&&days.length===7&&days.every(d=>d&&typeof d.active==='boolean'&&hh.test(d.start)&&hh.test(d.end)&&(!d.active||d.start<d.end)),'Agenda inválida');const u=await User.findByIdAndUpdate(req.user.id,{$set:{agenda:days.map(({active,start,end})=>({active,start,end}))}},{new:true,runValidators:true});res.json(u.agenda);};
 exports.notifications=async(req,res)=>{const rows=await Notification.find({user:req.user.id}).sort({createdAt:-1}).limit(100);res.json(rows.map(n=>({id:n.id,title:n.title,message:n.message,destination:n.destination,read:n.read,createdAt:n.createdAt})));};

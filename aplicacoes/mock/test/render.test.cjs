@@ -31,7 +31,8 @@ test('modo Render usa persistência simulada e mantém painel e API protegidos',
   const state=await request('/admin/state',{headers:{'x-admin-key':env.MOCK_ADMIN_KEY}});
   assert.equal(state.status,200);
   const data=await state.json();
-  assert.equal(data.users.length,3);
+  assert.equal(data.users.length,5);
+  assert.ok(['caio@example.test','helena@example.test'].every(email=>data.users.some(u=>u.email===email)));
   assert.ok(data.users.every(u=>!('hash' in u)&&!('salt' in u)));
   const action={userId:data.users.find(u=>u.email==='maria@example.test').id,method:'PATCH',path:'/v1/preferences',body:{time:'17h'}};
   const actionOpts={method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(action)};

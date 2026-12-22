@@ -176,7 +176,7 @@
           "next": "Onboarding / Home / Criar conta / recuperação",
           "status": "Em revisão",
           "heading": "Login — PARCIALMENTE DEFINIDA (C01-D01, D02, D09, D10, D11, D12)",
-          "notes": "Aprovação documental não implica implementação. Consultar critérios de aceite das decisões vinculadas; prévia e contrato visual podem exigir adequação.",
+          "notes": "Aprovação documental não implica implementação. Consultar critérios de aceite das decisões vinculadas; prévia e contrato visual podem exigir adequação. Ajuste visual aprovado em 2026-12-22: botões de símbolo de Google e Apple lado a lado, com nome acessível, e link Criar uma conta em linha própria abaixo da pergunta Ainda não tem conta?. Preservar comportamento vigente de autenticação.",
           "route": "/entrar",
           "title": "Login",
           "visualSource": "Controle · contrato visual vigente",
@@ -768,12 +768,12 @@
         },
         "client_contact_preferences": {
           "current": "WhatsApp, ligação, e-mail, melhor horário e Agora não. A implementação pode gravar preferências antes do fim.",
-          "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-CLI-001: WhatsApp, ligação e e-mail opcionais, múltipla escolha, sem canal selecionado por padrão.\n- DEC-JOR-002: Salvar somente etapas concluídas e retomar a primeira etapa incompleta, sem autosave de rascunho adicional.\n- DEC-SOL-006: Somente liberar canais mutuamente autorizados após aceite. Exigir pelo menos um canal em comum tanto no envio quanto no aceite; nunca selecionar automaticamente.",
+          "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-CLI-001: WhatsApp, ligação e e-mail opcionais, múltipla escolha, sem canal selecionado por padrão.\n- DEC-JOR-002: Salvar somente etapas concluídas e retomar a primeira etapa incompleta, sem autosave de rascunho adicional.\n- DEC-SOL-006: Somente liberar canais mutuamente autorizados após aceite. Exigir pelo menos um canal em comum tanto no envio quanto no aceite; nunca selecionar automaticamente.\n- DEC-CLI-002: contatos alternativos opcionais e períodos Manhã, Tarde, Noite com múltipla escolha.",
           "vars": "Rascunho local: whatsapp, phone, email, bestTime",
           "next": "consents",
           "status": "Definida em parte · C01-P03 pendente",
           "heading": "Preferências de contato — APROVADA PARCIALMENTE (C01-D07)",
-          "notes": "Aprovação documental não implica implementação. Consultar critérios de aceite das decisões vinculadas; prévia e contrato visual podem exigir adequação.",
+          "notes": "Aprovação documental não implica implementação. Consultar critérios de aceite das decisões vinculadas; prévia e contrato visual podem exigir adequação. DEC-CLI-002 aprovada: cartões de canais e períodos opcionais, contatos alternativos de WhatsApp/e-mail com retorno ao dado da conta, privacidade até aceite bilateral. Aplicar composição no onboarding e nas Configurações do Cliente.",
           "route": "/cliente/onboarding/preferencias-de-contato-opcional",
           "title": "Preferências de contato (opcional)",
           "visualSource": "Controle · contrato visual vigente",
@@ -796,7 +796,8 @@
           "decisionRefs": [
             "DEC-CLI-001",
             "DEC-JOR-002",
-            "DEC-SOL-006"
+            "DEC-SOL-006",
+            "DEC-CLI-002"
           ]
         },
         "client_onboarding_complete": {
@@ -2275,12 +2276,12 @@
           "title": "Configurações",
           "route": "/cliente/configuracoes",
           "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
-          "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-NAV-001: Configurações como seção independente no menu. Perfis e áreas permite habilitar outro perfil; opções específicas aparecem conforme os perfis habilitados.\n- DEC-CFG-001: Alterações locais; Salvar somente quando houver mudanças; enviar campos modificados em uma requisição por salvamento.\n- DEC-NOT-001: Internas como canal principal; e-mail para eventos essenciais/obrigatórios; preferências para opcionais.\n- DEC-CFG-002: Usuário controla permissões opcionais e comunicações promocionais; avisos essenciais permanecem.",
+          "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-NAV-001: Configurações como seção independente no menu. Perfis e áreas permite habilitar outro perfil; opções específicas aparecem conforme os perfis habilitados.\n- DEC-CFG-001: Alterações locais; Salvar somente quando houver mudanças; enviar campos modificados em uma requisição por salvamento.\n- DEC-NOT-001: Internas como canal principal; e-mail para eventos essenciais/obrigatórios; preferências para opcionais.\n- DEC-CFG-002: Usuário controla permissões opcionais e comunicações promocionais; avisos essenciais permanecem.\n- DEC-CLI-002: contatos alternativos opcionais e períodos Manhã, Tarde, Noite com múltipla escolha.",
           "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
           "next": "Consultar a sequência selecionada.",
           "status": "Referência existente",
           "heading": "Configurações",
-          "notes": "Aprovação documental não implica implementação. Consultar critérios de aceite das decisões vinculadas; prévia e contrato visual podem exigir adequação.",
+          "notes": "Aprovação documental não implica implementação. Consultar critérios de aceite das decisões vinculadas; prévia e contrato visual podem exigir adequação. DEC-CLI-002 aprovada: cartões de canais e períodos opcionais, contatos alternativos de WhatsApp/e-mail com retorno ao dado da conta, privacidade até aceite bilateral. Aplicar composição no onboarding e nas Configurações do Cliente.",
           "visualSource": "Controle · contrato visual vigente",
           "visualStatus": "Definição visual vigente, independente do Protótipo em execução.",
           "transitions": [],
@@ -2306,7 +2307,8 @@
             "DEC-NAV-001",
             "DEC-CFG-001",
             "DEC-NOT-001",
-            "DEC-CFG-002"
+            "DEC-CFG-002",
+            "DEC-CLI-002"
           ]
         },
         "legal_document": {
@@ -5752,6 +5754,12 @@
           "title": "Composição e atualização do raio na Home Cliente",
           "status": "approved",
           "text": "Manter Início como title header, usar uma única introdução curta, remover visualmente os dois textos explicativos repetidos e separar melhor filtros, mapa e resultados. Aplicar imediatamente a seleção do raio aos resultados apresentados.\n\n- Preservar controles e ordem dos blocos da Home.\n- Raio inicial 10 km, opções 5, 10 e 20 km; indicador, contagem, mapa e lista devem refletir o raio escolhido.\n- Demais filtros preservam a ação Aplicar filtro.\n\n## Critérios de aceite\n- Conferir raio 5, 10 e 20 km, limpar filtros e estados da Home em larguras móvel, tablet e desktop.\n\nAprovação visual da composição não comprova homologação do Backend ou de dados reais."
+        },
+        {
+          "id": "DEC-VIS-J05-001",
+          "title": "Hierarquia existente da Home Advogado",
+          "status": "approved",
+          "text": "Reproduzir na rota /advogado a composição existente de lawyer_home: Início como título da Home; saudação, disponibilidade e resumo de Novas solicitações na main. A lista completa permanece em Atendimentos. Não tratar Novas solicitações como título da Home.\n\n- Preservar a distinção entre o título Início e a seção Novas solicitações.\n- Preservar os estados existentes de OAB validada Online ou Offline e OAB pendente.\n- Usar as mesmas APIs e regras vigentes para disponibilidade e solicitações.\n\n## Critérios de aceite\n- Conferir a Home em 390, 768 e 1440 px e nos estados OAB validada e pendente.\n- Confirmar navegação para detalhe e lista de Atendimentos.\n\nConfirmação da hierarquia já existente no protótipo; não presume homologação visual integral nem integração real aprovada."
         }
       ],
       "authority": {

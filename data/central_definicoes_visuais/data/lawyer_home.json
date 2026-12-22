@@ -5,6 +5,14 @@
   "rota": "/advogado/home",
   "situacao": "Referência existente",
   "descricao": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
+  "refinamento_20261221": {
+    "decisao": "DEC-VIS-J05-001",
+    "situacao": "composicao_existente_confirmada",
+    "titulo": "Início",
+    "main": ["saudação", "disponibilidade", "resumo de Novas solicitações", "acesso a Atendimentos"],
+    "estados": [0, 1, 2, 3],
+    "observacao": "O título da Home e a seção Novas solicitações têm papéis diferentes; preservar IDs e estados do contrato."
+  },
   "regra": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-OAB-002: Permitir Home Advogado, edição do perfil, validação/correção, configurações, contratação de planos e Área Estudante com plano ativo; bloquear visibilidade na busca, Online, criação/recebimento de atendimentos e criação/ingresso em escritório.\n- DEC-NAV-002: A Home inicial após o Login corresponde ao primeiro perfil cadastrado. Adicionar perfis, módulos ou mudar de área não altera a Home padrão.\n- DEC-NAV-003: O header identifica a área atual: Cliente em telas Cliente, Advogado em telas profissionais e Estudante em telas acadêmicas. Não usar Cliente + Advogado como subtítulo.\n- DEC-SOL-005: Contato prioritário primeiro, depois Consultoria; em cada grupo, mais antigas primeiro. Expiradas saem das pendências e permanecem no histórico.\n- DEC-BUS-004: Online representa disponibilidade profissional, não conexão do aplicativo. Exibir profissionais elegíveis Online e Offline; Offline impede novas solicitações, mas não interrompe atendimentos iniciados.\n- DEC-ARQ-005: Sessão simulada em memória; importação/exportação manual JSON de cenários fictícios; manter reinício de sessão.\n- DEC-ARQ-006: Aplicação React/Next única; Mock/API por configuração, contratos TypeScript comuns e integração progressiva por módulo.\n- DEC-ARQ-007: Aplicação Flutter única com repositórios simulados/reais e integração progressiva Firebase; estado atualiza só componentes afetados.\n- DEC-ARQ-008: HTML como referência visual e comportamental; IDs comuns, especificação central e motores independentes.",
   "proximo": "Consultar a sequência selecionada.",
   "consolidacao_visual": {

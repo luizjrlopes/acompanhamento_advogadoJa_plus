@@ -2710,8 +2710,68 @@
           "mock": {"status": "implementado", "nota": "Três advogados fictícios elegíveis distribuídos entre 2,5 e 18,7 km."},
           "backend": {"status": "preparado", "nota": "mapPoint com cinco casas decimais; MongoDB real não exercitado."}
         },
-        "validacao": ["Typecheck do frontend, teste de raio do Mock e validador estrutural V5 aprovados."],
-        "pendencias": ["Inspeção visual final em 390, 768 e 1440 px e homologação com Backend real."]
+        "validacao": ["Typecheck do frontend, teste de raio do Mock e validador estrutural V5 aprovados.", "Chrome com Pedro: raio de 10, 20 e 5 km atualizou imediatamente chip, contagem, cartões e pontos profissionais (1, 3 e 1).", "Visualizador V5 no Chrome: seleção de 5, 10 e 20 km no iframe atualizou indicador, contagem, cartões e pontos offline (4, 8 e 10).", "Inspeção em 768 e 1440 px: recuo do título corrigido e blocos alinhados; em 390 px, entrelinha relativa eliminou a sobreposição do título."],
+        "pendencias": ["Backend real não homologado."]
+      },
+      {
+        "id": "EVO-000026",
+        "data": "2026-12-21",
+        "titulo": "Suíte ampla do Mock alinhada aos contratos atuais",
+        "motivo": "Seis asserções legadas falhavam após inclusão de Caio e Helena e mudanças já aprovadas de onboarding e recuperação.",
+        "descricao": "Testes administrativos e de Render agora conferem a população inicial de cinco usuários. Fluxos de solicitação e avaliação completam os aceites versionados e preferências antes de consultar profissionais. Recuperação repetida confere resposta pública neutra sem duplicar operação.",
+        "decisoes": [],
+        "entidades": ["mock", "onboarding", "professionals", "recovery"],
+        "ambientes": {"mock": {"status": "testes_atualizados", "nota": "Sem alteração das regras ou rotas operacionais."}},
+        "validacao": ["npm test em aplicacoes/mock: 34 testes aprovados, 0 falhas."],
+        "pendencias": []
+      },
+      {
+        "id": "EVO-000027",
+        "data": "2026-12-21",
+        "titulo": "Auditoria inicial das mains no visualizador Frontend Universal",
+        "motivo": "O responsável solicitou auditar as mains antes de refinar o design e corrigir defeitos pontuais onde comprovados.",
+        "descricao": "Inventário estrutural das 39 rotas e 27 consumidores de MainContainer. Corrigidos na projeção V5 três gradientes importados como backgroundColor, a borda inferior do título e a repetição de rótulos em ChannelSelection; o conversor foi ajustado para preservar as correções. Nenhuma regra de negócio ou componente Next.js mudou.",
+        "decisoes": [],
+        "entidades": ["student_home", "student_course", "splash", "client_settings", "client_request_detail", "lawyer_analise_da_solicitacao", "main_container"],
+        "ambientes": {"v5_frontend": {"status": "corrigido", "nota": "Registros e conversor alinhados às fontes Next.js; auditoria registrada em projeto_17/documentacao/AUDITORIA_MAINS_FRONTEND_20261221.md."}},
+        "validacao": ["Chrome: destaque Estudante legível em 390, 768 e 1440 px; seleção de canais rotulada em Configurações a 390 e 768 px.", "Validador V5: 2.388 combinações sem avisos; testes de propagação, interface e mapa aprovados. O teste de mapa foi alinhado ao recorte vigente de 8 marcadores em 10 km e 10 em 20 km."],
+        "pendencias": ["Escolha visual para evitar o título repetido na Home Advogado; inspeção individual dos demais estados; homologação visual integral não presumida."]
+      },
+      {
+        "id": "EVO-000028",
+        "data": "2026-12-21",
+        "titulo": "Instalação PWA do frontend no celular",
+        "motivo": "O Chrome no Android indicou que não era possível instalar o site publicado; o frontend não entregava manifesto nem ícones PWA.",
+        "descricao": "O App Router passou a entregar manifesto com nome, escopo, modo independente e ícones PNG da marca em 192 e 512 px. O layout anuncia ícone para Apple. Publicação do frontend no Netlify concluída pelo commit cd47a50, preservando as demais alterações locais.",
+        "decisoes": [],
+        "entidades": ["frontend", "pwa"],
+        "ambientes": {"frontend": {"status": "publicado", "nota": "Netlify de produção em advogadoja-plus-frontend.netlify.app; nenhuma página ou dado autenticado é armazenado por service worker."}},
+        "validacao": ["Typecheck e build Next.js aprovados; rota /manifest.webmanifest gerada.", "Deploy Netlify pronto para cd47a50; HTML público referencia o manifesto; manifesto e três ícones PNG responderam HTTP 200."],
+        "pendencias": ["Instalação efetiva no aparelho Android do responsável ainda não confirmada."]
+      },
+      {
+        "id": "EVO-000029",
+        "data": "2026-12-22",
+        "titulo": "Ordem e campos do cadastro pessoal no Next.js",
+        "motivo": "O responsável observou Nome do meio após Sobrenome e campos redundantes de Distrito e Nacionalidade durante o cadastro.",
+        "descricao": "O formulário e a revisão mostram Nome, Nome do meio e Sobrenome nessa ordem; Distrito e Nacionalidade foram retirados da interface. País do endereço permanece para endereços brasileiros e internacionais, conforme escolha expressa do responsável. O backend continua aceitando campos opcionais legados.",
+        "decisoes": ["DEC-CAD-001", "DEC-CAD-006"],
+        "entidades": ["identification", "registration_review"],
+        "ambientes": {"frontend": {"status": "publicado", "nota": "Next.js publicado no Netlify pelo commit a751622; demais alterações locais preservadas."}},
+        "validacao": ["Typecheck e build Next.js aprovados.", "HTML local e público HTTP 200: Nome < Nome do meio < Sobrenome; Bairro e Cidade presentes; Distrito e Nacionalidade ausentes. Deploy Netlify pronto para a751622."],
+        "pendencias": []
+      },
+      {
+        "id": "EVO-000030",
+        "data": "2026-12-22",
+        "titulo": "Ícones sociais e acesso ao cadastro no Login",
+        "motivo": "O responsável pediu os símbolos de Google e Apple no lugar das frases longas e o link Criar uma conta abaixo da pergunta Ainda não tem conta?.",
+        "descricao": "A main do Login apresenta dois botões de símbolo lado a lado, com nomes acessíveis e ações preservadas. A pergunta e o link de cadastro ocupam linhas separadas. Os cinco estados da tela no contrato visual foram atualizados; as fontes e prévias dependentes foram sincronizadas.",
+        "decisoes": ["DEC-VIS-J01-001"],
+        "entidades": ["login"],
+        "ambientes": {"padroes_visuais": {"status": "atualizado"}, "definicoes_visuais": {"status": "atualizado"}, "controle": {"status": "atualizado"}, "prototipo": {"status": "atualizado"}, "frontend": {"status": "implementado_local"}},
+        "validacao": ["Typecheck Next.js aprovado.", "Frontend local verificado em 390, 768 e 1440 px: botões com nomes acessíveis, duas colunas e sem transbordamento horizontal.", "Gerador de compatibilidade V2 executado com sucesso."],
+        "pendencias": []
       }
     ]
   }

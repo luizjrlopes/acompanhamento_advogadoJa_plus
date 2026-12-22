@@ -794,7 +794,8 @@
         "controle": {
           "estado": "implementado",
           "evidencias": [
-            "AJ-J01-LAYOUT-01: controle/05_Revisao_Visual/visualizador_jornadas/data/"
+            "AJ-J01-LAYOUT-01: controle/05_Revisao_Visual/visualizador_jornadas/data/",
+            "2026-12-22: data/controle/02_Definicoes/data.json#login registra a ordem visual aprovada dos provedores e do cadastro."
           ],
           "pendencias": [
             "Homologação visual pelo responsável e equivalência Frontend + Mock pendentes."
@@ -803,7 +804,8 @@
         "central_padroes_visuais": {
           "estado": "implementado",
           "evidencias": [
-            "AJ-J01-LAYOUT-01: central_padroes_visuais/data.json#j01_macro_layout"
+            "AJ-J01-LAYOUT-01: central_padroes_visuais/data.json#j01_macro_layout",
+            "2026-12-22: data/central_padroes_visuais/data.json#login_social_e_cadastro_20261222."
           ],
           "pendencias": [
             "Homologação visual pelo responsável e equivalência Frontend + Mock pendentes."
@@ -939,7 +941,8 @@
         "central_definicoes_visuais": {
           "estado": "implementado",
           "evidencias": [
-            "AJ-J01-LAYOUT-01: central_definicoes_visuais/data/login.json"
+            "AJ-J01-LAYOUT-01: central_definicoes_visuais/data/login.json",
+            "2026-12-22: data/central_definicoes_visuais/data/login.json descreve símbolos e link em linha própria."
           ],
           "pendencias": [
             "Homologação visual pelo responsável."
@@ -948,7 +951,8 @@
         "prototipo": {
           "estado": "implementado",
           "evidencias": [
-            "AJ-J01-LAYOUT-01: prototipo/telas/compartilhadas/login.json"
+            "AJ-J01-LAYOUT-01: prototipo/telas/compartilhadas/login.json",
+            "2026-12-22: data/telas/compartilhadas/login.json sincroniza os cinco estados; data/validar.py aprovado."
           ],
           "pendencias": [
             "Homologação visual pelo responsável."
@@ -963,7 +967,8 @@
           "estado": "implementado",
           "evidencias": [
             "DEC-VIS-J01-001 · aplicacoes/nextjs/frontend/src/app/components/PublicPage.tsx · Margens de 18 px, largura fluida de até 640 px e card com padding incluído. Testes em 320, 390, 480, 675, 676, 699, 700, 720, 768 e 1280 px no Chromium.",
-            "central_execucao/evidencias/J01-login-criar-conta-desktop.png"
+            "central_execucao/evidencias/J01-login-criar-conta-desktop.png",
+            "2026-12-22: localhost:3000/entrar verificado em 390, 768 e 1440 px; ícones nomeados e sem transbordamento horizontal."
           ],
           "pendencias": [
             "Homologação visual pelo responsável."
@@ -2445,11 +2450,13 @@
         "escopo": "Introdução única, espaçamento entre blocos e sincronização do raio entre indicador, contagem, lista e mapa.",
         "evidencias": [
           "Frontend: mesmo resultado da API fornece os cartões e os pontos; raio aplicado imediatamente no seletor.",
+          "Chrome com Pedro: 10 km mostrou Carlos e 1 ponto profissional; 20 km mostrou Carlos, Caio e Helena e 3 pontos; 5 km voltou a Carlos e 1 ponto. O ponto do cliente permaneceu como referência.",
           "Mock: teste com 1 profissional em 10 km e 3 em 20 km, com coordenadas individuais coerentes com a distância.",
-          "Protótipo e V5: amostras de 12,1 e 18,7 km acrescentadas para conferir ampliação do raio."
+          "Protótipo e V5: amostras de 12,1 e 18,7 km acrescentadas para conferir ampliação do raio.",
+          "Visualizador local no iframe V5: 5, 10 e 20 km atualizaram imediatamente indicador, texto, cartões e pontos offline para 4, 8 e 10 profissionais.",
+          "Inspeção visual no Chrome em 768 e 1440 px: título introdutório inteiro, filtros e resultados alinhados após correção do recuo. Em 390 px, entrelinha proporcional corrigiu a quebra do título."
         ],
         "pendencias": [
-          "Conferência visual responsiva final pelo responsável.",
           "Homologação com Backend e MongoDB reais."
         ]
       },
@@ -4940,6 +4947,10 @@
     },
     "client_settings": {
       "titulo": "Configurações",
+      "auditoria_md_frontend_20261221": {
+        "evidencias": ["Visualizador Frontend Universal: ChannelSelection voltou a mostrar WhatsApp, Ligação e E-mail em 390 e 768 px; prévias de detalhe de solicitação reutilizam o componente."],
+        "pendencias": ["Demais estados e integração funcional não homologados por esta inspeção."]
+      },
       "jornadas": [
         "J04"
       ],
@@ -13673,6 +13684,10 @@
     },
     "student_home": {
       "titulo": "Home Estudante",
+      "auditoria_md_frontend_20261221": {
+        "evidencias": ["Visualizador Frontend Universal: gradiente do destaque recuperado conforme education.ts e texto legível em 390, 768 e 1440 px."],
+        "pendencias": ["Demais estados e equivalência pixel a pixel não homologados por esta inspeção."]
+      },
       "jornadas": [
         "J11"
       ],

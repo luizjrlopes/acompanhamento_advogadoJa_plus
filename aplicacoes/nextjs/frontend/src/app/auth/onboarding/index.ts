@@ -5,7 +5,7 @@ export type LegalStatus={role:string;accepted:boolean;documents:{terms:LegalDoc;
 export const clientOnboarding=async()=>(await api.get<{complete:boolean;location:Point|null}>('/v1/onboarding/client')).data;
 export const geocode=async(city:string,uf:string)=>(await api.post<Point>('/v1/onboarding/client/geocode',{city,uf})).data;
 export const saveLocation=async(point:Point)=>{await api.patch('/v1/location',{lat:point.lat,lon:point.lon,simulated:point.simulated===true})};
-export const saveContactPreferences=async(channels:string[],time:string)=>{await api.patch('/v1/preferences',{channels,time})};
+export const saveContactPreferences=async(value:{channels:string[];periods:string[];whatsappNumber:string;contactEmail:string;time:string})=>{await api.patch('/v1/preferences',value)};
 export const completeClient=async()=>{await api.post('/v1/onboarding/client/complete',{})};
 export const lawyerOnboarding=async()=>(await api.get<{submitted:boolean;validated:boolean;complete:boolean}>('/v1/onboarding/lawyer')).data;
 export const verifyOab=async(input:{number:string;uf:string;areas:string[]})=>{await api.post('/v1/verification/oab',input)};

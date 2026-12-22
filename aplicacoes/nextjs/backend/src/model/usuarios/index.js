@@ -29,6 +29,9 @@ const schema = new Schema(
     preferences: {
       channels: { type: [String], default: [] },
       time: { type: String, default: "" },
+      periods: { type: [String], default: [] },
+      whatsappNumber: { type: String, default: "" },
+      contactEmail: { type: String, default: "" },
       notifications: { type: Boolean, default: true },
       location: { type: Boolean, default: false },
       marketing: { type: Boolean, default: false },

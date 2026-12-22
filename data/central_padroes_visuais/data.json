@@ -129,6 +129,12 @@
           "children": []
         },
         {
+          "id": "login_social_e_cadastro_20261222",
+          "title": "Login — provedores e acesso ao cadastro",
+          "content": "Direção visual aprovada pelo responsável: abaixo do separador 'ou', mostrar Google e Apple como dois botões de símbolo, lado a lado, com mesma largura e área de toque de pelo menos 48 px. Cada botão mantém nome acessível 'Continuar com Google' ou 'Continuar com Apple', inclusive nos estados desabilitado e ocupado. Depois dos provedores, centralizar 'Ainda não tem conta?' em uma linha e 'Criar uma conta' na linha seguinte, como link para o cadastro. Preservar campos, recuperação, mensagens e regras de autenticação; o ajuste é de apresentação.",
+          "children": []
+        },
+        {
           "title": "Header e title header",
           "content": "Componentes referenciados: header, title_header. Configuração e visibilidade observadas por estado constam em Estrutura observada. DEC-NAV-003 somente se aplica conforme seu texto aprovado.",
           "children": []
@@ -691,6 +697,12 @@
       "title": "Preferências de contato (opcional)",
       "area": "client",
       "sections": [
+        {
+          "id": "dec_cli_002_visual",
+          "title": "Composição aprovada · contato do Cliente",
+          "content": "Main em card fluido: título 'Como prefere ser contatado?', explicação curta, três cartões selecionáveis para WhatsApp, Ligação e E-mail sem seleção inicial. Ao selecionar WhatsApp ou E-mail, exibir o dado da conta com opção 'Usar outro' e campo condicional; valor alternativo vazio usa o da conta. Seção 'Melhor período' com cartões Manhã, Tarde e Noite, seleção múltipla e opcional. Aviso curto de privacidade antes de Salvar e continuar, Agora não e Voltar. Campos, cartões e ações conservam espaçamento e área de toque do Layout B no celular e largura fluida no tablet e desktop. Não expor contato antes do aceite e autorização bilateral.",
+          "children": []
+        },
         {
           "title": "Fluxo vigente · DEC-CAD-009",
           "content": "As preferências são opcionais. Em seguida, apresentar os documentos do cliente antes da conclusão. As capturas anteriores à migração são históricas. Validação visual pendente."
@@ -2081,6 +2093,12 @@
       "area": "client",
       "sections": [
         {
+          "id": "dec_cli_002_settings",
+          "title": "Preferências editáveis",
+          "content": "Reutilizar os cartões de canais, contatos alternativos condicionais, períodos e aviso de privacidade do onboarding Cliente no bloco Preferências de contato das Configurações. Carregar os valores salvos, distinguir alteração pendente e preservar a ação Salvar preferências.",
+          "children": []
+        },
+        {
           "title": "Identificação",
           "content": "ID: client_settings. Área: client. Finalidade nos metadados do Controle: Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.\nJornadas e estados: J04: 0 (Configurações), 1 (Configurações · Menu aberto).\nFonte: data/dados/jornadas.json.\nTodos os estados declarados no Controle (a ocorrência nas jornadas está discriminada acima): [{\"id\": 0, \"nome\": \"Configurações\"}, {\"id\": 1, \"nome\": \"Configurações · Menu aberto\"}].",
           "children": []
@@ -2816,6 +2834,12 @@
       "title": "Home Advogado",
       "area": "lawyer",
       "sections": [
+        {
+          "id": "composicao_home_advogado_20261221",
+          "title": "Composição da Home Advogado",
+          "content": "Definição confirmada pelo responsável em 2026-12-21: a Home é Início. Usar a main existente de lawyer_home como referência: saudação, disponibilidade profissional e resumo de Novas solicitações, com acesso aos detalhes e à lista completa em Atendimentos. Novas solicitações é uma seção da Home, não o título da página. Preservar os estados OAB validada Online, OAB validada Offline, OAB pendente e sem notificações; no estado pendente, apresentar o encaminhamento para validação de OAB. Reutilizar a família ML-05 e os componentes compartilhados em mobile, tablet e desktop. A definição não aprova uma composição visual nova nem altera regras de negócio.",
+          "children": []
+        },
         {
           "title": "Identificação",
           "content": "ID: lawyer_home. Área: lawyer. Finalidade nos metadados do Controle: Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.\nJornadas e estados: J05: 0 (OAB validada · Online), 1 (OAB validada · Offline), 2 (OAB pendente · Acesso restrito), 3 (Sem notificações não lidas); J06: 0 (OAB validada · Online), 1 (OAB validada · Offline), 2 (OAB pendente · Acesso restrito), 3 (Sem notificações não lidas); J07: 0 (OAB validada · Online), 1 (OAB validada · Offline), 2 (OAB pendente · Acesso restrito), 3 (Sem notificações não lidas).\nFonte: data/dados/jornadas.json.\nTodos os estados declarados no Controle (a ocorrência nas jornadas está discriminada acima): [{\"id\": 0, \"nome\": \"OAB validada · Online\"}, {\"id\": 1, \"nome\": \"OAB validada · Offline\"}, {\"id\": 2, \"nome\": \"OAB pendente · Acesso restrito\"}, {\"id\": 3, \"nome\": \"Sem notificações não lidas\"}].",

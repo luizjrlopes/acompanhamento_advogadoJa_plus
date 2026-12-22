@@ -4304,28 +4304,63 @@
                                     ]
                                   },
                                   {
-                                    "id": "n22",
-                                    "type": "button",
+                                    "id": "social_providers",
+                                    "type": "row",
                                     "styleRefs": [
-                                      "style_25",
-                                      "j01_layout_n22"
+                                      "social_providers"
                                     ],
-                                    "text": "Continuar com Google",
-                                    "properties": {
-                                      "disabled": true
-                                    }
-                                  },
-                                  {
-                                    "id": "n23",
-                                    "type": "button",
-                                    "styleRefs": [
-                                      "style_25",
-                                      "j01_layout_n23"
-                                    ],
-                                    "text": "Continuar com Apple",
-                                    "properties": {
-                                      "disabled": true
-                                    }
+                                    "children": [
+                                      {
+                                        "id": "n22",
+                                        "type": "button",
+                                        "styleRefs": [
+                                          "style_25",
+                                          "j01_layout_n22"
+                                        ],
+                                        "properties": {
+                                          "disabled": true,
+                                          "accessibleName": "Continuar com Google"
+                                        },
+                                        "children": [
+                                          {
+                                            "id": "google_icon",
+                                            "type": "image",
+                                            "styleRefs": [
+                                              "social_icon"
+                                            ],
+                                            "properties": {
+                                              "source": "data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+R29vZ2xlPC90aXRsZT48cGF0aCBkPSJNMTIuNDggMTAuOTJ2My4yOGg3Ljg0Yy0uMjQgMS44NC0uODUzIDMuMTg3LTEuNzg3IDQuMTMzLTEuMTQ3IDEuMTQ3LTIuOTMzIDIuNC02LjA1MyAyLjQtNC44MjcgMC04LjYtMy44OTMtOC42LTguNzJzMy43NzMtOC43MiA4LjYtOC43MmMyLjYgMCA0LjUwNyAxLjAyNyA1LjkwNyAyLjM0N2wyLjMwNy0yLjMwN0MxOC43NDcgMS40NCAxNi4xMzMgMCAxMi40OCAwIDUuODY3IDAgLjMwNyA1LjM4Ny4zMDcgMTJzNS41NiAxMiAxMi4xNzMgMTJjMy41NzMgMCA2LjI2Ny0xLjE3MyA4LjM3My0zLjM2IDIuMTYtMi4xNiAyLjg0LTUuMjEzIDIuODQtNy42NjcgMC0uNzYtLjA1My0xLjQ2Ny0uMTczLTIuMDUzSDEyLjQ4eiIvPjwvc3ZnPg==",
+                                              "alt": ""
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "n23",
+                                        "type": "button",
+                                        "styleRefs": [
+                                          "style_25",
+                                          "j01_layout_n23"
+                                        ],
+                                        "properties": {
+                                          "disabled": true,
+                                          "accessibleName": "Continuar com Apple"
+                                        },
+                                        "children": [
+                                          {
+                                            "id": "apple_icon",
+                                            "type": "image",
+                                            "styleRefs": [
+                                              "social_icon"
+                                            ],
+                                            "properties": {
+                                              "source": "data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+QXBwbGU8L3RpdGxlPjxwYXRoIGQ9Ik0xMi4xNTIgNi44OTZjLS45NDggMC0yLjQxNS0xLjA3OC0zLjk2LTEuMDQtMi4wNC4wMjctMy45MSAxLjE4My00Ljk2MSAzLjAxNC0yLjExNyAzLjY3NS0uNTQ2IDkuMTAzIDEuNTE5IDEyLjA5IDEuMDEzIDEuNDU0IDIuMjA4IDMuMDkgMy43OTIgMy4wMzkgMS41Mi0uMDY1IDIuMDktLjk4NyAzLjkzNS0uOTg3IDEuODMxIDAgMi4zNS45ODcgMy45Ni45NDggMS42MzctLjAyNiAyLjY3Ni0xLjQ4IDMuNjc2LTIuOTQ4IDEuMTU2LTEuNjg4IDEuNjM2LTMuMzI1IDEuNjYyLTMuNDE1LS4wMzktLjAxMy0zLjE4Mi0xLjIyMS0zLjIyLTQuODU3LS4wMjYtMy4wNCAyLjQ4LTQuNDk0IDIuNTk3LTQuNTU5LTEuNDI5LTIuMDktMy42MjMtMi4zMjQtNC4zOS0yLjM3Ni0yLS4xNTYtMy42NzUgMS4wOS00LjYxIDEuMDl6TTE1LjUzIDMuODNjLjg0My0xLjAxMiAxLjQtMi40MjcgMS4yNDUtMy44My0xLjIwNy4wNTItMi42NjIuODA1LTMuNTMyIDEuODE4LS43OC44OTYtMS40NTQgMi4zMzgtMS4yNzMgMy43MTQgMS4zMzguMTA0IDIuNzE1LS42ODggMy41NTktMS43MDEiLz48L3N2Zz4=",
+                                              "alt": ""
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    ]
                                   },
                                   {
                                     "id": "n24",
@@ -4548,19 +4583,28 @@
               "style_25": {
                 "width": "100%",
                 "minHeight": 50,
-                "marginTop": 9,
+                "marginTop": 0,
                 "borderWidth": 1,
                 "borderColor": "#dbe3ee",
                 "borderRadius": 12,
                 "backgroundColor": "#ffffff",
                 "color": "#10233f",
-                "fontWeight": 800
+                "fontWeight": 800,
+                "minWidth": 0,
+                "columns": [
+                  "auto"
+                ],
+                "justifyItems": "center",
+                "alignItems": "center"
               },
               "style_26": {
                 "marginTop": 20,
                 "color": "#667085",
                 "textAlign": "center",
-                "fontSize": 13
+                "fontSize": 13,
+                "direction": "column",
+                "alignItems": "center",
+                "gap": 8
               },
               "style_27": {
                 "color": "#667085",
@@ -4572,7 +4616,8 @@
                 "fontWeight": 800,
                 "fontSize": 13,
                 "backgroundColor": "transparent",
-                "inline": true
+                "inline": true,
+                "textDecorationLine": "underline"
               },
               "style_29": {
                 "minHeight": 20,
@@ -4707,7 +4752,7 @@
                 "paddingRight": 12
               },
               "j01_layout_n26": {
-                "marginLeft": 4
+                "marginLeft": 0
               },
               "ux_v9_35": {
                 "fontSize": 24,
@@ -4724,6 +4769,17 @@
                 "minHeight": 44,
                 "fontSize": 16,
                 "maxWidth": "100%"
+              },
+              "social_providers": {
+                "width": "100%",
+                "gap": 12,
+                "marginTop": 9,
+                "alignItems": "center"
+              },
+              "social_icon": {
+                "width": 24,
+                "height": 24,
+                "objectFit": "contain"
               }
             }
           }
@@ -4943,28 +4999,63 @@
                                     ]
                                   },
                                   {
-                                    "id": "n22",
-                                    "type": "button",
+                                    "id": "social_providers",
+                                    "type": "row",
                                     "styleRefs": [
-                                      "style_25",
-                                      "j01_layout_n22"
+                                      "social_providers"
                                     ],
-                                    "text": "Continuar com Google",
-                                    "properties": {
-                                      "disabled": true
-                                    }
-                                  },
-                                  {
-                                    "id": "n23",
-                                    "type": "button",
-                                    "styleRefs": [
-                                      "style_25",
-                                      "j01_layout_n23"
-                                    ],
-                                    "text": "Continuar com Apple",
-                                    "properties": {
-                                      "disabled": true
-                                    }
+                                    "children": [
+                                      {
+                                        "id": "n22",
+                                        "type": "button",
+                                        "styleRefs": [
+                                          "style_25",
+                                          "j01_layout_n22"
+                                        ],
+                                        "properties": {
+                                          "disabled": true,
+                                          "accessibleName": "Continuar com Google"
+                                        },
+                                        "children": [
+                                          {
+                                            "id": "google_icon",
+                                            "type": "image",
+                                            "styleRefs": [
+                                              "social_icon"
+                                            ],
+                                            "properties": {
+                                              "source": "data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+R29vZ2xlPC90aXRsZT48cGF0aCBkPSJNMTIuNDggMTAuOTJ2My4yOGg3Ljg0Yy0uMjQgMS44NC0uODUzIDMuMTg3LTEuNzg3IDQuMTMzLTEuMTQ3IDEuMTQ3LTIuOTMzIDIuNC02LjA1MyAyLjQtNC44MjcgMC04LjYtMy44OTMtOC42LTguNzJzMy43NzMtOC43MiA4LjYtOC43MmMyLjYgMCA0LjUwNyAxLjAyNyA1LjkwNyAyLjM0N2wyLjMwNy0yLjMwN0MxOC43NDcgMS40NCAxNi4xMzMgMCAxMi40OCAwIDUuODY3IDAgLjMwNyA1LjM4Ny4zMDcgMTJzNS41NiAxMiAxMi4xNzMgMTJjMy41NzMgMCA2LjI2Ny0xLjE3MyA4LjM3My0zLjM2IDIuMTYtMi4xNiAyLjg0LTUuMjEzIDIuODQtNy42NjcgMC0uNzYtLjA1My0xLjQ2Ny0uMTczLTIuMDUzSDEyLjQ4eiIvPjwvc3ZnPg==",
+                                              "alt": ""
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "n23",
+                                        "type": "button",
+                                        "styleRefs": [
+                                          "style_25",
+                                          "j01_layout_n23"
+                                        ],
+                                        "properties": {
+                                          "disabled": true,
+                                          "accessibleName": "Continuar com Apple"
+                                        },
+                                        "children": [
+                                          {
+                                            "id": "apple_icon",
+                                            "type": "image",
+                                            "styleRefs": [
+                                              "social_icon"
+                                            ],
+                                            "properties": {
+                                              "source": "data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+QXBwbGU8L3RpdGxlPjxwYXRoIGQ9Ik0xMi4xNTIgNi44OTZjLS45NDggMC0yLjQxNS0xLjA3OC0zLjk2LTEuMDQtMi4wNC4wMjctMy45MSAxLjE4My00Ljk2MSAzLjAxNC0yLjExNyAzLjY3NS0uNTQ2IDkuMTAzIDEuNTE5IDEyLjA5IDEuMDEzIDEuNDU0IDIuMjA4IDMuMDkgMy43OTIgMy4wMzkgMS41Mi0uMDY1IDIuMDktLjk4NyAzLjkzNS0uOTg3IDEuODMxIDAgMi4zNS45ODcgMy45Ni45NDggMS42MzctLjAyNiAyLjY3Ni0xLjQ4IDMuNjc2LTIuOTQ4IDEuMTU2LTEuNjg4IDEuNjM2LTMuMzI1IDEuNjYyLTMuNDE1LS4wMzktLjAxMy0zLjE4Mi0xLjIyMS0zLjIyLTQuODU3LS4wMjYtMy4wNCAyLjQ4LTQuNDk0IDIuNTk3LTQuNTU5LTEuNDI5LTIuMDktMy42MjMtMi4zMjQtNC4zOS0yLjM3Ni0yLS4xNTYtMy42NzUgMS4wOS00LjYxIDEuMDl6TTE1LjUzIDMuODNjLjg0My0xLjAxMiAxLjQtMi40MjcgMS4yNDUtMy44My0xLjIwNy4wNTItMi42NjIuODA1LTMuNTMyIDEuODE4LS43OC44OTYtMS40NTQgMi4zMzgtMS4yNzMgMy43MTQgMS4zMzguMTA0IDIuNzE1LS42ODggMy41NTktMS43MDEiLz48L3N2Zz4=",
+                                              "alt": ""
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    ]
                                   },
                                   {
                                     "id": "n24",
@@ -5201,19 +5292,28 @@
               "style_25": {
                 "width": "100%",
                 "minHeight": 50,
-                "marginTop": 9,
+                "marginTop": 0,
                 "borderWidth": 1,
                 "borderColor": "#dbe3ee",
                 "borderRadius": 12,
                 "backgroundColor": "#ffffff",
                 "color": "#10233f",
-                "fontWeight": 800
+                "fontWeight": 800,
+                "minWidth": 0,
+                "columns": [
+                  "auto"
+                ],
+                "justifyItems": "center",
+                "alignItems": "center"
               },
               "style_26": {
                 "marginTop": 20,
                 "color": "#667085",
                 "textAlign": "center",
-                "fontSize": 13
+                "fontSize": 13,
+                "direction": "column",
+                "alignItems": "center",
+                "gap": 8
               },
               "style_27": {
                 "color": "#667085",
@@ -5225,7 +5325,8 @@
                 "fontWeight": 800,
                 "fontSize": 13,
                 "backgroundColor": "transparent",
-                "inline": true
+                "inline": true,
+                "textDecorationLine": "underline"
               },
               "style_29": {
                 "minHeight": 20,
@@ -5360,7 +5461,7 @@
                 "paddingRight": 12
               },
               "j01_layout_n26": {
-                "marginLeft": 4
+                "marginLeft": 0
               },
               "ux_v9_35": {
                 "fontSize": 24,
@@ -5377,6 +5478,17 @@
                 "minHeight": 44,
                 "fontSize": 16,
                 "maxWidth": "100%"
+              },
+              "social_providers": {
+                "width": "100%",
+                "gap": 12,
+                "marginTop": 9,
+                "alignItems": "center"
+              },
+              "social_icon": {
+                "width": 24,
+                "height": 24,
+                "objectFit": "contain"
               }
             }
           }
@@ -5596,28 +5708,63 @@
                                     ]
                                   },
                                   {
-                                    "id": "n22",
-                                    "type": "button",
+                                    "id": "social_providers",
+                                    "type": "row",
                                     "styleRefs": [
-                                      "style_25",
-                                      "j01_layout_n22"
+                                      "social_providers"
                                     ],
-                                    "text": "Continuar com Google",
-                                    "properties": {
-                                      "disabled": true
-                                    }
-                                  },
-                                  {
-                                    "id": "n23",
-                                    "type": "button",
-                                    "styleRefs": [
-                                      "style_25",
-                                      "j01_layout_n23"
-                                    ],
-                                    "text": "Continuar com Apple",
-                                    "properties": {
-                                      "disabled": true
-                                    }
+                                    "children": [
+                                      {
+                                        "id": "n22",
+                                        "type": "button",
+                                        "styleRefs": [
+                                          "style_25",
+                                          "j01_layout_n22"
+                                        ],
+                                        "properties": {
+                                          "disabled": true,
+                                          "accessibleName": "Continuar com Google"
+                                        },
+                                        "children": [
+                                          {
+                                            "id": "google_icon",
+                                            "type": "image",
+                                            "styleRefs": [
+                                              "social_icon"
+                                            ],
+                                            "properties": {
+                                              "source": "data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+R29vZ2xlPC90aXRsZT48cGF0aCBkPSJNMTIuNDggMTAuOTJ2My4yOGg3Ljg0Yy0uMjQgMS44NC0uODUzIDMuMTg3LTEuNzg3IDQuMTMzLTEuMTQ3IDEuMTQ3LTIuOTMzIDIuNC02LjA1MyAyLjQtNC44MjcgMC04LjYtMy44OTMtOC42LTguNzJzMy43NzMtOC43MiA4LjYtOC43MmMyLjYgMCA0LjUwNyAxLjAyNyA1LjkwNyAyLjM0N2wyLjMwNy0yLjMwN0MxOC43NDcgMS40NCAxNi4xMzMgMCAxMi40OCAwIDUuODY3IDAgLjMwNyA1LjM4Ny4zMDcgMTJzNS41NiAxMiAxMi4xNzMgMTJjMy41NzMgMCA2LjI2Ny0xLjE3MyA4LjM3My0zLjM2IDIuMTYtMi4xNiAyLjg0LTUuMjEzIDIuODQtNy42NjcgMC0uNzYtLjA1My0xLjQ2Ny0uMTczLTIuMDUzSDEyLjQ4eiIvPjwvc3ZnPg==",
+                                              "alt": ""
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "n23",
+                                        "type": "button",
+                                        "styleRefs": [
+                                          "style_25",
+                                          "j01_layout_n23"
+                                        ],
+                                        "properties": {
+                                          "disabled": true,
+                                          "accessibleName": "Continuar com Apple"
+                                        },
+                                        "children": [
+                                          {
+                                            "id": "apple_icon",
+                                            "type": "image",
+                                            "styleRefs": [
+                                              "social_icon"
+                                            ],
+                                            "properties": {
+                                              "source": "data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+QXBwbGU8L3RpdGxlPjxwYXRoIGQ9Ik0xMi4xNTIgNi44OTZjLS45NDggMC0yLjQxNS0xLjA3OC0zLjk2LTEuMDQtMi4wNC4wMjctMy45MSAxLjE4My00Ljk2MSAzLjAxNC0yLjExNyAzLjY3NS0uNTQ2IDkuMTAzIDEuNTE5IDEyLjA5IDEuMDEzIDEuNDU0IDIuMjA4IDMuMDkgMy43OTIgMy4wMzkgMS41Mi0uMDY1IDIuMDktLjk4NyAzLjkzNS0uOTg3IDEuODMxIDAgMi4zNS45ODcgMy45Ni45NDggMS42MzctLjAyNiAyLjY3Ni0xLjQ4IDMuNjc2LTIuOTQ4IDEuMTU2LTEuNjg4IDEuNjM2LTMuMzI1IDEuNjYyLTMuNDE1LS4wMzktLjAxMy0zLjE4Mi0xLjIyMS0zLjIyLTQuODU3LS4wMjYtMy4wNCAyLjQ4LTQuNDk0IDIuNTk3LTQuNTU5LTEuNDI5LTIuMDktMy42MjMtMi4zMjQtNC4zOS0yLjM3Ni0yLS4xNTYtMy42NzUgMS4wOS00LjYxIDEuMDl6TTE1LjUzIDMuODNjLjg0My0xLjAxMiAxLjQtMi40MjcgMS4yNDUtMy44My0xLjIwNy4wNTItMi42NjIuODA1LTMuNTMyIDEuODE4LS43OC44OTYtMS40NTQgMi4zMzgtMS4yNzMgMy43MTQgMS4zMzguMTA0IDIuNzE1LS42ODggMy41NTktMS43MDEiLz48L3N2Zz4=",
+                                              "alt": ""
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    ]
                                   },
                                   {
                                     "id": "n24",
@@ -5862,19 +6009,28 @@
               "style_25": {
                 "width": "100%",
                 "minHeight": 50,
-                "marginTop": 9,
+                "marginTop": 0,
                 "borderWidth": 1,
                 "borderColor": "#dbe3ee",
                 "borderRadius": 12,
                 "backgroundColor": "#ffffff",
                 "color": "#10233f",
-                "fontWeight": 800
+                "fontWeight": 800,
+                "minWidth": 0,
+                "columns": [
+                  "auto"
+                ],
+                "justifyItems": "center",
+                "alignItems": "center"
               },
               "style_26": {
                 "marginTop": 20,
                 "color": "#667085",
                 "textAlign": "center",
-                "fontSize": 13
+                "fontSize": 13,
+                "direction": "column",
+                "alignItems": "center",
+                "gap": 8
               },
               "style_27": {
                 "color": "#667085",
@@ -5886,7 +6042,8 @@
                 "fontWeight": 800,
                 "fontSize": 13,
                 "backgroundColor": "transparent",
-                "inline": true
+                "inline": true,
+                "textDecorationLine": "underline"
               },
               "style_29": {
                 "minHeight": 20,
@@ -6021,7 +6178,7 @@
                 "paddingRight": 12
               },
               "j01_layout_n26": {
-                "marginLeft": 4
+                "marginLeft": 0
               },
               "ux_v9_35": {
                 "fontSize": 24,
@@ -6038,6 +6195,17 @@
                 "minHeight": 44,
                 "fontSize": 16,
                 "maxWidth": "100%"
+              },
+              "social_providers": {
+                "width": "100%",
+                "gap": 12,
+                "marginTop": 9,
+                "alignItems": "center"
+              },
+              "social_icon": {
+                "width": 24,
+                "height": 24,
+                "objectFit": "contain"
               }
             }
           }
@@ -6257,28 +6425,63 @@
                                     ]
                                   },
                                   {
-                                    "id": "n22",
-                                    "type": "button",
+                                    "id": "social_providers",
+                                    "type": "row",
                                     "styleRefs": [
-                                      "style_25",
-                                      "j01_layout_n22"
+                                      "social_providers"
                                     ],
-                                    "text": "Continuar com Google",
-                                    "properties": {
-                                      "disabled": true
-                                    }
-                                  },
-                                  {
-                                    "id": "n23",
-                                    "type": "button",
-                                    "styleRefs": [
-                                      "style_25",
-                                      "j01_layout_n23"
-                                    ],
-                                    "text": "Continuar com Apple",
-                                    "properties": {
-                                      "disabled": true
-                                    }
+                                    "children": [
+                                      {
+                                        "id": "n22",
+                                        "type": "button",
+                                        "styleRefs": [
+                                          "style_25",
+                                          "j01_layout_n22"
+                                        ],
+                                        "properties": {
+                                          "disabled": true,
+                                          "accessibleName": "Continuar com Google"
+                                        },
+                                        "children": [
+                                          {
+                                            "id": "google_icon",
+                                            "type": "image",
+                                            "styleRefs": [
+                                              "social_icon"
+                                            ],
+                                            "properties": {
+                                              "source": "data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+R29vZ2xlPC90aXRsZT48cGF0aCBkPSJNMTIuNDggMTAuOTJ2My4yOGg3Ljg0Yy0uMjQgMS44NC0uODUzIDMuMTg3LTEuNzg3IDQuMTMzLTEuMTQ3IDEuMTQ3LTIuOTMzIDIuNC02LjA1MyAyLjQtNC44MjcgMC04LjYtMy44OTMtOC42LTguNzJzMy43NzMtOC43MiA4LjYtOC43MmMyLjYgMCA0LjUwNyAxLjAyNyA1LjkwNyAyLjM0N2wyLjMwNy0yLjMwN0MxOC43NDcgMS40NCAxNi4xMzMgMCAxMi40OCAwIDUuODY3IDAgLjMwNyA1LjM4Ny4zMDcgMTJzNS41NiAxMiAxMi4xNzMgMTJjMy41NzMgMCA2LjI2Ny0xLjE3MyA4LjM3My0zLjM2IDIuMTYtMi4xNiAyLjg0LTUuMjEzIDIuODQtNy42NjcgMC0uNzYtLjA1My0xLjQ2Ny0uMTczLTIuMDUzSDEyLjQ4eiIvPjwvc3ZnPg==",
+                                              "alt": ""
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "n23",
+                                        "type": "button",
+                                        "styleRefs": [
+                                          "style_25",
+                                          "j01_layout_n23"
+                                        ],
+                                        "properties": {
+                                          "disabled": true,
+                                          "accessibleName": "Continuar com Apple"
+                                        },
+                                        "children": [
+                                          {
+                                            "id": "apple_icon",
+                                            "type": "image",
+                                            "styleRefs": [
+                                              "social_icon"
+                                            ],
+                                            "properties": {
+                                              "source": "data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+QXBwbGU8L3RpdGxlPjxwYXRoIGQ9Ik0xMi4xNTIgNi44OTZjLS45NDggMC0yLjQxNS0xLjA3OC0zLjk2LTEuMDQtMi4wNC4wMjctMy45MSAxLjE4My00Ljk2MSAzLjAxNC0yLjExNyAzLjY3NS0uNTQ2IDkuMTAzIDEuNTE5IDEyLjA5IDEuMDEzIDEuNDU0IDIuMjA4IDMuMDkgMy43OTIgMy4wMzkgMS41Mi0uMDY1IDIuMDktLjk4NyAzLjkzNS0uOTg3IDEuODMxIDAgMi4zNS45ODcgMy45Ni45NDggMS42MzctLjAyNiAyLjY3Ni0xLjQ4IDMuNjc2LTIuOTQ4IDEuMTU2LTEuNjg4IDEuNjM2LTMuMzI1IDEuNjYyLTMuNDE1LS4wMzktLjAxMy0zLjE4Mi0xLjIyMS0zLjIyLTQuODU3LS4wMjYtMy4wNCAyLjQ4LTQuNDk0IDIuNTk3LTQuNTU5LTEuNDI5LTIuMDktMy42MjMtMi4zMjQtNC4zOS0yLjM3Ni0yLS4xNTYtMy42NzUgMS4wOS00LjYxIDEuMDl6TTE1LjUzIDMuODNjLjg0My0xLjAxMiAxLjQtMi40MjcgMS4yNDUtMy44My0xLjIwNy4wNTItMi42NjIuODA1LTMuNTMyIDEuODE4LS43OC44OTYtMS40NTQgMi4zMzgtMS4yNzMgMy43MTQgMS4zMzguMTA0IDIuNzE1LS42ODggMy41NTktMS43MDEiLz48L3N2Zz4=",
+                                              "alt": ""
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    ]
                                   },
                                   {
                                     "id": "n24",
@@ -6523,19 +6726,28 @@
               "style_25": {
                 "width": "100%",
                 "minHeight": 50,
-                "marginTop": 9,
+                "marginTop": 0,
                 "borderWidth": 1,
                 "borderColor": "#dbe3ee",
                 "borderRadius": 12,
                 "backgroundColor": "#ffffff",
                 "color": "#10233f",
-                "fontWeight": 800
+                "fontWeight": 800,
+                "minWidth": 0,
+                "columns": [
+                  "auto"
+                ],
+                "justifyItems": "center",
+                "alignItems": "center"
               },
               "style_26": {
                 "marginTop": 20,
                 "color": "#667085",
                 "textAlign": "center",
-                "fontSize": 13
+                "fontSize": 13,
+                "direction": "column",
+                "alignItems": "center",
+                "gap": 8
               },
               "style_27": {
                 "color": "#667085",
@@ -6547,7 +6759,8 @@
                 "fontWeight": 800,
                 "fontSize": 13,
                 "backgroundColor": "transparent",
-                "inline": true
+                "inline": true,
+                "textDecorationLine": "underline"
               },
               "style_29": {
                 "minHeight": 20,
@@ -6682,7 +6895,7 @@
                 "paddingRight": 12
               },
               "j01_layout_n26": {
-                "marginLeft": 4
+                "marginLeft": 0
               },
               "ux_v9_35": {
                 "fontSize": 24,
@@ -6699,6 +6912,17 @@
                 "minHeight": 44,
                 "fontSize": 16,
                 "maxWidth": "100%"
+              },
+              "social_providers": {
+                "width": "100%",
+                "gap": 12,
+                "marginTop": 9,
+                "alignItems": "center"
+              },
+              "social_icon": {
+                "width": 24,
+                "height": 24,
+                "objectFit": "contain"
               }
             }
           }
@@ -6918,28 +7142,63 @@
                                     ]
                                   },
                                   {
-                                    "id": "n22",
-                                    "type": "button",
+                                    "id": "social_providers",
+                                    "type": "row",
                                     "styleRefs": [
-                                      "style_25",
-                                      "j01_layout_n22"
+                                      "social_providers"
                                     ],
-                                    "text": "Continuar com Google",
-                                    "properties": {
-                                      "disabled": true
-                                    }
-                                  },
-                                  {
-                                    "id": "n23",
-                                    "type": "button",
-                                    "styleRefs": [
-                                      "style_25",
-                                      "j01_layout_n23"
-                                    ],
-                                    "text": "Continuar com Apple",
-                                    "properties": {
-                                      "disabled": true
-                                    }
+                                    "children": [
+                                      {
+                                        "id": "n22",
+                                        "type": "button",
+                                        "styleRefs": [
+                                          "style_25",
+                                          "j01_layout_n22"
+                                        ],
+                                        "properties": {
+                                          "disabled": true,
+                                          "accessibleName": "Continuar com Google"
+                                        },
+                                        "children": [
+                                          {
+                                            "id": "google_icon",
+                                            "type": "image",
+                                            "styleRefs": [
+                                              "social_icon"
+                                            ],
+                                            "properties": {
+                                              "source": "data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+R29vZ2xlPC90aXRsZT48cGF0aCBkPSJNMTIuNDggMTAuOTJ2My4yOGg3Ljg0Yy0uMjQgMS44NC0uODUzIDMuMTg3LTEuNzg3IDQuMTMzLTEuMTQ3IDEuMTQ3LTIuOTMzIDIuNC02LjA1MyAyLjQtNC44MjcgMC04LjYtMy44OTMtOC42LTguNzJzMy43NzMtOC43MiA4LjYtOC43MmMyLjYgMCA0LjUwNyAxLjAyNyA1LjkwNyAyLjM0N2wyLjMwNy0yLjMwN0MxOC43NDcgMS40NCAxNi4xMzMgMCAxMi40OCAwIDUuODY3IDAgLjMwNyA1LjM4Ny4zMDcgMTJzNS41NiAxMiAxMi4xNzMgMTJjMy41NzMgMCA2LjI2Ny0xLjE3MyA4LjM3My0zLjM2IDIuMTYtMi4xNiAyLjg0LTUuMjEzIDIuODQtNy42NjcgMC0uNzYtLjA1My0xLjQ2Ny0uMTczLTIuMDUzSDEyLjQ4eiIvPjwvc3ZnPg==",
+                                              "alt": ""
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "n23",
+                                        "type": "button",
+                                        "styleRefs": [
+                                          "style_25",
+                                          "j01_layout_n23"
+                                        ],
+                                        "properties": {
+                                          "disabled": true,
+                                          "accessibleName": "Continuar com Apple"
+                                        },
+                                        "children": [
+                                          {
+                                            "id": "apple_icon",
+                                            "type": "image",
+                                            "styleRefs": [
+                                              "social_icon"
+                                            ],
+                                            "properties": {
+                                              "source": "data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+QXBwbGU8L3RpdGxlPjxwYXRoIGQ9Ik0xMi4xNTIgNi44OTZjLS45NDggMC0yLjQxNS0xLjA3OC0zLjk2LTEuMDQtMi4wNC4wMjctMy45MSAxLjE4My00Ljk2MSAzLjAxNC0yLjExNyAzLjY3NS0uNTQ2IDkuMTAzIDEuNTE5IDEyLjA5IDEuMDEzIDEuNDU0IDIuMjA4IDMuMDkgMy43OTIgMy4wMzkgMS41Mi0uMDY1IDIuMDktLjk4NyAzLjkzNS0uOTg3IDEuODMxIDAgMi4zNS45ODcgMy45Ni45NDggMS42MzctLjAyNiAyLjY3Ni0xLjQ4IDMuNjc2LTIuOTQ4IDEuMTU2LTEuNjg4IDEuNjM2LTMuMzI1IDEuNjYyLTMuNDE1LS4wMzktLjAxMy0zLjE4Mi0xLjIyMS0zLjIyLTQuODU3LS4wMjYtMy4wNCAyLjQ4LTQuNDk0IDIuNTk3LTQuNTU5LTEuNDI5LTIuMDktMy42MjMtMi4zMjQtNC4zOS0yLjM3Ni0yLS4xNTYtMy42NzUgMS4wOS00LjYxIDEuMDl6TTE1LjUzIDMuODNjLjg0My0xLjAxMiAxLjQtMi40MjcgMS4yNDUtMy44My0xLjIwNy4wNTItMi42NjIuODA1LTMuNTMyIDEuODE4LS43OC44OTYtMS40NTQgMi4zMzgtMS4yNzMgMy43MTQgMS4zMzguMTA0IDIuNzE1LS42ODggMy41NTktMS43MDEiLz48L3N2Zz4=",
+                                              "alt": ""
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    ]
                                   },
                                   {
                                     "id": "n24",
@@ -7184,19 +7443,28 @@
               "style_25": {
                 "width": "100%",
                 "minHeight": 50,
-                "marginTop": 9,
+                "marginTop": 0,
                 "borderWidth": 1,
                 "borderColor": "#dbe3ee",
                 "borderRadius": 12,
                 "backgroundColor": "#ffffff",
                 "color": "#10233f",
-                "fontWeight": 800
+                "fontWeight": 800,
+                "minWidth": 0,
+                "columns": [
+                  "auto"
+                ],
+                "justifyItems": "center",
+                "alignItems": "center"
               },
               "style_26": {
                 "marginTop": 20,
                 "color": "#667085",
                 "textAlign": "center",
-                "fontSize": 13
+                "fontSize": 13,
+                "direction": "column",
+                "alignItems": "center",
+                "gap": 8
               },
               "style_27": {
                 "color": "#667085",
@@ -7208,7 +7476,8 @@
                 "fontWeight": 800,
                 "fontSize": 13,
                 "backgroundColor": "transparent",
-                "inline": true
+                "inline": true,
+                "textDecorationLine": "underline"
               },
               "style_29": {
                 "minHeight": 20,
@@ -7343,7 +7612,7 @@
                 "paddingRight": 12
               },
               "j01_layout_n26": {
-                "marginLeft": 4
+                "marginLeft": 0
               },
               "ux_v9_35": {
                 "fontSize": 24,
@@ -7360,6 +7629,17 @@
                 "minHeight": 44,
                 "fontSize": 16,
                 "maxWidth": "100%"
+              },
+              "social_providers": {
+                "width": "100%",
+                "gap": 12,
+                "marginTop": 9,
+                "alignItems": "center"
+              },
+              "social_icon": {
+                "width": 24,
+                "height": 24,
+                "objectFit": "contain"
               }
             }
           }

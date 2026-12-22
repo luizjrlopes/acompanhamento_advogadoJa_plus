@@ -10,6 +10,14 @@ import {identityGateway} from '@/app/auth/usuarios';
 import {useAsyncAction} from '@/app/hooks/useAsyncAction';
 import {useResendCountdown} from '@/app/hooks/useResendCountdown';
 import {useRegistrationDraft} from '@/app/store/RegistrationDraft';
+import styled from 'styled-components';
+
+const SocialRow=styled.div`display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;`;
+const SocialButton=styled(Secondary)`display:grid;place-items:center;min-height:54px;padding:12px;`;
+const BrandMark=styled.img`display:block;width:24px;height:24px;`;
+const SignUp=styled.div`display:grid;justify-items:center;gap:8px;margin-top:8px;text-align:center;font-size:14px;
+  a{font-weight:700;color:var(--navy);text-decoration:underline;}
+`;
 
 export default function Main(){
   const router=useRouter();
@@ -65,8 +73,10 @@ export default function Main(){
     {message&&<p role="status">{message}</p>}
     {action.error&&<Notice role="alert">{action.error}</Notice>}
     <p>ou</p>
-    <Secondary disabled={action.busy} onClick={()=>void social('google')}>Continuar com Google</Secondary>
-    <Secondary disabled={action.busy} onClick={()=>void social('apple')}>Continuar com Apple</Secondary>
-    <p>Ainda não tem conta? <Link href="/cadastro/tipo-conta">Criar uma conta</Link></p>
+    <SocialRow>
+      <SocialButton type="button" aria-label="Continuar com Google" title="Continuar com Google" disabled={action.busy} onClick={()=>void social('google')}><BrandMark src="/brands/google.svg" alt=""/></SocialButton>
+      <SocialButton type="button" aria-label="Continuar com Apple" title="Continuar com Apple" disabled={action.busy} onClick={()=>void social('apple')}><BrandMark src="/brands/apple.svg" alt=""/></SocialButton>
+    </SocialRow>
+    <SignUp><span>Ainda não tem conta?</span><Link href="/cadastro/tipo-conta">Criar uma conta</Link></SignUp>
   </Card></PublicPage>;
 }

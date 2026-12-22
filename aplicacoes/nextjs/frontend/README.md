@@ -34,3 +34,19 @@ Estudante é uma área liberada por plano ativo para contas Cliente ou Advogado.
 ## Home Cliente · DEC-VIS-J03-001
 
 A Home mantém `Início` como title header e apresenta uma introdução curta antes dos filtros. O seletor de raio aplica 5, 10 ou 20 km imediatamente; o indicador de filtros aplicados, a consulta de profissionais e o círculo do mapa recebem o mesmo valor. A lista e os marcadores são derivados da mesma resposta da API, com `mapPoint` por profissional. Tipo, área e disponibilidade continuam usando `Aplicar filtro`. A composição segue os padrões compartilhados de Home e foi aprovada pelo responsável; a equivalência visual final ainda requer conferência.
+
+## Home Advogado · DEC-VIS-J05-001
+
+`/advogado` apresenta `Início` como título. A main segue a estrutura já existente de `lawyer_home`: saudação, disponibilidade Online ou Offline e resumo de até três solicitações pendentes com acesso aos detalhes. A lista completa permanece em `/advogado/atendimentos`. O estado de OAB não validada encaminha para Dados profissionais. A prévia do Markdown usa dados demonstrativos; o Next.js consulta as APIs normais de verificação, disponibilidade e solicitações.
+
+## Instalação no celular
+
+O frontend oferece um manifesto PWA em `/manifest.webmanifest` e ícones PNG em `/pwa/`, gerados a partir do símbolo existente da marca por `node scripts/generate-pwa-icons.cjs`. Em um domínio HTTPS, o Chrome pode oferecer a instalação na tela inicial com o nome AdvogadoJá Plus e abrir o frontend em modo independente. A instalação não altera a necessidade de rede e autenticação para os fluxos do produto; não há cache de páginas ou dados protegidos em service worker.
+
+## Cadastro pessoal · campos exibidos
+
+A identificação apresenta Nome, Nome do meio opcional e Sobrenome nessa ordem. O endereço apresenta País, CEP ou código postal, logradouro, número, complemento, Bairro, Cidade e UF ou região. Distrito e Nacionalidade não são perguntados no cadastro nem exibidos na revisão. O país permanece no formulário para selecionar as regras de endereço brasileiro ou internacional; a API continua aceitando registros antigos com campos opcionais adicionais.
+
+## Login · provedores e cadastro
+
+Após o separador “ou”, Google e Apple aparecem como dois botões de símbolo lado a lado. Os nomes acessíveis continuam “Continuar com Google” e “Continuar com Apple”; as ações existentes permanecem ligadas aos mesmos provedores. “Criar uma conta” ocupa uma linha própria abaixo de “Ainda não tem conta?”.

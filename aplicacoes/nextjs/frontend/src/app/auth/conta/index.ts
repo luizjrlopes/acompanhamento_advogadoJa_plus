@@ -1,5 +1,6 @@
 export type Channel='WhatsApp'|'Ligação'|'E-mail';
-export type Preferences={channels:Channel[];time:string;notifications:boolean;location:boolean;marketing:boolean};
+export type ContactPeriod='Manhã'|'Tarde'|'Noite';
+export type Preferences={channels:Channel[];time:string;periods?:ContactPeriod[];whatsappNumber?:string;contactEmail?:string;notifications:boolean;location:boolean;marketing:boolean};
 export type Day={active:boolean;start:string;end:string};
 export type Profile={name:string;email:string;phone:string;birthday?:string;reviewPending?:boolean};
 export type Notification={id:string;title:string;message:string;read:boolean;createdAt:string;destination?:string};
