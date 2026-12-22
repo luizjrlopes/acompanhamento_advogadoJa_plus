@@ -2998,6 +2998,40 @@
         "pendencias": [
           "Homologação visual final em demais tamanhos e com Backend/MongoDB reais."
         ]
+      },
+      {
+        "id": "EVO-000033",
+        "data": "2026-12-22",
+        "titulo": "Consistência das etapas do onboarding Cliente",
+        "motivo": "Responsável apontou que o contador de etapa só aparecia na main de contato.",
+        "descricao": "Remove a legenda Etapa 2 de 3 da main de contato no Frontend, protótipo e prévia visual. As demais etapas já não exibiam contador.",
+        "decisoes": [
+          "DEC-CLI-002"
+        ],
+        "entidades": [
+          "client_contact_preferences"
+        ],
+        "ambientes": {
+          "padroes_visuais": {
+            "status": "atualizado"
+          },
+          "definicoes_visuais": {
+            "status": "atualizado"
+          },
+          "controle": {
+            "status": "atualizado"
+          },
+          "prototipo": {
+            "status": "atualizado"
+          },
+          "frontend": {
+            "status": "atualizado"
+          }
+        },
+        "validacao": [
+          "Typecheck e contrato V2 a conferir após geração."
+        ],
+        "pendencias": []
       }
     ]
   }

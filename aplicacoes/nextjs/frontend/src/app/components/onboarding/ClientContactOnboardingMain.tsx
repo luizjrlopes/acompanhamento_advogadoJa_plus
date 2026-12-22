@@ -6,7 +6,6 @@ import {accountGateway,type Channel,type ContactPeriod,type Profile} from '@/app
 import type {ClientContactDraft} from '../ClientContactPreferences';
 
 const Main=styled.div`display:grid;gap:0;min-width:0;color:var(--navy);`;
-const Step=styled.p`margin:0 0 8px;color:#946c29;font-size:11px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;`;
 const Heading=styled.h2`margin:0;font-size:clamp(24px,4vw,28px);line-height:1.16;letter-spacing:-.03em;`;
 const Lead=styled.p`margin:7px 0 25px;color:#607188;font-size:14px;line-height:1.5;`;
 const Section=styled.section`margin:0 0 25px;`;
@@ -43,7 +42,7 @@ export default function ClientContactOnboardingMain({value,onChange,children}:{v
   const togglePeriod=(period:ContactPeriod)=>onChange({periods:value.periods.includes(period)?value.periods.filter(x=>x!==period):[...value.periods,period]});
   const description=(channel:Channel)=>channel==='WhatsApp'?'Mensagens no número informado':channel==='Ligação'?(profile?.phone||'Telefone da conta'):profile?.email||'E-mail da conta';
   return <Main>
-    <Step>Etapa 2 de 3 · Opcional</Step><Heading>Como prefere ser contatado?</Heading><Lead>Escolha os canais e os períodos que funcionam para você.</Lead>
+    <Heading>Como prefere ser contatado?</Heading><Lead>Escolha os canais e os períodos que funcionam para você.</Lead>
     <Section aria-labelledby="client-contact-channels"><SectionHead><h3 id="client-contact-channels">Canais de contato</h3><small>Escolha quantos quiser</small></SectionHead><ChannelList>
       {channels.map(channel=>{const selected=value.channels.includes(channel);return <ChannelGroup key={channel}>
         <ChannelButton type="button" aria-pressed={selected} onClick={()=>toggleChannel(channel)}><ChannelIcon channel={channel}/><Label><strong>{channel}</strong><small>{description(channel)}</small></Label><Check aria-hidden="true">{selected?'✓':''}</Check></ChannelButton>
