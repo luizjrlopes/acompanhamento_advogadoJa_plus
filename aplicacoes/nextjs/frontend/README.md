@@ -50,3 +50,9 @@ A identificação apresenta Nome, Nome do meio opcional e Sobrenome nessa ordem.
 ## Login · provedores e cadastro
 
 Após o separador “ou”, Google e Apple aparecem como dois botões de símbolo lado a lado. Os nomes acessíveis continuam “Continuar com Google” e “Continuar com Apple”; as ações existentes permanecem ligadas aos mesmos provedores. “Criar uma conta” ocupa uma linha própria abaixo de “Ainda não tem conta?”.
+
+## Preferências de contato do Cliente · DEC-CLI-002
+
+Onboarding e Configurações compartilham cartões de WhatsApp, Ligação e E-mail, além de faixas múltiplas Manhã, Tarde e Noite. Todos são opcionais. WhatsApp e e-mail podem usar contatos alternativos; campos vazios usam os dados da conta. O onboarding permite salvar sem escolhas ou usar “Agora não”.
+
+A main da etapa de contato do onboarding Cliente usa uma composição compacta própria: canais com contato contextual, períodos em seleção múltipla e ações agrupadas. A tela de Configurações conserva sua composição anterior.

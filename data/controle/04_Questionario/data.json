@@ -2,7 +2,7 @@
   "embedded-data": {
     "version": "1.0",
     "studyVersion": "Projeto 16 · Questionário concluído em 2026-12-12 · aprovações provisórias identificadas · V9: 15 deliberações adicionais concluídas em 2026-12-19",
-    "hash": "977b6321d042693bf8ceae9eed398dec72535a9c05b12b97343d3327d53be9ec",
+    "hash": "eb608a0c0de0807dee76af2fd056814e206ea444682d2507aa2f9b7c2c4f1871",
     "source": "Projeto 16 vigente: contrato do Protótipo HTML/JSON, documentação do Controle, Central de decisões e governança; observação visual não equivale a aprovação.",
     "groups": [
       {
@@ -4344,12 +4344,12 @@
       },
       "client_contact_preferences": {
         "current": "WhatsApp, ligação, e-mail, melhor horário e Agora não. A implementação pode gravar preferências antes do fim.",
-        "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-CLI-001: WhatsApp, ligação e e-mail opcionais, múltipla escolha, sem canal selecionado por padrão.\n- DEC-JOR-002: Salvar somente etapas concluídas e retomar a primeira etapa incompleta, sem autosave de rascunho adicional.\n- DEC-SOL-006: Somente liberar canais mutuamente autorizados após aceite. Exigir pelo menos um canal em comum tanto no envio quanto no aceite; nunca selecionar automaticamente.",
+        "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-CLI-001: WhatsApp, ligação e e-mail opcionais, múltipla escolha, sem canal selecionado por padrão.\n- DEC-JOR-002: Salvar somente etapas concluídas e retomar a primeira etapa incompleta, sem autosave de rascunho adicional.\n- DEC-SOL-006: Somente liberar canais mutuamente autorizados após aceite. Exigir pelo menos um canal em comum tanto no envio quanto no aceite; nunca selecionar automaticamente.\n- DEC-CLI-002: O Cliente pode escolher vários períodos entre Manhã, Tarde e Noite. WhatsApp e e-mail alternativos são opcionais; quando vazios, usar telefone e e-mail da conta. O e-mail alternativo não exige confirmação adicional.",
         "vars": "Rascunho local: whatsapp, phone, email, bestTime",
         "next": "consents",
         "status": "Definida em parte · C01-P03 pendente",
         "heading": "Preferências de contato — APROVADA PARCIALMENTE (C01-D07)",
-        "notes": "Aprovação documental não implica implementação. Consultar critérios de aceite das decisões vinculadas; prévia e contrato visual podem exigir adequação.",
+        "notes": "Aprovação documental não implica implementação. Consultar critérios de aceite das decisões vinculadas; prévia e contrato visual podem exigir adequação. DEC-CLI-002 aprovada: cartões de canais e períodos opcionais, contatos alternativos de WhatsApp/e-mail com retorno ao dado da conta, privacidade até aceite bilateral. Aplicar composição no onboarding e nas Configurações do Cliente. Refinamento visual posterior aprovado apenas para a main desta etapa: linhas de canais com contato contextual, períodos compactos e ações reordenadas. Header, title header e Configurações sem alteração nesta revisão.",
         "route": "/cliente/onboarding/preferencias-de-contato-opcional",
         "title": "Preferências de contato (opcional)",
         "visualSource": "Controle · contrato visual vigente",
@@ -4372,7 +4372,8 @@
         "decisionRefs": [
           "DEC-CLI-001",
           "DEC-JOR-002",
-          "DEC-SOL-006"
+          "DEC-SOL-006",
+          "DEC-CLI-002"
         ],
         "states": 1,
         "occ": [
@@ -7040,12 +7041,12 @@
         "title": "Configurações",
         "route": "/cliente/configuracoes",
         "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
-        "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-NAV-001: Configurações como seção independente no menu. Perfis e áreas permite habilitar outro perfil; opções específicas aparecem conforme os perfis habilitados.\n- DEC-CFG-001: Alterações locais; Salvar somente quando houver mudanças; enviar campos modificados em uma requisição por salvamento.\n- DEC-NOT-001: Internas como canal principal; e-mail para eventos essenciais/obrigatórios; preferências para opcionais.\n- DEC-CFG-002: Usuário controla permissões opcionais e comunicações promocionais; avisos essenciais permanecem.",
+        "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-NAV-001: Configurações como seção independente no menu. Perfis e áreas permite habilitar outro perfil; opções específicas aparecem conforme os perfis habilitados.\n- DEC-CFG-001: Alterações locais; Salvar somente quando houver mudanças; enviar campos modificados em uma requisição por salvamento.\n- DEC-NOT-001: Internas como canal principal; e-mail para eventos essenciais/obrigatórios; preferências para opcionais.\n- DEC-CFG-002: Usuário controla permissões opcionais e comunicações promocionais; avisos essenciais permanecem.\n- DEC-CLI-002: O Cliente pode escolher vários períodos entre Manhã, Tarde e Noite. WhatsApp e e-mail alternativos são opcionais; quando vazios, usar telefone e e-mail da conta. O e-mail alternativo não exige confirmação adicional.",
         "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
         "next": "Consultar a sequência selecionada.",
         "status": "Referência existente",
         "heading": "Configurações",
-        "notes": "Aprovação documental não implica implementação. Consultar critérios de aceite das decisões vinculadas; prévia e contrato visual podem exigir adequação.",
+        "notes": "Aprovação documental não implica implementação. Consultar critérios de aceite das decisões vinculadas; prévia e contrato visual podem exigir adequação. DEC-CLI-002 aprovada: cartões de canais e períodos opcionais, contatos alternativos de WhatsApp/e-mail com retorno ao dado da conta, privacidade até aceite bilateral. Aplicar composição no onboarding e nas Configurações do Cliente.",
         "visualSource": "Controle · contrato visual vigente",
         "visualStatus": "Definição visual vigente, independente do Protótipo em execução.",
         "transitions": [],
@@ -7071,7 +7072,8 @@
           "DEC-NAV-001",
           "DEC-CFG-001",
           "DEC-NOT-001",
-          "DEC-CFG-002"
+          "DEC-CFG-002",
+          "DEC-CLI-002"
         ],
         "states": 2,
         "occ": [
@@ -11863,6 +11865,12 @@
         "text": "WhatsApp, ligação e e-mail opcionais, múltipla escolha, sem canal selecionado por padrão.\n\n- Não autoriza marketing nem exposição automática do contato.\n\n## Critérios de aceite\n- Concluir sem canais e com múltiplos canais.\n\n"
       },
       {
+        "id": "DEC-CLI-002",
+        "title": "Contatos alternativos e períodos preferidos do Cliente",
+        "status": "approved",
+        "text": "O Cliente pode escolher vários períodos entre Manhã, Tarde e Noite. WhatsApp e e-mail alternativos são opcionais; quando vazios, usar telefone e e-mail da conta. O e-mail alternativo não exige confirmação adicional.\n\n- Canais e períodos são opcionais, sem pré-seleção; permitir Agora não.\n- Ligação continua usando o telefone da conta.\n- Contatos alternativos são privados e somente podem ser liberados após aceite e autorização bilateral do canal, conforme DEC-SOL-006.\n- Preservar valores legados de melhor horário sem usá-los para pré-selecionar períodos não reconhecidos.\n\n## Critérios de aceite\n- Salvar nenhum, um ou vários canais e períodos; revisar nas Configurações do Cliente.\n- Liberar contato alternativo do Cliente somente no canal em comum após aceite; campo vazio usa o contato da conta.\n- Validar formato de e-mail alternativo e número internacional de WhatsApp, sem confirmação de e-mail adicional.\n\nComposição visual aprovada: cartões de canais e períodos, campos alternativos condicionais, aviso de privacidade e ações Salvar e continuar, Agora não e Voltar."
+      },
+      {
         "id": "DEC-PRO-001",
         "title": "Formação acadêmica opcional no onboarding",
         "status": "approved",
@@ -12541,7 +12549,8 @@
           "DEC-JOR-002",
           "DEC-JOR-001",
           "DEC-SOL-006",
-          "DEC-NAV-003"
+          "DEC-NAV-003",
+          "DEC-CLI-002"
         ]
       },
       {
@@ -13032,7 +13041,8 @@
           "DEC-ARQ-008",
           "DEC-PER-001",
           "DEC-SOL-011",
-          "DEC-ESC-007"
+          "DEC-ESC-007",
+          "DEC-CLI-002"
         ]
       },
       {
@@ -13177,7 +13187,9 @@
       "24bac29c5ae7541412bd434c38941b509c43053de564492b744fc02c2fd7bbc6",
       "d9acc1b3b644b74add516b28e5c56570948beadb6c0e6d27877a9eab4e5712f8",
       "fa33ded4956e84ab3be0fcc836e5dee9132baaa9159702a48e3ac0d381265472",
-      "2e1bb87c4c529a3ced09b03ab4614164b9165bee49f689979657765911c15859"
+      "2e1bb87c4c529a3ced09b03ab4614164b9165bee49f689979657765911c15859",
+      "977b6321d042693bf8ceae9eed398dec72535a9c05b12b97343d3327d53be9ec",
+      "c37a2b672c33aee394afb2c6ba773a337b615bae65935701f52bb8586ab35608"
     ],
     "approved": {
       "Q001": [

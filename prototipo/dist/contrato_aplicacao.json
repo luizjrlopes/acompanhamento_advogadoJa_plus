@@ -21258,7 +21258,7 @@
                 "id": "shared_title_0",
                 "componentRef": "title_header",
                 "properties": {
-                  "title": "Preferências de contato (opcional)",
+                  "title": "Onboarding Cliente",
                   "layoutRegion": "title"
                 },
                 "children": []
@@ -21291,136 +21291,748 @@
                         ],
                         "children": [
                           {
-                            "id": "container_s0_1_0_0",
-                            "type": "container",
+                            "id": "form_s0_1_0_1",
+                            "type": "form",
                             "styleRefs": [
-                              "style_11",
-                              "responsive_container_s0_1_0_0"
+                              "main_refined_form"
                             ],
                             "children": [
                               {
-                                "id": "text_s0_1_0_0_0",
+                                "id": "main_step",
                                 "type": "text",
                                 "styleRefs": [
-                                  "style_12",
-                                  "responsive_text_s0_1_0_0_0"
+                                  "main_step"
                                 ],
-                                "text": "Onboarding do Cliente",
+                                "text": "Etapa 2 de 3 · Opcional",
                                 "children": []
                               },
                               {
                                 "id": "text_s0_1_0_0_1",
                                 "type": "text",
                                 "styleRefs": [
-                                  "style_13",
-                                  "responsive_text_s0_1_0_0_1",
-                                  "ux_v9_45"
+                                  "main_heading"
                                 ],
                                 "text": "Como prefere ser contatado?",
+                                "children": [],
                                 "properties": {
                                   "role": "heading",
                                   "level": 1
-                                },
-                                "children": []
+                                }
                               },
                               {
                                 "id": "text_s0_1_0_0_2",
                                 "type": "text",
                                 "styleRefs": [
-                                  "style_14",
-                                  "responsive_text_s0_1_0_0_2"
+                                  "main_lead"
                                 ],
-                                "text": "Essas preferências orientam o contato depois que um profissional aceitar a solicitação.",
+                                "text": "Escolha os canais e os períodos que funcionam para você.",
                                 "children": []
-                              }
-                            ]
-                          },
-                          {
-                            "id": "form_s0_1_0_1",
-                            "type": "form",
-                            "styleRefs": [
-                              "style_15",
-                              "responsive_form_s0_1_0_1"
-                            ],
-                            "children": [
+                              },
                               {
-                                "id": "row_s0_1_0_1_0",
-                                "type": "row",
+                                "id": "main_channels_section",
+                                "type": "column",
                                 "styleRefs": [
-                                  "style_16",
-                                  "responsive_row_s0_1_0_1_0"
+                                  "main_section"
                                 ],
                                 "children": [
                                   {
-                                    "id": "whatsapp_s0_1_0_1_0_0",
-                                    "type": "button",
+                                    "id": "main_channels_head",
+                                    "type": "row",
                                     "styleRefs": [
-                                      "style_17",
-                                      "responsive_whatsapp_s0_1_0_1_0_0"
+                                      "main_section_head"
                                     ],
-                                    "text": "WhatsApp",
-                                    "children": []
+                                    "children": [
+                                      {
+                                        "id": "main_channels_title",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "main_section_title"
+                                        ],
+                                        "text": "Canais de contato",
+                                        "children": [],
+                                        "properties": {
+                                          "role": "heading",
+                                          "level": 2
+                                        }
+                                      },
+                                      {
+                                        "id": "main_channels_hint",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "main_section_hint"
+                                        ],
+                                        "text": "Escolha quantos quiser",
+                                        "children": []
+                                      }
+                                    ]
                                   },
                                   {
-                                    "id": "ligacao_s0_1_0_1_0_1",
-                                    "type": "button",
+                                    "id": "row_s0_1_0_1_0",
+                                    "type": "column",
                                     "styleRefs": [
-                                      "style_18",
-                                      "responsive_ligacao_s0_1_0_1_0_1"
+                                      "main_channel_list"
                                     ],
-                                    "text": "Ligação",
-                                    "children": []
-                                  },
-                                  {
-                                    "id": "e_mail_s0_1_0_1_0_2",
-                                    "type": "button",
-                                    "styleRefs": [
-                                      "style_19",
-                                      "responsive_e_mail_s0_1_0_1_0_2"
-                                    ],
-                                    "text": "E-mail",
-                                    "children": []
+                                    "children": [
+                                      {
+                                        "id": "main_channel_group_whatsapp",
+                                        "type": "column",
+                                        "styleRefs": [
+                                          "main_channel_group"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "whatsapp_s0_1_0_1_0_0",
+                                            "type": "button",
+                                            "styleRefs": [
+                                              "main_channel_button",
+                                              "main_channel_button_whatsapp"
+                                            ],
+                                            "properties": {
+                                              "pressed": {
+                                                "ref": "local.contactChannels.whatsapp"
+                                              },
+                                              "action": {
+                                                "kind": "contactChannel",
+                                                "key": "whatsapp"
+                                              }
+                                            },
+                                            "children": [
+                                              {
+                                                "id": "main_icon_box_whatsapp",
+                                                "type": "row",
+                                                "styleRefs": [
+                                                  "main_icon_box"
+                                                ],
+                                                "children": [
+                                                  {
+                                                    "id": "main_icon_whatsapp",
+                                                    "type": "image",
+                                                    "styleRefs": [
+                                                      "main_icon"
+                                                    ],
+                                                    "properties": {
+                                                      "source": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxZjRkODIiIHN0cm9rZS13aWR0aD0iMS44IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik01IDE4LjUgMyAyMWw0LjUtMS4xQTkgOSAwIDEgMCA1IDE4LjVaIi8+PHBhdGggZD0iTTguNSA4LjVjLjMgMi44IDIuMiA0LjcgNSA1LjJsMS41LTEuMyAyIDEuMS0xIDJjLTQuMiAxLTguMy0zLjQtOC03LjFaIi8+PC9zdmc+",
+                                                      "alt": ""
+                                                    },
+                                                    "children": []
+                                                  }
+                                                ]
+                                              },
+                                              {
+                                                "id": "main_channel_label_whatsapp",
+                                                "type": "column",
+                                                "styleRefs": [
+                                                  "main_channel_label"
+                                                ],
+                                                "children": [
+                                                  {
+                                                    "id": "main_channel_name_whatsapp",
+                                                    "type": "text",
+                                                    "styleRefs": [
+                                                      "main_channel_name"
+                                                    ],
+                                                    "text": "WhatsApp",
+                                                    "children": []
+                                                  },
+                                                  {
+                                                    "id": "main_channel_subtitle_whatsapp",
+                                                    "type": "text",
+                                                    "styleRefs": [
+                                                      "main_channel_subtitle"
+                                                    ],
+                                                    "text": "Mensagens no número informado",
+                                                    "children": []
+                                                  }
+                                                ]
+                                              },
+                                              {
+                                                "id": "main_check_whatsapp",
+                                                "type": "row",
+                                                "styleRefs": [
+                                                  "main_check",
+                                                  "main_check_whatsapp"
+                                                ],
+                                                "children": [
+                                                  {
+                                                    "id": "main_check_whatsapp_mark",
+                                                    "type": "text",
+                                                    "text": "✓",
+                                                    "visibleWhen": {
+                                                      "ref": "local.contactChannels.whatsapp"
+                                                    },
+                                                    "children": []
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "contact_box_whatsapp",
+                                            "type": "column",
+                                            "styleRefs": [
+                                              "main_detail"
+                                            ],
+                                            "visibleWhen": {
+                                              "ref": "local.contactChannels.whatsapp"
+                                            },
+                                            "children": [
+                                              {
+                                                "id": "contact_account_whatsapp",
+                                                "type": "text",
+                                                "styleRefs": [
+                                                  "main_detail_text"
+                                                ],
+                                                "text": "Telefone da conta",
+                                                "children": [],
+                                                "visibleWhen": {
+                                                  "eq": [
+                                                    {
+                                                      "ref": "local.contactAlternate.whatsapp"
+                                                    },
+                                                    false
+                                                  ]
+                                                }
+                                              },
+                                              {
+                                                "id": "contact_other_whatsapp",
+                                                "type": "button",
+                                                "styleRefs": [
+                                                  "main_detail_link"
+                                                ],
+                                                "text": "Usar outro",
+                                                "visibleWhen": {
+                                                  "eq": [
+                                                    {
+                                                      "ref": "local.contactAlternate.whatsapp"
+                                                    },
+                                                    false
+                                                  ]
+                                                },
+                                                "properties": {
+                                                  "action": {
+                                                    "kind": "contactAlternate",
+                                                    "key": "whatsapp",
+                                                    "value": true
+                                                  }
+                                                },
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "contact_alt_label_whatsapp",
+                                                "type": "text",
+                                                "styleRefs": [
+                                                  "main_field_label"
+                                                ],
+                                                "text": "Número para WhatsApp",
+                                                "children": [],
+                                                "visibleWhen": {
+                                                  "ref": "local.contactAlternate.whatsapp"
+                                                },
+                                                "properties": {
+                                                  "role": "label",
+                                                  "labelFor": "contact_alt_input_whatsapp"
+                                                }
+                                              },
+                                              {
+                                                "id": "contact_alt_input_whatsapp",
+                                                "type": "input",
+                                                "styleRefs": [
+                                                  "main_field_input"
+                                                ],
+                                                "value": {
+                                                  "ref": "data.whatsappNumber"
+                                                },
+                                                "visibleWhen": {
+                                                  "ref": "local.contactAlternate.whatsapp"
+                                                },
+                                                "properties": {
+                                                  "type": "tel",
+                                                  "placeholder": "+5511999999999",
+                                                  "fieldName": "contact_alt_input_whatsapp"
+                                                },
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "contact_account_use_whatsapp",
+                                                "type": "button",
+                                                "styleRefs": [
+                                                  "main_detail_link"
+                                                ],
+                                                "text": "Usar telefone da conta",
+                                                "visibleWhen": {
+                                                  "ref": "local.contactAlternate.whatsapp"
+                                                },
+                                                "properties": {
+                                                  "action": {
+                                                    "kind": "contactAlternate",
+                                                    "key": "whatsapp",
+                                                    "value": false
+                                                  }
+                                                },
+                                                "children": []
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "main_channel_group_phone",
+                                        "type": "column",
+                                        "styleRefs": [
+                                          "main_channel_group"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "ligacao_s0_1_0_1_0_1",
+                                            "type": "button",
+                                            "styleRefs": [
+                                              "main_channel_button",
+                                              "main_channel_button_phone"
+                                            ],
+                                            "properties": {
+                                              "pressed": {
+                                                "ref": "local.contactChannels.phone"
+                                              },
+                                              "action": {
+                                                "kind": "contactChannel",
+                                                "key": "phone"
+                                              }
+                                            },
+                                            "children": [
+                                              {
+                                                "id": "main_icon_box_phone",
+                                                "type": "row",
+                                                "styleRefs": [
+                                                  "main_icon_box"
+                                                ],
+                                                "children": [
+                                                  {
+                                                    "id": "main_icon_phone",
+                                                    "type": "image",
+                                                    "styleRefs": [
+                                                      "main_icon"
+                                                    ],
+                                                    "properties": {
+                                                      "source": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxZjRkODIiIHN0cm9rZS13aWR0aD0iMS44IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik02IDMgMy41IDUuNWMtLjYgNyA4IDE1LjUgMTUgMTVsMi41LTIuNS01LTQtMi43IDJjLTIuNC0xLjMtNC4xLTMuMS01LjQtNS41TDEwIDhaIi8+PC9zdmc+",
+                                                      "alt": ""
+                                                    },
+                                                    "children": []
+                                                  }
+                                                ]
+                                              },
+                                              {
+                                                "id": "main_channel_label_phone",
+                                                "type": "column",
+                                                "styleRefs": [
+                                                  "main_channel_label"
+                                                ],
+                                                "children": [
+                                                  {
+                                                    "id": "main_channel_name_phone",
+                                                    "type": "text",
+                                                    "styleRefs": [
+                                                      "main_channel_name"
+                                                    ],
+                                                    "text": "Ligação",
+                                                    "children": []
+                                                  },
+                                                  {
+                                                    "id": "main_channel_subtitle_phone",
+                                                    "type": "text",
+                                                    "styleRefs": [
+                                                      "main_channel_subtitle"
+                                                    ],
+                                                    "text": "Telefone da conta",
+                                                    "children": []
+                                                  }
+                                                ]
+                                              },
+                                              {
+                                                "id": "main_check_phone",
+                                                "type": "row",
+                                                "styleRefs": [
+                                                  "main_check",
+                                                  "main_check_phone"
+                                                ],
+                                                "children": [
+                                                  {
+                                                    "id": "main_check_phone_mark",
+                                                    "type": "text",
+                                                    "text": "✓",
+                                                    "visibleWhen": {
+                                                      "ref": "local.contactChannels.phone"
+                                                    },
+                                                    "children": []
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "main_channel_group_email",
+                                        "type": "column",
+                                        "styleRefs": [
+                                          "main_channel_group"
+                                        ],
+                                        "children": [
+                                          {
+                                            "id": "e_mail_s0_1_0_1_0_2",
+                                            "type": "button",
+                                            "styleRefs": [
+                                              "main_channel_button",
+                                              "main_channel_button_email"
+                                            ],
+                                            "properties": {
+                                              "pressed": {
+                                                "ref": "local.contactChannels.email"
+                                              },
+                                              "action": {
+                                                "kind": "contactChannel",
+                                                "key": "email"
+                                              }
+                                            },
+                                            "children": [
+                                              {
+                                                "id": "main_icon_box_email",
+                                                "type": "row",
+                                                "styleRefs": [
+                                                  "main_icon_box"
+                                                ],
+                                                "children": [
+                                                  {
+                                                    "id": "main_icon_email",
+                                                    "type": "image",
+                                                    "styleRefs": [
+                                                      "main_icon"
+                                                    ],
+                                                    "properties": {
+                                                      "source": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxZjRkODIiIHN0cm9rZS13aWR0aD0iMS44IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxyZWN0IHg9IjMiIHk9IjUiIHdpZHRoPSIxOCIgaGVpZ2h0PSIxNCIgcng9IjIiLz48cGF0aCBkPSJtNCA3IDggNiA4LTYiLz48L3N2Zz4=",
+                                                      "alt": ""
+                                                    },
+                                                    "children": []
+                                                  }
+                                                ]
+                                              },
+                                              {
+                                                "id": "main_channel_label_email",
+                                                "type": "column",
+                                                "styleRefs": [
+                                                  "main_channel_label"
+                                                ],
+                                                "children": [
+                                                  {
+                                                    "id": "main_channel_name_email",
+                                                    "type": "text",
+                                                    "styleRefs": [
+                                                      "main_channel_name"
+                                                    ],
+                                                    "text": "E-mail",
+                                                    "children": []
+                                                  },
+                                                  {
+                                                    "id": "main_channel_subtitle_email",
+                                                    "type": "text",
+                                                    "styleRefs": [
+                                                      "main_channel_subtitle"
+                                                    ],
+                                                    "text": "E-mail da conta",
+                                                    "children": []
+                                                  }
+                                                ]
+                                              },
+                                              {
+                                                "id": "main_check_email",
+                                                "type": "row",
+                                                "styleRefs": [
+                                                  "main_check",
+                                                  "main_check_email"
+                                                ],
+                                                "children": [
+                                                  {
+                                                    "id": "main_check_email_mark",
+                                                    "type": "text",
+                                                    "text": "✓",
+                                                    "visibleWhen": {
+                                                      "ref": "local.contactChannels.email"
+                                                    },
+                                                    "children": []
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "contact_box_email",
+                                            "type": "column",
+                                            "styleRefs": [
+                                              "main_detail"
+                                            ],
+                                            "visibleWhen": {
+                                              "ref": "local.contactChannels.email"
+                                            },
+                                            "children": [
+                                              {
+                                                "id": "contact_account_email",
+                                                "type": "text",
+                                                "styleRefs": [
+                                                  "main_detail_text"
+                                                ],
+                                                "text": "E-mail da conta",
+                                                "children": [],
+                                                "visibleWhen": {
+                                                  "eq": [
+                                                    {
+                                                      "ref": "local.contactAlternate.email"
+                                                    },
+                                                    false
+                                                  ]
+                                                }
+                                              },
+                                              {
+                                                "id": "contact_other_email",
+                                                "type": "button",
+                                                "styleRefs": [
+                                                  "main_detail_link"
+                                                ],
+                                                "text": "Usar outro e-mail",
+                                                "visibleWhen": {
+                                                  "eq": [
+                                                    {
+                                                      "ref": "local.contactAlternate.email"
+                                                    },
+                                                    false
+                                                  ]
+                                                },
+                                                "properties": {
+                                                  "action": {
+                                                    "kind": "contactAlternate",
+                                                    "key": "email",
+                                                    "value": true
+                                                  }
+                                                },
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "contact_alt_label_email",
+                                                "type": "text",
+                                                "styleRefs": [
+                                                  "main_field_label"
+                                                ],
+                                                "text": "Outro e-mail",
+                                                "children": [],
+                                                "visibleWhen": {
+                                                  "ref": "local.contactAlternate.email"
+                                                },
+                                                "properties": {
+                                                  "role": "label",
+                                                  "labelFor": "contact_alt_input_email"
+                                                }
+                                              },
+                                              {
+                                                "id": "contact_alt_input_email",
+                                                "type": "input",
+                                                "styleRefs": [
+                                                  "main_field_input"
+                                                ],
+                                                "value": {
+                                                  "ref": "data.contactEmail"
+                                                },
+                                                "visibleWhen": {
+                                                  "ref": "local.contactAlternate.email"
+                                                },
+                                                "properties": {
+                                                  "type": "email",
+                                                  "placeholder": "seu@email.com",
+                                                  "fieldName": "contact_alt_input_email"
+                                                },
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "contact_account_use_email",
+                                                "type": "button",
+                                                "styleRefs": [
+                                                  "main_detail_link"
+                                                ],
+                                                "text": "Usar e-mail da conta",
+                                                "visibleWhen": {
+                                                  "ref": "local.contactAlternate.email"
+                                                },
+                                                "properties": {
+                                                  "action": {
+                                                    "kind": "contactAlternate",
+                                                    "key": "email",
+                                                    "value": false
+                                                  }
+                                                },
+                                                "children": []
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
                                   }
                                 ]
                               },
                               {
-                                "id": "stack_s0_1_0_1_1",
-                                "type": "stack",
+                                "id": "contact_period_group",
+                                "type": "column",
                                 "styleRefs": [
-                                  "style_20",
-                                  "responsive_stack_s0_1_0_1_1"
+                                  "main_section"
                                 ],
                                 "children": [
                                   {
-                                    "id": "input_s0_1_0_1_1_0",
-                                    "type": "input",
+                                    "id": "main_period_head",
+                                    "type": "row",
                                     "styleRefs": [
-                                      "style_21",
-                                      "responsive_input_s0_1_0_1_1_0",
-                                      "ux_v9_46"
+                                      "main_section_head"
                                     ],
-                                    "value": {
-                                      "ref": "data.input_s0_1_0_1_1_0"
-                                    },
-                                    "properties": {
-                                      "type": "text",
-                                      "fieldName": "client-best-time"
-                                    },
+                                    "children": [
+                                      {
+                                        "id": "contact_period_title",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "main_section_title"
+                                        ],
+                                        "text": "Melhor período",
+                                        "children": [],
+                                        "properties": {
+                                          "role": "heading",
+                                          "level": 2
+                                        }
+                                      },
+                                      {
+                                        "id": "main_period_optional",
+                                        "type": "text",
+                                        "styleRefs": [
+                                          "main_section_hint"
+                                        ],
+                                        "text": "Opcional",
+                                        "children": []
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "id": "contact_period_hint",
+                                    "type": "text",
+                                    "styleRefs": [
+                                      "main_period_note"
+                                    ],
+                                    "text": "Você pode marcar mais de um.",
                                     "children": []
                                   },
                                   {
-                                    "id": "text_s0_1_0_1_1_1",
-                                    "type": "text",
+                                    "id": "contact_period_cards",
+                                    "type": "row",
                                     "styleRefs": [
-                                      "style_22",
-                                      "responsive_text_s0_1_0_1_1_1"
+                                      "main_period_row"
                                     ],
-                                    "text": "Melhor horário",
-                                    "properties": {
-                                      "role": "label",
-                                      "labelFor": "client-best-time"
-                                    },
-                                    "children": []
+                                    "children": [
+                                      {
+                                        "id": "contact_period_morning",
+                                        "type": "button",
+                                        "styleRefs": [
+                                          "main_period_button",
+                                          "main_period_morning"
+                                        ],
+                                        "properties": {
+                                          "pressed": {
+                                            "ref": "local.contactPeriods.morning"
+                                          },
+                                          "action": {
+                                            "kind": "contactPeriod",
+                                            "key": "morning"
+                                          }
+                                        },
+                                        "children": [
+                                          {
+                                            "id": "contact_period_morning_mark",
+                                            "type": "text",
+                                            "text": "✓",
+                                            "visibleWhen": {
+                                              "ref": "local.contactPeriods.morning"
+                                            },
+                                            "children": []
+                                          },
+                                          {
+                                            "id": "contact_period_morning_label",
+                                            "type": "text",
+                                            "text": "Manhã",
+                                            "children": []
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "contact_period_afternoon",
+                                        "type": "button",
+                                        "styleRefs": [
+                                          "main_period_button",
+                                          "main_period_afternoon"
+                                        ],
+                                        "properties": {
+                                          "pressed": {
+                                            "ref": "local.contactPeriods.afternoon"
+                                          },
+                                          "action": {
+                                            "kind": "contactPeriod",
+                                            "key": "afternoon"
+                                          }
+                                        },
+                                        "children": [
+                                          {
+                                            "id": "contact_period_afternoon_mark",
+                                            "type": "text",
+                                            "text": "✓",
+                                            "visibleWhen": {
+                                              "ref": "local.contactPeriods.afternoon"
+                                            },
+                                            "children": []
+                                          },
+                                          {
+                                            "id": "contact_period_afternoon_label",
+                                            "type": "text",
+                                            "text": "Tarde",
+                                            "children": []
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "contact_period_evening",
+                                        "type": "button",
+                                        "styleRefs": [
+                                          "main_period_button",
+                                          "main_period_evening"
+                                        ],
+                                        "properties": {
+                                          "pressed": {
+                                            "ref": "local.contactPeriods.evening"
+                                          },
+                                          "action": {
+                                            "kind": "contactPeriod",
+                                            "key": "evening"
+                                          }
+                                        },
+                                        "children": [
+                                          {
+                                            "id": "contact_period_evening_mark",
+                                            "type": "text",
+                                            "text": "✓",
+                                            "visibleWhen": {
+                                              "ref": "local.contactPeriods.evening"
+                                            },
+                                            "children": []
+                                          },
+                                          {
+                                            "id": "contact_period_evening_label",
+                                            "type": "text",
+                                            "text": "Noite",
+                                            "children": []
+                                          }
+                                        ]
+                                      }
+                                    ]
                                   }
                                 ]
                               },
@@ -21428,60 +22040,82 @@
                                 "id": "row_s0_1_0_1_2",
                                 "type": "row",
                                 "styleRefs": [
-                                  "style_23",
-                                  "responsive_row_s0_1_0_1_2"
+                                  "main_privacy"
                                 ],
                                 "children": [
                                   {
-                                    "id": "text_s0_1_0_1_2_0",
-                                    "type": "text",
+                                    "id": "main_privacy_lock",
+                                    "type": "image",
                                     "styleRefs": [
-                                      "style_24",
-                                      "responsive_text_s0_1_0_1_2_0"
+                                      "main_privacy_icon"
                                     ],
-                                    "text": "Privacidade",
+                                    "properties": {
+                                      "source": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxZjRkODIiIHN0cm9rZS13aWR0aD0iMS44IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxyZWN0IHg9IjQiIHk9IjkiIHdpZHRoPSIxMiIgaGVpZ2h0PSI5IiByeD0iMiIvPjxwYXRoIGQ9Ik03IDlWNmEzIDMgMCAwIDEgNiAwdjMiLz48L3N2Zz4=",
+                                      "alt": ""
+                                    },
                                     "children": []
                                   },
                                   {
-                                    "id": "text_s0_1_0_1_2_1",
+                                    "id": "contact_privacy_text",
                                     "type": "text",
                                     "styleRefs": [
-                                      "style_25",
-                                      "responsive_text_s0_1_0_1_2_1"
+                                      "main_privacy_text"
                                     ],
-                                    "text": "Os dados de contato só são compartilhados após o profissional aceitar a solicitação.",
+                                    "text": "Seus contatos só aparecem após o aceite da solicitação e a autorização do canal pelas duas pessoas.",
                                     "children": []
                                   }
                                 ]
                               },
                               {
                                 "id": "grid_s0_1_0_1_3",
-                                "type": "grid",
+                                "type": "column",
                                 "styleRefs": [
-                                  "style_26",
-                                  "responsive_grid_s0_1_0_1_3"
+                                  "main_actions"
                                 ],
                                 "children": [
                                   {
                                     "id": "salvar_preferencias_s0_1_0_1_3_0",
                                     "type": "button",
                                     "styleRefs": [
-                                      "style_27",
-                                      "responsive_salvar_preferencias_s0_1_0_1_3_0"
+                                      "main_primary"
                                     ],
-                                    "text": "Salvar preferências",
+                                    "text": "Salvar e continuar",
                                     "children": []
+                                  },
+                                  {
+                                    "id": "main_secondary_actions",
+                                    "type": "row",
+                                    "styleRefs": [
+                                      "main_secondary_row"
+                                    ],
+                                    "children": [
+                                      {
+                                        "id": "client_contact_back",
+                                        "type": "button",
+                                        "styleRefs": [
+                                          "main_secondary"
+                                        ],
+                                        "text": "Voltar",
+                                        "properties": {
+                                          "action": {
+                                            "kind": "navigate",
+                                            "pageRef": "client_location_confirm"
+                                          }
+                                        },
+                                        "children": []
+                                      },
+                                      {
+                                        "id": "client_contact_skip",
+                                        "type": "button",
+                                        "styleRefs": [
+                                          "main_secondary"
+                                        ],
+                                        "text": "Agora não",
+                                        "children": []
+                                      }
+                                    ]
                                   }
                                 ]
-                              },
-                              {
-                                "id": "container_s0_1_0_1_4",
-                                "type": "container",
-                                "styleRefs": [
-                                  "style_28",
-                                  "responsive_container_s0_1_0_1_4"
-                                ],
-                                "children": []
                               }
                             ]
                           }
@@ -22107,6 +22741,727 @@
                 "minHeight": 44,
                 "fontSize": 16,
                 "maxWidth": "100%"
+              },
+              "contact_group": {
+                "direction": "column",
+                "gap": 10,
+                "marginTop": 14,
+                "marginBottom": 14
+              },
+              "contact_row": {
+                "gap": 10,
+                "flexWrap": "wrap"
+              },
+              "contact_heading": {
+                "fontSize": 15,
+                "fontWeight": 700,
+                "color": "#10233f",
+                "block": true
+              },
+              "contact_hint": {
+                "fontSize": 13,
+                "lineHeight": 20,
+                "color": "#667085",
+                "block": true
+              },
+              "contact_box": {
+                "direction": "column",
+                "gap": 8,
+                "paddingTop": 14,
+                "paddingRight": 14,
+                "paddingBottom": 14,
+                "paddingLeft": 14,
+                "marginBottom": 10,
+                "borderWidth": 1,
+                "borderColor": "#dbe3ee",
+                "borderRadius": 14,
+                "backgroundColor": "#f8fafd"
+              },
+              "contact_link": {
+                "borderWidth": 0,
+                "backgroundColor": "transparent",
+                "color": "#10233f",
+                "fontSize": 13,
+                "textAlign": "start",
+                "textDecorationLine": "underline",
+                "padding": 4
+              },
+              "contact_input": {
+                "width": "100%",
+                "minHeight": 44,
+                "paddingLeft": 12,
+                "paddingRight": 12,
+                "borderWidth": 1,
+                "borderColor": "#cbd5e1",
+                "borderRadius": 10,
+                "backgroundColor": "#ffffff",
+                "fontSize": 14
+              },
+              "contact_privacy": {
+                "paddingTop": 12,
+                "paddingRight": 14,
+                "paddingBottom": 12,
+                "paddingLeft": 14,
+                "borderRadius": 12,
+                "backgroundColor": "#f2f6fb",
+                "color": "#10233f",
+                "fontSize": 13,
+                "lineHeight": 20,
+                "block": true
+              },
+              "contact_action_secondary": {
+                "width": "100%",
+                "minHeight": 44,
+                "borderWidth": 1,
+                "borderColor": "#10233f",
+                "borderRadius": 10,
+                "backgroundColor": "#ffffff",
+                "color": "#10233f",
+                "fontWeight": 700,
+                "fontSize": 14
+              },
+              "contact_action_link": {
+                "width": "100%",
+                "minHeight": 38,
+                "borderWidth": 0,
+                "backgroundColor": "transparent",
+                "color": "#10233f",
+                "fontSize": 14,
+                "textDecorationLine": "underline"
+              },
+              "contact_card_whatsapp": {
+                "flexGrow": 1,
+                "flexBasis": 100,
+                "minHeight": 64,
+                "paddingTop": 10,
+                "paddingRight": 14,
+                "paddingBottom": 10,
+                "paddingLeft": 14,
+                "borderWidth": 1,
+                "borderColor": "#cbd5e1",
+                "borderRadius": 14,
+                "backgroundColor": "#ffffff",
+                "color": "#10233f",
+                "textAlign": "start",
+                "fontSize": 14,
+                "fontWeight": 700,
+                "variants": [
+                  {
+                    "when": {
+                      "ref": "local.contactChannels.whatsapp"
+                    },
+                    "style": {
+                      "borderColor": "#10233f",
+                      "backgroundColor": "#eaf1fb"
+                    }
+                  }
+                ],
+                "responsive": [
+                  {
+                    "maxWidth": 520,
+                    "style": {
+                      "width": "100%",
+                      "flexBasis": "auto"
+                    }
+                  }
+                ]
+              },
+              "contact_card_phone": {
+                "flexGrow": 1,
+                "flexBasis": 100,
+                "minHeight": 64,
+                "paddingTop": 10,
+                "paddingRight": 14,
+                "paddingBottom": 10,
+                "paddingLeft": 14,
+                "borderWidth": 1,
+                "borderColor": "#cbd5e1",
+                "borderRadius": 14,
+                "backgroundColor": "#ffffff",
+                "color": "#10233f",
+                "textAlign": "start",
+                "fontSize": 14,
+                "fontWeight": 700,
+                "variants": [
+                  {
+                    "when": {
+                      "ref": "local.contactChannels.phone"
+                    },
+                    "style": {
+                      "borderColor": "#10233f",
+                      "backgroundColor": "#eaf1fb"
+                    }
+                  }
+                ],
+                "responsive": [
+                  {
+                    "maxWidth": 520,
+                    "style": {
+                      "width": "100%",
+                      "flexBasis": "auto"
+                    }
+                  }
+                ]
+              },
+              "contact_card_email": {
+                "flexGrow": 1,
+                "flexBasis": 100,
+                "minHeight": 64,
+                "paddingTop": 10,
+                "paddingRight": 14,
+                "paddingBottom": 10,
+                "paddingLeft": 14,
+                "borderWidth": 1,
+                "borderColor": "#cbd5e1",
+                "borderRadius": 14,
+                "backgroundColor": "#ffffff",
+                "color": "#10233f",
+                "textAlign": "start",
+                "fontSize": 14,
+                "fontWeight": 700,
+                "variants": [
+                  {
+                    "when": {
+                      "ref": "local.contactChannels.email"
+                    },
+                    "style": {
+                      "borderColor": "#10233f",
+                      "backgroundColor": "#eaf1fb"
+                    }
+                  }
+                ],
+                "responsive": [
+                  {
+                    "maxWidth": 520,
+                    "style": {
+                      "width": "100%",
+                      "flexBasis": "auto"
+                    }
+                  }
+                ]
+              },
+              "contact_period_morning": {
+                "flexGrow": 1,
+                "flexBasis": 70,
+                "minHeight": 58,
+                "paddingTop": 10,
+                "paddingRight": 10,
+                "paddingBottom": 10,
+                "paddingLeft": 10,
+                "borderWidth": 1,
+                "borderColor": "#cbd5e1",
+                "borderRadius": 14,
+                "backgroundColor": "#ffffff",
+                "color": "#10233f",
+                "textAlign": "center",
+                "fontSize": 14,
+                "fontWeight": 700,
+                "variants": [
+                  {
+                    "when": {
+                      "ref": "local.contactPeriods.morning"
+                    },
+                    "style": {
+                      "borderColor": "#10233f",
+                      "backgroundColor": "#eaf1fb"
+                    }
+                  }
+                ]
+              },
+              "contact_period_afternoon": {
+                "flexGrow": 1,
+                "flexBasis": 70,
+                "minHeight": 58,
+                "paddingTop": 10,
+                "paddingRight": 10,
+                "paddingBottom": 10,
+                "paddingLeft": 10,
+                "borderWidth": 1,
+                "borderColor": "#cbd5e1",
+                "borderRadius": 14,
+                "backgroundColor": "#ffffff",
+                "color": "#10233f",
+                "textAlign": "center",
+                "fontSize": 14,
+                "fontWeight": 700,
+                "variants": [
+                  {
+                    "when": {
+                      "ref": "local.contactPeriods.afternoon"
+                    },
+                    "style": {
+                      "borderColor": "#10233f",
+                      "backgroundColor": "#eaf1fb"
+                    }
+                  }
+                ]
+              },
+              "contact_period_evening": {
+                "flexGrow": 1,
+                "flexBasis": 70,
+                "minHeight": 58,
+                "paddingTop": 10,
+                "paddingRight": 10,
+                "paddingBottom": 10,
+                "paddingLeft": 10,
+                "borderWidth": 1,
+                "borderColor": "#cbd5e1",
+                "borderRadius": 14,
+                "backgroundColor": "#ffffff",
+                "color": "#10233f",
+                "textAlign": "center",
+                "fontSize": 14,
+                "fontWeight": 700,
+                "variants": [
+                  {
+                    "when": {
+                      "ref": "local.contactPeriods.evening"
+                    },
+                    "style": {
+                      "borderColor": "#10233f",
+                      "backgroundColor": "#eaf1fb"
+                    }
+                  }
+                ]
+              },
+              "contact_channel_row": {
+                "gap": 10,
+                "flexWrap": "wrap",
+                "responsive": [
+                  {
+                    "maxWidth": 520,
+                    "style": {
+                      "direction": "column",
+                      "flexWrap": "nowrap"
+                    }
+                  }
+                ]
+              },
+              "contact_heading_large": {
+                "fontSize": 24,
+                "fontWeight": 700,
+                "lineHeight": 30,
+                "color": "#10233f",
+                "block": true
+              },
+              "main_refined_form": {
+                "width": "100%",
+                "maxWidth": 580,
+                "marginLeft": "auto",
+                "marginRight": "auto",
+                "paddingTop": 28,
+                "paddingRight": 24,
+                "paddingBottom": 24,
+                "paddingLeft": 24,
+                "borderWidth": 1,
+                "borderColor": "#dce5f0",
+                "borderRadius": 18,
+                "backgroundColor": "#f7f9fc",
+                "responsive": [
+                  {
+                    "maxWidth": 520,
+                    "style": {
+                      "paddingTop": 24,
+                      "paddingRight": 18,
+                      "paddingBottom": 24,
+                      "paddingLeft": 18
+                    }
+                  }
+                ]
+              },
+              "main_step": {
+                "marginBottom": 8,
+                "color": "#946c29",
+                "fontSize": 11,
+                "fontWeight": 800,
+                "letterSpacing": 1.2,
+                "textTransform": "uppercase",
+                "block": true
+              },
+              "main_heading": {
+                "fontSize": 28,
+                "lineHeight": 32,
+                "fontWeight": 700,
+                "letterSpacing": -0.7,
+                "color": "#10233f",
+                "block": true,
+                "responsive": [
+                  {
+                    "maxWidth": 520,
+                    "style": {
+                      "fontSize": 25,
+                      "lineHeight": 29
+                    }
+                  }
+                ]
+              },
+              "main_lead": {
+                "marginTop": 7,
+                "marginBottom": 25,
+                "color": "#607188",
+                "fontSize": 14,
+                "lineHeight": 21,
+                "block": true
+              },
+              "main_section": {
+                "direction": "column",
+                "gap": 10,
+                "marginBottom": 25
+              },
+              "main_section_head": {
+                "direction": "row",
+                "alignItems": "center",
+                "justifyContent": "spaceBetween",
+                "gap": 10
+              },
+              "main_section_title": {
+                "fontSize": 16,
+                "fontWeight": 700,
+                "color": "#10233f",
+                "block": true
+              },
+              "main_section_hint": {
+                "fontSize": 12,
+                "color": "#74849a",
+                "block": true
+              },
+              "main_channel_list": {
+                "direction": "column",
+                "borderWidth": 1,
+                "borderColor": "#d8e2ee",
+                "borderRadius": 16,
+                "backgroundColor": "#ffffff",
+                "overflowX": "hidden",
+                "overflowY": "hidden"
+              },
+              "main_channel_group": {
+                "direction": "column",
+                "borderBottomWidth": 1,
+                "borderBottomColor": "#e8eef5",
+                "borderBottomStyle": "solid"
+              },
+              "main_channel_button": {
+                "direction": "row",
+                "alignItems": "center",
+                "gap": 13,
+                "width": "100%",
+                "minHeight": 68,
+                "paddingTop": 15,
+                "paddingRight": 17,
+                "paddingBottom": 15,
+                "paddingLeft": 17,
+                "borderWidth": 0,
+                "backgroundColor": "#ffffff",
+                "color": "#10233f",
+                "textAlign": "start",
+                "variants": [
+                  {
+                    "when": {
+                      "ref": "local.contactChannels.whatsapp"
+                    },
+                    "style": {}
+                  }
+                ]
+              },
+              "main_icon_box": {
+                "width": 35,
+                "height": 35,
+                "borderRadius": 10,
+                "backgroundColor": "#edf3fb",
+                "alignItems": "center",
+                "justifyContent": "center",
+                "flexShrink": 0
+              },
+              "main_icon": {
+                "width": 19,
+                "height": 19
+              },
+              "main_channel_label": {
+                "direction": "column",
+                "gap": 3,
+                "flexGrow": 1,
+                "minWidth": 0
+              },
+              "main_channel_name": {
+                "fontSize": 14,
+                "fontWeight": 700,
+                "color": "#10233f",
+                "block": true
+              },
+              "main_channel_subtitle": {
+                "fontSize": 12,
+                "color": "#708198",
+                "block": true
+              },
+              "main_check": {
+                "width": 22,
+                "height": 22,
+                "borderWidth": 1.7,
+                "borderColor": "#b7c6d8",
+                "borderRadius": 7,
+                "backgroundColor": "#ffffff",
+                "color": "#ffffff",
+                "fontSize": 14,
+                "fontWeight": 800,
+                "textAlign": "center",
+                "flexShrink": 0,
+                "alignItems": "center",
+                "justifyContent": "center"
+              },
+              "main_detail": {
+                "direction": "column",
+                "gap": 7,
+                "paddingTop": 0,
+                "paddingRight": 17,
+                "paddingBottom": 17,
+                "paddingLeft": 65,
+                "backgroundColor": "#f8fbff",
+                "color": "#344b67",
+                "fontSize": 13,
+                "responsive": [
+                  {
+                    "maxWidth": 380,
+                    "style": {
+                      "paddingLeft": 17
+                    }
+                  }
+                ]
+              },
+              "main_detail_text": {
+                "color": "#344b67",
+                "fontSize": 13,
+                "fontWeight": 650,
+                "block": true
+              },
+              "main_detail_link": {
+                "borderWidth": 0,
+                "backgroundColor": "transparent",
+                "color": "#24598f",
+                "fontSize": 12,
+                "fontWeight": 700,
+                "textDecorationLine": "underline",
+                "textAlign": "start",
+                "padding": 4
+              },
+              "main_field_label": {
+                "fontSize": 12,
+                "fontWeight": 700,
+                "color": "#344b67",
+                "block": true
+              },
+              "main_field_input": {
+                "width": "100%",
+                "minHeight": 43,
+                "paddingTop": 10,
+                "paddingRight": 12,
+                "paddingBottom": 10,
+                "paddingLeft": 12,
+                "borderWidth": 1,
+                "borderColor": "#c2d0e0",
+                "borderRadius": 10,
+                "backgroundColor": "#ffffff",
+                "color": "#10233f",
+                "fontSize": 13
+              },
+              "main_period_note": {
+                "marginBottom": 2,
+                "fontSize": 12,
+                "color": "#718198",
+                "block": true
+              },
+              "main_period_row": {
+                "gap": 9
+              },
+              "main_period_button": {
+                "flexGrow": 1,
+                "flexBasis": 70,
+                "minHeight": 48,
+                "paddingTop": 9,
+                "paddingRight": 6,
+                "paddingBottom": 9,
+                "paddingLeft": 6,
+                "borderWidth": 1,
+                "borderColor": "#ccd8e7",
+                "borderRadius": 12,
+                "backgroundColor": "#ffffff",
+                "color": "#243b59",
+                "fontSize": 13,
+                "fontWeight": 700,
+                "textAlign": "center",
+                "direction": "row",
+                "alignItems": "center",
+                "justifyContent": "center",
+                "gap": 5
+              },
+              "main_privacy": {
+                "direction": "row",
+                "gap": 9,
+                "paddingTop": 17,
+                "borderTopWidth": 1,
+                "borderTopColor": "#dbe4ef",
+                "borderTopStyle": "solid",
+                "color": "#65778e",
+                "fontSize": 12,
+                "lineHeight": 18
+              },
+              "main_privacy_icon": {
+                "width": 15,
+                "height": 15,
+                "flexShrink": 0
+              },
+              "main_privacy_text": {
+                "fontSize": 12,
+                "lineHeight": 18,
+                "color": "#65778e",
+                "block": true
+              },
+              "main_actions": {
+                "direction": "column",
+                "gap": 14,
+                "marginTop": 23
+              },
+              "main_primary": {
+                "width": "100%",
+                "minHeight": 50,
+                "borderWidth": 0,
+                "borderRadius": 12,
+                "backgroundColor": "#11294a",
+                "color": "#ffffff",
+                "fontSize": 14,
+                "fontWeight": 750
+              },
+              "main_secondary_row": {
+                "direction": "row",
+                "justifyContent": "spaceBetween",
+                "alignItems": "center"
+              },
+              "main_secondary": {
+                "borderWidth": 0,
+                "backgroundColor": "transparent",
+                "color": "#3f5b7a",
+                "fontSize": 13,
+                "fontWeight": 650,
+                "paddingTop": 7,
+                "paddingRight": 2,
+                "paddingBottom": 7,
+                "paddingLeft": 2
+              },
+              "main_channel_button_whatsapp": {
+                "variants": [
+                  {
+                    "when": {
+                      "ref": "local.contactChannels.whatsapp"
+                    },
+                    "style": {
+                      "backgroundColor": "#f8fbff"
+                    }
+                  }
+                ]
+              },
+              "main_check_whatsapp": {
+                "variants": [
+                  {
+                    "when": {
+                      "ref": "local.contactChannels.whatsapp"
+                    },
+                    "style": {
+                      "backgroundColor": "#173d71",
+                      "borderColor": "#173d71"
+                    }
+                  }
+                ]
+              },
+              "main_channel_button_phone": {
+                "variants": [
+                  {
+                    "when": {
+                      "ref": "local.contactChannels.phone"
+                    },
+                    "style": {
+                      "backgroundColor": "#f8fbff"
+                    }
+                  }
+                ]
+              },
+              "main_check_phone": {
+                "variants": [
+                  {
+                    "when": {
+                      "ref": "local.contactChannels.phone"
+                    },
+                    "style": {
+                      "backgroundColor": "#173d71",
+                      "borderColor": "#173d71"
+                    }
+                  }
+                ]
+              },
+              "main_channel_button_email": {
+                "variants": [
+                  {
+                    "when": {
+                      "ref": "local.contactChannels.email"
+                    },
+                    "style": {
+                      "backgroundColor": "#f8fbff"
+                    }
+                  }
+                ]
+              },
+              "main_check_email": {
+                "variants": [
+                  {
+                    "when": {
+                      "ref": "local.contactChannels.email"
+                    },
+                    "style": {
+                      "backgroundColor": "#173d71",
+                      "borderColor": "#173d71"
+                    }
+                  }
+                ]
+              },
+              "main_period_morning": {
+                "variants": [
+                  {
+                    "when": {
+                      "ref": "local.contactPeriods.morning"
+                    },
+                    "style": {
+                      "backgroundColor": "#eaf2fd",
+                      "borderColor": "#315b8f",
+                      "color": "#123b6d"
+                    }
+                  }
+                ]
+              },
+              "main_period_afternoon": {
+                "variants": [
+                  {
+                    "when": {
+                      "ref": "local.contactPeriods.afternoon"
+                    },
+                    "style": {
+                      "backgroundColor": "#eaf2fd",
+                      "borderColor": "#315b8f",
+                      "color": "#123b6d"
+                    }
+                  }
+                ]
+              },
+              "main_period_evening": {
+                "variants": [
+                  {
+                    "when": {
+                      "ref": "local.contactPeriods.evening"
+                    },
+                    "style": {
+                      "backgroundColor": "#eaf2fd",
+                      "borderColor": "#315b8f",
+                      "color": "#123b6d"
+                    }
+                  }
+                ]
               }
             }
           }
@@ -22133,17 +23488,42 @@
       "interactions": [],
       "data": {
         "values": {
-          "input_s0_1_0_1_1_0": "18h às 21h"
+          "input_s0_1_0_1_1_0": "18h às 21h",
+          "whatsappNumber": "",
+          "contactEmail": ""
         },
-        "local": {},
+        "local": {
+          "contactChannels": {
+            "whatsapp": false,
+            "phone": false,
+            "email": false
+          },
+          "contactPeriods": {
+            "morning": false,
+            "afternoon": false,
+            "evening": false
+          },
+          "contactAlternate": {
+            "whatsapp": false,
+            "email": false
+          }
+        },
         "fields": [
           {
-            "id": "field_input_s0_1_0_1_1_0",
-            "nodeRef": "input_s0_1_0_1_1_0",
-            "type": "text",
+            "id": "field_contact_alt_whatsapp",
+            "nodeRef": "contact_alt_input_whatsapp",
+            "type": "tel",
             "required": false,
             "retainDuringPreview": false,
-            "binding": "data.input_s0_1_0_1_1_0"
+            "binding": "data.whatsappNumber"
+          },
+          {
+            "id": "field_contact_alt_email",
+            "nodeRef": "contact_alt_input_email",
+            "type": "email",
+            "required": false,
+            "retainDuringPreview": false,
+            "binding": "data.contactEmail"
           }
         ],
         "sources": [],
@@ -202558,100 +203938,387 @@
                                               "style_26",
                                               "responsive_intro"
                                             ],
-                                            "text": "Defina como prefere receber contatos e comunicações."
+                                            "text": "Escolha os canais que funcionam para você. Pode alterar quando quiser."
                                           },
                                           {
                                             "id": "channels",
                                             "type": "row",
                                             "styleRefs": [
-                                              "style_27",
-                                              "responsive_channels"
+                                              "contact_channel_row"
                                             ],
                                             "children": [
                                               {
                                                 "id": "channel_whatsapp",
                                                 "type": "button",
                                                 "styleRefs": [
-                                                  "style_28",
-                                                  "responsive_channel_whatsapp"
+                                                  "contact_card_whatsapp"
                                                 ],
                                                 "text": "WhatsApp",
                                                 "properties": {
-                                                  "pressed": true
+                                                  "pressed": {
+                                                    "ref": "local.contactChannels.whatsapp"
+                                                  },
+                                                  "action": {
+                                                    "kind": "contactChannel",
+                                                    "key": "whatsapp"
+                                                  }
                                                 }
                                               },
                                               {
                                                 "id": "channel_phone",
                                                 "type": "button",
                                                 "styleRefs": [
-                                                  "style_29",
-                                                  "responsive_channel_phone"
+                                                  "contact_card_phone"
                                                 ],
                                                 "text": "Ligação",
                                                 "properties": {
-                                                  "pressed": false
+                                                  "pressed": {
+                                                    "ref": "local.contactChannels.phone"
+                                                  },
+                                                  "action": {
+                                                    "kind": "contactChannel",
+                                                    "key": "phone"
+                                                  }
                                                 }
                                               },
                                               {
                                                 "id": "channel_email",
                                                 "type": "button",
                                                 "styleRefs": [
-                                                  "style_30",
-                                                  "responsive_channel_email"
+                                                  "contact_card_email"
                                                 ],
                                                 "text": "E-mail",
                                                 "properties": {
-                                                  "pressed": false
+                                                  "pressed": {
+                                                    "ref": "local.contactChannels.email"
+                                                  },
+                                                  "action": {
+                                                    "kind": "contactChannel",
+                                                    "key": "email"
+                                                  }
                                                 }
                                               }
                                             ]
                                           },
                                           {
-                                            "id": "time_label",
-                                            "type": "grid",
+                                            "id": "contact_box_whatsapp",
+                                            "type": "column",
                                             "styleRefs": [
-                                              "style_31",
-                                              "responsive_time_label"
+                                              "contact_box"
+                                            ],
+                                            "visibleWhen": {
+                                              "ref": "local.contactChannels.whatsapp"
+                                            },
+                                            "children": [
+                                              {
+                                                "id": "contact_box_title_whatsapp",
+                                                "type": "text",
+                                                "styleRefs": [
+                                                  "contact_heading"
+                                                ],
+                                                "text": "Número para WhatsApp",
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "contact_account_whatsapp",
+                                                "type": "text",
+                                                "styleRefs": [
+                                                  "contact_hint"
+                                                ],
+                                                "text": "Telefone da conta",
+                                                "visibleWhen": {
+                                                  "eq": [
+                                                    {
+                                                      "ref": "local.contactAlternate.whatsapp"
+                                                    },
+                                                    false
+                                                  ]
+                                                },
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "contact_other_whatsapp",
+                                                "type": "button",
+                                                "styleRefs": [
+                                                  "contact_link"
+                                                ],
+                                                "text": "Usar outro",
+                                                "visibleWhen": {
+                                                  "eq": [
+                                                    {
+                                                      "ref": "local.contactAlternate.whatsapp"
+                                                    },
+                                                    false
+                                                  ]
+                                                },
+                                                "properties": {
+                                                  "action": {
+                                                    "kind": "contactAlternate",
+                                                    "key": "whatsapp",
+                                                    "value": true
+                                                  }
+                                                },
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "contact_alt_label_whatsapp",
+                                                "type": "text",
+                                                "styleRefs": [
+                                                  "contact_hint"
+                                                ],
+                                                "text": "Outro número com DDI",
+                                                "visibleWhen": {
+                                                  "ref": "local.contactAlternate.whatsapp"
+                                                },
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "contact_alt_input_whatsapp",
+                                                "type": "input",
+                                                "styleRefs": [
+                                                  "contact_input"
+                                                ],
+                                                "value": {
+                                                  "ref": "data.whatsappNumber"
+                                                },
+                                                "visibleWhen": {
+                                                  "ref": "local.contactAlternate.whatsapp"
+                                                },
+                                                "properties": {
+                                                  "type": "tel",
+                                                  "placeholder": "+5511999999999"
+                                                },
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "contact_account_use_whatsapp",
+                                                "type": "button",
+                                                "styleRefs": [
+                                                  "contact_link"
+                                                ],
+                                                "text": "Usar telefone da conta",
+                                                "visibleWhen": {
+                                                  "ref": "local.contactAlternate.whatsapp"
+                                                },
+                                                "properties": {
+                                                  "action": {
+                                                    "kind": "contactAlternate",
+                                                    "key": "whatsapp",
+                                                    "value": false
+                                                  }
+                                                },
+                                                "children": []
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "contact_box_email",
+                                            "type": "column",
+                                            "styleRefs": [
+                                              "contact_box"
+                                            ],
+                                            "visibleWhen": {
+                                              "ref": "local.contactChannels.email"
+                                            },
+                                            "children": [
+                                              {
+                                                "id": "contact_box_title_email",
+                                                "type": "text",
+                                                "styleRefs": [
+                                                  "contact_heading"
+                                                ],
+                                                "text": "E-mail para contato",
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "contact_account_email",
+                                                "type": "text",
+                                                "styleRefs": [
+                                                  "contact_hint"
+                                                ],
+                                                "text": "E-mail da conta",
+                                                "visibleWhen": {
+                                                  "eq": [
+                                                    {
+                                                      "ref": "local.contactAlternate.email"
+                                                    },
+                                                    false
+                                                  ]
+                                                },
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "contact_other_email",
+                                                "type": "button",
+                                                "styleRefs": [
+                                                  "contact_link"
+                                                ],
+                                                "text": "Usar outro",
+                                                "visibleWhen": {
+                                                  "eq": [
+                                                    {
+                                                      "ref": "local.contactAlternate.email"
+                                                    },
+                                                    false
+                                                  ]
+                                                },
+                                                "properties": {
+                                                  "action": {
+                                                    "kind": "contactAlternate",
+                                                    "key": "email",
+                                                    "value": true
+                                                  }
+                                                },
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "contact_alt_label_email",
+                                                "type": "text",
+                                                "styleRefs": [
+                                                  "contact_hint"
+                                                ],
+                                                "text": "Outro e-mail",
+                                                "visibleWhen": {
+                                                  "ref": "local.contactAlternate.email"
+                                                },
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "contact_alt_input_email",
+                                                "type": "input",
+                                                "styleRefs": [
+                                                  "contact_input"
+                                                ],
+                                                "value": {
+                                                  "ref": "data.contactEmail"
+                                                },
+                                                "visibleWhen": {
+                                                  "ref": "local.contactAlternate.email"
+                                                },
+                                                "properties": {
+                                                  "type": "email",
+                                                  "placeholder": "seu@email.com"
+                                                },
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "contact_account_use_email",
+                                                "type": "button",
+                                                "styleRefs": [
+                                                  "contact_link"
+                                                ],
+                                                "text": "Usar e-mail da conta",
+                                                "visibleWhen": {
+                                                  "ref": "local.contactAlternate.email"
+                                                },
+                                                "properties": {
+                                                  "action": {
+                                                    "kind": "contactAlternate",
+                                                    "key": "email",
+                                                    "value": false
+                                                  }
+                                                },
+                                                "children": []
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "contact_period_group",
+                                            "type": "column",
+                                            "styleRefs": [
+                                              "contact_group"
                                             ],
                                             "children": [
                                               {
-                                                "id": "time_title",
+                                                "id": "contact_period_title",
                                                 "type": "text",
                                                 "styleRefs": [
-                                                  "style_32",
-                                                  "responsive_time_title"
+                                                  "contact_heading"
                                                 ],
-                                                "text": "Melhor horário"
+                                                "text": "Melhor período",
+                                                "children": []
                                               },
                                               {
-                                                "id": "time",
-                                                "type": "input",
+                                                "id": "contact_period_hint",
+                                                "type": "text",
                                                 "styleRefs": [
-                                                  "style_33",
-                                                  "responsive_time",
-                                                  "ux_v9_78"
+                                                  "contact_hint"
                                                 ],
-                                                "value": {
-                                                  "ref": "data.time"
-                                                },
-                                                "properties": {
-                                                  "type": "text",
-                                                  "placeholder": "Ex.: 18h às 21h"
-                                                }
+                                                "text": "Selecione quantos períodos quiser.",
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "contact_period_cards",
+                                                "type": "row",
+                                                "styleRefs": [
+                                                  "contact_row"
+                                                ],
+                                                "children": [
+                                                  {
+                                                    "id": "contact_period_morning",
+                                                    "type": "button",
+                                                    "styleRefs": [
+                                                      "contact_period_morning"
+                                                    ],
+                                                    "text": "Manhã",
+                                                    "properties": {
+                                                      "pressed": {
+                                                        "ref": "local.contactPeriods.morning"
+                                                      },
+                                                      "action": {
+                                                        "kind": "contactPeriod",
+                                                        "key": "morning"
+                                                      }
+                                                    },
+                                                    "children": []
+                                                  },
+                                                  {
+                                                    "id": "contact_period_afternoon",
+                                                    "type": "button",
+                                                    "styleRefs": [
+                                                      "contact_period_afternoon"
+                                                    ],
+                                                    "text": "Tarde",
+                                                    "properties": {
+                                                      "pressed": {
+                                                        "ref": "local.contactPeriods.afternoon"
+                                                      },
+                                                      "action": {
+                                                        "kind": "contactPeriod",
+                                                        "key": "afternoon"
+                                                      }
+                                                    },
+                                                    "children": []
+                                                  },
+                                                  {
+                                                    "id": "contact_period_evening",
+                                                    "type": "button",
+                                                    "styleRefs": [
+                                                      "contact_period_evening"
+                                                    ],
+                                                    "text": "Noite",
+                                                    "properties": {
+                                                      "pressed": {
+                                                        "ref": "local.contactPeriods.evening"
+                                                      },
+                                                      "action": {
+                                                        "kind": "contactPeriod",
+                                                        "key": "evening"
+                                                      }
+                                                    },
+                                                    "children": []
+                                                  }
+                                                ]
                                               }
-                                            ],
-                                            "properties": {
-                                              "role": "label"
-                                            }
+                                            ]
                                           },
                                           {
                                             "id": "privacy",
                                             "type": "text",
                                             "styleRefs": [
-                                              "style_26",
-                                              "responsive_privacy"
+                                              "contact_privacy"
                                             ],
-                                            "text": "Os dados de contato só são compartilhados após o profissional aceitar a solicitação."
+                                            "text": "Seus dados de contato só são compartilhados após o aceite da solicitação e a autorização do canal por ambas as pessoas."
                                           },
                                           {
                                             "id": "save",
@@ -203928,6 +205595,301 @@
                 "lineHeight": 1.3,
                 "fontWeight": 700,
                 "overflowWrap": "break-word"
+              },
+              "contact_group": {
+                "direction": "column",
+                "gap": 10,
+                "marginTop": 14,
+                "marginBottom": 14
+              },
+              "contact_row": {
+                "gap": 10,
+                "flexWrap": "wrap"
+              },
+              "contact_heading": {
+                "fontSize": 15,
+                "fontWeight": 700,
+                "color": "#10233f",
+                "block": true
+              },
+              "contact_hint": {
+                "fontSize": 13,
+                "lineHeight": 20,
+                "color": "#667085",
+                "block": true
+              },
+              "contact_box": {
+                "direction": "column",
+                "gap": 8,
+                "paddingTop": 14,
+                "paddingRight": 14,
+                "paddingBottom": 14,
+                "paddingLeft": 14,
+                "marginBottom": 10,
+                "borderWidth": 1,
+                "borderColor": "#dbe3ee",
+                "borderRadius": 14,
+                "backgroundColor": "#f8fafd"
+              },
+              "contact_link": {
+                "borderWidth": 0,
+                "backgroundColor": "transparent",
+                "color": "#10233f",
+                "fontSize": 13,
+                "textAlign": "start",
+                "textDecorationLine": "underline",
+                "padding": 4
+              },
+              "contact_input": {
+                "width": "100%",
+                "minHeight": 44,
+                "paddingLeft": 12,
+                "paddingRight": 12,
+                "borderWidth": 1,
+                "borderColor": "#cbd5e1",
+                "borderRadius": 10,
+                "backgroundColor": "#ffffff",
+                "fontSize": 14
+              },
+              "contact_privacy": {
+                "paddingTop": 12,
+                "paddingRight": 14,
+                "paddingBottom": 12,
+                "paddingLeft": 14,
+                "borderRadius": 12,
+                "backgroundColor": "#f2f6fb",
+                "color": "#10233f",
+                "fontSize": 13,
+                "lineHeight": 20,
+                "block": true
+              },
+              "contact_action_secondary": {
+                "width": "100%",
+                "minHeight": 44,
+                "borderWidth": 1,
+                "borderColor": "#10233f",
+                "borderRadius": 10,
+                "backgroundColor": "#ffffff",
+                "color": "#10233f",
+                "fontWeight": 700,
+                "fontSize": 14
+              },
+              "contact_action_link": {
+                "width": "100%",
+                "minHeight": 38,
+                "borderWidth": 0,
+                "backgroundColor": "transparent",
+                "color": "#10233f",
+                "fontSize": 14,
+                "textDecorationLine": "underline"
+              },
+              "contact_card_whatsapp": {
+                "flexGrow": 1,
+                "flexBasis": 100,
+                "minHeight": 64,
+                "paddingTop": 10,
+                "paddingRight": 14,
+                "paddingBottom": 10,
+                "paddingLeft": 14,
+                "borderWidth": 1,
+                "borderColor": "#cbd5e1",
+                "borderRadius": 14,
+                "backgroundColor": "#ffffff",
+                "color": "#10233f",
+                "textAlign": "start",
+                "fontSize": 14,
+                "fontWeight": 700,
+                "variants": [
+                  {
+                    "when": {
+                      "ref": "local.contactChannels.whatsapp"
+                    },
+                    "style": {
+                      "borderColor": "#10233f",
+                      "backgroundColor": "#eaf1fb"
+                    }
+                  }
+                ],
+                "responsive": [
+                  {
+                    "maxWidth": 520,
+                    "style": {
+                      "width": "100%",
+                      "flexBasis": "auto"
+                    }
+                  }
+                ]
+              },
+              "contact_card_phone": {
+                "flexGrow": 1,
+                "flexBasis": 100,
+                "minHeight": 64,
+                "paddingTop": 10,
+                "paddingRight": 14,
+                "paddingBottom": 10,
+                "paddingLeft": 14,
+                "borderWidth": 1,
+                "borderColor": "#cbd5e1",
+                "borderRadius": 14,
+                "backgroundColor": "#ffffff",
+                "color": "#10233f",
+                "textAlign": "start",
+                "fontSize": 14,
+                "fontWeight": 700,
+                "variants": [
+                  {
+                    "when": {
+                      "ref": "local.contactChannels.phone"
+                    },
+                    "style": {
+                      "borderColor": "#10233f",
+                      "backgroundColor": "#eaf1fb"
+                    }
+                  }
+                ],
+                "responsive": [
+                  {
+                    "maxWidth": 520,
+                    "style": {
+                      "width": "100%",
+                      "flexBasis": "auto"
+                    }
+                  }
+                ]
+              },
+              "contact_card_email": {
+                "flexGrow": 1,
+                "flexBasis": 100,
+                "minHeight": 64,
+                "paddingTop": 10,
+                "paddingRight": 14,
+                "paddingBottom": 10,
+                "paddingLeft": 14,
+                "borderWidth": 1,
+                "borderColor": "#cbd5e1",
+                "borderRadius": 14,
+                "backgroundColor": "#ffffff",
+                "color": "#10233f",
+                "textAlign": "start",
+                "fontSize": 14,
+                "fontWeight": 700,
+                "variants": [
+                  {
+                    "when": {
+                      "ref": "local.contactChannels.email"
+                    },
+                    "style": {
+                      "borderColor": "#10233f",
+                      "backgroundColor": "#eaf1fb"
+                    }
+                  }
+                ],
+                "responsive": [
+                  {
+                    "maxWidth": 520,
+                    "style": {
+                      "width": "100%",
+                      "flexBasis": "auto"
+                    }
+                  }
+                ]
+              },
+              "contact_period_morning": {
+                "flexGrow": 1,
+                "flexBasis": 70,
+                "minHeight": 58,
+                "paddingTop": 10,
+                "paddingRight": 10,
+                "paddingBottom": 10,
+                "paddingLeft": 10,
+                "borderWidth": 1,
+                "borderColor": "#cbd5e1",
+                "borderRadius": 14,
+                "backgroundColor": "#ffffff",
+                "color": "#10233f",
+                "textAlign": "center",
+                "fontSize": 14,
+                "fontWeight": 700,
+                "variants": [
+                  {
+                    "when": {
+                      "ref": "local.contactPeriods.morning"
+                    },
+                    "style": {
+                      "borderColor": "#10233f",
+                      "backgroundColor": "#eaf1fb"
+                    }
+                  }
+                ]
+              },
+              "contact_period_afternoon": {
+                "flexGrow": 1,
+                "flexBasis": 70,
+                "minHeight": 58,
+                "paddingTop": 10,
+                "paddingRight": 10,
+                "paddingBottom": 10,
+                "paddingLeft": 10,
+                "borderWidth": 1,
+                "borderColor": "#cbd5e1",
+                "borderRadius": 14,
+                "backgroundColor": "#ffffff",
+                "color": "#10233f",
+                "textAlign": "center",
+                "fontSize": 14,
+                "fontWeight": 700,
+                "variants": [
+                  {
+                    "when": {
+                      "ref": "local.contactPeriods.afternoon"
+                    },
+                    "style": {
+                      "borderColor": "#10233f",
+                      "backgroundColor": "#eaf1fb"
+                    }
+                  }
+                ]
+              },
+              "contact_period_evening": {
+                "flexGrow": 1,
+                "flexBasis": 70,
+                "minHeight": 58,
+                "paddingTop": 10,
+                "paddingRight": 10,
+                "paddingBottom": 10,
+                "paddingLeft": 10,
+                "borderWidth": 1,
+                "borderColor": "#cbd5e1",
+                "borderRadius": 14,
+                "backgroundColor": "#ffffff",
+                "color": "#10233f",
+                "textAlign": "center",
+                "fontSize": 14,
+                "fontWeight": 700,
+                "variants": [
+                  {
+                    "when": {
+                      "ref": "local.contactPeriods.evening"
+                    },
+                    "style": {
+                      "borderColor": "#10233f",
+                      "backgroundColor": "#eaf1fb"
+                    }
+                  }
+                ]
+              },
+              "contact_channel_row": {
+                "gap": 10,
+                "flexWrap": "wrap",
+                "responsive": [
+                  {
+                    "maxWidth": 520,
+                    "style": {
+                      "direction": "column",
+                      "flexWrap": "nowrap"
+                    }
+                  }
+                ]
               }
             }
           }
@@ -204064,100 +206026,387 @@
                                               "style_26",
                                               "responsive_intro"
                                             ],
-                                            "text": "Defina como prefere receber contatos e comunicações."
+                                            "text": "Escolha os canais que funcionam para você. Pode alterar quando quiser."
                                           },
                                           {
                                             "id": "channels",
                                             "type": "row",
                                             "styleRefs": [
-                                              "style_27",
-                                              "responsive_channels"
+                                              "contact_channel_row"
                                             ],
                                             "children": [
                                               {
                                                 "id": "channel_whatsapp",
                                                 "type": "button",
                                                 "styleRefs": [
-                                                  "style_28",
-                                                  "responsive_channel_whatsapp"
+                                                  "contact_card_whatsapp"
                                                 ],
                                                 "text": "WhatsApp",
                                                 "properties": {
-                                                  "pressed": true
+                                                  "pressed": {
+                                                    "ref": "local.contactChannels.whatsapp"
+                                                  },
+                                                  "action": {
+                                                    "kind": "contactChannel",
+                                                    "key": "whatsapp"
+                                                  }
                                                 }
                                               },
                                               {
                                                 "id": "channel_phone",
                                                 "type": "button",
                                                 "styleRefs": [
-                                                  "style_29",
-                                                  "responsive_channel_phone"
+                                                  "contact_card_phone"
                                                 ],
                                                 "text": "Ligação",
                                                 "properties": {
-                                                  "pressed": false
+                                                  "pressed": {
+                                                    "ref": "local.contactChannels.phone"
+                                                  },
+                                                  "action": {
+                                                    "kind": "contactChannel",
+                                                    "key": "phone"
+                                                  }
                                                 }
                                               },
                                               {
                                                 "id": "channel_email",
                                                 "type": "button",
                                                 "styleRefs": [
-                                                  "style_30",
-                                                  "responsive_channel_email"
+                                                  "contact_card_email"
                                                 ],
                                                 "text": "E-mail",
                                                 "properties": {
-                                                  "pressed": false
+                                                  "pressed": {
+                                                    "ref": "local.contactChannels.email"
+                                                  },
+                                                  "action": {
+                                                    "kind": "contactChannel",
+                                                    "key": "email"
+                                                  }
                                                 }
                                               }
                                             ]
                                           },
                                           {
-                                            "id": "time_label",
-                                            "type": "grid",
+                                            "id": "contact_box_whatsapp",
+                                            "type": "column",
                                             "styleRefs": [
-                                              "style_31",
-                                              "responsive_time_label"
+                                              "contact_box"
+                                            ],
+                                            "visibleWhen": {
+                                              "ref": "local.contactChannels.whatsapp"
+                                            },
+                                            "children": [
+                                              {
+                                                "id": "contact_box_title_whatsapp",
+                                                "type": "text",
+                                                "styleRefs": [
+                                                  "contact_heading"
+                                                ],
+                                                "text": "Número para WhatsApp",
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "contact_account_whatsapp",
+                                                "type": "text",
+                                                "styleRefs": [
+                                                  "contact_hint"
+                                                ],
+                                                "text": "Telefone da conta",
+                                                "visibleWhen": {
+                                                  "eq": [
+                                                    {
+                                                      "ref": "local.contactAlternate.whatsapp"
+                                                    },
+                                                    false
+                                                  ]
+                                                },
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "contact_other_whatsapp",
+                                                "type": "button",
+                                                "styleRefs": [
+                                                  "contact_link"
+                                                ],
+                                                "text": "Usar outro",
+                                                "visibleWhen": {
+                                                  "eq": [
+                                                    {
+                                                      "ref": "local.contactAlternate.whatsapp"
+                                                    },
+                                                    false
+                                                  ]
+                                                },
+                                                "properties": {
+                                                  "action": {
+                                                    "kind": "contactAlternate",
+                                                    "key": "whatsapp",
+                                                    "value": true
+                                                  }
+                                                },
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "contact_alt_label_whatsapp",
+                                                "type": "text",
+                                                "styleRefs": [
+                                                  "contact_hint"
+                                                ],
+                                                "text": "Outro número com DDI",
+                                                "visibleWhen": {
+                                                  "ref": "local.contactAlternate.whatsapp"
+                                                },
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "contact_alt_input_whatsapp",
+                                                "type": "input",
+                                                "styleRefs": [
+                                                  "contact_input"
+                                                ],
+                                                "value": {
+                                                  "ref": "data.whatsappNumber"
+                                                },
+                                                "visibleWhen": {
+                                                  "ref": "local.contactAlternate.whatsapp"
+                                                },
+                                                "properties": {
+                                                  "type": "tel",
+                                                  "placeholder": "+5511999999999"
+                                                },
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "contact_account_use_whatsapp",
+                                                "type": "button",
+                                                "styleRefs": [
+                                                  "contact_link"
+                                                ],
+                                                "text": "Usar telefone da conta",
+                                                "visibleWhen": {
+                                                  "ref": "local.contactAlternate.whatsapp"
+                                                },
+                                                "properties": {
+                                                  "action": {
+                                                    "kind": "contactAlternate",
+                                                    "key": "whatsapp",
+                                                    "value": false
+                                                  }
+                                                },
+                                                "children": []
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "contact_box_email",
+                                            "type": "column",
+                                            "styleRefs": [
+                                              "contact_box"
+                                            ],
+                                            "visibleWhen": {
+                                              "ref": "local.contactChannels.email"
+                                            },
+                                            "children": [
+                                              {
+                                                "id": "contact_box_title_email",
+                                                "type": "text",
+                                                "styleRefs": [
+                                                  "contact_heading"
+                                                ],
+                                                "text": "E-mail para contato",
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "contact_account_email",
+                                                "type": "text",
+                                                "styleRefs": [
+                                                  "contact_hint"
+                                                ],
+                                                "text": "E-mail da conta",
+                                                "visibleWhen": {
+                                                  "eq": [
+                                                    {
+                                                      "ref": "local.contactAlternate.email"
+                                                    },
+                                                    false
+                                                  ]
+                                                },
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "contact_other_email",
+                                                "type": "button",
+                                                "styleRefs": [
+                                                  "contact_link"
+                                                ],
+                                                "text": "Usar outro",
+                                                "visibleWhen": {
+                                                  "eq": [
+                                                    {
+                                                      "ref": "local.contactAlternate.email"
+                                                    },
+                                                    false
+                                                  ]
+                                                },
+                                                "properties": {
+                                                  "action": {
+                                                    "kind": "contactAlternate",
+                                                    "key": "email",
+                                                    "value": true
+                                                  }
+                                                },
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "contact_alt_label_email",
+                                                "type": "text",
+                                                "styleRefs": [
+                                                  "contact_hint"
+                                                ],
+                                                "text": "Outro e-mail",
+                                                "visibleWhen": {
+                                                  "ref": "local.contactAlternate.email"
+                                                },
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "contact_alt_input_email",
+                                                "type": "input",
+                                                "styleRefs": [
+                                                  "contact_input"
+                                                ],
+                                                "value": {
+                                                  "ref": "data.contactEmail"
+                                                },
+                                                "visibleWhen": {
+                                                  "ref": "local.contactAlternate.email"
+                                                },
+                                                "properties": {
+                                                  "type": "email",
+                                                  "placeholder": "seu@email.com"
+                                                },
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "contact_account_use_email",
+                                                "type": "button",
+                                                "styleRefs": [
+                                                  "contact_link"
+                                                ],
+                                                "text": "Usar e-mail da conta",
+                                                "visibleWhen": {
+                                                  "ref": "local.contactAlternate.email"
+                                                },
+                                                "properties": {
+                                                  "action": {
+                                                    "kind": "contactAlternate",
+                                                    "key": "email",
+                                                    "value": false
+                                                  }
+                                                },
+                                                "children": []
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "contact_period_group",
+                                            "type": "column",
+                                            "styleRefs": [
+                                              "contact_group"
                                             ],
                                             "children": [
                                               {
-                                                "id": "time_title",
+                                                "id": "contact_period_title",
                                                 "type": "text",
                                                 "styleRefs": [
-                                                  "style_32",
-                                                  "responsive_time_title"
+                                                  "contact_heading"
                                                 ],
-                                                "text": "Melhor horário"
+                                                "text": "Melhor período",
+                                                "children": []
                                               },
                                               {
-                                                "id": "time",
-                                                "type": "input",
+                                                "id": "contact_period_hint",
+                                                "type": "text",
                                                 "styleRefs": [
-                                                  "style_33",
-                                                  "responsive_time",
-                                                  "ux_v9_78"
+                                                  "contact_hint"
                                                 ],
-                                                "value": {
-                                                  "ref": "data.time_state_1"
-                                                },
-                                                "properties": {
-                                                  "type": "text",
-                                                  "placeholder": "Ex.: 18h às 21h"
-                                                }
+                                                "text": "Selecione quantos períodos quiser.",
+                                                "children": []
+                                              },
+                                              {
+                                                "id": "contact_period_cards",
+                                                "type": "row",
+                                                "styleRefs": [
+                                                  "contact_row"
+                                                ],
+                                                "children": [
+                                                  {
+                                                    "id": "contact_period_morning",
+                                                    "type": "button",
+                                                    "styleRefs": [
+                                                      "contact_period_morning"
+                                                    ],
+                                                    "text": "Manhã",
+                                                    "properties": {
+                                                      "pressed": {
+                                                        "ref": "local.contactPeriods.morning"
+                                                      },
+                                                      "action": {
+                                                        "kind": "contactPeriod",
+                                                        "key": "morning"
+                                                      }
+                                                    },
+                                                    "children": []
+                                                  },
+                                                  {
+                                                    "id": "contact_period_afternoon",
+                                                    "type": "button",
+                                                    "styleRefs": [
+                                                      "contact_period_afternoon"
+                                                    ],
+                                                    "text": "Tarde",
+                                                    "properties": {
+                                                      "pressed": {
+                                                        "ref": "local.contactPeriods.afternoon"
+                                                      },
+                                                      "action": {
+                                                        "kind": "contactPeriod",
+                                                        "key": "afternoon"
+                                                      }
+                                                    },
+                                                    "children": []
+                                                  },
+                                                  {
+                                                    "id": "contact_period_evening",
+                                                    "type": "button",
+                                                    "styleRefs": [
+                                                      "contact_period_evening"
+                                                    ],
+                                                    "text": "Noite",
+                                                    "properties": {
+                                                      "pressed": {
+                                                        "ref": "local.contactPeriods.evening"
+                                                      },
+                                                      "action": {
+                                                        "kind": "contactPeriod",
+                                                        "key": "evening"
+                                                      }
+                                                    },
+                                                    "children": []
+                                                  }
+                                                ]
                                               }
-                                            ],
-                                            "properties": {
-                                              "role": "label"
-                                            }
+                                            ]
                                           },
                                           {
                                             "id": "privacy",
                                             "type": "text",
                                             "styleRefs": [
-                                              "style_26",
-                                              "responsive_privacy"
+                                              "contact_privacy"
                                             ],
-                                            "text": "Os dados de contato só são compartilhados após o profissional aceitar a solicitação."
+                                            "text": "Seus dados de contato só são compartilhados após o aceite da solicitação e a autorização do canal por ambas as pessoas."
                                           },
                                           {
                                             "id": "save",
@@ -205434,6 +207683,301 @@
                 "lineHeight": 1.3,
                 "fontWeight": 700,
                 "overflowWrap": "break-word"
+              },
+              "contact_group": {
+                "direction": "column",
+                "gap": 10,
+                "marginTop": 14,
+                "marginBottom": 14
+              },
+              "contact_row": {
+                "gap": 10,
+                "flexWrap": "wrap"
+              },
+              "contact_heading": {
+                "fontSize": 15,
+                "fontWeight": 700,
+                "color": "#10233f",
+                "block": true
+              },
+              "contact_hint": {
+                "fontSize": 13,
+                "lineHeight": 20,
+                "color": "#667085",
+                "block": true
+              },
+              "contact_box": {
+                "direction": "column",
+                "gap": 8,
+                "paddingTop": 14,
+                "paddingRight": 14,
+                "paddingBottom": 14,
+                "paddingLeft": 14,
+                "marginBottom": 10,
+                "borderWidth": 1,
+                "borderColor": "#dbe3ee",
+                "borderRadius": 14,
+                "backgroundColor": "#f8fafd"
+              },
+              "contact_link": {
+                "borderWidth": 0,
+                "backgroundColor": "transparent",
+                "color": "#10233f",
+                "fontSize": 13,
+                "textAlign": "start",
+                "textDecorationLine": "underline",
+                "padding": 4
+              },
+              "contact_input": {
+                "width": "100%",
+                "minHeight": 44,
+                "paddingLeft": 12,
+                "paddingRight": 12,
+                "borderWidth": 1,
+                "borderColor": "#cbd5e1",
+                "borderRadius": 10,
+                "backgroundColor": "#ffffff",
+                "fontSize": 14
+              },
+              "contact_privacy": {
+                "paddingTop": 12,
+                "paddingRight": 14,
+                "paddingBottom": 12,
+                "paddingLeft": 14,
+                "borderRadius": 12,
+                "backgroundColor": "#f2f6fb",
+                "color": "#10233f",
+                "fontSize": 13,
+                "lineHeight": 20,
+                "block": true
+              },
+              "contact_action_secondary": {
+                "width": "100%",
+                "minHeight": 44,
+                "borderWidth": 1,
+                "borderColor": "#10233f",
+                "borderRadius": 10,
+                "backgroundColor": "#ffffff",
+                "color": "#10233f",
+                "fontWeight": 700,
+                "fontSize": 14
+              },
+              "contact_action_link": {
+                "width": "100%",
+                "minHeight": 38,
+                "borderWidth": 0,
+                "backgroundColor": "transparent",
+                "color": "#10233f",
+                "fontSize": 14,
+                "textDecorationLine": "underline"
+              },
+              "contact_card_whatsapp": {
+                "flexGrow": 1,
+                "flexBasis": 100,
+                "minHeight": 64,
+                "paddingTop": 10,
+                "paddingRight": 14,
+                "paddingBottom": 10,
+                "paddingLeft": 14,
+                "borderWidth": 1,
+                "borderColor": "#cbd5e1",
+                "borderRadius": 14,
+                "backgroundColor": "#ffffff",
+                "color": "#10233f",
+                "textAlign": "start",
+                "fontSize": 14,
+                "fontWeight": 700,
+                "variants": [
+                  {
+                    "when": {
+                      "ref": "local.contactChannels.whatsapp"
+                    },
+                    "style": {
+                      "borderColor": "#10233f",
+                      "backgroundColor": "#eaf1fb"
+                    }
+                  }
+                ],
+                "responsive": [
+                  {
+                    "maxWidth": 520,
+                    "style": {
+                      "width": "100%",
+                      "flexBasis": "auto"
+                    }
+                  }
+                ]
+              },
+              "contact_card_phone": {
+                "flexGrow": 1,
+                "flexBasis": 100,
+                "minHeight": 64,
+                "paddingTop": 10,
+                "paddingRight": 14,
+                "paddingBottom": 10,
+                "paddingLeft": 14,
+                "borderWidth": 1,
+                "borderColor": "#cbd5e1",
+                "borderRadius": 14,
+                "backgroundColor": "#ffffff",
+                "color": "#10233f",
+                "textAlign": "start",
+                "fontSize": 14,
+                "fontWeight": 700,
+                "variants": [
+                  {
+                    "when": {
+                      "ref": "local.contactChannels.phone"
+                    },
+                    "style": {
+                      "borderColor": "#10233f",
+                      "backgroundColor": "#eaf1fb"
+                    }
+                  }
+                ],
+                "responsive": [
+                  {
+                    "maxWidth": 520,
+                    "style": {
+                      "width": "100%",
+                      "flexBasis": "auto"
+                    }
+                  }
+                ]
+              },
+              "contact_card_email": {
+                "flexGrow": 1,
+                "flexBasis": 100,
+                "minHeight": 64,
+                "paddingTop": 10,
+                "paddingRight": 14,
+                "paddingBottom": 10,
+                "paddingLeft": 14,
+                "borderWidth": 1,
+                "borderColor": "#cbd5e1",
+                "borderRadius": 14,
+                "backgroundColor": "#ffffff",
+                "color": "#10233f",
+                "textAlign": "start",
+                "fontSize": 14,
+                "fontWeight": 700,
+                "variants": [
+                  {
+                    "when": {
+                      "ref": "local.contactChannels.email"
+                    },
+                    "style": {
+                      "borderColor": "#10233f",
+                      "backgroundColor": "#eaf1fb"
+                    }
+                  }
+                ],
+                "responsive": [
+                  {
+                    "maxWidth": 520,
+                    "style": {
+                      "width": "100%",
+                      "flexBasis": "auto"
+                    }
+                  }
+                ]
+              },
+              "contact_period_morning": {
+                "flexGrow": 1,
+                "flexBasis": 70,
+                "minHeight": 58,
+                "paddingTop": 10,
+                "paddingRight": 10,
+                "paddingBottom": 10,
+                "paddingLeft": 10,
+                "borderWidth": 1,
+                "borderColor": "#cbd5e1",
+                "borderRadius": 14,
+                "backgroundColor": "#ffffff",
+                "color": "#10233f",
+                "textAlign": "center",
+                "fontSize": 14,
+                "fontWeight": 700,
+                "variants": [
+                  {
+                    "when": {
+                      "ref": "local.contactPeriods.morning"
+                    },
+                    "style": {
+                      "borderColor": "#10233f",
+                      "backgroundColor": "#eaf1fb"
+                    }
+                  }
+                ]
+              },
+              "contact_period_afternoon": {
+                "flexGrow": 1,
+                "flexBasis": 70,
+                "minHeight": 58,
+                "paddingTop": 10,
+                "paddingRight": 10,
+                "paddingBottom": 10,
+                "paddingLeft": 10,
+                "borderWidth": 1,
+                "borderColor": "#cbd5e1",
+                "borderRadius": 14,
+                "backgroundColor": "#ffffff",
+                "color": "#10233f",
+                "textAlign": "center",
+                "fontSize": 14,
+                "fontWeight": 700,
+                "variants": [
+                  {
+                    "when": {
+                      "ref": "local.contactPeriods.afternoon"
+                    },
+                    "style": {
+                      "borderColor": "#10233f",
+                      "backgroundColor": "#eaf1fb"
+                    }
+                  }
+                ]
+              },
+              "contact_period_evening": {
+                "flexGrow": 1,
+                "flexBasis": 70,
+                "minHeight": 58,
+                "paddingTop": 10,
+                "paddingRight": 10,
+                "paddingBottom": 10,
+                "paddingLeft": 10,
+                "borderWidth": 1,
+                "borderColor": "#cbd5e1",
+                "borderRadius": 14,
+                "backgroundColor": "#ffffff",
+                "color": "#10233f",
+                "textAlign": "center",
+                "fontSize": 14,
+                "fontWeight": 700,
+                "variants": [
+                  {
+                    "when": {
+                      "ref": "local.contactPeriods.evening"
+                    },
+                    "style": {
+                      "borderColor": "#10233f",
+                      "backgroundColor": "#eaf1fb"
+                    }
+                  }
+                ]
+              },
+              "contact_channel_row": {
+                "gap": 10,
+                "flexWrap": "wrap",
+                "responsive": [
+                  {
+                    "maxWidth": 520,
+                    "style": {
+                      "direction": "column",
+                      "flexWrap": "nowrap"
+                    }
+                  }
+                ]
               }
             }
           }
@@ -205620,27 +208164,43 @@
             "initials": "CL",
             "accountName": "Cliente",
             "accountRole": "MINHA CONTA"
-          }
+          },
+          "whatsappNumber": "",
+          "contactEmail": ""
         },
         "local": {
-          "menuOpen": false
+          "menuOpen": false,
+          "contactChannels": {
+            "whatsapp": true,
+            "phone": false,
+            "email": false
+          },
+          "contactPeriods": {
+            "morning": false,
+            "afternoon": false,
+            "evening": false
+          },
+          "contactAlternate": {
+            "whatsapp": false,
+            "email": false
+          }
         },
         "fields": [
           {
-            "id": "field_time",
-            "nodeRef": "time",
-            "type": "text",
+            "id": "field_contact_alt_whatsapp",
+            "nodeRef": "contact_alt_input_whatsapp",
+            "type": "tel",
             "required": false,
             "retainDuringPreview": false,
-            "binding": "data.time"
+            "binding": "data.whatsappNumber"
           },
           {
-            "id": "field_time_state_1",
-            "nodeRef": "time",
-            "type": "text",
+            "id": "field_contact_alt_email",
+            "nodeRef": "contact_alt_input_email",
+            "type": "email",
             "required": false,
             "retainDuringPreview": false,
-            "binding": "data.time_state_1"
+            "binding": "data.contactEmail"
           }
         ],
         "sources": [],

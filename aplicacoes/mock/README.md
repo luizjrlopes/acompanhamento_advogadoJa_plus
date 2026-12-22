@@ -27,3 +27,7 @@ Na Home Cliente, Carlos Almeida está a cerca de 2,5 km da localização fictíc
 
 ## Cenários adicionais
 O correio simula confirmação de contato institucional e conclusão de exclusão; SMS simula código de telefone/WhatsApp. A disponibilidade direta persiste modalidade, raio, cidade e UF na instância única do Mock. Regras de distribuição e exclusão são processadas no Backend com MongoDB. Código não executado nesta etapa.
+
+## Contato do Cliente · DEC-CLI-002
+
+O Mock aceita canais e períodos opcionais, WhatsApp e e-mail alternativos, e conclusão do onboarding sem preferências. A consulta de solicitação aceita usa o contato alternativo do Cliente quando preenchido; caso contrário, usa o contato da conta.

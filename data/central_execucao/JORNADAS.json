@@ -2240,23 +2240,35 @@
       ],
       "ambientes": {
         "controle": {
-          "estado": "a_verificar",
-          "evidencias": [],
+          "estado": "implementado",
+          "evidencias": [
+            "DEC-CLI-002: preferência de contato opcional, períodos múltiplos e contatos alternativos com fallback da conta.",
+            "Main refinada aprovada em 22/12/2026; escopo restrito à etapa de contato do onboarding Cliente."
+          ],
           "pendencias": []
         },
         "central_padroes_visuais": {
-          "estado": "a_verificar",
-          "evidencias": [],
+          "estado": "implementado",
+          "evidencias": [
+            "DEC-CLI-002: preferência de contato opcional, períodos múltiplos e contatos alternativos com fallback da conta.",
+            "Main refinada aprovada em 22/12/2026; escopo restrito à etapa de contato do onboarding Cliente."
+          ],
           "pendencias": []
         },
         "central_definicoes_visuais": {
-          "estado": "a_verificar",
-          "evidencias": [],
+          "estado": "implementado",
+          "evidencias": [
+            "DEC-CLI-002: preferência de contato opcional, períodos múltiplos e contatos alternativos com fallback da conta.",
+            "Main refinada aprovada em 22/12/2026; escopo restrito à etapa de contato do onboarding Cliente."
+          ],
           "pendencias": []
         },
         "prototipo": {
-          "estado": "a_verificar",
-          "evidencias": [],
+          "estado": "implementado",
+          "evidencias": [
+            "DEC-CLI-002: preferência de contato opcional, períodos múltiplos e contatos alternativos com fallback da conta.",
+            "Main refinada aprovada em 22/12/2026; escopo restrito à etapa de contato do onboarding Cliente."
+          ],
           "pendencias": []
         },
         "central_de_padroes_aplicacoes": {
@@ -2265,13 +2277,18 @@
           "pendencias": []
         },
         "aplicacoes/nextjs/frontend": {
-          "estado": "a_verificar",
-          "evidencias": [],
+          "estado": "implementado",
+          "evidencias": [
+            "DEC-CLI-002: preferência de contato opcional, períodos múltiplos e contatos alternativos com fallback da conta.",
+            "Main refinada aprovada em 22/12/2026; escopo restrito à etapa de contato do onboarding Cliente."
+          ],
           "pendencias": []
         },
         "aplicacoes/nextjs/backend": {
-          "estado": "a_verificar",
-          "evidencias": [],
+          "estado": "implementado",
+          "evidencias": [
+            "DEC-CLI-002: preferência de contato opcional, períodos múltiplos e contatos alternativos com fallback da conta."
+          ],
           "pendencias": [],
           "exigencia_fase": "adiado_fase_real"
         },
@@ -2282,8 +2299,10 @@
           "exigencia_fase": "suspenso"
         },
         "aplicacoes/mock": {
-          "estado": "a_verificar",
-          "evidencias": [],
+          "estado": "implementado",
+          "evidencias": [
+            "DEC-CLI-002: preferência de contato opcional, períodos múltiplos e contatos alternativos com fallback da conta."
+          ],
           "pendencias": []
         }
       },
@@ -2335,6 +2354,31 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
+        ]
+      },
+      "preferencias_contato_20261222": {
+        "decisao": "DEC-CLI-002",
+        "estado": "implementado_para_validacao",
+        "evidencias": [
+          "Central de Padrões, Definições, Controle, protótipo, Frontend, Backend e Mock atualizados.",
+          "Frontend: typecheck aprovado; Mock: 35 testes aprovados, incluindo o caso de contato alternativo.",
+          "Frontend local: seleção múltipla de canais e períodos e campo alternativo observados no navegador integrado."
+        ],
+        "pendencias": [
+          "Homologação completa com Backend e MongoDB reais e comparação visual final do protótipo em todos os tamanhos."
+        ]
+      },
+      "main_refinada_20261222": {
+        "estado": "implementado_para_validacao",
+        "aprovacao": "Responsável aprovou somente a main em 22/12/2026.",
+        "escopo": "Onboarding Cliente; header, title header e Configurações preservados.",
+        "evidencias": [
+          "Canais compactos com contato contextual, períodos múltiplos, privacidade discreta e ações reordenadas no protótipo e no Frontend.",
+          "Typecheck Next.js aprovado.",
+          "Frontend local inspecionado com canais WhatsApp e E-mail selecionados; visualizador conferido em 390 px com abertura de contato alternativo."
+        ],
+        "pendencias": [
+          "Homologação visual final em outros tamanhos e com Backend/MongoDB reais."
         ]
       }
     },
@@ -4948,31 +4992,43 @@
     "client_settings": {
       "titulo": "Configurações",
       "auditoria_md_frontend_20261221": {
-        "evidencias": ["Visualizador Frontend Universal: ChannelSelection voltou a mostrar WhatsApp, Ligação e E-mail em 390 e 768 px; prévias de detalhe de solicitação reutilizam o componente."],
-        "pendencias": ["Demais estados e integração funcional não homologados por esta inspeção."]
+        "evidencias": [
+          "Visualizador Frontend Universal: ChannelSelection voltou a mostrar WhatsApp, Ligação e E-mail em 390 e 768 px; prévias de detalhe de solicitação reutilizam o componente."
+        ],
+        "pendencias": [
+          "Demais estados e integração funcional não homologados por esta inspeção."
+        ]
       },
       "jornadas": [
         "J04"
       ],
       "ambientes": {
         "controle": {
-          "estado": "a_verificar",
-          "evidencias": [],
+          "estado": "implementado",
+          "evidencias": [
+            "DEC-CLI-002: preferência de contato opcional, períodos múltiplos e contatos alternativos com fallback da conta."
+          ],
           "pendencias": []
         },
         "central_padroes_visuais": {
-          "estado": "a_verificar",
-          "evidencias": [],
+          "estado": "implementado",
+          "evidencias": [
+            "DEC-CLI-002: preferência de contato opcional, períodos múltiplos e contatos alternativos com fallback da conta."
+          ],
           "pendencias": []
         },
         "central_definicoes_visuais": {
-          "estado": "a_verificar",
-          "evidencias": [],
+          "estado": "implementado",
+          "evidencias": [
+            "DEC-CLI-002: preferência de contato opcional, períodos múltiplos e contatos alternativos com fallback da conta."
+          ],
           "pendencias": []
         },
         "prototipo": {
-          "estado": "a_verificar",
-          "evidencias": [],
+          "estado": "implementado",
+          "evidencias": [
+            "DEC-CLI-002: preferência de contato opcional, períodos múltiplos e contatos alternativos com fallback da conta."
+          ],
           "pendencias": []
         },
         "central_de_padroes_aplicacoes": {
@@ -4981,13 +5037,17 @@
           "pendencias": []
         },
         "aplicacoes/nextjs/frontend": {
-          "estado": "a_verificar",
-          "evidencias": [],
+          "estado": "implementado",
+          "evidencias": [
+            "DEC-CLI-002: preferência de contato opcional, períodos múltiplos e contatos alternativos com fallback da conta."
+          ],
           "pendencias": []
         },
         "aplicacoes/nextjs/backend": {
-          "estado": "a_verificar",
-          "evidencias": [],
+          "estado": "implementado",
+          "evidencias": [
+            "DEC-CLI-002: preferência de contato opcional, períodos múltiplos e contatos alternativos com fallback da conta."
+          ],
           "pendencias": [],
           "exigencia_fase": "adiado_fase_real"
         },
@@ -4998,8 +5058,10 @@
           "exigencia_fase": "suspenso"
         },
         "aplicacoes/mock": {
-          "estado": "a_verificar",
-          "evidencias": [],
+          "estado": "implementado",
+          "evidencias": [
+            "DEC-CLI-002: preferência de contato opcional, períodos múltiplos e contatos alternativos com fallback da conta."
+          ],
           "pendencias": []
         }
       },
@@ -5054,6 +5116,18 @@
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
+        ]
+      },
+      "preferencias_contato_20261222": {
+        "decisao": "DEC-CLI-002",
+        "estado": "implementado_para_validacao",
+        "evidencias": [
+          "Central de Padrões, Definições, Controle, protótipo, Frontend, Backend e Mock atualizados.",
+          "Frontend: typecheck aprovado; Mock: 35 testes aprovados, incluindo o caso de contato alternativo.",
+          "Frontend local: seleção múltipla de canais e períodos e campo alternativo observados no navegador integrado."
+        ],
+        "pendencias": [
+          "Homologação completa com Backend e MongoDB reais e comparação visual final do protótipo em todos os tamanhos."
         ]
       }
     },
@@ -13685,8 +13759,12 @@
     "student_home": {
       "titulo": "Home Estudante",
       "auditoria_md_frontend_20261221": {
-        "evidencias": ["Visualizador Frontend Universal: gradiente do destaque recuperado conforme education.ts e texto legível em 390, 768 e 1440 px."],
-        "pendencias": ["Demais estados e equivalência pixel a pixel não homologados por esta inspeção."]
+        "evidencias": [
+          "Visualizador Frontend Universal: gradiente do destaque recuperado conforme education.ts e texto legível em 390, 768 e 1440 px."
+        ],
+        "pendencias": [
+          "Demais estados e equivalência pixel a pixel não homologados por esta inspeção."
+        ]
       },
       "jornadas": [
         "J11"

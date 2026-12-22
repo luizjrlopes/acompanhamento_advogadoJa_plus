@@ -698,6 +698,12 @@
       "area": "client",
       "sections": [
         {
+          "id": "main_refinada_20261222",
+          "title": "Main refinada aprovada — somente onboarding Cliente",
+          "content": "Manter header, title header e Configurações existentes. Na main de preferências, usar superfície suave sem cartão branco dominante; indicador discreto de etapa opcional, título e introdução curta. Agrupar WhatsApp, Ligação e E-mail em linhas compactas com ícone, nome, detalhe e marca de seleção alinhada à direita. Contato do canal selecionado aparece imediatamente abaixo da própria linha; quando o telefone da conta não existir, mostrar campo de WhatsApp no local. Seção Melhor período com três botões compactos e seleção múltipla. Aviso de privacidade discreto com divisor. Salvar e continuar ocupa a largura disponível, enquanto Voltar e Agora não ficam na mesma linha. No mobile, manter a ordem, reduzir altura e evitar scroll desnecessário; no desktop, limitar a largura da main para leitura. Proposta aprovada pelo responsável em 22/12/2026, restrita à main.",
+          "children": []
+        },
+        {
           "id": "dec_cli_002_visual",
           "title": "Composição aprovada · contato do Cliente",
           "content": "Main em card fluido: título 'Como prefere ser contatado?', explicação curta, três cartões selecionáveis para WhatsApp, Ligação e E-mail sem seleção inicial. Ao selecionar WhatsApp ou E-mail, exibir o dado da conta com opção 'Usar outro' e campo condicional; valor alternativo vazio usa o da conta. Seção 'Melhor período' com cartões Manhã, Tarde e Noite, seleção múltipla e opcional. Aviso curto de privacidade antes de Salvar e continuar, Agora não e Voltar. Campos, cartões e ações conservam espaçamento e área de toque do Layout B no celular e largura fluida no tablet e desktop. Não expor contato antes do aceite e autorização bilateral.",
@@ -6060,7 +6066,12 @@
       "title": "Home Estudante",
       "area": "common",
       "sections": [
-        {"id": "dec_edu_005_visual", "title": "Direção visual aprovada · The Members", "content": "Manter a área de estudos dentro da casca autenticada. Apresentar uma introdução em card de destaque azul-marinho com selo dourado 'Cursos na The Members', título curto e texto que explique a separação entre contratação do plano no AdvogadoJá Plus e conteúdo na The Members. Ações visíveis: explorar catálogo, consultar cursos liberados e gerenciar plano. Usar a tipografia, cores e espaçamentos globais; composição responsiva em uma coluna no celular e duas regiões no desktop. Não mostrar módulos ou progresso.", "children": []},
+        {
+          "id": "dec_edu_005_visual",
+          "title": "Direção visual aprovada · The Members",
+          "content": "Manter a área de estudos dentro da casca autenticada. Apresentar uma introdução em card de destaque azul-marinho com selo dourado 'Cursos na The Members', título curto e texto que explique a separação entre contratação do plano no AdvogadoJá Plus e conteúdo na The Members. Ações visíveis: explorar catálogo, consultar cursos liberados e gerenciar plano. Usar a tipografia, cores e espaçamentos globais; composição responsiva em uma coluna no celular e duas regiões no desktop. Não mostrar módulos ou progresso.",
+          "children": []
+        },
         {
           "title": "Identificação",
           "content": "ID: student_home. Área: common. Finalidade nos metadados do Controle: Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.\nJornadas e estados: J11: 0 (Sem plano), 1 (Pagamento pendente), 2 (Plano ativo), 3 (Plano vencido).\nFonte: data/dados/jornadas.json.\nTodos os estados declarados no Controle (a ocorrência nas jornadas está discriminada acima): [{\"id\": 0, \"nome\": \"Sem plano\"}, {\"id\": 1, \"nome\": \"Pagamento pendente\"}, {\"id\": 2, \"nome\": \"Plano ativo\"}, {\"id\": 3, \"nome\": \"Plano vencido\"}].",
@@ -6109,7 +6120,12 @@
       "title": "Catálogo de cursos",
       "area": "common",
       "sections": [
-        {"id": "dec_edu_005_visual", "title": "Direção visual aprovada · catálogo", "content": "Catálogo pesquisável com introdução discreta e cards de curso em grade responsiva. Cada card contém somente nome, resumo e ação 'Ver curso'. Um aviso identifica que aulas, materiais, módulos e progresso ficam na The Members. Cards brancos com borda suave e raio do padrão global; hierarquia visual clara e estados de carregamento e vazio. O catálogo permanece consultável sem plano.", "children": []},
+        {
+          "id": "dec_edu_005_visual",
+          "title": "Direção visual aprovada · catálogo",
+          "content": "Catálogo pesquisável com introdução discreta e cards de curso em grade responsiva. Cada card contém somente nome, resumo e ação 'Ver curso'. Um aviso identifica que aulas, materiais, módulos e progresso ficam na The Members. Cards brancos com borda suave e raio do padrão global; hierarquia visual clara e estados de carregamento e vazio. O catálogo permanece consultável sem plano.",
+          "children": []
+        },
         {
           "title": "Identificação",
           "content": "ID: student_catalog. Área: common. Finalidade nos metadados do Controle: Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.\nJornadas e estados: J11: 0 (Catálogo · Sem plano), 1 (Catálogo · Plano ativo).\nFonte: data/dados/jornadas.json.\nTodos os estados declarados no Controle (a ocorrência nas jornadas está discriminada acima): [{\"id\": 0, \"nome\": \"Catálogo · Sem plano\"}, {\"id\": 1, \"nome\": \"Catálogo · Plano ativo\"}].",
@@ -6158,7 +6174,12 @@
       "title": "Detalhes do curso",
       "area": "common",
       "sections": [
-        {"id": "dec_edu_005_visual", "title": "Direção visual aprovada · acesso externo", "content": "A tela de curso passa a ser uma ponte de acesso à The Members. Exibir nome, descrição curta, selo 'Conteúdo na The Members' e um card com ação principal 'Acessar na The Members' quando o plano e a validação permitirem. Em acesso restrito, explicar a condição e oferecer 'Ver planos'. Não apresentar lista de módulos, porcentagem de progresso, vídeos, materiais ou botões de conclusão no aplicativo. Manter aparência azul-marinho, branco e dourado, com botão externo destacado e layout responsivo.", "children": []},
+        {
+          "id": "dec_edu_005_visual",
+          "title": "Direção visual aprovada · acesso externo",
+          "content": "A tela de curso passa a ser uma ponte de acesso à The Members. Exibir nome, descrição curta, selo 'Conteúdo na The Members' e um card com ação principal 'Acessar na The Members' quando o plano e a validação permitirem. Em acesso restrito, explicar a condição e oferecer 'Ver planos'. Não apresentar lista de módulos, porcentagem de progresso, vídeos, materiais ou botões de conclusão no aplicativo. Manter aparência azul-marinho, branco e dourado, com botão externo destacado e layout responsivo.",
+          "children": []
+        },
         {
           "title": "Identificação",
           "content": "ID: student_course. Área: common. Finalidade nos metadados do Controle: Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.\nJornadas e estados: J11: 0 (Sem plano · Lista visível, conteúdo protegido), 1 (Plano ativo · Curso autorizado).\nFonte: data/dados/jornadas.json.\nTodos os estados declarados no Controle (a ocorrência nas jornadas está discriminada acima): [{\"id\": 0, \"nome\": \"Sem plano · Lista visível, conteúdo protegido\"}, {\"id\": 1, \"nome\": \"Plano ativo · Curso autorizado\"}].",
@@ -6207,7 +6228,12 @@
       "title": "Acessar na The Members",
       "area": "common",
       "sections": [
-        {"id": "dec_edu_005_visual", "title": "Direção visual aprovada · saída externa", "content": "Apresentar o destino The Members antes da abertura externa. Destacar nome do curso, estado de acesso autorizado e ação primária com rótulo explícito 'Abrir The Members'. O aplicativo não incorpora vídeos, módulos, materiais ou progresso. Quando o destino simulado não estiver disponível, mostrar uma mensagem de indisponibilidade sem fingir que o usuário chegou ao provedor.", "children": []},
+        {
+          "id": "dec_edu_005_visual",
+          "title": "Direção visual aprovada · saída externa",
+          "content": "Apresentar o destino The Members antes da abertura externa. Destacar nome do curso, estado de acesso autorizado e ação primária com rótulo explícito 'Abrir The Members'. O aplicativo não incorpora vídeos, módulos, materiais ou progresso. Quando o destino simulado não estiver disponível, mostrar uma mensagem de indisponibilidade sem fingir que o usuário chegou ao provedor.",
+          "children": []
+        },
         {
           "title": "Identificação",
           "content": "ID: course_external. Área: common. Finalidade nos metadados do Controle: Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.\nJornadas e estados: J11: 0 (Cliente · Início e catálogo · estado 0), 100 (Advogado · Início e catálogo · estado 0).\nFonte: data/dados/jornadas.json.\nTodos os estados declarados no Controle (a ocorrência nas jornadas está discriminada acima): [{\"id\": 0, \"nome\": \"Cliente · Início e catálogo · estado 0\"}, {\"id\": 100, \"nome\": \"Advogado · Início e catálogo · estado 0\"}].",
@@ -6256,7 +6282,12 @@
       "title": "Meus cursos",
       "area": "common",
       "sections": [
-        {"id": "dec_edu_005_visual", "title": "Direção visual aprovada · cursos liberados", "content": "Listar cursos liberados pelo plano, sem depender de progresso interno. Cada card traz nome, resumo e acesso à tela ponte da The Members. Em ausência de direito, apresentar estado vazio com caminho para planos; se o catálogo estiver vazio, mostrar mensagem própria. Não apresentar barra de progresso ou lista de módulos.", "children": []},
+        {
+          "id": "dec_edu_005_visual",
+          "title": "Direção visual aprovada · cursos liberados",
+          "content": "Listar cursos liberados pelo plano, sem depender de progresso interno. Cada card traz nome, resumo e acesso à tela ponte da The Members. Em ausência de direito, apresentar estado vazio com caminho para planos; se o catálogo estiver vazio, mostrar mensagem própria. Não apresentar barra de progresso ou lista de módulos.",
+          "children": []
+        },
         {
           "title": "Identificação",
           "content": "ID: student_courses. Área: common. Finalidade nos metadados do Controle: Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.\nJornadas e estados: J11: 0 (Plano ativo · Cursos autorizados), 1 (Plano ativo · Nenhum curso liberado), 2 (Sem plano · Acesso restrito).\nFonte: data/dados/jornadas.json.\nTodos os estados declarados no Controle (a ocorrência nas jornadas está discriminada acima): [{\"id\": 0, \"nome\": \"Plano ativo · Cursos autorizados\"}, {\"id\": 1, \"nome\": \"Plano ativo · Nenhum curso liberado\"}, {\"id\": 2, \"nome\": \"Sem plano · Acesso restrito\"}].",
