@@ -2,6 +2,7 @@ const { Schema, model } = require("mongoose");
 const schema = new Schema(
   {
     name: { type: String, required: true },
+    professionalTitle: { type: String, enum: ['Dr.', 'Dra.'] },
     homologationSeed: { type: String, select: false },
     registrationComplete: { type: Boolean, default: true },
     externalIds: { type: [String], default: undefined },

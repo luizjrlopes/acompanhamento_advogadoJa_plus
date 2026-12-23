@@ -58,7 +58,11 @@ export default function LocationMap({point,markers=EMPTY_MARKERS,selectedId,onSe
    else{const layer=L.marker([item.lat,item.lon]).addTo(instance);if(item.label){const content=document.createElement('span');content.textContent=item.label;layer.bindPopup(content)}if(item.id)layer.on('click',()=>onSelectRef.current?.(item.id!));markerLayers.current.set(key,{layer,lat:item.lat,lon:item.lon,label:item.label})}
   });
   for(const [key,value] of markerLayers.current)if(!current.has(key)){value.layer.off('click');value.layer.remove();markerLayers.current.delete(key)}
-  const center=point?[point.lat,point.lon]:markers.length?[markers[0].lat,markers[0].lon]:[-10.9472,-37.0731];instance.setView(center,point?14:11);instance.invalidateSize();
+  const center=point?[point.lat,point.lon]:markers.length?[markers[0].lat,markers[0].lon]:[-10.9472,-37.0731];
+  if(radiusLayer.current)instance.fitBounds(radiusLayer.current.getBounds(),{padding:[20,20],maxZoom:14});
+  else if(markers.length)instance.fitBounds([center,...markers.map(item=>[item.lat,item.lon])],{padding:[20,20],maxZoom:14});
+  else instance.setView(center,14);
+  instance.invalidateSize();
  },[ready,point?.lat,point?.lon,markers,radiusKm]);
  useEffect(()=>{if(!ready)return;for(const [id,value] of markerLayers.current){if(id===selectedId)value.layer.openPopup?.();else value.layer.closePopup?.()}},[ready,selectedId,markers]);
  return <><div ref={element} aria-label="Mapa de localização" style={{height:'var(--map-height)',width:'100%',borderRadius:'var(--radius-card)',overflow:'hidden'}}/>{error&&<p role="status">Mapa indisponível. Você pode continuar sem a visualização. <button type="button" onClick={()=>setRetry(value=>value+1)}>Tentar novamente</button></p>}{point?.simulated&&<small>Coordenada simulada para homologação; não representa uma localização verificada.</small>}{!point&&!markers.length&&<small>Mapa de referência, não representa sua localização.</small>}</>;

@@ -3189,6 +3189,183 @@
         "pendencias": [
           "Conferir separadamente o momento da persistência descrito no Controle e implementado no frontend."
         ]
+      },
+      {
+        "id": "EVO-000038",
+        "data": "2026-12-22",
+        "titulo": "População dinâmica de profissionais na Home Cliente",
+        "motivo": "Exibir no Frontend e no Mock os profissionais do protótipo e também os existentes ou cadastrados posteriormente.",
+        "descricao": "A lista do Next.js segue os cartões do protótipo e continua consumindo a API. Dez profissionais fictícios foram acrescentados ao Mock local e ao seed do MongoDB Atlas de homologação, com OAB aprovada, plano ativo, áreas, disponibilidade e localização simulada. O Mock preservou usuários anteriores.",
+        "decisoes": [
+          "DEC-BUS-001",
+          "DEC-BUS-002",
+          "DEC-BUS-003",
+          "DEC-BUS-004",
+          "DEC-V9-03"
+        ],
+        "entidades": [
+          "client_home",
+          "profissionais",
+          "usuários",
+          "assinaturas"
+        ],
+        "ambientes": {
+          "prototipo": {
+            "status": "referencia_preservada"
+          },
+          "frontend": {
+            "status": "implementado_e_inspecionado"
+          },
+          "backend": {
+            "status": "contrato_e_seed_atualizados"
+          },
+          "mongo": {
+            "status": "seed_aplicado_em_homologacao"
+          },
+          "mock": {
+            "status": "populacao_local_atualizada_e_testada"
+          },
+          "flutter": {
+            "status": "suspenso"
+          }
+        },
+        "validacao": [
+          "TypeScript sem erros.",
+          "Mock: dois testes de população, raio e mapa passaram.",
+          "Navegador: 9 resultados em 10 km, 11 em 20 km; cartões inspecionados em 390 px.",
+          "Seed Atlas idempotente aplicado; verificador apontou apenas solicitação histórica vencida."
+        ],
+        "pendencias": [
+          "Homologação integral Frontend + Backend + MongoDB.",
+          "Corrigir solicitação histórica vencida na suíte geral de homologação."
+        ],
+        "arquivos": [
+          {
+            "arquivo": "aplicacoes/nextjs/frontend/src/app/cliente/main.tsx",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "aplicacoes/nextjs/backend/scripts/homologacao-fixtures.cjs",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "aplicacoes/mock/src/professional-catalog.cjs",
+            "operacao": "adicionado"
+          }
+        ]
+      },
+      {
+        "id": "EVO-000039",
+        "data": "2026-12-22",
+        "titulo": "Raio geográfico contínuo na Home Cliente",
+        "motivo": "Permitir buscar desde 0 km até o alcance aproximado Oiapoque–Chuí e manter mapa e lista coerentes com as coordenadas.",
+        "descricao": "DEC-BUS-003 revisada pelo responsável. Barra com escala detalhada perto do Cliente e campo numérico exato; Backend e Mock aceitam inteiros de 0 a 4.178 km; protótipo usa coordenadas declaradas nos personagens; frontend e mapa recebem o mesmo raio.",
+        "decisoes": [
+          "DEC-BUS-003"
+        ],
+        "entidades": [
+          "client_home",
+          "professionals",
+          "mapPoint"
+        ],
+        "ambientes": {
+          "controle": {
+            "status": "atualizado"
+          },
+          "prototipo": {
+            "status": "implementado_para_validacao"
+          },
+          "frontend": {
+            "status": "implementado_para_validacao"
+          },
+          "backend": {
+            "status": "contrato_atualizado"
+          },
+          "mock": {
+            "status": "contrato_atualizado"
+          },
+          "flutter": {
+            "status": "suspenso"
+          }
+        },
+        "validacao": [
+          "Pendente de execução final após regeneração dos derivados."
+        ],
+        "pendencias": [
+          "Conferência visual e funcional da barra no visualizador e frontend."
+        ],
+        "arquivos": [
+          {
+            "arquivo": "data/telas/cliente/client_home.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "aplicacoes/nextjs/frontend/src/app/cliente/main.tsx",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "shared/renderer/motor_tela.js",
+            "operacao": "alterado"
+          }
+        ]
+      },
+      {
+        "id": "EVO-000040",
+        "data": "2026-12-22",
+        "titulo": "Cobertura simulada em São Paulo, Rio e Minas",
+        "motivo": "Testar a busca por coordenadas além da região inicial e exibir profissionais desses três estados.",
+        "descricao": "Seis profissionais fictícios foram acrescentados ao protótipo, Mock local e seed do MongoDB Atlas de homologação: São Paulo, Campinas, Rio de Janeiro, Niterói, Belo Horizonte e Uberlândia. Cada registro possui OAB da UF, plano ativo, disponibilidade, áreas e coordenadas próprias. A Home mostra cidade/UF para resultados distantes e formata distâncias em pt-BR.",
+        "decisoes": [
+          "DEC-BUS-003",
+          "DEC-V9-03"
+        ],
+        "entidades": [
+          "client_home",
+          "professionals",
+          "usuários",
+          "assinaturas"
+        ],
+        "ambientes": {
+          "prototipo": {
+            "status": "implementado_para_validacao"
+          },
+          "frontend": {
+            "status": "implementado_para_validacao"
+          },
+          "backend": {
+            "status": "seed_aplicado_em_homologacao"
+          },
+          "mongo": {
+            "status": "seis_registros_e_planos_inseridos"
+          },
+          "mock": {
+            "status": "populacao_local_atualizada"
+          },
+          "flutter": {
+            "status": "suspenso"
+          }
+        },
+        "validacao": [
+          "Mock: testes de coordenadas e inclusão por raio nacional passaram.",
+          "MongoDB Atlas: seed idempotente inseriu seis usuários, seis aceites e seis planos."
+        ],
+        "pendencias": [
+          "Conferência visual final e verificação da consulta ponta a ponta após regeneração."
+        ],
+        "arquivos": [
+          {
+            "arquivo": "data/telas/cliente/client_home.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "aplicacoes/mock/src/professional-catalog.cjs",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "aplicacoes/nextjs/backend/scripts/homologacao-fixtures.cjs",
+            "operacao": "alterado"
+          }
+        ]
       }
     ]
   }

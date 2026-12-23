@@ -33,7 +33,9 @@ Estudante é uma área liberada por plano ativo para contas Cliente ou Advogado.
 
 ## Home Cliente · DEC-VIS-J03-001
 
-A Home mantém `Início` como title header e apresenta uma introdução curta antes dos filtros. O seletor de raio aplica 5, 10 ou 20 km imediatamente; o indicador de filtros aplicados, a consulta de profissionais e o círculo do mapa recebem o mesmo valor. A lista e os marcadores são derivados da mesma resposta da API, com `mapPoint` por profissional. Tipo, área e disponibilidade continuam usando `Aplicar filtro`. A composição segue os padrões compartilhados de Home e foi aprovada pelo responsável; a equivalência visual final ainda requer conferência.
+A Home mantém `Início` como title header e apresenta uma introdução curta antes dos filtros. A barra de raio vai de 0 a 4.178 km, com maior precisão nos primeiros 20 km e um campo numérico para valor inteiro exato; inicia em 10 km. O indicador de filtros aplicados, a consulta de profissionais e o círculo do mapa recebem o mesmo valor. A lista e os marcadores são derivados da mesma resposta da API, com `mapPoint` por profissional. Tipo, área e disponibilidade continuam usando `Aplicar filtro`. A composição segue os padrões compartilhados de Home e foi aprovada pelo responsável.
+
+Os cartões da lista seguem a referência do protótipo: iniciais em quadrado, nome profissional, OAB, áreas, distância, estado Online/Offline e acesso ao perfil. O nome seleciona o marcador no mapa. Resultados distantes mostram cidade/UF; distâncias e raio usam formatação pt-BR. A lista é ordenada pela distância devolvida pela API e inclui todos os profissionais elegíveis retornados, inclusive cadastros posteriores; não há catálogo fixo no cliente.
 
 ## Home Advogado · DEC-VIS-J05-001
 

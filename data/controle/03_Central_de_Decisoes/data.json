@@ -763,8 +763,14 @@
         "title": "Contatos alternativos e períodos preferidos do Cliente",
         "status": "approved",
         "date": "2026-12-22",
-        "sourceRefs": ["Aprovação expressa do responsável em 2026-12-22"],
-        "scopes": ["J03", "Configurações do Cliente", "Solicitações"],
+        "sourceRefs": [
+          "Aprovação expressa do responsável em 2026-12-22"
+        ],
+        "scopes": [
+          "J03",
+          "Configurações do Cliente",
+          "Solicitações"
+        ],
         "decision": "O Cliente pode escolher vários períodos entre Manhã, Tarde e Noite. WhatsApp e e-mail alternativos são opcionais; quando vazios, usar telefone e e-mail da conta. O e-mail alternativo não exige confirmação adicional.",
         "rules": [
           "Canais e períodos são opcionais, sem pré-seleção; permitir Agora não.",
@@ -1279,18 +1285,18 @@
         "scopes": [
           "geral"
         ],
-        "decision": "Manter opções 5, 10 e 20 km, com 10 km inicial. Usar distância geográfica em linha reta, sem API de rotas; sugerir ampliação explícita quando não houver resultados, sem modificar automaticamente o raio.",
+        "decision": "A Home Cliente usa raio de busca inteiro de 0 a 4.178 km, com 10 km inicial. A barra dá maior precisão nos primeiros 20 km e o campo numérico permite qualquer valor exato. Distância em linha reta entre as coordenadas do Cliente e do profissional, sem API de rotas. A alteração aplica imediatamente o mesmo recorte à lista e ao mapa.",
         "rules": [
-          "Respeitar raio presencial livre do profissional e DEC-DISP-003; atendimento online não tem limite de distância. Exposição e disponibilidade conforme DEC-BUS-004; recuperação de busca conforme DEC-BUS-006.",
+          "O raio da Home Cliente se aplica a profissionais elegíveis Online e Offline. A disponibilidade e o raio de atendimento presencial do profissional seguem as decisões próprias; a busca não altera filtros sem ação do Cliente.",
           "HTML/JSON/JS: cálculo local de distância com coordenadas fictícias. React/Node/MongoDB: índice geoespacial 2dsphere para busca regional; reutilizar dados válidos, calcular/ordenar localmente quando suficiente.",
           "Flutter/Firebase: consultar apenas a região necessária com índices, mantendo cache de cobertura e validade; calcular distância em Dart (Haversine), filtrar e ordenar localmente; consultar novamente somente se insuficiente ou desatualizado. Não baixar toda a coleção para filtrar.",
           "A estratégia de consulta regional (incluindo eventual Geohash) deve ser validada por volume, falsos positivos e leituras faturáveis; não é obrigatório usar Geohash."
         ],
         "acceptance": [
-          "Testar 5/10/20 km, limites de distância, ausência de resultado e ampliação explícita; validar raio presencial e elegibilidade online sem confundir distância com percurso.",
+          "Testar 0, 5, 10, 20 e 4.178 km; valores exatos no campo numérico; seleção na barra; marcador e cartão derivados das mesmas coordenadas; ausência de resultado e ampliação explícita.",
           "Comparar resultados de referência entre as três tecnologias; verificar contagem de leituras, transferência e latência em volumes representativos."
         ],
-        "notes": "Cache não substitui verificação de autorização ou disponibilidade atual para operações críticas. Estratégia regional final sujeita a medição."
+        "notes": "Cache não substitui verificação de autorização ou disponibilidade atual para operações críticas. Estratégia regional final sujeita a medição. Revisão aprovada pelo responsável em 22/12/2026: substitui as três opções fixas na Home Cliente por barra 0–4.178 km e campo numérico. Limite baseado na distância aproximada em linha reta Oiapoque–Chuí."
       },
       {
         "id": "DEC-ARQ-001",
@@ -3231,13 +3237,33 @@
         "title": "Composição e atualização do raio na Home Cliente",
         "status": "approved",
         "date": "2026-12-21",
-        "sourceRefs": ["Proposta visual aprovada expressamente pelo responsável nesta conversa em 2026-12-21"],
-        "scopes": ["client_home", "J03", "J04", "H01", "frontend", "prototipo", "visualizador V5"],
+        "sourceRefs": [
+          "Proposta visual aprovada expressamente pelo responsável nesta conversa em 2026-12-21"
+        ],
+        "scopes": [
+          "client_home",
+          "J03",
+          "J04",
+          "H01",
+          "frontend",
+          "prototipo",
+          "visualizador V5"
+        ],
         "decision": "Manter Início como title header, usar uma única introdução curta, remover visualmente os dois textos explicativos repetidos e separar melhor filtros, mapa e resultados. Aplicar imediatamente a seleção do raio aos resultados apresentados.",
-        "rules": ["Preservar controles e ordem dos blocos da Home.", "Raio inicial 10 km, opções 5, 10 e 20 km; indicador, contagem, mapa e lista devem refletir o raio escolhido.", "Demais filtros preservam a ação Aplicar filtro."],
-        "acceptance": ["Conferir raio 5, 10 e 20 km, limpar filtros e estados da Home em larguras móvel, tablet e desktop."],
+        "rules": [
+          "Preservar controles e ordem dos blocos da Home.",
+          "Raio inicial 10 km, opções 5, 10 e 20 km; indicador, contagem, mapa e lista devem refletir o raio escolhido.",
+          "Demais filtros preservam a ação Aplicar filtro."
+        ],
+        "acceptance": [
+          "Conferir raio 5, 10 e 20 km, limpar filtros e estados da Home em larguras móvel, tablet e desktop."
+        ],
         "notes": "Aprovação visual da composição não comprova homologação do Backend ou de dados reais.",
-        "relatedDecisions": ["DEC-BUS-002", "DEC-BUS-003", "DEC-V9-13"]
+        "relatedDecisions": [
+          "DEC-BUS-002",
+          "DEC-BUS-003",
+          "DEC-V9-13"
+        ]
       },
       {
         "id": "DEC-VIS-J05-001",
@@ -3245,13 +3271,36 @@
         "title": "Hierarquia existente da Home Advogado",
         "status": "approved",
         "date": "2026-12-21",
-        "sourceRefs": ["Confirmação do responsável nesta conversa: a main da Home no protótipo já está correta; Início é a Home e Novas solicitações tem outro papel"],
-        "scopes": ["lawyer_home", "J05", "J06", "J07", "frontend", "prototipo", "visualizador V5"],
+        "sourceRefs": [
+          "Confirmação do responsável nesta conversa: a main da Home no protótipo já está correta; Início é a Home e Novas solicitações tem outro papel"
+        ],
+        "scopes": [
+          "lawyer_home",
+          "J05",
+          "J06",
+          "J07",
+          "frontend",
+          "prototipo",
+          "visualizador V5"
+        ],
         "decision": "Reproduzir na rota /advogado a composição existente de lawyer_home: Início como título da Home; saudação, disponibilidade e resumo de Novas solicitações na main. A lista completa permanece em Atendimentos. Não tratar Novas solicitações como título da Home.",
-        "rules": ["Preservar a distinção entre o título Início e a seção Novas solicitações.", "Preservar os estados existentes de OAB validada Online ou Offline e OAB pendente.", "Usar as mesmas APIs e regras vigentes para disponibilidade e solicitações."],
-        "acceptance": ["Conferir a Home em 390, 768 e 1440 px e nos estados OAB validada e pendente.", "Confirmar navegação para detalhe e lista de Atendimentos."],
+        "rules": [
+          "Preservar a distinção entre o título Início e a seção Novas solicitações.",
+          "Preservar os estados existentes de OAB validada Online ou Offline e OAB pendente.",
+          "Usar as mesmas APIs e regras vigentes para disponibilidade e solicitações."
+        ],
+        "acceptance": [
+          "Conferir a Home em 390, 768 e 1440 px e nos estados OAB validada e pendente.",
+          "Confirmar navegação para detalhe e lista de Atendimentos."
+        ],
         "notes": "Confirmação da hierarquia já existente no protótipo; não presume homologação visual integral nem integração real aprovada.",
-        "relatedDecisions": ["DEC-OAB-002", "DEC-SOL-005", "DEC-BUS-004", "DEC-V9-12", "DEC-V9-13"]
+        "relatedDecisions": [
+          "DEC-OAB-002",
+          "DEC-SOL-005",
+          "DEC-BUS-004",
+          "DEC-V9-12",
+          "DEC-V9-13"
+        ]
       }
     ],
     "prototypes": [

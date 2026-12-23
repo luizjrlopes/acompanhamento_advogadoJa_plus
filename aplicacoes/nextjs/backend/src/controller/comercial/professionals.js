@@ -2,7 +2,10 @@ const {User,Subscription,need}=require('./shared');
 const professionalView = (p, distanceKm) => ({
   id: p.id,
   name: p.name,
-  oab: p.oab,
+  displayName: p.professionalTitle ? `${p.professionalTitle} ${p.name}` : p.name,
+  oab: p.oabUf ? `${p.oabUf} ${p.oab}` : p.oab,
+  city: p.availability.city || undefined,
+  uf: p.availability.uf || undefined,
   areas: p.areas,
   online: p.availability.online,
   distanceKm,
@@ -27,13 +30,13 @@ exports.professionals = async (req, res) => {
     ? { $eq: req.params.id, $in: eligibleIds }
     : { $in: eligibleIds, $ne: req.user.id };
   const rad = Number(req.query.radius || 10);
-  need([5, 10, 20].includes(rad), "Raio inválido");
+  need(Number.isInteger(rad) && rad >= 0 && rad <= 4178, "Raio inválido");
   const areas = String(req.query.areas || "")
     .split(",")
     .filter(Boolean);
   if (areas.length) filter.areas = { $in: areas };
   if (req.query.online === "true") filter["availability.online"] = true;
-  const rows = await User.find(filter).limit(200);
+  const rows = await User.find(filter).select('name professionalTitle oab oabUf areas availability location');
   const center = req.user.location;
   const distance = (p) => {
     if (

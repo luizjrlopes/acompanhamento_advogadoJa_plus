@@ -25,7 +25,9 @@ controller/comercial/paymentEvents.js recebe eventos simulados com HMAC antes da
 
 ## Profissionais na Home Cliente
 
-`/v1/professionals` filtra os registros persistidos pela distância geográfica entre a localização do Cliente e a do profissional, respeitando 5, 10 ou 20 km. Cada item da lista contém seu próprio `mapPoint` derivado da mesma localização, arredondado a cinco casas decimais para manter a posição visual próxima da distância calculada. A alteração de raio no frontend consulta esta API novamente; Backend e MongoDB reais não foram executados nesta alteração.
+`/v1/professionals` filtra os registros persistidos pela distância geográfica entre a localização do Cliente e a do profissional, aceitando raio inteiro de 0 a 4.178 km. Cada item da lista contém seu próprio `mapPoint` derivado da mesma localização, arredondado a cinco casas decimais para manter a posição visual próxima da distância calculada. A alteração de raio no frontend consulta esta API novamente. O seed foi aplicado no MongoDB Atlas de homologação em 22/12/2026; a verificação geral ainda aponta uma solicitação histórica vencida.
+
+O seed de homologação acrescenta os dez participantes fictícios da Home do protótipo e seis em São Paulo, Rio de Janeiro e Minas Gerais, com OAB aprovada, plano ativo, áreas, disponibilidade e coordenadas simuladas. Preserva as contas anteriores. `displayName` aplica Dr./Dra. quando o registro possui `professionalTitle`; cadastros posteriores sem título continuam usando o nome. A API consulta os usuários elegíveis persistidos no MongoDB, sem lista fixa.
 
 ## Escritório e disponibilidade
 Office usa a collection existente com campos institucionais, equipe e datas de ingresso. officeFields valida endereço e CNPJ; officeContacts confirma e-mail/telefone/WhatsApp via adaptadores privados do Mock; distribution aplica fila Manual, Especialidade por área, Disponibilidade por presença online e tipo, Rodízio por elegíveis, OAB validada, menor carga ativa e ingresso mais antigo. Proprietário pode transferir titularidade ou encerrar com reautenticação. Availability persiste modalidade, raio, cidade e UF. Código não executado nesta etapa.

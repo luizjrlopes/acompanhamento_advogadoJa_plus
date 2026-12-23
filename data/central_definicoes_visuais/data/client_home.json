@@ -1498,5 +1498,38 @@
       ],
       "situacao": "definidos; aplicação individual conforme contexto"
     }
+  },
+  "populacao_profissional_20261222": {
+    "fonte_visual": "data/telas/cliente/client_home.json#estado-0",
+    "estrutura": "resumo de proximidade; cartão com iniciais, nome, OAB/UF, áreas, distância, selo de disponibilidade e seta para perfil",
+    "dados": "API consulta profissionais persistidos com OAB aprovada e plano ativo; catálogo inicial fictício inclui os dez nomes do protótipo, mas não limita a lista",
+    "estados": [
+      "raio 5 km",
+      "raio 10 km",
+      "raio 20 km",
+      "online e offline",
+      "sem resultados",
+      "novo cadastro elegível"
+    ],
+    "mapa": "marcadores e lista usam a mesma resposta e o mesmo raio",
+    "aceite_visual": "referência existente do protótipo; frontend inspecionado em 390 px e largura padrão em 22/12/2026",
+    "abrangencia_adicional": "Dois participantes fictícios em SP, RJ e MG; pontos geográficos próprios e exclusão dos raios locais curtos."
+  },
+  "raio_nacional_20261222": {
+    "status": "aprovado",
+    "min_km": 0,
+    "max_km": 4178,
+    "inicial_km": 10,
+    "escala": "0–20 km na primeira metade da barra; 20–4.178 km na segunda; campo numérico inteiro para valor exato",
+    "estados": [
+      "0 km",
+      "5 km",
+      "10 km",
+      "20 km",
+      "4.178 km",
+      "sem profissionais no raio"
+    ],
+    "comportamento": "lista, contador, marcadores e círculo usam as coordenadas e o mesmo raio; atualizar no ajuste",
+    "formato": "pt-BR: 4.178 km; campo numérico com unidade km sem quebra de linha; distâncias dos cartões com uma casa decimal e vírgula."
   }
 }

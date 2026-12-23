@@ -867,6 +867,21 @@
           "title": "Decisões, situação e pendências",
           "content": "Decisões aprovadas associadas por perguntas: DEC-ARQ-004, DEC-ARQ-005, DEC-ARQ-006, DEC-ARQ-007, DEC-ARQ-008, DEC-BUS-001, DEC-BUS-002, DEC-BUS-003, DEC-BUS-004, DEC-BUS-005, DEC-BUS-006, DEC-DISP-004, DEC-LOC-002. Contratos do Controle e protótipo diferem; revisão necessária. Inspeção visual por resolução, propriedades efetivas e homologação permanecem pendentes. Fonte de decisão: controle/03_Central_de_Decisoes/data.json; rastreio: controle/04_Questionario/data.json. Campos divergentes: 1; caminhos JSON em central_definicoes_visuais/data/client_home.json#/consolidacao_visual/campos_divergentes_controle_prototipo.",
           "children": []
+        },
+        {
+          "title": "Lista de profissionais da Home Cliente · referência existente",
+          "content": "Referência visual: estado Inicial de data/telas/cliente/client_home.json e captura aprovada pelo responsável. Após mapa e filtros aplicados, card de ordenação por proximidade; cada profissional em cartão branco com iniciais em quadrado azul-claro, nome em destaque, OAB, áreas e distância em linha secundária, selo Online/Offline à direita e seta para perfil. O nome seleciona o ponto do mapa. Ordenar pela distância calculada; os mesmos resultados alimentam lista e mapa. Mostrar os dez personagens do protótipo como população fictícia de homologação e incluir outros profissionais persistidos e elegíveis, inclusive cadastros futuros. Em mobile, preservar quatro colunas compactas sem sobreposição.",
+          "children": []
+        },
+        {
+          "title": "Raio nacional · composição aprovada em 22/12/2026",
+          "content": "Substituir o seletor de três opções por barra com 0 km à esquerda e 4.178 km à direita, faixa inicial mais precisa de 0 a 20 km e campo numérico adjacente para qualquer valor inteiro exato. Mostrar valor escolhido no rótulo e no filtro aplicado. Valor inicial: 10 km. Ao alterar barra ou número, atualizar lista, contador, marcadores e círculo do mapa pelo mesmo recorte geográfico; a vista do mapa deve enquadrar o raio escolhido. Em 390 px, controles não se sobrepõem. Referência: aprovação do responsável em 22/12/2026; distância aproximada em linha reta Oiapoque–Chuí. Formatar os quilômetros com separador de milhar brasileiro e a unidade km em uma única linha junto ao campo.",
+          "children": []
+        },
+        {
+          "title": "Cobertura fictícia em SP, RJ e MG · 22/12/2026",
+          "content": "Além dos dez profissionais da referência local, demonstrar dois profissionais com coordenadas simuladas em cada estado: São Paulo e Campinas (SP), Rio de Janeiro e Niterói (RJ), Belo Horizonte e Uberlândia (MG). Os cartões distantes mostram cidade/UF e distância em formato pt-BR (por exemplo, 1.240,1 km). O mapa usa essas mesmas coordenadas; os nomes aparecem apenas quando o raio escolhido os inclui. O catálogo demonstrativo não limita os cadastros persistidos no Frontend, Backend e Mock.",
+          "children": []
         }
       ]
     },

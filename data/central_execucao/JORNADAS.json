@@ -161,6 +161,11 @@
         "rotulos_catalogo": "EVO-000017",
         "cenarios": "EVO-000018",
         "estados_por_perfil": "EVO-000019"
+      },
+      "profissionais_home_20261222": {
+        "tela": "client_home",
+        "status": "implementado_para_homologacao",
+        "evidencia": "data/central_execucao/JORNADAS.json#/telas/client_home/profissionais_20261222"
       }
     },
     {
@@ -231,6 +236,11 @@
         "rotulos_catalogo": "EVO-000017",
         "cenarios": "EVO-000018",
         "estados_por_perfil": "EVO-000019"
+      },
+      "profissionais_home_20261222": {
+        "tela": "client_home",
+        "status": "implementado_para_homologacao",
+        "evidencia": "data/central_execucao/JORNADAS.json#/telas/client_home/profissionais_20261222"
       }
     },
     {
@@ -2667,6 +2677,24 @@
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
           "Homologação visual e funcional não executada."
         ]
+      },
+      "profissionais_20261222": {
+        "status": "implementado_e_validado_no_frontend_mock",
+        "escopo": "Lista dinâmica, dez personagens da referência, profissionais anteriores e futuros elegíveis, mapa e raio.",
+        "evidencias": [
+          "Mock: teste de raio 5/10/20 km e cadastro posterior passou.",
+          "Frontend: 9 resultados em 10 km e 11 em 20 km, com igual número de marcadores; 390 px inspecionados.",
+          "MongoDB Atlas de homologação: 10 usuários, 10 aceites e 10 planos da Home inseridos por seed idempotente."
+        ],
+        "pendencia": "Verificação geral do seed aponta solicitação histórica vencida; homologação ponta a ponta do Backend permanece pendente.",
+        "abrangencia_adicional": "Seis profissionais fictícios em São Paulo, Rio de Janeiro e Minas Gerais; 16 no protótipo e 17 no Mock contando Carlos anterior."
+      },
+      "raio_nacional_20261222": {
+        "status": "implementado_para_validacao",
+        "decisao": "DEC-BUS-003 revisada em 22/12/2026",
+        "escopo": "Barra 0–4.178 km, campo numérico, distância geográfica e pontos consistentes.",
+        "pendencia": "Conferência visual e funcional no visualizador e no frontend após regenerar derivados.",
+        "formato": "pt-BR, incluindo unidade km alinhada ao campo"
       }
     },
     "client_location_manual": {
