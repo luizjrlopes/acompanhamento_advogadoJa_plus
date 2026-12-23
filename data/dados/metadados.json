@@ -1,12 +1,12 @@
 {
   "splash": {
-    "current": "Exibe a marca por 2 segundos; hoje sempre redireciona para Boas-vindas.",
-    "rule": "Manter visual e tempo. Sem sessão válida → Boas-vindas; sessão válida → Home do perfil. A área autenticada trata onboarding pendente.",
+    "current": "Loading durante a consulta de sessão. A marca da Splash permanece como referência visual.",
+    "rule": "Sessão válida segue para a Home do primeiro perfil cadastrado. Visitante segue para Boas-vindas. Falha permite nova tentativa. Sem espera fixa. DEC-NAV-002.",
     "vars": "Sessão válida; accountType",
     "next": "Boas-vindas ou Home correspondente",
     "status": "Definida · implementar",
     "heading": "Splash — APROVADA (C01-D01)",
-    "notes": "- ID `splash` | `/app`.\n- Atual: marca e transição automática após 2 segundos para `/boas-vindas`.\n- Decidido: manter aparência, ausência de controles e tempo de 2 segundos; verificar sessão antes de decidir destino. Sessão válida → Home correspondente; sem sessão válida → Boas-vindas.\n- Implementação: esperar resultado da recuperação da sessão, sem interpretar lentidão/falha de rede como ausência de sessão. Não exigir novamente credenciais válidas. Aplicar guard de onboarding na área autenticada.",
+    "notes": "Entrada revisada pelo responsável. A aparência da Splash permanece documentada. A consulta de sessão usa Loading e não exibe a Home antes da resposta.",
     "route": "/app",
     "title": "Splash",
     "transitions": [
@@ -51,14 +51,19 @@
         "file": "modulo_10/estudo.json",
         "pointer": "/pages/splash"
       }
-    ]
+    ],
+    "historicoRevisao": {
+      "current": "Exibe a marca por 2 segundos; hoje sempre redireciona para Boas-vindas.",
+      "rule": "Manter visual e tempo. Sem sessão válida → Boas-vindas; sessão válida → Home do perfil. A área autenticada trata onboarding pendente.",
+      "notes": "- ID `splash` | `/app`.\n- Atual: marca e transição automática após 2 segundos para `/boas-vindas`.\n- Decidido: manter aparência, ausência de controles e tempo de 2 segundos; verificar sessão antes de decidir destino. Sessão válida → Home correspondente; sem sessão válida → Boas-vindas.\n- Implementação: esperar resultado da recuperação da sessão, sem interpretar lentidão/falha de rede como ausência de sessão. Não exigir novamente credenciais válidas. Aplicar guard de onboarding na área autenticada."
+    }
   },
   "welcome": {
     "current": "Continuar abre /entrar. Não grava dados.",
-    "rule": "Manter visual e somente Continuar. Exibir na abertura sem sessão válida; não criar flag de primeira visita.",
+    "rule": "Manter marca, imagem e textos aprovados. Exibir somente sem sessão. Sessão válida segue para a Home do primeiro perfil cadastrado, conforme DEC-NAV-002.",
     "vars": "Sessão",
     "next": "Login",
-    "status": "Definida · implementar",
+    "status": "Visual aprovado · validar fluxo",
     "heading": "Boas-vindas — APROVADA (C01-D01)",
     "notes": "- ID `welcome` | `/boas-vindas`.\n- Manter visual, marca, imagem e texto existentes. Somente botão **Continuar** → `/entrar`.\n- Aparece sempre na abertura sem sessão autenticada. Acesso direto com sessão válida segue política de entrada. Sem gravação no banco e sem flag de primeira visita.",
     "route": "/boas-vindas",
@@ -73,7 +78,7 @@
       {
         "action": "Acesso direto",
         "condition": "Sessão válida",
-        "target": "client_home",
+        "target": "Home do primeiro perfil cadastrado",
         "status": "approved"
       }
     ],
@@ -93,16 +98,20 @@
         "file": "modulo_10/estudo.json",
         "pointer": "/pages/welcome"
       }
-    ]
+    ],
+    "historicoRevisao": {
+      "rule": "Manter visual e somente Continuar. Exibir na abertura sem sessão válida; não criar flag de primeira visita.",
+      "status": "Definida · implementar"
+    }
   },
   "login": {
-    "current": "E-mail e senha; autentica, identifica perfil e vai à Home. Guard verifica onboardingComplete. Google e Apple desabilitados.",
-    "rule": "Backend informa perfil e conclusão; onboarding pendente segue para o fluxo correspondente. Dados intermediários só no navegador. Retomar rascunho local na mesma sessão/navegador: ponto a confirmar. Exigir e-mail confirmado antes de liberar primeiro acesso (C01-D10). Validações e estados do Login definidos em C01-D11; operação, cooldown, validade e limite do reenvio definidos em C01-D13. Login social adiado: preservar Google e Apple visíveis e desabilitados, sem ações (C01-D12).",
+    "current": "E-mail e senha, recuperação, cadastro e Google simulado em homologação. Composição visual aprovada.",
+    "rule": "Backend informa perfil e conclusão do onboarding. Exigir e-mail confirmado antes do primeiro acesso. Preservar mensagens e layout. Mostrar Loading durante envios e bloquear cliques repetidos. Google é simulado pelo Mock via Backend em homologação. Apple permanece desabilitado na referência. DEC-CAD-008, DEC-AUTH-004 e DEC-NAV-002.",
     "vars": "accountType, onboardingComplete, sessão, emailVerified",
     "next": "Onboarding / Home / Criar conta / recuperação",
-    "status": "Em revisão",
+    "status": "Visual aprovado · validar fluxo",
     "heading": "Login — PARCIALMENTE DEFINIDA (C01-D01, D02, D09, D10, D11, D12)",
-    "notes": "- ID `login` | `/entrar`.\n- Atual: e-mail, senha, Entrar, Esqueci minha senha, Criar uma conta, Google e Apple (desabilitados no Front de referência).\n- Decidido: autenticação comum; a resposta do backend identifica tipo de usuário e conclusão do onboarding. Nenhuma escolha manual de perfil no login.\n- Cliente com onboarding concluído → `/cliente/home`; Cliente com onboarding pendente → fluxo de onboarding; Advogado → Home/guard do seu perfil. Credenciais inválidas não iniciam sessão.\n- Criar conta → `/cadastro/tipo-conta`; recuperação → `/esqueceu-senha`. Google e Apple permanecem visíveis e desabilitados por decisão C01-D12; implementação futura nas pendências P14-001 e P14-002.\n- Recuperação de senha definida em C01-D09; particularidade Firebase em C01-P06. Validações e mensagens definidas em C01-D11; primeiro acesso social será revisado na fase futura, conforme C01-D12. Não criar novos campos ou telas sem necessidade demonstrada.\n- A recuperação é compartilhada por todos os perfis e não exige sessão; ver bloco auth.\n- C01-D10: mesmo com credenciais válidas, e-mail não confirmado bloqueia o acesso; ação de reenvio e mensagem de bloqueio aprovadas em C01-D11; detalhes operacionais em C01-D13; links inválidos/reutilizados permanecem em C01-P05. Google/Apple adiados, sem alteração do visual.\n- C01-D11: consultar bloco auth e decisão vinculada para mensagens, estados e critérios de aceite.\n- C01-D12: consultar roteiro técnico no registro de decisão; não há ação, navegação ou chamada externa nos botões sociais.",
+    "notes": "ID login | /entrar. A autenticação identifica o primeiro perfil cadastrado e encaminha à Home correspondente. Onboarding e permissões são verificados pelos guards. Google oferece simulação de cadastro e acesso em homologação. As mensagens permanecem como aprovadas na tela.",
     "route": "/entrar",
     "title": "Login",
     "transitions": [
@@ -195,7 +204,13 @@
         "file": "modulo_10/estudo.json",
         "pointer": "/pages/login"
       }
-    ]
+    ],
+    "historicoRevisao": {
+      "current": "E-mail e senha; autentica, identifica perfil e vai à Home. Guard verifica onboardingComplete. Google e Apple desabilitados.",
+      "rule": "Backend informa perfil e conclusão; onboarding pendente segue para o fluxo correspondente. Dados intermediários só no navegador. Retomar rascunho local na mesma sessão/navegador: ponto a confirmar. Exigir e-mail confirmado antes de liberar primeiro acesso (C01-D10). Validações e estados do Login definidos em C01-D11; operação, cooldown, validade e limite do reenvio definidos em C01-D13. Login social adiado: preservar Google e Apple visíveis e desabilitados, sem ações (C01-D12).",
+      "status": "Em revisão",
+      "notes": "- ID `login` | `/entrar`.\n- Atual: e-mail, senha, Entrar, Esqueci minha senha, Criar uma conta, Google e Apple (desabilitados no Front de referência).\n- Decidido: autenticação comum; a resposta do backend identifica tipo de usuário e conclusão do onboarding. Nenhuma escolha manual de perfil no login.\n- Cliente com onboarding concluído → `/cliente/home`; Cliente com onboarding pendente → fluxo de onboarding; Advogado → Home/guard do seu perfil. Credenciais inválidas não iniciam sessão.\n- Criar conta → `/cadastro/tipo-conta`; recuperação → `/esqueceu-senha`. Google e Apple permanecem visíveis e desabilitados por decisão C01-D12; implementação futura nas pendências P14-001 e P14-002.\n- Recuperação de senha definida em C01-D09; particularidade Firebase em C01-P06. Validações e mensagens definidas em C01-D11; primeiro acesso social será revisado na fase futura, conforme C01-D12. Não criar novos campos ou telas sem necessidade demonstrada.\n- A recuperação é compartilhada por todos os perfis e não exige sessão; ver bloco auth.\n- C01-D10: mesmo com credenciais válidas, e-mail não confirmado bloqueia o acesso; ação de reenvio e mensagem de bloqueio aprovadas em C01-D11; detalhes operacionais em C01-D13; links inválidos/reutilizados permanecem em C01-P05. Google/Apple adiados, sem alteração do visual.\n- C01-D11: consultar bloco auth e decisão vinculada para mensagens, estados e critérios de aceite.\n- C01-D12: consultar roteiro técnico no registro de decisão; não há ação, navegação ou chamada externa nos botões sociais."
+    }
   },
   "account_type": {
     "current": "Cliente ou Advogado; escolha obrigatória.",

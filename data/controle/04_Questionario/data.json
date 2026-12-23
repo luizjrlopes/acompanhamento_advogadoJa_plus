@@ -2,7 +2,7 @@
   "embedded-data": {
     "version": "1.0",
     "studyVersion": "Projeto 16 · Questionário concluído em 2026-12-12 · aprovações provisórias identificadas · V9: 15 deliberações adicionais concluídas em 2026-12-19",
-    "hash": "a50b1c2aefdb12f3fd554cbdece4e7c38c26eb743c0e3d49527943dc8cfd4608",
+    "hash": "a218059f15a9d551d6bee75203999550987fc37435bba186cc988666a70130b3",
     "source": "Projeto 16 vigente: contrato do Protótipo HTML/JSON, documentação do Controle, Central de decisões e governança; observação visual não equivale a aprovação.",
     "groups": [
       {
@@ -3185,27 +3185,27 @@
           "DEC-JOR-002",
           "DEC-ARQ-008"
         ],
-        "states": 1,
+        "states": 2,
         "occ": [
           {
             "j": "J01",
             "p": "principal-cad",
-            "s": 0
+            "s": 1
           },
           {
             "j": "J01",
             "p": "A01.01-cad",
-            "s": 0
+            "s": 1
           },
           {
             "j": "J04",
             "p": "C02.01",
-            "s": 0
+            "s": 1
           },
           {
             "j": "J07",
             "p": "A03.01",
-            "s": 0
+            "s": 1
           }
         ],
         "blocks": [
@@ -3392,7 +3392,7 @@
           "DEC-V9-07",
           "DEC-V9-13"
         ],
-        "states": 5,
+        "states": 6,
         "occ": [
           {
             "j": "J01",
@@ -11814,7 +11814,7 @@
         "id": "DEC-CAD-008",
         "title": "Política de senha V1",
         "status": "approved",
-        "text": "Mínimo de oito caracteres, sem exigências de composição e sem troca periódica obrigatória; 2FA fora da V1.\n\n- Permitir colar, mostrar/ocultar, usar gerenciadores e confirmar a senha.\n- Manter recuperação por e-mail conforme decisões de autenticação.\n- V1 somente e-mail e senha; preservar botões Google e Apple, separador, textos e layout, desabilitados e sem chamadas externas. Login social adiado, não autorizado nesta versão.\n\n## Critérios de aceite\n- Validar limite mínimo e confirmação; não bloquear senha válida por ausência de símbolos.\n\n"
+        "text": "Mínimo de oito caracteres, sem exigências de composição e sem troca periódica obrigatória; 2FA fora da V1.\n\n- Permitir colar, mostrar/ocultar, usar gerenciadores e confirmar a senha.\n- Manter recuperação por e-mail conforme decisões de autenticação.\n- Na V1, acesso comercial por e-mail e senha. Em homologação, Google pode simular cadastro e autenticação pelo Mock, mediado pelo Backend. Preservar o separador e os botões. Apple permanece desabilitado nesta definição.\n\n## Critérios de aceite\n- Validar limite mínimo e confirmação; não bloquear senha válida por ausência de símbolos.\n\n"
       },
       {
         "id": "DEC-CAD-009",
@@ -12463,6 +12463,12 @@
         "title": "Hierarquia existente da Home Advogado",
         "status": "approved",
         "text": "Reproduzir na rota /advogado a composição existente de lawyer_home: Início como título da Home; saudação, disponibilidade e resumo de Novas solicitações na main. A lista completa permanece em Atendimentos. Não tratar Novas solicitações como título da Home.\n\n- Preservar a distinção entre o título Início e a seção Novas solicitações.\n- Preservar os estados existentes de OAB validada Online ou Offline e OAB pendente.\n- Usar as mesmas APIs e regras vigentes para disponibilidade e solicitações.\n\n## Critérios de aceite\n- Conferir a Home em 390, 768 e 1440 px e nos estados OAB validada e pendente.\n- Confirmar navegação para detalhe e lista de Atendimentos.\n\nConfirmação da hierarquia já existente no protótipo; não presume homologação visual integral nem integração real aprovada."
+      },
+      {
+        "id": "DEC-0001",
+        "title": "Preservação do Header e Menu aprovados; visibilidade e expansão das áreas",
+        "status": "approved",
+        "text": "Preservar os três padrões de Header aprovados e a identidade visual/fundo do Menu. Corrigir a implementação do Menu para representar somente áreas autorizadas e organizar as áreas de forma colapsável. Não reabrir decisões visuais já aprovadas.\n\n- H1, H2 e H3 são as configurações documentadas; H0 é ausência de Header compartilhado, não um quarto padrão. Preservar as condições de uso conforme DEC-NAV-003 e documentação de macro layout.\n- Cliente e Advogado podem coexistir na mesma identidade. Escritório é subordinado à Área Profissional e só é exibido após criação ou vínculo efetivo, sujeito a OAB validada e permissões do vínculo. Estudante não é perfil independente: Cliente ou Advogado com plano Estudante ativo recebe a área; antes da ativação, a consulta e os dados acadêmicos continuam acessíveis conforme DEC-EDU-006.\n- Preservar Configurações independentes, ordenação, opções condicionais, Home inicial, estados, marca, ícones e demais definições vigentes. Ocultar UI não substitui autorização do Backend.\n- Padronizar por equivalência de finalidade, responsabilidade e contrato, preservando variantes e contextos; um botão de login e um link do Menu não são necessariamente equivalentes.\n\n## Critérios de aceite\n- Critérios técnicos de verificação: conferir H0/H1/H2/H3 e fundo existente; expandir/recolher áreas autorizadas sem alterar a sessão ou o direito de acesso; testar Cliente, Advogado, ambos, OAB pendente/validada/revogação, vínculo de escritório e plano Estudante ativo/inativo; preservar acessos autorizados e rejeitar acesso direto indevido.\n\nConsolida esclarecimentos explícitos do responsável; não substitui decisões relacionadas nem altera regras de negócio. A organização colapsável e a visibilidade foram relatadas como pendências de implementação, não como falhas verificadas por teste de navegador nesta entrega. Critérios de teste não estabelecem novos defaults de expansão."
       }
     ],
     "blocks": [
@@ -13162,7 +13168,7 @@
     ],
     "counts": {
       "pages": 130,
-      "states": 332,
+      "states": 334,
       "journeys": 11,
       "transversal": 1,
       "paths": 130,
@@ -13197,7 +13203,8 @@
       "ade15b589769a5851fc8fc1fd8a4b552afde45519d7441d752d7713094100274",
       "8f74c14f6a6d39cd6594cdc8c1531b17f6fafc0b217cdb0e538e0d391f31c6e0",
       "a6b42a6e6c2851a1eadfba54d3bce541362eba9c780a39e627b8ae0e1d7aedc3",
-      "418518b87a514f32e4c49b8b4b293131bc270fbdf7ea3c58e97425f8b675a016"
+      "418518b87a514f32e4c49b8b4b293131bc270fbdf7ea3c58e97425f8b675a016",
+      "a50b1c2aefdb12f3fd554cbdece4e7c38c26eb743c0e3d49527943dc8cfd4608"
     ],
     "approved": {
       "Q001": [
@@ -13612,7 +13619,8 @@
           "sourceRefs": [
             "Q015",
             "C01-P05",
-            "C01-D12"
+            "C01-D12",
+            "Responsável · revisão do Login nesta sessão"
           ],
           "scopes": [
             "geral"
@@ -13621,12 +13629,24 @@
           "rules": [
             "Permitir colar, mostrar/ocultar, usar gerenciadores e confirmar a senha.",
             "Manter recuperação por e-mail conforme decisões de autenticação.",
-            "V1 somente e-mail e senha; preservar botões Google e Apple, separador, textos e layout, desabilitados e sem chamadas externas. Login social adiado, não autorizado nesta versão."
+            "Na V1, acesso comercial por e-mail e senha. Em homologação, Google pode simular cadastro e autenticação pelo Mock, mediado pelo Backend. Preservar o separador e os botões. Apple permanece desabilitado nesta definição."
           ],
           "acceptance": [
             "Validar limite mínimo e confirmação; não bloquear senha válida por ausência de símbolos."
           ],
-          "notes": ""
+          "notes": "",
+          "historico_revisao": {
+            "rules": [
+              "Permitir colar, mostrar/ocultar, usar gerenciadores e confirmar a senha.",
+              "Manter recuperação por e-mail conforme decisões de autenticação.",
+              "V1 somente e-mail e senha; preservar botões Google e Apple, separador, textos e layout, desabilitados e sem chamadas externas. Login social adiado, não autorizado nesta versão."
+            ],
+            "sourceRefs": [
+              "Q015",
+              "C01-P05",
+              "C01-D12"
+            ]
+          }
         }
       ],
       "Q016": [

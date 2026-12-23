@@ -7,6 +7,12 @@
       "area": "common",
       "sections": [
         {
+          "id": "revisao_entrada_login",
+          "title": "Revisão vigente da entrada",
+          "content": "Entrada vigente. Durante a consulta de sessão, usar Loading. Após a resposta, abrir Boas-vindas para visitante ou a Home do primeiro perfil cadastrado para sessão válida. Sem espera fixa. A imagem da Splash permanece como referência visual.",
+          "children": []
+        },
+        {
           "title": "Identificação",
           "content": "ID: splash. Área: common. Finalidade nos metadados do Controle: Exibe a marca por 2 segundos; hoje sempre redireciona para Boas-vindas.\nJornadas e estados: J01: 0 (Inicial); J04: 0 (Inicial); J07: 0 (Inicial).\nFonte: data/dados/jornadas.json.\nTodos os estados declarados no Controle (a ocorrência nas jornadas está discriminada acima): [{\"id\": 0, \"nome\": \"Inicial\"}].",
           "children": []
@@ -60,6 +66,12 @@
       "area": "common",
       "sections": [
         {
+          "id": "revisao_entrada_login",
+          "title": "Revisão vigente da entrada",
+          "content": "Composição visual aprovada pelo responsável. Exibir Boas-vindas após confirmar ausência de sessão. Sessão válida segue para a Home do primeiro perfil, conforme DEC-NAV-002.",
+          "children": []
+        },
+        {
           "title": "Identificação",
           "content": "ID: welcome. Área: common. Finalidade nos metadados do Controle: Continuar abre /entrar. Não grava dados.\nJornadas e estados: J01: 0 (Inicial); J04: 0 (Inicial); J07: 0 (Inicial).\nFonte: data/dados/jornadas.json.\nTodos os estados declarados no Controle (a ocorrência nas jornadas está discriminada acima): [{\"id\": 0, \"nome\": \"Inicial\"}].",
           "children": []
@@ -112,6 +124,12 @@
       "title": "Login",
       "area": "common",
       "sections": [
+        {
+          "id": "revisao_entrada_login",
+          "title": "Revisão vigente da entrada",
+          "content": "Composição visual aprovada pelo responsável. Preservar textos e layout. Mostrar Loading durante envios e bloquear novos cliques até a resposta. Google é simulado pelo Mock via Backend em homologação. DEC-CAD-008 e DEC-NAV-002.",
+          "children": []
+        },
         {
           "title": "Identificação",
           "content": "ID: login. Área: common. Finalidade nos metadados do Controle: E-mail e senha; autentica, identifica perfil e vai à Home. Guard verifica onboardingComplete. Google e Apple desabilitados.\nJornadas e estados: J01: 0 (Inicial), 1 (Credenciais válidas · e-mail não confirmado), 2 (Reenvio simulado · sucesso e intervalo), 3 (Intervalo concluído · novo pedido disponível), 4 (Reenvio simulado · falha e intervalo); J02: 0 (Inicial), 1 (Credenciais válidas · e-mail não confirmado), 2 (Reenvio simulado · sucesso e intervalo), 3 (Intervalo concluído · novo pedido disponível), 4 (Reenvio simulado · falha e intervalo); J03: 0 (Inicial), 1 (Credenciais válidas · e-mail não confirmado), 2 (Reenvio simulado · sucesso e intervalo), 3 (Intervalo concluído · novo pedido disponível), 4 (Reenvio simulado · falha e intervalo); J04: 0 (Inicial), 1 (Credenciais válidas · e-mail não confirmado), 2 (Reenvio simulado · sucesso e intervalo), 3 (Intervalo concluído · novo pedido disponível), 4 (Reenvio simulado · falha e intervalo); J05: 0 (Inicial), 1 (Credenciais válidas · e-mail não confirmado), 2 (Reenvio simulado · sucesso e intervalo), 3 (Intervalo concluído · novo pedido disponível), 4 (Reenvio simulado · falha e intervalo); J07: 0 (Inicial), 1 (Credenciais válidas · e-mail não confirmado), 2 (Reenvio simulado · sucesso e intervalo), 3 (Intervalo concluído · novo pedido disponível), 4 (Reenvio simulado · falha e intervalo).\nFonte: data/dados/jornadas.json.\nTodos os estados declarados no Controle (a ocorrência nas jornadas está discriminada acima): [{\"id\": 0, \"nome\": \"Inicial\"}, {\"id\": 1, \"nome\": \"Credenciais válidas · e-mail não confirmado\"}, {\"id\": 2, \"nome\": \"Reenvio simulado · sucesso e intervalo\"}, {\"id\": 3, \"nome\": \"Intervalo concluído · novo pedido disponível\"}, {\"id\": 4, \"nome\": \"Reenvio simulado · falha e intervalo\"}].",

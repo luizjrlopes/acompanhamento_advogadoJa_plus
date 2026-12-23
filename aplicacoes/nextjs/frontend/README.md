@@ -74,3 +74,9 @@ O WhatsApp alternativo compartilha `InternationalPhoneField` nas duas telas. `re
 ## Conclusão do cadastro Cliente
 
 `ClientCompleteStep` apresenta o estado de conclusão em um card branco único, com símbolo de confirmação, título curto, frase de orientação e botão “Ir para início”. O title header mostra “Cadastro concluído”. A main evita a palavra “onboarding” e conserva a ação existente de entrada na Home Cliente.
+
+## Entrada e verificação de sessão
+
+A rota inicial usa Loading enquanto consulta a sessão. Sessões válidas seguem imediatamente para a Home do primeiro perfil cadastrado, conforme DEC-NAV-002. A última área visitada não altera a Home inicial. Visitantes seguem para Boas-vindas. A rota de Boas-vindas também verifica a sessão antes de exibir o conteúdo. A entrada não aplica espera fixa. Falhas de consulta permitem nova tentativa.
+
+A referência aprovada habilita a simulação de Google em homologação e mantém Apple desabilitado. O código atual ainda permite clicar em Apple; a adequação desse controle permanece pendente. O Login mostra Loading durante o envio.

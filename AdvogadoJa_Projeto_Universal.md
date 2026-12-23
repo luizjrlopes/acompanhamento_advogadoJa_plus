@@ -722,7 +722,8 @@ Contrato de representação vigente: `Contrato_Universal_V5.md` (envelope 5.0.0)
     "sourceRefs": [
       "Q015",
       "C01-P05",
-      "C01-D12"
+      "C01-D12",
+      "Responsável · revisão do Login nesta sessão"
     ],
     "scopes": [
       "geral"
@@ -731,12 +732,24 @@ Contrato de representação vigente: `Contrato_Universal_V5.md` (envelope 5.0.0)
     "rules": [
       "Permitir colar, mostrar/ocultar, usar gerenciadores e confirmar a senha.",
       "Manter recuperação por e-mail conforme decisões de autenticação.",
-      "V1 somente e-mail e senha; preservar botões Google e Apple, separador, textos e layout, desabilitados e sem chamadas externas. Login social adiado, não autorizado nesta versão."
+      "Na V1, acesso comercial por e-mail e senha. Em homologação, Google pode simular cadastro e autenticação pelo Mock, mediado pelo Backend. Preservar o separador e os botões. Apple permanece desabilitado nesta definição."
     ],
     "acceptance": [
       "Validar limite mínimo e confirmação; não bloquear senha válida por ausência de símbolos."
     ],
-    "notes": ""
+    "notes": "",
+    "historico_revisao": {
+      "rules": [
+        "Permitir colar, mostrar/ocultar, usar gerenciadores e confirmar a senha.",
+        "Manter recuperação por e-mail conforme decisões de autenticação.",
+        "V1 somente e-mail e senha; preservar botões Google e Apple, separador, textos e layout, desabilitados e sem chamadas externas. Login social adiado, não autorizado nesta versão."
+      ],
+      "sourceRefs": [
+        "Q015",
+        "C01-P05",
+        "C01-D12"
+      ]
+    }
   }
 }
 ```

@@ -4,8 +4,8 @@
   "fonte": "data/telas/compartilhadas/splash.json",
   "rota": "/app",
   "situacao": "Definida · implementar",
-  "descricao": "Exibe a marca por 2 segundos; hoje sempre redireciona para Boas-vindas.",
-  "regra": "Manter visual e tempo. Sem sessão válida → Boas-vindas; sessão válida → Home do perfil. A área autenticada trata onboarding pendente.",
+  "descricao": "Referência visual da marca na abertura.",
+  "regra": "Consultar sessão com Loading. Encaminhar imediatamente à Home do primeiro perfil quando autenticado ou a Boas-vindas quando anônimo. Falha de consulta permite nova tentativa. Sem espera fixa. DEC-NAV-002.",
   "proximo": "Boas-vindas ou Home correspondente",
   "consolidacao_visual": {
     "fontes": [

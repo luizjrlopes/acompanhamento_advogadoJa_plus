@@ -125,3 +125,11 @@ Este diretório contém exclusivamente o AdvogadoJá Plus. Edite fontes e docume
 
 ## Governança interambientes
 Aplicam-se também as instruções de `../AGENTS.md`. Mudanças de telas, estados, componentes, serviços simulados e jornadas devem seguir o ciclo de sincronização, validação e registro em `../governanca/README.md`. Não manter um histórico paralelo no Protótipo. Não atualizar somente o HTML exportado: as fontes modulares permanecem a autoridade visual vigente.
+
+## Entrada e Login
+
+A prévia de entrada apresenta Loading durante a consulta de sessão. Uma sessão válida abre a Home do primeiro perfil cadastrado, conforme DEC-NAV-002. Visitantes seguem para Boas-vindas. A marca da Splash permanece disponível no estado de referência.
+
+O Login preserva a composição e as mensagens aprovadas. O estado Envio em andamento apresenta Loading. Google oferece cenários locais de cadastro e autenticação simulados pelo Mock via Backend em homologação. O protótipo não chama serviços reais. Apple permanece desabilitado na referência.
+
+Para abrir a versão gerada atual sem servidor, use [Visualizador Nativo](dist/Visualizador_Nativo.html).

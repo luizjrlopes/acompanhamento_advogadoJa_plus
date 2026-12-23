@@ -4,8 +4,8 @@
   "fonte": "data/telas/compartilhadas/login.json",
   "rota": "/entrar",
   "situacao": "Em revisão",
-  "descricao": "E-mail e senha; autentica, identifica perfil e vai à Home. Guard verifica onboardingComplete. Google e Apple desabilitados.",
-  "regra": "Backend informa perfil e conclusão; onboarding pendente segue para o fluxo correspondente. Dados intermediários só no navegador. Retomar rascunho local na mesma sessão/navegador: ponto a confirmar. Exigir e-mail confirmado antes de liberar primeiro acesso (C01-D10). Validações e estados do Login definidos em C01-D11; operação, cooldown, validade e limite do reenvio definidos em C01-D13. Login social adiado: preservar Google e Apple visíveis e desabilitados, sem ações (C01-D12).",
+  "descricao": "E-mail e senha com composição visual aprovada. Google simulado em homologação pelo Mock via Backend.",
+  "regra": "Mostrar Loading durante envios e bloquear cliques repetidos. Preservar mensagens da tela. Após autenticação, abrir a Home do primeiro perfil cadastrado. Apple permanece desabilitado na referência. DEC-CAD-008, DEC-AUTH-004 e DEC-NAV-002.",
   "proximo": "Onboarding / Home / Criar conta / recuperação",
   "consolidacao_visual": {
     "fontes": [

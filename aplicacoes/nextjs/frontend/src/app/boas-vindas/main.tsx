@@ -1,6 +1,7 @@
 'use client';
 import {useRouter} from 'next/navigation';
 import styled from 'styled-components';
+import EntrySessionGate from '../components/EntrySessionGate';
 const Welcome = styled.main`min-height:100dvh;background:#eef2f6;`;
 const Panel = styled.section`background:#fff;display:flex;flex-direction:column;min-height:100dvh;width:100%;
   @media (min-width:768px) {
@@ -21,4 +22,6 @@ const Description = styled.p`margin:15px 0 26px;font-size:16px;line-height:25.6p
 const Continue = styled.button`margin-top:auto;width:100%;min-height:54px;border:0;border-radius:13px;padding:14px 18px;background:#10233f;color:white;font-size:14px;font-weight:800;
   @media (min-width:768px) { margin-top:0; }
 `;
-export default function Main(){const router=useRouter();return <Welcome><Panel><Hero src="/assets/asset_14.webp" alt="Profissionais da advocacia"/><Content><Wordmark>AdvogadoJá<Plus>Plus</Plus></Wordmark><Heading>Olá! Bem-vindo ao AdvogadoJáPlus</Heading><Description>Conectamos pessoas e profissionais da advocacia de forma simples e segura.</Description><Continue onClick={()=>router.push('/entrar')}>Continuar</Continue></Content></Panel></Welcome>;}
+function WelcomeContent(){const router=useRouter();return <Welcome><Panel><Hero src="/assets/asset_14.webp" alt="Profissionais da advocacia"/><Content><Wordmark>AdvogadoJá<Plus>Plus</Plus></Wordmark><Heading>Olá! Bem-vindo ao AdvogadoJáPlus</Heading><Description>Conectamos pessoas e profissionais da advocacia de forma simples e segura.</Description><Continue onClick={()=>router.push('/entrar')}>Continuar</Continue></Content></Panel></Welcome>;}
+
+export default function Main() { return <EntrySessionGate><WelcomeContent /></EntrySessionGate>; }

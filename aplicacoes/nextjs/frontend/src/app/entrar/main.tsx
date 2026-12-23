@@ -5,6 +5,7 @@ import Link from 'next/link';
 import {useRouter} from 'next/navigation';
 import PublicPage, {EntryIntro} from '@/app/components/PublicPage';
 import PasswordField from '@/app/components/PasswordField';
+import Loading from '@/app/components/Loading';
 import {Card,Form,Field,Input,Button,Secondary,Notice} from '@/app/styles/forms';
 import {identityGateway} from '@/app/auth/usuarios';
 import {useAsyncAction} from '@/app/hooks/useAsyncAction';
@@ -56,7 +57,7 @@ export default function Main(){
     });
   }
   return <PublicPage layoutB compactHeader title="Login"><EntryIntro><h2>Entre na sua conta</h2><p>Acesse sua jornada na plataforma.</p></EntryIntro><Card>
-    <Form onSubmit={e=>{e.preventDefault();setUnconfirmed('');setSent(false);setMessage('');void action.run(async()=>{
+    <Form aria-busy={action.busy} onSubmit={e=>{e.preventDefault();setUnconfirmed('');setSent(false);setMessage('');void action.run(async()=>{
       const result=await identityGateway().login(email.trim(),password);
       if(result.kind==='invalid'){action.setError('E-mail ou senha inválidos.');return;}
       if(result.kind==='unconfirmed'){setUnconfirmed(result.email);setSocialUnconfirmed(false);return;}
@@ -69,6 +70,7 @@ export default function Main(){
       <PasswordField label="Senha" value={password} onChange={setPassword} autoComplete="current-password"/>
       <Link href="/esqueceu-senha">Esqueci minha senha</Link><Button disabled={action.busy}>Entrar</Button>
     </Form>
+    {action.busy&&<Loading label="Carregando..."/>}
     {unconfirmed&&<><p>Confirme seu e-mail antes de entrar.</p>{!socialUnconfirmed&&<Secondary disabled={action.busy||countdown.seconds>0} onClick={()=>void action.run(async()=>{await identityGateway().resendConfirmation(unconfirmed,password);countdown.start();setSent(true);})}>{countdown.seconds?`Reenviar em ${countdown.seconds}s`:'Reenviar confirmação'}</Secondary>}{sent&&<p role="status">Solicitação aceita. Confira a caixa de entrada e o spam.</p>}</>}
     {message&&<p role="status">{message}</p>}
     {action.error&&<Notice role="alert">{action.error}</Notice>}

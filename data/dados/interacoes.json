@@ -439,6 +439,7 @@
     }
   ],
   "servicos_inspecao": {
+    "socialGoogle": {"fn": "identityGateway.social", "method": "POST", "url": "/v1/social/google", "source": "auth/usuarios/index.ts"},
     "login": {
       "fn": "users.login",
       "method": "POST",

@@ -3431,6 +3431,224 @@
             "operacao": "alterado"
           }
         ]
+      },
+      {
+        "id": "EVO-000042",
+        "data": "2026-08-13",
+        "titulo": "Correção da entrada e verificação de sessão",
+        "motivo": "Usar Loading durante a consulta de sessão e evitar espera fixa e exibição indevida de Boas-vindas.",
+        "descricao": "A entrada encaminha sessões válidas à área autorizada, visitantes a Boas-vindas e oferece nova tentativa em falha. Boas-vindas verifica a sessão antes de exibir o conteúdo. A última área da aba é usada apenas quando autorizada.",
+        "decisoes": [
+          "DEC-VIS-J01-001",
+          "DEC-NAV-003"
+        ],
+        "entidades": [
+          "splash",
+          "welcome"
+        ],
+        "ambientes": {
+          "frontend": {
+            "status": "implementado_para_validacao"
+          },
+          "backend": {
+            "status": "sem_alteracao"
+          },
+          "mock": {
+            "status": "sem_alteracao"
+          },
+          "flutter": {
+            "status": "suspenso"
+          }
+        },
+        "validacao": [
+          "TypeScript sem erros e dois testes de destino de entrada aprovados.",
+          "Teste geral de navegação apresenta divergência preexistente no inventário de /advogado/ia."
+        ],
+        "pendencias": [
+          "Validar no navegador com sessão autenticada e anônima no ambiente integrado."
+        ],
+        "arquivos": [
+          {
+            "arquivo": "aplicacoes/nextjs/frontend/src/app/main.tsx",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "aplicacoes/nextjs/frontend/src/app/boas-vindas/main.tsx",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "aplicacoes/nextjs/frontend/src/app/components/EntrySessionGate.tsx",
+            "operacao": "criado"
+          },
+          {
+            "arquivo": "aplicacoes/nextjs/frontend/src/app/lib/entryDestination.ts",
+            "operacao": "criado"
+          },
+          {
+            "arquivo": "aplicacoes/nextjs/frontend/test/entryDestination.test.mjs",
+            "operacao": "criado"
+          },
+          {
+            "arquivo": "aplicacoes/nextjs/frontend/README.md",
+            "operacao": "alterado"
+          }
+        ]
+      },
+      {
+        "id": "EVO-000043",
+        "data": "2026-08-13",
+        "titulo": "Home inicial pelo primeiro perfil e Loading no Login",
+        "motivo": "Aplicar a confirmação do responsável sobre DEC-NAV-002 e exibir carregamento durante envios do Login.",
+        "descricao": "A entrada usa o primeiro perfil cadastrado, independentemente da última área visitada. O Login mostra Loading durante operações assíncronas. Mensagens e composição visual permanecem. A simulação de Google pelo Mock foi mantida.",
+        "decisoes": [
+          "DEC-NAV-002",
+          "DEC-AUTH-004",
+          "DEC-VIS-J01-001",
+          "DEC-V9-04"
+        ],
+        "entidades": [
+          "splash",
+          "welcome",
+          "login"
+        ],
+        "ambientes": {
+          "frontend": {
+            "status": "implementado_para_validacao"
+          },
+          "backend": {
+            "status": "sem_alteracao"
+          },
+          "mock": {
+            "status": "sem_alteracao"
+          },
+          "flutter": {
+            "status": "suspenso"
+          }
+        },
+        "validacao": [
+          "TypeScript e dois testes de destino de entrada aprovados."
+        ],
+        "pendencias": [
+          "Verificar no navegador integrado o carregamento durante envio e a Home inicial com conta de dois perfis."
+        ],
+        "arquivos": [
+          {
+            "arquivo": "aplicacoes/nextjs/frontend/src/app/lib/entryDestination.ts",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "aplicacoes/nextjs/frontend/src/app/components/EntrySessionGate.tsx",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "aplicacoes/nextjs/frontend/src/app/entrar/main.tsx",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "aplicacoes/nextjs/frontend/test/entryDestination.test.mjs",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "aplicacoes/nextjs/frontend/README.md",
+            "operacao": "alterado"
+          }
+        ]
+      },
+      {
+        "id": "EVO-000044",
+        "data": "2026-08-13",
+        "titulo": "Conciliação documental e protótipo da entrada",
+        "motivo": "Refletir as confirmações do responsável sobre Home inicial, Loading e simulação de Google.",
+        "descricao": "Atualizadas as referências de entrada e Login nas centrais, na especificação e no protótipo. A prévia preserva o visual aprovado, oferece simulação de Google e inclui estados de carregamento. A decisão anterior sobre login social foi preservada no histórico da DEC-CAD-008.",
+        "decisoes": [
+          "DEC-NAV-002",
+          "DEC-CAD-008",
+          "DEC-AUTH-004",
+          "DEC-VIS-J01-001"
+        ],
+        "entidades": [
+          "splash",
+          "welcome",
+          "login"
+        ],
+        "ambientes": {
+          "central_padroes_visuais": {
+            "status": "diretriz_registrada"
+          },
+          "central_definicoes_visuais": {
+            "status": "elementos_registrados"
+          },
+          "prototipo": {
+            "status": "implementado_para_validacao"
+          },
+          "frontend": {
+            "status": "implementado_para_validacao"
+          },
+          "backend": {
+            "status": "sem_alteracao"
+          },
+          "mock": {
+            "status": "sem_alteracao"
+          },
+          "flutter": {
+            "status": "suspenso"
+          }
+        },
+        "validacao": [],
+        "pendencias": [
+          "Validar a navegação e os estados do protótipo.",
+          "Conferir a habilitação de Apple no frontend conforme a definição vigente."
+        ],
+        "arquivos": [
+          {
+            "arquivo": "AdvogadoJa_Projeto_Universal.md",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "data/controle/03_Central_de_Decisoes/data.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "data/central_padroes_visuais/data.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "data/central_definicoes_visuais/data/login.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "data/central_definicoes_visuais/data/splash.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "data/central_definicoes_visuais/data/welcome.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "data/telas/compartilhadas/login.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "data/telas/compartilhadas/splash.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "data/dados/jornadas.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "data/dados/interacoes.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "prototipo/motores/motor_visualizador.js",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "prototipo/README.md",
+            "operacao": "alterado"
+          }
+        ]
       }
     ]
   }
