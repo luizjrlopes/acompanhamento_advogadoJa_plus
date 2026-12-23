@@ -34,3 +34,5 @@ No Netlify, o site estático existente falha ao executar `npm run build` na raiz
 
 O índice estático no Netlify usa `node publicacao/gerar.cjs` como comando de build e `.publicacao-estatica` como diretório de publicação. O gerador seleciona arquivos estáticos versionados dos ambientes listados e mantém fora do artefato as aplicações executáveis e arquivos privados. O Frontend e o Mock continuam com deploy independente. A publicação externa deve ser verificada depois do deploy.
 
+No GitHub Pages, selecione GitHub Actions como origem. O fluxo `.github/workflows/pages.yml` gera a mesma seleção estática em um diretório temporário e publica o artefato em cada atualização de `main`. A raiz do repositório não deve ser usada como origem do Pages.
+
