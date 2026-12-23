@@ -16,6 +16,12 @@ A navegação usa MainContainer, CommercialShell, AreaGuard, ConfirmAction e Axi
 ## Telas concluídas em escrita
 A tela existente de escritório reutiliza OfficeAddressFields, OfficeDataForm, OfficeContactForm, OfficeOwnership e OfficeRequests para cadastro, contato, equipe, distribuição e titularidade. Disponibilidade inclui atendimento presencial. Perfil apresenta prazo de exclusão e exigência de resolver titularidade. Todos consomem Backend por padrão. Código não executado nesta etapa.
 
+## Main das telas após as Homes
+
+`MainContainer` usa `postHome` nas 24 rotas secundárias de Cliente, Advogado, Escritório, Estudante, Conta e Planos. `styles/post-home.ts` concentra o eixo, a hierarquia tipográfica dos cartões, as abas com seleção visível, o agrupamento de ações e a grade de horários. As Homes, entrada e onboarding continuam com suas composições próprias. Agenda, Planos, Notificações, IA Jurídica, Perfil e Escritório receberam ajustes internos para reduzir sobreposição e separar conteúdo por finalidade; dados, ações, textos e rotas permanecem os mesmos. A referência é `sv_pos_home_20261222` na Central de Padrões Visuais.
+
+Em Planos, a sessão Cliente vê Cliente Essencial e Estudante; a sessão Advogado vê os quatro planos profissionais e Estudante. Uma conta com ambos os perfis pode ver ambos os conjuntos. A mesma regra vale ao abrir diretamente `/planos/contratar`; a elegibilidade final continua validada pelo Backend ou Mock. Referência: DEC-PLA-001 e DEC-EDU-006.
+
 ## Ajuste visual da área autenticada
 CommercialShell apresenta o menu como painel lateral sobreposto, com fechamento pelo fundo e pela tecla Escape. CommercialHeader mantém marca, perfil e notificações alinhados à esquerda e à direita. A Home Cliente agrupa filtros e resultados conforme a tela canônica `client_home`, com controles compactos, mapa e lista responsiva. RequestList compartilha filtros por situação, cartões e estado vazio entre cliente e advogado. O menu e o cabeçalho são compartilhados pelas áreas autenticadas; os dados continuam vindo do Backend.
 

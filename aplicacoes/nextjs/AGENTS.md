@@ -6,3 +6,7 @@ B00-R: um único layout por área compõe guarda, gate de onboarding e Commercia
 
 ## Fluxos V1 escritos
 Preservar os módulos comerciais atuais, ConfirmAction, serviços HTTP por domínio e modelos MongoDB existentes. Novas integrações simuladas ficam em mock/src/integrations e exigem chave privada. Nenhum módulo foi testado ou homologado nesta etapa. Distribuição e exclusão têm regras principais aprovadas em DEC-ESC-006 e DEC-ACC-001/002; não inferir o algoritmo exato de desempate nem critérios jurídicos de retenção das telas de configuração.
+
+## Complemento de roteamento e precisão FE-PAGE-001
+
+Consulte `../../roteamento/Roteamento_Projeto.md` e a norma `../docs/Padrao_Generico_NextJS_Node_MongoDB_v1.1.md`. A redação histórica acima que menciona main.tsx como Server Component de entrada deve ser lida conforme FE-PAGE-001: **page.tsx** é a entrada Server Component; **main.tsx** contém o conteúdo e pode ser Server ou Client Component conforme interatividade. Não há mudança de arquitetura. Preservar as deliberações V9 e restrições de execução da tarefa vigente; não executar testes, instalações ou serviços se não autorizados.

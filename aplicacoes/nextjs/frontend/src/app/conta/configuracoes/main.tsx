@@ -39,7 +39,7 @@ export default function Main(){
       setSaved(true);
     });
   }
-  return <MainContainer title="Configurações" variant="form"><RemoteStatus {...remote}/>{draft&&<>
+  return <MainContainer postHome title="Configurações" variant="form"><RemoteStatus {...remote}/>{draft&&<>
     <Card>{isClient?<ClientContactPreferences value={contactValue(draft)} onChange={update}/>:<><h2>Preferências de contato</h2><p>Defina como prefere receber contatos e comunicações.</p><ChannelSelection value={draft.channels} onChange={channels=>update({channels})}/><Field>Melhor horário<Input value={draft.time} placeholder="Ex.: 18h às 21h" onChange={e=>update({time:e.target.value})}/></Field><p>Os dados de contato só são compartilhados após o aceite e a escolha de canais em comum.</p></>}</Card>
     <Card><h2>Consentimentos</h2>{([['notifications','Notificações operacionais'],['location','Localização pontual'],['marketing','Comunicações promocionais']] as const).map(([key,label])=><Field key={key}><span><input type="checkbox" checked={draft[key]} onChange={e=>update({[key]:e.target.checked})}/> {label}</span></Field>)}<p>Comunicações essenciais permanecem disponíveis.</p></Card>
     <Button disabled={!dirty||action.busy} onClick={save}>Salvar preferências</Button>{saved&&<p role="status">Preferências salvas.</p>}{formError&&<Notice role="alert">{formError}</Notice>}{action.error&&<Notice role="alert">{action.error}</Notice>}

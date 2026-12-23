@@ -1,0 +1,503 @@
+{
+  "schema": 1,
+  "master": "AdvogadoJa_Projeto_Universal.md",
+  "central": "data/controle/03_Central_de_Decisoes/data.json",
+  "context": [
+    "manifest/advogadoja",
+    "context/advogadoja"
+  ],
+  "global_documents": [
+    {
+      "path": "AGENTS.md",
+      "heading": "## Entrada de contexto obrigatório — protocolo V6 (complemento)"
+    },
+    {
+      "path": "Contrato_Universal_V6.md",
+      "heading": "## Protocolo adicional obrigatório — roteamento e contexto seletivo"
+    }
+  ],
+  "routes": {
+    "header": {
+      "aliases": [
+        "cabeçalho",
+        "cabecalho",
+        "marca",
+        "header",
+        "title header"
+      ],
+      "records": [
+        "decision/DEC-NAV-003",
+        "decision/DEC-V9-12",
+        "decision/DEC-V9-13",
+        "decision/DEC-VIS-J01-001",
+        "decision/DEC-0001",
+        "component/header",
+        "component/brand",
+        "component/title_header",
+        "component/layout_base"
+      ],
+      "documents": [
+        {
+          "path": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "heading": "## 3. Composições do header"
+        },
+        {
+          "path": "prototipo/docs/03_Padrao_Visual_e_Design_System.md",
+          "heading": "## 1. Fonte de verdade visual"
+        },
+        {
+          "path": "prototipo/docs/03_Padrao_Visual_e_Design_System.md",
+          "heading": "## 2. Consistência e hierarquia"
+        },
+        {
+          "path": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "heading": "## Proteção de componentes na composição"
+        },
+        {
+          "path": "prototipo/docs/10_Auditoria_e_Prevencao_de_Regressoes.md",
+          "heading": "## 2. Procedimento"
+        },
+        {
+          "path": "prototipo/docs/10_Auditoria_e_Prevencao_de_Regressoes.md",
+          "heading": "## 4. Checklist de aceite"
+        }
+      ],
+      "gates": [
+        "Preservar H1/H2/H3 e H0 sem Header; conferir variantes e consumidores."
+      ]
+    },
+    "menu": {
+      "aliases": [
+        "menu",
+        "drawer",
+        "sidebar",
+        "navegação",
+        "navegacao",
+        "colapsável",
+        "colapsavel",
+        "área",
+        "areas",
+        "perfis",
+        "escritório",
+        "escritorio",
+        "estudante"
+      ],
+      "records": [
+        "decision/DEC-ID-001",
+        "decision/DEC-NAV-001",
+        "decision/DEC-NAV-002",
+        "decision/DEC-NAV-003",
+        "decision/DEC-SEG-001",
+        "decision/DEC-OAB-002",
+        "decision/DEC-OAB-004",
+        "decision/DEC-ESC-001",
+        "decision/DEC-ESC-003",
+        "decision/DEC-ESC-005",
+        "decision/DEC-PLA-001",
+        "decision/DEC-PLA-003",
+        "decision/DEC-PLA-004",
+        "decision/DEC-PLA-005",
+        "decision/DEC-EDU-001",
+        "decision/DEC-EDU-002",
+        "decision/DEC-EDU-006",
+        "decision/DEC-V9-10",
+        "decision/DEC-V9-14",
+        "decision/DEC-0001",
+        "component/menu_drawer",
+        "component/header",
+        "component/layout_base"
+      ],
+      "documents": [
+        {
+          "path": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "heading": "## 3. Composições do header"
+        },
+        {
+          "path": "prototipo/docs/03_Padrao_Visual_e_Design_System.md",
+          "heading": "## 1. Fonte de verdade visual"
+        },
+        {
+          "path": "prototipo/docs/10_Auditoria_e_Prevencao_de_Regressoes.md",
+          "heading": "## 2. Procedimento"
+        },
+        {
+          "path": "prototipo/docs/10_Auditoria_e_Prevencao_de_Regressoes.md",
+          "heading": "## 4. Checklist de aceite"
+        }
+      ],
+      "gates": [
+        "Preservar identidade aprovada; testar áreas condicionais, expansão, configurações, ordenação, OAB, plano, vínculo e autorização backend."
+      ]
+    },
+    "componentes": {
+      "aliases": [
+        "botão",
+        "botao",
+        "link",
+        "componente",
+        "card",
+        "input",
+        "formulário",
+        "formulario",
+        "main",
+        "tokens",
+        "design",
+        "tipografia",
+        "estilo",
+        "layout"
+      ],
+      "records": [
+        "decision/DEC-V9-12",
+        "decision/DEC-V9-13",
+        "decision/DEC-VIS-J01-001",
+        "decision/DEC-VIS-J03-001",
+        "decision/DEC-VIS-J05-001",
+        "decision/DEC-0001",
+        "component/layout_base",
+        "component/header",
+        "component/menu_drawer",
+        "component/title_header",
+        "matrix/component_refs"
+      ],
+      "documents": [
+        {
+          "path": "prototipo/docs/03_Padrao_Visual_e_Design_System.md",
+          "heading": "## 1. Fonte de verdade visual"
+        },
+        {
+          "path": "prototipo/docs/03_Padrao_Visual_e_Design_System.md",
+          "heading": "## 2. Consistência e hierarquia"
+        },
+        {
+          "path": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "heading": "## Proteção de componentes na composição"
+        },
+        {
+          "path": "prototipo/docs/10_Auditoria_e_Prevencao_de_Regressoes.md",
+          "heading": "## 2. Procedimento"
+        },
+        {
+          "path": "prototipo/docs/10_Auditoria_e_Prevencao_de_Regressoes.md",
+          "heading": "## 4. Checklist de aceite"
+        },
+        {
+          "path": "aplicacoes/docs/Padrao_Generico_NextJS_Node_MongoDB_v1.1.md",
+          "heading": "### 5. Layout, tema e renderização [FE-03]"
+        }
+      ],
+      "gates": [
+        "Comparar equivalência semântica e variantes; não uniformizar botão de login e link do Menu; verificar consumidores de tokens/componentes."
+      ]
+    },
+    "bibliotecas": {
+      "aliases": [
+        "biblioteca",
+        "dependência",
+        "dependencia",
+        "package",
+        "react-icons",
+        "sweetalert",
+        "telefone",
+        "styled components"
+      ],
+      "records": [
+        "decision/DEC-ARQ-008",
+        "decision/DEC-V9-01",
+        "decision/DEC-V9-13",
+        "decision/DEC-CAD-005"
+      ],
+      "documents": [
+        {
+          "path": "aplicacoes/docs/Padrao_Generico_NextJS_Node_MongoDB_v1.1.md",
+          "heading": "#### Política normativa de seleção de bibliotecas (aplica-se também ao Back-end)"
+        },
+        {
+          "path": "aplicacoes/docs/Padrao_Generico_NextJS_Node_MongoDB_v1.1.md",
+          "heading": "#### 4.0. Base obrigatória e recursos condicionais transversais"
+        },
+        {
+          "path": "aplicacoes/docs/Padrao_Generico_NextJS_Node_MongoDB_v1.1.md",
+          "heading": "#### 4.1. Dependências condicionais [FE-02.1]"
+        },
+        {
+          "path": "aplicacoes/docs/Padrao_Generico_NextJS_Node_MongoDB_v1.1.md",
+          "heading": "#### 4.2. Dependências excluídas ou restritas [FE-02.2]"
+        },
+        {
+          "path": "aplicacoes/docs/Padrao_Generico_NextJS_Node_MongoDB_v1.1.md",
+          "heading": "### 16.1. Avaliação dinâmica de versões [COMP-001]"
+        },
+        {
+          "path": "aplicacoes/docs/Padrao_Generico_NextJS_Node_MongoDB_v1.1.md",
+          "heading": "### 16.2. Matriz e reprodução da baseline [COMP-002]"
+        }
+      ],
+      "gates": [
+        "Aplicar catálogo BASE/CONDICIONAL/EXCLUÍDA/NATIVA e COMP-001/002; identificar consumidor real; não instalar sem autorização."
+      ]
+    },
+    "nextjs": {
+      "aliases": [
+        "nextjs",
+        "next.js",
+        "frontend",
+        "page.tsx",
+        "main.tsx",
+        "ssr",
+        "axios",
+        "provider"
+      ],
+      "records": [
+        "decision/DEC-V9-01",
+        "decision/DEC-V9-02",
+        "decision/DEC-V9-05",
+        "decision/DEC-ARQ-008",
+        "decision/DEC-V9-13"
+      ],
+      "documents": [
+        {
+          "path": "aplicacoes/docs/Padrao_Generico_NextJS_Node_MongoDB_v1.1.md",
+          "heading": "### 5. Layout, tema e renderização [FE-03]"
+        },
+        {
+          "path": "aplicacoes/docs/Padrao_Generico_NextJS_Node_MongoDB_v1.1.md",
+          "heading": "#### Política normativa de seleção de bibliotecas (aplica-se também ao Back-end)"
+        },
+        {
+          "path": "aplicacoes/docs/Padrao_Generico_NextJS_Node_MongoDB_v1.1.md",
+          "heading": "### 16.1. Avaliação dinâmica de versões [COMP-001]"
+        },
+        {
+          "path": "aplicacoes/docs/Padrao_Generico_NextJS_Node_MongoDB_v1.1.md",
+          "heading": "### 16.2. Matriz e reprodução da baseline [COMP-002]"
+        },
+        {
+          "path": "aplicacoes/docs/Padrao_Generico_NextJS_Node_MongoDB_v1.1.md",
+          "heading": "#### 3.2. Organização de páginas [FE-01.2]"
+        },
+        {
+          "path": "aplicacoes/docs/Padrao_Generico_NextJS_Node_MongoDB_v1.1.md",
+          "heading": "### 6. Context, Provider e persistência [FE-04]"
+        },
+        {
+          "path": "aplicacoes/docs/Padrao_Generico_NextJS_Node_MongoDB_v1.1.md",
+          "heading": "### 7. Loading, tratamento de erros, alertas e modais [FE-05]"
+        },
+        {
+          "path": "aplicacoes/docs/Padrao_Generico_NextJS_Node_MongoDB_v1.1.md",
+          "heading": "### 8. Services e funções de API [FE-06]"
+        },
+        {
+          "path": "aplicacoes/docs/Padrao_Generico_NextJS_Node_MongoDB_v1.1.md",
+          "heading": "### 9. Proteção das páginas [FE-07]"
+        }
+      ],
+      "gates": [
+        "Ler AGENTS/README de aplicações/Next/frontend; FE-PAGE-001 localizar no padrão; verificar contratos, SSR, tipos, build só se autorizado."
+      ]
+    },
+    "mapa": {
+      "aliases": [
+        "mapa",
+        "map",
+        "leaflet",
+        "localização",
+        "localizacao",
+        "raio",
+        "geolocalização",
+        "geolocalizacao",
+        "home cliente"
+      ],
+      "records": [
+        "decision/DEC-LOC-001",
+        "decision/DEC-LOC-002",
+        "decision/DEC-BUS-001",
+        "decision/DEC-BUS-002",
+        "decision/DEC-BUS-003",
+        "decision/DEC-BUS-004",
+        "decision/DEC-BUS-005",
+        "decision/DEC-BUS-006",
+        "decision/DEC-DISP-003",
+        "decision/DEC-VIS-J03-001",
+        "decision/DEC-ARQ-008",
+        "screen/client_home"
+      ],
+      "documents": [
+        {
+          "path": "prototipo/docs/10_Auditoria_e_Prevencao_de_Regressoes.md",
+          "heading": "## 2. Procedimento"
+        },
+        {
+          "path": "prototipo/docs/10_Auditoria_e_Prevencao_de_Regressoes.md",
+          "heading": "## 4. Checklist de aceite"
+        }
+      ],
+      "gates": [
+        "Revisão de DEC-BUS-003 em 22/12 substitui somente opções fixas de raio de DEC-VIS-J03-001; verificar mapa/lista, precisão, fallback e consumidores."
+      ]
+    },
+    "tela": {
+      "aliases": [
+        "tela",
+        "screen",
+        "jornada",
+        "estado",
+        "render",
+        "visual"
+      ],
+      "records": [
+        "decision/DEC-JOR-003",
+        "decision/DEC-ARQ-008",
+        "decision/DEC-V9-12",
+        "decision/DEC-V9-13",
+        "source/jornadas",
+        "source/catalogo_telas",
+        "matrix/component_refs"
+      ],
+      "documents": [
+        {
+          "path": "prototipo/docs/10_Auditoria_e_Prevencao_de_Regressoes.md",
+          "heading": "## 2. Procedimento"
+        },
+        {
+          "path": "prototipo/docs/10_Auditoria_e_Prevencao_de_Regressoes.md",
+          "heading": "## 4. Checklist de aceite"
+        },
+        {
+          "path": "prototipo/docs/03_Padrao_Visual_e_Design_System.md",
+          "heading": "## 1. Fonte de verdade visual"
+        },
+        {
+          "path": "prototipo/docs/03_Padrao_Visual_e_Design_System.md",
+          "heading": "## 2. Consistência e hierarquia"
+        },
+        {
+          "path": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
+          "heading": "## Proteção de componentes na composição"
+        }
+      ],
+      "gates": [
+        "Selecionar IDs da tela/estado e jornada; consultar componentes/ações/permissões/decisões do domínio; comparar viewport e preservar regiões."
+      ]
+    },
+    "seguranca": {
+      "aliases": [
+        "segurança",
+        "seguranca",
+        "autorização",
+        "autorizacao",
+        "permissão",
+        "permissao",
+        "oab",
+        "plano",
+        "benefício",
+        "beneficio"
+      ],
+      "records": [
+        "decision/DEC-ID-001",
+        "decision/DEC-NAV-001",
+        "decision/DEC-NAV-002",
+        "decision/DEC-NAV-003",
+        "decision/DEC-SEG-001",
+        "decision/DEC-OAB-002",
+        "decision/DEC-OAB-004",
+        "decision/DEC-ESC-001",
+        "decision/DEC-ESC-003",
+        "decision/DEC-ESC-005",
+        "decision/DEC-PLA-001",
+        "decision/DEC-PLA-003",
+        "decision/DEC-PLA-004",
+        "decision/DEC-PLA-005",
+        "decision/DEC-EDU-001",
+        "decision/DEC-EDU-002",
+        "decision/DEC-EDU-006",
+        "decision/DEC-V9-10",
+        "decision/DEC-V9-14",
+        "decision/DEC-0001"
+      ],
+      "documents": [
+        {
+          "path": "prototipo/docs/10_Auditoria_e_Prevencao_de_Regressoes.md",
+          "heading": "## 2. Procedimento"
+        },
+        {
+          "path": "prototipo/docs/10_Auditoria_e_Prevencao_de_Regressoes.md",
+          "heading": "## 4. Checklist de aceite"
+        }
+      ],
+      "gates": [
+        "Não confundir ocultação da UI e autorização API; carregar decisões específicas do domínio e testes de acessos diretos."
+      ]
+    },
+    "backend_mock": {
+      "aliases": [
+        "backend",
+        "mock",
+        "mongo",
+        "api",
+        "persistência",
+        "persistencia",
+        "homologação",
+        "homologacao"
+      ],
+      "records": [
+        "decision/DEC-V9-01",
+        "decision/DEC-V9-02",
+        "decision/DEC-V9-03",
+        "decision/DEC-V9-04",
+        "decision/DEC-V9-05",
+        "decision/DEC-V9-06",
+        "decision/DEC-V9-07",
+        "decision/DEC-V9-08",
+        "decision/DEC-V9-09",
+        "decision/DEC-V9-10",
+        "decision/DEC-V9-11",
+        "decision/DEC-V9-15",
+        "decision/DEC-ARQ-008"
+      ],
+      "documents": [
+        {
+          "path": "aplicacoes/docs/DEFINICOES_V9_APROVADAS.md",
+          "heading": "## 4. Evidências e controle de entrega"
+        }
+      ],
+      "gates": [
+        "Respeitar modo vigente V9, isolamento e API normal; Flutter suspenso; sem serviços, testes externos ou dados reais não autorizados."
+      ]
+    },
+    "decisoes": {
+      "aliases": [
+        "decisão",
+        "decisao",
+        "regra de negócio",
+        "regra de negocio",
+        "contrato",
+        "aprovação",
+        "aprovacao"
+      ],
+      "records": [
+        "decision/DEC-ARQ-004",
+        "decision/DEC-V9-01",
+        "decision/DEC-V9-12",
+        "decision/DEC-V9-13",
+        "decision/DEC-V9-14"
+      ],
+      "documents": [],
+      "gates": [
+        "Buscar registros completos por ID/texto, sucessões e casos conflitantes; se regra indefinida bloquear alteração; identificar consumidores fora do grafo."
+      ]
+    }
+  },
+  "discovery_documents": [
+    "data/index.json",
+    "MIGRACAO_V2.md",
+    "central_padroes_visuais/README.md",
+    "central_definicoes_visuais/README.md",
+    "governanca/docs/CONTRATO_DE_SINCRONIZACAO.md",
+    "aplicacoes/docs/DEFINICOES_V9_APROVADAS.md",
+    "aplicacoes/docs/MATRIZ_COMPATIBILIDADE.md",
+    "aplicacoes/docs/HISTORICO_DEPENDENCIAS.md",
+    "central_execucao/testes/GATES.md",
+    "data/central_execucao/JORNADAS.json"
+  ]
+}

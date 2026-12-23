@@ -3301,6 +3301,41 @@
           "DEC-V9-12",
           "DEC-V9-13"
         ]
+      },
+      {
+        "id": "DEC-0001",
+        "category": "design",
+        "title": "Preservação do Header e Menu aprovados; visibilidade e expansão das áreas",
+        "status": "approved",
+        "date": "2026-12-23",
+        "sourceRefs": [
+          "Esclarecimento expresso do responsável nesta conversa de 2026-12-23: três padrões de Header já aprovados, fundo do Menu correto, áreas colapsáveis ainda pendentes; Escritório deriva de Advogado; Estudante condicionado ao plano.",
+          "DEC-ID-001",
+          "DEC-NAV-001",
+          "DEC-NAV-003",
+          "DEC-SEG-001",
+          "DEC-OAB-002",
+          "DEC-ESC-001",
+          "DEC-EDU-006",
+          "DEC-V9-13",
+          "DEC-V9-14",
+          "prototipo/docs/04_Macro_Layout_e_Componentes.md §3",
+          "prototipo/docs/03_Padrao_Visual_e_Design_System.md §1"
+        ],
+        "scopes": [
+          "geral"
+        ],
+        "decision": "Preservar os três padrões de Header aprovados e a identidade visual/fundo do Menu. Corrigir a implementação do Menu para representar somente áreas autorizadas e organizar as áreas de forma colapsável. Não reabrir decisões visuais já aprovadas.",
+        "rules": [
+          "H1, H2 e H3 são as configurações documentadas; H0 é ausência de Header compartilhado, não um quarto padrão. Preservar as condições de uso conforme DEC-NAV-003 e documentação de macro layout.",
+          "Cliente e Advogado podem coexistir na mesma identidade. Escritório é subordinado à Área Profissional e só é exibido após criação ou vínculo efetivo, sujeito a OAB validada e permissões do vínculo. Estudante não é perfil independente: Cliente ou Advogado com plano Estudante ativo recebe a área; antes da ativação, a consulta e os dados acadêmicos continuam acessíveis conforme DEC-EDU-006.",
+          "Preservar Configurações independentes, ordenação, opções condicionais, Home inicial, estados, marca, ícones e demais definições vigentes. Ocultar UI não substitui autorização do Backend.",
+          "Padronizar por equivalência de finalidade, responsabilidade e contrato, preservando variantes e contextos; um botão de login e um link do Menu não são necessariamente equivalentes."
+        ],
+        "acceptance": [
+          "Critérios técnicos de verificação: conferir H0/H1/H2/H3 e fundo existente; expandir/recolher áreas autorizadas sem alterar a sessão ou o direito de acesso; testar Cliente, Advogado, ambos, OAB pendente/validada/revogação, vínculo de escritório e plano Estudante ativo/inativo; preservar acessos autorizados e rejeitar acesso direto indevido."
+        ],
+        "notes": "Consolida esclarecimentos explícitos do responsável; não substitui decisões relacionadas nem altera regras de negócio. A organização colapsável e a visibilidade foram relatadas como pendências de implementação, não como falhas verificadas por teste de navegador nesta entrega. Critérios de teste não estabelecem novos defaults de expansão."
       }
     ],
     "prototypes": [

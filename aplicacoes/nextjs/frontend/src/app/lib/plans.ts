@@ -7,3 +7,4 @@ export const plans:ReadonlyArray<{id:PlanId;name:string;price:number;benefits:st
 {id:'sociedade-plus',name:'Sociedade Plus',price:199.90,benefits:['Benefícios do Ouro/Sociedade'],futureAI:true},
 {id:'estudante',name:'Estudante',price:19.90,benefits:['Catálogo de cursos no aplicativo','Acesso aos cursos na The Members','Vídeos, materiais e progresso na The Members','Acesso educacional conforme elegibilidade']}];
 export const money=(v:number)=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+export const canSeePlan=(id:PlanId,roles:readonly string[])=>id==='estudante'?roles.includes('Cliente')||roles.includes('Advogado'):id==='cliente-essencial'?roles.includes('Cliente'):roles.includes('Advogado');

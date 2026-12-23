@@ -3049,6 +3049,22 @@
       "fonte": "controle/03_Central_de_Decisoes/data.json"
     }
   },
+  "main_pos_home": {
+    "id": "main_pos_home",
+    "situacao": "diretriz_visual_aprovada_implementacao_em_andamento",
+    "fonte": "data/central_padroes_visuais/data.json#sv_pos_home_20261222",
+    "escopo": ["cliente", "advogado", "escritorio", "estudante", "conta", "planos"],
+    "exclusoes": ["Homes", "entrada", "onboarding", "header", "menu"],
+    "elementos": {
+      "container": "largura fluida e máxima semântica por família: formulário 640 px, detalhe 800 px, lista 960 px",
+      "secoes": "mesmo eixo externo; cartões com título, corpo e ações em ritmo vertical regular",
+      "tipografia": "título de seção, conteúdo, metadados e ajuda diferenciados sem trocar a fonte da aplicação",
+      "controles": "abas com seleção visível; horários em grade responsiva; ações agrupadas e sem sobreposição",
+      "estados": "vazio, carregando e erro alinhados ao conteúdo da tela"
+    },
+    "responsividade": ["390 px", "768 px", "1440 px"],
+    "regras_preservadas": ["textos", "campos", "ações", "rotas", "contratos", "regras de negócio"]
+  },
   "referencia_normativa": {
     "fonte": "prototipo/docs/04_Macro_Layout_e_Componentes.md",
     "decisoes_aprovadas": [

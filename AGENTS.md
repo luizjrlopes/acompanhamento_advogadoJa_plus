@@ -1,5 +1,11 @@
 # AdvogadoJá Plus — instruções obrigatórias (19 decisões aprovadas)
 
+## Entrada de contexto obrigatório — protocolo V6 (complemento)
+
+Antes de agir, consultar [roteamento/Roteamento_Projeto.md](roteamento/Roteamento_Projeto.md) e o protocolo adicional R01–R06 em [Contrato_Universal_V6.md](Contrato_Universal_V6.md). Selecionar rotas por tarefa, consultar registros completos por ID e dependências e seguir AGENTS/README locais. O índice é derivado; se indisponível, consultar diretamente as fontes indicadas e registrar limites. Não repetir questionário aprovado nem ler em massa arquivos/artefatos sem pertinência. A divergência entre MD e Central exige conciliação antes de escrita; o catálogo operacional e o motor existente não mudam de autoridade automaticamente. O protocolo complementa, não revoga, as regras e deliberações abaixo.
+
+A clarificação de 23/12/2026 está registrada como DEC-0001 na Central de Decisões (consultar junto com DEC-NAV-003 e DEC-EDU-006). O agente não deve questionar novamente Header e fundo/identidade do Menu; corrigir somente implementação conforme decisões vigentes. A regra de equivalência não torna botões e links de Menu iguais. Consulte o roteamento de Menu/Header para os critérios aplicáveis. O padrão tecnológico Next.js continua obrigatório; não trocar bibliotecas por conveniência.
+
 ## Escopo e autoridade
 - Trabalhar por tela, componente, conjunto de telas, funcionalidade ou jornada J01–J11; H01 é homologação transversal. A jornada organiza o trabalho; a tela é a unidade básica de refinamento.
 - Consultar AGENTS.md e README.md gerais e locais, decisões Q001–Q097, padrões, contratos e implementações pertinentes; não repetir análise global nem questionários já respondidos. Preservar decisões provisórias como provisórias.

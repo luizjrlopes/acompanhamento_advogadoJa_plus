@@ -21,3 +21,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Consulta dirigida — frontend
+
+Antes de corrigir, consultar `../../../roteamento/Roteamento_Projeto.md`, a Central de Decisões indicada ali e o catálogo de dependências em `../../docs/Padrao_Generico_NextJS_Node_MongoDB_v1.1.md` (FE-PAGE-001, FE-02, FE-03, COMP-001/002 conforme escopo). Em conflito de cópias do padrão, comparar antes de decidir, não adotar alternativa automaticamente. Header e Menu: consultar DEC-0001, DEC-NAV-003 e DEC-V9-12/13/14; preservar visual aprovado, corrigir visibilidade e expansão conforme regras. Distinguir equidade visual entre contextos equivalentes de uniformização de botões/links. Registrar evidências e impacto em consumidores; preservar as restrições de execução e blocos Next.js acima.

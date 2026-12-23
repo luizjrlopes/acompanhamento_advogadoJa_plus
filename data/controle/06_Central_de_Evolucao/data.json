@@ -3366,6 +3366,71 @@
             "operacao": "alterado"
           }
         ]
+      },
+      {
+        "id": "EVO-000041",
+        "data": "2026-12-22",
+        "titulo": "Refinamento visual das telas pós-Home e visibilidade dos planos",
+        "motivo": "Alinhar as mains secundárias aos padrões aprovados e impedir que uma conta apenas Cliente veja a oferta profissional.",
+        "descricao": "As 24 rotas secundárias receberam uma variante visual da Main. Agenda, Planos, Notificações, IA Jurídica, Perfil e Escritório foram reorganizados visualmente. O catálogo de Planos e a rota direta de contratação agora usam os perfis da sessão: Cliente Essencial para Cliente, planos profissionais para Advogado e Estudante para ambos.",
+        "decisoes": [
+          "DEC-PLA-001",
+          "DEC-EDU-006",
+          "DEC-V9-13"
+        ],
+        "entidades": [
+          "plans",
+          "main_pos_home",
+          "lawyer_agenda_semanal",
+          "notifications",
+          "office_home"
+        ],
+        "ambientes": {
+          "central_padroes_visuais": {
+            "status": "diretriz_registrada"
+          },
+          "central_definicoes_visuais": {
+            "status": "elementos_registrados"
+          },
+          "frontend": {
+            "status": "implementado_para_validacao"
+          },
+          "prototipo": {
+            "status": "referencia_existente_sem_alteracao"
+          },
+          "backend": {
+            "status": "regra_de_checkout_ja_existente"
+          },
+          "mock": {
+            "status": "regra_de_checkout_ja_existente"
+          },
+          "flutter": {
+            "status": "suspenso"
+          }
+        },
+        "validacao": [
+          "TypeScript sem erros.",
+          "Filtro de planos conferido para Cliente, Advogado e conta com ambos os perfis.",
+          "Planos inspecionado no Chrome em desktop e 400 px antes da correção de visibilidade."
+        ],
+        "pendencias": [
+          "Conferir no navegador o catálogo corrigido e as demais telas em 390, 768 e 1440 px.",
+          "Não declarar homologação visual ou funcional completa."
+        ],
+        "arquivos": [
+          {
+            "arquivo": "aplicacoes/nextjs/frontend/src/app/styles/post-home.ts",
+            "operacao": "criado"
+          },
+          {
+            "arquivo": "aplicacoes/nextjs/frontend/src/app/planos/main.tsx",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "aplicacoes/nextjs/frontend/src/app/planos/contratar/main.tsx",
+            "operacao": "alterado"
+          }
+        ]
       }
     ]
   }

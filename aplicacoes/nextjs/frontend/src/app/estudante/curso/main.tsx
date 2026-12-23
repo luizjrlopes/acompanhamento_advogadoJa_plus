@@ -19,7 +19,7 @@ function Course(){
   const [accessUrl,setAccessUrl]=useState<string|null>(null);
   const [requested,setRequested]=useState(false);
   const c=remote.data;
-  return <MainContainer title="Detalhes do curso" variant="detail">
+  return <MainContainer postHome title="Detalhes do curso" variant="detail">
     <RemoteStatus {...remote}/>
     {c&&<>
       <EducationPanel>

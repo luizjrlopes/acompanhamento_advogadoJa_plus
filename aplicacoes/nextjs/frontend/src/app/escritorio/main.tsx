@@ -1,5 +1,46 @@
-'use client';import {useCallback,useState,useContext} from 'react';import Link from 'next/link';import Context from '@/app/store/Context';import MainContainer from '@/app/components/layouts/MainContainer';import OfficeDataForm from '@/app/components/OfficeDataForm';import OfficeContactForm from '@/app/components/OfficeContactForm';import OfficeOwnership from '@/app/components/OfficeOwnership';import OfficeRequests from '@/app/components/OfficeRequests';import ConfirmAction from '@/app/components/ConfirmAction';import RemoteStatus from '@/app/components/RemoteStatus';import {commercialGateway} from '@/app/auth/comercial';import {useRemoteData} from '@/app/hooks/useRemoteData';import {extendedCommercial} from '@/app/auth/comercial/extended';import {useAsyncAction} from '@/app/hooks/useAsyncAction';import {Card,Button,Secondary,Notice} from '@/app/styles/forms';
-export default function Main(){const session=useContext(Context);const remote=useRemoteData(useCallback(()=>commercialGateway().office(),[]));return <MainContainer title="Escritório" variant="list"><RemoteStatus {...remote}/>{remote.data&&<Card><h2>{remote.data.name}</h2><p>{remote.data.modality}</p><h3>Equipe jurídica</h3>{remote.data.members.map(m=><MemberRow key={m.id} member={m} office={remote.data!} onChanged={remote.reload}/>) }<h3>Distribuição interna</h3><p>{remote.data.distribution}</p><OfficeDataForm key={remote.data.id} office={remote.data} onSaved={remote.reload}/><OfficeContactForm office={remote.data} onSaved={remote.reload}/><OfficeOwnership office={remote.data} onChanged={remote.reload}/><OfficeRequests office={remote.data}/>{remote.data.members.some(m=>m.id===session.user?.id&&['Proprietário','Administrador'].includes(m.role))&&<Link href="/escritorio/convidar">Adicionar advogado ›</Link>}<SentInvitations office={remote.data}/></Card>}{remote.data===null&&<Card><p>Você não possui vínculo ativo com escritório.</p><Link href="/escritorio/criar">Criar escritório ›</Link><IncomingInvitations onChanged={remote.reload}/></Card>}</MainContainer>;}
+'use client';
+
+import {useCallback,useState,useContext} from 'react';
+import Link from 'next/link';
+import styled from 'styled-components';
+import Context from '@/app/store/Context';
+import MainContainer from '@/app/components/layouts/MainContainer';
+import OfficeDataForm from '@/app/components/OfficeDataForm';
+import OfficeContactForm from '@/app/components/OfficeContactForm';
+import OfficeOwnership from '@/app/components/OfficeOwnership';
+import OfficeRequests from '@/app/components/OfficeRequests';
+import ConfirmAction from '@/app/components/ConfirmAction';
+import RemoteStatus from '@/app/components/RemoteStatus';
+import {commercialGateway} from '@/app/auth/comercial';
+import {useRemoteData} from '@/app/hooks/useRemoteData';
+import {extendedCommercial} from '@/app/auth/comercial/extended';
+import {useAsyncAction} from '@/app/hooks/useAsyncAction';
+import {Card,Button,Secondary,Notice} from '@/app/styles/forms';
+
+const OfficePanel=styled(Card)`gap:16px;h2{font-size:20px}h3{font-size:17px}p{font-size:14px;line-height:1.5}a{justify-self:start;font-weight:700;text-decoration:none}a:hover{text-decoration:underline}> form,> section{display:grid;gap:14px;min-width:0}> form + form,> section + section{padding-top:18px;border-top:1px solid var(--border)}`;
+const Members=styled.div`display:grid;gap:0;> div{display:grid;gap:10px;padding:12px 0;border-top:1px solid var(--border)}p{font-size:14px}`;
+const Meta=styled.p`color:var(--muted)`;
+
+export default function Main(){
+  const session=useContext(Context);
+  const remote=useRemoteData(useCallback(()=>commercialGateway().office(),[]));
+  const actor=remote.data?.members.find(m=>m.id===session.user?.id);
+  const canManage=actor?.role==='Proprietário'||actor?.role==='Administrador';
+  return <MainContainer postHome title="Escritório" variant="list">
+    <RemoteStatus {...remote}/>
+    {remote.data&&<>
+      <OfficePanel><h2>{remote.data.name}</h2><Meta>{remote.data.modality}</Meta></OfficePanel>
+      <OfficePanel><h3>Equipe jurídica</h3><Members>{remote.data.members.map(m=><MemberRow key={m.id} member={m} office={remote.data!} onChanged={remote.reload}/>)}</Members>{canManage&&<Link href="/escritorio/convidar">Adicionar advogado ›</Link>}</OfficePanel>
+      <OfficePanel><h3>Distribuição interna</h3><p>{remote.data.distribution}</p></OfficePanel>
+      {canManage&&<OfficePanel><OfficeDataForm key={remote.data.id} office={remote.data} onSaved={remote.reload}/></OfficePanel>}
+      {canManage&&<OfficePanel><OfficeContactForm office={remote.data} onSaved={remote.reload}/></OfficePanel>}
+      {actor?.role==='Proprietário'&&<OfficePanel><OfficeOwnership office={remote.data} onChanged={remote.reload}/></OfficePanel>}
+      {canManage&&<OfficePanel><OfficeRequests office={remote.data}/></OfficePanel>}
+      {canManage&&<OfficePanel><SentInvitations office={remote.data}/></OfficePanel>}
+    </>}
+    {remote.data===null&&<OfficePanel><p>Você não possui vínculo ativo com escritório.</p><Link href="/escritorio/criar">Criar escritório ›</Link><IncomingInvitations onChanged={remote.reload}/></OfficePanel>}
+  </MainContainer>;
+}
 
 function IncomingInvitations({onChanged}:{onChanged:()=>void}){const remote=useRemoteData(useCallback(()=>extendedCommercial.invitations(),[]));const action=useAsyncAction();return <section><h3>Convites recebidos</h3><RemoteStatus {...remote}/>{remote.data?.map(invite=><Card key={invite.id}><p>Convite para escritório · válido até {new Date(invite.expiresAt).toLocaleDateString('pt-BR')}</p><Button disabled={action.busy} onClick={()=>void action.run(async()=>{await extendedCommercial.respondInvitation(invite.id,'accept');remote.reload();onChanged();})}>Aceitar convite</Button><Secondary disabled={action.busy} onClick={()=>void action.run(async()=>{await extendedCommercial.respondInvitation(invite.id,'reject');remote.reload();})}>Recusar</Secondary></Card>)}{remote.data?.length===0&&<p>Nenhum convite pendente.</p>}{action.error&&<Notice role="alert">{action.error}</Notice>}</section>;}
 

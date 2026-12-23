@@ -4516,6 +4516,20 @@
       }
     },
     "plans": {
+      "correcao_visibilidade_20261222": {
+        "estado": "implementado_para_validacao",
+        "decisoes": [
+          "DEC-PLA-001",
+          "DEC-EDU-006"
+        ],
+        "evidencias": [
+          "Frontend: catálogo e acesso direto ao checkout usam os perfis da sessão.",
+          "TypeScript sem erros; filtro de planos conferido para Cliente, Advogado e conta com ambos."
+        ],
+        "pendencias": [
+          "Inspeção visual final das abas e estados em navegador após correção; homologação comercial com Backend/Mock."
+        ]
+      },
       "titulo": "Planos e benefícios [prévia anterior — adequação pendente]",
       "jornadas": [
         "J04",
@@ -14973,6 +14987,18 @@
       "Abertura local, navegação no índice central e no visualizador avulso e leitura das fontes por HTTP."
     ],
     "ambiente": "Chromium local no Windows"
+  },
+  "refinamento_main_pos_home_20261222": {
+    "estado": "implementado_para_validacao",
+    "rotas_frontend": 24,
+    "padrao": "data/central_padroes_visuais/data.json#sv_pos_home_20261222",
+    "evidencias": [
+      "MainContainer postHome aplicado nas rotas secundárias das seis áreas.",
+      "TypeScript sem erros; Planos inspecionado em desktop e 400 px antes da correção de visibilidade."
+    ],
+    "pendencias": [
+      "Inspeção visual individual em 390, 768 e 1440 px; equivalência com protótipo e estados por ID."
+    ]
   },
   "migracao_v2": {
     "evolucao": "EVO-000015",
