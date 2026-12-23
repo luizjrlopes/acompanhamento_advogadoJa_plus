@@ -526,19 +526,19 @@
     "vars": "onboardingComplete; rascunho local",
     "next": "Home Cliente",
     "status": "Definida · implementar",
-    "heading": "Onboarding concluído — APROVADA (C01-D08, D02)",
-    "notes": "- ID `client_onboarding_complete` | `/cliente/onboarding/onboarding-concluido`.\n- Remover repetição de título no conteúdo. Manter comunicação clara de encerramento e botão final existente **Começar** (não criar segundo botão de conclusão).\n- A ação final envia os dados acumulados de onboarding e somente após sucesso marca onboarding concluído e abre `/cliente/home`.\n- Critério técnico: em falha, manter o rascunho e permitir tentar novamente; não exibir conclusão definitiva antes de a persistência ser confirmada. Ajustar eventual texto de sucesso antecipado sem mudar a sequência aprovada.",
+    "heading": "Cadastro concluído — APROVADA (C01-D08, D02)",
+    "notes": "- ID `client_onboarding_complete` | `/cliente/onboarding/onboarding-concluido`.\n- Remover repetição de título no conteúdo. Manter comunicação clara de encerramento e botão final existente **Começar** (não criar segundo botão de conclusão).\n- A ação final envia os dados acumulados de onboarding e somente após sucesso marca onboarding concluído e abre `/cliente/home`.\n- Critério técnico: em falha, manter o rascunho e permitir tentar novamente; não exibir conclusão definitiva antes de a persistência ser confirmada. Ajustar eventual texto de sucesso antecipado sem mudar a sequência aprovada.\n- Visual da conclusão aprovado em 2026-12-22: title header “Cadastro concluído”; main com ✓ circular, título “Tudo pronto para começar”, frase curta e botão “Ir para início”, com um card branco único, sem resumo ou repetição de “onboarding”.",
     "route": "/cliente/onboarding/onboarding-concluido",
-    "title": "Onboarding concluído",
+    "title": "Cadastro concluído",
     "transitions": [
       {
-        "action": "Começar",
+        "action": "Ir para início",
         "condition": "Gravação final bem-sucedida",
         "target": "client_home",
         "status": "approved"
       },
       {
-        "action": "Começar",
+        "action": "Ir para início",
         "condition": "Falha no envio; manter rascunho",
         "target": "client_onboarding_complete",
         "status": "proposed"
@@ -780,13 +780,13 @@
   "registration_legal_document": {
     "title": "Leitura de documentos legais",
     "route": "/cadastro/documento-legal",
-    "current": "Exibir a minuta correspondente ao perfil e ao documento no onboarding. Permitir aceite sem exigir rolagem e retornar com a opção correspondente marcada.",
-    "rule": "Exibir a minuta correspondente ao perfil e ao documento no onboarding. Permitir aceite sem exigir rolagem e retornar com a opção correspondente marcada.",
+    "current": "Exibir a minuta correspondente ao perfil e ao documento no onboarding. A leitura retorna à seleção; os aceites separados são feitos nessa seleção, sem exigir rolagem.",
+    "rule": "Exibir a minuta correspondente ao perfil e ao documento no onboarding. A leitura retorna à seleção; os aceites separados são feitos nessa seleção, sem exigir rolagem.",
     "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
     "next": "consents",
     "status": "Minutas ilustrativas",
     "heading": "Leitura de documentos legais",
-    "notes": "Exibir a minuta correspondente ao perfil e ao documento no onboarding. Permitir aceite sem exigir rolagem e retornar com a opção correspondente marcada.",
+    "notes": "Exibir a minuta correspondente ao perfil e ao documento no onboarding. A leitura retorna à seleção; os aceites separados são feitos nessa seleção, sem exigir rolagem.",
     "transitions": [
       {
         "action": "Voltar aos termos e privacidade",

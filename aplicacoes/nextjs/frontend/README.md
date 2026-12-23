@@ -58,3 +58,11 @@ Onboarding e Configurações compartilham cartões de WhatsApp, Ligação e E-ma
 A main da etapa de contato do onboarding Cliente usa uma composição compacta própria: canais com contato contextual, períodos em seleção múltipla e ações agrupadas. A tela de Configurações conserva sua composição anterior.
 
 O WhatsApp alternativo compartilha `InternationalPhoneField` nas duas telas. `react-phone-number-input` fornece os países, DDIs e a máscara nacional progressiva; Brasil é a seleção inicial. O valor enviado continua em E.164. Trocar o país limpa o número anterior para impedir uma combinação inválida de DDI e número.
+
+## Termos e privacidade no onboarding
+
+`OnboardingLegal` compartilha a main de seleção entre Cliente e Advogado. Dois cartões abrem os documentos, e os aceites de Termos de Uso e Política de Privacidade são independentes. A ação final registra as versões vigentes antes de chamar a conclusão do onboarding do perfil. A leitura usa o artigo de `LegalDocumentReading`, separando títulos e parágrafos do texto fornecido pela API, com perfil e versão visíveis. Na leitura há apenas uma seta compacta de retorno; os aceites ficam na tela de seleção. A composição segue `consents` e `registration_legal_document` do protótipo.
+
+## Conclusão do cadastro Cliente
+
+`ClientCompleteStep` apresenta o estado de conclusão em um card branco único, com símbolo de confirmação, título curto, frase de orientação e botão “Ir para início”. O title header mostra “Cadastro concluído”. A main evita a palavra “onboarding” e conserva a ação existente de entrada na Home Cliente.

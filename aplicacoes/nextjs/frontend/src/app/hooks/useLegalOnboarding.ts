@@ -12,22 +12,27 @@ export function useLegalOnboarding(profile:'Cliente'|'Advogado'){
  const [terms,setTerms]=useState(false);
  const [privacy,setPrivacy]=useState(false);
  const refresh=useCallback(async()=>{
-  const current=++requestId.current;setError('');
+  const current=++requestId.current;
   try{
    const next=await legalStatus(profile);if(current!==requestId.current)return;
+   setError('');
    const previous=statusRef.current;
-   if(previous?.documents.terms.version!==next.documents.terms.version)setTerms(false);
-   if(previous?.documents.privacy.version!==next.documents.privacy.version)setPrivacy(false);
+   if(!previous||previous.role!==next.role){setTerms(false);setPrivacy(false);setView('selection')}
+   else{
+    if(previous.documents.terms.version!==next.documents.terms.version)setTerms(false);
+    if(previous.documents.privacy.version!==next.documents.privacy.version)setPrivacy(false);
+   }
    statusRef.current=next;setStatus(next);
   }catch{if(current===requestId.current)setError('Documentos indisponíveis.')}
  },[profile]);
- useEffect(()=>{statusRef.current=undefined;setStatus(undefined);setTerms(false);setPrivacy(false);setView('selection');void refresh();return()=>{requestId.current++}},[refresh]);
+ useEffect(()=>{const request=requestId;let active=true;statusRef.current=undefined;queueMicrotask(()=>{if(active)void refresh()});return()=>{active=false;request.current++}},[refresh]);
  async function accept(){
-  if(!status||!terms||!privacy)return;
+  if(!status||!terms||!privacy)return false;
   setBusy(true);setError('');
   try{
    await acceptLegal(profile,status.documents.terms.version,status.documents.privacy.version);
    statusRef.current={...status,accepted:true};setStatus(statusRef.current);
+   return true;
   }catch{
    try{
     const next=await legalStatus(profile);
@@ -37,6 +42,7 @@ export function useLegalOnboarding(profile:'Cliente'|'Advogado'){
     statusRef.current=next;setStatus(next);setView('selection');
     setError(changed?'Os documentos foram atualizados. Leia a versão vigente e confira os aceites.':'Não foi possível registrar os aceites.');
    }catch{setError('Não foi possível registrar os aceites nem atualizar os documentos.')}
+   return false;
   }finally{setBusy(false)}
  }
  return{status,error,busy,view,setView,terms,setTerms,privacy,setPrivacy,refresh,accept};

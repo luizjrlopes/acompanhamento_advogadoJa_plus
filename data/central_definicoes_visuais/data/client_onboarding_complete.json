@@ -1,6 +1,6 @@
 {
   "id": "client_onboarding_complete",
-  "nome": "Onboarding concluído",
+  "nome": "Cadastro concluído",
   "fonte": "data/telas/cliente/client_onboarding_complete.json",
   "rota": "/cliente/onboarding/onboarding-concluido",
   "situacao": "Definida · implementar",
@@ -201,6 +201,23 @@
         "DEC-NAV-003"
       ],
       "situacao": "definidos; aplicação individual conforme contexto"
+    },
+    "aprovacao_visual_20261222": {
+      "situacao": "aprovado_pelo_responsavel",
+      "escopo": "main e title header da conclusão do Cliente",
+      "elementos": [
+        "title header Cadastro concluído",
+        "símbolo ✓ circular de 64 px",
+        "título Tudo pronto para começar",
+        "frase Você já pode encontrar profissionais.",
+        "botão Ir para início"
+      ],
+      "layout": "Fundo cinza claro; card branco único com borda #dbe3ee, raio de 18 px e eixo central de até 520 px; margem lateral de 18 px no mobile; ação de largura total.",
+      "estados": [
+        "conclusão persistida",
+        "falha de navegação com mensagem no mesmo eixo"
+      ],
+      "referencia": "Aprovação em conversa de 2026-12-22."
     }
   }
 }

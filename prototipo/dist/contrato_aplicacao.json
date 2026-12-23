@@ -15045,20 +15045,14 @@
                   {
                     "id": "legal_back",
                     "type": "button",
-                    "text": "← Voltar aos termos e privacidade",
+                    "text": "←",
                     "styleRefs": [
                       "document_back",
                       "j01_layout_legal_back"
-                    ]
-                  },
-                  {
-                    "id": "legal_accept",
-                    "type": "button",
-                    "text": "Confirmar ciência da Política de Privacidade",
-                    "styleRefs": [
-                      "document_back",
-                      "j01_layout_legal_back"
-                    ]
+                    ],
+                    "properties": {
+                      "accessibleName": "Voltar aos termos e privacidade"
+                    }
                   },
                   {
                     "id": "legal_draft_instance",
@@ -15140,9 +15134,14 @@
                 ]
               },
               "j01_layout_legal_back": {
-                "minHeight": 54,
-                "borderRadius": 12,
-                "fontSize": 14
+                "minHeight": 38,
+                "borderRadius": 10,
+                "fontSize": 22,
+                "width": 38,
+                "height": 38,
+                "padding": 0,
+                "fontWeight": 700,
+                "textAlign": "center"
               }
             }
           }
@@ -15188,20 +15187,14 @@
                   {
                     "id": "legal_back",
                     "type": "button",
-                    "text": "← Voltar aos termos e privacidade",
+                    "text": "←",
                     "styleRefs": [
                       "document_back",
                       "j01_layout_legal_back"
-                    ]
-                  },
-                  {
-                    "id": "legal_accept",
-                    "type": "button",
-                    "text": "Aceitar Termos de Uso",
-                    "styleRefs": [
-                      "document_back",
-                      "j01_layout_legal_back"
-                    ]
+                    ],
+                    "properties": {
+                      "accessibleName": "Voltar aos termos e privacidade"
+                    }
                   },
                   {
                     "id": "legal_draft_instance",
@@ -15256,9 +15249,14 @@
                 ]
               },
               "j01_layout_legal_back": {
-                "minHeight": 54,
-                "borderRadius": 12,
-                "fontSize": 14
+                "minHeight": 38,
+                "borderRadius": 10,
+                "fontSize": 22,
+                "width": 38,
+                "height": 38,
+                "padding": 0,
+                "fontWeight": 700,
+                "textAlign": "center"
               }
             }
           }
@@ -15304,20 +15302,14 @@
                   {
                     "id": "legal_back",
                     "type": "button",
-                    "text": "← Voltar aos termos e privacidade",
+                    "text": "←",
                     "styleRefs": [
                       "document_back",
                       "j01_layout_legal_back"
-                    ]
-                  },
-                  {
-                    "id": "legal_accept",
-                    "type": "button",
-                    "text": "Aceitar Termos de Uso",
-                    "styleRefs": [
-                      "document_back",
-                      "j01_layout_legal_back"
-                    ]
+                    ],
+                    "properties": {
+                      "accessibleName": "Voltar aos termos e privacidade"
+                    }
                   },
                   {
                     "id": "legal_draft_instance",
@@ -15372,9 +15364,14 @@
                 ]
               },
               "j01_layout_legal_back": {
-                "minHeight": 54,
-                "borderRadius": 12,
-                "fontSize": 14
+                "minHeight": 38,
+                "borderRadius": 10,
+                "fontSize": 22,
+                "width": 38,
+                "height": 38,
+                "padding": 0,
+                "fontWeight": 700,
+                "textAlign": "center"
               }
             }
           }
@@ -15420,20 +15417,14 @@
                   {
                     "id": "legal_back",
                     "type": "button",
-                    "text": "← Voltar aos termos e privacidade",
+                    "text": "←",
                     "styleRefs": [
                       "document_back",
                       "j01_layout_legal_back"
-                    ]
-                  },
-                  {
-                    "id": "legal_accept",
-                    "type": "button",
-                    "text": "Confirmar ciência da Política de Privacidade",
-                    "styleRefs": [
-                      "document_back",
-                      "j01_layout_legal_back"
-                    ]
+                    ],
+                    "properties": {
+                      "accessibleName": "Voltar aos termos e privacidade"
+                    }
                   },
                   {
                     "id": "legal_draft_instance",
@@ -15488,9 +15479,14 @@
                 ]
               },
               "j01_layout_legal_back": {
-                "minHeight": 54,
-                "borderRadius": 12,
-                "fontSize": 14
+                "minHeight": 38,
+                "borderRadius": 10,
+                "fontSize": 22,
+                "width": 38,
+                "height": 38,
+                "padding": 0,
+                "fontWeight": 700,
+                "textAlign": "center"
               }
             }
           }
@@ -24813,7 +24809,7 @@
       "identity": {
         "id": "client_onboarding_complete",
         "type": "page",
-        "name": "Onboarding concluído"
+        "name": "Cadastro concluído"
       },
       "classification": {
         "profileRef": "client",
@@ -24845,7 +24841,7 @@
                 "id": "shared_title_0",
                 "componentRef": "title_header",
                 "properties": {
-                  "title": "Onboarding concluído",
+                  "title": "Cadastro concluído",
                   "layoutRegion": "title"
                 }
               },
@@ -24895,15 +24891,6 @@
                             ]
                           },
                           {
-                            "id": "text_s0_1_0_1",
-                            "type": "text",
-                            "styleRefs": [
-                              "style_12",
-                              "responsive_text_s0_1_0_1"
-                            ],
-                            "text": "Onboarding do Cliente"
-                          },
-                          {
                             "id": "text_s0_1_0_2",
                             "type": "text",
                             "styleRefs": [
@@ -24911,7 +24898,7 @@
                               "responsive_text_s0_1_0_2",
                               "ux_v9_26"
                             ],
-                            "text": "Preferências concluídas",
+                            "text": "Tudo pronto para começar",
                             "properties": {
                               "role": "heading",
                               "level": 1
@@ -24924,35 +24911,7 @@
                               "style_14",
                               "responsive_text_s0_1_0_3"
                             ],
-                            "text": "O cadastro pessoal já foi feito na jornada compartilhada. A partir daqui o Cliente entra na sua Home."
-                          },
-                          {
-                            "id": "row_s0_1_0_4",
-                            "type": "row",
-                            "styleRefs": [
-                              "style_15",
-                              "responsive_row_s0_1_0_4"
-                            ],
-                            "children": [
-                              {
-                                "id": "text_s0_1_0_4_0",
-                                "type": "text",
-                                "styleRefs": [
-                                  "style_16",
-                                  "responsive_text_s0_1_0_4_0"
-                                ],
-                                "text": "Pronto para começar"
-                              },
-                              {
-                                "id": "text_s0_1_0_4_1",
-                                "type": "text",
-                                "styleRefs": [
-                                  "style_17",
-                                  "responsive_text_s0_1_0_4_1"
-                                ],
-                                "text": "Localização revisada. Preferências de contato podem ser ajustadas em Configurações."
-                              }
-                            ]
+                            "text": "Você já pode encontrar profissionais."
                           },
                           {
                             "id": "ir_para_a_home_do_cliente_s0_1_0_5",
@@ -24961,7 +24920,7 @@
                               "style_18",
                               "responsive_ir_para_a_home_do_cliente_s0_1_0_5"
                             ],
-                            "text": "Ir para a Home do Cliente"
+                            "text": "Ir para início"
                           }
                         ]
                       }
@@ -25016,36 +24975,43 @@
                 "width": "100%"
               },
               "style_10": {
-                "paddingTop": 24.0,
-                "paddingRight": 18.0,
-                "paddingBottom": 48.0,
-                "paddingLeft": 18.0,
+                "paddingTop": 32,
+                "paddingRight": 24,
+                "paddingBottom": 36,
+                "paddingLeft": 24,
                 "fontSize": 16.0,
                 "lineHeight": "normal",
                 "color": "#172033",
                 "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
-                "textAlign": "start",
+                "textAlign": "center",
                 "objectFit": "fill",
                 "objectPosition": "50% 50%",
                 "textOverflow": "clip",
                 "listStyleType": "disc",
                 "fontWeight": 400,
-                "width": "100%"
+                "width": "100%",
+                "maxWidth": 520,
+                "marginLeft": "auto",
+                "marginRight": "auto",
+                "backgroundColor": "#ffffff",
+                "borderWidth": 1,
+                "borderColor": "#dbe3ee",
+                "borderRadius": 18
               },
               "style_11": {
                 "marginRight": "auto",
-                "marginBottom": 18.0,
+                "marginBottom": 24,
                 "marginLeft": "auto",
                 "borderTopLeftRadius": "50%",
                 "borderTopRightRadius": "50%",
                 "borderBottomLeftRadius": "50%",
                 "borderBottomRightRadius": "50%",
-                "fontSize": 34.0,
+                "fontSize": 30,
                 "lineHeight": "normal",
                 "backgroundColor": "#10233f",
                 "color": "#ffffff",
                 "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
-                "textAlign": "start",
+                "textAlign": "center",
                 "alignItems": "center",
                 "objectFit": "fill",
                 "objectPosition": "50% 50%",
@@ -25053,13 +25019,13 @@
                 "listStyleType": "disc",
                 "fontWeight": 800,
                 "columns": [
-                  74.0
+                  64
                 ],
                 "rows": [
-                  74.0
+                  64
                 ],
                 "justifyItems": "center",
-                "width": 74,
+                "width": 64,
                 "shadow": [
                   {
                     "color": "#10233f2e",
@@ -25069,7 +25035,8 @@
                     "spread": 0.0,
                     "inset": false
                   }
-                ]
+                ],
+                "height": 64
               },
               "style_12": {
                 "marginBottom": 10.0,
@@ -25088,13 +25055,13 @@
                 "block": true
               },
               "style_13": {
-                "marginTop": 21.44,
-                "marginBottom": 21.44,
-                "fontSize": 32.0,
-                "lineHeight": "normal",
-                "color": "#172033",
+                "marginTop": 0,
+                "marginBottom": 14,
+                "fontSize": 28,
+                "lineHeight": 1.2,
+                "color": "#10233f",
                 "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
-                "textAlign": "start",
+                "textAlign": "center",
                 "objectFit": "fill",
                 "objectPosition": "50% 50%",
                 "textOverflow": "clip",
@@ -25103,13 +25070,13 @@
                 "block": true
               },
               "style_14": {
-                "marginTop": 16.0,
-                "marginBottom": 16.0,
-                "fontSize": 16.0,
-                "lineHeight": "normal",
-                "color": "#172033",
+                "marginTop": 0,
+                "marginBottom": 0,
+                "fontSize": 16,
+                "lineHeight": 1.5,
+                "color": "#516079",
                 "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
-                "textAlign": "start",
+                "textAlign": "center",
                 "objectFit": "fill",
                 "objectPosition": "50% 50%",
                 "textOverflow": "clip",
@@ -25175,10 +25142,10 @@
                 "paddingBottom": 14.0,
                 "paddingLeft": 18.0,
                 "minHeight": 54.0,
-                "borderTopLeftRadius": 13.0,
-                "borderTopRightRadius": 13.0,
-                "borderBottomLeftRadius": 13.0,
-                "borderBottomRightRadius": 13.0,
+                "borderTopLeftRadius": 12,
+                "borderTopRightRadius": 12,
+                "borderBottomLeftRadius": 12,
+                "borderBottomRightRadius": 12,
                 "fontSize": 14.0,
                 "lineHeight": "normal",
                 "backgroundColor": "#10233f",
@@ -25199,7 +25166,8 @@
                 ],
                 "layout": "grid",
                 "width": "100%",
-                "height": 54
+                "height": 54,
+                "marginTop": 32
               },
               "responsive_scroll_s0": {
                 "minWidth": 0,
@@ -25219,7 +25187,7 @@
                 "columns": [
                   {
                     "size": "flex",
-                    "value": 74.0
+                    "value": 64
                   }
                 ],
                 "rows": [
@@ -25285,14 +25253,14 @@
                 "overflowY": "visible"
               },
               "layout_spacing_container_s0_1_0": {
-                "paddingTop": 0,
-                "paddingRight": 0,
-                "paddingBottom": 0,
-                "paddingLeft": 0
+                "paddingTop": 32,
+                "paddingRight": 24,
+                "paddingBottom": 36,
+                "paddingLeft": 24
               },
               "ux_v9_26": {
-                "fontSize": 24,
-                "lineHeight": 1.3,
+                "fontSize": 28,
+                "lineHeight": 1.2,
                 "fontWeight": 700,
                 "overflowWrap": "break-word"
               }

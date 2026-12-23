@@ -4,8 +4,8 @@
   "fonte": "data/telas/compartilhadas/registration_legal_document.json",
   "rota": "/cadastro/documento-legal",
   "situacao": "Minutas ilustrativas",
-  "descricao": "Exibir a minuta correspondente ao perfil e ao documento no onboarding. Permitir aceite sem exigir rolagem e retornar com a opção correspondente marcada.",
-  "regra": "Exibir a minuta correspondente ao perfil e ao documento no onboarding. Permitir aceite sem exigir rolagem e retornar com a opção correspondente marcada.",
+  "descricao": "Exibir a minuta correspondente ao perfil e ao documento no onboarding. A leitura retorna à seleção; os aceites separados são feitos nessa seleção, sem exigir rolagem.",
+  "regra": "Exibir a minuta correspondente ao perfil e ao documento no onboarding. A leitura retorna à seleção; os aceites separados são feitos nessa seleção, sem exigir rolagem.",
   "proximo": "consents",
   "consolidacao_visual": {
     "fontes": [
@@ -488,6 +488,16 @@
     "validacao_visual": "pendente",
     "validacao_funcional": "pendente",
     "observacao": "Estilos das capturas são observações na prévia; não são regras universais. Conteúdo da main foi conservado; refinamento futuro.",
-    "campos_divergentes_controle_prototipo": []
+    "campos_divergentes_controle_prototipo": [],
+    "equivalencia_frontend_20261222": {
+      "situacao": "implementada_para_conferencia",
+      "referencia": "data/telas/compartilhadas/registration_legal_document.json",
+      "descricao": "Artigo com hierarquia das cláusulas, perfil, versão e seta compacta de retorno. Sem botão de aceite na leitura; os aceites permanecem na seleção.",
+      "larguras_conferidas": [
+        390,
+        768,
+        1440
+      ]
+    }
   }
 }

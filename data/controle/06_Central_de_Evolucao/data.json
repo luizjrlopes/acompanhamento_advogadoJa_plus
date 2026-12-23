@@ -3071,6 +3071,124 @@
         "pendencias": [
           "Homologação real do fluxo completo ainda pendente."
         ]
+      },
+      {
+        "id": "EVO-000035",
+        "data": "2026-12-22",
+        "titulo": "Equivalência visual de termos, privacidade e leitura no onboarding",
+        "motivo": "Responsável solicitou o visual do protótipo para Termos e privacidade e melhor formatação dos documentos.",
+        "descricao": "Reorganiza a main de seleção com cartões de leitura, aceites separados e ações responsivas. Apresenta cada documento em artigo com perfil, versão, títulos e parágrafos; a ação de leitura marca localmente o respectivo aceite. Mantém registro versionado de ambos os documentos antes de concluir o onboarding.",
+        "decisoes": [
+          "DEC-CAD-009",
+          "DEC-V9-15"
+        ],
+        "entidades": [
+          "consents",
+          "registration_legal_document"
+        ],
+        "ambientes": {
+          "padroes_visuais": {
+            "status": "atualizado"
+          },
+          "definicoes_visuais": {
+            "status": "atualizado"
+          },
+          "controle": {
+            "status": "atualizado"
+          },
+          "prototipo": {
+            "status": "referencia_preservada"
+          },
+          "frontend": {
+            "status": "atualizado"
+          }
+        },
+        "validacao": [
+          "Typecheck do frontend.",
+          "Navegação e leitura conferidas no navegador integrado em 390, 768 e 1440 px.",
+          "Validação V2 após regeneração."
+        ],
+        "pendencias": [
+          "Homologação visual final pelo responsável.",
+          "Fluxo completo de conclusão do onboarding não executado nesta conferência visual."
+        ]
+      },
+      {
+        "id": "EVO-000036",
+        "data": "2026-12-22",
+        "titulo": "Leitura legal com retorno compacto e sem aceite no documento",
+        "motivo": "Responsável pediu a retirada dos dois botões textuais exibidos na leitura dos documentos.",
+        "descricao": "Remove os botões de texto de retorno e aceite das quatro versões de leitura no protótipo e no Next.js. Mantém navegação por seta compacta; os aceites permanecem na seleção de Termos e privacidade.",
+        "decisoes": [
+          "DEC-CAD-009",
+          "DEC-V9-15"
+        ],
+        "entidades": [
+          "registration_legal_document",
+          "consents"
+        ],
+        "ambientes": {
+          "padroes_visuais": {
+            "status": "atualizado"
+          },
+          "definicoes_visuais": {
+            "status": "atualizado"
+          },
+          "controle": {
+            "status": "atualizado"
+          },
+          "prototipo": {
+            "status": "atualizado"
+          },
+          "frontend": {
+            "status": "atualizado"
+          }
+        },
+        "validacao": [
+          "Typecheck, lint e validação V2 após regeneração.",
+          "Navegação de retorno no frontend e visualizador a conferir."
+        ],
+        "pendencias": [
+          "Homologação visual final pelo responsável."
+        ]
+      },
+      {
+        "id": "EVO-000037",
+        "data": "2026-12-22",
+        "titulo": "Conclusão do Cliente em card único",
+        "motivo": "Responsável considerou pobres a tela do frontend e a versão anterior do protótipo, pediu retirar a repetição de onboarding e colocar a conclusão dentro de um card.",
+        "descricao": "Padroniza title header Cadastro concluído e main com símbolo de confirmação, título Tudo pronto para começar, frase curta e botão Ir para início dentro de um card branco único. Remove textos técnicos e painel informativo da prévia; preserva a navegação existente.",
+        "decisoes": [
+          "DEC-JOR-002"
+        ],
+        "entidades": [
+          "client_onboarding_complete"
+        ],
+        "ambientes": {
+          "padroes_visuais": {
+            "status": "atualizado"
+          },
+          "definicoes_visuais": {
+            "status": "atualizado"
+          },
+          "controle": {
+            "status": "atualizado"
+          },
+          "prototipo": {
+            "status": "atualizado"
+          },
+          "frontend": {
+            "status": "atualizado"
+          }
+        },
+        "validacao": [
+          "Protótipo visualizado em 390 px.",
+          "Frontend visualizado em 390, 768 e 1440 px.",
+          "Typecheck, lint e validação V2."
+        ],
+        "pendencias": [
+          "Conferir separadamente o momento da persistência descrito no Controle e implementado no frontend."
+        ]
       }
     ]
   }

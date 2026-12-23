@@ -2,7 +2,7 @@
   "embedded-data": {
     "version": "1.0",
     "studyVersion": "Projeto 16 · Questionário concluído em 2026-12-12 · aprovações provisórias identificadas · V9: 15 deliberações adicionais concluídas em 2026-12-19",
-    "hash": "1d47cbd340726f8a87c9a155040cd0ac98b763b6864435405d8e45b692a19a66",
+    "hash": "418518b87a514f32e4c49b8b4b293131bc270fbdf7ea3c58e97425f8b675a016",
     "source": "Projeto 16 vigente: contrato do Protótipo HTML/JSON, documentação do Controle, Central de decisões e governança; observação visual não equivale a aprovação.",
     "groups": [
       {
@@ -3658,7 +3658,7 @@
         "next": "Conclusão do onboarding do perfil",
         "status": "A revisar",
         "heading": "Termos e privacidade — EM REVISÃO",
-        "notes": "J03 e J05 após autenticação. Aceites independentes de Termos e Política do perfil, com conta, versão e data e hora. Ambos são obrigatórios para concluir o onboarding.",
+        "notes": "J03 e J05 após autenticação. Aceites independentes de Termos e Política do perfil, com conta, versão e data e hora. Ambos são obrigatórios para concluir o onboarding. Equivalência visual com o protótipo solicitada em 2026-12-22 e aplicada à main do Next.js; conferir status funcional e homologação separadamente.",
         "route": "/cadastro/termos-privacidade",
         "title": "Termos e privacidade",
         "visualSource": "Controle · contrato visual vigente",
@@ -3746,13 +3746,13 @@
       "registration_legal_document": {
         "title": "Leitura de documentos legais",
         "route": "/cadastro/documento-legal",
-        "current": "Exibir a minuta correspondente ao perfil e ao documento no onboarding. Permitir aceite sem exigir rolagem e retornar com a opção correspondente marcada.",
+        "current": "Exibir a minuta correspondente ao perfil e ao documento no onboarding. A leitura retorna à seleção; os aceites separados são feitos nessa seleção, sem exigir rolagem.",
         "rule": "## Regras vigentes (projeção da Central de Decisões)\n- DEC-CAD-009: Os Termos de Uso e a ciência da Política de Privacidade são obrigatórios no onboarding especializado (J03 Cliente e J05 Advogado), após autenticação e antes de concluir o onboarding. O cadastro comum J01 não exige esses aceites. Exibir os documentos específicos do perfil e registrar os aceites separadamente.\n- DEC-CAD-010: Dispensar uma definição funcional adicional para autoria/publicação de documentos legais: o responsável pelo produto escreverá e alterará os textos.\n- DEC-VIS-J01-001: Boas-vindas utiliza o Layout A. Login, Criar conta e telas compactas da J01 compartilham o Layout B.",
         "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
         "next": "consents",
         "status": "Minutas ilustrativas",
         "heading": "Leitura de documentos legais",
-        "notes": "Exibir a minuta correspondente ao perfil e ao documento no onboarding. Permitir aceite sem exigir rolagem e retornar com a opção correspondente marcada.",
+        "notes": "Exibir a minuta correspondente ao perfil e ao documento no onboarding. A leitura retorna à seleção; os aceites separados são feitos nessa seleção, sem exigir rolagem. Equivalência visual com o protótipo solicitada em 2026-12-22 e aplicada à main do Next.js; conferir status funcional e homologação separadamente. Revisão visual solicitada em 2026-12-22: retirar os botões textuais de retorno e aceite da leitura; usar somente seta compacta para voltar. Os aceites permanecem na tela de seleção.",
         "visualSource": "Controle · contrato visual vigente",
         "visualStatus": "Definição visual vigente, independente do Protótipo em execução.",
         "transitions": [
@@ -4413,21 +4413,21 @@
         "vars": "onboardingComplete; rascunho local",
         "next": "Home Cliente",
         "status": "Definida · implementar",
-        "heading": "Onboarding concluído — APROVADA (C01-D08, D02)",
-        "notes": "Aprovação documental não implica implementação. Consultar critérios de aceite das decisões vinculadas; prévia e contrato visual podem exigir adequação.",
+        "heading": "Cadastro concluído — APROVADA (C01-D08, D02)",
+        "notes": "Aprovação documental não implica implementação. Consultar critérios de aceite das decisões vinculadas; prévia e contrato visual podem exigir adequação.\n- Visual da conclusão aprovado em 2026-12-22: title header “Cadastro concluído”; main com ✓ circular, título “Tudo pronto para começar”, frase curta e botão “Ir para início”, com um card branco único, sem resumo ou repetição de “onboarding”.",
         "route": "/cliente/onboarding/onboarding-concluido",
-        "title": "Onboarding concluído",
+        "title": "Cadastro concluído",
         "visualSource": "Controle · contrato visual vigente",
         "visualStatus": "Definição visual vigente, independente do Protótipo em execução.",
         "transitions": [
           {
-            "action": "Começar",
+            "action": "Ir para início",
             "condition": "Gravação final bem-sucedida",
             "target": "client_home",
             "status": "approved"
           },
           {
-            "action": "Começar",
+            "action": "Ir para início",
             "condition": "Falha no envio; manter rascunho",
             "target": "client_onboarding_complete",
             "status": "proposed"
@@ -13191,7 +13191,12 @@
       "977b6321d042693bf8ceae9eed398dec72535a9c05b12b97343d3327d53be9ec",
       "c37a2b672c33aee394afb2c6ba773a337b615bae65935701f52bb8586ab35608",
       "eb608a0c0de0807dee76af2fd056814e206ea444682d2507aa2f9b7c2c4f1871",
-      "6aa02a88261c239724acd612d203c29aac1495a7c433b7aacdc655154d769778"
+      "6aa02a88261c239724acd612d203c29aac1495a7c433b7aacdc655154d769778",
+      "1d47cbd340726f8a87c9a155040cd0ac98b763b6864435405d8e45b692a19a66",
+      "b8c4d307dba26c5e4c362507e5f07da1e13b445cd98eebf4a0440fac15b7a39f",
+      "ade15b589769a5851fc8fc1fd8a4b552afde45519d7441d752d7713094100274",
+      "8f74c14f6a6d39cd6594cdc8c1531b17f6fafc0b217cdb0e538e0d391f31c6e0",
+      "a6b42a6e6c2851a1eadfba54d3bce541362eba9c780a39e627b8ae0e1d7aedc3"
     ],
     "approved": {
       "Q001": [

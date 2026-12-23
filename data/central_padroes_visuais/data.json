@@ -330,6 +330,10 @@
           "title": "Decisões, situação e pendências",
           "content": "Decisões aprovadas associadas por perguntas: DEC-CAD-009, DEC-CAD-010, DEC-CAD-011. Nenhuma diferença integral detectada entre contratos Controle e protótipo. Inspeção visual por resolução, propriedades efetivas e homologação permanecem pendentes. Fonte de decisão: controle/03_Central_de_Decisoes/data.json; rastreio: controle/04_Questionario/data.json.",
           "children": []
+        },
+        {
+          "title": "Equivalência Next.js com o protótipo · 2026-12-22",
+          "content": "Equivalência visual solicitada em 2026-12-22: header e title header existentes; main com card branco de borda #dbe3ee e raio 18 px, dois cartões de leitura com título, subtítulo e seta à direita; aceites separados abaixo; Voltar e Concluir onboarding empilhados no mobile e lado a lado a partir de 480 px. Sem título duplicado na main. A ação de conclusão registra as versões dos dois aceites antes de concluir o perfil."
         }
       ]
     },
@@ -450,7 +454,7 @@
       "sections": [
         {
           "title": "Fluxo vigente · DEC-CAD-009",
-          "content": "Exibir a minuta correspondente ao perfil e ao documento no onboarding. Permitir aceite sem exigir rolagem e retornar com a opção correspondente marcada. As capturas anteriores à migração são históricas. Validação visual pendente."
+          "content": "Exibir a minuta correspondente ao perfil e ao documento no onboarding. A leitura retorna à seleção; os aceites separados são feitos nessa seleção, sem exigir rolagem. As capturas anteriores à migração são históricas. Validação visual pendente."
         },
         {
           "title": "Identificação",
@@ -497,6 +501,10 @@
           "title": "Decisões, situação e pendências",
           "content": "Decisões aprovadas associadas por perguntas: DEC-CAD-009, DEC-CAD-010. Nenhuma diferença integral detectada entre contratos Controle e protótipo. Inspeção visual por resolução, propriedades efetivas e homologação permanecem pendentes. Fonte de decisão: controle/03_Central_de_Decisoes/data.json; rastreio: controle/04_Questionario/data.json.",
           "children": []
+        },
+        {
+          "title": "Equivalência Next.js com o protótipo · 2026-12-22",
+          "content": "Equivalência visual refinada em 2026-12-22: leitura em coluna de até 640 px, seta compacta de retorno antes do artigo branco, título, perfil, aviso de versão e cláusulas em títulos e parágrafos separados. Removidos os botões textuais de voltar e de aceitar da leitura. Os aceites ficam exclusivamente na seleção de Termos e privacidade, onde são registrados na conclusão do onboarding. A leitura preserva o texto retornado pela API."
         }
       ]
     },
@@ -758,7 +766,7 @@
     },
     {
       "id": "client_onboarding_complete",
-      "title": "Onboarding concluído",
+      "title": "Cadastro concluído",
       "area": "client",
       "sections": [
         {
@@ -801,6 +809,10 @@
           "title": "Decisões, situação e pendências",
           "content": "Decisões aprovadas associadas por perguntas: DEC-JOR-002. Nenhuma diferença integral detectada entre contratos Controle e protótipo. Inspeção visual por resolução, propriedades efetivas e homologação permanecem pendentes. Fonte de decisão: controle/03_Central_de_Decisoes/data.json; rastreio: controle/04_Questionario/data.json.",
           "children": []
+        },
+        {
+          "title": "Composição aprovada · conclusão do Cliente · 2026-12-22",
+          "content": "Header e title header herdados; title header “Cadastro concluído”. Main dentro de um único card branco com borda suave e raio de 18 px, sem painel informativo e sem a palavra “onboarding”. Conteúdo centrado em eixo de até 520 px: ✓ pequeno dentro de círculo azul-marinho; título “Tudo pronto para começar”; frase “Você já pode encontrar profissionais.”; botão principal “Ir para início” de largura total. Ritmo vertical amplo, alinhamento central e fundo #eef2f6. Em 390 px, margens laterais de 18 px e botão de 54 px; em tablet e desktop, o conteúdo permanece limitado e centralizado. Manter navegação funcional para a Home Cliente após a conclusão persistida."
         }
       ]
     },

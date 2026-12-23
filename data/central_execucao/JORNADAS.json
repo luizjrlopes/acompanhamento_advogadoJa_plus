@@ -1319,7 +1319,8 @@
         "controle": {
           "estado": "implementado",
           "evidencias": [
-            "AJ-J01-LAYOUT-01: controle/05_Revisao_Visual/visualizador_jornadas/data/"
+            "AJ-J01-LAYOUT-01: controle/05_Revisao_Visual/visualizador_jornadas/data/",
+            "2026-12-22: controle/02_Definicoes/data.json · pageMeta/consents."
           ],
           "pendencias": [
             "Homologação visual pelo responsável."
@@ -1328,7 +1329,8 @@
         "central_padroes_visuais": {
           "estado": "implementado",
           "evidencias": [
-            "AJ-J01-LAYOUT-01: central_padroes_visuais/data.json#j01_macro_layout"
+            "AJ-J01-LAYOUT-01: central_padroes_visuais/data.json#j01_macro_layout",
+            "2026-12-22: central_padroes_visuais/data.json#consents · especificação de equivalência com o protótipo."
           ],
           "pendencias": [
             "Homologação visual pelo responsável."
@@ -1337,7 +1339,8 @@
         "central_definicoes_visuais": {
           "estado": "implementado",
           "evidencias": [
-            "AJ-J01-LAYOUT-01: central_definicoes_visuais/data/consents.json"
+            "AJ-J01-LAYOUT-01: central_definicoes_visuais/data/consents.json",
+            "2026-12-22: central_definicoes_visuais/data/consents.json · propriedades e estados de leitura e seleção."
           ],
           "pendencias": [
             "Homologação visual pelo responsável."
@@ -1360,7 +1363,8 @@
         "aplicacoes/nextjs/frontend": {
           "estado": "implementado",
           "evidencias": [
-            "DEC-VIS-J01-001 · aplicacoes/nextjs/frontend/src/app/components/PublicPage.tsx · Margens de 18 px, largura fluida de até 640 px e card com padding incluído. Testes em 320, 390, 480, 675, 676, 699, 700, 720, 768 e 1280 px no Chromium."
+            "DEC-VIS-J01-001 · aplicacoes/nextjs/frontend/src/app/components/PublicPage.tsx · Margens de 18 px, largura fluida de até 640 px e card com padding incluído. Testes em 320, 390, 480, 675, 676, 699, 700, 720, 768 e 1280 px no Chromium.",
+            "2026-12-22: main alinhada ao protótipo; navegação e seleção conferidas em 390, 768 e 1440 px no navegador integrado; typecheck executado."
           ],
           "pendencias": [
             "Homologação visual pelo responsável."
@@ -1418,7 +1422,8 @@
           "estado": "a_verificar"
         },
         "validacao_visual": {
-          "estado": "pendente"
+          "estado": "conferencia_tecnica_parcial",
+          "observacao": "Next.js conferido em 390, 768 e 1440 px; homologação visual do responsável pendente."
         },
         "validacao_funcional": {
           "estado": "pendente"
@@ -1698,7 +1703,8 @@
         "controle": {
           "estado": "implementado",
           "evidencias": [
-            "AJ-J01-LAYOUT-01: controle/05_Revisao_Visual/visualizador_jornadas/data/"
+            "AJ-J01-LAYOUT-01: controle/05_Revisao_Visual/visualizador_jornadas/data/",
+            "2026-12-22: controle/02_Definicoes/data.json · pageMeta/registration_legal_document."
           ],
           "pendencias": [
             "Homologação visual pelo responsável."
@@ -1707,7 +1713,8 @@
         "central_padroes_visuais": {
           "estado": "implementado",
           "evidencias": [
-            "AJ-J01-LAYOUT-01: central_padroes_visuais/data.json#j01_macro_layout"
+            "AJ-J01-LAYOUT-01: central_padroes_visuais/data.json#j01_macro_layout",
+            "2026-12-22: central_padroes_visuais/data.json#registration_legal_document · especificação de equivalência com o protótipo."
           ],
           "pendencias": [
             "Homologação visual pelo responsável."
@@ -1716,7 +1723,8 @@
         "central_definicoes_visuais": {
           "estado": "implementado",
           "evidencias": [
-            "AJ-J01-LAYOUT-01: central_definicoes_visuais/data/registration_legal_document.json"
+            "AJ-J01-LAYOUT-01: central_definicoes_visuais/data/registration_legal_document.json",
+            "2026-12-22: central_definicoes_visuais/data/registration_legal_document.json · propriedades e estados de leitura e seleção."
           ],
           "pendencias": [
             "Homologação visual pelo responsável."
@@ -1725,7 +1733,8 @@
         "prototipo": {
           "estado": "implementado",
           "evidencias": [
-            "AJ-J01-LAYOUT-01: prototipo/telas/compartilhadas/registration_legal_document.json"
+            "AJ-J01-LAYOUT-01: prototipo/telas/compartilhadas/registration_legal_document.json",
+            "2026-12-22: data/telas/compartilhadas/registration_legal_document.json · botões textuais removidos, retorno por seta compacta."
           ],
           "pendencias": [
             "Homologação visual pelo responsável."
@@ -1739,7 +1748,9 @@
         "aplicacoes/nextjs/frontend": {
           "estado": "implementado",
           "evidencias": [
-            "DEC-VIS-J01-001 · aplicacoes/nextjs/frontend/src/app/components/PublicPage.tsx · Margens de 18 px, largura fluida de até 640 px e card com padding incluído. Testes em 320, 390, 480, 675, 676, 699, 700, 720, 768 e 1280 px no Chromium."
+            "DEC-VIS-J01-001 · aplicacoes/nextjs/frontend/src/app/components/PublicPage.tsx · Margens de 18 px, largura fluida de até 640 px e card com padding incluído. Testes em 320, 390, 480, 675, 676, 699, 700, 720, 768 e 1280 px no Chromium.",
+            "2026-12-22: main alinhada ao protótipo; navegação e seleção conferidas em 390, 768 e 1440 px no navegador integrado; typecheck executado.",
+            "2026-12-22: LegalDocumentReading.tsx · leitura sem botão textual de aceite; retorno por seta compacta acessível."
           ],
           "pendencias": [
             "Homologação visual pelo responsável."
@@ -1796,7 +1807,8 @@
           "estado": "a_verificar"
         },
         "validacao_visual": {
-          "estado": "pendente"
+          "estado": "conferencia_tecnica_parcial",
+          "observacao": "Next.js conferido em 390, 768 e 1440 px; homologação visual do responsável pendente."
         },
         "validacao_funcional": {
           "estado": "pendente"
@@ -2402,29 +2414,37 @@
       }
     },
     "client_onboarding_complete": {
-      "titulo": "Onboarding concluído",
+      "titulo": "Cadastro concluído",
       "jornadas": [
         "J03"
       ],
       "ambientes": {
         "controle": {
-          "estado": "a_verificar",
-          "evidencias": [],
+          "estado": "implementado",
+          "evidencias": [
+            "2026-12-22: controle/02_Definicoes/data.json · título, textos e ação final da conclusão."
+          ],
           "pendencias": []
         },
         "central_padroes_visuais": {
-          "estado": "a_verificar",
-          "evidencias": [],
+          "estado": "implementado",
+          "evidencias": [
+            "2026-12-22: central_padroes_visuais/data.json#client_onboarding_complete · composição aprovada com card único."
+          ],
           "pendencias": []
         },
         "central_definicoes_visuais": {
-          "estado": "a_verificar",
-          "evidencias": [],
+          "estado": "implementado",
+          "evidencias": [
+            "2026-12-22: central_definicoes_visuais/data/client_onboarding_complete.json · propriedades e estados da main."
+          ],
           "pendencias": []
         },
         "prototipo": {
-          "estado": "a_verificar",
-          "evidencias": [],
+          "estado": "implementado",
+          "evidencias": [
+            "2026-12-22: data/telas/cliente/client_onboarding_complete.json · prévia de 390 px conferida no visualizador."
+          ],
           "pendencias": []
         },
         "central_de_padroes_aplicacoes": {
@@ -2433,8 +2453,10 @@
           "pendencias": []
         },
         "aplicacoes/nextjs/frontend": {
-          "estado": "a_verificar",
-          "evidencias": [],
+          "estado": "implementado",
+          "evidencias": [
+            "2026-12-22: ClientCompleteStep.tsx · frontend conferido em 390, 768 e 1440 px; typecheck e lint executados."
+          ],
           "pendencias": []
         },
         "aplicacoes/nextjs/backend": {
@@ -2501,8 +2523,14 @@
         "divergencias": [],
         "pendencias": [
           "Revisar observações das capturas e comportamento em mobile, tablet e desktop.",
-          "Homologação visual e funcional não executada."
-        ]
+          "Homologação visual e funcional não executada.",
+          "Conferir separadamente o momento de persistência: o Controle descreve conclusão na ação final, enquanto o frontend atual conclui antes de exibir esta tela."
+        ],
+        "aprovacao_visual_20261222": {
+          "estado": "aprovado_pelo_responsavel",
+          "escopo": "title header e main da conclusão do Cliente, com card único",
+          "validacao_tecnica": "Protótipo em 390 px e frontend em 390, 768 e 1440 px."
+        }
       }
     },
     "client_home": {
