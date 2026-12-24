@@ -77,6 +77,6 @@ O WhatsApp alternativo compartilha `InternationalPhoneField` nas duas telas. `re
 
 ## Entrada e verificação de sessão
 
-A rota inicial usa Loading enquanto consulta a sessão. Sessões válidas seguem imediatamente para a Home do primeiro perfil cadastrado, conforme DEC-NAV-002. A última área visitada não altera a Home inicial. Visitantes seguem para Boas-vindas. A rota de Boas-vindas também verifica a sessão antes de exibir o conteúdo. A entrada não aplica espera fixa. Falhas de consulta permitem nova tentativa.
+A rota inicial e Boas-vindas exibem a Splash com o indicador ao lado da marca enquanto consultam a sessão. Assim que a consulta termina, sessões válidas seguem para a Home do primeiro perfil cadastrado, conforme DEC-NAV-002. Visitantes seguem para Boas-vindas. Em caso de falha, a Splash oferece uma nova tentativa. O fluxo não aplica espera fixa.
 
 A referência aprovada habilita a simulação de Google em homologação e mantém Apple desabilitado. O código atual ainda permite clicar em Apple; a adequação desse controle permanece pendente. O Login mostra Loading durante o envio.

@@ -3649,6 +3649,44 @@
             "operacao": "alterado"
           }
         ]
+      },
+      {
+        "id": "EVO-000045",
+        "data": "2026-12-24",
+        "titulo": "Splash restaurada nas rotas de entrada do frontend",
+        "motivo": "A abertura e Boas-vindas exibiam apenas texto durante a consulta de sessão.",
+        "resumo": "O frontend apresenta a marca e o indicador lateral enquanto aguarda a sessão e mantém o destino conforme DEC-NAV-002.",
+        "decisoes": [
+          "DEC-NAV-002"
+        ],
+        "entidades": [
+          "splash",
+          "welcome",
+          "J01"
+        ],
+        "ambientes": {
+          "frontend": {
+            "status": "implementado",
+            "nota": "Validado localmente com respostas de sessão simuladas."
+          }
+        },
+        "validacao": [
+          "TypeScript e testes de destino aprovados.",
+          "Chromium a 390 e 1440 px confirmou a Splash e a transição para Boas-vindas ou Home."
+        ],
+        "pendencias": [
+          "Conferir a publicação no Netlify."
+        ],
+        "arquivos": [
+          {
+            "arquivo": "aplicacoes/nextjs/frontend/src/app/components/SplashScreen.tsx",
+            "operacao": "adicionado"
+          },
+          {
+            "arquivo": "aplicacoes/nextjs/frontend/src/app/components/EntrySessionGate.tsx",
+            "operacao": "alterado"
+          }
+        ]
       }
     ]
   }

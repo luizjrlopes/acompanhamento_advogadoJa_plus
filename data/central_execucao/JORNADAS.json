@@ -687,7 +687,7 @@
   "telas": {
     "splash": {
       "conciliacao_documental": {"status": "implementado_para_validacao", "escopo": "Fontes visuais e protótipo atualizados conforme revisão da entrada.", "pendencias": ["Validar navegação e estados no protótipo e no frontend integrado."]},
-      "revisao_entrada": {"status": "implementado_para_validacao", "escopo": "Loading durante consulta de sessão; entrada sem espera fixa e redirecionamento autorizado.", "evidencias": ["TypeScript e testes de destino de entrada aprovados."], "pendencias": ["Validar em navegador integrado."]},
+      "revisao_entrada": {"status": "implementado_para_validacao", "escopo": "Splash com marca e indicador lateral durante a consulta de sessão, com redirecionamento sem espera fixa.", "evidencias": ["TypeScript e testes de destino aprovados. Chromium a 390 e 1440 px com respostas de sessão simuladas."], "pendencias": ["Conferir a publicação no Netlify."]},
       "titulo": "Splash",
       "jornadas": [
         "J01",
@@ -797,7 +797,7 @@
     },
     "welcome": {
       "conciliacao_documental": {"status": "implementado_para_validacao", "escopo": "Fontes visuais e protótipo atualizados conforme revisão da entrada.", "pendencias": ["Validar navegação e estados no protótipo e no frontend integrado."]},
-      "revisao_entrada": {"status": "implementado_para_validacao", "visual": "Aprovado pelo responsável na sessão de revisão.", "escopo": "Exibir somente após confirmação de ausência de sessão.", "pendencias": ["Validar navegação em navegador integrado."]},
+      "revisao_entrada": {"status": "implementado_para_validacao", "visual": "Aprovado pelo responsável na sessão de revisão.", "escopo": "Exibir a Splash enquanto verifica a sessão e revelar Boas-vindas ao confirmar ausência de sessão.", "evidencias": ["Chromium a 390 px com sessão anônima simulada."], "pendencias": ["Conferir a publicação no Netlify."]},
       "titulo": "Boas-vindas",
       "jornadas": [
         "J01",
