@@ -1,6 +1,26 @@
 # Contrato Universal de Construção Incremental de Aplicações V6
 
+## Diretriz vigente — protótipo HTML e implementações nativas
+
+O contrato universal reúne as definições comuns e as seções específicas por tecnologia, com IDs e referências preservados. O visualizador de prototipação usa exclusivamente as definições pertinentes e a implementação HTML, CSS e JavaScript, incluindo seus próprios recursos e bibliotecas. Next.js, Flutter e demais tecnologias são especificados separadamente e desenvolvidos em seus ambientes. Suas bibliotecas e códigos não são executados nem convertidos pelo visualizador HTML.
+
+A matriz de similaridades documenta correspondências e particularidades por tecnologia. O fluxo parte de uma ideia em HTML autocontido, passa pela revisão de aparência, estados, rotas e interações, pela separação dos arquivos quando necessária e pelo registro no contrato e no JSON. A comparação das aplicações reais com o protótipo ocorre em homologação autorizada. Aprovação visual do protótipo e homologação real são situações distintas.
+
+Não exigir tradução ou geração automática entre tecnologias. Adaptadores de integração internos às aplicações nativas continuam possíveis. Preservar decisões, IDs, histórico, seções existentes e política de fonte editável. Esta diretriz não muda automaticamente o motor, schema, autoridade documental, bibliotecas aprovadas ou fase de implementação. A situação do Flutter segue a fase documentada para cada projeto.
+
 **Revisão documental 6.0 — 23/12/2026.** Extensão aditiva para roteamento e prevenção de regressões. A representação de registros e telas permanece 5.0.0; não renumerar o schema, não declarar migração de motores. O texto V5 completo está preservado abaixo, inclusive as regras V4 incorporadas. Este patch não constitui homologação de tecnologia ou alteração de decisões de produto.
+
+## Norma consolidada — separação de responsabilidades (28/12/2026)
+
+Esta norma prevalece sobre qualquer redação histórica que sugira um renderizador multitecnologia, conversão automática ou execução de código nativo no protótipo. O contrato continua universal; somente o ambiente de prototipação é HTML/CSS/JavaScript. O termo adaptador, quando usado em registros históricos, significa exclusivamente integração interna de uma tecnologia (API, biblioteca, dados ou serviço), nunca tradução de interface entre tecnologias. Extratores de código são ferramentas de inventário e evidência, não motores de renderização.
+
+Fluxo obrigatório para novas propostas visuais: HTML autocontido → revisão de conteúdo, aparência, estados, rotas e interações → aprovação → separação modular quando necessária → atualização dos registros comuns e das seções tecnológicas → implementação própria de cada tecnologia no escopo autorizado → homologação real quando autorizada. Uma tela nova pode ser criada em HTML antes da modelagem; uma implementação existente pode ser analisada estaticamente para documentar o que está comprovado, sem convertê-la em HTML nem confundir reconstrução com captura real.
+
+O visualizador lê somente os registros comuns pertinentes e os recursos HTML/CSS/JS. Deve permitir selecionar telas, estados, cenários, jornadas e viewports e executar interações simuladas. Não depende de JSX, TSX, Dart, pacotes React/Flutter, runtime Next.js ou APIs reais. A comparação com a aplicação real é uma atividade separada. O HTML autocontido pode usar recursos externos expressamente aprovados, com dependência e fallback documentados; autocontido não significa necessariamente offline.
+
+O Markdown mestre é a fonte editável no fluxo documental adotado; o JSON integral é projeção estruturada. Na transição de um projeto existente, manter a autoridade operacional documentada e conciliar com a Central de Decisões antes de substituir dados. A edição visual deve produzir uma proposta ou atualização rastreável à fonte responsável, não uma segunda fonte concorrente. Preservar envelope 5.0.0, oito blocos, IDs, histórico, catálogos e 18 seções; não declarar migração de schema ou aprovação de bibliotecas por esta revisão. Novos campos estruturados devem ser validados antes de integração operacional.
+
+Cada seção tecnológica distingue especificado, proposto, observado no código, implementado e homologado; registra bibliotecas e versões somente quando comprovadas ou explicitamente propostas. Não exigir preenchimento fictício de tecnologia ainda não definida. A matriz de similaridades é documentação de correspondências por ID, não um programa de conversão. A ausência de correspondência nativa não impede visualizar o HTML, mas permanece pendência para a implementação nativa correspondente.
 
 ## Protocolo adicional obrigatório — roteamento e contexto seletivo
 
@@ -38,14 +58,16 @@ Patch é conjunto dos arquivos novos e arquivos efetivamente alterados, com cami
 
 ---
 
-## Texto integral V5 preservado
+## Texto V5/V4 preservado com conciliação de terminologia
+
+As disposições abaixo permanecem aplicáveis quando compatíveis com a norma consolidada. As substituições de terminologia explicitam que não há conversão entre tecnologias; o envelope permanece 5.0.0.
 
 # Contrato Universal de Construção Incremental de Aplicações V5
 
 Versão 5.0.0 — proposta normativa, independente de projeto. O documento mestre é a fonte editável; JSONs e visualizadores são projeções quando esse modo de trabalho for adotado. Não manter duas fontes editáveis concorrentes.
 
 ## Protocolo incremental
-INIT cria manifesto e seções vazias. IMPORT recebe uma ou várias referências (foto, HTML, JSON, Figma, código, descrição). COMPARE identifica equivalências antes de criar IDs. MERGE incorpora apenas informação compatível. DECIDE registra aprovação explícita. STANDARDIZE aplica decisão aos consumidores. UPDATE altera registros por ID. AUDIT detecta divergências. VALIDATE verifica integridade. EXPORT gera projeções por tecnologia. Em toda operação, ler a revisão vigente, preservar registros não afetados e entregar documento completo atualizado, relatório e pendências.
+INIT cria manifesto e seções vazias. IMPORT recebe uma ou várias referências (foto, HTML, JSON, Figma, código, descrição). COMPARE identifica equivalências antes de criar IDs. MERGE incorpora apenas informação compatível. DECIDE registra aprovação explícita. STANDARDIZE aplica decisão aos consumidores. UPDATE altera registros por ID. AUDIT detecta divergências. VALIDATE verifica integridade. EXPORT gera o JSON integral, projeções documentais por tecnologia e artefatos do protótipo HTML; não exige geração automática de código nativo. Em toda operação, ler a revisão vigente, preservar registros não afetados e entregar documento completo atualizado, relatório e pendências.
 
 ## Formato determinístico
 Cada seção contém registros em blocos fenced `json`, um objeto por bloco, precedido de `### tipo / id`. Envelope: `kind`, `id`, `status`, `source`, `payload`. Status: draft, proposed, approved, imported, superseded, rejected. `imported` significa preservado da fonte, não conformidade V5. IDs únicos por kind; referências tipadas; aliases nunca substituem IDs oficiais. IDs existentes são preservados; novos IDs semânticos snake_case, decisões DEC-0001 etc. Contadores por projeto, alocados após conferir maior número reservado, nunca reutilizar; concorrência exige comparar revisão base e reconciliar antes de salvar. Nenhuma data ou aprovação inventada.
@@ -82,8 +104,47 @@ Identificar origem e hash, inventariar tela/estado, resolver catálogo, separar 
 17. Importações e histórico
 18. Fontes auxiliares e assets
 
+## Subdivisões obrigatórias das seções 08 e 15
+
+### 08.1 HTML/CSS/JavaScript — protótipo
+Estrutura HTML, CSS (tokens, regras, variantes e responsividade), JavaScript (estado, eventos, rotas e cenários), componentes, recursos, assets, bibliotecas próprias, referências aos IDs comuns e origem da aprovação. Registrar HTML autocontido e arquivos modulares quando existirem; manter uma origem editável por escopo.
+
+### 08.2 Next.js — implementação web
+Linguagem, framework, versões, rotas, layouts, componentes, estilos, propriedades, hooks/estado, eventos, clientes de API, bibliotecas, dependências, arquivos e evidências. Não fornecer código ao visualizador.
+
+### 08.3 Flutter — implementação em Dart
+Widgets, composição, temas, propriedades, gerenciamento de estado, navegação, serviços, bibliotecas, arquivos e evidências, quando definidos. Preservar a fase documentada; especificar não implica implementar.
+
+### 08.4 Backend Node.js — implementação de serviços
+Rotas/API, controladores, serviços, validação, autorização, regras, persistência, erros, contratos e integrações. Registrar somente o escopo aplicável e decisões comprovadas.
+
+### 08.5 MongoDB — persistência
+Entidades, collections, campos, tipos, índices, vínculos, integridade, migrações, retenção e evidências conforme modelagem aprovada. Não inferir schema físico a partir do protótipo.
+
+### 08.6 Mock — simulação e assistência
+Cenários, contratos, respostas, eventos, integrações simuladas e operações autorizadas. Não substituir regras de negócio ou persistência real na arquitetura V9. Outros alvos tecnológicos podem ser acrescentados sem renumerar as seções comuns.
+
+### 15.1 Reutilização de componentes
+Manter relações entre IDs canônicos, variantes, instâncias, telas, estados, layouts e consumidores; registrar dependências e impacto. Índices deriváveis não são definições concorrentes.
+
+### 15.2 Matriz de similaridades tecnológicas
+Cada linha identifica um ID canônico (ou conceito explicitamente ilustrativo), tecnologia, símbolo/arquivo, biblioteca e versão, propriedades/slots, estilos, estados, ações, rotas, dependências, divergências, evidência e situação de especificação/implementação/validação. Correspondências podem ser muitos-para-muitos; não exigir equivalência de nomes ou sintaxe. Não usar esta matriz como configuração executável do visualizador.
+
+| Conceito ilustrativo | HTML/CSS/JS | Next.js | Flutter |
+|---|---|---|---|
+| Contêiner | div e CSS | Componente React | Container |
+| Linha / coluna | Flexbox | Composição e estilos | Row / Column |
+| Campo | input | Componente de formulário | TextFormField |
+| Botão | button | Componente React | Widget de botão |
+| Modal | dialog | Componente de diálogo | Dialog |
+| Estado | JavaScript | Hooks/estado conforme padrão | Estado conforme padrão |
+| Navegação | Rotas simuladas JS | App Router conforme projeto | Navegação conforme padrão |
+| Mapa | Leaflet/OSM conforme definição | Implementação web aprovada | Implementação a definir |
+
+Os exemplos não aprovam bibliotecas, versões, IDs novos ou substituições. Para Backend, MongoDB e Mock, registrar correspondências de ações, contratos, dados e resultados, não equivalências visuais.
+
 ## Compatibilidade V4
-Os oito blocos de tela e regras técnicas abaixo permanecem como base. Onde houver conflito, a V5 define a governança incremental e o MD mestre; as regras específicas de AdvogadoJá são perfil de projeto, não obrigação universal. A implementação dos schemas e adaptadores ainda é necessária.
+Os oito blocos de tela e regras técnicas abaixo permanecem como base. Onde houver conflito, a V5 define a governança incremental e o MD mestre; as regras específicas de AdvogadoJá são perfil de projeto, não obrigação universal. A implementação dos schemas, validadores e recursos próprios do protótipo ainda é necessária quando o escopo exigir; não há requisito de adaptadores entre tecnologias.
 
 # AdvogadoJá Plus — Contrato universal de representação de interfaces
 
@@ -93,7 +154,7 @@ Os oito blocos de tela e regras técnicas abaixo permanecem como base. Onde houv
 
 ## 1. Mandato do agente
 
-Independentemente da entrada — fotografia, captura de tela, desenho, HTML, JSON antigo, descrição Markdown ou página React/Next.js — o agente deve produzir **um JSON declarativo de tela no mesmo contrato canônico**, nunca um formato particular para aquela origem. O HTML é uma saída renderizada; Markdown é documentação ou etapa intermediária de auditoria, não uma segunda fonte de verdade.
+Independentemente da entrada — fotografia, captura de tela, desenho, HTML, JSON antigo, descrição Markdown ou página React/Next.js — o agente deve produzir **um JSON declarativo de tela no mesmo contrato canônico**, nunca um formato particular para aquela origem. O HTML autocontido é o meio inicial de criação e revisão visual e também pode ser uma projeção do contrato. No fluxo V5/V6, o Markdown mestre é a fonte editável e o JSON é sua projeção; respeitar a autoridade documentada durante a transição.
 
 Antes de criar, localizar o catálogo, a tela existente, decisões vigentes, componentes, tokens e rotas. Reutilizar IDs e componentes existentes. Não criar HTML, CSS ou JavaScript arbitrário dentro do JSON. Não inventar regras de negócio, estados, ações, dados pessoais ou rotas a partir de uma imagem.
 
@@ -309,7 +370,7 @@ Validar condições, prioridades, fallback explícito, combinações impossívei
 
 ## 18. Recursos funcionais, bibliotecas e adaptadores
 
-**Compartilhar o contrato entre tecnologias e a implementação dentro de cada tecnologia.** A tela declara a intenção; um recurso compartilhado fornece o comportamento; um adaptador encapsula a biblioteca escolhida. Não importar, inicializar ou configurar bibliotecas diretamente em cada página. Não colocar nomes de pacotes, chamadas JavaScript, JSX ou Dart no JSON canônico.
+**Compartilhar o contrato entre tecnologias e a implementação dentro de cada tecnologia.** A tela declara a intenção; um recurso compartilhado fornece o comportamento; um adaptador encapsula a biblioteca escolhida. Não importar, inicializar ou configurar bibliotecas diretamente em cada página. Não inserir chamadas executáveis arbitrárias nos registros comuns. Nomes de pacotes, versões, referências de código e configurações pertencem à seção específica da tecnologia; o visualizador utiliza somente recursos HTML/CSS/JS autorizados.
 
 Recursos candidatos: notification, alert_dialog, confirmation_dialog, location_map, date_picker, file_upload, loading_indicator, form_validation, input_mask, currency_formatter. São propostas, não IDs já registrados. Distinguir componente visual (composição), recurso de interface (capacidade) e serviço de backend (operação autorizada). Uma confirmação não executa por si só uma operação; uma notificação não comprova sucesso do backend.
 
@@ -334,7 +395,7 @@ Duração em milissegundos neste exemplo; defaults, posição, fila, deduplicaç
 | Next.js | Provider/adaptador React, Sonner ou equivalente |
 | Flutter | Serviço/widget compartilhado, SnackBar ou equivalente |
 
-Para mapas, preservar Leaflet/OSM na referência HTML quando aplicável, documentando dependência de rede e fallback; outros renderizadores podem usar bibliotecas equivalentes. Para recursos offline, empacotar dependências licenciadas quando viável ou fornecer fallback explícito. Não prometer funcionamento offline de serviços externos. Autenticação, pagamentos, geocodificação e envio de arquivos reais continuam sujeitos aos contratos de backend e segurança; Mock não cria regras paralelas.
+Para mapas, preservar Leaflet/OSM na referência HTML quando aplicável, documentando dependência de rede e fallback; implementações nativas podem usar bibliotecas equivalentes aprovadas. Para recursos offline, empacotar dependências licenciadas quando viável ou fornecer fallback explícito. Não prometer funcionamento offline de serviços externos. Autenticação, pagamentos, geocodificação e envio de arquivos reais continuam sujeitos aos contratos de backend e segurança; Mock não cria regras paralelas.
 
 ## 19. Ações, eventos, permissões e resultados
 
@@ -360,9 +421,9 @@ Para foto, não inferir API, biblioteca, estado invisível ou permissão. Para H
 
 Criar matriz por tela/estado com origem, ID canônico, componente equivalente, recurso, campo, condição, ação, evidência, diferença e decisão. Criar matriz por componente/recurso com consumidores, implementações e cobertura. Markdown intermediário é útil para revisão, mas não obrigatório nem fonte concorrente.
 
-Validadores devem rejeitar IDs não registrados, aliases usados como IDs definitivos, tipos/variantes/slots inválidos, referências órfãs, enums incompatíveis, ações sem contrato, ciclos, versões incompatíveis e dependências tecnológicas dentro de telas. Testes de adaptadores devem verificar o mesmo conjunto de entradas e resultados esperados por tecnologia; testes visuais e funcionais complementam a validação estática. Verificar recursos acessíveis, feedback de erro, estados vazios, carregamento, permissões e responsividade.
+Validadores devem rejeitar IDs não registrados, aliases usados como IDs definitivos, tipos/variantes/slots inválidos, referências órfãs, enums incompatíveis, ações sem contrato, ciclos, versões incompatíveis e dependências tecnológicas dentro de telas. Testes internos de recursos e serviços de cada tecnologia devem verificar o mesmo conjunto de entradas e resultados esperados por tecnologia; testes visuais e funcionais complementam a validação estática. Verificar recursos acessíveis, feedback de erro, estados vazios, carregamento, permissões e responsividade.
 
-Ordem proposta: inventário real → conciliação dos catálogos → schemas e validadores → adaptadores HTML e mapeamento Next.js → piloto de famílias representativas → revisão → migração das 130 telas e 332 estados → regeneração e auditoria das centrais. Flutter permanece implementação futura, sem obrigação de código nesta etapa. Preservar histórico e rollback; não modificar aplicações ou banco nesta entrega documental.
+Ordem proposta: inventário real → conciliação dos catálogos → schemas e validadores → implementação HTML e documentação das correspondências Next.js → piloto de famílias representativas → revisão → migração das 130 telas e 332 estados → regeneração e auditoria das centrais. Flutter permanece implementação futura, sem obrigação de código nesta etapa. Preservar histórico e rollback; não modificar aplicações ou banco nesta entrega documental.
 
 ## 22. Entrega e limites
 
